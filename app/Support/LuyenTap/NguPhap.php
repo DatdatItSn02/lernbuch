@@ -4,6 +4,7 @@ namespace App\Support\LuyenTap;
 
 use App\Support\DichMay\KhoBanDich;
 use App\Support\DichMay\NguonDich;
+use App\Support\KhoaHocChuong;
 use App\Support\NoiDung;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\App;
@@ -180,6 +181,7 @@ final class NguPhap
             'next' => $i !== false ? $ben($i + 1) : null,
             ...self::truongTen($b),
             'topics' => self::chuDeCuaBai((int) $b->id),
+            'course' => KhoaHocChuong::cuaBaiNguPhap((int) $b->id),
         ];
     }
 

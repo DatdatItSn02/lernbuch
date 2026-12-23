@@ -678,9 +678,8 @@ export function ChayBai({
     /** Đợt 12: nhúng vào trình học từng bước: không thanh trên, hết câu gửi kết quả rồi gọi onXong thay màn tổng kết. */
     nhung?: {
         onXong: (kq: { dung: number; tong: number; sai: number }) => void;
-        /** Đợt 18a: nút đóng và tiến độ của trình học, đặt trên dải ảnh; phu: dòng dưới ảnh. */
+        /** Đợt 18a: nút đóng, tiến độ, nút xem cả bài của trình học, đặt trên dải ảnh. */
         dau?: ReactNode;
-        phu?: ReactNode;
     };
 }) {
     const navigate = useNavigate();
@@ -766,7 +765,6 @@ export function ChayBai({
                         )
                     }
                 >
-                    {nhung?.phu}
                     <div ref={setKhungDe} className="relative isolate" />
                 </CanhBai>
             )}

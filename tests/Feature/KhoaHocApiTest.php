@@ -107,6 +107,19 @@ it('một phần: thân markdown, bài ngữ pháp, bộ có số câu, khối l
     $this->getJson('/api/v1/khoa-hoc/K01/S09')->assertNotFound();
 });
 
+it('bài ngữ pháp trả bài học chứa nó; khối đã xoá, chương nháp hay bài ngoài khoá học thì null', function () {
+    $bai = fn () => $this->getJson('/api/v1/ngu-phap/lw-k01a-grammatik')->assertOk()->json('data.course');
+
+    expect($bai())->toBe(['chapter' => 'K01', 'section' => 'S01', 'lesson' => 'K01A', 'title_de' => 'Guten Tag!', 'title_en' => 'Greeting']);
+
+    DB::table('course_chapters')->where('code', 'K01')->update(['status' => 'draft']);
+    expect($bai())->toBeNull();
+    DB::table('course_chapters')->where('code', 'K01')->update(['status' => 'published']);
+
+    DB::table('course_blocks')->where('code', 'K01.S01.B03')->update(['deleted_at' => time()]);
+    expect($bai())->toBeNull();
+});
+
 it('bộ của khối về nháp thì khối không còn set, nội dung vẫn trả', function () {
     DB::table('exercise_sets')->where('slug', 'lw-k01-s01-b04')->update(['status' => 'draft']);
 

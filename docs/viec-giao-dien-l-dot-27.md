@@ -288,7 +288,16 @@ Làm ngay sau 27a vì các bước sau dùng lại. Chuẩn về số liệu là
   - Chương xong hết: nút chính là "Sang chương n", nút phụ "Ôn lại chương". Trang chương trên máy tính: giai đoạn 1, 2 cột trái, 3, 4 cột phải.
   - Phần không có khối nào (Überblick) chỉ tính là xong khi chương đã bắt đầu; trước đây chương chưa học đã có một bài xong.
   - Ngắt từ tiếng Đức: từ dưới 12 chữ không bị ngắt (`hyphenate-limit-chars`), tránh "Nachbarscha-ft".
-- [ ] 27d
+- [x] **27d** (23/12): `lib/mauNguPhap.ts` (màu suy ra từ cấu trúc: cột động từ, cột và nhãn theo giống, nhãn ghi chú), `lib/soanMd.ts` (Markdown thành khối để vẽ), `components/nguPhap/*` (bảng, câu ví dụ có nút nghe, ô ghi chú, tiêu đề có số, thuật ngữ, chú giải màu); viết lại `VanBanMd`, `KhoiNguPhap`, trang bài trong `NguPhap.tsx`. Kiểm trên cả 216 khối ngữ pháp thật (595 bảng): không mất chữ nào ngoài nhãn đã đổi thành ô.
+  - Làm thêm so với bảng ở mục 4, vì nội dung thật là đoạn dài trộn lời giảng tiếng Anh với câu tiếng Đức: câu tiếng Đức in nghiêng đứng riêng (sau dấu hai chấm, đầu đoạn…) tách thành dòng ví dụ có nút nghe, nghĩa trong ngoặc xuống dòng nhỏ; câu sai dẫn ra để tránh ("Not: …", "✗ …") thì giữ trong đoạn.
+  - Bảng chia theo ngôi (ich, du, er…) tô mọi cột dạng động từ, không chỉ `haben`, `sein`; bảng vị trí có động từ in đậm thì tô theo chữ đậm ("**Stehst** | du"). Bảng mà cột nào cũng là động từ (Infinitiv, Präteritum, Partizip II) thì không tô, vì màu không giúp phân biệt.
+  - Bảng rộng được xếp lại cho điện thoại: nhóm cột lặp chồng xuống dưới; bảng nhiều cột một hàng đổi hàng thành cột; bảng giống × hai, ba cách có bản đọc dọc dưới `md`. Bảng vẫn phải cuộn ngang thì có vệt mờ ở mép phải và nhận tiêu điểm bàn phím.
+  - "Ô quy tắc" ở mục 4 không dùng: điểm có số trong dữ liệu thật là các phần của bài nên thành tiêu đề có số; danh sách có số thì số nằm trong ô màu mơ.
+  - Bài B2 trở lên: dòng `*Fachwörter: …*` thành bảng thuật ngữ, `*In short: …*` thành ô Tóm tắt.
+  - Bài của khoá học lấy tên bài học làm tiêu đề ("Guten Tag!") với nhãn cấp, chương, bài; API `/ngu-phap/{slug}` thêm trường `course` (`KhoaHocChuong::cuaBaiNguPhap`). Nút Hỏi AI thành ô hình cuối hàng tiêu đề.
+  - Không gắn `NutDinh` vào trang bài: nút luyện nằm cuối bài, đọc tới cuối là thấy.
+  - Làm luôn việc 1 và 2 của 27i (đầu trình học): bỏ dòng "K01A · Bước 2 · Từ vựng" (vào tên đọc của thanh), nút hình "Xem cả bài trên một trang", tiêu đề bước theo tiếng giao diện trùng chữ trên nút "Tiếp: …", trang ngữ pháp lấy tên điểm làm tiêu đề. Còn lại của việc 1: các dòng nhỏ trên câu hỏi ở bước bài tập.
+  - `tools/xem-thu/lay_that.py`: nạp nội dung thật của khoá học vào trang xem thử (không commit dữ liệu).
 - [ ] 27e
 - [ ] 27f
 - [ ] 27g

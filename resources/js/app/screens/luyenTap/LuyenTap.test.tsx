@@ -114,28 +114,37 @@ describe('Ngữ pháp', () => {
 
         const h1 = await screen.findByRole('heading', { level: 1 });
         expect(h1.textContent).toBe('Genus: der, die, das');
-        expect(h1.querySelector('[lang="de"]')).toBeTruthy();
+        expect(h1.getAttribute('lang')).toBe('de');
         expect(document.title).toBe('Genus: der, die, das · Giống: der, die, das · Lernbuch');
-        expect(screen.getByText('Giống: der, die, das · A1 · 1. Danh từ & mạo từ')).toBeTruthy();
+        expect(screen.getByText('Giống: der, die, das')).toBeTruthy();
+        expect(['A1', '1. Danh từ & mạo từ'].map((x) => screen.getByText(x).tagName)).toEqual(['LI', 'LI']);
+        // Giao diện L đợt 27: chú giải chỉ các màu bài này có dùng (công thức có der, die, das)
+        expect(within(screen.getByRole('list', { name: 'Chú giải màu' })).getAllByRole('listitem').map((x) => x.textContent)).toEqual(['der', 'die', 'das']);
 
+        // Việc luyện tập nằm cuối bài; bài có hai bộ thì mỗi bộ một dòng
         const luyen = screen.getByRole('region', { name: 'Luyện tập bài này' });
+        expect(document.querySelector('article')!.compareDocumentPosition(luyen) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(within(luyen).getByRole('link', { name: 'Giống danh từ & mạo từ (der / die / das) (4 câu)' }).getAttribute('href')).toBe(
             '/bai-tap/lam?bo=bt-LB3&n=20&ve=%2Fngu-phap%2Fg-A1-22',
         );
 
         const mucLuc = screen.getByRole('navigation', { name: 'Mục lục' });
-        expect(within(mucLuc).getAllByRole('link').map((a) => a.textContent)).toEqual(['Ví dụ', 'Bảng mạo từ', 'Ghi nhớ']);
+        expect(within(mucLuc).getAllByRole('link').map((a) => a.textContent)).toEqual(['1Ví dụ', '2Bảng mạo từ', '3Ghi nhớ']);
         fireEvent.click(within(mucLuc).getByRole('link', { name: 'Bảng mạo từ' }));
         expect(cuon).toHaveBeenCalled();
         // Số trang ở cuối tiêu đề phần bị bỏ; tiêu đề có mã neo cho mục lục
         expect(screen.getByRole('heading', { level: 2, name: 'Bảng mạo từ' }).id).toBe(within(mucLuc).getByRole('link', { name: 'Bảng mạo từ' }).getAttribute('href')?.slice(1));
 
         // Công thức, mẹo, ví dụ (câu tiếng Đức và bản dịch), tiêu đề nhỏ bỏ cấp, bảng, danh sách, cặp khoá, đoạn nhiều thứ tiếng
-        expect(screen.getByText('der (m) · die (f) · das (n) · die (Plural)').getAttribute('lang')).toBe('de');
+        const congThuc = document.querySelector('[data-cong-thuc] p')!;
+        expect(congThuc.getAttribute('lang')).toBe('de');
+        expect(congThuc.textContent).toBe('der (m)·die (f)·das (n)·die (Plural)');
+        expect(['der (m)', 'die (f)', 'das (n)'].map((x) => screen.getByText(x).className.match(/text-(der|die|das)/)?.[1])).toEqual(['der', 'die', 'das']);
         expect(screen.getByText('LUÔN').tagName).toBe('STRONG');
         expect(screen.getAllByText('Mẹo')).toHaveLength(1);
         // Nhãn ngôi (who) nằm cùng dòng với câu tiếng Đức
-        expect(screen.getByText('Das Brot ist frisch.', { exact: false }).textContent).toBe('das · Das Brot ist frisch.');
+        expect(screen.getByText('Das Brot ist frisch.', { exact: false }).textContent).toBe('dasDas Brot ist frisch.');
+        expect(screen.getByRole('button', { name: 'Nghe: Das Brot ist frisch.' })).toBeTruthy();
         expect(screen.getByText('Bánh mì còn tươi.').getAttribute('lang')).toBe('vi');
         expect(screen.getByText('The bread is fresh.').getAttribute('lang')).toBe('en');
         expect(screen.getByRole('heading', { level: 3, name: 'Câu hỏi' })).toBeTruthy();
@@ -146,10 +155,41 @@ describe('Ngữ pháp', () => {
         expect(screen.getByText('-ung').tagName).toBe('DT');
         expect(screen.getByText('每个名词都有词性。').closest('[lang]')?.getAttribute('lang')).toBe('zh');
         expect(screen.getByText('Nhắc lại')).toBeTruthy();
-        expect(screen.getByText('Lưu ý')).toBeTruthy();
+        expect(screen.getByText('Chú ý')).toBeTruthy();
 
         expect(screen.getByRole('link', { name: /Bài sau/ }).getAttribute('href')).toBe('/ngu-phap/g-A1-23');
         expect(screen.queryByRole('link', { name: /Bài trước/ })).toBeNull();
+    });
+
+    it('bài của khoá học: tên bài học làm tiêu đề, nhãn cấp, chương, bài; một bộ thì một nút Làm bài tập', async () => {
+        const bai = {
+            ...BAI_GIONG,
+            slug: 'lw-k01a-grammatik',
+            title: 'K01A · Sie oder du? · Verb',
+            title_local: 'K01A · Sie oder du? · Verb',
+            course: { chapter: 'K01', section: 'S01', lesson: 'K01A', title_de: 'Guten Tag!', title_en: 'Greeting' },
+            blocks: [
+                { t: 'h2' as const, x: 'Sie oder du?' },
+                { t: 'md' as const, x: 'has two ways: *Wie heißen **Sie**?*\n\n| | heißen | sein |\n|---|---|---|\n| ich | heiße | bin |\n| du | heißt | bist |' },
+                { t: 'h2' as const, x: 'Verb:' },
+                { t: 'md' as const, x: '> **Tipp:** Nimm **Sie**.' },
+            ],
+            sets: [{ slug: 'lw-k01a', title: 'K01A · Übungen', count: 14 }],
+        };
+        giaApi({ 'GET /api/v1/ngu-phap/lw-k01a-grammatik': () => ({ json: { data: bai } }) });
+        renderApp('/ngu-phap/lw-k01a-grammatik');
+        expect(await screen.findByRole('heading', { level: 1, name: 'Guten Tag!' })).toBeTruthy();
+        expect(['A1', 'Chương 1', 'Bài A'].map((x) => screen.getByText(x).tagName)).toEqual(['LI', 'LI', 'LI']);
+        expect(within(screen.getByRole('navigation', { name: 'Mục lục' })).getAllByRole('link').map((a) => a.textContent)).toEqual(['1Sie oder du?', '2Verb']);
+        // Chữ nối của tên điểm đứng dòng riêng nên viết hoa; câu ví dụ thành dòng có nút nghe, chỗ đậm tô bút dạ quang
+        expect(screen.getByText('Has two ways:')).toBeTruthy();
+        expect(screen.getByRole('button', { name: 'Nghe: Wie heißen Sie?' })).toBeTruthy();
+        expect(screen.getByRole('heading', { level: 2, name: 'Verb' })).toBeTruthy();
+        expect(screen.getByRole('columnheader', { name: 'heißen' }).className).toContain('text-gp-verb');
+        expect(document.querySelector('[data-ghi-chu="meo"]')?.textContent).toBe('MẹoNimm Sie.');
+        expect(within(screen.getByRole('list', { name: 'Chú giải màu' })).getAllByRole('listitem').map((x) => x.textContent)).toEqual(['động từ', 'chỗ cần nhớ']);
+        const luyen = screen.getByRole('region', { name: 'Luyện bài này · 14 câu' });
+        expect(within(luyen).getByRole('link', { name: 'Làm bài tập' }).getAttribute('href')).toBe('/bai-tap/lam?bo=lw-k01a&n=20&ve=%2Fngu-phap%2Flw-k01a-grammatik');
     });
 
     it('bài không có thì báo; bài không có bộ bài tập thì không có phần luyện tập', async () => {

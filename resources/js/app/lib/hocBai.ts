@@ -24,6 +24,21 @@ export const tenBuoc = (kind: string) =>
             : "khoaHoc.buoc.khac") as Khoa,
     );
 
+const TEN_CHUNG =
+    /^(?:Lernziele|Wortschatz|Dialog|Grammatik|Übungen|Text|Lesen|Hören|Hörtext|Schreiben|Sprechen)(?: \d+)?$/;
+
+/**
+ * Tên hiện của một khối (giao diện L đợt 27): tên chung của dữ liệu ("Übungen · Exercises") thay bằng tên bước theo tiếng giao diện, trùng với chữ
+ * trên nút "Tiếp: …"; khối có tên riêng thì giữ tên tiếng Đức. Không còn dòng nhỏ dịch tên ở dưới.
+ */
+export const tenKhoi = (k: {
+    kind: string;
+    title_de: string;
+}): { chu: string; duc: boolean } =>
+    TEN_CHUNG.test(k.title_de.trim())
+        ? { chu: tenBuoc(k.kind), duc: false }
+        : { chu: k.title_de, duc: true };
+
 export type BuocHoc = {
     loai: "mo-dau" | "khoi";
     khoi?: KhoiKhoaHoc;

@@ -96,12 +96,13 @@ export const tieuDePhan = (chu: string) =>
 /** Tiêu đề nhỏ: bỏ cấp ở cuối ("(A1)"). */
 export const tieuDeNho = (chu: string) => chu.replace(/\s*\((?:A1|A2|B1|B2)\)\s*$/, '');
 
-/** Chữ ngắn của mục lục: bỏ số thứ tự đầu, phần sau gạch hay ngoặc, tối đa 42 chữ. */
+/** Chữ ngắn của mục lục: bỏ số thứ tự đầu, phần sau gạch hay ngoặc, tối đa khoảng 42 chữ (cắt ở khoảng trắng). */
 export const chuMucLuc = (chu: string) =>
     chu
         .replace(/^\d+\.\s*/, '')
-        .replace(/\s*[–(].*$/, '')
-        .slice(0, 42);
+        .replace(/\s*[–—(].*$|:$/, '')
+        // Dài quá thì cắt ở khoảng trắng, không cắt giữa từ
+        .replace(/^(.{20,41})\s.*$/s, (ca, dau: string) => (ca.length > 42 ? `${dau}…` : ca));
 
 /** Mã neo của một phần (để mục lục nhảy tới). */
 export const maPhan = (chu: string, thuTu: number) => `p-${fold(chu).replace(/\s+/g, '-').slice(0, 40)}-${thuTu}`;

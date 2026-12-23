@@ -53,9 +53,11 @@ test('mục tiêu ngày, nhắc học, thành tích, chuỗi và huy hiệu', as
     await page.goto('/app/hom-nay');
     await expect(page.getByText('0/10 mục tiêu ngày')).toBeVisible();
 
-    // (c) Thành tích: đợt 11 ẩn xu (lib/xu.ts): không có mục Xu, không có nút mua đóng băng; số lượt đóng băng vẫn hiện
+    // (c) Thành tích: đợt 11 ẩn xu (lib/xu.ts): không có mục Xu, không có nút mua đóng băng; đợt 27: chuỗi lên thanh trên, lượt đóng băng
+    // chỉ nhắc tới (trong phiếu chuỗi) khi có lượt
     await page.goto('/app/thanh-tich');
-    await expect(page.getByText('Đang có 0/2 lượt')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Tiến độ' })).toBeVisible();
+    await expect(page.getByText(/Đang có \d\/\d lượt/)).toHaveCount(0);
     await expect(page.getByRole('region', { name: 'Xu' })).toHaveCount(0);
     await expect(page.getByRole('button', { name: /Mua 1 lượt/ })).toHaveCount(0);
     await kiem(page, info, 'thanh-tich');

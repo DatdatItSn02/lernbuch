@@ -49,6 +49,8 @@ export type BaiNguPhap = {
     role?: VaiTroBai;
     title_de?: string | null;
     title_local?: string | null;
+    /** Bài học của khoá học chứa bài này (giao diện L đợt 27d); bài ngoài khoá học thì null. */
+    course?: { chapter: string; section: string; lesson: string | null; title_de: string; title_en: string | null } | null;
     /** Chủ đề từ vựng liên quan (đang xuất bản). */
     topics?: { slug: string; name: string }[];
     blocks: Khoi[];

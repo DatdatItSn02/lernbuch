@@ -449,7 +449,7 @@ describe('Một phần', () => {
             'PUT /api/v1/khoa-hoc/K01/S01/xong': () => (loi ? { status: 500, json: { message: '' } } : { json: { data: { done: ['K01.S01.B00'] } } }),
         });
         renderAppCoTaiKhoan('/khoa-hoc/K01/S01');
-        const khoi = await screen.findByRole('region', { name: /Lernziele/ });
+        const khoi = await screen.findByRole('region', { name: 'Mục tiêu' });
         fireEvent.click(within(khoi).getByRole('button', { name: 'Đánh dấu xong' }));
         await waitFor(() => expect(within(khoi).getByRole('button', { name: 'Đã xong' }).getAttribute('aria-pressed')).toBe('true'));
         expect(goi.find((g) => g.method === 'PUT')?.body).toEqual({ done: true, block: 'B00' });
@@ -574,9 +574,9 @@ describe('Điểm đạt và câu sai (lộ trình học đợt 3)', () => {
             }),
         });
         renderAppCoTaiKhoan('/khoa-hoc/K01/S01');
-        const khoi = await screen.findByRole('region', { name: /Übungen/ });
+        const khoi = await screen.findByRole('region', { name: 'Bài tập' });
         expect(within(khoi).queryByRole('button', { name: 'Đánh dấu xong' })).toBeNull();
         expect(within(khoi).getByText('Chưa đạt 20/73')).toBeTruthy();
-        expect(within(screen.getByRole('region', { name: /Lernziele/ })).getByRole('button', { name: 'Đánh dấu xong' })).toBeTruthy();
+        expect(within(screen.getByRole('region', { name: 'Mục tiêu' })).getByRole('button', { name: 'Đánh dấu xong' })).toBeTruthy();
     });
 });

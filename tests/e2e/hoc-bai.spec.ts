@@ -58,7 +58,7 @@ test('Học tiếp vào trình học, đi từng bước tới Xong bài; bướ
     const baiNay = new URL(page.url()).pathname;
 
     // Mục tiêu
-    await expect(h1(page)).toContainText('Lernziele');
+    await expect(h1(page)).toHaveText('Mục tiêu');
     await expect(page.getByRole('navigation', { name: 'Điều hướng chính' })).toHaveCount(0);
     await page.getByRole('button', { name: 'Tiếp: Từ vựng' }).click();
 
@@ -79,7 +79,11 @@ test('Học tiếp vào trình học, đi từng bước tới Xong bài; bướ
     await page.getByRole('button', { name: 'Tiếp: Ngữ pháp' }).click();
 
     // Ngữ pháp: lật hết trang
-    await expect(h1(page)).toContainText('Grammatik');
+    // Giao diện L đợt 27: trang đầu còn phần dẫn nên tiêu đề là "Ngữ pháp"; trang sau lấy tên điểm ngữ pháp làm tiêu đề
+    await expect(h1(page)).toHaveText('Ngữ pháp');
+    await kiem(page, info, 'ngu-phap');
+    await page.getByRole('button', { name: 'Trang kế' }).click();
+    await expect(h1(page)).toContainText('Das Verb');
     while (await page.getByRole('button', { name: 'Trang kế' }).isVisible()) await page.getByRole('button', { name: 'Trang kế' }).click();
     await page.getByRole('button', { name: 'Tiếp: Bài tập' }).click();
 
@@ -101,7 +105,7 @@ test('Học tiếp vào trình học, đi từng bước tới Xong bài; bướ
 
     // Phần Aussprache: bước bài tập một câu, làm ngay trong trình học (lộ trình học đợt 5); xong thì tự về đúng bước, "Đã làm xong"
     await page.goto('/app/khoa-hoc/K01/S03/hoc');
-    await expect(page.getByText(/Mở đầu/)).toBeVisible();
+    await expect(page.getByRole('img', { name: /Mở đầu$/ })).toBeVisible();
     await page.getByRole('button', { name: 'Tiếp: Bài tập' }).click();
     await expect(page).toHaveURL(/\?b=2$/);
     await page.getByRole('link', { name: 'Làm bài (1 câu)' }).click();

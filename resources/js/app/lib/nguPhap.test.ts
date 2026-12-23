@@ -54,7 +54,10 @@ describe('chữ trong bài ngữ pháp', () => {
         expect(tieuDePhan('Giới từ (→ Bài 5) đi với Dativ')).toBe('Giới từ đi với Dativ');
         expect(tieuDeNho('Ví dụ (A1)')).toBe('Ví dụ');
         expect(chuMucLuc('1. Giống của danh từ – quy tắc')).toBe('Giống của danh từ');
-        expect(chuMucLuc('Một tiêu đề rất dài để thử xem mục lục có cắt bớt hay không')).toHaveLength(42);
+        // Dài quá thì cắt ở khoảng trắng, không giữa từ; bỏ phần sau gạch dài và dấu hai chấm cuối
+        expect(chuMucLuc('Một tiêu đề rất dài để thử xem mục lục có cắt bớt hay không')).toBe('Một tiêu đề rất dài để thử xem mục lục có…');
+        expect(chuMucLuc('After ein / kein / mein — nominative and accusative')).toBe('After ein / kein / mein');
+        expect(chuMucLuc('Colours as nouns:')).toBe('Colours as nouns');
         expect(maPhan('Bảng mạo từ', 5)).toBe('p-bang-mao-tu-5');
         expect(tachTenBai('Genus: der, die, das  ·  Giống: der, die, das')).toEqual({ duc: 'Genus: der, die, das', viet: 'Giống: der, die, das' });
         expect(tachTenBai('Nền tảng')).toEqual({ duc: 'Nền tảng', viet: null });

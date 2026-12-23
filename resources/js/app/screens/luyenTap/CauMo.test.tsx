@@ -65,7 +65,8 @@ describe('câu khoá học', () => {
         const loiThoai = document.querySelector('details[data-loi-thoai]') as HTMLDetailsElement;
         expect(loiThoai.open).toBe(false);
         expect(loiThoai.textContent).toContain('Chưa có âm thanh cho bài nghe này.');
-        expect(loiThoai.querySelector('td')?.textContent).toBe('Frau');
+        expect(loiThoai.querySelector('tbody th')?.textContent).toBe('Frau');
+        expect(loiThoai.querySelector('td')?.textContent).toBe('Maier.');
         expect(screen.getByText('Hören Sie. — Listen.')).toBeTruthy();
         expect(screen.getByText('Situation:').tagName).toBe('STRONG');
 

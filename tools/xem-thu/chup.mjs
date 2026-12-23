@@ -43,6 +43,16 @@ const CANH = [
         { ten: `l${i}-${co}`, co, toi, ai: true, d: '/khoa-hoc', caTrang: true },
         { ten: `m${i}-${co}`, co, toi, ai: true, d: '/khoa-hoc/K13', caTrang: true },
     ]),
+    // g = bài ngữ pháp (cần lay_that.py), u = bước Ngữ pháp của trình học, v = trang cả bài
+    ...[['hep'], ['dien-thoai'], ['may-tinh-bang'], ['may-tinh'], ['dien-thoai', true], ['may-tinh', true]].flatMap(([co, toi], i) => [
+        { ten: `g${i}-${co}`, co, toi, ai: true, d: '/ngu-phap/lw-k09a-grammatik', caTrang: true },
+    ]),
+    ...['k01a', 'k01c', 'k05b', 'k05c', 'k30b', 'k55b'].map((b, i) => ({ ten: `gx${i}-${b}`, co: 'dien-thoai', ai: true, d: `/ngu-phap/lw-${b}-grammatik`, caTrang: true })),
+    { ten: 'u0-hoc', co: 'dien-thoai', ai: true, d: '/khoa-hoc/K05/S02/hoc?b=4', caTrang: true },
+    { ten: 'u1-hoc', co: 'may-tinh', ai: true, d: '/khoa-hoc/K05/S02/hoc?b=4', caTrang: true },
+    ...[1, 2, 3, 5].map((b) => ({ ten: `uu-buoc-${b}`, co: 'dien-thoai', ai: true, d: `/khoa-hoc/K05/S02/hoc?b=${b}` })),
+    { ten: 'v0-ca-bai', co: 'dien-thoai', ai: true, d: '/khoa-hoc/K01/S01', caTrang: true },
+    { ten: 'v1-ca-bai', co: 'may-tinh', ai: true, d: '/khoa-hoc/K01/S01', caTrang: true },
     { ten: 'l6-phieu', co: 'dien-thoai', ai: true, d: '/khoa-hoc', buoc: async (p) => { await p.getByRole('button', { name: 'Đổi chặng đang xem' }).click(); await p.waitForTimeout(500); } },
     { ten: 'l7-xem-a2', co: 'dien-thoai', ai: true, d: '/khoa-hoc?cap=A2' },
     { ten: 'l8-nguoi-moi', co: 'dien-thoai', ai: true, bt: 'nguoi-moi', d: '/khoa-hoc', caTrang: true },

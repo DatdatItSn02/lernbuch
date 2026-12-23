@@ -128,15 +128,17 @@ const duong = () => screen.getByTestId("duong-dan").textContent;
 const h1 = () => screen.findByRole("heading", { level: 1 });
 
 describe("Trình học: khung", () => {
-    it("không có ?b: vào bước chưa xong đầu tiên; thanh trên, dòng ngữ cảnh, xem cả bài", async () => {
+    it("không có ?b: vào bước chưa xong đầu tiên; thanh trên (mã bài, số bước chỉ còn trong tên đọc), nút xem cả bài", async () => {
         mo(phan({}, ["K01.S01.B00", "K01.S01.B01"]));
         renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc");
         expect((await h1()).textContent).toBe("Hội thoại");
-        expect(screen.getByRole("img", { name: "Bước 3 trên 6" })).toBeTruthy();
-        expect(screen.getByText("K01A · Bước 3 · Hội thoại")).toBeTruthy();
+        expect(screen.getByRole("img", { name: "K01A. Bước 3 trên 6" })).toBeTruthy();
+        expect(screen.getByText("3/6")).toBeTruthy();
+        // Giao diện L đợt 27: không còn dòng nhỏ "K01A · Bước 3 · Hội thoại" lặp lại tiêu đề và thanh bước
+        expect(screen.queryByText(/K01A/)).toBeNull();
         expect(
             screen
-                .getByRole("link", { name: "Xem cả bài" })
+                .getByRole("link", { name: "Xem cả bài trên một trang" })
                 .getAttribute("href"),
         ).toBe("/khoa-hoc/K01/S01");
         expect(
@@ -150,10 +152,10 @@ describe("Trình học: khung", () => {
         ).toBeNull();
     });
 
-    it('chưa xong khối nào: bước 1; bài tập có "· 1 trên 2"', async () => {
+    it("chưa xong khối nào: bước 1, tiêu đề theo tiếng giao diện, không có dòng dịch tên", async () => {
         mo(phan());
         renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc");
-        expect((await h1()).textContent).toContain("Lernziele");
+        expect((await h1()).textContent).toBe("Mục tiêu");
         expect(screen.queryByRole("button", { name: "Bước trước" })).toBeNull();
     });
 
@@ -171,7 +173,7 @@ describe("Trình học: khung", () => {
             goi.filter((g) => g.method === "PUT").map((g) => g.body),
         ).toEqual([{ done: true, block: "B00" }]);
         await waitFor(() => expect(document.activeElement?.tagName).toBe("H1"));
-        expect(screen.getByRole("img", { name: "Bước 2 trên 6" })).toBeTruthy();
+        expect(screen.getByRole("img", { name: "K01A. Bước 2 trên 6" })).toBeTruthy();
 
         fireEvent.click(screen.getByRole("button", { name: "Bước trước" }));
         await waitFor(() => expect(duong()).toBe("/khoa-hoc/K01/S01/hoc?b=1"));
@@ -199,7 +201,7 @@ describe("Trình học: khung", () => {
     it("?b sai thì về bước mặc định; 404 và 403", async () => {
         mo(phan());
         const { unmount } = renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=99");
-        expect((await h1()).textContent).toContain("Lernziele");
+        expect((await h1()).textContent).toBe("Mục tiêu");
         unmount();
 
         giaApi({
@@ -238,8 +240,7 @@ describe("Trình học: khung", () => {
     it("phần chỉ có intro: bước mở đầu; phần rỗng: thẳng màn Xong bài", async () => {
         mo(phan({ intro: "Willkommen im **Kurs**.", blocks: [] }));
         const { unmount } = renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc");
-        expect((await h1()).textContent).toContain("Guten Tag!");
-        expect(screen.getByText("K01A · Mở đầu")).toBeTruthy();
+        expect((await h1()).textContent).toBe("Guten Tag!");
         expect(screen.getByText("Kurs").tagName).toBe("STRONG");
         expect(screen.getByRole("button", { name: "Xong bài" })).toBeTruthy();
         unmount();
@@ -290,7 +291,7 @@ describe("Trình học: từ vựng", () => {
         p.data.blocks[1] = { ...p.data.blocks[1], body: "Nur **Text**." };
         mo(p);
         renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=2");
-        expect((await h1()).textContent).toBe("Wortschatz");
+        expect((await h1()).textContent).toBe("Từ vựng");
         expect(screen.getByText("Text").tagName).toBe("STRONG");
     });
 });
@@ -313,7 +314,7 @@ describe("Trình học: hội thoại", () => {
                 screen.getByRole("button", { name: "Nghe từ câu 2" }),
             ),
         );
-        expect(synth.spoken.map((u) => u.text)).toEqual(["Guten Tag."]);
+        await waitFor(() => expect(synth.spoken.map((u) => u.text)).toEqual(["Guten Tag."]));
         expect(luot[1].getAttribute("aria-current")).toBe("true");
         expect(screen.getByText("Good day.")).toBeTruthy();
         await act(async () => synth.finish());
@@ -335,7 +336,13 @@ describe("Trình học: ngữ pháp", () => {
         await h1();
         expect(screen.getByText("Trang 1 trên 3")).toBeTruthy();
         expect(screen.getByText(/Erste Seite/)).toBeTruthy();
+        // Trang đầu còn phần dẫn: tiêu đề chung, điểm 1 là tiêu đề nhỏ trong bài
+        expect((await h1()).textContent).toBe("Ngữ pháp");
+        expect(screen.getByRole("heading", { level: 2, name: "Sie" })).toBeTruthy();
         fireEvent.click(screen.getByRole("button", { name: "Trang kế" }));
+        // Giao diện L đợt 27: trang bắt đầu bằng một điểm thì tên điểm là tiêu đề của màn, thân bài không lặp lại
+        expect(screen.getByRole("heading", { level: 1, name: "du" })).toBeTruthy();
+        expect(screen.queryByRole("heading", { level: 2 })).toBeNull();
         expect(screen.getByText(/Zweite Seite/)).toBeTruthy();
         expect(screen.queryByText(/Erste Seite/)).toBeNull();
         fireEvent.click(screen.getByRole("button", { name: "Trang trước" }));
@@ -354,10 +361,8 @@ describe("Trình học: bài tập", () => {
     it("chưa làm: link Làm bài làm ngay trong trình học (lam=1), bộ 73 câu có link câu 61–73, Bỏ qua sang bước kế không PUT", async () => {
         const goi = mo(phan());
         renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=5");
-        await h1();
-        expect(
-            screen.getByText("K01A · Bước 5 · Bài tập · 1 trên 2"),
-        ).toBeTruthy();
+        // Hai bộ liền nhau: số thứ tự nằm trong tiêu đề
+        expect((await h1()).textContent).toBe("Bài tập 1/2");
         expect(screen.getByText("73 câu · Chưa làm")).toBeTruthy();
         // Lộ trình học đợt 5: Làm bài không rời trình học
         expect(
@@ -766,7 +771,7 @@ describe("Trình học: bài tập ngay trong trình học (đợt 5)", () => {
 
         mo(phan());
         renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=1&lam=1");
-        expect((await h1()).textContent).toContain("Lernziele");
+        expect((await h1()).textContent).toBe("Mục tiêu");
         expect(screen.getByRole("button", { name: "Tiếp: Từ vựng" })).toBeTruthy();
     });
 

@@ -1146,6 +1146,17 @@ export const en: TuDien = {
         nhacLai: 'Recap',
         luuY: 'Note',
         khongCoBai: 'This lesson does not exist.',
+        // Giao diện L đợt 27d: bài ngữ pháp có màu
+        chuY: 'Watch out',
+        nho: 'Remember',
+        tomTat: 'In short',
+        thuatNgu: 'Terms',
+        chuGiai: 'Colour key',
+        ngheCau: 'Listen: {cau}',
+        mau: { verb: 'verb', nho: 'key part' },
+        baiMa: 'Lesson {ma}',
+        luyenNCau: 'Practise this lesson · {n} question||Practise this lesson · {n} questions',
+        bangCuon: 'Table, scroll sideways to see more',
     },
     deLuyen: {
         tieuDe: 'Practice tests',
@@ -2338,6 +2349,10 @@ export const en: TuDien = {
         seVaoHangOn: 'Choose Got it or Not yet to add this word to your review queue.',
         daVaoHangOn: '{k} words were added to your review queue. They show up in today\'s review when due.',
         onTheHomNay: 'Review today\'s cards',
+        // Giao diện L đợt 27
+        xemCaBaiTrang: 'See the whole lesson on one page',
+        tenThanh: '{ma}. {buoc}',
+        tenDem: '{ten} {i}/{m}',
     },
     // Lộ trình học đợt 4: bài kiểm tra xếp trình độ
     xepTrinhDo: {

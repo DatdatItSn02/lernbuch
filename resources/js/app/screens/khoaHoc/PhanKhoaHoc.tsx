@@ -5,8 +5,8 @@ import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { VanBanMd } from '../../components/VanBanMd';
 import { PenTick } from '../../components/Vo';
-import { CAU_MOT_LUOT, danhDauKhoi, duongLamBo, maCuoi, type KetQuaBo, type KhoiKhoaHoc, type PhanChiTiet } from '../../lib/khoaHoc';
-import { trangThaiTuKiem } from '../../lib/hocBai';
+import { CAU_MOT_LUOT, danhDauKhoi, duongLamBo, maCuoi, soChuong, type KetQuaBo, type KhoiKhoaHoc, type PhanChiTiet } from '../../lib/khoaHoc';
+import { tenKhoi, trangThaiTuKiem } from '../../lib/hocBai';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
 import { so, t } from '../../i18n';
@@ -40,6 +40,7 @@ function TaiPhan({ chuong, phan }: { chuong: string; phan: string }) {
     }
 
     const xong = new Set(xongMoi ?? duLieu.meta.done);
+    const baiChu = /^K\d\d([A-Z])$/.exec(p.lesson_code ?? '')?.[1];
     const day = `/khoa-hoc/${chuong}/${phan}`;
     const sau = p.next ? `/khoa-hoc/${chuong}/${p.next.section}` : `/khoa-hoc/${chuong}`;
 
@@ -65,11 +66,16 @@ function TaiPhan({ chuong, phan }: { chuong: string; phan: string }) {
                     <ChevronLeft size={18} aria-hidden="true" />
                     {t('khoaHoc.veChuong', { ma: chuong })}
                 </Link>
-                <h1 className="text-headline font-bold break-words">
-                    {p.lesson_code ? `${p.lesson_code} · ` : ''}
-                    <span lang="de">{p.title_de}</span>
+                <h1 lang="de" className="mt-1 text-headline leading-tight font-bold break-words">
+                    {p.title_de}
                 </h1>
-                <p className="mt-1 text-ink-2">{[p.title_en, t(`khoaHoc.loaiPhan.${p.kind}`)].filter(Boolean).join(' · ')}</p>
+                <ul className="mt-2.5 flex flex-wrap gap-1.5 text-label font-semibold">
+                    {[t('khoaHoc.chuongSo', { n: so(soChuong(chuong)) }), baiChu ? t('nguPhap.baiMa', { ma: baiChu }) : t(`khoaHoc.loaiPhan.${p.kind}`)].map((x) => (
+                        <li key={x} className="rounded-[6px] bg-sunken px-2 py-1">
+                            {x}
+                        </li>
+                    ))}
+                </ul>
                 {p.intro && <VanBanMd chu={p.intro} lang="de" className="mt-4" />}
                 {p.blocks.length > 0 && (
                     <NutLink chinh to={`${day}/hoc`} className="mt-4">
@@ -141,12 +147,12 @@ function Khoi({
     // Lộ trình học đợt 3: bài tự kiểm chưa đạt thì không đánh dấu tay, hiện điểm cần đạt
     const tt = trangThaiTuKiem(kq);
     const id = `khoi-${k.code.replaceAll('.', '-')}`;
+    const ten = tenKhoi(k);
     return (
         <section aria-labelledby={id} className={`border-t border-line ${LE} py-5`}>
             <div className="flex flex-wrap items-start justify-between gap-3">
-                <h2 id={id} className="min-w-0 text-title font-bold break-words">
-                    <span lang="de">{k.title_de}</span>
-                    {k.title_en && <span className="block text-label font-normal text-ink-2">{k.title_en}</span>}
+                <h2 id={id} lang={ten.duc ? 'de' : undefined} className="min-w-0 pt-2 text-title font-bold break-words">
+                    {ten.chu}
                 </h2>
                 {!xong && kq && (tt === 'chua-lam' || tt === 'chua-dat') ? (
                     <span className="text-label font-semibold">
@@ -181,6 +187,8 @@ function Khoi({
                         <summary className="min-h-11 cursor-pointer py-2 font-semibold">{t('khoaHoc.loiThoai')}</summary>
                         <VanBanMd chu={k.body} lang="de" className="mt-2" />
                     </details>
+                ) : k.kind === 'grammar' ? (
+                    <VanBanMd chu={k.body} nguPhap className="mt-4" />
                 ) : (
                     <VanBanMd chu={k.body} lang="de" className="mt-3" />
                 ))}

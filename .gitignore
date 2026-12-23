@@ -52,3 +52,6 @@ graphify-out/
 /public/audio/nghe/
 /public/anh-ngay/
 /public/anh-tu/
+
+# Nội dung thật của khoá học cho trang xem thử (tools/xem-thu/lay_that.py)
+/tools/xem-thu/that/

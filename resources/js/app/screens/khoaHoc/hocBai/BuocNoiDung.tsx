@@ -48,14 +48,6 @@ export function BuocNoiDung({
                     </NutLink>
                 </div>
             )}
-            {trang && trang.ds.length > 1 && (
-                <p className="text-label font-semibold text-ink-2">
-                    {t("hocBai.trang", {
-                        x: so(trang.i + 1),
-                        n: so(trang.ds.length),
-                    })}
-                </p>
-            )}
             {body &&
                 (khoi.hidden ? (
                     <details>
@@ -64,14 +56,14 @@ export function BuocNoiDung({
                         </summary>
                         <VanBanMd chu={body} lang="de" className="mt-2" />
                     </details>
+                ) : khoi.kind === "grammar" ? (
+                    // Tên điểm ngữ pháp đã là tiêu đề của màn (HocBai)
+                    <VanBanMd chu={body} nguPhap boDiem cap={2} />
                 ) : (
                     <VanBanMd chu={body} lang="de" />
                 ))}
             {khoi.set && (
                 <div className="rounded-lg border border-line bg-sheet p-4">
-                    <p lang="de" className="font-bold">
-                        {khoi.title_de}
-                    </p>
                     {!kq || kq.answered === 0 ? (
                         <p className="text-ink-2">
                             {t("hocBai.soCau", { n: so(khoi.set.items) })} ·{" "}

@@ -1144,6 +1144,17 @@ export const vi = {
         nhacLai: 'Nhắc lại',
         luuY: 'Lưu ý',
         khongCoBai: 'Không có bài này.',
+        // Giao diện L đợt 27d: bài ngữ pháp có màu
+        chuY: 'Chú ý',
+        nho: 'Nhớ',
+        tomTat: 'Tóm tắt',
+        thuatNgu: 'Thuật ngữ',
+        chuGiai: 'Chú giải màu',
+        ngheCau: 'Nghe: {cau}',
+        mau: { verb: 'động từ', nho: 'chỗ cần nhớ' },
+        baiMa: 'Bài {ma}',
+        luyenNCau: 'Luyện bài này · {n} câu',
+        bangCuon: 'Bảng, cuộn ngang để xem thêm',
     },
     deLuyen: {
         tieuDe: 'Đề luyện',
@@ -2337,6 +2348,10 @@ export const vi = {
         seVaoHangOn: 'Chọn Nhớ rồi hay Chưa nhớ để đưa từ này vào hàng ôn.',
         daVaoHangOn: '{k} từ đã vào hàng ôn. Tới hạn, chúng hiện ở Ôn hôm nay.',
         onTheHomNay: 'Ôn thẻ hôm nay',
+        // Giao diện L đợt 27
+        xemCaBaiTrang: 'Xem cả bài trên một trang',
+        tenThanh: '{ma}. {buoc}',
+        tenDem: '{ten} {i}/{m}',
     },
     // Lộ trình học đợt 4: bài kiểm tra xếp trình độ
     xepTrinhDo: {

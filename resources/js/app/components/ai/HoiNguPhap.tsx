@@ -1,26 +1,40 @@
-import { useId, useState } from 'react';
+import { MessageCircleQuestion } from 'lucide-react';
+import { useId, useState, type ReactNode } from 'react';
 import { ConLuotAi, DoanAi, DsViDu, MucAiKq, NUT_AI, TrangThaiHoi, useHoiAi } from './KetQuaAi';
 import { CongAi } from './CongAi';
 import { OHoiAi } from './OHoiAi';
 import { t } from '../../i18n';
 import { giaiThichNguPhap, GIOI_HAN, hoiNguPhap, type KetQuaAi, type KetQuaDoan, type KetQuaHoi } from '../../lib/ai';
 
-/** Nút "Hỏi AI về phần này" sau mỗi tiêu đề của bài ngữ pháp; mở ra: giải thích phần này, hoặc hỏi câu của mình. */
-export function HoiNguPhap({ slug, phan, ten }: { slug: string; phan: number; ten: string }) {
+/**
+ * Nút "Hỏi AI về phần này" của bài ngữ pháp; mở ra: giải thích phần này, hoặc hỏi câu của mình. tieuDe (giao diện L đợt 27): nút là một ô hình ở
+ * cuối hàng tiêu đề thay cho một dòng chữ lặp lại dưới mọi tiêu đề; bài không chia phần thì vẫn là dòng chữ.
+ */
+export function HoiNguPhap({ slug, phan, ten, tieuDe }: { slug: string; phan: number; ten: string; tieuDe?: ReactNode }) {
     const [mo, setMo] = useState(false);
     const id = useId();
+    const thuoc = { type: 'button', 'aria-expanded': mo, 'aria-controls': id, onClick: () => setMo(!mo) } as const;
     return (
-        <div className="mt-2">
-            <button
-                type="button"
-                aria-expanded={mo}
-                aria-controls={id}
-                onClick={() => setMo(!mo)}
-                className="inline-flex min-h-11 items-center text-label font-semibold underline underline-offset-2"
-            >
-                {t('ai.nguPhap.nut')}
-                {ten && <span className="sr-only">{`: ${ten}`}</span>}
-            </button>
+        <div className={tieuDe ? '' : 'mt-2'}>
+            {tieuDe ? (
+                <div className="flex items-start justify-between gap-2">
+                    {tieuDe}
+                    <button
+                        {...thuoc}
+                        aria-label={`${t('ai.nguPhap.nut')}: ${ten}`}
+                        title={t('ai.nguPhap.nut')}
+                        className={`-my-1 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-md text-label font-semibold text-ink-2 hover:bg-sunken hover:text-ink sm:px-2.5 ${mo ? 'bg-sunken text-ink' : ''}`}
+                    >
+                        <MessageCircleQuestion size={20} aria-hidden="true" />
+                        <span className="hidden sm:inline">{t('ai.tab')}</span>
+                    </button>
+                </div>
+            ) : (
+                <button {...thuoc} className="inline-flex min-h-11 items-center text-label font-semibold underline underline-offset-2">
+                    {t('ai.nguPhap.nut')}
+                    {ten && <span className="sr-only">{`: ${ten}`}</span>}
+                </button>
+            )}
             {mo && (
                 <div id={id} className="mt-2 border-y border-line py-3">
                     <CongAi>

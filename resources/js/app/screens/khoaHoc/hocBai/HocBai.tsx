@@ -1,4 +1,4 @@
-import { ChevronLeft, X } from "lucide-react";
+import { ChevronLeft, LayoutList, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { DangTai, LoiTai } from "../../../components/TaiNoiDung";
@@ -10,6 +10,7 @@ import {
     tachTrang,
     tachTuVung,
     tenBuoc,
+    tenKhoi,
     type BuocHoc,
 } from "../../../lib/hocBai";
 import {
@@ -20,12 +21,15 @@ import {
     type PhanChiTiet,
 } from "../../../lib/khoaHoc";
 import { useApi } from "../../../lib/useApi";
+import { tachDiem, tiengCua } from "../../../lib/soanMd";
 import { useTitle } from "../../../lib/useTitle";
 import { so, t } from "../../../i18n";
 import { LOP_NUT_CHINH, LOP_NUT_PHU, NutLink } from "../../luyenTap/chung";
 import { KhongThay } from "../../KhongThay";
 import { MA_CHUONG } from "../ChuongKhoaHoc";
 import { NUT_TREN_CANH } from "../../../components/CanhBai";
+import { ChuMd } from "../../../components/nguPhap/ChuMau";
+import { OSo } from "../../../components/nguPhap/TieuDeSo";
 import { ThanhDoan } from "../../../components/ThanhDoan";
 import { BuocBaiTap, type KetQuaNhung } from "./BuocBaiTap";
 import { BuocHoiThoai } from "./BuocHoiThoai";
@@ -154,24 +158,6 @@ function TrinhHoc({
     };
 
     const ma = p.lesson_code ?? phan;
-    const ngucanh = !b
-        ? null
-        : b.loai === "mo-dau"
-          ? `${ma} · ${t("hocBai.moDau")}`
-          : [
-                ma,
-                t("hocBai.buoc", { x: so(b.nhom) }),
-                tenBuoc(b.kind),
-                ...(b.trongNhom[1] > 1
-                    ? [
-                          t("hocBai.trongNhom", {
-                              i: so(b.trongNhom[0]),
-                              m: so(b.trongNhom[1]),
-                          }),
-                      ]
-                    : []),
-            ].join(" · ");
-
     const khoi = b?.khoi;
     const kq = khoi ? sets?.[khoi.code] : undefined;
     // Lộ trình học đợt 5: ?lam=1 ở bước có bộ bài tập thì làm bài ngay trong trình học
@@ -190,24 +176,34 @@ function TrinhHoc({
             : null;
     const nhieuTrang = trangNP !== null && trangNP.length > 1;
     const conTrang = nhieuTrang && trang < trangNP.length - 1;
+    // Giao diện L đợt 27: trang ngữ pháp lấy tên của điểm ngữ pháp ("1 Sie or du?") làm tiêu đề, thân bài không lặp lại tên đó
+    const diem = trangNP ? tachDiem(trangNP[trang].split("\n", 1)[0]) : null;
+    // Hai bộ bài tập liền nhau: "Bài tập 1/2"
+    const coDem = (ten: string) =>
+        b && b.trongNhom[1] > 1
+            ? t("hocBai.tenDem", { ten, i: so(b.trongNhom[0]), m: so(b.trongNhom[1]) })
+            : ten;
 
     let tieuDe;
     if (!b) tieuDe = t("hocBai.xongBai");
     else if (tuVung) tieuDe = t("hocBai.tuVung");
     else if (hoiThoai) tieuDe = t("hocBai.hoiThoai");
-    else {
-        const ten = khoi ?? p;
+    else if (diem)
         tieuDe = (
-            <>
-                <span lang="de">{ten.title_de}</span>
-                {ten.title_en && (
-                    <span className="mt-0.5 block text-label font-normal text-ink-2">
-                        {ten.title_en}
-                    </span>
-                )}
-            </>
+            <span className="flex items-start gap-3">
+                <OSo
+                    so={diem.so}
+                    className="size-9.5 rounded-[10px] bg-tim text-title text-on-tim"
+                />
+                <span lang={tiengCua(diem.ten)} className="min-w-0 pt-0.5">
+                    <ChuMd chu={diem.ten} />
+                </span>
+            </span>
         );
-    }
+    else if (khoi) {
+        const ten = tenKhoi(khoi);
+        tieuDe = <span lang={ten.duc ? "de" : undefined}>{coDem(ten.chu)}</span>;
+    } else tieuDe = <span lang="de">{p.title_de}</span>;
 
     const lui = () => {
         if (nhieuTrang && trang > 0) datTrangO({ vi, trang: trang - 1 });
@@ -220,12 +216,16 @@ function TrinhHoc({
         ke === "xong"
             ? t("hocBai.xongBaiNut")
             : t("hocBai.tiep", { ten: tenBuoc(buoc[ke].kind) });
-    const nhanThanh =
-        b && b.nhom > 0
-            ? t("hocBai.buocThu", { x: so(b.nhom), n: so(soNhom) })
-            : b
-              ? t("hocBai.moDau")
-              : t("hocBai.xongBai");
+    // Mã bài và số bước chỉ còn trong tên đọc của thanh: trên màn, thanh đoạn, "3/6" và tiêu đề đã nói đủ
+    const nhanThanh = t("hocBai.tenThanh", {
+        ma,
+        buoc:
+            b && b.nhom > 0
+                ? t("hocBai.buocThu", { x: so(b.nhom), n: so(soNhom) })
+                : b
+                  ? t("hocBai.moDau")
+                  : t("hocBai.xongBai"),
+    });
 
     return (
         <div className="flex min-h-dvh flex-col bg-paper">
@@ -258,18 +258,15 @@ function TrinhHoc({
                             {so(b ? b.nhom : soNhom)}/{so(soNhom)}
                         </span>
                     )}
+                    <Link
+                        to={day}
+                        aria-label={t("hocBai.xemCaBaiTrang")}
+                        title={t("hocBai.xemCaBaiTrang")}
+                        className="-mr-2 inline-flex size-11 shrink-0 items-center justify-center rounded-md text-ink-2 hover:bg-sunken hover:text-ink"
+                    >
+                        <LayoutList size={21} aria-hidden="true" />
+                    </Link>
                 </div>
-                {ngucanh && (
-                    <div className="mt-1 flex flex-wrap items-center justify-between gap-x-3">
-                        <p className="text-label text-ink-2">{ngucanh}</p>
-                        <Link
-                            to={day}
-                            className="inline-flex min-h-11 items-center text-label font-semibold text-ink-2 underline underline-offset-2 hover:text-ink"
-                        >
-                            {t("hocBai.xemCaBai")}
-                        </Link>
-                    </div>
-                )}
             </header>
             )}
 
@@ -313,23 +310,26 @@ function TrinhHoc({
                                     {so(b.nhom)}/{so(soNhom)}
                                 </span>
                             )}
-                        </>
-                    }
-                    phu={
-                        <div className="flex flex-wrap items-center justify-between gap-x-3">
-                            <p className="text-label text-on-box/80">{ngucanh}</p>
-                            <Link to={day} className="inline-flex min-h-11 items-center text-label font-semibold underline underline-offset-2">
-                                {t("hocBai.xemCaBai")}
+                            <Link to={day} aria-label={t("hocBai.xemCaBaiTrang")} title={t("hocBai.xemCaBaiTrang")} className={NUT_TREN_CANH}>
+                                <LayoutList size={21} aria-hidden="true" />
                             </Link>
-                        </div>
+                        </>
                     }
                 />
             ) : (
-            <main className={`${KHUNG} flex-1 pt-3 pb-8`}>
+            <main className={`${KHUNG} flex-1 pt-5 pb-8`}>
+                {nhieuTrang && (
+                    <p className="mb-2 text-label font-semibold text-ink-2 tabular-nums">
+                        {t("hocBai.trang", {
+                            x: so(trang + 1),
+                            n: so(trangNP.length),
+                        })}
+                    </p>
+                )}
                 <h1
                     ref={h1}
                     tabIndex={-1}
-                    className="text-headline font-bold break-words outline-none"
+                    className="text-headline leading-tight font-bold break-words outline-none"
                 >
                     {tieuDe}
                 </h1>
@@ -390,9 +390,9 @@ function TrinhHoc({
                                             ? t("hocBai.trangTruoc")
                                             : t("hocBai.buocTruoc")
                                     }
-                                    className={`${LOP_NUT_PHU} w-11 shrink-0 px-0`}
+                                    className="grid size-12 shrink-0 place-items-center rounded-md border border-line-strong text-ink transition-colors duration-200 hover:bg-sunken disabled:opacity-60"
                                 >
-                                    <ChevronLeft size={20} aria-hidden="true" />
+                                    <ChevronLeft size={24} aria-hidden="true" />
                                 </button>
                             )}
                             {khoi?.set && !xong.has(khoi.code) ? (
@@ -401,14 +401,14 @@ function TrinhHoc({
                                         type="button"
                                         disabled={dangGui}
                                         onClick={() => sang(ke)}
-                                        className={`${LOP_NUT_PHU} shrink-0`}
+                                        className={`${LOP_NUT_PHU} min-h-12 shrink-0`}
                                     >
                                         {t("hocBai.boQua")}
                                     </button>
                                     <NutLink
                                         chinh
                                         to={toiLam}
-                                        className="flex-1"
+                                        className="min-h-12 flex-1"
                                     >
                                         {/* Lộ trình học đợt 3: bài tự kiểm đã làm mà chưa đạt thì nút chính là Làm lại */}
                                         {kq && kq.need !== undefined && kq.answered > 0
@@ -428,7 +428,7 @@ function TrinhHoc({
                                     {khoi?.set && (
                                         <NutLink
                                             to={toiLam}
-                                            className="shrink-0"
+                                            className="min-h-12 shrink-0"
                                         >
                                             {t("hocBai.lamLai")}
                                         </NutLink>
@@ -445,7 +445,7 @@ function TrinhHoc({
                                                       })
                                                 : () => void tiep()
                                         }
-                                        className={`${LOP_NUT_CHINH} min-w-0 flex-1`}
+                                        className={`${LOP_NUT_CHINH} min-h-12 min-w-0 flex-1`}
                                     >
                                         {conTrang ? t("hocBai.trangKe") : tenKe}
                                     </button>

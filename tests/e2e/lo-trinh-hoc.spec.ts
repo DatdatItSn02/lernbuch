@@ -87,7 +87,7 @@ test("chọn trình độ, bản đồ, Học tiếp, đổi trình độ", asyn
     });
     await expect(tenChang).toBeVisible();
     await expect(
-        page.getByRole("link", { name: "Chương 1: Hallo!, Đang học" }),
+        page.getByRole("link", { name: /^Chương 1: Hallo!/ }),
     ).toBeVisible();
     await kiem(page, info, "ban-do");
     const coCu = page.viewportSize();

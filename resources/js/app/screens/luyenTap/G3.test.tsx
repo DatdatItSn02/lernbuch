@@ -173,8 +173,10 @@ describe('Ngữ pháp G3', () => {
 
         const h1 = await screen.findByRole('heading', { level: 1 });
         expect(h1.textContent).toBe('Finalsätze');
-        expect(h1.querySelector('[lang="de"]')).toBeTruthy();
-        expect(screen.getByText('Câu chỉ mục đích · B2 · 6. Từ nối và mệnh đề')).toBeTruthy();
+        expect(h1.getAttribute('lang')).toBe('de');
+        expect(screen.getByText('Câu chỉ mục đích')).toBeTruthy();
+        expect(screen.getByText('B2').tagName).toBe('LI');
+        expect(screen.getByText('6. Từ nối và mệnh đề').tagName).toBe('LI');
         expect(screen.getByText('Bài này chưa có bài luyện. Đang soạn.')).toBeTruthy();
         const tuVung = screen.getByRole('region', {
             name: 'Từ vựng liên quan',

@@ -167,6 +167,9 @@ API['/api/v1/khoa-hoc/K13'] = chuongMot('K13', {
     grammar: ['Perfekt mit haben und sein', 'Partizip II', 'Wechselpräpositionen', 'Verben mit Dativ', 'Possessivartikel im Dativ', 'weil und denn', 'Reflexive Verben', 'Komparativ'],
 }, []);
 
+// Bài thật của khoá học, có khi đã chạy tools/xem-thu/lay_that.py (đợt 27d)
+Object.values(import.meta.glob('./that/*.json', { eager: true, import: 'default' })).forEach((x) => Object.assign(API, x));
+
 type Obj = Record<string, unknown>;
 const thay = (duong: string, doi: Obj) => ({ [duong]: { data: { ...(API[duong] as { data: Obj }).data, ...doi } } });
 

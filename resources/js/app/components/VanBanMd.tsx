@@ -1,98 +1,84 @@
-import { type KhoiMd, manhMd, tachMd } from '../lib/md';
+import { BangMd, DayChu } from './nguPhap/BangMd';
+import { ChuMd } from './nguPhap/ChuMau';
+import { CacViDu } from './nguPhap/DongViDu';
+import { HopGhiChu } from './nguPhap/HopGhiChu';
+import { OSo, TieuDeSo } from './nguPhap/TieuDeSo';
+import { ThuatNguMd } from './nguPhap/ThuatNguMd';
+import { soanMd, tiengCua, type KhoiVe } from '../lib/soanMd';
 
-/** Chữ một dòng: đậm, nghiêng, đậm nghiêng (không dùng HTML). */
-export function ChuMd({ chu }: { chu: string }) {
-    return (
-        <>
-            {manhMd(chu).map((m, i) =>
-                m.dam && m.nghieng ? (
-                    <strong key={i}>
-                        <em>{m.chu}</em>
-                    </strong>
-                ) : m.dam ? (
-                    <strong key={i}>{m.chu}</strong>
-                ) : m.nghieng ? (
-                    <em key={i}>{m.chu}</em>
-                ) : (
-                    <span key={i}>{m.chu}</span>
-                ),
-            )}
-        </>
-    );
-}
+export { ChuMd };
 
-const O = 'border border-line px-3 py-1.5 align-top';
+type Kieu = { nguPhap: boolean; cap: 2 | 3 };
 
-function Khoi({ k }: { k: KhoiMd }) {
+function Khoi({ k, nguPhap, cap }: Kieu & { k: KhoiVe }) {
+    const but = nguPhap ? 'cau' : undefined;
     switch (k.kieu) {
+        case 'diem':
+            return (
+                <TieuDeSo so={k.so} cap={cap} lang={tiengCua(k.ten)} className="mt-8 first:mt-0">
+                    <ChuMd chu={k.ten} />
+                </TieuDeSo>
+            );
         case 'doan':
             return (
                 <p className="mt-3 break-words first:mt-0">
                     {k.dong.map((d, i) => (
-                        <span key={i} className="block">
-                            <ChuMd chu={d} />
+                        <span key={i} lang={nguPhap ? tiengCua(d) : undefined} className="block not-first:mt-1.5">
+                            <ChuMd chu={d} but={but} />
                         </span>
                     ))}
                 </p>
             );
+        case 'vi-du':
+            return <CacViDu cau={k.cau} />;
         case 'ds': {
             const Ds = k.so ? 'ol' : 'ul';
             return (
-                <Ds className={`mt-3 space-y-1 pl-5 first:mt-0 ${k.so ? 'list-decimal' : 'list-disc'}`}>
+                <Ds className={`mt-3.5 first:mt-0 ${k.so ? 'space-y-2.5' : 'space-y-2'}`}>
                     {k.muc.map((m, i) => (
-                        <li key={i} className="break-words">
-                            <ChuMd chu={m} />
+                        <li key={i} lang={nguPhap ? tiengCua(m.chu) : undefined} className={k.so ? 'flex gap-2.5' : 'relative pl-4.5 before:absolute before:top-[0.62em] before:left-0.5 before:size-[7px] before:rounded-[2px] before:bg-nhan-strong'}>
+                            {k.so && <OSo so={i + 1} className="mt-px size-6 rounded-[7px] bg-nhan text-label text-on-nhan" />}
+                            <div className="min-w-0 flex-1 break-words">
+                                {m.cau ? <CacViDu cau={m.cau} /> : m.phu ? <strong className="font-semibold"><ChuMd chu={m.chu} /></strong> : <ChuMd chu={m.chu} but={but} />}
+                                {m.phu && (
+                                    <span lang="en" className="block text-label text-ink-2">
+                                        {m.phu}
+                                    </span>
+                                )}
+                            </div>
                         </li>
                     ))}
                 </Ds>
             );
         }
         case 'bang':
+            return <BangMd b={k.bang} mau={nguPhap} />;
+        case 'day-chu':
+            return <DayChu cac={k.cac} />;
+        case 'thuat-ngu':
+            return <ThuatNguMd cac={k.cac} />;
+        case 'ghi-chu':
             return (
-                <div className="mt-3 overflow-x-auto overflow-y-hidden first:mt-0">
-                    <table className="border-collapse text-left">
-                        {k.dau && (
-                            <thead>
-                                <tr>
-                                    {k.dau.map((o, i) => (
-                                        <th key={i} scope="col" className={`${O} bg-sunken font-semibold`}>
-                                            <ChuMd chu={o} />
-                                        </th>
-                                    ))}
-                                </tr>
-                            </thead>
-                        )}
-                        <tbody>
-                            {k.hang.map((h, i) => (
-                                <tr key={i}>
-                                    {h.map((o, j) => (
-                                        <td key={j} className={O}>
-                                            <ChuMd chu={o} />
-                                        </td>
-                                    ))}
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
-            );
-        case 'trich':
-            return (
-                <blockquote className="mt-3 border-l-[3px] border-line-strong py-0.5 pl-3 first:mt-0">
+                <HopGhiChu loai={k.loai}>
                     {k.con.map((c, i) => (
-                        <Khoi key={i} k={c} />
+                        <Khoi key={i} k={c} nguPhap={nguPhap} cap={cap} />
                     ))}
-                </blockquote>
+                </HopGhiChu>
             );
     }
 }
 
-/** Vẽ markdown nhỏ của nội dung khoá học (lib/md.ts): đoạn, danh sách, bảng cuộn ngang, trích dẫn. */
-export function VanBanMd({ chu, lang, className = '' }: { chu: string; lang?: string; className?: string }) {
+/**
+ * Vẽ markdown nhỏ của nội dung khoá học (lib/md.ts, lib/soanMd.ts): đoạn, danh sách, bảng, ô ghi chú. nguPhap (đợt 27): bài ngữ pháp, có màu theo cột,
+ * bút dạ quang ở chỗ cần nhớ, câu ví dụ thành dòng có nút nghe, điểm có số thành tiêu đề cấp cap. boDiem: tiêu đề của điểm đầu đã hiện ở nơi khác.
+ */
+export function VanBanMd({ chu, lang, className = '', nguPhap = false, cap = 3, boDiem = false }: { chu: string; lang?: string; className?: string; boDiem?: boolean } & Partial<Kieu>) {
+    const khoi = soanMd(chu, nguPhap);
+    const ve = boDiem && khoi[0]?.kieu === 'diem' ? khoi.slice(1) : khoi;
     return (
         <div lang={lang} className={className}>
-            {tachMd(chu).map((k, i) => (
-                <Khoi key={i} k={k} />
+            {ve.map((k, i) => (
+                <Khoi key={i} k={k} nguPhap={nguPhap} cap={cap} />
             ))}
         </div>
     );

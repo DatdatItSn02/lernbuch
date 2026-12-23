@@ -21,15 +21,13 @@ export function BuocBaiTap({
     ve,
     onXong,
     dau,
-    phu,
 }: {
     slug: string;
     items: number;
     ve: string;
     onXong: (kq: KetQuaNhung) => void;
-    /** Đợt 18a: nút đóng, tiến độ (trên dải ảnh) và dòng ngữ cảnh của trình học. */
+    /** Đợt 18a: nút đóng, tiến độ, nút xem cả bài, đặt trên dải ảnh. */
     dau?: ReactNode;
-    phu?: ReactNode;
 }) {
     const n = Math.max(1, Math.min(CAU_MOT_LUOT, items));
     const { duLieu, loi, taiLai } = useApi<{ data: CauBaiTap[] }>(
@@ -55,11 +53,7 @@ export function BuocBaiTap({
             }),
         [slug],
     );
-    const canh = (
-        <CanhBai ten="lt-bai-tap" dau={dau}>
-            {phu}
-        </CanhBai>
-    );
+    const canh = <CanhBai ten="lt-bai-tap" dau={dau} />;
 
     if (!cau) {
         return (
@@ -87,7 +81,7 @@ export function BuocBaiTap({
             ve={ve}
             onXong={guiKq}
             onLamLai={() => {}}
-            nhung={{ onXong, dau, phu }}
+            nhung={{ onXong, dau }}
         />
     );
 }

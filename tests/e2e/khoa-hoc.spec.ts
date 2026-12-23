@@ -54,21 +54,21 @@ test('danh sách, đánh dấu khối, làm bộ thì khối xong, Học tiếp 
     await expect(page.getByRole('region', { name: 'Ngữ pháp' }).getByRole('listitem').first()).toBeVisible();
     await kiem(page, info, 'chuong');
     await page.locator('[data-chuong]').getByRole('link', { name: 'Bắt đầu bài 1' }).first().click();
-    // Lộ trình học đợt 2: Học tiếp vào trình học từng bước; trang cả bài qua link Xem cả bài
+    // Lộ trình học đợt 2: Học tiếp vào trình học từng bước; trang cả bài qua nút Xem cả bài trên một trang
     await expect(page).toHaveURL(/\/hoc$/);
-    await page.getByRole('link', { name: 'Xem cả bài' }).click();
-    const lernziele = page.getByRole('region', { name: /Lernziele/ });
-    await expect(lernziele).toBeVisible();
+    await page.getByRole('link', { name: 'Xem cả bài trên một trang' }).click();
+    const mucTieu = page.getByRole('region', { name: 'Mục tiêu' });
+    await expect(mucTieu).toBeVisible();
     await kiem(page, info, 'phan');
 
-    await lernziele.getByRole('button', { name: 'Đánh dấu xong' }).click();
-    await expect(lernziele.getByRole('button', { name: 'Đã xong' })).toHaveAttribute('aria-pressed', 'true');
+    await mucTieu.getByRole('button', { name: 'Đánh dấu xong' }).click();
+    await expect(mucTieu.getByRole('button', { name: 'Đã xong' })).toHaveAttribute('aria-pressed', 'true');
     await page.reload();
-    await expect(page.getByRole('region', { name: /Lernziele/ }).getByRole('button', { name: 'Đã xong' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Mục tiêu' }).getByRole('button', { name: 'Đã xong' })).toBeVisible();
 
     // Phần Aussprache: một câu trắc nghiệm; nộp lượt thì khối thành đã xong
     await page.goto('/app/khoa-hoc/K01/S03');
-    const khoi = page.getByRole('region', { name: /Übungen/ });
+    const khoi = page.getByRole('region', { name: 'Bài tập' });
     await expect(khoi.getByRole('button', { name: 'Đánh dấu xong' })).toBeVisible();
     await khoi.getByRole('link', { name: 'Làm bài (1 câu)' }).click();
     await page.getByRole('group', { name: 'Các đáp án' }).getByRole('button', { name: /Tag/ }).click();
@@ -76,7 +76,7 @@ test('danh sách, đánh dấu khối, làm bộ thì khối xong, Học tiếp 
     await page.keyboard.press('Enter');
     await nop;
     await page.goto('/app/khoa-hoc/K01/S03');
-    await expect(page.getByRole('region', { name: /Übungen/ }).getByRole('button', { name: 'Đã xong' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Bài tập' }).getByRole('button', { name: 'Đã xong' })).toBeVisible();
 
     // Lộ trình học đợt 5, giao diện L đợt 27: bài học tiếp là khối việc thứ nhất của Hôm nay, ghi bài thứ mấy của chương
     await page.goto('/app/hom-nay');
@@ -87,5 +87,20 @@ test('danh sách, đánh dấu khối, làm bộ thì khối xong, Học tiếp 
     await baiMoi.getByRole('link', { name: 'Vào bài học' }).click();
     await expect(page).toHaveURL(/\/app\/khoa-hoc\/K01\/S\d{2}\/hoc$/);
 
+    expect(loi).toEqual([]);
+});
+
+// Giao diện L đợt 27d: bài ngữ pháp của khoá học (tên bài học làm tiêu đề, bảng và ô ghi chú có màu, việc luyện ở cuối bài), hai nền
+test('bài ngữ pháp của khoá học: tên bài, mục lục có số, bảng cột động từ, ô Mẹo; hai nền đạt WCAG, không tràn', async ({ page }, info) => {
+    const loi = ghiLoi(page);
+    await dangNhap(page, emailHoc(info.project.name, 39));
+    await page.goto('/app/ngu-phap/lw-k01a-grammatik');
+    await expect(page.getByRole('heading', { level: 1, name: 'Guten Tag!' })).toBeVisible();
+    await expect(page.getByText('Bài A', { exact: true })).toBeVisible();
+    const mucLuc = page.getByRole('navigation', { name: 'Mục lục' });
+    await expect(mucLuc.getByRole('link')).toHaveText([/Sie oder du\?/, /Das Verb/, /sein/]);
+    await expect(page.locator('[data-ghi-chu="meo"]')).toContainText('Laut lesen.');
+    await expect(page.getByRole('region', { name: /^Luyện bài này · \d+ câu$/ }).getByRole('link', { name: 'Làm bài tập' })).toBeVisible();
+    await kiem(page, info, 'bai-ngu-phap');
     expect(loi).toEqual([]);
 });

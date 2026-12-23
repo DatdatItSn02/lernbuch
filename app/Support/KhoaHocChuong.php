@@ -215,6 +215,26 @@ final class KhoaHocChuong
         ];
     }
 
+    /**
+     * Bài học có khối ngữ pháp này (giao diện L đợt 27d): trang bài ngữ pháp lấy tên bài học làm tiêu đề thay cho chuỗi mọi điểm ngữ pháp.
+     * Bài ngữ pháp không thuộc chương đang xuất bản nào thì null.
+     *
+     * @return array{chapter: string, section: string, lesson: string|null, title_de: string, title_en: string|null}|null
+     */
+    public static function cuaBaiNguPhap(int $baiId): ?array
+    {
+        $p = self::cacChuong()->join('course_sections', 'course_sections.chapter_id', '=', 'course_chapters.id')
+            ->join('course_blocks', 'course_blocks.section_id', '=', 'course_sections.id')
+            ->where('course_blocks.grammar_lesson_id', $baiId)->whereNull('course_blocks.deleted_at')->whereNull('course_sections.deleted_at')
+            ->first(['course_chapters.code as chapter', 'course_sections.code', 'course_sections.lesson_code', 'course_sections.title_de', 'course_sections.title_en']);
+
+        return $p === null ? null : [
+            'chapter' => (string) $p->chapter, 'section' => self::maCuoi((string) $p->code),
+            'lesson' => $p->lesson_code !== null ? (string) $p->lesson_code : null,
+            'title_de' => (string) $p->title_de, 'title_en' => $p->title_en !== null ? (string) $p->title_en : null,
+        ];
+    }
+
     /** Một phần của chương theo mã cuối (S01); không thấy thì null. */
     public static function timPhan(stdClass $c, string $phan): ?stdClass
     {
