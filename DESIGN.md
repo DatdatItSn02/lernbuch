@@ -244,3 +244,17 @@ Bật bằng `<html data-skin="l">` (trang quản trị "Giao diện website", h
 - Ảnh thay chữ (đợt 11): trang mục lục (Luyện tập, Chủ đề) là lưới ô ảnh, mỗi ô chỉ có tên; ô ảnh có lớp phủ tối từ dưới lên và chữ màu ngà cố định (không theo bản sáng tối); ảnh lỗi hay không có ảnh thì ô chữ trên nền `sunken`. Trang con mở đầu bằng banner ảnh có nút quay lại. Không hình tròn: ô lọc và ô chọn bo `rounded-md`, chọn cấp là tab gạch chân, tiến độ là thanh ngang mảnh. Khối tối dùng `box`/`on-box`; không ghép `tim` với `nhan` (bản tối hai màu này trùng nhau).
 - Chữ nghiêng tiếng Việt (đợt 9): Wix Madefor Text nghiêng thiếu hầu hết chữ có dấu, nên `:is(em, i, .italic):lang(vi)` dùng Be Vietnam Pro; chữ nghiêng tiếng Đức vẫn là Wix.
 
+### Luật thiết kế từ 23/12/2026 (người dùng yêu cầu, áp dụng cho mọi màn từ đợt 27)
+
+Thiết kế phải đi vào từng chi tiết, chỉnh chu: người học không bị rối, dễ học, nhưng vẫn bắt mắt. Trước khi giao một màn (bản mẫu hay code), tự trả lời đủ sáu câu:
+
+1. **Một việc chính.** Màn có đúng một nút màu mơ không? Người mới nhìn ba giây có biết bấm vào đâu không?
+2. **Chữ nào cũng có việc.** Mỗi dòng chữ có trả lời một câu hỏi của người học không? Chữ chỉ để đếm, tả, lặp lại tiêu đề (số chương, số giờ, mã bài, tên phụ) thì bỏ, hoặc thay bằng hình: thanh tiến độ, ảnh nhỏ, dấu tích.
+3. **Hai việc khác nhau thì khác cả tên, hình và màu.** Ví dụ ở Hôm nay: "Học bài mới" là khối tối có ảnh chương, nút màu mơ; "Ôn thẻ từ" là khối sáng có hình chồng thẻ, nút xanh mực. Không dùng hai nút gần nghĩa cho hai việc.
+4. **Màu có nghĩa cố định, và không đứng một mình.** Động từ màu `gp-verb`; `der`, `die`, `das` giữ ba màu giống; Mẹo xanh lá, Chú ý cam, Nhớ xanh dương; chỗ cần nhớ là nền bút dạ `but-da`. Màu luôn đi kèm chữ, icon hoặc vị trí.
+5. **Điện thoại 390px trước.** Việc chính nằm trong màn đầu; không cuộn ngang, không vùng cuộn lồng nhau, không chữ bị cắt; chỗ bấm cao từ 44px.
+6. **Soát chi tiết.** Khoảng cách đều theo nhịp 4px; trạng thái rỗng, lỗi, đang tải, bị khoá; bản tối; tiêu điểm bàn phím; từ tiếng Đức dài có `lang="de"` và được ngắt đúng.
+
+Kèm theo, từ các góp ý trước của người dùng: không hình tròn; ảnh nhiều hơn chữ nhưng **chữ không đè lên ảnh** (tên nằm dưới hoặc cạnh ảnh; nhãn từ trên ảnh hôm nay có nền đặc riêng); màn nào làm lại thì vẽ bản mẫu trong `design/mau/` cho người dùng duyệt trước khi sửa code.
+
+- Đợt 27 (`docs/viec-giao-dien-l-dot-27.md`, bản mẫu `design/mau/dot-27/`): lửa chuỗi và số nằm trên thanh trên cạnh ô Tài khoản; ảnh hôm nay phủ hết bề ngang; lưới Chủ đề là ô ảnh 16:9 có tên dưới ảnh, bấm thì mở chủ đề con tại chỗ (thay cho lớp phủ tối có chữ của đợt 11); danh sách từ giữ quyết định đợt 14 (ảnh 48px cuối dòng, không có ô thay thế); Cài đặt chia sáu nhóm; bài ngữ pháp tô màu theo cấu trúc Markdown.

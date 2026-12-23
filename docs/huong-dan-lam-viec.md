@@ -27,6 +27,7 @@
 - `composer.json` ghi PHP `^8.3`: không dùng hàm chỉ có từ 8.4 (`array_find`, `array_any`, `array_all`, `mb_trim`…).
 - Chữ giao diện của app học nằm trong hai từ điển `resources/js/app/i18n/vi.ts` (gốc) và `en.ts` (cùng khoá, kiểu `TuDien`); thêm khoá thì thêm ở cả hai. `tests/js/chuVietThang.test.ts` bắt chữ Việt viết thẳng trong mã, `i18n.test.ts` bắt `en.ts` thiếu khoá, lệch tham số hay còn chữ có dấu. Chữ của máy chủ: `lang/vi`, `lang/en`, `lang/en.json`. Trang quản trị viết tiếng Việt thẳng trong PHP và luôn tiếng Việt.
 - Commit: một dòng tiếng Việt nói việc đã làm, như các commit trước; hai dòng cuối theo system-reminder hiện hành. Không commit `graphify-out/`, `ket-qua/`, `test-results/`.
+- Thiết kế (người dùng 23/12): mọi màn phải chỉnh chu từng chi tiết, không rối, dễ học, bắt mắt. Trước khi giao một màn, soát sáu câu ở `DESIGN.md`, mục "Luật thiết kế từ 23/12/2026"; màn làm lại thì có bản mẫu trong `design/mau/` cho người dùng duyệt trước.
 
 ## 3. Lệnh hay dùng
 

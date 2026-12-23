@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thẻ từ · bản mẫu đợt 27</title>
+<link rel="stylesheet" href="chung.css">
+</head>
+<body data-muc="chu-de">
+<main>
+<div class="khung"><div class="tt">
+    <!-- Một dòng: về chủ đề (hoặc về bài đang học) và chuyển từ. Bỏ thanh chuyển từ ở cuối trang -->
+    <div class="tt-tren">
+        <a class="lui" href="chu-de-bai.html"><i data-i="chevron-left"></i><span lang="de">Wollen wir …?</span></a>
+        <nav class="tt-trang" aria-label="Từ khác trong chủ đề">
+            <a class="nut-o" href="#" aria-label="Từ trước: die Idee"><i data-i="chevron-left"></i></a><span>12/42</span><a class="nut-o" href="#" aria-label="Từ sau: die Einladung"><i data-i="chevron-right"></i></a>
+        </nav>
+    </div>
+
+    <article class="tt-the">
+        <header class="tt-dau">
+            <div>
+                <h1 class="tt-tu" lang="de"><span class="der">der</span> Vorschlag</h1>
+                <p class="tt-dang" lang="de"><b>die Vorschläge</b> · [ˈfoːɐ̯ʃlaːk]</p>
+                <p class="tt-nhan"><span class="the">A2</span><span class="the">Danh từ</span></p>
+            </div>
+            <img class="tt-anh" id="anh" src="../../../public/anh/bia/lt-noi-600.jpg" alt="" hidden>
+            <!-- Một hàng nút: nghe, nghe chậm, ghi âm (chỉ hiện khi từ có bài mẫu để phát), sao, thêm -->
+            <div class="tt-nut">
+                <button class="nghe"><i data-i="volume-2"></i>Nghe</button>
+                <button class="nut-o vien" aria-label="Nghe chậm"><i data-i="turtle"></i></button>
+                <button class="nut-o vien" aria-label="Ghi âm và nghe lại" aria-expanded="false" data-bat="#ghi"><i data-i="mic"></i></button>
+                <span class="cach"></span>
+                <button class="nut-o" aria-label="Đánh dấu sao" aria-pressed="false"><i data-i="star"></i></button>
+                <button class="nut-o" aria-label="Thêm" aria-expanded="false" data-bat="#them"><i data-i="ellipsis"></i></button>
+            </div>
+            <div class="tt-ghi" id="ghi" data-an hidden>
+                <button class="do" aria-label="Ghi lại"><i data-i="mic"></i></button>
+                <div class="song" aria-hidden="true"></div>
+                <button class="nut vien"><i data-i="play"></i>Bạn</button>
+                <button class="nut vien"><i data-i="play"></i>Mẫu</button>
+            </div>
+            <div class="menu-them" id="them">
+                <button><i data-i="folder-plus"></i>Thêm vào bộ</button>
+                <button><i data-i="circle-pause"></i>Tạm ngưng thẻ này</button>
+                <button><i data-i="flag"></i>Báo lỗi</button>
+            </div>
+        </header>
+
+        <div>
+            <div class="tab" role="tablist" aria-label="Thông tin của từ">
+                <button role="tab" aria-selected="true">Nghĩa và ví dụ</button><button role="tab" aria-selected="false">Ngữ pháp</button><button role="tab" aria-selected="false">Ghi chú</button><button role="tab" aria-selected="false">Hỏi AI</button>
+            </div>
+            <!-- Bỏ ba ô VI / EN / 中: tiếng hiện nghĩa đặt ở Cài đặt, mục Việc học -->
+            <div class="tt-nd" role="tabpanel">
+                <p class="tt-nghia">đề xuất, gợi ý</p>
+                <p lang="en">suggestion, proposal</p>
+                <h3>Cụm từ thường gặp</h3>
+                <p class="tt-cum" lang="de"><span class="the">einen Vorschlag machen</span><span class="the">einen Vorschlag annehmen</span><span class="the">auf Vorschlag von</span></p>
+                <h3>Ví dụ</h3>
+                <ul class="tt-vd">
+                    <li><b lang="de">Hast du einen Vorschlag für das Wochenende?</b><span>Bạn có gợi ý gì cho cuối tuần không?</span><button class="nut-o" aria-label="Nghe câu này"><i data-i="volume-2"></i></button></li>
+                    <li><b lang="de">Ich finde deinen Vorschlag gut.</b><span>Mình thấy đề xuất của bạn hay.</span><button class="nut-o" aria-label="Nghe câu này"><i data-i="volume-2"></i></button></li>
+                </ul>
+            </div>
+        </div>
+    </article>
+</div></div>
+</main>
+<script src="icon.js"></script>
+<script src="chung.js"></script>
+<script>
+    // Sóng âm của bản ghi (minh hoạ) và biến thể có ảnh (?anh=1)
+    document.querySelector('.song').innerHTML = [8, 14, 22, 12, 26, 18, 9, 20, 28, 16, 10, 24, 14, 8, 18, 26, 12, 20, 9, 15, 22, 11, 17, 25, 13].map((h) => `<i style="height:${h}px"></i>`).join('');
+    if (new URLSearchParams(location.search).get('anh')) document.getElementById('anh').hidden = false;
+</script>
+</body>
+</html>

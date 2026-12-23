@@ -54,6 +54,7 @@ step "Test công cụ tự kiểm G0, G1 (cả trường hợp lỗi)" python3 -
 step "Test script deploy trên máy chủ (quay lại, giữ bản, migration hỏng)" python3 -m unittest deploy/test_remote.py
 step "Test tạo .env cho alwaysdata (mật khẩu có ký tự đặc biệt)" python3 .github/scripts/test_env_production.py
 step "Test công cụ cổng beta (kiểm từ ngoài, chấm ZAP)" python3 -m unittest discover -s tools/cong-beta -p 'test_*.py'
+step "Test công cụ danh sách ảnh hôm nay đã có (cả trường hợp lỗi)" python3 -m unittest tools/anh-ngay/test_da_co.py
 mkdir -p ket-qua-tho ket-qua
 step "Pest (database lernbuch_test)" env DB_DATABASE=lernbuch_test php artisan test --log-junit=ket-qua-tho/pest.xml
 step "Hiệu năng với dữ liệu cỡ thật (tạo phiên p95 < 150 ms, API khác < 200 ms)" env DB_DATABASE=lernbuch_test php artisan test --group=hieu-nang --log-junit=ket-qua-tho/pest-hieu-nang.xml

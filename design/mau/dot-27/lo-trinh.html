@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lộ trình · bản mẫu đợt 27</title>
+<link rel="stylesheet" href="chung.css">
+</head>
+<body data-muc="lo-trinh">
+<main>
+    <!-- Đầu chặng: chỉ còn các ô trình độ, tên chặng và một thanh 12 đoạn. Bỏ "Chặng 1 trên 6" và "2 giai đoạn · 12 chương · khoảng 122 giờ học" -->
+    <section class="toi lt-dau">
+        <div class="khung">
+            <div class="lt-cap" role="group" aria-label="Chọn chặng">
+                <button aria-current="true" aria-label="Chặng A1, đang xem">A1</button><i></i>
+                <button aria-label="Chặng A2">A2</button><i></i>
+                <button aria-label="Chặng B1">B1</button><i></i>
+                <button aria-label="Chặng B2, cần gói Premium">B2<i data-i="lock"></i></button><i></i>
+                <button aria-label="Chặng C1, cần gói Premium">C1<i data-i="lock"></i></button><i></i>
+                <button aria-label="Chặng C2, cần gói Premium">C2<i data-i="lock"></i></button>
+            </div>
+            <div class="lt-ten">
+                <h1>A1 · Người mới bắt đầu</h1>
+                <button class="lien">Đổi trình độ</button>
+            </div>
+            <div class="doan" role="img" aria-label="Xong 2 trên 12 chương"><i class="xong"></i><i class="xong"></i><i class="day"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+    </section>
+
+    <div class="khung lt-than">
+        <!-- Giai đoạn đang học: mở. Mỗi chương một dòng: ảnh, số, tên tiếng Đức, trạng thái. Không còn dòng chữ nhỏ -->
+        <section class="gd" aria-labelledby="gd1">
+            <header>
+                <h2 id="gd1">Giai đoạn 1 <span class="the">A1.1</span></h2>
+                <div class="doan" role="img" aria-label="Xong 2 trên 6 chương"><i class="xong"></i><i class="xong"></i><i class="day"></i><i></i><i></i><i></i></div>
+            </header>
+            <ol class="ds-chuong" style="--hang:3">
+                <li><a href="chuong.html" aria-label="Chương 1, Hallo!, đã xong"><img src="../../../public/anh/bia/k01-600.jpg" alt=""><span class="stt">1</span><span class="ten" lang="de">Hallo!</span><span class="dau-xong"><i data-i="check"></i></span></a></li>
+                <li><a href="chuong.html" aria-label="Chương 2, Meine Familie, đã xong"><img src="../../../public/anh/bia/k02-600.jpg" alt=""><span class="stt">2</span><span class="ten" lang="de">Meine Familie</span><span class="dau-xong"><i data-i="check"></i></span></a></li>
+                <li class="day"><a href="chuong.html" aria-label="Chương 3, Im Büro, đang học"><img src="../../../public/anh/bia/k03-600.jpg" alt=""><span class="stt">3</span><span class="ten" lang="de">Im Büro</span><span class="nut chinh nho">Học tiếp <i data-i="arrow-right"></i></span></a></li>
+                <li><a href="chuong.html" aria-label="Chương 4, Guten Appetit!"><img src="../../../public/anh/bia/k04-600.jpg" alt=""><span class="stt">4</span><span class="ten" lang="de">Guten Appetit!</span><i data-i="chevron-right"></i></a></li>
+                <li><a href="chuong.html" aria-label="Chương 5, Wie spät ist es?"><img src="../../../public/anh/bia/k05-600.jpg" alt=""><span class="stt">5</span><span class="ten" lang="de">Wie spät ist es?</span><i data-i="chevron-right"></i></a></li>
+                <li><a href="chuong.html" aria-label="Chương 6, Am Wochenende"><img src="../../../public/anh/bia/k06-600.jpg" alt=""><span class="stt">6</span><span class="ten" lang="de">Am Wochenende</span><i data-i="chevron-right"></i></a></li>
+            </ol>
+        </section>
+
+        <p class="moc"><i data-i="flag"></i>Mốc A1.1</p>
+
+        <!-- Giai đoạn chưa tới: gập, thay dòng "6 chương · khoảng 53 giờ" bằng sáu ảnh nhỏ -->
+        <section class="gd dong" aria-labelledby="gd2">
+            <header role="button" tabindex="0" aria-expanded="false">
+                <h2 id="gd2">Giai đoạn 2 <span class="the">A1.2</span></h2>
+                <div class="gd-tom" aria-hidden="true">
+                    <img src="../../../public/anh/bia/k07-600.jpg" alt=""><img src="../../../public/anh/bia/k08-600.jpg" alt=""><img src="../../../public/anh/bia/k09-600.jpg" alt=""><img src="../../../public/anh/bia/k10-600.jpg" alt=""><img src="../../../public/anh/bia/k11-600.jpg" alt=""><img src="../../../public/anh/bia/k12-600.jpg" alt="">
+                </div>
+                <i data-i="chevron-down"></i>
+            </header>
+        </section>
+
+        <!-- Về đích: cả dòng bấm được, nút mũi tên nằm bên phải -->
+        <a class="ve-dich" href="#" aria-label="Về đích A1. Sang chặng A2">
+            <i data-i="flag-triangle-right"></i>
+            <b>Về đích A1</b>
+            <span class="sang">A2 <i data-i="arrow-right"></i></span>
+        </a>
+    </div>
+</main>
+<script src="icon.js"></script>
+<script src="chung.js"></script>
+</body>
+</html>

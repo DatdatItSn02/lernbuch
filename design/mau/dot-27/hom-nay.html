@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hôm nay · bản mẫu đợt 27</title>
+<link rel="stylesheet" href="chung.css">
+</head>
+<body data-muc="hom-nay" data-chuoi="12">
+<main>
+    <!-- Ảnh hôm nay: phủ hết bề ngang màn hình. --r là tỉ lệ rộng/cao của ảnh, --fx --fy là điểm giữ (focus) 0..1, --x --y là vị trí từ trên ảnh 0..1 -->
+    <section aria-label="Ảnh hôm nay">
+        <div class="hn-anh-khung" style="--r:1.5;--fx:.5;--fy:.55">
+            <div class="hn-anh-lop">
+                <img src="../../../public/anh/bia/k04-1200.jpg" alt="Đĩa bánh quế cuộn trên bàn gỗ">
+                <button class="tu-anh chinh" lang="de" style="--x:.5;--y:.42">die Zimtschnecke <span lang="vi">bánh quế cuộn</span></button>
+                <button class="tu-anh" lang="de" style="--x:.19;--y:.6">der Teller <span lang="vi">cái đĩa</span></button>
+                <button class="tu-anh" lang="de" style="--x:.85;--y:.72">der Tisch <span lang="vi">cái bàn</span></button>
+            </div>
+        </div>
+        <div class="khung hn-anh-chu">
+            <p><b>Bữa sáng ngọt</b> · Wien</p>
+            <a class="lien" href="#">3 từ trong ảnh</a>
+        </div>
+    </section>
+
+    <div class="khung">
+        <h1 class="hn-chao">Guten Morgen, Đạt!</h1>
+
+        <div class="hn-viec">
+            <!-- Việc 1: bài mới của lộ trình. Khối tối, có ảnh chương, nút màu mơ (nút chính duy nhất của màn) -->
+            <article class="viec viec-bai" aria-labelledby="v-bai">
+                <h2 id="v-bai"><i data-i="route"></i>Học bài mới</h2>
+                <img class="viec-anh" src="../../../public/anh/bia/k03-600.jpg" alt="">
+                <p class="viec-ten" lang="de">Im Büro</p>
+                <p class="viec-phu">Chương 3 · bài 3 trên 8</p>
+                <div class="doan" role="img" aria-label="Xong 2 trên 8 bài"><i class="xong"></i><i class="xong"></i><i class="day"></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="viec-nut">
+                    <a class="nut chinh" href="chuong.html">Vào bài học <i data-i="arrow-right"></i></a>
+                    <a class="lien" href="lo-trinh.html">Xem lộ trình</a>
+                </div>
+            </article>
+
+            <!-- Việc 2: ôn thẻ đến hạn. Khối sáng, hình chồng thẻ và con số, nút xanh mực -->
+            <article class="viec viec-on" aria-labelledby="v-on">
+                <h2 id="v-on"><i data-i="layers"></i>Ôn thẻ từ</h2>
+                <div class="on-giua">
+                    <div class="chong-the" aria-hidden="true"><b>30</b></div>
+                    <p class="on-chu"><b>30 thẻ hôm nay</b><span class="phu">12 từ mới · 18 thẻ ôn lại</span></p>
+                </div>
+                <div class="muc-tieu"><span class="thanh" role="img" aria-label="Mục tiêu ngày: 12 trên 30 thẻ"><i style="width:40%"></i></span><span class="so">12/30 mục tiêu ngày</span></div>
+                <div class="viec-nut">
+                    <a class="nut muc" href="#" style="flex:1">Ôn 30 thẻ</a>
+                    <button class="nut-o vien" aria-label="Chế độ học: thẻ lật. Bấm để đổi"><i data-i="sliders-horizontal"></i></button>
+                </div>
+            </article>
+        </div>
+
+        <!-- Khối Tiến độ giữ như đang có, chỉ bỏ mục Chuỗi ngày (đã lên thanh trên) và ẩn Huy hiệu -->
+        <section class="hn-td" id="tien-do" aria-labelledby="h-td">
+            <h2 id="h-td">Tiến độ</h2>
+            <div class="td-luoi">
+                <div class="td-o">
+                    <h3>14 ngày qua</h3>
+                    <div class="cot14" role="img" aria-label="Số thẻ đã ôn trong 14 ngày qua">
+                        <i style="height:40%"></i><i style="height:62%"></i><i class="khong" style="height:6%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:35%"></i><i style="height:70%"></i>
+                        <i style="height:48%"></i><i style="height:90%"></i><i style="height:66%"></i><i style="height:58%"></i><i style="height:100%"></i><i style="height:74%"></i><i style="height:40%"></i>
+                    </div>
+                </div>
+                <div class="td-o">
+                    <h3>Từ của bạn</h3>
+                    <div class="td-so"><p><b class="so">412</b><span>đã học</span></p><p><b class="so">96</b><span>đã thuộc</span></p><p><b class="so">18</b><span>đến hạn</span></p></div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+<script src="icon.js"></script>
+<script src="chung.js"></script>
+</body>
+</html>

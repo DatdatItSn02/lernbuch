@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chủ đề · bản mẫu đợt 27</title>
+<link rel="stylesheet" href="chung.css">
+</head>
+<body data-muc="chu-de">
+<main>
+<div class="khung">
+    <div class="cd-dau">
+        <h1>Chủ đề</h1>
+        <div class="chon-doan" role="group" aria-label="Loại thẻ"><button aria-pressed="true">Từ vựng</button><button aria-pressed="false">Giao tiếp</button></div>
+    </div>
+
+    <div class="cd-cap" role="tablist" aria-label="Nhóm chủ đề">
+        <button role="tab" aria-selected="true">A1</button><button role="tab" aria-selected="false">A2</button><button role="tab" aria-selected="false">B1</button><button role="tab" aria-selected="false">B2</button><button role="tab" aria-selected="false">C1</button><button role="tab" aria-selected="false">C2</button>
+        <span class="tach"></span>
+        <button class="chu" role="tab" aria-selected="false" lang="de">Wortschatz nach Themen</button><button class="chu" role="tab" aria-selected="false" lang="de">Wörter mit Präpositionen</button>
+    </div>
+
+    <!-- Học tiếp: một dải gọn, ảnh nhỏ -->
+    <a class="cd-tiep" href="chu-de-bai.html" aria-label="Học tiếp chủ đề Am Arbeitsplatz">
+        <img src="../../../public/anh/bia/k03-600.jpg" alt="">
+        <span><b lang="de">Am Arbeitsplatz</b><span class="thanh" role="img" aria-label="Đã học 12 trên 42 từ"><i style="width:29%"></i></span><small class="so">12/42 từ</small></span>
+        <span class="nut chinh nho">Học tiếp</span>
+    </a>
+
+    <!-- Lưới ô chương: ảnh nhỏ 16:9, tên nằm dưới ảnh (không đè chữ lên ảnh), một thanh tiến độ. Bấm một ô thì các chủ đề của nó mở ngay bên dưới, không sang trang khác -->
+    <div class="cd-luoi">
+        <button class="cd-o xong" aria-expanded="false"><span class="hinh" style="background-image:url(../../../public/anh/bia/k01-600.jpg)"><b>1</b></span><span class="ten" lang="de">Hallo!</span><span class="tien"><span class="thanh"><i style="width:100%"></i></span>118/118</span></button>
+        <button class="cd-o" aria-expanded="false"><span class="hinh" style="background-image:url(../../../public/anh/bia/k02-600.jpg)"><b>2</b></span><span class="ten" lang="de">Meine Familie</span><span class="tien"><span class="thanh"><i style="width:82%"></i></span>96/117</span></button>
+        <button class="cd-o" aria-expanded="true" aria-controls="mo3"><span class="hinh" style="background-image:url(../../../public/anh/bia/k03-600.jpg)"><b>3</b></span><span class="ten" lang="de">Im Büro</span><span class="tien"><span class="thanh"><i style="width:22%"></i></span>28/126</span></button>
+        <div class="cd-mo" id="mo3">
+            <ul>
+                <li><a href="chu-de-bai.html"><b>A</b><span class="t" lang="de">Berufe<small><span class="thanh"><i style="width:38%"></i></span></small></span><span class="n">16/42</span><i data-i="chevron-right"></i></a></li>
+                <li class="day"><a href="chu-de-bai.html"><b>B</b><span class="t" lang="de">Am Arbeitsplatz<small><span class="thanh"><i style="width:29%"></i></span></small></span><span class="n">12/42</span><i data-i="chevron-right"></i></a></li>
+                <li><a href="chu-de-bai.html"><b>C</b><span class="t" lang="de">Termine und Zeiten<small><span class="thanh"><i style="width:0%"></i></span></small></span><span class="n">0/42</span><i data-i="chevron-right"></i></a></li>
+            </ul>
+            <div class="cd-mo-chan"><span class="phu">3 chủ đề · 126 từ</span><button class="nut-o" aria-label="Tải chương này về máy"><i data-i="download"></i></button></div>
+        </div>
+        <button class="cd-o" aria-expanded="false"><span class="hinh" style="background-image:url(../../../public/anh/bia/k04-600.jpg)"><b>4</b></span><span class="ten" lang="de">Guten Appetit!</span><span class="tien"><span class="thanh"><i style="width:0%"></i></span>0/131</span></button>
+        <button class="cd-o" aria-expanded="false"><span class="hinh" style="background-image:url(../../../public/anh/bia/k05-600.jpg)"><b>5</b></span><span class="ten" lang="de">Wie spät ist es?</span><span class="tien"><span class="thanh"><i style="width:0%"></i></span>0/104</span></button>
+        <button class="cd-o" aria-expanded="false"><span class="hinh" style="background-image:url(../../../public/anh/bia/k06-600.jpg)"><b>6</b></span><span class="ten" lang="de">Am Wochenende</span><span class="tien"><span class="thanh"><i style="width:0%"></i></span>0/122</span></button>
+        <button class="cd-o" aria-expanded="false"><span class="hinh" style="background-image:url(../../../public/anh/bia/k07-600.jpg)"><b>7</b></span><span class="ten" lang="de">Meine Wohnung</span><span class="tien"><span class="thanh"><i style="width:0%"></i></span>0/138</span></button>
+        <button class="cd-o" aria-expanded="false"><span class="hinh" style="background-image:url(../../../public/anh/bia/k08-600.jpg)"><b>8</b></span><span class="ten" lang="de">In der Stadt</span><span class="tien"><span class="thanh"><i style="width:0%"></i></span>0/127</span></button>
+        <button class="cd-o" aria-expanded="false"><span class="hinh" style="background-image:url(../../../public/anh/bia/k09-600.jpg)"><b>9</b></span><span class="ten" lang="de">Kleidung und Einkaufen</span><span class="tien"><span class="thanh"><i style="width:0%"></i></span>0/119</span></button>
+        <button class="cd-o" aria-expanded="false"><span class="hinh" style="background-image:url(../../../public/anh/bia/k10-600.jpg)"><b>10</b></span><span class="ten" lang="de">Sport und Gesundheit</span><span class="tien"><span class="thanh"><i style="width:0%"></i></span>0/133</span></button>
+        <!-- Chương chưa có ảnh bìa: ô sọc màu mơ với số chương, không để ô trơn -->
+        <button class="cd-o" aria-expanded="false"><span class="hinh chu"><span>11</span></span><span class="ten" lang="de">Urlaub und Reisen</span><span class="tien"><span class="thanh"><i style="width:0%"></i></span>0/125</span></button>
+        <button class="cd-o" aria-expanded="false"><span class="hinh chu"><span>12</span></span><span class="ten" lang="de">Arbeit und Zukunft</span><span class="tien"><span class="thanh"><i style="width:0%"></i></span>0/116</span></button>
+    </div>
+</div>
+</main>
+<script src="icon.js"></script>
+<script src="chung.js"></script>
+</body>
+</html>

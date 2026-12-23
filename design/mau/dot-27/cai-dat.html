@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cài đặt · bản mẫu đợt 27</title>
+<link rel="stylesheet" href="chung.css">
+<style>
+    /* Điện thoại: danh sách nhóm và nội dung một nhóm là hai màn riêng (?xem=muc để xem màn nhóm) */
+    @media (max-width: 899px) { body:not([data-xem='muc']) .cai-nd, body[data-xem='muc'] .cai-trai { display: none; } }
+</style>
+</head>
+<body data-muc="">
+<main>
+<div class="khung cai">
+    <!-- Sáu nhóm thay cho một trang dài 17 mục. Mỗi dòng cho thấy giá trị đang đặt -->
+    <div class="cai-trai">
+        <h1>Cài đặt</h1>
+        <nav class="cai-ds" aria-label="Nhóm cài đặt">
+            <a href="?xem=muc" aria-current="page"><i data-i="sun"></i><span><b>Hiển thị</b><small>Tiếng Việt · Sáng · Chữ vừa</small></span><i data-i="chevron-right"></i></a>
+            <a href="#"><i data-i="graduation-cap"></i><span><b>Việc học</b><small>10 từ mới mỗi lượt · 30 thẻ mỗi ngày</small></span><i data-i="chevron-right"></i></a>
+            <a href="#"><i data-i="bell"></i><span><b>Nhắc học</b><small>20:00 qua email</small></span><i data-i="chevron-right"></i></a>
+            <a href="#"><i data-i="user"></i><span><b>Gói và tài khoản</b><small>Premium · dat@example.com</small></span><i data-i="chevron-right"></i></a>
+            <a href="#"><i data-i="smartphone"></i><span><b>App và dữ liệu</b><small>Đã cài · 3 chủ đề tải về máy</small></span><i data-i="chevron-right"></i></a>
+            <a href="#"><i data-i="life-buoy"></i><span><b>Trợ giúp</b><small>Hướng dẫn · Góp ý</small></span><i data-i="chevron-right"></i></a>
+        </nav>
+        <button class="cai-ra"><i data-i="log-out"></i>Đăng xuất</button>
+    </div>
+
+    <section class="cai-nd" aria-labelledby="h-ht">
+        <a class="lui chi-dt" href="cai-dat.html"><i data-i="chevron-left"></i>Cài đặt</a>
+        <h2 id="h-ht">Hiển thị</h2>
+
+        <div class="cai-muc">
+            <h3 id="c-nn">Ngôn ngữ giao diện</h3>
+            <div class="chon-doan" role="radiogroup" aria-labelledby="c-nn"><button role="radio" aria-checked="true">Tiếng Việt</button><button role="radio" aria-checked="false">English</button></div>
+        </div>
+
+        <div class="cai-muc">
+            <h3 id="c-gd">Giao diện</h3>
+            <div class="chu-de-mau" role="radiogroup" aria-labelledby="c-gd">
+                <button role="radio" aria-checked="true"><i class="mau-sang"></i>Sáng</button>
+                <button role="radio" aria-checked="false"><i class="mau-toi"></i>Tối</button>
+                <button role="radio" aria-checked="false"><i class="mau-may"></i>Theo máy</button>
+            </div>
+        </div>
+
+        <div class="cai-muc">
+            <h3 id="c-cc">Cỡ chữ</h3>
+            <div class="chon-doan co-chu" role="radiogroup" aria-labelledby="c-cc"><button role="radio" aria-checked="false">Nhỏ</button><button role="radio" aria-checked="true">Vừa</button><button role="radio" aria-checked="false">Lớn</button></div>
+            <p class="cai-xem"><b lang="de">Guten Morgen!</b><span>Chào buổi sáng!</span></p>
+        </div>
+
+        <div class="cai-muc">
+            <h3>Trợ năng</h3>
+            <div class="hang-bat"><b id="c-tp">Tương phản cao</b><small>Chữ và viền đậm hơn, dễ đọc hơn.</small><button class="cong-tac" role="switch" aria-checked="false" aria-labelledby="c-tp"></button></div>
+            <div class="hang-bat"><b id="c-cd">Giảm chuyển động</b><small>Bỏ hiệu ứng trượt và phóng to.</small><button class="cong-tac" role="switch" aria-checked="true" aria-labelledby="c-cd"></button></div>
+        </div>
+
+        <p class="cai-luu"><i data-i="check"></i>Đã lưu. Cài đặt lưu theo tài khoản.</p>
+    </section>
+</div>
+</main>
+<script src="icon.js"></script>
+<script src="chung.js"></script>
+</body>
+</html>
