@@ -1774,8 +1774,13 @@ dat	pest	-	tests/Feature/NhapChayThuTest.php	ánh xạ thẻ: mạo từ, giốn
 dat	pest	-	tests/Feature/NhapChayThuTest.php	ánh xạ bài, câu, động từ: khối, chỗ trống ____, sắp xếp có mảnh câu, câu dịch thành điền từ, bảng chia Präsens
 dat	pest	-	tests/Feature/NhapChayThuTest.php	bài tập trỏ bài ngữ pháp có sẵn (@slug): không có thì missing_ref; mọi câu cùng một bài thì bộ gắn với bài đó
 dat	pest	-	tests/Feature/NhapDeThiTest.php	mọi file đề trong kho đều đạt phép kiểm; A1 đủ 15 câu nghe, 15 câu đọc, 60 điểm
-dat	pest	-	tests/Feature/NhapDeThiTest.php	mỗi cấp năm đề: cùng cấu trúc, mã khác nhau, câu đúng sai không dồn một phía, không câu nào lặp giữa các đề with data set "('a1', ['h2', 'l1', 'l3'], 150)"
-dat	pest	-	tests/Feature/NhapDeThiTest.php	mỗi cấp năm đề: cùng cấu trúc, mã khác nhau, câu đúng sai không dồn một phía, không câu nào lặp giữa các đề with data set "('a2', ['h4'], 200)"
+dat	pest	-	tests/Feature/NhapDeThiTest.php	mỗi cấp năm đề: cùng cấu trúc, mã khác nhau, câu đúng sai không dồn một phía, không câu nào lặp giữa các đề with data set "('a1-*', ['h2', 'l1', 'l3'], 150)"
+dat	pest	-	tests/Feature/NhapDeThiTest.php	mỗi cấp năm đề: cùng cấu trúc, mã khác nhau, câu đúng sai không dồn một phía, không câu nào lặp giữa các đề with data set "('a2-*', ['h4'], 200)"
+dat	pest	-	tests/Feature/NhapDeThiTest.php	mỗi cấp năm đề: cùng cấu trúc, mã khác nhau, câu đúng sai không dồn một phía, không câu nào lặp giữa các đề with data set "('b1-*-l', ['l1', 'l4'], 150)"
+dat	pest	-	tests/Feature/NhapDeThiTest.php	mỗi cấp năm đề: cùng cấu trúc, mã khác nhau, câu đúng sai không dồn một phía, không câu nào lặp giữa các đề with data set "('b1-*-h', ['h3'], 150)"
+dat	pest	-	tests/Feature/NhapDeThiTest.php	mỗi cấp năm đề: cùng cấu trúc, mã khác nhau, câu đúng sai không dồn một phía, không câu nào lặp giữa các đề with data set "('b1-*-s', [], 0)"
+dat	pest	-	tests/Feature/NhapDeThiTest.php	mỗi cấp năm đề: cùng cấu trúc, mã khác nhau, câu đúng sai không dồn một phía, không câu nào lặp giữa các đề with data set "('b1-*-p', [], 0)"
+dat	pest	-	tests/Feature/NhapDeThiTest.php	B1: một bộ là bốn đề theo mô-đun, mỗi đề 100 điểm quy đổi; danh sách gom được; mười quảng cáo xếp A đến J
 dat	pest	-	tests/Feature/NhapDeThiTest.php	A2: 13 phần, 80 điểm quy đổi 100; chọn quảng cáo xếp A đến F rồi Keine, câu không khớp quảng cáo nào không có câu chứng minh
 dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "chứng minh""
 dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "thiếu chứng minh""
