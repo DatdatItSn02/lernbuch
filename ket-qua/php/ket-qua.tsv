@@ -1785,6 +1785,9 @@ dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng m
 dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "người nói""
 dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "biểu mẫu""
 dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "kỹ năng""
+dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "nói dài sai giây""
+dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "nói dài thiếu bảng""
+dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "nói kiểu lạ""
 dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "nhóm rỗng""
 dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "nhóm kỹ năng lạ""
 dat	pest	-	tests/Feature/NhapDeThiTest.php	kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng điểm lệch, thiếu người nói, ô biểu mẫu thiếu, kỹ năng lạ with data set "dataset "nhóm sai mức""
@@ -1794,6 +1797,7 @@ dat	pest	-	tests/Feature/NhapDeThiTest.php	ghi nháp thì người học chưa t
 dat	pest	-	tests/Feature/NhapDeThiTest.php	nội dung của đề không hiện ở thư viện Đọc, Nghe, Viết, Nói
 dat	pest	-	tests/Feature/NhapDeThiTest.php	làm đề: đúng hết Nghe, Đọc, biểu mẫu được 35 điểm thô, quy đổi 58, chưa đạt
 dat	pest	-	tests/Feature/NhapDeThiTest.php	sửa file rồi nhập lại: cập nhật tại chỗ, câu bớt đi được cất, mã phần của đề giữ nguyên
+dat	pest	-	tests/Feature/NhapDeThiTest.php	đợt 22: đề nói dài ghi đủ cột, nối bảng tiêu chí khi có; thiếu bảng thì cảnh báo và để trống; 11 lựa chọn đạt
 dat	pest	-	tests/Feature/NhapDuyetCongTest.php	thiếu một trong ba mục kiểm: lỗi, trạng thái không đổi with data set "('ngon_ngu')"
 dat	pest	-	tests/Feature/NhapDuyetCongTest.php	thiếu một trong ba mục kiểm: lỗi, trạng thái không đổi with data set "('su_pham')"
 dat	pest	-	tests/Feature/NhapDuyetCongTest.php	thiếu một trong ba mục kiểm: lỗi, trạng thái không đổi with data set "('giay_phep')"
