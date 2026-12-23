@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
-import { chupDu, dangNhap, emailHoc } from './phien';
+import { chupDu, dangNhap, dongMuc, emailHoc } from './phien';
 
 // Đức–Anh đợt 6 (docs/viec-de-en-dot-6.md mục 6): câu đọc theo, đề nói dài, bộ đề nói nhập từ mẫu tests/fixtures/lernweb/sprechen
 // (web-checks.sh), hai cỡ màn hình, tài khoản 42 (AI dùng được, Premium; NguoiHocThuSeeder xoá lượt nói, phát âm, tiến độ). Micro giả
@@ -86,6 +86,7 @@ test('đọc theo, nói dài, bộ đề nói', async ({ page }, info) => {
     await expect(page.getByText('Wir trinken heute Tee.')).toBeVisible();
     await page.getByRole('link', { name: 'Đọc theo' }).first().click();
     await expect(page.getByRole('link', { name: /^Food/ })).toContainText('đã đạt 1/3');
+    await expect(dongMuc(page, /^Food/)).toContainText('1/3');
 
     // Nói dài: nhận giọng giả, AI giả cho 100 điểm khi có "deshalb"
     await page.goto('/app/noi');
@@ -100,7 +101,7 @@ test('đọc theo, nói dài, bộ đề nói', async ({ page }, info) => {
     await kiem(page, info, 'noi-dai-kq');
 
     // Bộ đề nói B1: bài mẫu có hai lựa chọn; đánh dấu phần 1
-    await page.goto('/app/noi/bo-de');
+    await page.goto('/app/noi/bo-de?cap=B1');
     await page.getByRole('link', { name: /^Arbeit/ }).click();
     const p2 = page.getByRole('region', { name: /^Teil 2/ });
     // Đợt 18e: ghi bằng micro giả, dừng, nghe lại được; nói xong thì bài mẫu mới mở
@@ -117,7 +118,9 @@ test('đọc theo, nói dài, bộ đề nói', async ({ page }, info) => {
     await expect(p2.getByText('Ich spiele Fußball.')).toBeVisible();
     await page.getByRole('region', { name: /^Teil 1/ }).getByRole('checkbox', { name: 'Đã luyện phần này' }).check();
     await kiem(page, info, 'bo-de');
+    // Nút quay lại về đúng trình độ đang xem
     await page.getByRole('link', { name: 'Bộ đề nói' }).first().click();
+    await expect(page).toHaveURL(/\/app\/noi\/bo-de\?cap=B1$/);
     await expect(page.getByRole('link', { name: /^Arbeit/ })).toContainText('đã luyện 1/3');
 
     expect(loi).toEqual([]);

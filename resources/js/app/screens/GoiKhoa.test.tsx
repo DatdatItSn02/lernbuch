@@ -16,26 +16,27 @@ describe('Dấu khoá ở danh sách', () => {
     it('danh sách Đọc: mục locked có dấu khoá, mục thường không; link không đổi', async () => {
         giaApi({
             'GET /api/v1/toi': () => ({ json: { data: toiFree() } }),
-            'GET /api/v1/doc': () => ({ json: { data: [bai(1, 'Im Supermarkt'), bai(2, 'Neue Fahrradwege', { level: 'A2', locked: true })] } }),
+            'GET /api/v1/doc': () => ({ json: { data: [bai(1, 'Im Supermarkt'), bai(2, 'Neue Fahrradwege', { locked: true })] } }),
         });
         renderAppCoTaiKhoan('/doc');
         const mo = await screen.findByRole('link', { name: /^Im Supermarkt/ });
         expect(mo.getAttribute('href')).toBe('/doc/1');
-        const khoa = screen.getByRole('link', { name: /Neue Fahrradwege/ });
+        const khoa = screen.getByRole('link', { name: /^Neue Fahrradwege.*Thuộc gói Premium$/ });
         expect(khoa.getAttribute('href')).toBe('/doc/2');
-        expect(screen.getAllByText('Thuộc gói Premium')).toHaveLength(1);
-        expect(within(mo.closest('li') as HTMLElement).queryByText('Thuộc gói Premium')).toBeNull();
-        expect(within(khoa.closest('li') as HTMLElement).getByText('Thuộc gói Premium')).toBeTruthy();
+        expect(within(mo.closest('li') as HTMLElement).queryByText(/Thuộc gói Premium/)).toBeNull();
+        expect((khoa.closest('li') as HTMLElement).querySelector('.lucide-lock')).toBeTruthy();
+        expect((mo.closest('li') as HTMLElement).querySelector('.lucide-lock')).toBeNull();
     });
 
     it('lỗi: không có cờ locked thì không có dấu khoá nào', async () => {
         giaApi({
             'GET /api/v1/toi': () => ({ json: { data: toiFree() } }),
-            'GET /api/v1/doc': () => ({ json: { data: [bai(1, 'Im Supermarkt'), bai(2, 'Neue Fahrradwege', { level: 'A2' })] } }),
+            'GET /api/v1/doc': () => ({ json: { data: [bai(1, 'Im Supermarkt'), bai(2, 'Neue Fahrradwege')] } }),
         });
         renderAppCoTaiKhoan('/doc');
-        await screen.findByRole('link', { name: /^Neue Fahrradwege/ });
-        expect(screen.queryByText('Thuộc gói Premium')).toBeNull();
+        const link = await screen.findByRole('link', { name: /^Neue Fahrradwege/ });
+        expect(screen.queryByText(/Thuộc gói Premium/)).toBeNull();
+        expect((link.closest('ul') as HTMLElement).querySelector('.lucide-lock')).toBeNull();
     });
 });
 

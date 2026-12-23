@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
-import { chupDu, dangNhap, emailHoc } from './phien';
+import { chupDu, dangNhap, emailHoc, NGHE_LE } from './phien';
 
 // G5 tuần 4, mục tự kiểm 9 và 18 trên trình duyệt thật, hai cỡ màn hình, tài khoản 28 (NguoiHocThuSeeder xoá đường dẫn riêng và
 // dòng phụ đề của nó mỗi lần chạy). Nguồn phụ đề giả ở máy chủ (SUB_DRIVER=fake, NguonPhuDeGia): dán link, bấm "Tải subtitle",
@@ -101,8 +101,9 @@ test('video không có subtitle: nhờ AI chép điền ô lời thoại; rút t
     await expect(page.getByLabel('Lời thoại', { exact: true })).toHaveValue('0:00 Guten Morgen.\n0:03 Ich hätte gern einen Kaffee.\n0:07 Danke schön.');
     await expect(page.getByText('AI đã chép 3 câu và có thể chép sai. Nghe lại, sửa rồi bấm Lưu.')).toBeVisible();
 
-    await page.goto('/app/nghe');
+    await page.goto(NGHE_LE);
     await page.getByRole('link', { name: /^Im Café/ }).click();
+    await page.getByRole('button', { name: 'Thêm lựa chọn' }).click();
     await page.getByRole('link', { name: 'Rút từ vựng bằng AI' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Từ vựng của bài: Im Café' })).toBeVisible();
     await page.getByRole('button', { name: 'Rút từ' }).click();

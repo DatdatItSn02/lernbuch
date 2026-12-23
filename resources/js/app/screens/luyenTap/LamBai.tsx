@@ -215,7 +215,9 @@ export function ChiaDongTu() {
     useTitle(t('baiTap.chiaDongTu'));
     const { settings } = useStore();
     const [params] = useSearchParams();
-    const cap = docCap(params.get('cap')).join(',');
+    // Đợt 27i: không nói cấp thì máy chủ lấy trình độ đang học; "tat-ca" là mọi cấp
+    const hoi = params.get('cap');
+    const cap = hoi === null ? 'dang-hoc' : docCap(hoi).join(',');
     const tach = params.get('tach') === '1';
     const ve = duongVe(params.get('ve'), '/bai-tap');
     const [lan, setLan] = useState(0);

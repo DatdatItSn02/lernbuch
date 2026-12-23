@@ -25,7 +25,32 @@ const thiThu = (id: number, no: number, them: object = {}) => deThu(id, { mock: 
 const moDun = (id: number, no: number, module: string, minutes: number, them: object = {}) => thiThu(id, no, { family: 'Goethe-Format B1', level: 'B1', series: `b1-${no}`, module, minutes, ...them });
 const DE_CT = { id: 3, title: 'Goethe-Format A1 · Übungstest 2', intro: 'Übungstest von Lernbuch mit eigenen Texten. Das ist keine offizielle Prüfung.', level: 'A1', minutes: 80, pass_percent: 60, max: 24, parts: DE_PHAN, attempts: [], doing: null, quota: null, scoring: { raw_max: 24, scaled_max: 100, pass_points: 60 } };
 
+// Bảng động từ (đợt 27i)
+const dongTu = (infinitive: string, prefix: string | null, en: string, form_du: string, form_er: string, preterite: string, perfect: string, d: object = {}) => ({
+    id: infinitive.length * 7 + form_er.length, infinitive, level: 'A1', is_separable: prefix !== null, prefix, auxiliary: perfect.split(' ')[0] === 'ist' ? 'sein' : 'haben', form_du, form_er, preterite, perfect,
+    meanings: { en }, conjugation: null, card_id: 12, example: { de: 'Sie bauen das alte Gartenhaus ab.', en: "They're taking down the old garden shed." }, note: 'Separable prefix: ab; separates in main clauses in the present and simple past.', patterns: [], ...d,
+});
+const DONG_TU = [
+    dongTu('abbauen', 'ab', 'to take down, reduce', 'baust ab', 'baut ab', 'baute ab', 'hat abgebaut'),
+    dongTu('abfahren', 'ab', 'to depart, leave', 'fährst ab', 'fährt ab', 'fuhr ab', 'ist abgefahren'),
+    dongTu('abschließen', 'ab', 'to lock; to complete, finish', 'schließt ab', 'schließt ab', 'schloss ab', 'hat abgeschlossen'),
+    dongTu('aktualisieren', null, 'to update', 'aktualisierst', 'aktualisiert', 'aktualisierte', 'hat aktualisiert'),
+    dongTu('anfangen', 'an', 'to begin, start', 'fängst an', 'fängt an', 'fing an', 'hat angefangen', { patterns: [{ pattern: 'anfangen mit + Dat.', meaning: 'to start with', example: 'Wir fangen mit Lektion 3 an.' }] }),
+    dongTu('antworten', null, 'to answer', 'antwortest', 'antwortet', 'antwortete', 'hat geantwortet', { card_id: null }),
+    dongTu('arbeiten', null, 'to work', 'arbeitest', 'arbeitet', 'arbeitete', 'hat gearbeitet'),
+    dongTu('auseinandersetzen', 'auseinander', 'to deal with, to look into something closely', 'setzt auseinander', 'setzt auseinander', 'setzte auseinander', 'hat auseinandergesetzt'),
+    dongTu('bleiben', null, 'to stay, remain', 'bleibst', 'bleibt', 'blieb', 'ist geblieben'),
+    dongTu('bringen', null, 'to bring', 'bringst', 'bringt', 'brachte', 'hat gebracht'),
+    dongTu('denken', null, 'to think', 'denkst', 'denkt', 'dachte', 'hat gedacht'),
+    dongTu('einkaufen', 'ein', 'to shop, go shopping', 'kaufst ein', 'kauft ein', 'kaufte ein', 'hat eingekauft'),
+];
+
 export const API: Record<string, Muc> = {
+    '/api/v1/dong-tu': (u) => {
+        const q = u.searchParams.get('q')?.toLowerCase();
+        const data = q ? DONG_TU.filter((v) => `${v.infinitive} ${v.meanings.en}`.toLowerCase().includes(q)) : u.searchParams.get('tach') ? DONG_TU.filter((v) => v.is_separable) : DONG_TU;
+        return { data, meta: { page: 1, per_page: 80, total: q ? data.length : 276, pages: q ? 1 : 4, open: 1, current: { level: 1, chapter: 'K02' }, levels: [276, 353, 181, 121, 4].map((total, i) => ({ level: i + 1, total })) } };
+    },
     '/api/v1/de-luyen': {
         data: [
             thiThu(1, 1, { attempts: 2, best: { percent: 72, passed: true } }), thiThu(2, 2, { doing: true }), thiThu(3, 3, { attempts: 1, best: { percent: 48, passed: false } }), thiThu(4, 4), thiThu(5, 5),
@@ -195,6 +220,20 @@ API['/api/v1/khoa-hoc/K13'] = chuongMot('K13', {
     grammar: ['Perfekt mit haben und sein', 'Partizip II', 'Wechselpräpositionen', 'Verben mit Dativ', 'Possessivartikel im Dativ', 'weil und denn', 'Reflexive Verben', 'Komparativ'],
 }, []);
 
+// Danh sách của từng kỹ năng (đợt 27i): tên bài như trên web thật; bài nghe và ngữ pháp lấy bằng lay_that.py
+const DANG_HOC = { current: { level: 1, chapter: 'K03' } };
+const TEN_DOC = ['Was ist eigentlich typisch deutsch?', 'Pizza, Döner und viele Sprachen', 'Eine Klasse aus aller Welt', 'Chaos im Wohnzimmer', 'Ein Abend im Kino', 'Badespaß im Regen', 'Viel Zeit, wenig Geld', 'Heizen mit Kohle', 'Hunde im ganzen Haus', 'Abschied im Winter', 'Wo ist mein Koffer?', 'Im Loft meines Bruders', 'Eine Woche allein in der Stadt', 'Eine Frau im Wohnzimmer', 'Ein Zettel mit einer Telefonnummer', 'Eine Entschuldigung zum Abendessen', 'Ein Abend in der Bar mit der Cousine', 'Frühstück um elf', 'Der neue Nachbar', 'Post für Oma'];
+const TEN_VIET = ['Anmeldung im Sportverein', 'Bibliotheksausweis', 'Anmeldung zur Stadtführung', 'Anmeldung zur Musikschule', 'Reservierung im Hostel', 'Anmeldung zum Kochkurs', 'Informationen über Dresden', 'Deutschkurse', 'Einladung', 'Arzttermin', 'Wohnungssuche', 'Besuch', 'Verlorene Tasche', 'Abendessen', 'Öffentliche Verkehrsmittel auf dem Land', 'Umzug'];
+const TEN_NOI = ['Mein Alltag', 'Mein Einkauf', 'Mein Weg zur Arbeit', 'Meine Wohnung', 'Meine Freizeit', 'Meine Arbeit', 'Beim Arzt', 'Mein Urlaub', 'Mein Deutschkurs', 'Ein Besuch'];
+const theoCap = <T,>(ten: string[], caps: string[], mot: (title: string, id: number, level: string, i: number) => T) => caps.flatMap((level, c) => ten.map((x, i) => mot(x, c * 100 + i + 1, level, i)));
+Object.assign(API, {
+    '/api/v1/doc': { data: theoCap(TEN_DOC, ['A1', 'A2', 'B1', 'B2'], (title, id, level, i) => ({ id, title, kind: 'story', level, words: 120, questions: 5, read: id <= 3, quiz: id === 1 ? { correct: 4, total: 5 } : id === 2 ? { correct: 5, total: 5 } : null, ...(level !== 'A1' && i > 1 ? { locked: true } : {}) })), meta: DANG_HOC },
+    '/api/v1/viet': { data: theoCap(TEN_VIET, ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], (title, id, level, i) => ({ id, title, level, min_words: 30, max_words: 40, kind: i < 6 && level === 'A1' ? 'form' : 'free', attempts: id <= 2 ? 1 : 0, last: id === 1 ? { score: 8, max: 10 } : id === 2 ? { score: 16, max: 20 } : null })), meta: DANG_HOC },
+    '/api/v1/noi': { data: theoCap(TEN_NOI, ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], (title, id, level) => ({ id, title, level, max_seconds: 60, kind: 'long', seconds: [60, 120], attempts: 0, last: null })), extra: { sentences: true, sets: true }, meta: DANG_HOC },
+    '/api/v1/noi/bo-de': { data: theoCap(['Alltag', 'Einkaufen', 'Verkehr', 'Wohnen', 'Freizeit', 'Arbeit', 'Gesundheit', 'Reisen', 'Lernen', 'Feste'], ['A1', 'A2', 'B1'], (title, id, level) => ({ code: `lw-sp-goe-${level.toLowerCase()}-${id}`, title, certificate: `Goethe-Zertifikat ${level}`, level, parts: 3, done: id === 1 ? 3 : id === 2 ? 1 : 0 })), meta: DANG_HOC },
+    '/api/v1/noi/doc-theo': { data: { groups: theoCap(['Daily life', 'Food', 'Health', 'Home', 'Learning', 'Leisure', 'Shopping', 'Social life', 'Travel', 'Work'], ['A1', 'A2', 'B1'], (topic, id, level) => ({ key: `${level.toLowerCase()}-${topic.toLowerCase().replace(' ', '-')}`, level, topic, total: 100, passed: id === 1 ? 100 : id === 2 ? 42 : 0 })), total: 3000, passed: 142 }, meta: DANG_HOC },
+});
+
 // Bài thật của khoá học, có khi đã chạy tools/xem-thu/lay_that.py (đợt 27d)
 Object.values(import.meta.glob('./that/*.json', { eager: true, import: 'default' })).forEach((x) => Object.assign(API, x));
 
@@ -306,6 +345,12 @@ Object.assign(API, {
 });
 
 export const BIEN_THE: Record<string, () => Record<string, Muc>> = {
+    // Bài nghe của khoá học: tên có mã và loại, ảnh là bìa chương
+    'nghe-k03': () => thay('/api/v1/nghe/5', { title: 'K03A · Was ist das? · Dialog', questions: undefined }),
+    // Danh sách đọc: làm hết A1; tài khoản Free hết bài mở được; có cả tin và truyện, chưa học lộ trình
+    'doc-het': () => ({ '/api/v1/doc': { ...(API['/api/v1/doc'] as { data: Obj[] }), data: (API['/api/v1/doc'] as { data: Obj[] }).data.map((b) => ({ ...b, read: b.level === 'A1' })) } }),
+    'doc-khoa': () => ({ '/api/v1/doc': { data: (API['/api/v1/doc'] as { data: Obj[] }).data.map((b) => ({ ...b, read: !b.locked })), meta: { current: { level: 2, chapter: null } } } }),
+    'doc-kieu': () => ({ '/api/v1/doc': { data: (API['/api/v1/doc'] as { data: Obj[] }).data.map((b, i) => ({ ...b, kind: i % 3 === 1 ? 'news' : 'story' })), meta: { current: null } } }),
     // Thẻ das Brot như dữ liệu mẫu của test e2e: một câu ví dụ, bảng tra có thẻ
     'brot': () => {
         const brot = { front: 'das Brot', article: 'das', word: 'Brot', gender: 'n', forms: 'die Brote', level: 'A1', meanings: { vi: 'bánh mì', en: 'bread', zh: '面包' } };

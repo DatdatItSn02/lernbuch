@@ -60,8 +60,9 @@ describe('Nghe hiểu', () => {
         const goi = giaNoiDung({ ...KIEM, 'GET /api/v1/nghe/5': tuyenBai(), 'POST /api/v1/nghe/5/tra-loi': ketQua() });
         const { container } = renderApp('/nghe/5/cau-hoi');
         const h1 = await screen.findByRole('heading', { level: 1 });
-        expect(h1.textContent).toBe('Nghe hiểu: Im Café');
-        expect(within(h1).getByText('Im Café').getAttribute('lang')).toBe('de');
+        expect(h1.textContent).toBe('Im Café');
+        expect(h1.getAttribute('lang')).toBe('de');
+        expect(screen.getByRole('link', { name: 'Câu hỏi' }).getAttribute('aria-current')).toBe('page');
         expect(container.querySelector('audio')?.hasAttribute('controls')).toBe(true);
         expect(container.textContent).not.toContain('Guten Morgen.');
         expect(screen.queryByText(/Bạn đang làm một đề luyện/)).toBeNull();
@@ -112,6 +113,9 @@ describe('Nghe hiểu', () => {
         renderApp('/nghe/5/cau-hoi?de=3&luot=40&phan=8');
         await screen.findByRole('heading', { level: 1 });
         expect(screen.getByText(/Bạn đang làm một đề luyện/)).toBeTruthy();
+        // Lời thoại là đáp án: làm trong đề thì không có hàng tab, cũng không có nút rời đề
+        expect(screen.queryByRole('navigation', { name: 'Cách luyện' })).toBeNull();
+        expect(screen.queryByRole('link', { name: 'Về danh sách bài nghe' })).toBeNull();
         // Đợt 20: không lộ đáp án từng câu, chỉ thấy sau khi nộp cả phần
         await lamCauThi(chonO('einen Kaffee'));
         expect(await screen.findByRole('heading', { name: 'Welche Tageszeit ist es?' })).toBeTruthy();
@@ -148,17 +152,20 @@ describe('Nghe hiểu', () => {
         expect((gui[1].body as { answers: unknown[] }).answers).toHaveLength(2);
     });
 
-    it('danh sách bài nghe: link "Nghe hiểu (2 câu hỏi)" chỉ ở bài có câu hỏi', async () => {
-        const bai = (id: number, title: string, doi = {}) => ({ id, title, level: 'A1', kind: 'youtube', timed: true, segments: 3, passed: 0, own: false, ...doi });
-        giaNoiDung({
-            'GET /api/v1/nghe': () => ({
-                json: { data: { library: [bai(1, 'Im Café', { questions: 2 }), bai(2, 'Am Bahnhof')], mine: [], failed: [] }, meta: { limit: 3, can_create: true } },
-            }),
-        });
-        renderApp('/nghe');
-        const tv = await screen.findByRole('region', { name: 'Thư viện' });
-        const link = within(tv).getByRole('link', { name: 'Nghe hiểu (2 câu hỏi)' });
-        expect(link.getAttribute('href')).toBe('/nghe/1/cau-hoi');
-        expect(within(tv).getAllByRole('link', { name: /Nghe hiểu/ })).toHaveLength(1);
+    it('đợt 27i: tab Câu hỏi chỉ có ở bài có câu hỏi, giữ đường về của bài đang học', async () => {
+        const ve = encodeURIComponent('/khoa-hoc/K05/S02/hoc?b=3');
+        giaNoiDung({ 'GET /api/v1/nghe/5': tuyenBai() });
+        const { unmount } = renderApp(`/nghe/5?ve=${ve}`);
+        const tab = within(await screen.findByRole('navigation', { name: 'Cách luyện' }));
+        expect(tab.getByRole('link', { name: 'Câu hỏi' }).getAttribute('href')).toBe(`/nghe/5/cau-hoi?ve=${ve}`);
+        fireEvent.click(tab.getByRole('link', { name: 'Câu hỏi' }));
+        expect(await screen.findByRole('heading', { name: 'Was möchte die Person?' })).toBeTruthy();
+        unmount();
+
+        quenDaTai();
+        giaNoiDung({ 'GET /api/v1/nghe/5': tuyenBai({ questions: [] }) });
+        renderApp('/nghe/5');
+        await screen.findByRole('navigation', { name: 'Cách luyện' });
+        expect(screen.queryByRole('link', { name: 'Câu hỏi' })).toBeNull();
     });
 });

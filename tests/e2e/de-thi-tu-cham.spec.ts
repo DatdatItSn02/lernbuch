@@ -36,7 +36,7 @@ test('đề A1 không có AI: vào thẳng phần đầu, biểu mẫu, e-mail t
 
     await page.goto('/app/de-luyen');
     const ho = page.getByRole('region', { name: 'Goethe-Format A1' });
-    await expect(ho.getByText('80 phút · 11 phần · đạt từ 60/100')).toBeVisible();
+    await expect(ho.getByText('80 phút', { exact: true })).toBeVisible();
     await kiem(page, info, 'danh-sach');
     await ho.getByRole('link', { name: /Übungstest 1/ }).click();
     await page.getByRole('button', { name: 'Bắt đầu làm' }).click();

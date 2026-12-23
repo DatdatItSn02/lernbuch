@@ -1,42 +1,16 @@
-// Giao diện L, đợt 5d: LocChip, DongThuVien, SauNut.
-import { fireEvent, render, screen, within } from '@testing-library/react';
+// Giao diện L, đợt 5d: DongThuVien, SauNut.
+import { fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 import { MemoryRouter } from 'react-router';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { SauNut } from './SauNut';
-import { DongThuVien, LocChip } from './ThuVienL';
+import { DongThuVien } from './ThuVienL';
 
 beforeEach(() => {
     document.documentElement.dataset.skin = 'l';
 });
 afterEach(() => {
     delete document.documentElement.dataset.skin;
-});
-
-const CAC = [
-    { gia: 'A1', ten: 'A1' },
-    { gia: 'A2', ten: 'A2' },
-];
-
-describe('LocChip', () => {
-    it('ô "tất cả" chọn sẵn; bấm A2 gọi onDoi("A2"); nhóm có tên', () => {
-        const onDoi = vi.fn();
-        render(<LocChip nhan="Lọc theo cấp" tatCa="Mọi cấp" cac={CAC} gia="" onDoi={onDoi} />);
-        const nhom = screen.getByRole('group', { name: 'Lọc theo cấp' });
-        expect(within(nhom).getByRole('button', { name: 'Mọi cấp' }).getAttribute('aria-pressed')).toBe('true');
-        expect(within(nhom).getByRole('button', { name: 'A2' }).getAttribute('aria-pressed')).toBe('false');
-        fireEvent.click(within(nhom).getByRole('button', { name: 'A2' }));
-        expect(onDoi).toHaveBeenCalledWith('A2');
-    });
-
-    it('gia="A2": chỉ A2 được chọn; bấm "tất cả" gọi onDoi("")', () => {
-        const onDoi = vi.fn();
-        render(<LocChip nhan="Lọc" tatCa="Mọi cấp" cac={CAC} gia="A2" onDoi={onDoi} />);
-        const chon = screen.getAllByRole('button').filter((b) => b.getAttribute('aria-pressed') === 'true');
-        expect(chon.map((b) => b.textContent)).toEqual(['A2']);
-        fireEvent.click(screen.getByRole('button', { name: 'Mọi cấp' }));
-        expect(onDoi).toHaveBeenCalledWith('');
-    });
 });
 
 describe('DongThuVien', () => {

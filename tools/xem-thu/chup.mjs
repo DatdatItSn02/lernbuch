@@ -63,6 +63,9 @@ const CANH = [
             { ten: `n${i}d-hoi-thoai-${co}`, co, toi, ai: true, d: '/khoa-hoc/K05/S02/hoc?b=3', buoc: cau2 },
         ];
     }),
+    { ten: 'nx1-k03', co: 'dien-thoai', ai: true, bt: 'nghe-k03', d: '/nghe/5' },
+    { ten: 'nx2-k03', co: 'may-tinh', ai: true, bt: 'nghe-k03', d: '/nghe/5/loi-thoai' },
+    { ten: 'nx3-them', co: 'dien-thoai', ai: true, d: '/nghe/5', buoc: async (p) => { await p.getByRole('button', { name: 'Thêm lựa chọn' }).click(); await p.waitForTimeout(600); } },
     // c = Chủ đề (đợt 27g): đang học, chưa có bìa, theo chủ đề, Giao tiếp, trình độ khoá
     ...[['hep'], ['dien-thoai'], ['may-tinh-bang'], ['may-tinh'], ['dien-thoai', true], ['may-tinh', true]].flatMap(([co, toi], i) => [
         { ten: `c${i}a-dang-hoc-${co}`, co, toi, ai: true, d: '/chu-de' },
@@ -84,6 +87,19 @@ const CANH = [
     ),
     { ten: 'sx1-khach', co: 'dien-thoai', ai: true, bt: 'cd-khach', d: '/cai-dat' },
     { ten: 'sx2-trinh-do', co: 'dien-thoai', ai: true, bt: 'cd-ai', d: '/cai-dat/viec-hoc', buoc: async (p) => { await p.getByRole('button', { name: 'Đổi trình độ' }).click(); await p.waitForTimeout(500); } },
+    // p = danh sách của từng kỹ năng (đợt 27i): đọc, viết, nói, nghe, ngữ pháp, bộ đề nói, đọc theo
+    ...[['hep'], ['dien-thoai'], ['may-tinh-bang'], ['may-tinh'], ['dien-thoai', true], ['may-tinh', true]].flatMap(([co, toi], i) =>
+        [['a-doc', '/doc'], ['b-viet', '/viet'], ['c-noi', '/noi'], ['d-nghe', '/nghe'], ['e-ngu-phap', '/ngu-phap'], ['f-bo-de', '/noi/bo-de'], ['g-doc-theo', '/noi/doc-theo']].map(([ten, d]) => ({ ten: `p${i}${ten}-${co}`, co, toi, ai: true, d, caTrang: true })),
+    ),
+    // y: bảng động từ (đợt 27i): danh sách, một động từ đang mở, đang tìm
+    ...[['hep'], ['dien-thoai'], ['may-tinh-bang'], ['may-tinh'], ['dien-thoai', true], ['may-tinh', true]].flatMap(([co, toi], i) => [
+        { ten: `y${i}a-dong-tu-${co}`, co, toi, ai: true, d: '/dong-tu', caTrang: true },
+        { ten: `y${i}b-mo-${co}`, co, toi, ai: true, d: '/dong-tu', buoc: async (p) => { await p.getByRole('button', { name: /^anfangen/ }).click(); await p.waitForTimeout(400); } },
+    ]),
+    { ten: 'yx-tim', co: 'dien-thoai', ai: true, d: '/dong-tu?q=to&tach=1' },
+    ...['doc-het', 'doc-khoa', 'doc-kieu'].map((bt) => ({ ten: `px-${bt}`, co: 'dien-thoai', ai: true, bt, d: '/doc' })),
+    { ten: 'px-cap', co: 'dien-thoai', ai: true, d: '/doc', buoc: async (p) => { await p.getByRole('button', { name: 'A1, đổi trình độ' }).click(); await p.waitForTimeout(600); } },
+    { ten: 'px-moi-cap', co: 'may-tinh', ai: true, d: '/doc?cap=tat-ca' },
     // d = trang một chủ đề (đợt 27g)
     ...[['hep'], ['dien-thoai'], ['may-tinh-bang'], ['may-tinh'], ['dien-thoai', true], ['may-tinh', true]].flatMap(([co, toi], i) => [
         { ten: `d${i}a-tu-${co}`, co, toi, ai: true, d: '/chu-de/lw-k03b-x', caTrang: true },

@@ -10,6 +10,7 @@ use App\Support\Doc\BaiDoc;
 use App\Support\Goi\KhoaNoiDung;
 use App\Support\Hoc\BoThe;
 use App\Support\Hoc\TheRieng;
+use App\Support\KhoaHocChuong;
 use App\Support\Nghe\BaiNghe;
 use App\Support\Nghe\ChepLoiThoai;
 use App\Support\Nghe\PhuDe\TaiPhuDe;
@@ -43,6 +44,7 @@ class NgheController extends Controller
                 'subtitles' => TaiPhuDe::bat() && ! KhachXemThu::la($user),
                 'ai_transcribe' => $cd['transcribe_enabled'] && ! KhachXemThu::la($user),
                 'ai_transcribe_minutes' => $cd['transcribe_max_minutes'],
+                'current' => KhoaHocChuong::dangHoc($user),
             ],
         ]);
     }

@@ -1,6 +1,6 @@
-import { ChevronLeft, Mic, Square, X } from 'lucide-react';
+import { Mic, Square, X } from 'lucide-react';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { useParams } from 'react-router';
 import { MoiNangCap } from '../../components/Goi';
 import { AudioButton } from '../../components/AudioButton';
 import { chuLoi, CongAi } from '../../components/ai/CongAi';
@@ -8,8 +8,9 @@ import { BangDiemL } from '../../components/BangDiemL';
 import { DaiDeLuyen } from '../../components/DaiDeLuyen';
 import { NutTuCham, TuChamPhan } from '../../components/de/TuChamPhan';
 import { ConLuotAi, DsLoi, gioMoi, NUT_AI, NUT_PHU_AI } from '../../components/ai/KetQuaAi';
-import { CanhBai, NUT_TREN_CANH } from '../../components/CanhBai';
+import { CanhBai } from '../../components/CanhBai';
 import { GhiNgheLai, NutNgheLai } from '../../components/noi/GhiNgheLai';
+import { NutVe, LinkVe } from '../../components/NutVe';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { coTabAi } from '../../lib/ai';
@@ -317,9 +318,7 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
                 rong
                 dau={
                     thamDe === null && (
-                        <Link to="/noi" aria-label={t('baiNoi.veDanhSach')} className={NUT_TREN_CANH}>
-                            <ChevronLeft size={24} aria-hidden="true" />
-                        </Link>
+                        <NutVe tren="canh" macDinh="/noi" nhan={t('baiNoi.veDanhSach')} />
                     )
                 }
             >
@@ -331,9 +330,7 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
             {daGo ? (
                 <div role="alert" className={`border-t border-line ${LE} py-5`}>
                     <p>{t('baiNoi.daGo')}</p>
-                    <Link to="/noi" className={`${NUT_VIEN} mt-3`}>
-                        {t('baiNoi.veDanhSach')}
-                    </Link>
+                    <LinkVe macDinh="/noi" nhan={t('baiNoi.veDanhSach')} className={`${NUT_VIEN} mt-3`} />
                 </div>
             ) : (
                 <>

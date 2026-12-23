@@ -9,6 +9,7 @@ import { so, t, type Khoa } from '../../i18n';
 import { LoiApi } from '../../lib/api';
 import { duongVe, type Bo } from '../../lib/boThe';
 import { kemVe, useVe } from '../../lib/duongVe';
+import { tenBaiNghe } from '../../lib/theoChuong';
 import { apiNghe, type BaiNgheChiTiet, type DaLuuRut, type GoiYRut, type LoaiMucRut } from '../../lib/nghe';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
@@ -28,7 +29,7 @@ export default function TuVungBaiNghe() {
     const { id = '' } = useParams();
     const soBai = Number(id);
     const { duLieu, loi, taiLai } = useApi<{ data: BaiNgheChiTiet }>(`/nghe/${soBai}`);
-    const ten = duLieu?.data.title ?? '';
+    const ten = tenBaiNghe(duLieu?.data.title ?? '');
     useTitle(ten ? t('nghe.rutTuTieuDe', { ten }) : t('nghe.rutTu'));
 
     return (

@@ -3,7 +3,7 @@
 
   python3 -I tools/xem-thu/lay_that.py <thư mục raw_v7> [K01 K05 …]
 
-Ghi tools/xem-thu/that/{ngu-phap,khoa-hoc}.json (không commit). Tách khối ngữ pháp như app/Support/NhapLernweb/ChuyenVanBan.php (h2 + md).
+Ghi tools/xem-thu/that/{ngu-phap,khoa-hoc,danh-sach}.json (không commit; danh-sach: danh sách bài nghe và bài ngữ pháp, đợt 27i). Tách khối ngữ pháp như app/Support/NhapLernweb/ChuyenVanBan.php (h2 + md).
 """
 import json
 import re
@@ -41,10 +41,16 @@ def main():
     chon = sys.argv[2:]
     np, kh = {}, {}
     bai = []
+    chuong, nghe, cap_cua = [], [], {}
     for f in sorted(goc.glob('K*.json')):
         d = json.loads(f.read_text(encoding='utf-8'))
         ma = d['meta']['id']
         cap = d['meta']['level'][:2]
+        chuong.append({'code': f'{cap}-{ma}', 'level': cap, 'no': 0, 'name': f"{ma} · {d['meta']['title_de']} · {d['meta'].get('title_en')}", 'subgroups': []})
+        # Như GoiNghe.php: hội thoại của từng bài, rồi bài nghe của chương
+        nghe += [f'{m[1]} · {m[2]} · Dialog' for s in d['sections'] if (m := re.match(r'^(K\d\d[A-Z]) · (.*?)(?: — |$)', s['title']))]
+        nghe.append(f"{ma} · {d['meta']['title_de']} · Hörtext")
+        cap_cua[ma] = cap
         for i, s in enumerate(d['sections']):
             ten, _, tieng_anh = s['title'].partition(' — ')
             m = re.match(r'^(K\d\d[A-Z]) · (.*)$', ten)
@@ -81,6 +87,20 @@ def main():
     RA.mkdir(exist_ok=True)
     (RA / 'ngu-phap.json').write_text(json.dumps(np, ensure_ascii=False), encoding='utf-8')
     (RA / 'khoa-hoc.json').write_text(json.dumps(kh, ensure_ascii=False), encoding='utf-8')
+    hoc = {'level': 1, 'chapter': 'K03'}
+    ds = {
+        '/api/v1/ngu-phap': {
+            'data': {'chapters': chuong, 'lessons': [{**{k: v for k, v in np[f'/api/v1/ngu-phap/{s}']['data'].items() if k in ('slug', 'title', 'level', 'role', 'title_de')},
+                                                      'title_local': None, 'subgroup': None, 'chapter': np[f'/api/v1/ngu-phap/{s}']['data']['chapter']['code'], 'exercises': 23} for s in bai]},
+            'meta': {'read': bai[:7], 'current': hoc},
+        },
+        '/api/v1/nghe': {
+            'data': {'library': [{'id': 100 + i, 'title': x, 'level': cap_cua[x[:3]], 'kind': 'tts', 'timed': True, 'segments': 12, 'passed': 12 if i < 8 else 5 if i == 8 else 0, 'own': False} for i, x in enumerate(nghe)],
+                     'mine': [], 'failed': [{'id': 101, 'title': nghe[1], 'count': 3}]},
+            'meta': {'limit': 50, 'can_create': True, 'subtitles': False, 'ai_transcribe': False, 'ai_transcribe_minutes': 10, 'current': hoc},
+        },
+    }
+    (RA / 'danh-sach.json').write_text(json.dumps(ds, ensure_ascii=False), encoding='utf-8')
     print(len(np), 'bài ngữ pháp,', len(kh), 'phần')
 
 

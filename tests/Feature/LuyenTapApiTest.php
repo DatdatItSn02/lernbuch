@@ -287,7 +287,8 @@ it('bảng động từ: theo chữ cái, tìm nguyên mẫu hoặc nghĩa khôn
 
     $r = $this->getJson('/api/v1/dong-tu')->assertOk();
     expect(array_column($r->json('data'), 'infinitive'))->toBe(['anrufen', 'backen', 'lesen'])
-        ->and($r->json('meta'))->toBe(['page' => 1, 'per_page' => DongTu::MOI_TRANG, 'total' => 3, 'pages' => 1])
+        ->and($r->json('meta'))->toBe(['page' => 1, 'per_page' => DongTu::MOI_TRANG, 'total' => 3, 'pages' => 1, 'open' => null, 'current' => null,
+            'levels' => [['level' => 1, 'total' => 2], ['level' => 2, 'total' => 1]]])
         ->and($ten('?q=doc'))->toBe(['lesen'])
         ->and($ten('?q=ĐỌC'))->toBe(['lesen'])
         ->and($ten('?q=LESEN'))->toBe(['lesen'])
@@ -309,6 +310,38 @@ it('bảng động từ: theo chữ cái, tìm nguyên mẫu hoặc nghĩa khôn
 
     $this->getJson('/api/v1/dong-tu?trang=0')->assertUnprocessable()->assertJsonValidationErrors('trang');
     $this->getJson('/api/v1/dong-tu?cap=x')->assertUnprocessable()->assertJsonValidationErrors('cap');
+});
+
+it('cap=dang-hoc: cấp mở sẵn là trình độ đang học, cấp ít động từ quá thì cấp dưới gần nhất có đủ, chưa cấp nào đủ thì mọi cấp', function () {
+    $this->actingAs(User::factory()->create());
+    $bang = fn (string $q = '') => $this->getJson('/api/v1/dong-tu?'.$q)->assertOk();
+    $them = function (int $cap, int $so) {
+        $mau = (array) DB::table('verbs')->where('infinitive', 'lesen')->first();
+        unset($mau['id']);
+        DB::table('verbs')->insert(array_map(fn (int $i) => [...$mau, 'infinitive' => "verb{$cap}n{$i}", 'level' => $cap], range(1, $so)));
+    };
+
+    // Ba động từ mẫu: chưa cấp nào đủ
+    expect($bang('cap=dang-hoc')->json('meta.open'))->toBeNull()
+        ->and($bang('cap=dang-hoc')->json('meta.total'))->toBe(3)
+        ->and($this->getJson('/api/v1/dong-tu/luyen?cap=dang-hoc')->assertOk()->json('data'))->toHaveCount(3);
+
+    $them(1, DongTu::DU_DE_MO);
+    $them(3, DongTu::DU_DE_MO);
+    $them(5, DongTu::DU_DE_MO - 1);
+    // Chưa chọn trình độ: cấp thấp nhất có đủ; không gửi cap thì vẫn là mọi cấp
+    expect($bang('cap=dang-hoc')->json('meta'))->toMatchArray(['open' => 1, 'current' => null, 'total' => DongTu::DU_DE_MO + 2])
+        ->and($bang()->json('meta.total'))->toBe(3 * DongTu::DU_DE_MO + 2)
+        ->and(array_column($bang()->json('meta.levels'), 'total', 'level'))->toBe([1 => 22, 2 => 1, 3 => 20, 5 => 19])
+        ->and(collect($this->getJson('/api/v1/dong-tu/luyen?cap=dang-hoc&n=40')->json('data'))->pluck('verb')->filter(fn (string $v) => preg_match('/^verb[^1]/', $v) === 1)->all())->toBe([]);
+
+    // Trình độ đang học → cấp mở sẵn
+    foreach ([1 => 1, 2 => 1, 3 => 3, 4 => 3, 5 => 3, 6 => 3] as $dangHoc => $mo) {
+        expect(DongTu::capMoSan(DongTu::soTheoCap(), $dangHoc))->toBe($mo);
+    }
+    expect(DongTu::capMoSan([], 1))->toBeNull()
+        // Chỉ cấp trên trình độ mới có đủ: mở cấp thấp nhất có đủ
+        ->and(DongTu::capMoSan([1 => 3, 4 => 90], 2))->toBe(4);
 });
 
 it('luyện chia động từ: mỗi động từ một câu, đáp án đúng dạng hỏi; máy chủ chấm lại theo mã câu, 10 xu mỗi câu đúng', function () {

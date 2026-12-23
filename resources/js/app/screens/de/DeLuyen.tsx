@@ -1,8 +1,9 @@
-import { ArrowRight, Check, ChevronLeft, X } from 'lucide-react';
+import { ArrowRight, Check, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type RefObject } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { MoiNangCap } from '../../components/Goi';
 import { con5Phut, SoGio, useConLai } from '../../components/de/DongHoDe';
+import { NutVe } from '../../components/NutVe';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { LoiApi } from '../../lib/api';
@@ -137,10 +138,7 @@ function ManDe({ de }: { de: DeChiTiet }) {
     return (
         <Sheet>
             <div className={`${LE} pt-6 pb-4`}>
-                <Link to="/de-luyen" className="inline-flex min-h-11 items-center gap-1 text-label font-semibold text-ink-2 hover:text-ink">
-                    <ChevronLeft size={18} aria-hidden="true" />
-                    {t('deLuyen.veDanhSach')}
-                </Link>
+                <NutVe macDinh="/de-luyen" nhan={t('deLuyen.veDanhSach')} />
                 <h1 className="text-headline font-bold break-words">{de.title}</h1>
                 <p className="mt-1 text-label text-ink-2 tabular-nums">
                     {[

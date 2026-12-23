@@ -92,11 +92,25 @@ function mo(duong: string, doi: Record<string, Tuyen> = {}) {
 }
 
 describe("Bộ đề nói", () => {
-    it("danh sách: chứng chỉ, số phần, đã luyện", async () => {
-        mo("/noi/bo-de");
-        const l = await screen.findByRole("link", { name: /Arbeit/ });
-        expect(l.textContent).toContain("Goethe-Zertifikat B1 · 2 phần");
-        expect(l.textContent).toContain("đã luyện 1/2");
+    it("danh sách: một chứng chỉ thì tên chứng chỉ là tiêu đề, nhiều thì chia nhóm; số phần đã luyện, điểm tự chấm; về Bài nói", async () => {
+        const bo = (code: string, title: string, doi = {}) => ({ code, title, certificate: "Goethe-Zertifikat B1", level: "B1", parts: 3, done: 0, ...doi });
+        const ds = [bo("a", "Arbeit", { done: 1 }), bo("b", "Reisen", { done: 3, score: { scaled: 82, max: 100 } }), bo("c", "Wohnen")];
+        mo("/noi/bo-de", { "GET /api/v1/noi/bo-de": () => ({ json: { data: ds } }) });
+        expect(await screen.findByRole("heading", { level: 2, name: "Goethe-Zertifikat B1" })).toBeTruthy();
+        expect(screen.getByRole("link", { name: "Về Bài nói" }).getAttribute("href")).toBe("/noi");
+        const l = screen.getByRole("link", { name: "Arbeit, Goethe-Zertifikat B1 · 3 phần, đã luyện 1/3" });
+        expect(l.getAttribute("href")).toBe("/noi/bo-de/a");
+        expect(l.closest("li")!.querySelector('[data-ket-qua="chua"]')?.textContent).toBe("1/3");
+        const xong = screen.getByRole("link", { name: /^Reisen, .* tự chấm 82\/100$/ });
+        expect(xong.closest("li")!.querySelector('[data-ket-qua="dat"]')?.textContent).toBe("82/100");
+        expect(screen.getByRole("link", { name: "Luyện bộ này: Arbeit" })).toBeTruthy();
+    });
+
+    it("danh sách có hai chứng chỉ: chia theo chứng chỉ", async () => {
+        const bo = (code: string, certificate: string) => ({ code, title: code, certificate, level: "B1", parts: 3, done: 0 });
+        mo("/noi/bo-de", { "GET /api/v1/noi/bo-de": () => ({ json: { data: [bo("a", "Goethe B1"), bo("b", "telc B1")] } }) });
+        await screen.findByRole("heading", { level: 2, name: "Tất cả bài" });
+        expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(["Goethe B1", "telc B1"]);
     });
 
     it("một bộ: thời gian, từng phần, khối lồng nhau, bài mẫu trong details, nhãn lạ không hiện, đề nói dài", async () => {

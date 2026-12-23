@@ -39,8 +39,9 @@ test('đề viết nhập: danh sách, biểu mẫu chấm ngay, viết lại c�
     const loi = ghiLoi(page);
     await dangNhap(page, emailHoc(info.project.name, 41));
 
-    await page.goto('/app/viet');
+    await page.goto('/app/viet?cap=B1');
     await expect(page.getByRole('link', { name: /^Forum: Sport/ })).toContainText('B1 · 60–80 từ');
+    await page.goto('/app/viet');
     const form = page.getByRole('link', { name: /^Anmeldung Sprachkurs/ });
     await expect(form).toContainText('A1 · Điền biểu mẫu');
     await kiem(page, info, 'danh-sach');

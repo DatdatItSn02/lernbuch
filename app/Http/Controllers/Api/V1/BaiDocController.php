@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Support\De\LamDe;
 use App\Support\Doc\BaiDoc;
 use App\Support\Goi\KhoaNoiDung;
+use App\Support\KhoaHocChuong;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -18,7 +19,10 @@ class BaiDocController extends Controller
     {
         $user = $this->nguoiDung($request);
 
-        return response()->json(['data' => KhoaNoiDung::choDanhSach($user, 'read', BaiDoc::thuVien(), BaiDoc::danhSach($user))]);
+        return response()->json([
+            'data' => KhoaNoiDung::choDanhSach($user, 'read', BaiDoc::thuVien(), BaiDoc::danhSach($user)),
+            'meta' => ['current' => KhoaHocChuong::dangHoc($user)],
+        ]);
     }
 
     public function show(Request $request, string $id): JsonResponse

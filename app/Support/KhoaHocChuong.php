@@ -5,6 +5,7 @@ namespace App\Support;
 use App\Http\Middleware\KhachXemThu;
 use App\Models\User;
 use App\Support\Ai\TuChoiAi;
+use App\Support\Goi\Goi;
 use App\Support\LuyenTap\BaiTap;
 use App\Support\LuyenTap\NguPhap;
 use App\Support\Nghe\BaiNghe;
@@ -594,6 +595,21 @@ final class KhoaHocChuong
         $nhom = NoiDung::cacChuDe()->where('id', $vua->parent_id)->value('slug');
 
         return $nhom === null ? null : ['group' => (string) $nhom, 'parent' => (string) $vua->slug];
+    }
+
+    /**
+     * Giao diện L đợt 27i: chỗ đang học theo lộ trình, để các danh sách luyện kỹ năng (Đọc, Nghe, Viết, Nói, Ngữ pháp) mở sẵn đúng
+     * trình độ và đúng chương. chapter là chương của bài học tiếp; không còn bài nào mở được thì null, level khi đó là trình độ đã
+     * chọn. Khách, người chưa chọn trình độ và chưa học bài nào: null.
+     *
+     * @return array{level: int, chapter: string|null}|null
+     */
+    public static function dangHoc(User $u): ?array
+    {
+        $ma = self::hocTiep($u, Goi::khiKhoa($u))['chapter'] ?? null;
+        $cap = $ma !== null ? self::cacChuong()->where('course_chapters.code', $ma)->value('course_chapters.level') : self::trinhDo($u);
+
+        return $cap === null ? null : ['level' => (int) $cap, 'chapter' => $ma];
     }
 
     /**

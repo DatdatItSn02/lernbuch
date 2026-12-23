@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Support\Goi\Goi;
 use App\Support\Goi\KhoaNoiDung;
+use App\Support\KhoaHocChuong;
 use App\Support\LuyenTap\BaiTap;
 use App\Support\LuyenTap\DienCau;
 use App\Support\LuyenTap\VietCau;
@@ -26,7 +27,7 @@ class BaiTapController extends Controller
         $ds = BaiTap::danhSach($user);
         $ds['sets'] = KhoaNoiDung::choDanhSach($user, 'exercise', BaiTap::cacBo(), $ds['sets'], 'slug');
 
-        return response()->json(['data' => $ds]);
+        return response()->json(['data' => $ds, 'meta' => ['current' => KhoaHocChuong::dangHoc($user)]]);
     }
 
     /** Sổ tay câu sai (G3 tuần 5). */

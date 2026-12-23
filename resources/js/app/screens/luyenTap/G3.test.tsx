@@ -1,15 +1,15 @@
 import 'fake-indexeddb/auto';
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { giaApi } from '../../../test/fakeApi';
-import { BAI_GIONG, CHUONG, DS_BAI_TAP, DS_NGU_PHAP } from '../../../test/luyenTapGia';
+import { BAI_GIONG, CHUONG, DS_BAI_TAP } from '../../../test/luyenTapGia';
 import { giaNoiDung, trangChuDe } from '../../../test/noiDungGia';
 import { renderApp } from '../../../test/render';
-import type { BaiNguPhap, BoBai, Chuong, DanhSachBaiTap, DanhSachNguPhap } from '../../lib/baiTap';
+import type { BaiNguPhap, BoBai, Chuong, DanhSachBaiTap } from '../../lib/baiTap';
 import { datLaiChoTest } from '../../lib/hangCho';
 
-// G3 tuần 1: tên Đức và tên theo tiếng, nhóm con của chương, phần Tra cứu; liên kết bài và chủ đề;
-// bộ dài có phiên ngắn, chương chưa có bài luyện.
+// G3 tuần 1: tên Đức và tên theo tiếng; liên kết bài và chủ đề; bộ dài có phiên ngắn, chương chưa có bài luyện.
+// Danh sách bài (nhóm con của chương, tra cứu) ở DanhSachNguPhap.test.tsx.
 
 const B26: Chuong = {
     code: 'B2-6',
@@ -19,53 +19,6 @@ const B26: Chuong = {
     subgroups: [
         { code: 'B2-6A', name: 'Nghĩa của từ nối' },
         { code: 'B2-6B', name: 'Mục đích và điều kiện' },
-    ],
-};
-
-const DS: DanhSachNguPhap = {
-    chapters: [...DS_NGU_PHAP.chapters, B26],
-    lessons: [
-        ...DS_NGU_PHAP.lessons,
-        {
-            slug: 'tra-nhanh',
-            title: 'Tra nhanh',
-            role: 'reference',
-            title_de: null,
-            title_local: 'Tra nhanh: mạo từ, đại từ',
-            level: 'A1',
-            chapter: null,
-            exercises: 0,
-        },
-        {
-            slug: 'g-B2-63',
-            title: 'Textkohärenz  ·  Liên kết văn bản',
-            title_de: 'Textkohärenz',
-            title_local: 'Liên kết văn bản',
-            level: 'B2',
-            chapter: 'B2-6',
-            subgroup: null,
-            exercises: 0,
-        },
-        {
-            slug: 'g-B2-61',
-            title: 'Konnektoren  ·  Từ nối',
-            title_de: 'Konnektoren',
-            title_local: 'Từ nối',
-            level: 'B2',
-            chapter: 'B2-6',
-            subgroup: 'B2-6A',
-            exercises: 40,
-        },
-        {
-            slug: 'g-B2-62',
-            title: 'Finalsätze  ·  Câu chỉ mục đích',
-            title_de: 'Finalsätze',
-            title_local: 'Câu chỉ mục đích',
-            level: 'B2',
-            chapter: 'B2-6',
-            subgroup: 'B2-6B',
-            exercises: 0,
-        },
     ],
 };
 
@@ -79,79 +32,6 @@ afterEach(async () => {
 });
 
 describe('Ngữ pháp G3', () => {
-    it('tên Đức là dòng chính (lang="de"), tên theo tiếng là dòng phụ; nhóm con theo thứ tự, bài không nhóm sau cùng', async () => {
-        giaApi({ 'GET /api/v1/ngu-phap': () => ({ json: { data: DS } }) });
-        renderApp('/ngu-phap');
-
-        const chuong = (await screen.findByText('6. Từ nối và mệnh đề')).closest('details') as HTMLElement;
-        const link = within(chuong).getByRole('link', { name: /Konnektoren/ });
-        expect(within(link).getByText('Konnektoren').getAttribute('lang')).toBe('de');
-        expect(link.textContent).toContain('· Từ nối');
-        expect(
-            within(chuong)
-                .getAllByRole('heading', { level: 3 })
-                .map((h) => h.textContent),
-        ).toEqual(['Nghĩa của từ nối', 'Mục đích và điều kiện']);
-        // Thứ tự hiện: nhóm A, nhóm B, rồi bài không nhóm (dù bài đó xếp trước trong dữ liệu)
-        expect(
-            within(chuong)
-                .getAllByRole('link')
-                .map((a) => a.getAttribute('href')),
-        ).toEqual(['/ngu-phap/g-B2-61', '/ngu-phap/g-B2-62', '/ngu-phap/g-B2-63']);
-        // Bài không tên Đức: dòng chính là title_local, không gắn lang
-        const tra = screen.getByRole('link', {
-            name: /Tra nhanh: mạo từ, đại từ/,
-        });
-        expect(tra.querySelector('[lang="de"]')).toBeNull();
-    });
-
-    it('phần Tra cứu ở cuối, chia theo cấp, có liên kết nhảy kèm số bài; số bài của cấp chỉ tính bài theo chương', async () => {
-        giaApi({ 'GET /api/v1/ngu-phap': () => ({ json: { data: DS } }) });
-        const cuon = vi.fn();
-        Element.prototype.scrollIntoView = cuon;
-        renderApp('/ngu-phap');
-
-        const phan = await screen.findByRole('region', {
-            name: 'Tra cứu và ôn tổng hợp',
-        });
-        expect(within(phan).getByText('Bài tổng hợp và bảng tra nhanh, không nằm trong lộ trình chương.')).toBeTruthy();
-        expect([...phan.querySelectorAll('summary')].map((s) => s.firstElementChild?.textContent)).toEqual(['A1']);
-        expect(
-            within(phan)
-                .getAllByRole('link')
-                .map((a) => a.getAttribute('href')),
-        ).toEqual(['/ngu-phap/a1-1', '/ngu-phap/tra-nhanh']);
-        // Tra cứu là phần cuối trang (sau Chuyên đề)
-        const h2 = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
-        expect(h2.at(-1)).toBe('Tra cứu và ôn tổng hợp');
-        expect(screen.getByRole('heading', { level: 2, name: /A1/ }).textContent).toBe('A13 điểm ngữ pháp');
-
-        fireEvent.click(screen.getByRole('link', { name: 'Tra cứu (2)' }));
-        expect(cuon).toHaveBeenCalled();
-    });
-
-    it('lọc cấp và ô tìm áp dụng cho cả phần Tra cứu; tìm khớp cả tên Đức', async () => {
-        giaApi({ 'GET /api/v1/ngu-phap': () => ({ json: { data: DS } }) });
-        renderApp('/ngu-phap');
-        await screen.findByRole('region', { name: 'Tra cứu và ôn tổng hợp' });
-
-        fireEvent.click(screen.getByRole('button', { name: 'B2' }));
-        expect(screen.queryByRole('region', { name: 'Tra cứu và ôn tổng hợp' })).toBeNull();
-        expect(screen.queryByRole('link', { name: /Tra cứu \(/ })).toBeNull();
-        expect(screen.getByText('6. Từ nối và mệnh đề')).toBeTruthy();
-
-        fireEvent.click(screen.getByRole('button', { name: 'Tất cả cấp' }));
-        const tim = screen.getByRole('searchbox', { name: 'Tìm bài ngữ pháp' });
-        fireEvent.change(tim, { target: { value: 'finalsaetze' } });
-        await waitFor(() => expect(screen.queryByRole('link', { name: /Konnektoren/ })).toBeNull());
-        expect(screen.getByRole('link', { name: /Finalsätze/ })).toBeTruthy();
-
-        fireEvent.change(tim, { target: { value: 'tra nhanh' } });
-        await waitFor(() => expect(screen.queryByRole('link', { name: /Finalsätze/ })).toBeNull());
-        expect(within(screen.getByRole('region', { name: 'Tra cứu và ôn tổng hợp' })).getAllByRole('link')).toHaveLength(1);
-        expect(screen.getByRole('link', { name: 'Tra cứu (1)' })).toBeTruthy();
-    });
-
     const bai: BaiNguPhap = {
         ...BAI_GIONG,
         slug: 'g-B2-62',
@@ -301,7 +181,7 @@ describe('Bài tập G3', () => {
 
     it('bộ dài hơn cỡ phiên: nút chính "Luyện 10 câu", nút phụ "Cả bộ (40)"; bộ ngắn như cũ', async () => {
         giaApi({ 'GET /api/v1/bai-tap': () => ({ json: { data: ds } }) });
-        renderApp('/bai-tap/bo');
+        renderApp('/bai-tap/bo?cap=tat-ca');
 
         const phien = await screen.findByRole('link', {
             name: 'Luyện 10 câu: Từ nối: bộ dài',
@@ -316,7 +196,7 @@ describe('Bài tập G3', () => {
 
     it('chương chưa có bài luyện hiện đúng chỗ theo thứ tự chương, không bấm được', async () => {
         giaApi({ 'GET /api/v1/bai-tap': () => ({ json: { data: ds } }) });
-        renderApp('/bai-tap/bo');
+        renderApp('/bai-tap/bo?cap=A2');
 
         const a2 = await screen.findByRole('region', { name: 'A2' });
         const dong = within(a2).getByText('1. Động từ khuyết thiếu').parentElement as HTMLElement;
@@ -326,8 +206,10 @@ describe('Bài tập G3', () => {
         const tieuDe = [...a2.querySelectorAll('summary .flex-1, div > span.flex-1')].map((e) => e.textContent);
         expect(tieuDe).toEqual(['1. Động từ khuyết thiếu', `3. ${CHUONG[2].name}`]);
 
-        // Lọc cấp khác thì không hiện
-        fireEvent.click(screen.getByRole('button', { name: 'A1' }));
+        // Cấp khác thì không hiện
+        fireEvent.click(screen.getByRole('button', { name: 'A2, đổi trình độ' }));
+        fireEvent.click(within(screen.getByRole('dialog', { name: 'Trình độ' })).getByRole('button', { name: /^A1/ }));
+        expect(await screen.findByRole('region', { name: 'A1' })).toBeTruthy();
         expect(screen.queryByText('Đang soạn bài luyện')).toBeNull();
     });
 });

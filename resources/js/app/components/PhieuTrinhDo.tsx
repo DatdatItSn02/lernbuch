@@ -55,7 +55,8 @@ export function PhieuTrinhDo({
 function LuoiTrinhDo({ cac, chon, onChon }: { cac: OTrinhDo[]; chon: number | null; onChon: (cap: number) => void }) {
     const dong = useDongPhieu();
     return (
-        <ul className="grid grid-cols-3 gap-2.5">
+        // Hai hay bốn cấp thì hai cột, không để hàng cuối lẻ một ô
+        <ul className={`grid gap-2.5 ${cac.length === 2 || cac.length === 4 ? 'grid-cols-2' : 'grid-cols-3'}`}>
             {cac.map((o) => (
                 <li key={o.cap}>
                     <button

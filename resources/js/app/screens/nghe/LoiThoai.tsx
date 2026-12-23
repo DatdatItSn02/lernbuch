@@ -1,25 +1,22 @@
-import { Pencil } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router';
-import { CanhBai } from '../../components/CanhBai';
+import { useParams } from 'react-router';
 import { CauBamDuoc } from '../../components/CauBamDuoc';
 import { BangPhimTat } from '../../components/nghe/BangPhimTat';
+import { DauNghe } from '../../components/nghe/DauNghe';
 import { LoiBaiHat } from '../../components/nghe/LoiBaiHat';
 import { MayPhatDay } from '../../components/nghe/MayPhatDay';
 import { TrinhPhat } from '../../components/nghe/TrinhPhat';
-import { NutVe } from '../../components/NutVe';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { useAnDieuHuong } from '../../lib/banPhim';
 import { useDoc, useMocVaoMay } from '../../lib/docDong';
-import { kemVe, useVe } from '../../lib/duongVe';
 import { cauDangPhat, type BaiNgheChiTiet } from '../../lib/nghe';
+import { tenBaiNghe } from '../../lib/theoChuong';
 import { useTocDo, type TocDo } from '../../lib/tocDo';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
 import { NGHE_MOI_MS, type MayPhat, type TrangThaiPhat } from '../../lib/youtube';
 import { t } from '../../i18n';
-import { tGhep } from '../../i18n/ghep';
 import { KhongThay } from '../KhongThay';
 import { laGo } from '../hoc/chung';
 
@@ -38,7 +35,7 @@ export default function LoiThoai() {
 function TaiBai({ id }: { id: number }) {
     const { duLieu, loi, taiLai } = useApi<{ data: BaiNgheChiTiet }>(`/nghe/${id}`);
     const bai = duLieu?.data;
-    useTitle(bai ? t('nghe.loiThoaiTieuDe', { ten: bai.title }) : t('nghe.tieuDe'));
+    useTitle(bai ? t('nghe.loiThoaiTieuDe', { ten: tenBaiNghe(bai.title) }) : t('nghe.tenGon'));
 
     if (!bai) {
         if (loi?.trangThai === 404) return <KhongThay />;
@@ -64,7 +61,6 @@ const trongDieuKhien = (el: EventTarget | null) =>
 function Xem({ bai }: { bai: BaiNgheChiTiet }) {
     const cau = bai.segments;
     const coMoc = bai.timed && cau.some((c) => c.start_ms !== null);
-    const ve = useVe();
 
     const may = useRef<MayPhat | null>(null);
     const [coMay, setCoMay] = useState(false);
@@ -175,17 +171,7 @@ function Xem({ bai }: { bai: BaiNgheChiTiet }) {
 
     return (
         <div className="bg-box text-on-box md:rounded-lg">
-            <CanhBai
-                ten="lt-nghe"
-                rong
-                dau={<NutVe tren="canh" macDinh="/nghe" nhan={t('nghe.veNghe')} />}
-            >
-                <h1 className="text-headline font-bold break-words">{tGhep('nghe.loiThoaiTieuDe', { ten: <span lang="de">{bai.title}</span> })}</h1>
-                <Link to={kemVe(`/nghe/${bai.id}`, ve)} className="mt-1 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4">
-                    <Pencil size={18} aria-hidden="true" />
-                    {t('nghe.sangChepChinhTa')}
-                </Link>
-            </CanhBai>
+            <DauNghe bai={bai} nay="loi-thoai" />
 
             <div className={bai.kind === 'youtube' ? `bg-sheet text-ink ${LE} py-5` : `mx-auto max-w-[46rem] ${LE} [&_p]:text-on-box-2!`}>
                 <TrinhPhat

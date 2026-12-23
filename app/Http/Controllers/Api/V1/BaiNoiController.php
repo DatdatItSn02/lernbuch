@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Support\Ai\ChuNhap;
 use App\Support\De\LamDe;
 use App\Support\Goi\KhoaNoiDung;
+use App\Support\KhoaHocChuong;
 use App\Support\Noi\BoDeNoi;
 use App\Support\Noi\ChamBaiNoi;
 use App\Support\Noi\ChamNoiDai;
@@ -30,6 +31,7 @@ class BaiNoiController extends Controller
             'data' => KhoaNoiDung::choDanhSach($user, 'speak', DeNoi::thuVien(), DeNoi::danhSach($user)),
             // Đức–Anh đợt 6: có câu đọc theo, bộ đề nói thì app hiện lối vào
             'extra' => ['sentences' => DocTheo::coCau(), 'sets' => BoDeNoi::coBo()],
+            'meta' => ['current' => KhoaHocChuong::dangHoc($user)],
         ]);
     }
 

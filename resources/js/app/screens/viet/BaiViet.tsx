@@ -1,11 +1,11 @@
-import { ChevronLeft } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
-import { Link, useParams } from 'react-router';
+import { useParams } from 'react-router';
 import { CongAi } from '../../components/ai/CongAi';
 import { BangDiemL } from '../../components/BangDiemL';
 import { DaiDeLuyen } from '../../components/DaiDeLuyen';
 import { NutTuCham, TuChamPhan } from '../../components/de/TuChamPhan';
 import { ConLuotAi, DsLoi, NUT_AI, TrangThaiHoi, useHoiAi } from '../../components/ai/KetQuaAi';
+import { NutVe, LinkVe } from '../../components/NutVe';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { DuoiO } from '../../components/ThanhNhap';
@@ -145,12 +145,7 @@ function VietDe({ de }: { de: DeVietChiTiet }) {
         <Sheet>
             <DaiDeLuyen d={thamDe} ghi={ghi} />
             <div className={`${LE} pt-6 pb-4`}>
-                {thamDe === null && (
-                    <Link to="/viet" className="inline-flex min-h-11 items-center gap-1 text-label font-semibold text-ink-2 hover:text-ink">
-                        <ChevronLeft size={18} aria-hidden="true" />
-                        {t('baiViet.veDanhSach')}
-                    </Link>
-                )}
+                {thamDe === null && <NutVe macDinh="/viet" nhan={t('baiViet.veDanhSach')} />}
                 <h1 lang="de" className="text-headline font-bold break-words">
                     {de.title}
                 </h1>
@@ -160,9 +155,7 @@ function VietDe({ de }: { de: DeVietChiTiet }) {
             {daGo || la404(loi) ? (
                 <div role="alert" className={`border-t border-line ${LE} py-5`}>
                     <p>{t('baiViet.daGo')}</p>
-                    <Link to="/viet" className={`${NUT_VIEN} mt-3`}>
-                        {t('baiViet.veDanhSach')}
-                    </Link>
+                    <LinkVe macDinh="/viet" nhan={t('baiViet.veDanhSach')} className={`${NUT_VIEN} mt-3`} />
                 </div>
             ) : (
                 <>

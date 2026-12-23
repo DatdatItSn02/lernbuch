@@ -46,7 +46,7 @@ describe('Lời thoại', () => {
     const mo = async (doi = {}) => {
         giaNoiDung({ 'GET /api/v1/nghe/5': tuyenBai(doi) });
         const r = renderApp('/nghe/5/loi-thoai');
-        await screen.findByRole('heading', { level: 1, name: 'Lời thoại: Im Café' });
+        await screen.findByRole('heading', { level: 1, name: 'Im Café' });
         const audio = r.container.querySelector('audio')!;
         return { ...r, audio };
     };
@@ -56,14 +56,15 @@ describe('Lời thoại', () => {
     const moc = () => screen.getAllByRole('radio').find((x) => x.getAttribute('aria-checked') === 'true')?.textContent;
     const bao = (audio: HTMLAudioElement, su: string) => act(() => void audio.dispatchEvent(new Event(su)));
 
-    it('đủ câu, câu 1 đang chọn, chưa tự phát; bấm câu 2 thì phát từ mốc câu 2 tới hết, câu 2 được chọn; link sang chép chính tả', async () => {
+    it('đủ câu, câu 1 đang chọn, chưa tự phát; bấm câu 2 thì phát từ mốc câu 2 tới hết, câu 2 được chọn; tab sang chép chính tả', async () => {
         const { audio } = await mo();
         expect(ds().getAllByRole('listitem').map((li) => li.textContent)).toEqual(CAU.map((c) => c.text));
         expect(document.querySelectorAll('[data-chu]')).toHaveLength(0);
         expect(dangChon()).toBe(0);
         expect(screen.getByText('1 / 3')).toBeTruthy();
         expect(play).not.toHaveBeenCalled();
-        expect(screen.getByRole('link', { name: 'Chép chính tả bài này' }).getAttribute('href')).toBe('/nghe/5');
+        expect(screen.getByRole('link', { name: 'Lời thoại' }).getAttribute('aria-current')).toBe('page');
+        expect(screen.getByRole('link', { name: 'Chép chính tả' }).getAttribute('href')).toBe('/nghe/5');
 
         await waitFor(() => expect((screen.getByRole('button', { name: 'Nghe từ câu 2' }) as HTMLButtonElement).disabled).toBe(false));
         fireEvent.click(screen.getByRole('button', { name: 'Nghe từ câu 2' }));
@@ -190,7 +191,7 @@ describe('Lời thoại', () => {
         const ve = encodeURIComponent('/khoa-hoc/K05/S02/hoc?b=3');
         const r = renderApp(`/nghe/5/loi-thoai?ve=${ve}`);
         expect((await screen.findByRole('link', { name: 'Về bài đang học' })).getAttribute('href')).toBe('/khoa-hoc/K05/S02/hoc?b=3');
-        expect(screen.getByRole('link', { name: 'Chép chính tả bài này' }).getAttribute('href')).toBe(`/nghe/5?ve=${ve}`);
+        expect(screen.getByRole('link', { name: 'Chép chính tả' }).getAttribute('href')).toBe(`/nghe/5?ve=${ve}`);
         r.unmount();
         renderApp('/nghe/5/loi-thoai?ve=https://evil.example');
         expect((await screen.findByRole('link', { name: 'Về danh sách bài nghe' })).getAttribute('href')).toBe('/nghe');

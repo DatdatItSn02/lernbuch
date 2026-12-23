@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Support\Ai\ChuNhap;
 use App\Support\De\LamDe;
 use App\Support\Goi\KhoaNoiDung;
+use App\Support\KhoaHocChuong;
 use App\Support\Viet\ChamBaiViet;
 use App\Support\Viet\DeViet;
 use Illuminate\Http\JsonResponse;
@@ -22,7 +23,10 @@ class BaiVietController extends Controller
     {
         $user = $this->nguoiDung($request);
 
-        return response()->json(['data' => KhoaNoiDung::choDanhSach($user, 'write', DeViet::thuVien(), DeViet::danhSach($user))]);
+        return response()->json([
+            'data' => KhoaNoiDung::choDanhSach($user, 'write', DeViet::thuVien(), DeViet::danhSach($user)),
+            'meta' => ['current' => KhoaHocChuong::dangHoc($user)],
+        ]);
     }
 
     public function show(Request $request, string $id): JsonResponse

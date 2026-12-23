@@ -1,11 +1,11 @@
-import { ChevronLeft } from "lucide-react";
 import { useId, useState } from "react";
-import { Link, useParams } from "react-router";
+import { useParams } from "react-router";
 import { AudioButton } from "../../components/AudioButton";
 import { CongAi } from "../../components/ai/CongAi";
 import { NutPhatAm, useCoMayCham } from "../../components/ai/ChamPhatAm";
-import { CanhBai, NUT_TREN_CANH } from "../../components/CanhBai";
+import { CanhBai } from "../../components/CanhBai";
 import { GhiNgheLai } from "../../components/noi/GhiNgheLai";
+import { NutVe } from "../../components/NutVe";
 import { Sheet } from "../../components/Shell";
 import { DangTai, LoiTai } from "../../components/TaiNoiDung";
 import {
@@ -104,9 +104,7 @@ function Nhom({ d }: { d: ChiTietNhomDocTheo }) {
                 ten="lt-noi"
                 rong
                 dau={
-                    <Link to="/noi/doc-theo" aria-label={t('docTheo.tieuDe')} className={NUT_TREN_CANH}>
-                        <ChevronLeft size={24} aria-hidden="true" />
-                    </Link>
+                    <NutVe tren="canh" macDinh="/noi/doc-theo" nhan={t('docTheo.tieuDe')} />
                 }
             >
                 <h1 lang="en" className="text-headline font-bold">

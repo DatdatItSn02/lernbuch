@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Middleware\KhachXemThu;
 use App\Models\User;
 use App\Support\Goi\KhoaNoiDung;
+use App\Support\KhoaHocChuong;
 use App\Support\LuyenTap\BaiTap;
 use App\Support\LuyenTap\NguPhap;
 use Illuminate\Http\JsonResponse;
@@ -24,7 +25,7 @@ class NguPhapController extends Controller
         $ds = NguPhap::danhSach();
         $ds['lessons'] = KhoaNoiDung::choDanhSach($user, 'grammar', NguPhap::cacBai(), $ds['lessons'], 'slug');
 
-        return response()->json(['data' => $ds, 'meta' => ['read' => self::daDocCua($user)]]);
+        return response()->json(['data' => $ds, 'meta' => ['read' => self::daDocCua($user), 'current' => KhoaHocChuong::dangHoc($user)]]);
     }
 
     public function show(Request $request, string $slug): JsonResponse

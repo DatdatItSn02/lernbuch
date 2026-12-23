@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page, type TestInfo, type Locator } from '@playwright/test';
-import { chupDu, dangNhap, emailHoc } from './phien';
+import { chupDu, dangNhap, emailHoc, NGHE_LE } from './phien';
 import { chonDap, moCauHoi, sangCau } from './tungCau';
 
 // Việc từ, nghe, đọc (docs/viec-tu-nghe-doc.md mục 5) trên trình duyệt thật, hai cỡ màn hình, tài khoản 38 (NguoiHocThuSeeder:
@@ -51,9 +51,11 @@ const dong = (page: Page) => page.getByRole('list', { name: 'Các câu của bà
 test('lời thoại "Im Café": ba câu; → đổi câu đang chọn; Space phát rồi dừng; R bật lặp, S bật chậm', async ({ page }, info) => {
     const loi = ghiLoi(page);
     await dangNhap(page, emailHoc(info.project.name, 38));
-    await page.goto('/app/nghe');
-    await page.getByRole('link', { name: 'Lời thoại: Im Café' }).click();
-    await expect(page.getByRole('heading', { level: 1, name: 'Lời thoại: Im Café' })).toBeVisible();
+    // Đợt 27i: ba cách luyện một bài nghe là hàng tab trong bài
+    await page.goto(NGHE_LE);
+    await page.getByRole('link', { name: /^Im Café/ }).click();
+    await page.getByRole('link', { name: 'Lời thoại', exact: true }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Im Café' })).toBeVisible();
     await expect(dong(page)).toHaveCount(3);
     await expect(dong(page).nth(0)).toHaveAttribute('aria-current', 'true');
     await kiem(page, info, 'loi-thoai');
@@ -90,16 +92,21 @@ test('lời thoại "Im Café": ba câu; → đổi câu đang chọn; Space ph�
     expect(loi).toEqual([]);
 });
 
-test('Chép chính tả "Im Café": có danh sách phím tắt và link lời thoại; gõ sai, Enter, Esc thì ô trống để gõ lại', async ({ page }, info) => {
+test('Chép chính tả "Im Café": có danh sách phím tắt và hàng tab; gõ sai, Enter, Esc thì ô trống để gõ lại', async ({ page }, info) => {
     const loi = ghiLoi(page);
     await dangNhap(page, emailHoc(info.project.name, 38));
-    await page.goto('/app/nghe');
+    await page.goto(NGHE_LE);
     await page.getByRole('link', { name: /^Im Café/ }).click();
     await expect(page.getByText('Câu 1/3')).toBeVisible();
 
-    await page.getByText('Phím tắt', { exact: true }).click();
-    await expect(page.getByText('Kiểm tra, rồi sang câu tiếp')).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Vừa nghe vừa xem lời thoại' })).toBeVisible();
+    // Máy chạm không có bàn phím rời nên không có danh sách phím tắt
+    const phimTat = page.getByText('Phím tắt', { exact: true });
+    if (info.project.name === 'dien-thoai') await expect(phimTat).toBeHidden();
+    else {
+        await phimTat.click();
+        await expect(page.getByText('Kiểm tra, rồi sang câu tiếp')).toBeVisible();
+    }
+    await expect(page.getByRole('navigation', { name: 'Cách luyện' }).getByRole('link')).toHaveText(['Lời thoại', 'Chép chính tả', 'Câu hỏi']);
 
     const o = page.getByLabel('Gõ lại câu bạn nghe được');
     await o.click();
@@ -132,7 +139,7 @@ test('bài đọc "Ein Tag im Park": trả lời bốn loại (đổi thứ tự
     const loi = ghiLoi(page);
     await dangNhap(page, emailHoc(info.project.name, 38));
     await page.goto('/app/doc');
-    await page.getByRole('link', { name: 'Ein Tag im Park' }).click();
+    await page.getByRole('link', { name: /^Ein Tag im Park/ }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Ein Tag im Park' })).toBeVisible();
 
     await moCauHoi(page);

@@ -17,6 +17,15 @@ export const NHAN_VIEN_THU = 'quan-tri-thu@lernbuch.test';
  */
 export const emailHoc = (duAn: string, so: number) => `hoc-${duAn}-${so}@lernbuch.test`;
 
+/**
+ * Một dòng của danh sách luyện (giao diện L đợt 27i, components/chuDe/DongMuc.tsx) theo tên link. Link chỉ có tên và phần cho trình
+ * đọc màn hình; kết quả ("16/20") nằm ngoài link, ở cuối dòng. Tên nên bắt đầu bằng ^: khối đầu trang có nút "Đọc bài này: …".
+ */
+export const dongMuc = (page: Page, ten: RegExp) => page.getByRole('listitem').filter({ has: page.getByRole('link', { name: ten }) });
+
+/** Bài nghe lẻ của NoiDungThuSeeder ("Im Café", "Am Bahnhof") nằm ở mục "Bài nghe khác" của A1, sau các chương K01, K03. */
+export const NGHE_LE = '/app/nghe?chuong=A1-khac';
+
 /** Đăng nhập bằng trang đăng nhập (trang chưa có phiên), rồi về Hôm nay. */
 export async function dangNhap(page: Page, email: string) {
     await page.goto('/app/hom-nay');

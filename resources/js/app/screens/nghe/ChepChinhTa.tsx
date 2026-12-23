@@ -1,25 +1,25 @@
-import { FileText, Pencil, Sparkles, Volume2 } from 'lucide-react';
+import { Volume2 } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
-import { CanhBai } from '../../components/CanhBai';
 import { CauBamDuoc } from '../../components/CauBamDuoc';
 import { BangPhimTat } from '../../components/nghe/BangPhimTat';
 import { ChonTocDo } from '../../components/nghe/ChonTocDo';
+import { DauNghe } from '../../components/nghe/DauNghe';
 import { NUT_NGHE } from '../../components/nghe/DocLoiThoai';
 import { TrinhPhat } from '../../components/nghe/TrinhPhat';
-import { NutVe, useNoiVe } from '../../components/NutVe';
+import { useNoiVe } from '../../components/NutVe';
 import { Sheet } from '../../components/Shell';
 import { MotManh } from '../../components/SuaTungChu';
 import { DuoiO } from '../../components/ThanhNhap';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
-import { coTabAi } from '../../lib/ai';
 import { LoiApi } from '../../lib/api';
 import { cham, demLoi, type KetQuaCham } from '../../lib/chepChinhTa';
 import { apiNghe, cauCanLam, GIOI_HAN_NGHE, type BaiNgheChiTiet, type CauNghe, type KetQuaCau } from '../../lib/nghe';
 import { O_GO_DUC, useNutNhap } from '../../lib/banPhim';
+import { tenBaiNghe } from '../../lib/theoChuong';
 import { chamHon, useTocDo, type TocDo } from '../../lib/tocDo';
 import { useDoc } from '../../lib/docDong';
-import { kemVe, useVe } from '../../lib/duongVe';
+import { useVe } from '../../lib/duongVe';
 import { useCoMang } from '../../lib/mang';
 import { usePhimCtrl } from '../../lib/phim';
 import { useApi } from '../../lib/useApi';
@@ -29,8 +29,6 @@ import { so, t } from '../../i18n';
 import { useTaiKhoan } from '../../state/taiKhoan';
 import { KhongThay } from '../KhongThay';
 
-/** Link và nút phụ trong cảnh (nền box). */
-const LK_CANH = 'mt-1 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4';
 const NUT_VIEN =
     'inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong px-4 font-semibold transition-colors duration-200 hover:bg-sunken disabled:opacity-60';
 const NUT_CHINH =
@@ -52,7 +50,7 @@ function TaiBai({ id }: { id: number }) {
     // Bài sau khi sửa lời thoại (lấy thẳng từ kết quả lưu, không chờ tải lại)
     const [baiMoi, setBaiMoi] = useState<{ bai: BaiNgheChiTiet; lan: number } | null>(null);
     const bai = baiMoi?.bai ?? duLieu?.data;
-    useTitle(bai?.title ?? t('nghe.tieuDe'));
+    useTitle(bai ? t('nghe.chepTieuDe', { ten: tenBaiNghe(bai.title) }) : t('nghe.tenGon'));
 
     if (!bai) {
         if (loi?.trangThai === 404) return <KhongThay />;
@@ -196,37 +194,7 @@ function LamBai({ bai, sauKhiSua }: { bai: BaiNgheChiTiet; sauKhiSua: (b: BaiNgh
 
     return (
         <Sheet>
-            <CanhBai
-                ten="lt-nghe"
-                rong
-                dau={<NutVe tren="canh" macDinh="/nghe" nhan={t('nghe.veNghe')} />}
-            >
-                <h1 className="text-headline font-bold break-words" lang="de">
-                    {bai.title}
-                </h1>
-                {bai.own && !sua && (
-                    <button type="button" onClick={() => setSua(true)} className={LK_CANH}>
-                        <Pencil size={18} aria-hidden="true" />
-                        {t('nghe.suaLoiThoai')}
-                    </button>
-                )}
-                {!sua && (
-                    <p>
-                        <Link to={kemVe(`/nghe/${bai.id}/loi-thoai`, ve)} className={LK_CANH}>
-                            <FileText size={18} aria-hidden="true" />
-                            {t('nghe.xemLoiThoai')}
-                        </Link>
-                    </p>
-                )}
-                {!sua && !khach && coTabAi(toi?.ai) && bai.segments.length >= 3 && (
-                    <p>
-                        <Link to={kemVe(`/nghe/${bai.id}/tu-vung`, ve)} className={LK_CANH}>
-                            <Sparkles size={18} aria-hidden="true" />
-                            {t('nghe.rutTu')}
-                        </Link>
-                    </p>
-                )}
-            </CanhBai>
+            <DauNghe bai={bai} nay="chep" onSua={bai.own && !sua ? () => setSua(true) : undefined} />
 
             {sua ? (
                 <FormSua
@@ -341,7 +309,8 @@ function LamBai({ bai, sauKhiSua }: { bai: BaiNgheChiTiet; sauKhiSua: (b: BaiNgh
                                     <KetQua daKiem={daKiem} cau={cau.text} goLai={goLai} cauTiep={cauTiep} />
                                 ) : (
                                     <p className="flex flex-wrap gap-2">
-                                        <button type="button" className={NUT_CHINH} disabled={go.trim() === ''} onClick={kiemTra}>
+                                        {/* Đang gõ trên máy chạm: nút này nằm ở thanh nhập sát bàn phím */}
+                                        <button type="button" data-an-khi-go className={NUT_CHINH} disabled={go.trim() === ''} onClick={kiemTra}>
                                             {t('nghe.kiemTra')}
                                         </button>
                                         <button type="button" className={NUT_VIEN} onClick={boQua}>
@@ -407,7 +376,7 @@ function KetQua({ daKiem, cau, goLai, cauTiep }: { daKiem: DaKiem; cau: string; 
                 <button type="button" className={NUT_VIEN} onClick={goLai}>
                     {t('nghe.goLai')}
                 </button>
-                <button type="button" className={NUT_CHINH} onClick={cauTiep}>
+                <button type="button" data-an-khi-go className={NUT_CHINH} onClick={cauTiep}>
                     {t('nghe.cauTiep')}
                 </button>
             </p>

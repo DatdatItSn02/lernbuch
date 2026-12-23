@@ -66,18 +66,22 @@ test('vào Bài đọc từ Bài tập; lọc Tin; đọc "Im Supermarkt", tra c
     await page.goto('/app/bai-tap');
     await page.getByRole('navigation', { name: 'Cách luyện' }).getByRole('link', { name: /^Lesen Đọc/ }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Bài đọc' })).toBeVisible();
-    // Đợt 11: cấp, kiểu, số từ thành title của dòng
+    // Đợt 11: cấp, kiểu, số từ thành title của dòng. Đợt 27i: chưa học lộ trình thì mở cấp thấp nhất, A1 chỉ có truyện
     await expect(page.getByRole('link', { name: /^Im Supermarkt/ })).toHaveAttribute('title', /^A1 · Truyện ·/);
+    await expect(page.getByRole('link', { name: /^Neue Fahrradwege/ })).toHaveCount(0);
     await kiem(page, info, 'danh-sach');
 
-    const kieu = page.getByRole('group', { name: 'Lọc theo kiểu' });
-    await kieu.getByRole('button', { name: 'Tin', exact: true }).click();
-    await expect(page.getByRole('link', { name: 'Im Supermarkt' })).toHaveCount(0);
-    await expect(page.getByRole('link', { name: 'Neue Fahrradwege in der Stadt' })).toBeVisible();
-    await kieu.getByRole('button', { name: 'Mọi kiểu' }).click();
+    // Mọi cấp: có cả truyện và tin nên có hàng lọc kiểu
+    await page.getByRole('button', { name: 'A1, đổi trình độ' }).click();
+    await page.getByRole('dialog', { name: 'Trình độ' }).getByRole('button', { name: 'Mọi cấp' }).click();
+    await expect(page).toHaveURL(/\?cap=tat-ca$/);
+    await page.getByRole('radio', { name: 'Tin', exact: true }).check();
+    await expect(page.getByRole('link', { name: /^Im Supermarkt/ })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: /^Neue Fahrradwege in der Stadt/ })).toBeVisible();
+    await page.getByRole('radio', { name: 'Mọi kiểu' }).check();
 
     // Im Supermarkt: tra chữ "Brot", đánh sao
-    await page.getByRole('link', { name: 'Im Supermarkt' }).click();
+    await page.getByRole('link', { name: /^Im Supermarkt/ }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Im Supermarkt' })).toBeVisible();
     await page.getByRole('button', { name: 'Brot', exact: true }).first().click();
     const bang = page.getByRole('region', { name: 'Nghĩa của “Brot”' });
@@ -109,8 +113,8 @@ test('vào Bài đọc từ Bài tập; lọc Tin; đọc "Im Supermarkt", tra c
     await expect(dong).toContainText(/A1 · Truyện · \d+ từ/);
     await expect(dong).toContainText('Câu hỏi: 2/3');
 
-    // Bài tin: link bài gốc mở trang khác
-    await page.getByRole('link', { name: 'Neue Fahrradwege in der Stadt' }).click();
+    // Bài tin: link bài gốc mở trang khác. Nút quay lại đã về đúng "Mọi cấp"
+    await page.getByRole('link', { name: /^Neue Fahrradwege in der Stadt/ }).click();
     const goc = page.getByRole('link', { name: 'Viết lại từ bài gốc (mở trang khác)' });
     await expect(goc).toHaveAttribute('href', 'https://example.org/fahrradwege');
     await expect(goc).toHaveAttribute('target', '_blank');

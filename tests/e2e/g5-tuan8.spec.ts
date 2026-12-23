@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
-import { chupDu, dangNhap, emailHoc } from './phien';
+import { chupDu, dangNhap, dongMuc, emailHoc } from './phien';
 import { chonDap, moCauHoi } from './tungCau';
 
 // G5 tuần 8, mục tự kiểm 13 trên trình duyệt thật, hai cỡ màn hình, tài khoản 32 (AI dùng được ngay, gói Premium; NguoiHocThuSeeder
@@ -73,10 +73,10 @@ test('Bài tập → Đề luyện → làm bốn phần ở các màn đã có 
     await moDeKhac(page);
     const deA1 = page.getByRole('link', { name: /^Übungstest A1/ });
     await expect(deA1).toHaveAttribute('title', 'A1 · 20 phút · 4 phần');
-    await expect(deA1.locator('[data-ket-qua]')).toHaveCount(0);
+    await expect(dongMuc(page, /^Übungstest A1/).locator('[data-ket-qua]')).toHaveCount(0);
     await kiem(page, info, 'danh-sach');
 
-    await page.getByRole('link', { name: 'Übungstest A1' }).click();
+    await deA1.click();
     await page.getByRole('button', { name: 'Bắt đầu làm' }).click();
     // Đợt 21: vào thẳng phần đầu tiên, có đồng hồ ở dải đầu màn; quay lại đề rồi bấm Làm tiếp
     await expect(page.getByText('Phần 1/4')).toBeVisible();
@@ -96,7 +96,9 @@ test('Bài tập → Đề luyện → làm bốn phần ở các màn đã có 
 
     // Nghe hiểu: hai câu đúng
     await page.getByRole('link', { name: 'Làm phần này' }).first().click();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Nghe hiểu: Im Café');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Im Café');
+    // Trong đề không có hàng tab: lời thoại là đáp án
+    await expect(page.getByRole('link', { name: 'Lời thoại', exact: true })).toHaveCount(0);
     await kiem(page, info, 'nghe-hieu');
     await chon(page, 'Was möchte die Person?', 'einen Kaffee');
     await chon(page, 'Welche Tageszeit ist es?', 'Morgen');
@@ -131,7 +133,7 @@ test('Bài tập → Đề luyện → làm bốn phần ở các màn đã có 
 
     await page.getByRole('link', { name: 'Về danh sách đề luyện' }).click();
     await moDeKhac(page);
-    await expect(page.getByRole('link', { name: /^Übungstest A1/ }).locator('[data-ket-qua="dat"]')).toHaveText('82%');
+    await expect(dongMuc(page, /^Übungstest A1/).locator('[data-ket-qua="dat"]')).toHaveText('82%');
 
     // Dòng gợi ý kỹ năng (giao diện L: ở màn Tiến độ)
     await page.goto('/app/thanh-tich');

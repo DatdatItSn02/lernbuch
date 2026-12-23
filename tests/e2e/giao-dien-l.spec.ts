@@ -481,6 +481,7 @@ test('Chủ đề (đợt 27g): vuốt dải bìa (điện thoại) hay chọn �
         expect(giua, 'bìa đang chọn lệch giữa màn (px)').toBeLessThanOrEqual(2);
         await dai.evaluate((e) => {
             const o = e.children[3] as HTMLElement;
+            e.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
             e.scrollTo({ left: o.offsetLeft + o.offsetWidth / 2 - e.clientWidth / 2, behavior: 'smooth' });
         });
         await expect(ten).toHaveText('Einkaufen');
@@ -580,15 +581,25 @@ test('Luyện tập L: lưới ô ảnh; thư viện Đọc, Viết, Nói, Đề
     await kiemMan(page, 'luyen-tap-l');
     await chupDu(page, info, 'l-luyen-tap');
 
+    // Đợt 27i: không còn dãy A1 … C2 bày sẵn; mở cấp đang học (chưa học thì A1), đổi trong phiếu trình độ
     await page.goto('/app/doc');
     const vung = page.getByRole('region', { name: 'Bài đọc' });
-    await vung.getByRole('group', { name: 'Lọc theo cấp' }).getByRole('button', { name: 'A2' }).click();
-    await expect(vung.getByRole('link')).toHaveCount(1);
-    await expect(vung.getByRole('link', { name: /^Neue Fahrradwege/ })).toBeVisible();
-    await vung.getByRole('group', { name: 'Lọc theo cấp' }).getByRole('button', { name: 'Mọi cấp' }).click();
-    await expect(vung.getByRole('link')).toHaveCount(5); // 3 bài của NoiDungThuSeeder + 2 bài Đức–Anh mẫu (đợt 4, web-checks.sh)
+    await expect(vung.getByRole('link')).toHaveCount(3); // 2 bài của NoiDungThuSeeder + 1 bài Đức–Anh mẫu (đợt 4, web-checks.sh)
+    await expect(page.getByRole('link', { name: /^Đọc bài này: / })).toBeVisible();
+    await choAnhDau(page);
     await kiemMan(page, 'doc-l');
     await chupDu(page, info, 'l-doc');
+    const doiCap = async (cu: string, moi: RegExp) => {
+        await page.getByRole('button', { name: `${cu}, đổi trình độ` }).click();
+        await page.getByRole('dialog', { name: 'Trình độ' }).getByRole('button', { name: moi }).click();
+        await expect(page.getByRole('dialog')).toHaveCount(0);
+    };
+    await doiCap('A1', /^A2/);
+    await expect(vung.getByRole('link')).toHaveCount(1);
+    await expect(vung.getByRole('link', { name: /^Neue Fahrradwege/ })).toBeVisible();
+    await doiCap('A2', /^Mọi cấp$/);
+    await expect(vung.getByRole('link')).toHaveCount(5);
+    await expect(vung.getByRole('heading', { level: 3 })).toHaveText(['A1', 'A2', 'B1']);
 
     await page.setViewportSize({ width: 320, height: 720 });
     for (const duong of ['/app/doc', '/app/viet', '/app/noi', '/app/de-luyen']) {
@@ -803,16 +814,25 @@ test('Xong phiên L: giấy màu rơi khi không giảm chuyển động rồi t
     await expect(page.locator('[data-giay]')).toHaveCount(0, { timeout: 6000 });
 });
 
-// Đợt 12 (mục 3): Ngữ pháp có ba ô nhỏ và thanh nhỏ ở dòng chương; Nghe có nút biểu tượng cuối dòng; tab Chủ đề tên ngắn.
-test('đợt 12: Ngữ pháp, Nghe, Chủ đề ở 320px: đạt WCAG, không tràn ngang', async ({ page }) => {
+// Đợt 27i: Ngữ pháp và Nghe mỗi lúc một chương như trang Chủ đề, dưới Ngữ pháp có ba ô tra lại; Bảng động từ không phải kéo ngang.
+test('Ngữ pháp, Nghe, Bảng động từ, Chủ đề ở 320px: đạt WCAG, không tràn ngang', async ({ page }, info) => {
     await page.setViewportSize({ width: 320, height: 720 });
     await page.goto('/app/ngu-phap');
     await expect(page.locator('[data-o-nhanh] a')).toHaveCount(3);
-    await expect(page.locator('summary [data-thanh-nho]').first()).toBeVisible();
+    await expect(page.locator('[data-bai] a').first()).toBeVisible();
     await kiemMan(page, 'ngu-phap-320');
+    await chupDu(page, info, 'l-ngu-phap-320');
     await page.goto('/app/nghe');
-    await expect(page.getByRole('region', { name: 'Thư viện' })).toBeVisible();
+    await expect(page.locator('[data-bai] a').first()).toBeVisible();
     await kiemMan(page, 'nghe-320');
+    await page.goto('/app/dong-tu');
+    const anrufen = page.getByRole('row').filter({ has: page.getByRole('rowheader', { name: /anrufen/ }) });
+    await expect(anrufen.getByRole('cell', { name: 'hat angerufen' })).toBeInViewport();
+    await expect(anrufen.locator('[data-tien-to]').first()).toHaveText('an');
+    await anrufen.getByRole('button').click();
+    await expect(page.locator('[data-them-dong-tu]')).toBeVisible();
+    await kiemMan(page, 'dong-tu-320');
+    await chupDu(page, info, 'l-dong-tu-320');
     await page.goto('/app/chu-de');
     await expect(page.locator('main h1')).toBeAttached();
     await kiemMan(page, 'chu-de-320-dot-12');

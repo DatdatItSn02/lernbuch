@@ -1,38 +1,8 @@
-// Giao diện L, đợt 5d: lọc bằng ô bấm và dòng thư viện dùng chung cho Nghe, Đọc, Viết, Nói, Đề luyện.
+// Giao diện L, đợt 5d: dòng danh sách, từ đợt 27i chỉ còn Lộ trình cũ (/lo-trinh) và Gói dùng; danh sách luyện dùng DongMuc.
 import { Check } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
-import { LOP_CHIP, LOP_HANG_TAB, LOP_TAB } from '../screens/luyenTap/chung';
 import { DauKhoa } from './Goi';
-
-/** Lọc một giá trị bằng ô bấm: ô đầu là "tất cả" (giá trị ''), bấm ô nào thì chọn ô đó. */
-export function LocChip<T extends string>({
-    nhan,
-    tatCa,
-    cac,
-    gia,
-    onDoi,
-    dang = 'o',
-}: {
-    nhan: string;
-    tatCa: string;
-    cac: { gia: T; ten: string }[];
-    gia: '' | T;
-    onDoi: (g: '' | T) => void;
-    /** Đợt 11: 'tab' là hàng tab gạch chân (lọc cấp ở trang con của Luyện tập). */
-    dang?: 'o' | 'tab';
-}) {
-    const ds: { gia: '' | T; ten: string }[] = [{ gia: '', ten: tatCa }, ...cac];
-    return (
-        <div role="group" aria-label={nhan} className={dang === 'tab' ? LOP_HANG_TAB : 'flex flex-wrap gap-1.5'}>
-            {ds.map((o) => (
-                <button key={o.gia} type="button" aria-pressed={gia === o.gia} onClick={() => onDoi(o.gia)} className={dang === 'tab' ? LOP_TAB(gia === o.gia) : LOP_CHIP(gia === o.gia)}>
-                    {o.ten}
-                </button>
-            ))}
-        </div>
-    );
-}
 
 /**
  * Một dòng thư viện: cả dòng là một link. Đợt 11: chỉ còn tên và kết quả; dòng phụ (cấp, độ dài…) thành title và chữ cho

@@ -164,11 +164,11 @@ describe('Đánh dấu bài ngữ pháp đã đọc', () => {
     it('danh sách có dấu tích ở bài đã đọc và dòng Đã đọc n/tong ở chương', async () => {
         const { DS_NGU_PHAP } = await import('../../../test/luyenTapGia');
         mo('/ngu-phap', { 'GET /api/v1/ngu-phap': () => ({ json: { data: DS_NGU_PHAP, meta: { read: ['g-A1-22'] } } }) });
-        const bai = await screen.findByRole('link', { name: /Genus: der, die, das/ });
-        expect(within(bai).getByText('đã đọc')).toBeTruthy();
-        expect(within(screen.getByRole('link', { name: /Plural/ })).queryByText('đã đọc')).toBeNull();
-        // Đợt 12: thanh nhỏ thay chữ, chữ cũ là tên cho trình đọc
-        expect(within(screen.getByText('1. Danh từ & mạo từ').closest('summary')!).getByRole('img', { name: '2 bài · Đã đọc 1/2' }).dataset.thanhNho).toBe('dang');
+        const bai = (await screen.findByRole('link', { name: 'Genus: der, die, das, đã đọc' })).closest('li')!;
+        expect(bai.querySelector('.lucide-check')).toBeTruthy();
+        const chua = screen.getByRole('link', { name: 'Plural' }).closest('li')!;
+        expect(chua.querySelector('.lucide-check')).toBeNull();
+        expect(screen.getByText('Đã đọc 1/2')).toBeTruthy();
     });
 
     it('bấm Đánh dấu đã đọc: nút đổi ngay, gửi PUT; lỗi mạng thì trả nút về như cũ và báo', async () => {

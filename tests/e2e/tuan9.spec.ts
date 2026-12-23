@@ -63,14 +63,10 @@ async function kiem(page: Page, info: TestInfo, ten: string) {
 
 test('tải chương "Danh từ & mạo từ" rồi mất mạng: đọc được bài, làm được bộ bài từ bản đã tải', async ({ page, context }, info) => {
     await vao(page, info);
-    await page.goto('/app/ngu-phap');
-    const chuong = page
-        .locator('details')
-        .filter({ has: page.locator('summary', { hasText: 'Danh từ & mạo từ' }) })
-        .first();
-    if (!(await chuong.evaluate((e) => (e as HTMLDetailsElement).open))) await chuong.locator('summary').click();
-    await chuong.getByRole('button', { name: 'Tải chương về máy' }).click();
-    await expect(chuong.getByText(/^Đã tải về máy lúc/)).toBeVisible({ timeout: 30_000 });
+    await page.goto('/app/ngu-phap?chuong=A1-1');
+    await expect(page.getByRole('heading', { level: 2, name: 'Danh từ & mạo từ' })).toBeVisible();
+    await page.getByRole('button', { name: 'Tải chương về máy' }).click();
+    await expect(page.getByText(/^Đã tải về máy lúc/)).toBeVisible({ timeout: 30_000 });
 
     await matMang(context, true);
     await page.goto('/app/ngu-phap/g-A1-22');

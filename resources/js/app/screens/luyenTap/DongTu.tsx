@@ -1,161 +1,80 @@
-// Bảng động từ theo Lernbuch (viewVerbs): tìm nguyên mẫu hoặc nghĩa, lọc cấp, động từ tách; mỗi trang 80 động từ;
-// bấm động từ để mở bảng chia (Präsens, Präteritum, Perfekt theo 6 ngôi, Imperativ).
-import { ChevronDown, Search } from 'lucide-react';
-import { Fragment, useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router';
+// Bảng động từ theo Lernbuch (viewVerbs): tìm nguyên mẫu hoặc nghĩa, lọc cấp, động từ tách; mỗi trang 80 động từ; bấm một động từ để
+// xem câu ví dụ, ghi chú, mẫu giới từ và bảng chia. Đợt 27i: mở sẵn trình độ đang học, tìm thì tìm trong mọi cấp; mỗi dạng một màu
+// nền suốt cột, tiền tố của động từ tách có màu ở mọi dạng; điện thoại xem đủ ba dạng mà không phải kéo ngang.
+import { ChevronDown, PencilLine } from 'lucide-react';
+import { useEffect, useId, useState } from 'react';
+import { Link, useLocation, useSearchParams } from 'react-router';
 import { CacTieng } from '../../components/KhoiNguPhap';
-import { Sheet } from '../../components/Shell';
-import { DangTai, LoiTai } from '../../components/TaiNoiDung';
+import { KhungXuong, Xuong } from '../../components/KhungXuong';
+import { LinkThe } from '../../components/LinkThe';
+import { NutBaoLoi } from '../../components/NutBaoLoi';
+import { DongViDu, KhungViDu } from '../../components/nguPhap/DongViDu';
+import { LoiTai } from '../../components/TaiNoiDung';
+import { ChonCapXem } from '../../components/thuVien/ChonCapXem';
+import { DauThuVien } from '../../components/thuVien/DauThuVien';
+import { OTim } from '../../components/thuVien/OTim';
+import { KHUNG_THU_VIEN } from '../../components/thuVien/TrangThuVien';
 import { api, LoiApi } from '../../lib/api';
 import type { DongTuBang as DongTuApi } from '../../lib/baiTap';
-import { docCap, truyVan, type PhanTrang } from '../../lib/noiDung';
+import { docCapXem, MOI_CAP, soCuaCap, type DangHoc } from '../../lib/capXem';
+import { tachTienTo } from '../../lib/dongTu';
+import { TEN_CAP, truyVan, type PhanTrang } from '../../lib/noiDung';
+import { rung } from '../../lib/rung';
 import { useTitle } from '../../lib/useTitle';
 import { useStore } from '../../state/store';
 import { so, t } from '../../i18n';
-import { LOP_CHIP, LocCap, NutLink } from './chung';
-import { BannerTrang } from '../../components/OAnh';
-import { bia } from '../../lib/bia';
-import { NutBaoLoi } from '../../components/NutBaoLoi';
-import { LinkThe } from '../../components/LinkThe';
+import { LOP_CHIP } from './chung';
 
 const CHO_TIM_MS = 220;
 const NGOI = ['ich', 'du', 'er / sie / es', 'wir', 'ihr', 'sie / Sie'];
 
-/** Đợt 12: câu ví dụ, ghi chú, mẫu giới từ của động từ (API có thì hiện). */
-function ThemDongTu({ v }: { v: DongTuApi }) {
-    const mau = v.patterns ?? [];
-    if (!v.example && !v.note && mau.length === 0) return null;
-    return (
-        <div data-them-dong-tu className="mt-3 flex flex-col gap-3">
-            {v.example && (
-                <div>
-                    <h4 className="text-label font-semibold text-ink-2">{t('dongTu.viDu')}</h4>
-                    <p lang="de" className="font-semibold">
-                        {v.example.de}
-                    </p>
-                    {v.example.en && (
-                        <p lang="en" className="text-ink-2">
-                            {v.example.en}
-                        </p>
-                    )}
-                </div>
-            )}
-            {v.note && (
-                <div>
-                    <h4 className="text-label font-semibold text-ink-2">{t('dongTu.ghiChu')}</h4>
-                    <p lang="en">{v.note}</p>
-                </div>
-            )}
-            {mau.length > 0 && (
-                <div>
-                    <h4 className="text-label font-semibold text-ink-2">{t('dongTu.mau')}</h4>
-                    <ul className="flex flex-col gap-1.5">
-                        {mau.map((m, i) => (
-                            <li key={i}>
-                                <span lang="de" className="font-semibold">
-                                    {m.pattern}
-                                </span>
-                                {m.meaning && <span lang="en" className="text-ink-2">{` · ${m.meaning}`}</span>}
-                                {m.example && (
-                                    <span lang="de" className="block italic">
-                                        {m.example}
-                                    </span>
-                                )}
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            )}
-        </div>
-    );
-}
+/** open: cấp máy chủ mở sẵn (trình độ đang học), null là mọi cấp. levels: số động từ của từng cấp có động từ. */
+type Meta = PhanTrang & { open?: number | null; current?: DangHoc | null; levels?: { level: number; total: number }[] };
+type Tai = { data: DongTuApi[]; meta: Meta };
 
-function BangChia({ v }: { v: DongTuApi }) {
-    const c = v.conjugation;
-    if (!c) {
-        const them = <ThemDongTu v={v} />;
-        return v.example || v.note || (v.patterns ?? []).length > 0 ? <div className="py-2">{them}</div> : null;
-    }
-    const imp = (c.imp ?? []).filter(Boolean);
-    return (
-        <div className="py-2">
-            <div className="overflow-x-auto overflow-y-hidden">
-                <table className="border-collapse text-left" lang="de">
-                    <caption className="sr-only">{t('dongTu.bangChia', { tu: v.infinitive })}</caption>
-                    <thead>
-                        <tr>
-                            <td className="px-3 py-1" />
-                            {(['thiPres', 'thiPrat', 'thiPerf'] as const).map((k) => (
-                                <th key={k} scope="col" className="border-b border-line px-3 py-1 text-label font-semibold text-ink-2">
-                                    {t(`dongTu.${k}`)}
-                                </th>
-                            ))}
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {NGOI.map((ngoi, i) => (
-                            <tr key={ngoi}>
-                                <th scope="row" className="px-3 py-1 font-normal text-ink-2">
-                                    {ngoi}
-                                </th>
-                                <td className="px-3 py-1 font-semibold">{c.pres?.[i]}</td>
-                                <td className="px-3 py-1 font-semibold">{c.prat?.[i]}</td>
-                                <td className="px-3 py-1 font-semibold">{c.perf?.[i]}</td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            </div>
-            {imp.length > 0 && (
-                <p className="mt-2">
-                    <span className="font-semibold">{`${t('dongTu.imperativ')}: `}</span>
-                    <span lang="de">{imp.join('  ·  ')}</span>
-                </p>
-            )}
-            {(c.more ?? []).map((x, i) => (
-                <p key={i} lang="de" className="mt-1">
-                    {x}
-                </p>
-            ))}
-            {c.example && !v.example && (
-                <p lang="de" className="mt-2 italic">
-                    {c.example}
-                </p>
-            )}
-            <ThemDongTu v={v} />
-            {v.card_id !== null && (
-                <LinkThe id={v.card_id} className="mt-2 inline-flex min-h-11 items-center font-semibold text-tim underline-offset-2 hover:underline">
-                    {t('dongTu.xemThe')}
-                </LinkThe>
-            )}
-        </div>
-    );
-}
-
-type Trang = { ds: DongTuApi[]; meta: PhanTrang };
+/** Điện thoại: động từ và nghĩa ở hàng trên, ba dạng ở hàng dưới. Từ 56rem: một hàng năm cột. */
+const LUOI = 'grid grid-cols-20 gap-x-1 gap-y-2 min-[56rem]:grid-cols-[minmax(0,11.5rem)_minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.35fr)] min-[56rem]:gap-x-2';
+const O_DAU = 'col-span-9 min-[56rem]:col-span-1';
+const O_NGHIA = 'col-span-11 min-[56rem]:col-span-1';
+/** Ba dạng: chỗ trên lưới và màu nền suốt cột. Tên có gạch nối mềm để màn rất hẹp xuống hàng đúng chỗ. */
+const DANG = [
+    { khoa: 'form_er', ten: 'er / sie / es', lop: 'col-span-6 min-[56rem]:col-span-1 bg-sunken' },
+    { khoa: 'preterite', ten: 'Präte\u00ADritum', lop: 'col-span-6 min-[56rem]:col-span-1 bg-gp-nho-nen' },
+    { khoa: 'perfect', ten: 'Perfekt', lop: 'col-span-8 min-[56rem]:col-span-1 bg-gp-meo-nen' },
+] as const;
 
 export function DongTuBang() {
     useTitle(t('nguPhap.bangDongTu'));
-    const { settings } = useStore();
     const [params, setParams] = useSearchParams();
-    const q = params.get('q') ?? '';
-    const cap = docCap(params.get('cap')).filter((c) => c >= 1 && c <= 4);
+    const { state } = useLocation();
+    const q = (params.get('q') ?? '').trim();
+    const hoi = docCapXem(params.get('cap'));
     const tach = params.get('tach') === '1';
     const [chu, setChu] = useState(q);
-    const [trang, setTrang] = useState<Trang | null>(null);
+    const [trang, setTrang] = useState<Tai | null>(null);
     const [loi, setLoi] = useState<LoiApi | null>(null);
     const [loiThem, setLoiThem] = useState<LoiApi | null>(null);
     const [lan, setLan] = useState(0);
     const [dangThem, setDangThem] = useState(false);
     const [mo, setMo] = useState<string | null>(null);
-    const loc = truyVan({ q: q.trim(), cap: cap.join(','), tach: tach ? 1 : null });
+    // Tìm thì tìm trong mọi cấp; chưa chọn cấp thì máy chủ mở trình độ đang học
+    const capGui = q || hoi === '' ? null : hoi === null ? 'dang-hoc' : soCuaCap(hoi);
+    const loc = truyVan({ q, cap: capGui, tach: tach ? 1 : null });
 
-    const doi = (moi: { q?: string; cap?: number[]; tach?: boolean }) =>
-        setParams(new URLSearchParams(truyVan({ q: (moi.q ?? q).trim(), cap: (moi.cap ?? cap).join(','), tach: (moi.tach ?? tach) ? 1 : null }).slice(1)), { replace: true });
+    const meta = trang?.meta;
+    const san = meta?.open ? TEN_CAP[meta.open] : '';
+    const cap = hoi ?? san;
+    const cacCap = (meta?.levels ?? []).map((x) => TEN_CAP[x.level]);
+
+    const doi = (moi: { q?: string; cap?: string; tach?: boolean }) => {
+        const c = moi.cap ?? hoi;
+        const p = { q: moi.q ?? q, cap: c === null || c === san ? null : c || MOI_CAP, tach: (moi.tach ?? tach) ? 1 : null };
+        setParams(new URLSearchParams(truyVan(p).slice(1)), { replace: true, state });
+    };
 
     useEffect(() => {
-        if (chu.trim() === q.trim()) return;
-        const hen = window.setTimeout(() => doi({ q: chu }), CHO_TIM_MS);
+        if (chu.trim() === q) return;
+        const hen = window.setTimeout(() => doi({ q: chu.trim() }), CHO_TIM_MS);
         return () => window.clearTimeout(hen);
         // chỉ chạy lại khi chữ gõ đổi
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -163,10 +82,10 @@ export function DongTuBang() {
 
     useEffect(() => {
         let bo = false;
-        api.lay<{ data: DongTuApi[]; meta: PhanTrang }>(`/dong-tu${loc}`).then(
+        api.lay<Tai>(`/dong-tu${loc}`).then(
             (r) => {
                 if (bo) return;
-                setTrang({ ds: r.data, meta: r.meta });
+                setTrang(r);
                 setLoi(null);
             },
             (e: unknown) => {
@@ -185,8 +104,8 @@ export function DongTuBang() {
         setDangThem(true);
         setLoiThem(null);
         try {
-            const r = await api.lay<{ data: DongTuApi[]; meta: PhanTrang }>(`/dong-tu${truyVan({ q: q.trim(), cap: cap.join(','), tach: tach ? 1 : null, trang: trang.meta.page + 1 })}`);
-            setTrang((cu) => (cu ? { ds: [...cu.ds, ...r.data], meta: r.meta } : cu));
+            const r = await api.lay<Tai>(`/dong-tu${truyVan({ q, cap: capGui, tach: tach ? 1 : null, trang: trang.meta.page + 1 })}`);
+            setTrang((cu) => (cu ? { data: [...cu.data, ...r.data], meta: r.meta } : cu));
         } catch (e) {
             setLoiThem(e instanceof LoiApi ? e : new LoiApi(0, 'mat_mang'));
         } finally {
@@ -194,150 +113,279 @@ export function DongTuBang() {
         }
     };
 
-    const conLai = trang ? trang.meta.total - trang.ds.length : 0;
+    const conLai = trang ? trang.meta.total - trang.data.length : 0;
+    const dem = trang && t('dongTu.soDongTu', { n: so(trang.meta.total) });
 
     return (
-        <Sheet className="px-5 py-5 md:px-8 md:py-7">
-            <BannerTrang bia={bia('lt-ngu-phap')} ten={t('nguPhap.bangDongTu')} ve="/ngu-phap" tenVe={t('khung.nguPhap')} />
-            <div className="mt-3 flex flex-wrap items-center gap-3">
-                <NutLink to={`/bai-tap/chia-dong-tu${truyVan({ cap: cap.join(','), tach: tach ? 1 : null })}`} chinh>
-                    {t('dongTu.luyenChia')}
-                </NutLink>
-            </div>
-
-            <div className="mt-5 flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center md:gap-x-6">
-                <LocCap
+        <div className={KHUNG_THU_VIEN}>
+            <DauThuVien ten={t('nguPhap.bangDongTu')} ve="/ngu-phap" tenVe={t('khung.nguPhap')}>
+                <OTim nhan={t('dongTu.tim')} value={chu} onChange={setChu} className="hidden w-72 min-[56rem]:block" />
+                <ChonCapXem
+                    cac={cacCap}
                     cap={cap}
-                    onDoi={(c) => doi({ cap: c })}
-                    them={
-                        <button type="button" aria-pressed={tach} onClick={() => doi({ tach: !tach })} className={LOP_CHIP(tach)}>
-                            {t('dongTu.dongTuTach')}
-                        </button>
-                    }
+                    onChon={(c) => {
+                        rung('chon');
+                        doi({ cap: c });
+                    }}
+                    dangHoc={meta?.current?.level}
+                    dem={(c) => t('dongTu.soDongTu', { n: so(meta?.levels?.find((x) => x.level === soCuaCap(c))?.total ?? 0) })}
+                    an={q !== ''}
                 />
-                <div className="relative md:w-72">
-                    <Search size={18} aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-ink-2" />
-                    <input
-                        type="search"
-                        value={chu}
-                        onChange={(e) => setChu(e.target.value)}
-                        aria-label={t('dongTu.tim')}
-                        placeholder={t('dongTu.tim')}
-                        className="min-h-11 w-full rounded-md border border-line-strong bg-paper pr-3 pl-9"
-                    />
-                </div>
-                {trang && (
-                    <p aria-live="polite" className="text-label font-semibold text-ink-2 tabular-nums">
-                        {t('dongTu.soDongTu', { n: so(trang.meta.total) })}
+            </DauThuVien>
+            <OTim nhan={t('dongTu.tim')} value={chu} onChange={setChu} className="mt-2 min-[56rem]:hidden" />
+            <div className="mt-3 flex flex-wrap items-center gap-2 min-[56rem]:mt-4">
+                <Link
+                    to={`/bai-tap/chia-dong-tu${truyVan({ cap: cap === '' ? MOI_CAP : soCuaCap(cap), tach: tach ? 1 : null })}`}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-md bg-nhan px-4 font-bold text-on-nhan transition-colors duration-200 hover:bg-nhan-strong"
+                >
+                    <PencilLine size={18} aria-hidden="true" className="shrink-0" />
+                    {t('dongTu.luyenChia')}
+                </Link>
+                <button type="button" aria-pressed={tach} onClick={() => doi({ tach: !tach })} className={`${LOP_CHIP(tach)} min-h-11 leading-tight`}>
+                    {t('dongTu.dongTuTach')}
+                </button>
+                {/* Điện thoại: số động từ chỉ hiện khi đang tìm hay lọc, lúc đó người học mới cần biết còn bao nhiêu */}
+                {dem && (
+                    <p role="status" className={`text-label font-semibold text-ink-2 tabular-nums md:ml-auto ${q || tach ? 'max-md:mt-1 max-md:basis-full' : 'max-md:sr-only'}`}>
+                        {dem}
                     </p>
                 )}
             </div>
 
             {!trang ? (
-                loi ? <LoiTai loi={loi} taiLai={() => setLan((n) => n + 1)} /> : <DangTai />
-            ) : trang.ds.length === 0 ? (
+                loi ? (
+                    <LoiTai loi={loi} taiLai={() => setLan((n) => n + 1)} />
+                ) : (
+                    <XuongBang />
+                )
+            ) : trang.data.length === 0 ? (
                 <p className="mt-6 text-ink-2">{loc ? t('dongTu.khongCo') : t('dongTu.chuaCo')}</p>
             ) : (
                 <>
-                    <div className="mt-4 -mx-5 overflow-x-auto overflow-y-hidden md:mx-0">
-                        <table className="w-full min-w-[720px] border-collapse text-left">
-                            <thead>
-                                <tr className="border-b-2 border-ink text-label text-ink-2">
-                                    <th scope="col" className="px-3 py-2 font-semibold">
-                                        {t('dongTu.cotNguyenMau')}
-                                    </th>
-                                    <th scope="col" className="px-3 py-2 font-semibold">
-                                        {t('dongTu.cotDu')}
-                                    </th>
-                                    <th scope="col" className="px-3 py-2 font-semibold">
-                                        {t('dongTu.cotEr')}
-                                    </th>
-                                    <th scope="col" className="px-3 py-2 font-semibold">
-                                        {t('dongTu.cotPrat')}
-                                    </th>
-                                    <th scope="col" className="px-3 py-2 font-semibold">
-                                        {t('dongTu.cotPerf')}
-                                    </th>
-                                    <th scope="col" className="px-3 py-2 font-semibold">
-                                        {t('dongTu.cotNghia')}
-                                    </th>
-                                    <th scope="col" className="px-3 py-2 font-semibold">
-                                        {t('dongTu.cotCap')}
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {trang.ds.map((v) => {
-                                    const dangMo = mo === v.infinitive;
-                                    const moDuoc = !!v.conjugation || !!v.example || !!v.note || (v.patterns ?? []).length > 0;
-                                    const id = `chia-${v.infinitive.replace(/\s+/g, '-')}`;
-                                    return (
-                                        <Fragment key={v.infinitive}>
-                                            <tr className="border-b border-line align-top">
-                                                <th scope="row" className="px-3 py-1 text-left">
-                                                    {moDuoc ? (
-                                                        <button
-                                                            type="button"
-                                                            aria-expanded={dangMo}
-                                                            aria-controls={id}
-                                                            onClick={() => setMo(dangMo ? null : v.infinitive)}
-                                                            className="-ml-2 inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-left font-bold hover:bg-sunken"
-                                                        >
-                                                            <span lang="de">{v.infinitive}</span>
-                                                            <ChevronDown size={16} aria-hidden="true" className={`shrink-0 transition-transform duration-200 ${dangMo ? 'rotate-180' : ''}`} />
-                                                            <span className="sr-only">{t('dongTu.moBangChia')}</span>
-                                                        </button>
-                                                    ) : (
-                                                        <span lang="de" className="inline-flex min-h-11 items-center font-bold">
-                                                            {v.infinitive}
-                                                        </span>
-                                                    )}
-                                                    {v.is_separable && <span className="ml-1 rounded-sm border border-line px-1 text-label font-normal text-ink-2">{t('dongTu.tach')}</span>}
-                                                </th>
-                                                <td lang="de" className="px-3 py-3">
-                                                    {v.form_du}
-                                                </td>
-                                                <td lang="de" className="px-3 py-3">
-                                                    {v.form_er}
-                                                </td>
-                                                <td lang="de" className="px-3 py-3">
-                                                    {v.preterite}
-                                                </td>
-                                                <td lang="de" className="px-3 py-3">
-                                                    {v.perfect}
-                                                </td>
-                                                <td className="px-3 py-3">
-                                                    <CacTieng o={v.meanings} langs={settings.langs} />
-                                                </td>
-                                                <td className="px-3 py-3 text-label text-ink-2">{v.level}</td>
-                                            </tr>
-                                            {dangMo && (
-                                                <tr id={id} className="border-b border-line bg-sunken">
-                                                    <td colSpan={7} className="px-3">
-                                                        <BangChia v={v} />
-                                                        {v.id !== undefined && <NutBaoLoi loai="verb" ma={v.id} nhan={t('hoTro.baoLoiTu', { tu: v.infinitive })} />}
-                                                    </td>
-                                                </tr>
-                                            )}
-                                        </Fragment>
-                                    );
-                                })}
-                            </tbody>
-                        </table>
-                    </div>
+                    <Bang ds={trang.data} mo={mo} onMo={setMo} hienCap={q !== '' || cap === ''} />
                     {loiThem && <LoiTai loi={loiThem} taiLai={() => void hienThem()} />}
                     {conLai > 0 && (
                         <button
                             type="button"
                             onClick={() => void hienThem()}
                             disabled={dangThem}
-                            className="mt-4 inline-flex min-h-11 items-center rounded-md border border-line-strong px-4 font-semibold transition-colors duration-200 hover:bg-sunken disabled:opacity-60"
+                            className="mt-3 flex min-h-12 w-full items-center justify-center rounded-md border-[1.5px] border-line-strong px-4 font-bold transition-colors duration-200 hover:bg-sunken disabled:opacity-60"
                         >
                             {t('dongTu.hienThem', { n: so(conLai) })}
                         </button>
                     )}
                 </>
             )}
-        </Sheet>
+        </div>
+    );
+}
+
+/** role ghi rõ vì các hàng xếp bằng lưới (display: grid làm một số trình duyệt quên đây là bảng). */
+function Bang({ ds, mo, onMo, hienCap }: { ds: DongTuApi[]; mo: string | null; onMo: (tu: string | null) => void; hienCap: boolean }) {
+    return (
+        <table role="table" className="mt-3 block">
+            <caption className="sr-only">{t('nguPhap.bangDongTu')}</caption>
+            <thead role="rowgroup" className="sticky top-14 z-10 block bg-paper py-1.5 md:top-16">
+                <tr role="row" className={`${LUOI} px-2.5 min-[56rem]:pr-10`}>
+                    <th role="columnheader" scope="col" className="self-center text-left text-label font-bold text-ink-2 max-[56rem]:sr-only">
+                        {t('dongTu.cotNguyenMau')}
+                    </th>
+                    <th role="columnheader" scope="col" className="self-center text-left text-label font-bold text-ink-2 max-[56rem]:sr-only">
+                        {t('dongTu.cotNghia')}
+                    </th>
+                    {DANG.map((d) => (
+                        <th key={d.khoa} role="columnheader" scope="col" lang="de" className={`${d.lop} rounded-[8px] px-2 py-1.5 text-left text-label leading-tight font-bold hyphens-auto max-[24rem]:px-1.5`}>
+                            {d.ten}
+                        </th>
+                    ))}
+                </tr>
+            </thead>
+            {ds.map((v) => (
+                <DongDongTu key={v.infinitive} v={v} mo={mo === v.infinitive} onMo={() => onMo(mo === v.infinitive ? null : v.infinitive)} hienCap={hienCap} />
+            ))}
+        </table>
+    );
+}
+
+function DongDongTu({ v, mo, onMo, hienCap }: { v: DongTuApi; mo: boolean; onMo: () => void; hienCap: boolean }) {
+    const { settings } = useStore();
+    const id = useId();
+    const moDuoc = !!v.conjugation || !!v.form_du || !!v.example || !!v.note || (v.patterns ?? []).length > 0;
+    const tienTo = v.is_separable ? (v.prefix ?? null) : null;
+    const ten = (
+        <>
+            <ChuTach chu={v.infinitive} tienTo={tienTo} />
+            {hienCap && v.level && <span className="ml-1.5 inline-block rounded-[6px] bg-tim-tint px-1.5 text-label font-bold tabular-nums">{v.level}</span>}
+            {tienTo && <span className="sr-only">, {t('dongTu.tach')}</span>}
+        </>
+    );
+    return (
+        <tbody role="rowgroup" className="mt-1.5 block rounded-md border border-line bg-sheet transition-colors duration-200 hover:border-line-strong">
+            <tr role="row" className={`${LUOI} relative px-2.5 pt-2 pb-2.5 min-[56rem]:min-h-13 min-[56rem]:items-center min-[56rem]:py-1.5 min-[56rem]:pr-10 ${mo ? '' : 'rounded-md has-[button:active]:bg-sunken'}`}>
+                <th role="rowheader" scope="row" className={`${O_DAU} text-left leading-tight font-bold break-words hyphens-auto`}>
+                    {moDuoc ? (
+                        <button type="button" aria-expanded={mo} aria-controls={mo ? id : undefined} onClick={onMo} className="lb-yen block w-full text-left after:absolute after:inset-0 after:content-['']">
+                            {ten}
+                        </button>
+                    ) : (
+                        ten
+                    )}
+                    {moDuoc && (
+                        <ChevronDown size={18} aria-hidden="true" className={`absolute top-2.5 right-2.5 text-ink-2 transition-transform duration-200 min-[56rem]:top-1/2 min-[56rem]:-mt-[9px] motion-reduce:transition-none ${mo ? 'rotate-180' : ''}`} />
+                    )}
+                </th>
+                <td role="cell" className={`${O_NGHIA} pr-6 leading-tight min-[56rem]:pr-0`}>
+                    <CacTieng o={v.meanings} langs={settings.langs} />
+                </td>
+                {DANG.map((d) => (
+                    <td key={d.khoa} role="cell" className={`${d.lop} flex min-h-9 items-center rounded-[8px] px-2 py-1 leading-tight font-semibold break-words hyphens-auto max-[24rem]:px-1.5 max-[24rem]:text-label`}>
+                        <span className="min-w-0">
+                            <ChuTach chu={v[d.khoa]} tienTo={tienTo} />
+                        </span>
+                    </td>
+                ))}
+            </tr>
+            {mo && (
+                <tr role="row" id={id} className="block border-t border-line">
+                    <td role="cell" colSpan={5} className="lb-doi block px-3 pt-3 pb-2 min-[56rem]:px-4">
+                        <ChiTiet v={v} tienTo={tienTo} />
+                    </td>
+                </tr>
+            )}
+        </tbody>
+    );
+}
+
+/** Chữ tiếng Đức, tiền tố của động từ tách có màu: ab|bauen, baut ab, hat ab|gebaut. Không có chữ thì một gạch. */
+function ChuTach({ chu, tienTo }: { chu: string | null; tienTo: string | null }) {
+    if (!chu) return <span aria-hidden="true">–</span>;
+    return (
+        <span lang="de">
+            {tachTienTo(chu, tienTo).map((m, i) =>
+                m.tienTo ? (
+                    <span key={i} data-tien-to className="font-extrabold text-gp-verb">
+                        {m.chu}
+                    </span>
+                ) : (
+                    m.chu
+                ),
+            )}
+        </span>
+    );
+}
+
+/** Phần mở ra: câu ví dụ, dạng du, mẫu giới từ, ghi chú, bảng chia, rồi thẻ từ và báo lỗi. */
+function ChiTiet({ v, tienTo }: { v: DongTuApi; tienTo: string | null }) {
+    const c = v.conjugation;
+    const mau = v.patterns ?? [];
+    const viDu = v.example ?? (c?.example ? { de: c.example, en: null } : null);
+    const imp = (c?.imp ?? []).filter(Boolean);
+    return (
+        <div data-them-dong-tu className="grid gap-3">
+            {viDu && (
+                <KhungViDu>
+                    <DongViDu chu={viDu.de} phu={viDu.en ? <span lang="en">{viDu.en}</span> : undefined}>
+                        {viDu.de}
+                    </DongViDu>
+                </KhungViDu>
+            )}
+            {!c && v.form_du && (
+                <p lang="de">
+                    {`${NGOI[1]} `}
+                    <b>
+                        <ChuTach chu={v.form_du} tienTo={tienTo} />
+                    </b>
+                </p>
+            )}
+            {mau.length > 0 && (
+                <ul aria-label={t('dongTu.mau')} className="grid gap-1.5">
+                    {mau.map((m, i) => (
+                        <li key={i} className="rounded-[10px] bg-gp-verb-nen px-3 py-2">
+                            <b lang="de" className="text-gp-verb">
+                                {m.pattern}
+                            </b>
+                            {m.meaning && <span lang="en">{` · ${m.meaning}`}</span>}
+                            {m.example && (
+                                <span lang="de" className="block">
+                                    {m.example}
+                                </span>
+                            )}
+                        </li>
+                    ))}
+                </ul>
+            )}
+            {v.note && (
+                <p lang="en" className="text-ink-2">
+                    {v.note}
+                </p>
+            )}
+            {c && (
+                <div className="overflow-x-auto overflow-y-hidden rounded-[10px] border border-line">
+                    <table className="w-full border-collapse text-left" lang="de">
+                        <caption className="sr-only">{t('dongTu.bangChia', { tu: v.infinitive })}</caption>
+                        <thead>
+                            <tr className="text-label">
+                                <td className="px-3 py-2" />
+                                {(
+                                    [
+                                        ['thiPres', 'bg-sunken'],
+                                        ['thiPrat', 'bg-gp-nho-nen'],
+                                        ['thiPerf', 'bg-gp-meo-nen'],
+                                    ] as const
+                                ).map(([k, nen]) => (
+                                    <th key={k} scope="col" className={`px-3 py-2 font-bold ${nen}`}>
+                                        {t(`dongTu.${k}`)}
+                                    </th>
+                                ))}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {NGOI.map((ngoi, i) => (
+                                <tr key={ngoi} className="border-t border-line">
+                                    <th scope="row" className="px-3 py-1.5 font-normal whitespace-nowrap text-ink-2">
+                                        {ngoi}
+                                    </th>
+                                    <td className="px-3 py-1.5 font-semibold">{c.pres?.[i]}</td>
+                                    <td className="px-3 py-1.5 font-semibold">{c.prat?.[i]}</td>
+                                    <td className="px-3 py-1.5 font-semibold">{c.perf?.[i]}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            )}
+            {imp.length > 0 && (
+                <p>
+                    <span className="font-bold">{`${t('dongTu.imperativ')}: `}</span>
+                    <span lang="de">{imp.join(' · ')}</span>
+                </p>
+            )}
+            {(c?.more ?? []).map((x, i) => (
+                <p key={i} lang="de">
+                    {x}
+                </p>
+            ))}
+            <div className="flex flex-wrap items-center gap-x-4">
+                {v.card_id !== null && (
+                    <LinkThe id={v.card_id} className="inline-flex min-h-11 items-center font-bold underline underline-offset-4 hover:decoration-2">
+                        {t('dongTu.xemThe')}
+                    </LinkThe>
+                )}
+                {v.id !== undefined && <NutBaoLoi loai="verb" ma={v.id} nhan={t('hoTro.baoLoiTu', { tu: v.infinitive })} />}
+            </div>
+        </div>
+    );
+}
+
+function XuongBang() {
+    return (
+        <KhungXuong className="mt-3">
+            <div className="grid gap-1.5">
+                <Xuong className="h-9" />
+                {[0, 1, 2, 3, 4, 5].map((i) => (
+                    <Xuong key={i} className="h-23 min-[56rem]:h-13" />
+                ))}
+            </div>
+        </KhungXuong>
     );
 }

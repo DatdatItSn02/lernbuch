@@ -73,23 +73,26 @@ describe('Chép chính tả', () => {
         expect(container.textContent).not.toContain('Kaffee');
     });
 
-    it('G5 tuần 4: link Rút từ vựng bằng AI khi AI mở và bài có từ 3 câu; AI ẩn hoặc bài 2 câu thì không', async () => {
+    it('G5 tuần 4: Thêm lựa chọn có Rút từ vựng bằng AI khi AI mở và bài có từ 3 câu; AI ẩn hoặc bài 2 câu thì không', async () => {
         const ai = { state: 'ready', consent_version: 'x', limit: 3, used: 0, reset_at: 0 } as const;
         giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau({ ai }) } }), 'GET /api/v1/nghe/5': tuyenBai() });
         const { unmount } = renderAppCoTaiKhoan('/nghe/5');
-        expect((await screen.findByRole('link', { name: 'Rút từ vựng bằng AI' })).getAttribute('href')).toBe('/nghe/5/tu-vung');
+        fireEvent.click(await screen.findByRole('button', { name: 'Thêm lựa chọn' }));
+        const phieu = screen.getByRole('dialog', { name: 'Im Café' });
+        expect(within(phieu).getByRole('link', { name: 'Rút từ vựng bằng AI' }).getAttribute('href')).toBe('/nghe/5/tu-vung');
+        expect(within(phieu).queryByRole('button', { name: 'Sửa lời thoại' })).toBeNull();
         unmount();
 
         giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau({ ai }) } }), 'GET /api/v1/nghe/5': tuyenBai({ segments: CAU.slice(0, 2), segment_count: 2 }) });
         const lan2 = renderAppCoTaiKhoan('/nghe/5');
         await screen.findByRole('heading', { level: 1, name: 'Im Café' });
-        expect(screen.queryByRole('link', { name: 'Rút từ vựng bằng AI' })).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Thêm lựa chọn' })).toBeNull();
         lan2.unmount();
 
         giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau() } }), 'GET /api/v1/nghe/5': tuyenBai() });
         renderAppCoTaiKhoan('/nghe/5');
         await screen.findByRole('heading', { level: 1, name: 'Im Café' });
-        expect(screen.queryByRole('link', { name: 'Rút từ vựng bằng AI' })).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Thêm lựa chọn' })).toBeNull();
     });
 
     it('Shift+Enter và nút nghe phát đúng đoạn; đợt 27e: bấm mốc nào thì nghe ngay câu này ở mốc đó, các lần sau giữ mốc', async () => {
@@ -250,7 +253,8 @@ describe('Chép chính tả', () => {
             }),
         });
         renderApp('/nghe/5');
-        fireEvent.click(await screen.findByRole('button', { name: 'Sửa lời thoại' }));
+        fireEvent.click(await screen.findByRole('button', { name: 'Thêm lựa chọn' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Sửa lời thoại' }));
         expect((screen.getByLabelText('Lời thoại') as HTMLTextAreaElement).value).toBe('0:00 Guten Morgen.');
         fireEvent.change(screen.getByLabelText('Tên (không bắt buộc)'), { target: { value: 'Neu' } });
         fireEvent.change(screen.getByLabelText('Lời thoại'), { target: { value: '0:00 Hallo.' } });
@@ -268,7 +272,7 @@ describe('Chép chính tả', () => {
         fireEvent.keyUp(window, { key: 'Control' });
     };
 
-    it('nhả riêng Ctrl nghe lại tốc độ 1; Ctrl+Enter nghe chậm; có danh sách phím tắt và link lời thoại', async () => {
+    it('nhả riêng Ctrl nghe lại tốc độ 1; Ctrl+Enter nghe chậm; có danh sách phím tắt và tab lời thoại', async () => {
         giaNoiDung({ 'GET /api/v1/nghe/5': tuyenBai() });
         const { container } = renderApp('/nghe/5');
         await screen.findByRole('heading', { level: 1, name: 'Im Café' });
@@ -283,7 +287,11 @@ describe('Chép chính tả', () => {
         expect(oGo().value).toBe('');
         expect(screen.getByText('Phím tắt')).toBeTruthy();
         expect(screen.getByText('Nghe chậm', { selector: 'dd' })).toBeTruthy();
-        expect(screen.getByRole('link', { name: 'Vừa nghe vừa xem lời thoại' }).getAttribute('href')).toBe('/nghe/5/loi-thoai');
+        const tab = within(screen.getByRole('navigation', { name: 'Cách luyện' }));
+        expect(tab.getAllByRole('link').map((x) => [x.textContent, x.getAttribute('href'), x.getAttribute('aria-current')])).toEqual([
+            ['Lời thoại', '/nghe/5/loi-thoai', null],
+            ['Chép chính tả', '/nghe/5', 'page'],
+        ]);
     });
 
     it('Esc sau khi kiểm thì gõ lại; Esc khi chưa kiểm không làm gì', async () => {
@@ -306,9 +314,11 @@ describe('Chép chính tả', () => {
         renderApp('/nghe/5');
         await screen.findByRole('heading', { level: 1, name: 'Im Café' });
         nhaCtrl();
+        fireEvent.click(screen.getByRole('button', { name: 'Thêm lựa chọn' }));
         fireEvent.click(screen.getByRole('button', { name: 'Sửa lời thoại' }));
         nhaCtrl();
         expect(play).not.toHaveBeenCalled();
-        expect(screen.queryByRole('link', { name: 'Vừa nghe vừa xem lời thoại' })).toBeNull();
+        // Đang sửa thì không còn mục sửa trong phiếu
+        expect(screen.queryByRole('button', { name: 'Thêm lựa chọn' })).toBeNull();
     });
 });

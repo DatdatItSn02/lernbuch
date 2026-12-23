@@ -183,6 +183,15 @@ describe('Chủ đề: đổi chương', () => {
         // jsdom không dàn trang: ba bìa rộng 200, dải rộng 300, đệm hai đầu 50
         Object.defineProperty(el, 'clientWidth', { value: 300 });
         [...el.children].forEach((e, i) => Object.defineProperties(e, { offsetLeft: { value: 50 + i * 200 }, offsetWidth: { value: 200 } }));
+        // Dải tự nhảy (trình duyệt dàn trang lại) mà không ai chạm: giữ chương, đưa bìa về giữa
+        const keo = vi.fn((o: ScrollToOptions) => (el.scrollLeft = o.left ?? 0));
+        el.scrollTo = keo as unknown as typeof el.scrollTo;
+        el.scrollLeft = 0;
+        fireEvent.scroll(el);
+        await waitFor(() => expect(keo).toHaveBeenCalledWith({ left: 200, behavior: 'instant' }));
+        expect(tenMuc()).toBe('Familie');
+
+        fireEvent.pointerDown(el);
         el.scrollLeft = 400;
         fireEvent.scroll(el);
         await waitFor(() => expect(tenMuc()).toBe('Im Büro'));

@@ -1,4 +1,4 @@
-// G5 tuần 3, mục tự kiểm 12 (phần danh sách): thư viện, câu chưa đạt, đường dẫn của tôi.
+// G5 tuần 3, mục tự kiểm 12 (phần danh sách), và đợt 27i: bài nghe theo chương, câu chưa đạt, đường dẫn của tôi.
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { giaApi, toiMau, type LanGoi, type Tuyen } from '../../../test/fakeApi';
@@ -17,44 +17,89 @@ const danhSach =
     (data: Partial<{ library: unknown[]; mine: unknown[]; failed: unknown[] }> = {}, meta = {}): Tuyen =>
     () => ({ json: { data: { library: [], mine: [], failed: [], ...data }, meta: { limit: 3, can_create: true, ...meta } } });
 
-describe('Nghe chép chính tả: danh sách', () => {
+/** Bốn bài của một chương như dữ liệu khoá học: ba hội thoại và bài nghe của chương. */
+const chuong = (so: string, ten: string, id: number, doi = {}) => [
+    ...['A', 'B', 'C'].map((c, i) => bai(id + i, `K${so}${c} · Dialog ${so}${c} · Dialog`, doi)),
+    bai(id + 3, `K${so} · ${ten} · Hörtext`, doi),
+];
+const dong = (ten: RegExp | string) => screen.getByRole('link', { name: ten }).closest('li')!;
+
+describe('Nghe: theo chương của lộ trình (đợt 27i)', () => {
+    const THU_VIEN = [...chuong('01', 'Hallo!', 1, { passed: 3 }), ...chuong('02', 'Familie', 11), ...chuong('13', 'Nachbarn', 21, { level: 'A2' })];
+
+    it('mở sẵn chương đang học; bài đầu chưa đạt có nút nghe; chữ của bài ở đầu dòng, bài chung của chương nói bằng tiếng giao diện', async () => {
+        const ds = THU_VIEN.map((b) => (b.id === 11 ? { ...b, passed: 3 } : b.id === 13 ? { ...b, passed: 1 } : b));
+        giaNoiDung({ 'GET /api/v1/nghe': danhSach({ library: ds }, { current: { level: 1, chapter: 'K02' } }) });
+        renderApp('/nghe');
+        expect(await screen.findByRole('heading', { level: 1, name: 'Nghe' })).toBeTruthy();
+        expect((await screen.findByRole('heading', { level: 2, name: 'Familie' })).getAttribute('lang')).toBe('de');
+        expect(screen.getByText('4/12 câu đạt')).toBeTruthy();
+        // Bài làm dở được mời trước bài chưa làm
+        expect(screen.getByRole('link', { name: 'Nghe: Dialog 02C' }).getAttribute('href')).toBe('/nghe/13');
+        expect(dong(/^Dialog 02C,/).textContent).toMatch(/^C/);
+        expect(dong(/^Dialog 02A,/).querySelector('.lucide-check')).toBeTruthy();
+        expect(screen.getByRole('link', { name: 'Bài nghe của chương, A1 · 3 câu' }).getAttribute('href')).toBe('/nghe/14');
+        expect(screen.queryByRole('region', { name: 'Thư viện' })).toBeNull();
+    });
+
+    it('đổi chương thì lên địa chỉ; đổi cấp thì mở chương đầu của cấp đó; ?chuong= của cấp khác nói luôn cấp', async () => {
+        giaNoiDung({ 'GET /api/v1/nghe': danhSach({ library: THU_VIEN }) });
+        const { unmount } = renderApp('/nghe');
+        // Chương 1 đã đạt hết: mở chương 2
+        await screen.findByRole('heading', { level: 2, name: 'Familie' });
+        fireEvent.click(screen.getByRole('button', { name: 'Chương trước' }));
+        expect(screen.getByRole('heading', { level: 2, name: 'Hallo!' })).toBeTruthy();
+        await waitFor(() => expect(where()).toBe('/nghe?chuong=K01'));
+        fireEvent.click(screen.getByRole('button', { name: 'A1, đổi trình độ' }));
+        fireEvent.click(within(screen.getByRole('dialog', { name: 'Trình độ' })).getByRole('button', { name: /^A2/ }));
+        expect(await screen.findByRole('heading', { level: 2, name: 'Nachbarn' })).toBeTruthy();
+        expect(where()).toBe('/nghe?cap=A2');
+        unmount();
+
+        renderApp('/nghe?chuong=K13');
+        expect(await screen.findByRole('heading', { level: 2, name: 'Nachbarn' })).toBeTruthy();
+        expect(screen.getByRole('button', { name: 'A2, đổi trình độ' })).toBeTruthy();
+    });
+
+    it('bài lẻ của cấp nằm ở một mục riêng sau các chương; bài bị khoá có ổ khoá, không có nút nghe', async () => {
+        giaNoiDung({ 'GET /api/v1/nghe': danhSach({ library: [...chuong('01', 'Hallo!', 1, { locked: true }), bai(9, 'Im Café')] }) });
+        renderApp('/nghe');
+        await screen.findByRole('heading', { level: 2, name: 'Hallo!' });
+        expect(screen.queryByRole('link', { name: /^Nghe:/ })).toBeNull();
+        expect(screen.getByRole('link', { name: /^Dialog 01A, .*Thuộc gói Premium$/ })).toBeTruthy();
+        fireEvent.click(screen.getByRole('button', { name: 'Chương sau' }));
+        expect(screen.getByRole('heading', { level: 2, name: 'Bài nghe khác' })).toBeTruthy();
+        expect(screen.getByRole('link', { name: 'Nghe: Im Café' })).toBeTruthy();
+    });
+});
+
+describe('Nghe: danh sách bài lẻ, câu chưa đạt, đường dẫn của tôi', () => {
     afterEach(() => vi.useRealTimers());
-    it('ba phần: câu chưa đạt dẫn tới ?on=1, thư viện có số câu và số câu đạt, đường dẫn của tôi', async () => {
+    it('cấp chỉ có bài lẻ thì là danh sách thường; câu chưa đạt dẫn tới ?on=1; đường dẫn của tôi', async () => {
         giaNoiDung({
             'GET /api/v1/nghe': danhSach({
                 library: [bai(1, 'Im Café', { kind: 'file', passed: 2 }), bai(2, 'Am Bahnhof', { level: 'A2', segments: 1 })],
                 mine: [bai(7, 'Mein Video', { own: true, level: null })],
-                failed: [{ id: 1, title: 'Im Café', count: 1 }],
+                failed: [{ id: 1, title: 'K01A · Guten Tag! · Dialog', count: 1 }],
             }),
         });
         renderApp('/nghe');
         const chuaDat = await screen.findByRole('region', { name: 'Câu chưa đạt' });
-        expect(within(chuaDat).getByText('1 câu chưa đạt')).toBeTruthy();
-        expect(within(chuaDat).getByRole('link', { name: 'Luyện lại: Im Café' }).getAttribute('href')).toBe('/nghe/1?on=1');
+        expect(within(chuaDat).getByRole('link', { name: 'Guten Tag!, 1 câu chưa đạt, Luyện lại' }).getAttribute('href')).toBe('/nghe/1?on=1');
 
         const tv = screen.getByRole('region', { name: 'Thư viện' });
-        // Đợt 11: dòng chỉ có tên và kết quả; cấp, số câu thành title
-        const cafe = within(tv).getByRole('link', { name: /^Im Café/ });
+        const cafe = within(tv).getByRole('link', { name: 'Im Café, A1 · 3 câu, 2/3 câu đạt' });
         expect(cafe.getAttribute('href')).toBe('/nghe/1');
-        expect(cafe.getAttribute('title')).toBe('A1 · 3 câu');
-        expect(cafe.querySelector('[data-ket-qua]')?.textContent).toBe('2/3 câu đạt');
-        expect(within(tv).getByRole('link', { name: /^Am Bahnhof/ }).getAttribute('title')).toBe('A2 · 1 câu');
+        expect(cafe.closest('li')!.querySelector('[data-ket-qua="chua"]')?.textContent).toBe('2/3');
+        expect(within(tv).queryByRole('link', { name: /^Am Bahnhof/ })).toBeNull();
+        expect(screen.getByRole('link', { name: 'Nghe bài này: Im Café' })).toBeTruthy();
 
         const toi = screen.getByRole('region', { name: 'Đường dẫn của tôi' });
-        expect(within(toi).getByRole('link', { name: /^Mein Video/ }).getAttribute('title')).toBe('3 câu');
+        expect(within(toi).getByRole('link', { name: 'Mein Video, 3 câu' }).getAttribute('href')).toBe('/nghe/7');
         expect(within(toi).getByText(/Chỉ bạn thấy đường dẫn này/)).toBeTruthy();
     });
 
-    it('lọc theo cấp; thư viện trống thì có câu báo', async () => {
-        giaNoiDung({ 'GET /api/v1/nghe': danhSach({ library: [bai(1, 'Im Café'), bai(2, 'Am Bahnhof', { level: 'A2' })] }) });
-        const { unmount } = renderApp('/nghe');
-        const tv = await screen.findByRole('region', { name: 'Thư viện' });
-        fireEvent.click(within(within(tv).getByRole('group', { name: 'Lọc theo cấp' })).getByRole('button', { name: 'A2' }));
-        expect([...tv.querySelectorAll('a [lang="de"]')].map((a) => a.textContent)).toEqual(['Am Bahnhof']);
-        // Việc từ, nghe, đọc A2: mỗi bài có link Lời thoại
-        expect(within(tv).getByRole('link', { name: 'Lời thoại: Am Bahnhof' }).getAttribute('href')).toBe('/nghe/2/loi-thoai');
-        unmount();
-
+    it('thư viện trống thì có câu báo', async () => {
         giaNoiDung({ 'GET /api/v1/nghe': danhSach() });
         renderApp('/nghe');
         expect(await screen.findByText('Chưa có bài nghe nào.')).toBeTruthy();

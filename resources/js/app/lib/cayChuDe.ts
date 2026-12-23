@@ -1,5 +1,6 @@
 // Luật của trang Chủ đề (giao diện L, đợt 27g): mở sẵn nhóm nào, chương nào, chủ đề nào học tiếp. Không vẽ gì ở đây.
-import { TEN_CAP, type CayChuDe, type ChuDeNho, type NhomChuDe } from './noiDung';
+import { biaChuDeVua, type Bia } from './bia';
+import { TEN_CAP, tachTen, type CayChuDe, type ChuDeNho, type NhomChuDe } from './noiDung';
 
 /** Một chủ đề vừa: với từ vựng của khoá học là một chương (K03 "Im Büro"), có vài chủ đề nhỏ. */
 export type MucChuDe = NhomChuDe['parents'][number];
@@ -68,4 +69,28 @@ export function moSan(cay: CayChuDe): { nhom: NhomChuDe; i: number } | null {
     }
     const nhom = cay.groups.find((g) => cacChuDe(g).some(dangHocDo)) ?? cay.groups.find((g) => cacChuDe(g).some((cd) => !daHocHet(cd))) ?? cay.groups[0];
     return nhom ? { nhom, i: mucMacDinh(nhom) } : null;
+}
+
+/** Một mục trên dải bìa và trong danh sách chương (đợt 27i): chương của Chủ đề, của Nghe, của Ngữ pháp. */
+export type MucXem = {
+    ma: string;
+    /** Chữ trong ô khi chưa có ảnh, và số trên ảnh: "3", "+". */
+    nhan: string;
+    ten: string;
+    /** Tên là tiếng Đức. */
+    duc: boolean;
+    /** Tên ở tiếng khác, chỉ hiện khi rê chuột. */
+    phu: string | null;
+    bia: Bia | null;
+    /** Đã học được bao nhiêu trên tổng: từ, câu hay bài. */
+    daHoc: number;
+    tong: number;
+    khoa: boolean;
+};
+
+export const xongMuc = (m: MucXem) => m.tong > 0 && m.daHoc >= m.tong;
+
+export function mucXem(p: MucChuDe, i: number): MucXem {
+    const [ten, phu] = tachTen(p.name, '·');
+    return { ma: p.slug, nhan: nhanMuc(p.slug, i), ten, duc: phu !== null, phu, bia: biaChuDeVua(p.slug), ...demMuc(p), khoa: p.topics.every((cd) => cd.locked) };
 }

@@ -150,8 +150,8 @@ test('bộ đề nói "Arbeit": tự chấm ba phần và cả bài ra quy đổ
     const loi = ghiLoi(page);
     await dangNhap(page, emailHoc(info.project.name, 43));
 
-    await page.goto("/app/noi/bo-de");
-    await page.getByRole("link", { name: /Arbeit/ }).click();
+    await page.goto("/app/noi/bo-de?cap=B1");
+    await page.getByRole("link", { name: /^Arbeit/ }).click();
     await expect(
         page.getByRole("heading", { level: 1, name: "Arbeit" }),
     ).toBeVisible();
@@ -185,8 +185,8 @@ test('bộ đề nói "Arbeit": tự chấm ba phần và cả bài ra quy đổ
     ).toBeVisible();
     await kiem(page, info, "tu-cham-tong");
 
-    await page.goto("/app/noi/bo-de");
-    await expect(page.getByRole("link", { name: /Arbeit/ })).toContainText(
+    await page.goto("/app/noi/bo-de?cap=B1");
+    await expect(page.getByRole("link", { name: /^Arbeit/ })).toContainText(
         "tự chấm 75/100",
     );
 

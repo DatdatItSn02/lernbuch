@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
-import { chupDu, dangNhap, emailHoc } from './phien';
+import { chupDu, dangNhap, dongMuc, emailHoc } from './phien';
 
 // G5 tuần 7, mục tự kiểm 11 trên trình duyệt thật, hai cỡ màn hình, tài khoản 31 (AI dùng được ngay, gói Premium; NguoiHocThuSeeder
 // xoá lượt nói mỗi lần chạy; đề mẫu ở NoiDungThuSeeder::deNoiMau). Micro giả của Chromium (tiếng bíp), bộ chấm giả ở máy chủ
@@ -51,11 +51,11 @@ test('vào Bài nói từ Bài tập; nói 2 giây rồi nộp bằng bàn phím
     await expect(page.getByRole('heading', { level: 1, name: 'Bài nói' })).toBeVisible();
     const deA1 = page.getByRole('link', { name: /^Sich vorstellen/ });
     await expect(deA1).toHaveAttribute('title', 'A1 · Tối đa 30 giây');
-    await expect(deA1.locator('[data-ket-qua]')).toHaveCount(0);
+    await expect(dongMuc(page, /^Sich vorstellen/).locator('[data-ket-qua]')).toHaveCount(0);
     await kiem(page, info, 'danh-sach');
 
     // Lượt 1: khoảng 2 giây
-    await page.getByRole('link', { name: 'Sich vorstellen' }).click();
+    await deA1.click();
     await page.getByRole('button', { name: 'Bắt đầu nói' }).press('Enter');
     const dung = page.getByRole('button', { name: 'Dừng và nộp' });
     await expect(dung).toBeFocused();
@@ -80,7 +80,7 @@ test('vào Bài nói từ Bài tập; nói 2 giây rồi nộp bằng bàn phím
     await expect(page.getByText('Điểm tổng: 78/100')).toBeVisible();
 
     await page.getByRole('link', { name: 'Về danh sách đề nói' }).first().click();
-    await expect(page.getByRole('link', { name: /^Sich vorstellen/ }).locator('[data-ket-qua]')).toHaveText('90/100');
+    await expect(dongMuc(page, /^Sich vorstellen/).locator('[data-ket-qua]')).toHaveText('90/100');
 
     expect(await page.evaluate(() => (window as unknown as { __csp: string[] }).__csp)).toEqual([]);
     expect(loi).toEqual([]);

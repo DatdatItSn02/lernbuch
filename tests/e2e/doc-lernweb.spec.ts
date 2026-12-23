@@ -41,7 +41,7 @@ test('bài đọc nhập: mục tiêu, bảng từ, sáu dạng câu, nộp, xem
     await dangNhap(page, emailHoc(info.project.name, 40));
 
     await page.goto('/app/doc');
-    await page.getByRole('link', { name: /Ein Tag am See/ }).click();
+    await page.getByRole('link', { name: /^Ein Tag am See/ }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Ein Tag am See' })).toBeVisible();
     await expect(page.getByText(/Understand a short story/)).toBeVisible();
     await expect(page.getByRole('heading', { level: 2, name: 'Am See' })).toBeVisible();

@@ -1,8 +1,8 @@
-import { ChevronLeft } from "lucide-react";
 import { useId, useState } from "react";
 import { Link, useParams } from "react-router";
-import { CanhBai, NUT_TREN_CANH } from "../../components/CanhBai";
+import { CanhBai } from "../../components/CanhBai";
 import { GhiNgheLai } from "../../components/noi/GhiNgheLai";
+import { NutVe } from "../../components/NutVe";
 import { Sheet } from "../../components/Shell";
 import { DangTai, LoiTai } from "../../components/TaiNoiDung";
 import { coMicro } from "../../lib/ghiAm";
@@ -61,9 +61,7 @@ function Bo({ b }: { b: BoDeChiTiet }) {
                 ten="lt-noi"
                 rong
                 dau={
-                    <Link to="/noi/bo-de" aria-label={t('boDeNoi.tieuDe')} className={NUT_TREN_CANH}>
-                        <ChevronLeft size={24} aria-hidden="true" />
-                    </Link>
+                    <NutVe tren="canh" macDinh="/noi/bo-de" nhan={t('boDeNoi.tieuDe')} />
                 }
             >
                 <h1 lang="de" className="text-headline font-bold break-words">

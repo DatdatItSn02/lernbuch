@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Support\KhoaHocChuong;
 use App\Support\Noi\DocTheo;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -12,7 +13,9 @@ class DocTheoController extends Controller
 {
     public function index(Request $request): JsonResponse
     {
-        return response()->json(['data' => DocTheo::danhSach($this->nguoiDung($request))]);
+        $user = $this->nguoiDung($request);
+
+        return response()->json(['data' => DocTheo::danhSach($user), 'meta' => ['current' => KhoaHocChuong::dangHoc($user)]]);
     }
 
     public function show(Request $request, string $nhom): JsonResponse

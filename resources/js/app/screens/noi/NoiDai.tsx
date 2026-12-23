@@ -1,4 +1,4 @@
-import { ChevronLeft, Mic, Square } from "lucide-react";
+import { Mic, Square } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router";
 import { CongAi } from "../../components/ai/CongAi";
@@ -12,8 +12,9 @@ import {
     TrangThaiHoi,
     useHoiAi,
 } from "../../components/ai/KetQuaAi";
-import { CanhBai, NUT_TREN_CANH } from "../../components/CanhBai";
+import { CanhBai } from "../../components/CanhBai";
 import { GhiNgheLai } from "../../components/noi/GhiNgheLai";
+import { NutVe } from "../../components/NutVe";
 import { Sheet } from "../../components/Shell";
 import { coTabAi } from "../../lib/ai";
 import { coMicro } from "../../lib/ghiAm";
@@ -139,9 +140,7 @@ export function NoiDai({ de }: { de: DeNoiChiTiet }) {
                 rong
                 dau={
                     thamDe === null && (
-                        <Link to="/noi" aria-label={t('baiNoi.veDanhSach')} className={NUT_TREN_CANH}>
-                            <ChevronLeft size={24} aria-hidden="true" />
-                        </Link>
+                        <NutVe tren="canh" macDinh="/noi" nhan={t('baiNoi.veDanhSach')} />
                     )
                 }
             >

@@ -1,6 +1,6 @@
 // Đức–Anh đợt 6 (docs/viec-de-en-dot-6.md mục 5.2): Đọc theo: nhóm theo cấp, một câu mỗi lần, chấm bằng trình duyệt nhận giọng,
 // dòng đạt và chưa đạt, đếm tiến độ, AI chưa bật, lỗi chấm.
-import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { TrangThaiAi, TrangThaiPhatAm } from "../../lib/ai";
 import { coNhanGiong, nhanGiong } from "../../lib/nhanGiong";
@@ -91,18 +91,18 @@ beforeEach(() => vi.mocked(coNhanGiong).mockReturnValue(true));
 afterEach(() => vi.clearAllMocks());
 
 describe("Đọc theo", () => {
-    it("danh sách: nhóm theo cấp, số câu đã đạt, nhóm khoá", async () => {
+    it("danh sách: chủ đề của trình độ đang học, số câu đã đạt; cấp khác trong phiếu, nhóm khoá có ổ khoá", async () => {
         mo("/noi/doc-theo");
-        expect(
-            await screen.findByRole("heading", { level: 1, name: "Đọc theo" }),
-        ).toBeTruthy();
-        expect(await screen.findByText("Đã đạt 1/5 câu")).toBeTruthy();
-        const food = screen.getByRole("link", { name: /Food/ });
+        expect(await screen.findByRole("heading", { level: 1, name: "Đọc theo" })).toBeTruthy();
+        const food = await screen.findByRole("link", { name: "Food, 2 câu, đã đạt 1/2" });
         expect(food.getAttribute("href")).toBe("/noi/doc-theo/a1-food");
-        expect(food.textContent).toContain("đã đạt 1/2");
-        expect(
-            screen.getByRole("heading", { level: 2, name: "B1" }),
-        ).toBeTruthy();
+        expect(food.querySelector('[lang="en"]')?.textContent).toBe("Food");
+        expect(screen.getByRole("link", { name: "Đọc theo: Food" })).toBeTruthy();
+        expect(screen.queryByRole("link", { name: /Work/ })).toBeNull();
+        fireEvent.click(screen.getByRole("button", { name: "A1, đổi trình độ" }));
+        fireEvent.click(within(screen.getByRole("dialog", { name: "Trình độ" })).getByRole("button", { name: /^B1/ }));
+        expect(await screen.findByRole("link", { name: /Thuộc gói Premium$/ })).toBeTruthy();
+        expect(screen.getByText("Các bài còn lại thuộc gói Premium.")).toBeTruthy();
     });
 
     it("một nhóm: bắt đầu ở câu chưa đạt; đọc đủ thì đạt, đếm tăng; câu trước có nghĩa và ngữ pháp", async () => {

@@ -1,23 +1,22 @@
 import { useRef, useState } from 'react';
 import { useParams } from 'react-router';
-import { CanhBai } from '../../components/CanhBai';
 import { CauHoiTungCau } from '../../components/CauHoiTungCau';
 import { DaiDeLuyen } from '../../components/DaiDeLuyen';
 import { ChonTocDo } from '../../components/nghe/ChonTocDo';
+import { DauNghe } from '../../components/nghe/DauNghe';
 import { MayPhatDay } from '../../components/nghe/MayPhatDay';
 import { TrinhPhat } from '../../components/nghe/TrinhPhat';
-import { NutVe } from '../../components/NutVe';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { thanDe, useThamSoDe } from '../../lib/deLuyen';
 import { useGiongMay, useMocVaoMay } from '../../lib/docDong';
 import { apiNghe, type BaiNgheChiTiet } from '../../lib/nghe';
+import { tenBaiNghe } from '../../lib/theoChuong';
 import { useTocDo } from '../../lib/tocDo';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
 import type { MayPhat, TrangThaiPhat } from '../../lib/youtube';
 import { t } from '../../i18n';
-import { tGhep } from '../../i18n/ghep';
 import { KhongThay } from '../KhongThay';
 
 const LE = 'px-5 md:px-8';
@@ -32,7 +31,7 @@ export default function NgheHieu() {
 function TaiBai({ id }: { id: number }) {
     const { duLieu, loi, taiLai } = useApi<{ data: BaiNgheChiTiet }>(`/nghe/${id}`);
     const bai = duLieu?.data;
-    useTitle(bai ? t('nghe.hieuTieuDe', { ten: bai.title }) : t('nghe.tieuDe'));
+    useTitle(bai ? t('nghe.hieuTieuDe', { ten: tenBaiNghe(bai.title) }) : t('nghe.tenGon'));
 
     if (!bai) {
         if (loi?.trangThai === 404) return <KhongThay />;
@@ -63,11 +62,7 @@ function Hieu({ bai }: { bai: BaiNgheChiTiet }) {
             <div className={`min-w-0 self-start ${coHoi ? 'lb-chua-ngan' : ''}`}>
                 <DaiDeLuyen d={de} ghi={ghi} />
                 {/* Đợt 27e: tên bài và máy phát là một khối; điện thoại không có dải ảnh để cả máy phát nằm trên khay câu hỏi */}
-                <CanhBai ten="lt-nghe" rong gon={coHoi} dau={de === null && <NutVe tren="canh" macDinh="/nghe" nhan={t('nghe.veNghe')} />}>
-                    <h1 className={`font-bold break-words ${coHoi ? 'text-title md:text-headline' : 'text-headline'}`}>
-                        {tGhep('nghe.hieuTieuDe', { ten: <span lang="de">{bai.title}</span> })}
-                    </h1>
-                </CanhBai>
+                <DauNghe bai={bai} nay="cau-hoi" gon={coHoi} trongDe={de !== null} />
                 {!coHoi ? (
                     <p role={daGo ? 'alert' : undefined} className={`${LE} py-5`}>
                         {t('nghe.hieuKhongCo')}

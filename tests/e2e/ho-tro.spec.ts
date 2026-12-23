@@ -116,8 +116,8 @@ test('Trợ giúp mở từng câu; đánh dấu bài ngữ pháp đã đọc r�
     await expect(page.getByRole('button', { name: 'Bỏ đánh dấu đã đọc' })).toHaveAttribute('aria-pressed', 'true');
     await kiem(page, info, 'ngu-phap-da-doc');
 
-    await page.goto('/app/ngu-phap');
-    await expect(page.getByRole('link', { name: /Plural/ }).getByText('đã đọc')).toBeAttached();
-    // Đợt 12: thanh nhỏ thay chữ, chữ cũ là tên cho trình đọc
-    await expect(page.getByRole('img', { name: /Đã đọc 1\/2/ })).toBeVisible();
+    // Đợt 27i: mỗi lúc một chương; bài đã đọc có dấu tích và lời đọc, chương có "1/2 bài"
+    await page.goto('/app/ngu-phap?chuong=A1-1');
+    await expect(page.getByRole('link', { name: 'Plural, đã đọc' })).toBeVisible();
+    await expect(page.getByText('Đã đọc 1/2', { exact: true })).toBeAttached();
 });

@@ -455,6 +455,14 @@ export const en: TuDien = {
         // Giao diện L, đợt 27e: năm mốc tốc độ
         tocDo: 'Speed',
         phimTocDo: 'Slow down to 0.75×, press again to go back',
+        // Đợt 27i
+        tenGon: 'Listening',
+        baiCuaChuong: 'Chapter recording',
+        vongCau: '{x}/{n} sentences',
+        baiKhac: 'Other recordings',
+        chep: 'Dictation',
+        cauHoi: 'Questions',
+        chepTieuDe: 'Dictation: {ten}',
     },
     khung: {
         beta: 'Beta',
@@ -1229,6 +1237,11 @@ export const en: TuDien = {
         baiMa: 'Lesson {ma}',
         luyenNCau: 'Practise this lesson · {n} question||Practise this lesson · {n} questions',
         bangCuon: 'Table, scroll sideways to see more',
+        // Đợt 27i
+        moTim: 'Find a grammar lesson',
+        dongTim: 'Close search',
+        vongBai: '{x}/{n} lessons',
+        timThay: '{n} lesson found||{n} lessons found',
     },
     deLuyen: {
         tieuDe: 'Practice tests',
@@ -1313,6 +1326,9 @@ export const en: TuDien = {
         khoiViet: 'Writing practice by certificate',
         khoiKhac: 'Other tests',
         soDe: '{n} tests',
+        // Đợt 27i
+        moDe: 'Open this test',
+        tienDo: '{x} of {n} tests done',
     },
     tuChamDe: {
         tieuDe: 'Grade yourself',
@@ -2124,6 +2140,23 @@ export const en: TuDien = {
     thuVien: {
         diem: '{x}/{n}',
         phanTram: '{x}%',
+        // Đợt 27i
+        doiCap: '{ten}, change level',
+        soBai: '{n} exercise||{n} exercises',
+        tatCa: 'All exercises',
+        vong: '{x}/{n}',
+        tienDo: '{x} of {n} exercises done',
+        docBai: 'Read this text',
+        vietBai: 'Write this one',
+        noiBai: 'Speak on this',
+        ngheBai: 'Listen to this',
+        hetCap: 'You have finished every {cap} exercise.',
+        hetBai: 'You have finished every exercise here.',
+        sangCap: 'Go to {cap}',
+        conKhoa: 'The remaining exercises are part of Premium.',
+        khac: 'Other',
+        luyenBo: 'Practise this set',
+        docTheo: 'Start repeating',
     },
     khoaHoc: {
         tieuDe: 'Course',

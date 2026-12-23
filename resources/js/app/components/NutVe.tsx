@@ -26,6 +26,16 @@ export function useNoiVe(macDinh: string, nhan: ReactNode): { to: string; nhan: 
     };
 }
 
+/** Link chữ về nơi đã mở màn này; dáng do nơi gọi đặt (nút ở cuối bài, ở khối báo nội dung đã gỡ). */
+export function LinkVe({ macDinh, nhan, className }: { macDinh: string; nhan: string; className: string }) {
+    const noi = useNoiVe(macDinh, nhan);
+    return (
+        <Link to={noi.to} onClick={noi.bam} className={className}>
+            {noi.nhan}
+        </Link>
+    );
+}
+
 /** tren="canh": trên ảnh đầu màn, bình thường chỉ có hình mũi tên (nhan là tên đọc); về bài đang học thì có chữ. */
 export function NutVe({ macDinh, nhan, tren = 'trang', className = '' }: { macDinh: string; nhan: string; tren?: 'trang' | 'canh'; className?: string }) {
     const noi = useNoiVe(macDinh, nhan);

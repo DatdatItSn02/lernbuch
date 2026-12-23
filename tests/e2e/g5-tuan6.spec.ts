@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
-import { chupDu, dangNhap, emailHoc } from './phien';
+import { chupDu, dangNhap, dongMuc, emailHoc } from './phien';
 
 // G5 tuần 6, mục tự kiểm 11 trên trình duyệt thật, hai cỡ màn hình, tài khoản 30 (AI dùng được ngay, gói Premium; NguoiHocThuSeeder
 // xoá bài viết mỗi lần chạy; đề mẫu ở NoiDungThuSeeder::deVietMau; AI giả): từ Bài tập vào Bài viết; lọc A2; mở đề A1, gõ bài,
@@ -54,13 +54,19 @@ test('vào Bài viết từ Bài tập; lọc A2; nộp bằng Ctrl+Enter, sửa
     await expect(page.getByRole('heading', { level: 1, name: 'Bài viết' })).toBeVisible();
     const deA1 = page.getByRole('link', { name: /^E-Mail: Einladung zum Geburtstag/ });
     await expect(deA1).toHaveAttribute('title', 'A1 · Khoảng 30 từ');
-    await expect(deA1.locator('[data-ket-qua]')).toHaveCount(0);
+    await expect(dongMuc(page, /^E-Mail: Einladung zum Geburtstag/).locator('[data-ket-qua]')).toHaveCount(0);
     await kiem(page, info, 'danh-sach');
-    const cap = page.getByRole('group', { name: 'Lọc theo cấp' });
-    await cap.getByRole('button', { name: 'A2', exact: true }).click();
+    // Đợt 27i: đổi trình độ trong phiếu, về lại A1 thì địa chỉ không còn tham số
+    const doiCap = async (cu: string, moi: RegExp) => {
+        await page.getByRole('button', { name: `${cu}, đổi trình độ` }).click();
+        await page.getByRole('dialog', { name: 'Trình độ' }).getByRole('button', { name: moi }).click();
+        await expect(page.getByRole('dialog')).toHaveCount(0);
+    };
+    await doiCap('A1', /^A2/);
     await expect(page.getByRole('link', { name: /^E-Mail: Einladung zum Geburtstag/ })).toHaveCount(0);
     await expect(page.getByRole('link', { name: /^Meine Wohnung/ })).toBeVisible();
-    await cap.getByRole('button').first().click();
+    await doiCap('A2', /^A1/);
+    await expect(page).toHaveURL(/\/app\/viet$/);
 
     // Lần 1: gõ bằng bàn phím, Ctrl+Enter
     await page.getByRole('link', { name: /^E-Mail: Einladung zum Geburtstag/ }).click();
@@ -94,7 +100,7 @@ test('vào Bài viết từ Bài tập; lọc A2; nộp bằng Ctrl+Enter, sửa
     await expect(page.getByLabel('Bài viết của bạn')).toHaveValue(BAI_1 + THEM);
 
     await page.getByRole('link', { name: 'Về danh sách đề viết' }).first().click();
-    await expect(page.getByRole('link', { name: /^E-Mail: Einladung zum Geburtstag/ }).locator('[data-ket-qua]')).toHaveText('20/20');
+    await expect(dongMuc(page, /^E-Mail: Einladung zum Geburtstag/).locator('[data-ket-qua]')).toHaveText('20/20');
 
     expect(await page.evaluate(() => (window as unknown as { __csp: string[] }).__csp)).toEqual([]);
     expect(loi).toEqual([]);

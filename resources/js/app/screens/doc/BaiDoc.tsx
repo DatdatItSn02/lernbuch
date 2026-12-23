@@ -1,10 +1,10 @@
-import { ChevronLeft } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { useParams } from 'react-router';
 import { CauBamDuoc } from '../../components/CauBamDuoc';
-import { CanhBai, NUT_TREN_CANH } from '../../components/CanhBai';
+import { CanhBai } from '../../components/CanhBai';
 import { CauHoiTungCau } from '../../components/CauHoiTungCau';
 import { DaiDeLuyen } from '../../components/DaiDeLuyen';
+import { NutVe, LinkVe } from '../../components/NutVe';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { LoiApi } from '../../lib/api';
@@ -106,9 +106,7 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
             dau={
                 // Đang làm đề: đường về là "Quay lại đề" ở dải đầu màn
                 de === null && (
-                    <Link to="/doc" aria-label={t('doc.veDanhSach')} className={NUT_TREN_CANH}>
-                        <ChevronLeft size={24} aria-hidden="true" />
-                    </Link>
+                    <NutVe tren="canh" macDinh="/doc" nhan={t('doc.veDanhSach')} />
                 )
             }
         >
@@ -133,9 +131,7 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
                 {canh}
                 <div role="alert" className={`${LE} py-5`}>
                     <p>{t('doc.daGo')}</p>
-                    <Link to="/doc" className={`${NUT_VIEN} mt-3`}>
-                        {t('doc.veDanhSach')}
-                    </Link>
+                    <LinkVe macDinh="/doc" nhan={t('doc.veDanhSach')} className={`${NUT_VIEN} mt-3`} />
                 </div>
             </Sheet>
         );
@@ -190,9 +186,7 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
                     }}
                     sauKetQua={
                         <>
-                            <Link to="/doc" className={`${NUT_VIEN} mt-5 ml-2`}>
-                                {t('doc.baiKhac')}
-                            </Link>
+                            <LinkVe macDinh="/doc" nhan={t('doc.baiKhac')} className={`${NUT_VIEN} mt-5 ml-2`} />
                             {cauMo.length > 0 && (
                                 <div className="-mx-5 mt-5 md:-mx-6">
                                     <CauHoiMo cauHoi={cauMo} />

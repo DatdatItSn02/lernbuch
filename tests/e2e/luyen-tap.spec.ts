@@ -47,12 +47,12 @@ for (const theme of ['light', 'dark'] as const) {
         const errors = ghiLoi(page);
         const duoi = `${theme}-${info.project.name}`;
 
-        await mo(page, '/app/ngu-phap', theme);
+        await mo(page, '/app/ngu-phap?chuong=A1-1', theme);
         await expect(page.getByRole('heading', { level: 1, name: 'Ngữ pháp' })).toBeVisible();
-        await expect(page.getByText('1. Danh từ & mạo từ')).toBeVisible();
+        await expect(page.getByRole('heading', { level: 2, name: 'Danh từ & mạo từ' })).toBeVisible();
         await kiem(page, 'danh sách ngữ pháp', `app-ngu-phap-${duoi}`);
 
-        await page.getByRole('link', { name: /Genus: der, die, das/ }).click();
+        await page.getByRole('link', { name: /^Genus: der, die, das/ }).click();
         await expect(page).toHaveURL(/\/app\/ngu-phap\/g-A1-22$/);
         await expect(page.getByRole('heading', { level: 1 })).toHaveText('Genus: der, die, das');
         await expect(page.getByRole('region', { name: 'Luyện tập bài này' }).getByRole('link')).toHaveCount(2);
@@ -78,7 +78,7 @@ for (const theme of ['light', 'dark'] as const) {
         await kiem(page, 'số nhiều', `app-so-nhieu-${duoi}`);
 
         await mo(page, '/app/dong-tu', theme);
-        await expect(page.getByText('3 động từ')).toBeVisible();
+        await expect(page.getByText('3 động từ')).toBeAttached();
         await page.getByRole('button', { name: /lesen/ }).click();
         await expect(page.getByRole('table', { name: 'Bảng chia của lesen' })).toBeVisible();
         await kiem(page, 'bảng động từ', `app-dong-tu-bang-${duoi}`);

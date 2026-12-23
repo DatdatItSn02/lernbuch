@@ -1,17 +1,20 @@
-import { CircleHelp, FileText, Trash2 } from 'lucide-react';
-import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Headphones, Link2, RotateCcw, Trash2 } from 'lucide-react';
+import { Fragment, useEffect, useId, useRef, useState, type FormEvent } from 'react';
+import { useNavigate, useSearchParams } from 'react-router';
+import { DongMuc } from '../../components/chuDe/DongMuc';
+import { XemChuong, XuongXemChuong } from '../../components/chuDe/XemChuong';
 import { MoiNangCap } from '../../components/Goi';
 import { CongAi } from '../../components/ai/CongAi';
-import { BannerTrang } from '../../components/OAnh';
-import { Sheet } from '../../components/Shell';
-import { bia } from '../../lib/bia';
 import { SauNut } from '../../components/SauNut';
-import { DangTai, LoiTai } from '../../components/TaiNoiDung';
-import { DongThuVien, LocChip } from '../../components/ThuVienL';
+import { LoiTai } from '../../components/TaiNoiDung';
+import { ChonCapXem } from '../../components/thuVien/ChonCapXem';
+import { DauThuVien } from '../../components/thuVien/DauThuVien';
+import { KHUNG_THU_VIEN, ThanThuVien, type BaiThuVien } from '../../components/thuVien/TrangThuVien';
 import { LoiApi } from '../../lib/api';
+import { cacCapCo, useCapXem } from '../../lib/capXem';
 import { useCoMang } from '../../lib/mang';
-import { apiNghe, GIOI_HAN_NGHE, type AiChep, type BaiNgheTomTat, type DanhSachNghe } from '../../lib/nghe';
+import { apiNghe, GIOI_HAN_NGHE, type AiChep, type BaiChuaDat, type BaiNgheTomTat, type DanhSachNghe } from '../../lib/nghe';
+import { docMaBai, mucMoSan, mucNghe, tenBaiNghe, type BaiNgheChuong } from '../../lib/theoChuong';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
 import { so, t } from '../../i18n';
@@ -22,147 +25,163 @@ const NUT_VIEN =
     'inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong px-4 font-semibold transition-colors duration-200 hover:bg-sunken disabled:opacity-60';
 const NUT_CHINH =
     'inline-flex min-h-11 items-center rounded-md bg-tim px-4 font-semibold text-on-tim transition-colors duration-200 hover:bg-tim-strong disabled:opacity-60';
-const LE = 'px-5 md:px-8';
 
-/** Nghe chép chính tả (G5 tuần 3): thư viện, câu chưa đạt, đường dẫn YouTube của tôi. */
+/**
+ * Nghe (G5 tuần 3, giao diện đợt 27i). Bài nghe của lộ trình xem mỗi lúc một chương như trang Chủ đề, mở sẵn chương đang học; cấp chỉ
+ * có bài lẻ thì là danh sách thường. Dưới cùng là câu chưa đạt và đường dẫn YouTube của mình.
+ */
 export function Nghe() {
-    useTitle(t('nghe.tieuDe'));
+    useTitle(t('nghe.tenGon'));
     const { toi, trangThai } = useTaiKhoan();
     const khach = toi?.guest === true;
+    const [params] = useSearchParams();
     const { duLieu, loi, taiLai, sua } = useApi<DanhSachNghe>(trangThai === 'dang-tai' ? null : '/nghe');
+    const dangHoc = duLieu?.meta.current;
+    const thuVien = duLieu?.data.library ?? [];
+    const muc = mucNghe(thuVien, { chuong: (n) => t('khoaHoc.chuongSo', { n }), khac: t('nghe.baiKhac') });
+    const cacCap = cacCapCo(thuVien);
+    const [capSan, datCap] = useCapXem(cacCap, dangHoc);
+    // ?chuong= đã nói luôn cấp của nó (link quay lại từ một bài)
+    const hoi = muc.find((m) => m.ma === params.get('chuong'));
+    const moiCap = params.get('cap') === 'tat-ca';
+    const cap = moiCap ? '' : (hoi?.level ?? capSan);
+    const cuaCap = (level: string | null) => cap === '' || level === cap || level === null;
+    const ds = muc.filter((m) => cuaCap(m.level));
 
     return (
-        <Sheet>
-            <div className={`${LE} pt-5 pb-4`}>
-                <BannerTrang bia={bia('lt-nghe')} ten={t('nghe.tieuDe')} ve="/bai-tap" tenVe={t('khung.luyenTap')} />
-            </div>
+        <div className={KHUNG_THU_VIEN}>
+            <DauThuVien ten={t('nghe.tenGon')}>
+                {cacCap.length > 1 && <ChonCapXem cac={cacCap} cap={cap} onChon={datCap} dangHoc={dangHoc?.level} dem={(c) => t('thuVien.soBai', { n: thuVien.filter((b) => b.level === c).length })} />}
+            </DauThuVien>
             {!duLieu ? (
                 loi ? (
-                    <LoiTai loi={loi} taiLai={taiLai} className={LE}>
+                    <LoiTai loi={loi} taiLai={taiLai}>
                         {loi.ma === 'mat_mang' && <p className="mt-1 text-ink-2">{t('nghe.canMang')}</p>}
                     </LoiTai>
                 ) : (
-                    <DangTai className={LE} />
+                    <XuongXemChuong />
                 )
             ) : (
                 <>
-                    {duLieu.data.failed.length > 0 && (
-                        <section aria-labelledby="nghe-chua-dat" className={`border-t border-line ${LE} py-5`}>
-                            <h2 id="nghe-chua-dat" className="text-label font-semibold text-ink-2">
-                                {t('nghe.chuaDat')}
-                            </h2>
-                            <ul className="mt-2 divide-y divide-line">
-                                {duLieu.data.failed.map((b) => (
-                                    <li key={b.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
-                                        <span>
-                                            <span lang="de" className="font-semibold break-words">
-                                                {b.title}
-                                            </span>
-                                            <span className="block text-label text-ink-2 tabular-nums">{t('nghe.chuaDatDong', { n: b.count })}</span>
-                                        </span>
-                                        <Link to={`/nghe/${b.id}?on=1`} className={NUT_VIEN} aria-label={`${t('nghe.luyenLai')}: ${b.title}`}>
-                                            {t('nghe.luyenLai')}
-                                        </Link>
-                                    </li>
-                                ))}
-                            </ul>
-                        </section>
-                    )}
-                    <ThuVien ds={duLieu.data.library} />
-                    {!khach && (
-                        <CuaToi
-                            ds={duLieu.data.mine}
-                            meta={duLieu.meta}
-                            daXoa={(id) =>
-                                sua((cu) => ({
-                                    data: { ...cu.data, mine: cu.data.mine.filter((b) => b.id !== id), failed: cu.data.failed.filter((b) => b.id !== id) },
-                                    meta: { ...cu.meta, can_create: true },
-                                }))
-                            }
+                    {thuVien.length === 0 ? (
+                        <p className="mt-4 text-ink-2">{t('nghe.thuVienTrong')}</p>
+                    ) : ds.some((m) => m.chuong !== null) ? (
+                        <XemChuong
+                            key={cap}
+                            ds={ds}
+                            viTri={hoi ? ds.indexOf(hoi) : mucMoSan(ds, dangHoc?.chapter)}
+                            laChuong
+                            thamSo={(ma) => ({ ...(moiCap ? { cap: 'tat-ca' } : {}), chuong: ma })}
+                            dem={(m) => ({ chu: t('nghe.vongCau', { x: so(m.daHoc), n: so(m.tong) }), doc: t('nghe.daDat', { x: so(m.daHoc), n: so(m.tong) }) })}
+                        >
+                            {(k, tu) => <BaiCuaChuong bai={ds[k].bai} tu={tu} />}
+                        </XemChuong>
+                    ) : (
+                        <ThanThuVien
+                            ten={t('nghe.thuVien')}
+                            anh="lt-nghe"
+                            ds={thuVien.filter((b) => cuaCap(b.level)).map(baiThuVien)}
+                            nut={t('thuVien.ngheBai')}
+                            cap={cap}
+                            cacCap={cacCap}
+                            onSangCap={datCap}
+                            khongKhop={t('nghe.thuVienTrong')}
                         />
+                    )}
+                    {(duLieu.data.failed.length > 0 || !khach) && (
+                        <div className="mt-8 grid gap-7 border-t border-line pt-6 min-[56rem]:grid-cols-2 min-[56rem]:gap-9">
+                            {duLieu.data.failed.length > 0 && <ChuaDat ds={duLieu.data.failed} />}
+                            {!khach && (
+                                <CuaToi
+                                    ds={duLieu.data.mine}
+                                    meta={duLieu.meta}
+                                    daXoa={(id) =>
+                                        sua((cu) => ({
+                                            data: { ...cu.data, mine: cu.data.mine.filter((b) => b.id !== id), failed: cu.data.failed.filter((b) => b.id !== id) },
+                                            meta: { ...cu.meta, can_create: true },
+                                        }))
+                                    }
+                                />
+                            )}
+                        </div>
                     )}
                 </>
             )}
-        </Sheet>
+        </div>
     );
 }
 
-/** Đợt 12: nút biểu tượng 44px ở cuối dòng bài. */
-const LOP_NUT_BT = 'grid size-11 shrink-0 place-items-center rounded-md text-ink-2 transition-colors duration-200 hover:bg-sunken hover:text-ink';
+const phuCua = (b: BaiNgheTomTat) => [b.level, t('nghe.soCau', { n: b.segments })].filter(Boolean).join(' · ');
+const datCua = (b: BaiNgheTomTat) => (b.passed > 0 ? t('nghe.daDat', { x: so(b.passed), n: so(b.segments) }) : null);
+const xongCua = (b: BaiNgheTomTat) => b.segments > 0 && b.passed >= b.segments;
 
-/** Đợt 12: mã đầu tên ("K01A · Hallo") thành nhãn nhỏ đứng trước tên. */
-export function tachMaBai(ten: string): [string | null, string] {
-    const m = /^(K\d\d[A-Z]?) · (.+)$/.exec(ten);
-    return m ? [m[1], m[2]] : [null, ten];
-}
+const baiThuVien = (b: BaiNgheTomTat): BaiThuVien => ({
+    id: b.id,
+    ten: b.title,
+    to: `/nghe/${b.id}`,
+    level: b.level,
+    khoa: b.locked === true,
+    xong: xongCua(b),
+    ketQua: b.passed > 0 ? t('thuVien.vong', { x: so(b.passed), n: so(b.segments) }) : null,
+    docKetQua: datCua(b),
+    phu: phuCua(b),
+});
 
-function DongBai({ b }: { b: BaiNgheTomTat }) {
-    const coHieu = b.questions !== undefined && b.questions > 0;
-    const coLoi = !b.locked && b.segments > 0;
-    const [ma, ten] = tachMaBai(b.title);
+/** Các bài nghe của một chương: hội thoại của từng bài (A, B, C) rồi bài nghe chung của chương. Bài đang làm dở hay chưa làm có nút nghe. */
+function BaiCuaChuong({ bai, tu }: { bai: BaiNgheChuong[]; tu: string }) {
+    const mo = bai.filter((x) => !x.b.locked && !xongCua(x.b));
+    const tiep = mo.find((x) => x.b.passed > 0) ?? mo[0];
     return (
-        <DongThuVien
-            to={`/nghe/${b.id}`}
-            ten={ten}
-            ma={ma}
-            khoa={b.locked}
-            phu={[b.level, t('nghe.soCau', { n: b.segments })].filter(Boolean).join(' · ')}
-            ketQua={b.passed > 0 ? t('nghe.daDat', { x: so(b.passed), n: so(b.segments) }) : null}
-            dat={b.passed >= b.segments}
-            sau={
-                (coHieu || coLoi) && (
-                    <>
-                        {coLoi && (
-                            <Link to={`/nghe/${b.id}/loi-thoai`} aria-label={`${t('nghe.loiThoai')}: ${b.title}`} title={t('nghe.loiThoai')} className={LOP_NUT_BT}>
-                                <FileText size={20} aria-hidden="true" />
-                            </Link>
-                        )}
-                        {coHieu && (
-                            <Link
-                                to={`/nghe/${b.id}/cau-hoi`}
-                                aria-label={t('nghe.hieu', { n: b.questions ?? 0 })}
-                                title={t('nghe.hieu', { n: b.questions ?? 0 })}
-                                className={LOP_NUT_BT}
-                            >
-                                <CircleHelp size={20} aria-hidden="true" />
-                            </Link>
-                        )}
-                    </>
-                )
-            }
-        />
+        <ul className="grid gap-1.5">
+            {bai.map((x) => {
+                const { b } = x;
+                const chung = x.chu === '' && docMaBai(b.title) !== null;
+                const ten = chung ? t('nghe.baiCuaChuong') : x.ten;
+                const den = `/nghe/${b.id}`;
+                return (
+                    <DongMuc
+                        key={b.id}
+                        data-bai={b.id}
+                        chu={x.chu || <Headphones size={18} />}
+                        ten={ten}
+                        langTen={chung ? undefined : 'de'}
+                        title={phuCua(b)}
+                        doc={[phuCua(b), datCua(b), b.locked ? t('goi.khoa') : null].filter(Boolean).join(', ')}
+                        to={den}
+                        state={{ tu }}
+                        kieu={b.locked ? 'khoa' : xongCua(b) ? 'xong' : x === tiep ? 'tiep' : 'thuong'}
+                        tienDo={b.segments > 0 ? b.passed / b.segments : 0}
+                        cuoi={b.passed > 0 && !xongCua(b) ? <span data-ket-qua="chua">{t('thuVien.vong', { x: so(b.passed), n: so(b.segments) })}</span> : undefined}
+                        nut={x === tiep ? { to: den, chu: t('nghe.nghe'), nhan: `${t('nghe.nghe')}: ${ten}` } : undefined}
+                    />
+                );
+            })}
+        </ul>
     );
 }
 
-function ThuVien({ ds }: { ds: BaiNgheTomTat[] }) {
+/** Câu chưa đạt của từng bài: bấm là luyện lại đúng các câu đó. */
+function ChuaDat({ ds }: { ds: BaiChuaDat[] }) {
     const id = useId();
-    const [cap, setCap] = useState('');
-    const cacCap = useMemo(() => [...new Set(ds.map((b) => b.level).filter((c): c is string => c !== null))], [ds]);
-    const hien = cap === '' ? ds : ds.filter((b) => b.level === cap);
-
     return (
-        <section aria-labelledby={`${id}-tv`} className={`border-t border-line ${LE} py-5`}>
-            <div className="flex flex-col gap-3">
-                <h2 id={`${id}-tv`} className="text-label font-semibold text-ink-2">
-                    {t('nghe.thuVien')}
-                </h2>
-                {cacCap.length > 1 && (
-                    (
-                        <LocChip nhan={t('nghe.locCap')} tatCa={t('nghe.tatCaCap')} cac={cacCap.map((c) => ({ gia: c, ten: c }))} gia={cap} onDoi={setCap} dang="tab" />
-                    )
-                )}
-            </div>
-            {hien.length === 0 ? (
-                <p className="mt-2 text-ink-2">{t('nghe.thuVienTrong')}</p>
-            ) : (
-                <ul className="mt-2 divide-y divide-line">
-                    {hien.map((b) => (
-                        <li key={b.id}>
-                            <DongBai b={b} />
-                        </li>
-                    ))}
-                </ul>
-            )}
+        <section aria-labelledby={id} className="min-w-0">
+            <h2 id={id} className="text-title font-bold">
+                {t('nghe.chuaDat')}
+            </h2>
+            <ul className="mt-3 grid gap-1.5">
+                {ds.map((b) => (
+                    <DongMuc
+                        key={b.id}
+                        chu={<RotateCcw size={18} />}
+                        ten={tenBaiNghe(b.title)}
+                        langTen="de"
+                        doc={`${t('nghe.chuaDatDong', { n: b.count })}, ${t('nghe.luyenLai')}`}
+                        to={`/nghe/${b.id}?on=1`}
+                        thap
+                        cuoi={t('nghe.soCau', { n: b.count })}
+                    />
+                ))}
+            </ul>
         </section>
     );
 }
@@ -189,53 +208,60 @@ function CuaToi({ ds, meta, daXoa }: { ds: BaiNgheTomTat[]; meta: DanhSachNghe['
     };
 
     return (
-        <section aria-labelledby={`${id}-ct`} className={`border-t border-line ${LE} py-5`}>
-            <h2 id={`${id}-ct`} className="text-label font-semibold text-ink-2">
+        <section aria-labelledby={`${id}-ct`} className="min-w-0">
+            <h2 id={`${id}-ct`} className="text-title font-bold">
                 {t('nghe.cuaToi')}
             </h2>
             {ds.length === 0 ? (
                 <p className="mt-2 text-ink-2">{t('nghe.cuaToiTrong')}</p>
             ) : (
-                <ul className="mt-2 divide-y divide-line">
+                <ul className="mt-3 grid gap-1.5">
                     {ds.map((b) => (
-                        <li key={b.id}>
-                            <div className="flex flex-wrap items-start justify-between gap-2">
-                                <div className="min-w-0 flex-1">
-                                    <DongBai b={b} />
-                                </div>
-                                {hoi !== b.id && (
-                                    <button type="button" className={NUT_VIEN} onClick={() => setHoi(b.id)} aria-label={t('nghe.xoaTen', { ten: b.title })}>
+                        <Fragment key={b.id}>
+                            <DongMuc
+                                chu={<Link2 size={18} />}
+                                ten={b.title}
+                                langTen="de"
+                                title={phuCua(b)}
+                                doc={[phuCua(b), datCua(b)].filter(Boolean).join(', ')}
+                                to={`/nghe/${b.id}`}
+                                kieu={xongCua(b) ? 'xong' : 'thuong'}
+                                thap
+                                cuoi={b.passed > 0 && !xongCua(b) ? <span data-ket-qua="chua">{t('thuVien.vong', { x: so(b.passed), n: so(b.segments) })}</span> : undefined}
+                                sau={
+                                    <button type="button" onClick={() => setHoi(b.id)} aria-label={t('nghe.xoaTen', { ten: b.title })} className="-mr-1.5 grid size-11 place-items-center rounded-md text-ink-2 hover:bg-sunken hover:text-ink">
                                         <Trash2 size={18} aria-hidden="true" />
-                                        {t('nghe.xoa')}
                                     </button>
-                                )}
-                            </div>
+                                }
+                            />
                             {hoi === b.id && (
-                                <div role="group" aria-label={t('nghe.xoaTen', { ten: b.title })} className="mt-2 rounded-md border border-line-strong p-3">
-                                    <p>{t('nghe.xoaHoi', { ten: b.title })}</p>
-                                    {loiXoa && (
-                                        <p role="alert" className="mt-1 text-label text-danger-ink">
-                                            {loiXoa}
+                                <li>
+                                    <div role="group" aria-label={t('nghe.xoaTen', { ten: b.title })} className="rounded-md border border-line-strong bg-sheet p-3">
+                                        <p>{t('nghe.xoaHoi', { ten: b.title })}</p>
+                                        {loiXoa && (
+                                            <p role="alert" className="mt-1 text-label text-danger-ink">
+                                                {loiXoa}
+                                            </p>
+                                        )}
+                                        <p className="mt-2 flex flex-wrap gap-2">
+                                            <button type="button" className={NUT_CHINH} disabled={dangXoa} onClick={() => void xoa(b)}>
+                                                {t('nghe.xoa')}
+                                            </button>
+                                            <button
+                                                type="button"
+                                                className={NUT_VIEN}
+                                                onClick={() => {
+                                                    setHoi(null);
+                                                    setLoiXoa(null);
+                                                }}
+                                            >
+                                                {t('nghe.huy')}
+                                            </button>
                                         </p>
-                                    )}
-                                    <p className="mt-2 flex flex-wrap gap-2">
-                                        <button type="button" className={NUT_CHINH} disabled={dangXoa} onClick={() => void xoa(b)}>
-                                            {t('nghe.xoa')}
-                                        </button>
-                                        <button
-                                            type="button"
-                                            className={NUT_VIEN}
-                                            onClick={() => {
-                                                setHoi(null);
-                                                setLoiXoa(null);
-                                            }}
-                                        >
-                                            {t('nghe.huy')}
-                                        </button>
-                                    </p>
-                                </div>
+                                    </div>
+                                </li>
                             )}
-                        </li>
+                        </Fragment>
                     ))}
                 </ul>
             )}

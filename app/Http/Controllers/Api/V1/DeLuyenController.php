@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Support\De\DeLuyen;
 use App\Support\De\LamDe;
 use App\Support\Goi\KhoaNoiDung;
+use App\Support\KhoaHocChuong;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -19,7 +20,10 @@ class DeLuyenController extends Controller
     {
         $user = $this->nguoiDung($request);
 
-        return response()->json(['data' => KhoaNoiDung::choDanhSach($user, 'exam', DeLuyen::thuVien(), LamDe::danhSach($user))]);
+        return response()->json([
+            'data' => KhoaNoiDung::choDanhSach($user, 'exam', DeLuyen::thuVien(), LamDe::danhSach($user)),
+            'meta' => ['current' => KhoaHocChuong::dangHoc($user)],
+        ]);
     }
 
     public function show(Request $request, string $id): JsonResponse

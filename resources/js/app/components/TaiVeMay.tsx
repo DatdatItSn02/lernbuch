@@ -22,7 +22,7 @@ const NUT = 'inline-flex min-h-11 items-center gap-2 rounded-md px-3 text-label 
 export const NUT_ICON =
     'relative inline-flex size-11 shrink-0 items-center justify-center rounded-md text-ink-2 transition-colors duration-200 hover:bg-sunken hover:text-ink disabled:opacity-60';
 /** Đợt 10: nút chữ nhỏ không viền (cuối một mục ở trang Chủ đề). */
-const NUT_NHO = 'inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-label font-semibold text-ink-2 transition-colors duration-200 hover:bg-sunken hover:text-ink';
+export const NUT_NHO = 'inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-label font-semibold text-ink-2 transition-colors duration-200 hover:bg-sunken hover:text-ink';
 
 /**
  * Tải về máy để học khi không có mạng. Một chủ đề (`slug`): thẻ, mức hiện tại, đáp án nhiễu, audio; bấm tải, thấy tiến độ,
@@ -165,7 +165,7 @@ function TaiMotGon({ tt, bo, soThe, choTai, tai, xoa }: { tt: TrangThai; bo: str
 }
 
 /** Gói không có học offline: nút hình ổ khoá dẫn tới màn Gói. */
-const NutKhoaOffline = () => (
+export const NutKhoaOffline = () => (
     <Link to="/goi?vi=offline" aria-label={`${t('goi.offlineCanGoi')} ${t('goi.xemGoi')}`} title={t('goi.offlineCanGoi')} className={NUT_ICON}>
         <Lock size={18} aria-hidden="true" />
     </Link>

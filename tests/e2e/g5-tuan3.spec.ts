@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
-import { chupDu, dangNhap, emailHoc } from './phien';
+import { chupDu, dangNhap, emailHoc, NGHE_LE } from './phien';
 
 // G5 tuần 3, mục tự kiểm 13 trên trình duyệt thật, hai cỡ màn hình, tài khoản 27 (NguoiHocThuSeeder xoá đường dẫn riêng và
 // kết quả chép mỗi lần chạy): từ Bài tập vào Nghe; làm "Im Café" bằng bàn phím (đúng, sai có nhãn, bỏ qua), hết bài, luyện lại;
@@ -64,9 +64,12 @@ test('vào Nghe từ Bài tập; chép "Im Café" bằng bàn phím, luyện l�
     // Bài tập → Nghe
     await page.goto('/app/bai-tap');
     await page.getByRole('navigation', { name: 'Cách luyện' }).getByRole('link', { name: /^Hören Nghe/ }).click();
-    await expect(page.getByRole('heading', { level: 1, name: 'Nghe chép chính tả' })).toBeVisible();
-    await expect(page.getByRole('link', { name: /^Im Café/ })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Nghe', exact: true })).toBeVisible();
+    // Đợt 27i: mở sẵn chương đầu của A1; bài lẻ ở mục cuối
+    await expect(page.getByRole('link', { name: /^Guten Tag!/ })).toBeVisible();
     await kiem(page, info, 'danh-sach');
+    await page.goto(NGHE_LE);
+    await expect(page.getByRole('link', { name: /^Im Café/ })).toBeVisible();
 
     // Im Café: câu 1 đúng, câu 2 sai (thấy nhãn), câu 3 bỏ qua
     await page.getByRole('link', { name: /^Im Café/ }).click();
@@ -101,6 +104,7 @@ test('vào Nghe từ Bài tập; chép "Im Café" bằng bàn phím, luyện l�
 
     // Danh sách: Im Café có câu chưa đạt
     await page.getByRole('link', { name: 'Về danh sách bài nghe' }).click();
+    await expect(page).toHaveURL(/chuong=A1-khac$/);
     await expect(page.getByRole('region', { name: 'Câu chưa đạt' }).getByText('Im Café')).toBeVisible();
 
     // Am Bahnhof: chưa bấm tải thì không có iframe
@@ -127,7 +131,8 @@ test('vào Nghe từ Bài tập; chép "Im Café" bằng bàn phím, luyện l�
     await page.getByLabel('Lời thoại', { exact: true }).fill('0:00\nGuten Tag,\n0:02\nwie geht es dir?\n0:05\nMir geht es gut.');
     await page.getByRole('button', { name: 'Lưu' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Mein Video' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Sửa lời thoại' })).toBeVisible();
+    await page.getByRole('button', { name: 'Thêm lựa chọn' }).click();
+    await expect(page.getByRole('dialog', { name: 'Mein Video' }).getByRole('button', { name: 'Sửa lời thoại' })).toBeVisible();
 
     await page.goto('/app/nghe');
     const cuaToi = page.getByRole('region', { name: 'Đường dẫn của tôi' });

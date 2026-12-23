@@ -58,7 +58,7 @@ export function DayChon<T extends string | number>({
                     <span
                         aria-hidden="true"
                         style={{ width: o.w, height: o.h, transform: `translate(${o.x}px, ${o.y}px)` }}
-                        className={`absolute top-0 left-0 -z-1 rounded-[10px] bg-sheet shadow-raised dark:bg-line ${truot ? 'transition-[transform,width] duration-300 ease-[var(--ease-lo-xo)] motion-reduce:transition-none' : ''}`}
+                        className={`absolute top-0 left-0 -z-1 rounded-[10px] bg-sheet shadow-raised dark:bg-[color-mix(in_oklch,var(--color-ink)_18%,var(--color-sheet))] ${truot ? 'transition-[transform,width] duration-300 ease-[var(--ease-lo-xo)] motion-reduce:transition-none' : ''}`}
                     />
                 )}
                 {options.map((x) => {

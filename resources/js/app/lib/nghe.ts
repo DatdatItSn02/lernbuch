@@ -1,4 +1,5 @@
 // Nghe chép chính tả (G5 tuần 3): kiểu dữ liệu và lời gọi API /nghe.
+import type { DangHoc } from './capXem';
 import type { MetaAi } from './ai';
 import { api } from './api';
 import type { KetQuaTracNghiem } from '../components/CauHoiTungCau';
@@ -29,7 +30,7 @@ export type BaiChuaDat = { id: number; title: string; count: number };
 
 export type DanhSachNghe = {
     data: { library: BaiNgheTomTat[]; mine: BaiNgheTomTat[]; failed: BaiChuaDat[] };
-    meta: { limit: number; can_create: boolean; subtitles?: boolean; ai_transcribe?: boolean; ai_transcribe_minutes?: number };
+    meta: { current?: DangHoc | null; limit: number; can_create: boolean; subtitles?: boolean; ai_transcribe?: boolean; ai_transcribe_minutes?: number };
 };
 
 /** Phụ đề có sẵn của video (G5 tuần 4), đã ghép thành câu trọn, ở dạng lời thoại để điền vào ô. */

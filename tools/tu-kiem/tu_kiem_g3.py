@@ -48,7 +48,7 @@ KIEM_TEP = {
           F + 'CheDoHocTest.php', A + 'lib/fsrs.test.ts', A + 'lib/srs.test.ts', E + 'hoc.spec.ts')),
     5: ('Hôm nay, Cài đặt, sổ tay câu sai, tạm ngưng (tuần 5)', 'mọi test và spec của tuần 5 đạt',
         t(F + 'HomNayBoSungTest.php', F + 'CaiDatBoSungTest.php', F + 'CauSaiTest.php', F + 'TamNgungTest.php', F + 'SoTayApiTest.php',
-          A + 'screens/HomNay.test.tsx', A + 'screens/CaiDat.test.tsx', A + 'screens/SoTay.test.tsx', E + 'tuan5.spec.ts')),
+          A + 'screens/HomNay.test.tsx', A + 'screens/caiDat/CaiDat.test.tsx', A + 'screens/SoTay.test.tsx', E + 'tuan5.spec.ts')),
     6: ('thẻ từ và tra từ mở rộng (tuần 6)', 'mọi test và spec của tuần 6 đạt',
         t(F + 'TheMoRongTest.php', F + 'TraTuApiTest.php', F + 'NoiDungApiTest.php', A + 'components/Article.test.tsx',
           A + 'screens/TheTu.test.tsx', A + 'screens/TraTu.test.tsx', E + 'tuan6.spec.ts')),

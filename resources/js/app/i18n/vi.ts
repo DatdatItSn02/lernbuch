@@ -452,6 +452,14 @@ export const vi = {
         // Giao diện L, đợt 27e: năm mốc tốc độ
         tocDo: 'Tốc độ',
         phimTocDo: 'Chậm 0,75×, bấm lại để về mốc cũ',
+        // Đợt 27i
+        tenGon: 'Nghe',
+        baiCuaChuong: 'Bài nghe của chương',
+        vongCau: '{x}/{n} câu',
+        baiKhac: 'Bài nghe khác',
+        chep: 'Chép chính tả',
+        cauHoi: 'Câu hỏi',
+        chepTieuDe: 'Chép chính tả: {ten}',
     },
     khung: {
         beta: 'Beta',
@@ -1227,6 +1235,11 @@ export const vi = {
         baiMa: 'Bài {ma}',
         luyenNCau: 'Luyện bài này · {n} câu',
         bangCuon: 'Bảng, cuộn ngang để xem thêm',
+        // Đợt 27i
+        moTim: 'Tìm bài ngữ pháp',
+        dongTim: 'Đóng ô tìm',
+        vongBai: '{x}/{n} bài',
+        timThay: 'Tìm thấy {n} bài',
     },
     deLuyen: {
         tieuDe: 'Đề luyện',
@@ -1311,6 +1324,9 @@ export const vi = {
         khoiViet: 'Luyện viết theo chứng chỉ',
         khoiKhac: 'Đề khác',
         soDe: '{n} đề',
+        // Đợt 27i
+        moDe: 'Vào đề',
+        tienDo: 'Đã xong {x} trên {n} đề',
     },
     tuChamDe: {
         tieuDe: 'Tự chấm',
@@ -2123,6 +2139,23 @@ export const vi = {
     thuVien: {
         diem: '{x}/{n}',
         phanTram: '{x}%',
+        // Đợt 27i
+        doiCap: '{ten}, đổi trình độ',
+        soBai: '{n} bài',
+        tatCa: 'Tất cả bài',
+        vong: '{x}/{n}',
+        tienDo: 'Đã làm {x} trên {n} bài',
+        docBai: 'Đọc bài này',
+        vietBai: 'Viết bài này',
+        noiBai: 'Nói bài này',
+        ngheBai: 'Nghe bài này',
+        hetCap: 'Bạn đã làm hết bài {cap}.',
+        hetBai: 'Bạn đã làm hết các bài ở đây.',
+        sangCap: 'Sang {cap}',
+        conKhoa: 'Các bài còn lại thuộc gói Premium.',
+        khac: 'Khác',
+        luyenBo: 'Luyện bộ này',
+        docTheo: 'Đọc theo',
     },
     khoaHoc: {
         tieuDe: 'Khoá học',

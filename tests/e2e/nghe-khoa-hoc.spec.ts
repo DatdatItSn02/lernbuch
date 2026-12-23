@@ -84,7 +84,7 @@ test("khối Dialog có nút nghe lời thoại (giọng máy), chép chính t�
     await expect(
         page.getByRole("heading", {
             level: 1,
-            name: "K01A · Guten Tag! · Dialog",
+            name: "Guten Tag!",
         }),
     ).toBeVisible();
 

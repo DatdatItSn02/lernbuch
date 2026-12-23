@@ -21,6 +21,9 @@ final class DongTu
 
     public const N_TOI_DA = 40;
 
+    /** Một cấp có chừng này động từ trở lên mới mở sẵn được: C1 chỉ có vài từ, mở sẵn thì gần như trống. */
+    public const DU_DE_MO = 20;
+
     /** Dạng hỏi khi luyện: cột → nhãn (Lernbuch: forms). */
     private const DANG = ['du' => ['form_du', 'du'], 'er' => ['form_er', 'er / sie / es'], 'prat' => ['preterite', 'Präteritum (er)'], 'perf' => ['perfect', 'Perfekt (er)']];
 
@@ -103,6 +106,36 @@ final class DongTu
     private static function boSich(string $chu): string
     {
         return (string) preg_replace('/^sich\s+/u', '', mb_strtolower(trim($chu)));
+    }
+
+    /**
+     * Số động từ của từng cấp có động từ, từ thấp lên cao (giao diện L đợt 27i).
+     *
+     * @return array<int, int> cấp → số động từ
+     */
+    public static function soTheoCap(): array
+    {
+        $so = [];
+
+        foreach (self::cacDongTu()->whereBetween('level', [1, 6])->groupBy('level')->orderBy('level')->selectRaw('level, COUNT(*) AS so')->get() as $d) {
+            $so[(int) $d->level] = (int) $d->so;
+        }
+
+        return $so;
+    }
+
+    /**
+     * Cấp mở sẵn của bảng động từ: trình độ đang học, cấp đó ít động từ quá thì cấp gần nhất phía dưới; chưa chọn trình độ thì cấp thấp
+     * nhất. Không cấp nào đủ DU_DE_MO động từ thì null: mọi cấp.
+     *
+     * @param  array<int, int>  $soTheoCap
+     */
+    public static function capMoSan(array $soTheoCap, ?int $dangHoc): ?int
+    {
+        $du = array_keys(array_filter($soTheoCap, fn (int $so) => $so >= self::DU_DE_MO));
+        $toi = $dangHoc === null ? [] : array_filter($du, fn (int $cap) => $cap <= $dangHoc);
+
+        return $toi !== [] ? max($toi) : ($du[0] ?? null);
     }
 
     /**

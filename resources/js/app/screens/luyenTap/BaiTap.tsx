@@ -3,23 +3,24 @@
 import { ArrowRight, MessageSquareText, PencilLine, RefreshCcw, Shuffle, Table2, Tally5, type LucideIcon } from 'lucide-react';
 import { useId, useMemo, useState, type ReactNode } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router';
-import { BannerTrang } from '../../components/OAnh';
-import { bia } from '../../lib/bia';
 import { DauKhoa } from '../../components/Goi';
 import { Choice } from '../../components/Choice';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
+import { ChonCapXem } from '../../components/thuVien/ChonCapXem';
+import { DauThuVien } from '../../components/thuVien/DauThuVien';
 import { coTabAi } from '../../lib/ai';
 import { docCachCham, ghiCachCham, type BoBai, type CachCham, type Chuong, type DanhSachBaiTap } from '../../lib/baiTap';
+import { cacCapCo, useCapXem, type DangHoc } from '../../lib/capXem';
 import type { KyNang } from '../../lib/deLuyen';
 import type { HomNayData } from '../../lib/hoc';
 import { tenBai } from '../../lib/nguPhap';
-import { docCap, tenCap, truyVan } from '../../lib/noiDung';
+import { truyVan } from '../../lib/noiDung';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
 import { useTaiKhoan } from '../../state/taiKhoan';
 import { so, t, type Khoa } from '../../i18n';
-import { CAC_CAP, LOP_CHIP, LOP_HANG_TAB, LOP_TAB, NutLink, ThanhNho } from './chung';
+import { LOP_CHIP, NutLink, ThanhNho } from './chung';
 import { OKyNang, OThiThu } from './OKyNang';
 
 const tenChuong = (c: Chuong) => (c.no === 9 || c.no === 0 ? c.name : t('nguPhap.chuong', { so: c.no, ten: c.name }));
@@ -147,12 +148,12 @@ function PhanOnTap({ tieuDe, moTa, ds, cham, laTuVung }: { tieuDe: string; moTa:
     );
 }
 
-/** Tab theo cấp: cấp › chương (theo bài ngữ pháp của bộ) › bài › bộ; bộ không gắn bài hay bài không thuộc chương vào "Tổng hợp". */
-function TheoCap({ d, capChon, cham }: { d: DanhSachBaiTap; capChon: number[]; cham: CachCham }) {
+/** Cấp › chương (theo bài ngữ pháp của bộ) › bài › bộ; bộ không gắn bài hay bài không thuộc chương vào "Tổng hợp". capChon '' là mọi cấp. */
+function TheoCap({ d, capChon, cham }: { d: DanhSachBaiTap; capChon: string; cham: CachCham }) {
     const nhom = useMemo(() => {
         const baiCua = new Map(d.lessons.map((b) => [b.slug, b]));
         const chuong = new Map(d.chapters.map((c) => [c.code, c]));
-        const tenChon = capChon.map(tenCap);
+        const tenChon = capChon ? [capChon] : [];
         const theoCap = new Map<string, Map<string, Map<string, { bai: BaiCua | null; ds: BoBai[] }>>>();
         for (const s of d.sets) {
             if (s.slug.startsWith('dx-') && !s.lesson) continue;
@@ -336,18 +337,18 @@ export function BaiTap() {
     );
 }
 
-/** Bài tập (đợt 11, /bai-tap/bo): banner, tab cấp và Ôn tập, rồi danh sách bộ bài theo cấp hoặc phần Ôn tập. */
+/** Bài tập (đợt 11, /bai-tap/bo): các bộ bài của một trình độ (đợt 27i: mở sẵn trình độ đang học), hay phần Ôn tập của mọi cấp. */
 export function BaiTapBo() {
     useTitle(t('luyenTapL.baiTap'));
     const [params, setParams] = useSearchParams();
     const onTap = params.get('tab') === 'on-tap';
-    const cap = docCap(params.get('cap')).filter((c) => c >= 1 && c <= 4);
     const [cham, setCham] = useState<CachCham>(docCachCham);
-    const { duLieu, loi, taiLai } = useApi<{ data: DanhSachBaiTap }>('/bai-tap');
+    const { duLieu, loi, taiLai } = useApi<{ data: DanhSachBaiTap; meta?: { current?: DangHoc | null } }>('/bai-tap');
     const d = duLieu?.data;
+    const dangHoc = duLieu?.meta?.current;
+    const cacCap = d ? cacCapCo([...d.sets, ...(d.empty_chapters ?? [])]) : [];
+    const [cap, datCap] = useCapXem(cacCap, dangHoc);
 
-    const doi = (moi: { cap?: number[]; onTap?: boolean }) =>
-        setParams(new URLSearchParams(truyVan({ tab: (moi.onTap ?? onTap) ? 'on-tap' : null, cap: (moi.cap ?? cap).join(',') }).slice(1)), { replace: true });
     const chonCham = (c: CachCham) => {
         setCham(c);
         ghiCachCham(c);
@@ -356,27 +357,15 @@ export function BaiTapBo() {
 
     return (
         <Sheet className="px-5 py-5 md:px-8 md:py-7">
-            <BannerTrang bia={bia('lt-bai-tap')} ten={t('luyenTapL.baiTap')} ve="/bai-tap" tenVe={t('khung.luyenTap')} />
-            <div role="group" aria-label={t('noiDung.locCap')} className={`mt-3 ${LOP_HANG_TAB}`}>
-                {CAC_CAP.map((c) => {
-                    const on = !onTap && cap.includes(c);
-                    return (
-                        <button
-                            key={c}
-                            type="button"
-                            aria-pressed={on}
-                            onClick={() => doi({ cap: on ? cap.filter((x) => x !== c) : [...cap, c].sort(), onTap: false })}
-                            className={LOP_TAB(on)}
-                        >
-                            {tenCap(c)}
-                        </button>
-                    );
-                })}
-                <button type="button" aria-pressed={onTap} onClick={() => doi({ onTap: !onTap })} className={LOP_TAB(onTap)}>
+            <DauThuVien ten={t('luyenTapL.baiTap')}>
+                {!onTap && <ChonCapXem cac={cacCap} cap={cap} onChon={datCap} dangHoc={dangHoc?.level} dem={(c) => t('thuVien.soBai', { n: d?.sets.filter((s) => s.level === c).length ?? 0 })} />}
+            </DauThuVien>
+            <div className="mt-3 flex items-center gap-3">
+                <button type="button" aria-pressed={onTap} onClick={() => setParams(onTap ? {} : { tab: 'on-tap' }, { replace: true })} className={LOP_CHIP(onTap)}>
                     {t('baiTap.onTap')}
                 </button>
+                {tk && tk.n > 0 && <p className="ml-auto text-label font-semibold text-ink-2 tabular-nums">{t('baiTap.daThuoc', { done: so(tk.done), tong: so(tk.n) })}</p>}
             </div>
-            {tk && tk.n > 0 && <p className="mt-2 text-label text-ink-2 tabular-nums">{t('baiTap.daThuoc', { done: so(tk.done), tong: so(tk.n) })}</p>}
             {onTap && (
                 <div className="mt-3">
                     <Choice
@@ -420,7 +409,7 @@ export function SoNhieu() {
 
     return (
         <Sheet className="px-5 py-5 md:px-8 md:py-7">
-            <BannerTrang bia={bia('lt-bai-tap')} ten={t('baiTap.soNhieu')} ve="/bai-tap" tenVe={t('khung.luyenTap')} />
+            <DauThuVien ten={t('baiTap.soNhieu')} />
             <div className="mt-3 flex flex-wrap items-center gap-3">
                 {ds && ds.length > 0 && (
                     <div className="flex flex-wrap gap-2">

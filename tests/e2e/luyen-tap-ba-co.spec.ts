@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
-import { chupDu } from './phien';
+import { chupDu, NGHE_LE } from './phien';
 import { cham, chonDap, moCauHoi, sangCau, thuCauHoi } from './tungCau';
 
 // Giao diện L, đợt 18f (docs/viec-giao-dien-l-dot-18.md mục 8): năm màn luyện tập ở ba cỡ (điện thoại, máy tính bảng 820 × 1180, máy
@@ -58,8 +58,9 @@ test('ô điền đang gõ: máy chạm có thanh nhập đủ phím và nút, m
 });
 
 test('lời thoại đang phát ở câu 2: máy phát dính đáy, câu 2 đang sáng', async ({ page }, info) => {
-    await page.goto('/app/nghe');
-    await page.getByRole('link', { name: 'Lời thoại: Im Café' }).click();
+    await page.goto(NGHE_LE);
+    await page.getByRole('link', { name: /^Im Café/ }).click();
+    await page.getByRole('link', { name: 'Lời thoại', exact: true }).click();
     // Lặp câu 2 để câu ấy còn sáng trong lúc kiểm
     await cham1(page, 'Lặp lại câu này');
     await cham1(page, 'Nghe từ câu 2');
@@ -71,7 +72,7 @@ test('lời thoại đang phát ở câu 2: máy phát dính đáy, câu 2 đang
 
 test('bài đọc ở câu 2, thẻ tra chữ đang mở: hai cột từ 768px, ngăn kéo ở điện thoại', async ({ page }, info) => {
     await page.goto('/app/doc');
-    await page.getByRole('link', { name: 'Ein Tag im Park' }).click();
+    await page.getByRole('link', { name: /^Ein Tag im Park/ }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Ein Tag im Park' })).toBeVisible();
     await moCauHoi(page);
     await chonDap(page, 'in den Park');
@@ -90,7 +91,7 @@ test('bài đọc ở câu 2, thẻ tra chữ đang mở: hai cột từ 768px, 
 });
 
 test('bộ đề nói sau khi ghi: có bản ghi và bài mẫu', async ({ page }, info) => {
-    await page.goto('/app/noi/bo-de');
+    await page.goto('/app/noi/bo-de?cap=B1');
     await page.getByRole('link', { name: /^Arbeit/ }).click();
     const p1 = page.getByRole('region', { name: /^Teil 1/ });
     await p1.getByRole('button', { name: 'Bấm để nói' }).click();
@@ -102,9 +103,8 @@ test('bộ đề nói sau khi ghi: có bản ghi và bài mẫu', async ({ page 
 });
 
 test('chép chính tả: đang gõ câu 1', async ({ page }, info) => {
-    await page.goto('/app/nghe');
-    await page.getByRole('link', { name: 'Lời thoại: Im Café' }).click();
-    await page.getByRole('link', { name: 'Chép chính tả bài này' }).click();
+    await page.goto(NGHE_LE);
+    await page.getByRole('link', { name: /^Im Café/ }).click();
     const o = page.getByRole('textbox', { name: 'Gõ lại câu bạn nghe được' });
     await o.click();
     await o.fill('Guten');
