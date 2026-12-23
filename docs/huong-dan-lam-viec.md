@@ -736,6 +736,7 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 
 - `latest-ci-*.txt` trên nhánh `ci-results` là của lần chạy mới nhất, có thể là commit khác. `xem_ci.py` đã so mã commit.
 - Đẩy lần nữa lên cùng nhánh thì lần chạy trước bị huỷ.
+- Bước `composer audit` tự đỏ khi có lỗ hổng mới công bố, dù code không đổi. Có bản vá thì cập nhật qua nhánh `deps/**`; chưa có thì hỏi người dùng rồi ghi mã cảnh báo vào `config.audit.ignore` của `composer.json` kèm ngày, lý do và lúc nào gỡ. Đang có một ngoại lệ: openspout (23/12/2026), gỡ khi Filament nhận openspout 5; `ArchTest` canh để app không đọc file ODS, XLSX.
 - Máy chủ alwaysdata có lúc chậm gấp vài chục lần (29/11: `du` mất 13 phút thay vì 11 giây, deploy bị huỷ hai lần). Lệnh chạy trên máy chủ trong deploy phải có giới hạn thời gian; deploy bị huỷ giữa chừng để lại thư mục dở trong `releases/`.
 - `xem_ci.py` chỉ đọc workflow `ci`. Workflow `windows`, `nightly`, `ai-thu`, `phat-am-thu`: đọc file `latest-<workflow>-<job>.txt` trên `ci-results`, hoặc `gh run list --workflow <tên> --limit 3`.
 - Script trong `setup\`: `.ps1` phải có BOM và CRLF, `.bat` chỉ chữ không dấu; sửa thì chạy workflow `windows`.

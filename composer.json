@@ -87,6 +87,11 @@
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
+        },
+        "audit": {
+            "ignore": {
+                "PKSA-fzw3-cjhk-3239": "23/12/2026, người dùng đồng ý. openspout chỉ lỗi khi ĐỌC file ODS, XLSX; web không đọc file nào như vậy (tests/Unit/ArchTest.php canh). Bản vá 5.16.1 chưa cài được vì filament/actions 5.12 cần ^4.23. Gỡ dòng này khi Filament nhận openspout 5."
+            }
         }
     },
     "minimum-stability": "stable",

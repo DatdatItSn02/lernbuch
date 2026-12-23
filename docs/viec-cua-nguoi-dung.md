@@ -438,6 +438,16 @@ Máy của Claude chỉ giả được điện thoại, không có bàn phím �
 3. Ở phần Viết, Teil 2 và một phần Nói: làm bài, bấm nút tự chấm, đánh dấu các ý, chọn mức, ghi điểm.
 4. Nhắn Claude nếu câu nào khó hiểu, hoặc bạn thấy cách tính điểm tự chấm quá dễ hay quá khắt.
 
+## 69. Thử giao diện mới trên điện thoại thật (sau khi đợt 27 lên web, 5 phút)
+
+Máy của Claude không có ngón tay thật, không có loa rung và không có giọng đọc tiếng Đức.
+
+1. Mở web trên điện thoại, bấm lửa chuỗi ở góc trên, rồi nút trình độ ở trang Chủ đề: phiếu trượt từ dưới lên, kéo xuống thì đóng.
+2. Ở Chủ đề, vuốt dải ảnh bìa sang chương khác. Mở một từ rồi vuốt ngang sang từ kế.
+3. Học một phiên thẻ: bấm Lật thẻ rồi chấm. Máy Android rung nhẹ; iPhone không rung, chỉ có chuyển động. Không thích thì tắt "Rung khi chạm" ở Cài đặt, mục Hiển thị.
+4. Mở một bài nghe trong lộ trình, thử các mốc tốc độ, rồi bấm nút quay lại: phải về đúng bài đang học.
+5. Chỗ nào giật, khó bấm hay khó hiểu thì chụp màn hình gửi Claude.
+
 ## Nhắc thêm
 
 - Giao diện đăng nhập trên web thật vẫn đang tắt tạm theo yêu cầu của bạn (khách vào thẳng bằng tài khoản xem thử); bật lại theo mục 10.
