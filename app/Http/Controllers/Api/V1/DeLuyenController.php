@@ -10,7 +10,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 /**
- * Đề luyện (G5 tuần 8): danh sách đề, một đề và các lượt của mình, bắt đầu hoặc làm tiếp, xem lượt, nộp đề.
+ * Đề luyện (G5 tuần 8): danh sách đề, một đề và các lượt của mình, bắt đầu hoặc làm tiếp, xem lượt, tự chấm một phần, nộp đề.
  * Đề nháp, đã ẩn, đã xoá, đề không còn phần nào dùng được, lượt của người khác: 404.
  */
 class DeLuyenController extends Controller
@@ -40,6 +40,14 @@ class DeLuyenController extends Controller
     public function luot(Request $request, string $luot): JsonResponse
     {
         return response()->json(['data' => LamDe::luot(LamDe::layLuot($this->nguoiDung($request), (int) $luot))]);
+    }
+
+    /** Đợt 21: tự chấm một phần Viết tự do hay Nói theo bài mẫu. */
+    public function tuCham(Request $request, string $luot, string $phan): JsonResponse
+    {
+        $d = $request->validate(['done' => ['required', 'array', 'list', 'max:20'], 'done.*' => ['required', 'boolean'], 'language' => ['required', 'integer', 'between:0,2']]);
+
+        return response()->json(['data' => LamDe::tuCham($this->nguoiDung($request), (int) $luot, (int) $phan, array_map('boolval', $d['done']), (int) $d['language'])]);
     }
 
     public function nop(Request $request, string $luot): JsonResponse

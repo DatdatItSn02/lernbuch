@@ -100,3 +100,15 @@ it('khách xem thử thấy đề, không có lượt, không có quota', functi
     $d = $this->getJson("/api/v1/de-luyen/{$this->de}")->assertOk()->json('data');
     expect([$d['attempts'], $d['doing'], $d['quota']])->toBe([[], null, null]);
 });
+
+it('đợt 21: đề thi thử có mock, family, series, no, module; đề khác không có khoá mới', function () {
+    $du = taoDeLuyen([['read', $this->doc]], ['code' => 'dt-goethe-a2-03', 'title' => 'Goethe-Format A2 · Übungstest 3', 'level' => 2]);
+    $modun = taoDeLuyen([['speak', $this->noi]], ['code' => 'dt-goethe-b1-02-p', 'title' => 'Goethe-Format B1 · Übungstest 2 · Sprechen', 'level' => 3]);
+    $khac = taoDeLuyen([['write', $this->viet]], ['code' => 'schreiben-a1-01', 'title' => 'Schreiben 01']);
+    $ds = collect($this->getJson('/api/v1/de-luyen')->assertOk()->json('data'))->keyBy('id');
+    $lay = fn (int $id) => array_intersect_key($ds[$id], array_flip(['mock', 'family', 'series', 'no', 'module']));
+
+    expect($lay($du))->toBe(['mock' => true, 'family' => 'Goethe-Format A2', 'series' => 'goethe-a2-03', 'no' => 3, 'module' => null])
+        ->and($lay($modun))->toBe(['mock' => true, 'family' => 'Goethe-Format B1', 'series' => 'goethe-b1-02', 'no' => 2, 'module' => 'speak'])
+        ->and($lay($khac))->toBe([])->and($lay($this->de))->toBe([]);
+});

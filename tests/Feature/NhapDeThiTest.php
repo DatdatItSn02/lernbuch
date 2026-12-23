@@ -69,6 +69,10 @@ it('A2: 13 phần, 80 điểm quy đổi 100; chọn quảng cáo xếp A đến
     $d = $this->getJson("/api/v1/de-luyen/{$id}")->assertOk()->json('data');
     expect($d['parts'])->toHaveCount(13)->and($d['max'])->toBe(80)->and($d['minutes'])->toBe(105)->and($d['scoring'])->toBe(['raw_max' => 80, 'scaled_max' => 100, 'pass_points' => 60]);
 
+    // Đợt 21: ngưỡng theo nhóm kỹ năng nằm ở scoring.groups
+    $scoring = json_decode((string) DB::table('exam_sets')->where('id', $id)->value('scoring'), true);
+    expect($scoring)->not->toHaveKey('nhom')->and($scoring['groups'])->toEqual([['skills' => ['read', 'listen', 'write'], 'min' => 60], ['skills' => ['speak'], 'min' => 60]]);
+
     $bai = (int) DB::table('reading_texts')->where('code', 'dt-goethe-a2-01-l4')->value('id');
     $cau = $this->getJson("/api/v1/doc/{$bai}")->assertOk()->json('data.questions');
     expect($cau[2]['options'])->toBe([...array_map(fn (string $c) => "Anzeige {$c}", range('A', 'F')), 'Keine Anzeige passt.']);
@@ -105,6 +109,15 @@ it('kiểm bắt được: câu chứng minh lạ, lựa chọn trùng, tổng �
     'kỹ năng' => [function (array &$d) {
         $d['phan'][0]['ky_nang'] = 'sing';
     }, 'phan/h1: ky_nang lạ'],
+    'nhóm rỗng' => [function (array &$d) {
+        $d['thang']['nhom'] = [];
+    }, 'thang.nhom/1'],
+    'nhóm kỹ năng lạ' => [function (array &$d) {
+        $d['thang']['nhom'] = [['ky_nang' => ['read'], 'dat' => 60], ['ky_nang' => ['sing'], 'dat' => 60]];
+    }, 'thang.nhom/2'],
+    'nhóm sai mức' => [function (array &$d) {
+        $d['thang']['nhom'] = [['ky_nang' => ['read'], 'dat' => 101]];
+    }, 'thang.nhom/1'],
     'rỗng' => [function (array &$d) {
         $d = [];
     }, 'phan: cần 1 đến'],

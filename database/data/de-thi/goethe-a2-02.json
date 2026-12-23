@@ -9,7 +9,23 @@
   "raw_max": 80,
   "scaled_max": 100,
   "factor": 1.25,
-  "pass_points": 60
+  "pass_points": 60,
+  "nhom": [
+   {
+    "ky_nang": [
+     "read",
+     "listen",
+     "write"
+    ],
+    "dat": 60
+   },
+   {
+    "ky_nang": [
+     "speak"
+    ],
+    "dat": 60
+   }
+  ]
  },
  "phan": [
   {

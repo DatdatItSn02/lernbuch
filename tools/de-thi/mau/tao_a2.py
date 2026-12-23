@@ -42,7 +42,7 @@ for n,d in D.items():
         for c in p.get('cau',[]):
             assert c['ev'] is None or any(c['ev'] in x for x in th),(n,p['ma'],c['q'],c['ev']); assert len({c['a'],*c['sai']})==1+len(c['sai'])
         for y in p.get('y',[]): assert len(y)<=200
-    e={"ma":f"goethe-a2-0{n}","ten":f"Goethe-Format A2 · Übungstest {n}","cap":2,"phut":105,"chung_chi":"Format Goethe-Zertifikat A2","gioi_thieu":"Übungstest von Lernbuch mit eigenen Texten im Format der Prüfung Goethe-Zertifikat A2. Das ist keine offizielle Prüfung.","thang":{"raw_max":80,"scaled_max":100,"factor":1.25,"pass_points":60},"phan":P}
+    e={"ma":f"goethe-a2-0{n}","ten":f"Goethe-Format A2 · Übungstest {n}","cap":2,"phut":105,"chung_chi":"Format Goethe-Zertifikat A2","gioi_thieu":"Übungstest von Lernbuch mit eigenen Texten im Format der Prüfung Goethe-Zertifikat A2. Das ist keine offizielle Prüfung.","thang":{"raw_max":80,"scaled_max":100,"factor":1.25,"pass_points":60,"nhom":[{"ky_nang":["read","listen","write"],"dat":60},{"ky_nang":["speak"],"dat":60}]},"phan":P}
     assert sum(p['diem'] for p in P)==80
     json.dump(e,open(G+e['ma']+'.json','w'),ensure_ascii=False,indent=1); open(G+e['ma']+'.json','a').write('\n')
     Q={p['ma']:p for p in P}

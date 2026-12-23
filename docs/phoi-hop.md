@@ -37,6 +37,8 @@ Phiên Giao diện L sẽ sửa các file sau ở đợt 2 trở đi; trước l
 
 ## Yêu cầu
 
+- 23/12, phiên Giao diện L **đang giữ** (đợt 21 đề thi thử): `app/Support/De/*`, `DeLuyenController.php`, `components/DaiDeLuyen.tsx`, `components/de/*`, `screens/de/*`, `screens/viet/BaiViet.tsx`, `screens/viet/ChungDeLe.tsx`, `screens/noi/BaiNoi.tsx`, `screens/noi/NoiDai.tsx`; tài khoản thử số 48; một dòng ở `web-checks.sh`.
+
 - 22/12, phiên Giao diện L báo trước (kế hoạch, chưa làm): đề thi thử đợt 21 (`docs/viec-de-thi-dot-21.md`) sẽ sửa `app/Support/De/LamDe.php`, `DeLuyenController`, thêm một route `de-luyen/luot/{luot}/phan/{phan}/tu-cham` ở `routes/api.php`, `components/DaiDeLuyen.tsx`, `screens/de/*`, và thêm khối tự chấm (chỉ khi đang làm đề) vào `screens/viet/BaiViet.tsx`, `screens/noi/BaiNoi.tsx`, `screens/noi/NoiDai.tsx`; thêm một tài khoản thử và một lệnh nhập đề ở `.github/scripts/web-checks.sh`. Lúc bắt đầu làm sẽ ghi vào bảng "Ai đang giữ gì".
 
 - 22/12, phiên Giao diện L báo: đợt 20 (`docs/viec-de-thi-a1.md`, đề thi thử tự soạn; lên `main` 22/12, đã nhả file) thêm `app/Support/De/DeThi.php`, `app:nhap-de-thi`; sửa một dòng ở `danhSach` của `BaiDoc`, `BaiNghe`, `DeViet`, `DeNoi` (bỏ nội dung mã `dt-` khỏi thư viện), một nguồn ở `NguonMacDinh`, và `CauHoiTungCau`, `NgheHieu`, `BaiDoc.tsx`, `BaiViet.tsx`, `DeLuyen.tsx`.

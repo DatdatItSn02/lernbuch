@@ -10,6 +10,7 @@ use App\Support\NoiDung;
 use App\Support\QuyenLoi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use stdClass;
 use Throwable;
 
@@ -30,9 +31,12 @@ final class LamDe
     private const KHOA_CHI_TIET = [
         'read' => ['correct', 'total'],
         'listen' => ['correct', 'total'],
-        'write' => ['submission_id', 'score', 'max'],
-        'speak' => ['attempt_id', 'overall'],
+        'write' => ['submission_id', 'score', 'max', 'self', 'done', 'total', 'language'],
+        'speak' => ['attempt_id', 'overall', 'self', 'done', 'total', 'language'],
     ];
+
+    /** Đuôi mã của đề chỉ có một mô-đun. */
+    private const MO_DUN = ['l' => 'read', 'h' => 'listen', 's' => 'write', 'p' => 'speak'];
 
     /** @return array{limit: int, used: int} */
     public static function quota(User $user): array
@@ -102,16 +106,26 @@ final class LamDe
         $ketQua = self::ketQua((int) $luot->id);
         $max = array_sum(array_column($phan, 'points'));
         $diem = 0;
+        $theoKyNang = [];
 
         foreach ($phan as $p) {
-            $diem += isset($ketQua[$p['id']]) ? (int) $ketQua[$p['id']]->score : 0;
+            $cua = isset($ketQua[$p['id']]) ? (int) $ketQua[$p['id']]->score : 0;
+            $diem += $cua;
+            $theoKyNang[$p['skill']]['score'] = ($theoKyNang[$p['skill']]['score'] ?? 0) + $cua;
+            $theoKyNang[$p['skill']]['max'] = ($theoKyNang[$p['skill']]['max'] ?? 0) + $p['points'];
         }
 
         $phanTram = $max > 0 ? (int) round($diem * 100 / $max) : 0;
         $de = DB::table('exam_sets')->where('id', $luot->set_id)->first(['pass_percent', 'scoring']);
         // Đức–Anh đợt 8: đề theo chứng chỉ đạt theo điểm quy đổi; không có ngưỡng thì không kết luận
-        $quyDoi = QuyDoiDiem::tinh(self::scoring($de), $diem);
+        $scoring = self::scoring($de);
+        $quyDoi = QuyDoiDiem::tinh($scoring, $diem);
         $dat = $quyDoi !== null ? $quyDoi['passed'] : $phanTram >= (int) ($de->pass_percent ?? 60);
+
+        // Đợt 21: kỳ thi có ngưỡng riêng cho từng nhóm kỹ năng (A2: phần viết và phần nói) thì mọi nhóm đều phải đủ
+        if ($dat === true && in_array(false, array_column(QuyDoiDiem::nhom($scoring, $theoKyNang), 'passed'), true)) {
+            $dat = false;
+        }
 
         DB::table('exam_attempts')->where('id', $luot->id)->where('status', 'doing')->update([
             'status' => 'done', 'finished_at' => min($luc ?? now()->getTimestamp(), (int) $luot->deadline_at),
@@ -145,6 +159,46 @@ final class LamDe
 
             return ['recorded' => false];
         }
+    }
+
+    /**
+     * Tự chấm một phần Viết tự do hay Nói theo bài mẫu (đợt 21): không gọi AI, không lưu bài. Chỉ các ý đã có được điểm, nhân với
+     * mức tiếng Đức (2: trọn điểm, 1: 70%, 0: 40%). Phần đã có kết quả hay lượt đã chốt thì recorded false.
+     *
+     * @param  list<bool>  $done  mỗi ý của đề một phần tử
+     * @return array{recorded: bool, score: int|null, points: int}
+     */
+    public static function tuCham(User $user, int $maLuot, int $maPhan, array $done, int $language): array
+    {
+        BaiNghe::chanKhach($user);
+        $luot = self::layLuot($user, $maLuot);
+        $phan = collect(DeLuyen::cacPhan((int) $luot->set_id))->firstWhere('id', $maPhan) ?? abort(404);
+        $bai = in_array($phan['skill'], ['write', 'speak'], true)
+            ? DB::table(DeLuyen::BANG[$phan['skill']])->where('id', $phan['content_id'])->first(['kind', 'points']) : null;
+
+        if ($bai === null || ($phan['skill'] === 'write' && $bai->kind !== 'free')) {
+            throw new TuChoiAi('khong_tu_cham', 422);
+        }
+
+        $cacY = json_decode((string) $bai->points, true);
+        $n = max(1, is_array($cacY) ? count($cacY) : 0);
+
+        if (count($done) !== $n) {
+            throw ValidationException::withMessages(['done' => __('api.tu_cham_so_y', ['n' => $n])]);
+        }
+
+        $k = count(array_filter($done));
+        $diem = self::diemTuCham($phan['points'], $k, $n, $language);
+        $ghi = self::ghi($user, $maLuot, $maPhan, $phan['skill'], $phan['content_id'], $diem / max(1, $phan['points']),
+            ['self' => 1, 'done' => $k, 'total' => $n, 'language' => $language]);
+
+        return ['recorded' => $ghi, 'score' => $ghi ? $diem : null, 'points' => $phan['points']];
+    }
+
+    /** Điểm tự chấm, tính bằng số nguyên để app (lib/deLuyen.ts diemTuCham) xem trước ra đúng số này. */
+    public static function diemTuCham(int $points, int $k, int $n, int $language): int
+    {
+        return intdiv(2 * $points * $k * (4 + 3 * $language) + 10 * $n, 20 * $n);
     }
 
     /** @param array<string, int> $chiTiet */
@@ -237,20 +291,39 @@ final class LamDe
             'max' => $xong ? (int) $luot->score_max : null,
             'percent' => $xong ? (int) $luot->percent : null,
             'passed' => $xong && $luot->passed !== null ? (bool) $luot->passed : null,
-            ...($xong ? self::quyDoi((int) $luot->set_id, (int) $luot->score) : []),
+            ...($xong ? self::quyDoi((int) $luot->set_id, (int) $luot->score, $theoKyNang) : []),
         ];
     }
 
     /**
-     * Khoá scaled của lượt đã xong khi đề theo chứng chỉ (Đức–Anh đợt 8).
+     * Khoá scaled của lượt đã xong khi đề theo chứng chỉ (Đức–Anh đợt 8); groups khi đề có ngưỡng theo nhóm kỹ năng (đợt 21).
+     *
+     * @param  array<string, array{score: int, max: int}>  $theoKyNang
+     * @return array<string, mixed>
+     */
+    private static function quyDoi(int $setId, int $diem, array $theoKyNang): array
+    {
+        $scoring = self::scoring(DB::table('exam_sets')->where('id', $setId)->first(['scoring']));
+        $q = QuyDoiDiem::tinh($scoring, $diem);
+        $nhom = QuyDoiDiem::nhom($scoring, $theoKyNang);
+
+        return $q === null ? [] : ['scaled' => ['score' => $q['scaled'], 'max' => $q['scaled_max'], 'pass_points' => $q['pass_points']],
+            ...($nhom !== [] ? ['groups' => $nhom] : [])];
+    }
+
+    /**
+     * Đề thi thử (mã dt-…-NN, có thể kèm đuôi mô-đun): họ đề, số đề, mô-đun để danh sách gom nhóm (đợt 21). Đề khác: rỗng.
      *
      * @return array<string, mixed>
      */
-    private static function quyDoi(int $setId, int $diem): array
+    private static function thiThu(stdClass $de): array
     {
-        $q = QuyDoiDiem::tinh(self::scoring(DB::table('exam_sets')->where('id', $setId)->first(['scoring'])), $diem);
+        if (preg_match('/^dt-(.+-(\d{2}))(?:-([lhsp]))?$/', (string) $de->code, $m) !== 1) {
+            return [];
+        }
 
-        return $q === null ? [] : ['scaled' => ['score' => $q['scaled'], 'max' => $q['scaled_max'], 'pass_points' => $q['pass_points']]];
+        return ['mock' => true, 'family' => explode(' · ', (string) $de->title)[0], 'series' => $m[1], 'no' => (int) $m[2],
+            'module' => isset($m[3]) ? self::MO_DUN[$m[3]] : null];
     }
 
     /** @return array<string, int> */
@@ -272,7 +345,7 @@ final class LamDe
     public static function danhSach(User $user): array
     {
         $deCo = DeLuyen::thuVien()->orderByRaw('level IS NULL')->orderBy('level')->orderBy('sort')->orderBy('id')
-            ->limit(DeLuyen::DANH_SACH_TOI_DA)->get(['id', 'title', 'level', 'minutes', 'certificate']);
+            ->limit(DeLuyen::DANH_SACH_TOI_DA)->get(['id', 'code', 'title', 'level', 'minutes', 'certificate']);
         $tatCaPhan = DeLuyen::cacPhanNhieu($deCo->pluck('id')->map(fn ($i) => (int) $i)->all());
         $luot = KhachXemThu::la($user) ? collect() : DB::table('exam_attempts')->where('user_id', $user->id)
             ->whereIn('set_id', $deCo->pluck('id'))->get(['id', 'set_id', 'status', 'percent', 'passed'])->groupBy('set_id');
@@ -296,6 +369,7 @@ final class LamDe
                 'best' => $tot !== null ? ['percent' => (int) $tot->percent, 'passed' => $tot->passed !== null ? (bool) $tot->passed : null] : null,
                 'doing' => $cua->contains(fn ($l) => $l->status === 'doing'),
                 ...($de->certificate !== null ? ['certificate' => (string) $de->certificate] : []),
+                ...self::thiThu($de),
             ];
         }
 

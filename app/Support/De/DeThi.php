@@ -127,6 +127,14 @@ final class DeThi
                 "{$o}: cần 1 đến 6 ý và bài mẫu.");
         }
 
+        // Ngưỡng theo nhóm kỹ năng (A2: Đọc + Nghe + Viết từ 60%, Nói từ 60%); không có thì chỉ xét tổng
+        foreach (array_key_exists('nhom', $thang) ? (is_array($thang['nhom']) && $thang['nhom'] !== [] ? $thang['nhom'] : [null]) : [] as $i => $g) {
+            $kn = is_array($g) && is_array($g['ky_nang'] ?? null) ? $g['ky_nang'] : [];
+            $la = array_filter($kn, fn ($k) => ! is_string($k) || ! isset(DeLuyen::KY_NANG[$k]));
+            $sai($kn === [] || $la !== [] || ! is_int($g['dat'] ?? null) || $g['dat'] < 1 || $g['dat'] > 100,
+                'thang.nhom/'.($i + 1).': cần ky_nang hợp lệ và dat 1 đến 100.');
+        }
+
         $sai(($thang['raw_max'] ?? null) !== $tong, "thang.raw_max khác tổng điểm các phần ({$tong}).");
 
         return $loi;
@@ -209,7 +217,7 @@ final class DeThi
         }
 
         $setId = $this->ghiMot('exam_sets', ['code' => $maDe, 'lang' => NoiDung::LANG, 'title' => $d['ten'], 'intro' => $d['gioi_thieu'], 'level' => $d['cap'],
-            'minutes' => $d['phut'], 'pass_percent' => 60, 'certificate' => $d['chung_chi'], 'scoring' => self::json($d['thang']), 'access_tier' => 2,
+            'minutes' => $d['phut'], 'pass_percent' => 60, 'certificate' => $d['chung_chi'], 'scoring' => self::json(self::thang($d['thang'])), 'access_tier' => 2,
             'sort' => 0, 'status' => 'draft'], ['scoring'], 'de_luyen', $xuatBan);
 
         // Phần: so theo sort; thêm, sửa tại chỗ, không xoá vì kết quả của người học trỏ tới part_id
@@ -347,6 +355,20 @@ final class DeThi
     {
         return $this->ghiBang($bang, ['code'], [$dong], $json, $muc, $xuatBan, true)[$dong['code']]
             ?? throw new RuntimeException("Không ghi được {$dong['code']}.");
+    }
+
+    /**
+     * Cột scoring từ "thang" của file: nhom đổi thành groups.
+     *
+     * @param  array<string, mixed>  $thang
+     * @return array<string, mixed>
+     */
+    private static function thang(array $thang): array
+    {
+        $nhom = $thang['nhom'] ?? [];
+        unset($thang['nhom']);
+
+        return $nhom === [] ? $thang : [...$thang, 'groups' => array_map(fn (array $g) => ['skills' => $g['ky_nang'], 'min' => $g['dat']], $nhom)];
     }
 
     /** @param  list<string>  $doan */

@@ -93,3 +93,36 @@ it('danh sách: số truy vấn không tăng theo số đề', function () {
 
     expect(count($this->getJson('/api/v1/de-luyen')->json('data')))->toBe(30)->and($dem())->toBe($ba);
 });
+
+it('đợt 21, ngưỡng theo nhóm kỹ năng: tổng đủ mà một nhóm thiếu thì chưa đạt; mọi nhóm đủ thì đạt; đề không có nhóm như cũ', function () {
+    $doc = taoBaiDoc();
+    taoCauHoiDoc($doc);
+    $thang = ['raw_max' => 100, 'scaled_max' => 100, 'factor' => 1, 'pass_points' => 60];
+    $nhom = [['skills' => ['read', 'listen'], 'min' => 60], ['skills' => ['write'], 'min' => 60], ['skills' => ['speak'], 'min' => 60]];
+    $tao = fn (array $scoring) => taoDeLuyen([['read', $doc, 80], ['write', $this->viet, 20]], ['certificate' => 'Format', 'scoring' => json_encode($scoring)]);
+    $lam = function (int $de, int $doc, int $viet): array {
+        $luot = $this->postJson("/api/v1/de-luyen/{$de}/bat-dau")->assertSuccessful()->json('data');
+
+        foreach ([$doc, $viet] as $i => $diem) {
+            $p = $luot['parts'][$i];
+            DB::table('exam_part_results')->insert(['attempt_id' => $luot['id'], 'part_id' => $p['id'], 'user_id' => $this->u->id, 'skill' => $p['skill'],
+                'points' => $p['points'], 'score' => $diem, 'detail' => '{}', 'created_at' => time()]);
+        }
+
+        return $this->postJson("/api/v1/de-luyen/luot/{$luot['id']}/nop")->assertOk()->json('data');
+    };
+
+    $de = $tao([...$thang, 'groups' => $nhom]);
+    $l = $lam($de, 80, 11);
+    // Nhóm Nói không có phần nào trong đề: bỏ qua; nhóm đầu chỉ còn Đọc
+    expect($l['scaled']['score'])->toBe(91)->and($l['passed'])->toBeFalse()->and($l['groups'])->toBe([
+        ['skills' => ['read'], 'percent' => 100, 'min' => 60, 'passed' => true],
+        ['skills' => ['write'], 'percent' => 55, 'min' => 60, 'passed' => false],
+    ]);
+    expect($lam($de, 60, 12)['passed'])->toBeTrue();
+    // Nhóm nào cũng đủ nhưng tổng thiếu thì vẫn chưa đạt
+    expect($lam($tao([...$thang, 'pass_points' => 90, 'groups' => $nhom]), 60, 12)['passed'])->toBeFalse();
+
+    $cu = $lam($tao($thang), 80, 0);
+    expect($cu['passed'])->toBeTrue()->and($cu)->not->toHaveKey('groups');
+});

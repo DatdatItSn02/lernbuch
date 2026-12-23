@@ -136,6 +136,7 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     Route::post('de-luyen/{id}/bat-dau', [DeLuyenController::class, 'batDau'])->whereNumber('id')->middleware(['throttle:10,1,de-luyen', 'goi:exam']);
     Route::get('de-luyen/luot/{luot}', [DeLuyenController::class, 'luot'])->whereNumber('luot');
     Route::post('de-luyen/luot/{luot}/nop', [DeLuyenController::class, 'nop'])->whereNumber('luot')->middleware('throttle:10,1,de-luyen');
+    Route::post('de-luyen/luot/{luot}/phan/{phan}/tu-cham', [DeLuyenController::class, 'tuCham'])->whereNumber(['luot', 'phan'])->middleware('throttle:30,1,de-luyen-tu-cham');
     // G3 tuần 7: thành tích (xu, chuỗi, huy hiệu), nhắc học
     Route::get('thanh-tich', [ThanhTichController::class, 'show']);
     Route::post('thanh-tich/dong-bang', [ThanhTichController::class, 'muaDongBang'])->middleware('throttle:10,1,dong-bang');
