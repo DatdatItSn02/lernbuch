@@ -93,7 +93,8 @@ IP tĩnh `35.198.247.83`, tên tạm `35-198-247-83.sslip.io` (đã có chứng 
 `gh` ở môi trường của Claude không đọc, không ghi được secret và biến của repo: muốn biết giá trị đang có hiệu lực thì
 chạy `viec=kiem`.
 
-**Web đã chạy trên máy này từ 00:36 ngày 25/12/2026** (bản `20261224173536-650042a`, deploy bằng `ci` trên `main`):
+**Web đã chạy trên máy này từ 00:36 ngày 25/12/2026** (bản `20261224173536-650042a`, deploy bằng `ci` trên `main`;
+lần deploy thứ hai lúc 01:52, bản `20261224185144-1c0a797`: web sang bản mới sau 0 giây, `APP_KEY` giữ nguyên):
 `/up` 200, trang chủ có dòng Bản, giám sát ngoài 4/4, nhịp cron 10/10; `nhap-de-thi` chạy lại (30 đề, lần hai 0 mới 0
 sửa); vai khách kiểm bằng GET: `/api/v1/toi` có `shared: true` và gói đủ quyền, `ai.state` là `need_birth_date`, bìa đề
 A1 có nút Bắt đầu, ảnh mỗi ngày và audio đọc được từ thư mục dùng chung.
