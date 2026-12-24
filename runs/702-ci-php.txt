@@ -1,0 +1,5 @@
+workflow: ci  job: php  status: cancelled
+commit: 05dc06e014554f11d7666bf03965e8a72f68a5f5  ref: work/may-ao  run: 51512014746
+
+
+----- cuối log -----
