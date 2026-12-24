@@ -80,6 +80,19 @@ lần lúc push; `may-ao-thu` cũng chạy tay được như vậy). Lên `main`
    dòng lệnh SSH.
 7. Kiểm: `giam-sat` (từ ngoài), vai khách trên web (`/api/v1/toi` có `shared: true`), `sao-luu-ngoai` chạy được với máy mới.
 
+## Máy ảo đang có (24/12/2026)
+
+Google Cloud, tài khoản dùng thử (300 USD, hết hạn khoảng 24/03/2027), máy `lernbuch`: e2-small ở Singapore, Ubuntu 24.04.5,
+IP tĩnh `35.198.247.83`, tên tạm `35-198-247-83.sslip.io` (đã có chứng chỉ Let's Encrypt). Dựng bằng `viec=dung-may` đêm
+24/12; database nạp từ `sao-luu-20261223` (125 bảng, 50 migration); thư mục dùng chung nạp từ `file-cu-20261224` (9.474 file).
+Ba biến của repo cho máy này: `SSH_HOST` = `35.198.247.83`, `SITE_URL` = `https://35-198-247-83.sslip.io`, `ENV_GHI_DE` =
+ba dòng `APP_URL=https://35-198-247-83.sslip.io`, `DB_HOST=127.0.0.1`, `MAIL_MAILER=log`. Người dùng tự dán ba biến này:
+`gh` ở môi trường của Claude không đọc, không ghi được secret và biến của repo.
+
+Ba lỗi đã gặp khi người dùng làm phần của mình, để lần sau tránh: dán nhầm khoá cũ vào secret; khoá mới có passphrase
+(bỏ bằng `ssh-keygen -p -N "" -f "%USERPROFILE%\.ssh\lernbuch_mayao"` trong cmd, không phải PowerShell); máy tạo lại sau
+lỗi hết đĩa ở một vùng con thì mất hai ô Allow HTTP traffic, Allow HTTPS traffic. `viec=kiem` nói rõ từng trường hợp.
+
 ## Máy chủ cũ còn lấy được gì (xem 24/12/2026, 12:25)
 
 Xem bằng `viec=xem-alwaysdata`, chỉ lệnh đọc, bằng khoá deploy cũ:
