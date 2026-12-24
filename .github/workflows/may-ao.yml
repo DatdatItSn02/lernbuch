@@ -53,6 +53,10 @@ on:
         description: 'nap-file-cu: tên artifact gói file của luu-tu-may-cu'
         type: string
         default: 'file-cu-20261224'
+      quan_tri:
+        description: 'Tên người quản trị trên máy ảo (để trống: biến MAY_AO_QUAN_TRI, không có thì quantri). Google Cloud đặt tên này theo chữ cuối dòng khoá công khai'
+        type: string
+        default: ''
       ghi_de:
         description: 'nap-database, lay-tu-alwaysdata: co = thay hết bảng đang có trên máy ảo (bản đang có được sao lưu trước)'
         type: choice
@@ -74,7 +78,7 @@ jobs:
     timeout-minutes: 45
     env:
       MAY_CHU: ${{ inputs.may_chu || vars.SSH_HOST }}
-      QUAN_TRI: ${{ vars.MAY_AO_QUAN_TRI || 'quantri' }}
+      QUAN_TRI: ${{ inputs.quan_tri || vars.MAY_AO_QUAN_TRI || 'quantri' }}
       VIEC: ${{ inputs.viec }}
       HTTPS: ${{ inputs.https }}
       GHI_DE: ${{ inputs.ghi_de }}
@@ -94,13 +98,18 @@ jobs:
           [ -n "$MAY_CHU" ] || dung "Chưa có địa chỉ máy ảo: điền ô may_chu hoặc đặt biến SSH_HOST của repo"
           [[ "$MAY_CHU" =~ ^[A-Za-z0-9]([A-Za-z0-9.-]{0,251}[A-Za-z0-9])?$ ]] || dung "Địa chỉ máy ảo không hợp lệ"
           [[ "$MAY_CHU" != *alwaysdata* ]] || dung "Địa chỉ này là máy chủ alwaysdata, không phải máy ảo"
-          [[ "$QUAN_TRI" =~ ^[a-z_][a-z0-9_-]{0,31}$ ]] || dung "Tên người quản trị không hợp lệ (biến MAY_AO_QUAN_TRI)"
+          [[ "$QUAN_TRI" =~ ^[a-z_][a-z0-9_-]{0,31}$ ]] || dung "Tên người quản trị không hợp lệ (ô quan_tri hoặc biến MAY_AO_QUAN_TRI)"
           [[ "$BAN" =~ ^[A-Za-z0-9._-]{1,80}$ ]] || dung "Tên artifact không hợp lệ"
           [[ "$BAN_FILE" =~ ^[A-Za-z0-9._-]{1,80}$ ]] || dung "Tên artifact gói file không hợp lệ"
           [ -n "$KHOA" ] || dung "Chưa có secret MAY_AO_SSH_KEY (khoá riêng của máy ảo): docs/huong-dan-may-ao.md, bước 4"
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           printf '%s\n' "$KHOA" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
-          ssh-keygen -y -f ~/.ssh/id_ed25519 >/dev/null 2>&1 || dung "Secret MAY_AO_SSH_KEY không đọc được: phải là toàn bộ file khoá riêng (cả dòng BEGIN và END), khoá không đặt passphrase"
+          pub=$(ssh-keygen -y -f ~/.ssh/id_ed25519 2>/dev/null) || dung "Secret MAY_AO_SSH_KEY không đọc được: phải là toàn bộ file khoá riêng (cả dòng BEGIN và END), khoá không đặt passphrase"
+          # Chữ ghi kèm trong khoá: Google Cloud lấy phần trước dấu @ của nó làm tên người dùng khi dán khoá công khai vào máy ảo.
+          # Dấu vân và tên này không phải bí mật; in ra để so với mục SSH Keys của máy ảo khi không vào được.
+          ten_khoa=$(awk '{ $1 = ""; $2 = ""; sub(/^ +/, ""); print }' <<<"$pub" | sed -E 's/@.*$//')
+          van=$(ssh-keygen -l -f ~/.ssh/id_ed25519 2>/dev/null | awk '{print $2}' || true)
+          echo "Khoá trong secret MAY_AO_SSH_KEY: loại $(awk '{print $1}' <<<"$pub"), dấu vân $van, tên ghi trong khoá: \"${ten_khoa:-(không có)}\"" | tee -a "$LOG"
           ssh-keyscan -H "$MAY_CHU" >> ~/.ssh/known_hosts 2>/dev/null || true
           printf 'Host *\n  ConnectTimeout 20\n  ServerAliveInterval 15\n  ServerAliveCountMax 8\n  BatchMode yes\n' >> ~/.ssh/config && chmod 600 ~/.ssh/config
           ten="$TEN_NHAP"
@@ -110,8 +119,18 @@ jobs:
           [[ "$ten" =~ ^[A-Za-z0-9]([A-Za-z0-9.-]{0,251}[A-Za-z0-9])?$ ]] || dung "Tên của web không hợp lệ"
           echo "TEN_MIEN=$ten" >> "$GITHUB_ENV"
           echo "== may-ao: $VIEC trên $MAY_CHU (tên của web: $ten)" | tee -a "$LOG"
-          ssh "$QUAN_TRI@$MAY_CHU" 'echo "Vào được máy ảo bằng người quản trị"' 2>&1 | tee -a "$LOG" \
-            || dung "Không SSH được vào $QUAN_TRI@$MAY_CHU: kiểm khoá công khai đã dán vào máy ảo với tên người dùng $QUAN_TRI chưa, và cổng 22 đã mở chưa"
+          if ! ra=$(ssh "$QUAN_TRI@$MAY_CHU" 'echo "Vào được máy ảo bằng người quản trị"' 2>&1); then
+            echo "Máy ảo trả lời: $(tail -1 <<<"$ra" | cut -c1-200)" | tee -a "$LOG"
+            if grep -q 'Permission denied' <<<"$ra"; then
+              # Máy có nhận kết nối nhưng không nhận khoá với tên này. Thử tên ghi trong khoá: Google Cloud tạo người dùng theo tên đó.
+              if [[ "$ten_khoa" =~ ^[a-z_][a-z0-9_-]{0,31}$ ]] && [ "$ten_khoa" != "$QUAN_TRI" ] && ssh "$ten_khoa@$MAY_CHU" true 2>/dev/null; then
+                dung "Khoá này vào được máy ảo bằng tên \"$ten_khoa\", không phải \"$QUAN_TRI\": chạy lại với ô quan_tri=$ten_khoa"
+              fi
+              dung "Máy ảo nhận kết nối nhưng không nhận khoá cho người dùng $QUAN_TRI: ở trang chi tiết máy ảo, mục SSH Keys phải có một dòng tên người dùng $QUAN_TRI với đúng khoá công khai của secret này (dấu vân ở dòng trên)"
+            fi
+            dung "Không nối được tới cổng SSH của $MAY_CHU: máy ảo đã chạy chưa, địa chỉ IP có đúng của máy không, cổng 22 đã mở chưa"
+          fi
+          echo "$ra" | tee -a "$LOG"
       - name: Xem máy (không đổi gì)
         run: |
           set -o pipefail
