@@ -189,6 +189,13 @@ jobs:
               echo "Dịch vụ: $(systemctl is-active apache2 php8.4-fpm mariadb cron 2>/dev/null | paste -sd" ")"
               id lernbuch >/dev/null 2>&1 && echo "Người dùng lernbuch: có" || echo "Người dùng lernbuch: chưa (chưa dựng máy)"
               [ -L /home/lernbuch/lernbuch/current ] 2>/dev/null && echo "Bản đang chạy: $(sudo -n readlink -f /home/lernbuch/lernbuch/current 2>/dev/null | xargs -r basename)" || true
+              # Lịch và hàng đợi (cron mỗi phút): số nhịp 10 phút qua như /up/nhip đếm, và mấy dòng cron gần nhất
+              if sudo -n test -f /home/lernbuch/lernbuch/current/artisan 2>/dev/null; then
+                echo "Nhịp 10 phút qua: $(sudo -n -u lernbuch -H bash -c "cd ~/lernbuch/current && php artisan app:kiem-nhip --phut=10 --toi-thieu=8 -n" 2>&1 | tail -2 | tr "\n" " " | cut -c1-200)"
+                echo "Cron 3 phút qua: $(sudo -n journalctl -u cron --since "3 min ago" --no-pager 2>/dev/null | grep -c "CMD" || true) lệnh đã chạy"
+                sudo -n journalctl -u cron --since "3 min ago" --no-pager 2>/dev/null | grep -E "CMD|error|Error|bad|WRONG" | tail -3 | cut -c1-200
+                echo "Việc đang chờ trong hàng đợi: $(sudo -n -u lernbuch -H bash -c "cd ~/lernbuch/current && php artisan queue:monitor default 2>&1 | tail -3 | tr \"\n\" \" \"" | cut -c1-200)"
+              fi
             '
             dia=$(getent ahostsv4 "$TEN_MIEN" | awk '{print $1}' | head -1 || true)
             echo "Tên $TEN_MIEN trỏ về: ${dia:-chưa trỏ đi đâu}"
