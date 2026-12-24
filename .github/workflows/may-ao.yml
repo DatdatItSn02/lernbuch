@@ -115,8 +115,15 @@ jobs:
             elif [[ "$dau" == PuTTY-User-Key-File* ]]; then
               la="file .ppk của PuTTY, không phải khoá kiểu OpenSSH"
             elif [[ "$dau" =~ ^-----BEGIN\ [A-Z\ ]*PRIVATE\ KEY-----$ ]]; then
+              # Phần đầu của khoá kiểu OpenSSH ghi rõ (không mã hoá) tên kiểu mã hoá: "none none" là không có passphrase,
+              # "aes256-ctr bcrypt" là có. Đọc phần đó để khỏi nhầm khoá hỏng với khoá có passphrase (ssh-keygen báo giống nhau).
+              dau_ma=$(grep -v -e '-----' ~/.ssh/id_ed25519 | tr -d ' \t\n' | head -c 80 | base64 -d 2>/dev/null | tr -c 'a-z0-9-' ' ' || true)
               if ! [[ "$cuoi" =~ ^-----END\ [A-Z\ ]*PRIVATE\ KEY-----$ ]]; then
                 la="khoá riêng bị thiếu phần cuối (không có dòng END), $so_dong dòng"
+              elif grep -q 'bcrypt' <<<"$dau_ma"; then
+                la="khoá riêng CÒN passphrase (phần đầu của khoá ghi kiểu mã hoá $(grep -o -E '(aes|chacha20)[0-9a-z-]+' <<<"$dau_ma" | head -1), $so_dong dòng): workflow không nhập passphrase được"
+              elif grep -q 'openssh-key-v1 *none' <<<"$dau_ma"; then
+                la="khoá riêng không có passphrase nhưng nội dung hỏng (thiếu dòng hoặc bị đổi khi dán), $so_dong dòng"
               elif grep -q -i 'passphrase' /tmp/khoa-loi.txt; then
                 la="khoá riêng có đặt passphrase (workflow không nhập passphrase được)"
               else
