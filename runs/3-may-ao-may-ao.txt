@@ -1,0 +1,17 @@
+workflow: may-ao  job: may-ao  status: failure
+commit: 23ca5a432f64d00eb31246064849ea2d191b7b8f  ref: thu/xem-may-cu  run: 51515658878
+
+✘ Không chạy được lệnh trên máy chủ cũ. Máy chủ trả lời:
+✔ Đường chép file (SFTP) còn vào được, thư mục sao lưu có:
+
+----- cuối log -----
+== may-ao: xem-alwaysdata (ssh-lernbuch.alwaysdata.net), chỉ đọc
+✘ Không chạy được lệnh trên máy chủ cũ. Máy chủ trả lời:
+   This account is currently not available.
+✔ Đường chép file (SFTP) còn vào được, thư mục sao lưu có:
+   -rw-rw----    ? lernbuch lernbuch  4291516 Dec 19 23:58 lernbuch/shared/storage/app/sao-luu/20261219235817-20261219235710-c525423.sql.gz
+   -rw-rw----    ? lernbuch lernbuch  4301613 Dec 20 16:41 lernbuch/shared/storage/app/sao-luu/20261220164112-20261220163957-ec6aeed.sql.gz
+   -rw-r--r--    ? lernbuch lernbuch  5503192 Dec 20 19:47 lernbuch/shared/storage/app/sao-luu/20261220194728-hang-ngay.sql.gz
+   -rw-r--r--    ? lernbuch lernbuch  6466296 Dec 21 19:47 lernbuch/shared/storage/app/sao-luu/20261221194730-hang-ngay.sql.gz
+   -rw-r--r--    ? lernbuch lernbuch  6540195 Dec 22 19:47 lernbuch/shared/storage/app/sao-luu/20261222194727-hang-ngay.sql.gz
+   drwx------    ? lernbuch lernbuch       54 Dec 15 04:06 lernbuch/shared/storage/app/sao-luu/giu
