@@ -11,6 +11,11 @@ on:
         type: choice
         options: [chay-thu, ghi]
         default: chay-thu
+      tai_lai:
+        description: 'co: tải lại cả ảnh đã có bản ghi (sau khi chuyển máy chủ: database còn bản ghi nhưng file ảnh chưa có)'
+        type: choice
+        options: [khong, co]
+        default: khong
 
 permissions:
   contents: write   # chỉ để ghi kết quả vào nhánh ci-results
@@ -28,6 +33,7 @@ jobs:
       SSH_USER: lernbuch
       SITE_URL: ${{ vars.SITE_URL || 'https://lernbuch.alwaysdata.net' }}
       CHE_DO: ${{ inputs.che_do }}
+      TAI_LAI: ${{ inputs.tai_lai }}
     steps:
       - uses: actions/checkout@v4
       - name: Nạp khoá SSH
@@ -39,6 +45,7 @@ jobs:
         run: |
           set -o pipefail
           co="--thu"; [ "$CHE_DO" = ghi ] && co="--bat"
+          if [ "$CHE_DO" = ghi ] && [ "$TAI_LAI" = co ]; then co="$co --tai-lai"; fi
           echo "== app:nap-anh-ngay ($CHE_DO), bản $(ssh "$SSH_USER@$SSH_HOST" 'basename "$(readlink -f ~/lernbuch/current)"')" | tee /tmp/nap-anh.log
           ssh "$SSH_USER@$SSH_HOST" "php -r 'echo extension_loaded(\"gd\") ? \"GD: co\" : \"GD: khong\";'; echo" 2>&1 | tee -a /tmp/nap-anh.log
           ssh "$SSH_USER@$SSH_HOST" "php ~/lernbuch/current/artisan app:nap-anh-ngay $co -n" 2>&1 | tee -a /tmp/nap-anh.log

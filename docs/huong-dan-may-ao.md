@@ -1,0 +1,83 @@
+# Chạy Lernbuch trên máy ảo (thay alwaysdata)
+
+Viết 24/12/2026, khi alwaysdata khoá tài khoản máy chủ và hẹn xoá ngày 26/12. Người dùng chọn: chạy tạm trên máy ảo miễn phí
+của Google Cloud ở Singapore (300 USD tín dụng dùng thử trong 90 ngày), địa chỉ tạm dạng `<IP>.sslip.io`, sau này chuyển
+sang máy chủ tự thuê. Cách làm dưới đây dùng lại được cho máy chủ Ubuntu bất kỳ: đổi địa chỉ là xong.
+
+## Máy ảo được dựng thế nào
+
+- Ubuntu 24.04, Apache + PHP-FPM 8.4 + MariaDB 10.11 (cùng bản MariaDB với alwaysdata), dựng bằng `deploy/may-ao/dung-may.sh`.
+- Hai người dùng: **người quản trị** (mặc định `quantri`, có sudo, chỉ dùng để dựng máy) và **`lernbuch`** (không có sudo, giữ
+  app ở `~/lernbuch`, PHP chạy bằng người này, deploy vào bằng người này). Cả hai vào bằng cùng một khoá SSH.
+- Thư mục y như trên alwaysdata: `~/lernbuch/releases`, `shared`, `incoming`, `current`. Vì vậy `deploy/remote-deploy.sh`,
+  quay lại bản trước, sao lưu, các workflow nhập nội dung đều chạy như cũ.
+- Hai tác vụ mỗi phút (lịch, hàng đợi) nằm ở `/etc/cron.d/lernbuch`, cùng lệnh với alwaysdata.
+- Tường lửa chỉ mở SSH, 80, 443; chỉ vào SSH bằng khoá; tự cài bản vá bảo mật; chứng chỉ HTTPS của Let's Encrypt tự gia hạn.
+- Database chỉ nghe trên chính máy đó (`127.0.0.1`).
+
+`may-ao-thu` (workflow) thử toàn bộ việc này trên máy của GitHub mỗi khi sửa script: dựng máy trắng, deploy, gọi web, chờ
+cron ghi nhịp, dựng lại lần hai, nạp lại database.
+
+## Việc của người dùng (một lần)
+
+1. Đăng ký Google Cloud (cloud.google.com → Start free), xác minh bằng thẻ. Không bấm Upgrade: tài khoản dùng thử không bị trừ tiền.
+2. Tạo khoá SSH mới trên Windows (PowerShell), để trống passphrase:
+   `ssh-keygen -t ed25519 -C quantri -f $env:USERPROFILE\.ssh\lernbuch_mayao`
+   Chữ `quantri` ở cuối khoá công khai là tên người quản trị mà Google Cloud sẽ tạo trên máy.
+3. Tạo máy ảo: Compute Engine → VM instances → Create instance. Tên `lernbuch`, Region `asia-southeast1` (Singapore),
+   Machine type `e2-small`, Boot disk Ubuntu 24.04 LTS (x86/64) 30 GB, đánh dấu Allow HTTP traffic và Allow HTTPS traffic,
+   External IPv4 address chọn Reserve static external IP address, Security → Add manually generated SSH keys: dán nội dung
+   file `lernbuch_mayao.pub`.
+4. GitHub → repo → Settings → Secrets and variables → Actions → New repository secret:
+   - `MAY_AO_SSH_KEY`: toàn bộ nội dung file khoá riêng `lernbuch_mayao`.
+   - `MAY_AO_DB_PASSWORD`: mật khẩu database mới, từ 24 ký tự, chỉ chữ và số.
+   - Giữ nguyên `ALWAYSDATA_SSH_KEY` cũ (để kéo dữ liệu về nếu alwaysdata mở lại) và `BACKUP_PASSPHRASE` (để giải mã bản sao lưu ngoài).
+5. Gửi địa chỉ IP của máy ảo cho Claude. Không gửi khoá riêng hay mật khẩu vào chat.
+
+## Việc Claude làm (theo thứ tự)
+
+Mọi việc trên máy ảo đi qua workflow `may-ao` (Actions → may-ao → Run workflow), Claude không cầm khoá hay mật khẩu.
+
+1. `viec=kiem`, `may_chu=<IP>`: xem vào được máy chưa, có sudo chưa. Không đổi gì.
+2. `viec=dung-may`: dựng máy, xin chứng chỉ HTTPS. Cuối log in sẵn ba biến cần đặt.
+3. `viec=nap-database` (`ban_sao_luu=sao-luu-YYYYMMDD`): tải bản sao lưu ngoài, giải mã bằng `BACKUP_PASSPHRASE`, nạp vào
+   database của máy ảo. Database đang có bảng thì dừng, trừ khi `ghi_de=co` (bản đang có được sao lưu trước ở `/root/lernbuch-truoc-khi-nap`).
+4. Đặt ba **biến** của repo (Variables, không phải Secrets; người dùng đồng ý trước):
+
+   | Biến | Giá trị |
+   |---|---|
+   | `SSH_HOST` | địa chỉ IP của máy ảo |
+   | `SITE_URL` | `https://<IP đổi dấu chấm thành gạch>.sslip.io` |
+   | `ENV_GHI_DE` | ba dòng: `APP_URL=<SITE_URL>`, `DB_HOST=127.0.0.1`, `MAIL_MAILER=log` |
+
+   Có `SSH_HOST` thì mọi workflow (deploy, sao lưu ngoài, giám sát, nhập nội dung...) chuyển sang máy ảo, dùng
+   `MAY_AO_SSH_KEY` và `MAY_AO_DB_PASSWORD`. Xoá biến `SSH_HOST` là quay về alwaysdata.
+5. Deploy: chạy `ci` trên `main` (`gh workflow run ci.yml --ref main`). Lần đầu máy chủ tự sinh `APP_KEY` mới rồi gọi
+   `app:don-ma-hoa-cu`: tài khoản nào có mã xác thực hai bước mã hoá bằng khoá cũ thì được gỡ hai bước (đăng nhập bằng mật
+   khẩu, bật lại sau). Khoá thông báo đẩy tự sinh lại.
+6. Nạp lại những thứ không nằm trong database: `nap-anh` (ảnh mỗi ngày), `nap-anh-tu` (ảnh thẻ), `audio` (giọng dự phòng),
+   và các lần `nhap-de-thi` chạy sau bản sao lưu. Nếu alwaysdata vào lại được bằng SSH thì thay bước 3 và 6 bằng
+   `viec=lay-tu-alwaysdata`: sao lưu database ở đó ngay lúc ấy, nạp sang, chép cả thư mục ảnh, audio, file tải lên.
+7. Kiểm: `giam-sat` (từ ngoài), vai khách trên web (`/api/v1/toi` có `shared: true`), `sao-luu-ngoai` chạy được với máy mới.
+
+## Khác với alwaysdata, cần nhớ
+
+- **Thư**: máy ảo không có hộp thư của alwaysdata. `MAIL_MAILER=log` nghĩa là thư chỉ ghi vào log. Web đang tắt đăng nhập nên
+  chưa cần; trước khi bật đăng nhập phải nối một dịch vụ gửi thư (SMTP) và thêm các dòng `MAIL_*` vào `ENV_GHI_DE`, mật khẩu
+  vào secret `MAIL_PASSWORD`.
+- **Địa chỉ web đổi**: đăng nhập Google và webhook SePay đang khai theo địa chỉ cũ, phải khai lại theo địa chỉ mới trước khi
+  dùng. Passkey của tài khoản quản trị gắn với tên miền cũ, phải tạo lại.
+- **Diễn tập** (`dien-tap`) cần database `lernbuch_staging`, máy ảo chưa có: chưa dùng được.
+- **Hết 90 ngày dùng thử** Google dừng máy nếu chưa nâng lên tài khoản trả phí. Trước ngày đó phải chuyển sang máy chủ thuê
+  (dựng bằng cùng script, đổi ba biến) hoặc nâng cấp. Bản sao lưu ngoài hằng ngày vẫn chạy nên dữ liệu không phụ thuộc máy ảo.
+- **Máy ảo là máy tự quản**: hệ điều hành tự cài bản vá, nhưng hỏng thì không có ai sửa hộ. Xem tình trạng bằng `viec=kiem`.
+- **`.env` ghi đè**: biến `ENV_GHI_DE` chỉ nhận khoá viết hoa, mỗi dòng một cặp, và từ chối khoá của bí mật (bí mật ở Secrets).
+  Test: `.github/scripts/test_env_production.py`.
+
+## Sự cố bảo mật của alwaysdata (15 và 16/12/2026)
+
+Kẻ tấn công đã quét file trên máy chủ alwaysdata để lấy bí mật, nên mọi bí mật từng nằm trong `.env` ở đó coi như đã lộ.
+Máy ảo dùng khoá SSH mới, mật khẩu database mới và `APP_KEY` mới. Còn phải đổi ở từng nơi rồi ghi giá trị mới vào Secrets:
+`GEMINI_API_KEY`, `AZURE_SPEECH_KEY`, `SUPADATA_API_KEY`, `GOOGLE_CLIENT_SECRET`, `SEPAY_WEBHOOK_SECRET`,
+`SEPAY_WEBHOOK_SECRET_TEST`, `SEPAY_API_TOKEN`, mật khẩu tài khoản quản trị của web, và mật khẩu tài khoản alwaysdata.
+Deploy lại là máy chủ nhận giá trị mới.
