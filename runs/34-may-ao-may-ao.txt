@@ -1,0 +1,163 @@
+workflow: may-ao  job: may-ao  status: success
+commit: e9d4b6cf322b2c50c450cbcf9efa3129a2d74919  ref: work/may-ao  run: 51637719177
+
+✔ SSH_HOST = 35.198.247.83 (mặc định trong workflow)
+✔ SITE_URL = https://35-198-247-83.sslip.io (mặc định trong workflow)
+✔ .env sẽ có dòng APP_URL=https://35-198-247-83.sslip.io (mặc định trong workflow)
+✔ .env sẽ có dòng DB_HOST=127.0.0.1 (mặc định trong workflow)
+✔ .env sẽ có dòng MAIL_MAILER=log (mặc định trong workflow)
+✔ Deploy và các workflow khác sẽ sang máy ảo này
+✔ Có chứng chỉ, tự gia hạn bằng certbot.timer
+✔ Dựng máy xong
+✔ Deploy vào được bằng người dùng lernbuch (8.4.28)
+
+----- cuối log -----
+Secret MAY_AO_SSH_KEY không có ký tự CR (các workflow khác đọc được nguyên văn)
+Khoá trong secret MAY_AO_SSH_KEY: loại ssh-ed25519, dấu vân SHA256:N8OitoEEon/2aVzHWOaYhGA+CB2FG8lNeyD40VjV+jY, tên ghi trong khoá: "quantri"
+== may-ao: dung-may trên 35.198.247.83 (tên của web: 35-198-247-83.sslip.io)
+Vào được máy ảo bằng người quản trị
+Hệ điều hành: Ubuntu 24.04.5 LTS
+Nhân: 2; RAM: 1959 MB; tráo đổi: 2047 MB
+Đĩa /: 5.4G dùng, 23G còn
+sudo: có
+Dịch vụ: active active active active
+Người dùng lernbuch: có
+Nhịp 10 phút qua: Nhịp trong 10 phút qua: 5/10 (cần ít nhất 8). Thiếu nhịp: lịch (schedule:run mỗi phút) hoặc hàng đợi (queue:work) không chạy đều. 
+Cron 3 phút qua: 6 lệnh đã chạy
+Dec 24 17:47:01 lernbuch CRON[32421]: (lernbuch) CMD ([ -f /home/lernbuch/lernbuch/current/artisan ] && php /home/lernbuch/lernbuch/current/artisan schedule:run >/dev/null 2>&1)
+Dec 24 17:48:01 lernbuch CRON[32446]: (lernbuch) CMD ([ -f /home/lernbuch/lernbuch/current/artisan ] && php /home/lernbuch/lernbuch/current/artisan queue:work --stop-when-empty --tries=3 --max-time=50
+Dec 24 17:48:01 lernbuch CRON[32445]: (lernbuch) CMD ([ -f /home/lernbuch/lernbuch/current/artisan ] && php /home/lernbuch/lernbuch/current/artisan schedule:run >/dev/null 2>&1)
+Việc đang chờ trong hàng đợi:   Oldest pending job ..................................................... N/A     
+Tên 35-198-247-83.sslip.io trỏ về: 35.198.247.83
+Cổng 80 từ ngoài: 200
+== Máy chủ mà deploy và các workflow khác sẽ dùng
+DEPLOY_ENABLED: true
+✔ SSH_HOST = 35.198.247.83 (mặc định trong workflow)
+✔ SITE_URL = https://35-198-247-83.sslip.io (mặc định trong workflow)
+✔ .env sẽ có dòng APP_URL=https://35-198-247-83.sslip.io (mặc định trong workflow)
+✔ .env sẽ có dòng DB_HOST=127.0.0.1 (mặc định trong workflow)
+✔ .env sẽ có dòng MAIL_MAILER=log (mặc định trong workflow)
+✔ Deploy và các workflow khác sẽ sang máy ảo này
+
+== Máy: Ubuntu 24.04.5 LTS, 2 nhân, 1959 MB RAM, đĩa còn 23G
+
+== Vùng nhớ tráo đổi (máy dưới 4 GB RAM cần để MariaDB và PHP không bị hệ điều hành tắt)
+Không cần hoặc đã có: /swapfile   2G 
+
+== Gói hệ thống
+Hit:1 http://asia-southeast1.gce.archive.ubuntu.com/ubuntu noble InRelease
+Get:2 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Hit:3 http://asia-southeast1.gce.archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:4 https://ppa.launchpadcontent.net/cloud-images/google-cloud/ubuntu noble InRelease
+Hit:5 https://ppa.launchpadcontent.net/ondrej/php/ubuntu noble InRelease
+Hit:6 http://asia-southeast1.gce.archive.ubuntu.com/ubuntu noble-backports InRelease
+Get:7 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1318 kB]
+Get:8 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1292 kB]
+Fetched 2736 kB in 3s (897 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+ca-certificates is already the newest version (20261130ubuntu0.24.04.1).
+curl is already the newest version (8.5.0-2ubuntu10.17).
+gnupg is already the newest version (2.4.4-2ubuntu17.7).
+lsb-release is already the newest version (12.0-2).
+software-properties-common is already the newest version (0.99.49.4).
+acl is already the newest version (2.3.2-1build1.1).
+unzip is already the newest version (6.0-28ubuntu4.1).
+cron is already the newest version (3.0pl1-184ubuntu2).
+0 upgraded, 0 newly installed, 0 to remove and 10 not upgraded.
+Reading package lists...
+Building dependency tree...
+Reading state information...
+apache2 is already the newest version (2.4.58-1ubuntu8.21).
+mariadb-server is already the newest version (1:10.11.14-0ubuntu0.24.04.1).
+mariadb-client is already the newest version (1:10.11.14-0ubuntu0.24.04.1).
+php8.4-fpm is already the newest version (8.4.28-2+ubuntu24.04.1+deb.sury.org+1).
+php8.4-cli is already the newest version (8.4.28-2+ubuntu24.04.1+deb.sury.org+1).
+php8.4-mysql is already the newest version (8.4.28-2+ubuntu24.04.1+deb.sury.org+1).
+php8.4-sqlite3 is already the newest version (8.4.28-2+ubuntu24.04.1+deb.sury.org+1).
+php8.4-mbstring is already the newest version (8.4.28-2+ubuntu24.04.1+deb.sury.org+1).
+php8.4-intl is already the newest version (8.4.28-2+ubuntu24.04.1+deb.sury.org+1).
+php8.4-zip is already the newest version (8.4.28-2+ubuntu24.04.1+deb.sury.org+1).
+php8.4-bcmath is already the newest version (8.4.28-2+ubuntu24.04.1+deb.sury.org+1).
+php8.4-gd is already the newest version (8.4.28-2+ubuntu24.04.1+deb.sury.org+1).
+php8.4-curl is already the newest version (8.4.28-2+ubuntu24.04.1+deb.sury.org+1).
+php8.4-xml is already the newest version (8.4.28-2+ubuntu24.04.1+deb.sury.org+1).
+ufw is already the newest version (0.36.2-6).
+fail2ban is already the newest version (1.0.2-3ubuntu0.1).
+unattended-upgrades is already the newest version (2.9.1+nmu4ubuntu1).
+0 upgraded, 0 newly installed, 0 to remove and 10 not upgraded.
+Reading package lists...
+Building dependency tree...
+Reading state information...
+certbot is already the newest version (2.9.0-1ubuntu0.1).
+python3-certbot-apache is already the newest version (2.9.0-1).
+0 upgraded, 0 newly installed, 0 to remove and 10 not upgraded.
+PHP 8.4.28, mariadb 10.11.14-MariaDB, Apache/2.4.58
+
+== Người dùng lernbuch (giữ app, chạy PHP; không có sudo)
+Đã chép 2 khoá SSH của quantri
+
+== MariaDB: database lernbuch_app
+Synchronizing state of mariadb.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable mariadb
+Đã đặt mật khẩu cho người dùng database lernbuch_app
+Số bảng đang có: 125
+
+== PHP-FPM: nhóm tiến trình chạy bằng lernbuch
+[24-Dec-2026 17:49:26] NOTICE: configuration file /etc/php/8.4/fpm/php-fpm.conf test is successful
+Synchronizing state of php8.4-fpm.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable php8.4-fpm
+
+== Apache: site 35-198-247-83.sslip.io trỏ vào /home/lernbuch/lernbuch/current/public
+Syntax OK
+Synchronizing state of apache2.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable apache2
+
+== Hai tác vụ mỗi phút: lịch và hàng đợi (như trên alwaysdata)
+Synchronizing state of cron.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable cron
+
+== Tường lửa: chỉ mở SSH, 80, 443
+Status: active
+
+To                         Action      From
+--                         ------      ----
+OpenSSH                    ALLOW       Anywhere                  
+80/tcp                     ALLOW       Anywhere                  
+443/tcp                    ALLOW       Anywhere                  
+OpenSSH (v6)               ALLOW       Anywhere (v6)             
+80/tcp (v6)                ALLOW       Anywhere (v6)             
+443/tcp (v6)               ALLOW       Anywhere (v6)             
+
+
+== Tự cập nhật bảo mật, chặn dò mật khẩu SSH
+
+== Chứng chỉ HTTPS của Let's Encrypt cho 35-198-247-83.sslip.io
+Saving debug log to /var/log/letsencrypt/letsencrypt.log
+Certificate not yet due for renewal
+Deploying certificate
+Successfully deployed certificate for 35-198-247-83.sslip.io to /etc/apache2/sites-enabled/lernbuch-le-ssl.conf
+Congratulations! You have successfully enabled HTTPS on https://35-198-247-83.sslip.io
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+If you like Certbot, please consider supporting our work by:
+ * Donating to ISRG / Let's Encrypt:   https://letsencrypt.org/donate
+ * Donating to EFF:                    https://eff.org/donate-le
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+✔ Có chứng chỉ, tự gia hạn bằng certbot.timer
+
+== Kết quả
+Người dùng app: lernbuch (nhà /home/lernbuch, app ở /home/lernbuch/lernbuch)
+Database: lernbuch_app trên 127.0.0.1:3306, người dùng lernbuch_app
+Web: https://35-198-247-83.sslip.io
+Dịch vụ (apache2, php-fpm, mariadb, cron): active active active active
+✔ Dựng máy xong
+✔ Deploy vào được bằng người dùng lernbuch (8.4.28)
+Từ ngoài: https://35-198-247-83.sslip.io/ trả 200 (chưa deploy thì 403 hay 404 là đúng)
+
+Việc kế tiếp: đặt ba biến của repo (Settings → Secrets and variables → Actions → Variables):
+  SSH_HOST = 35.198.247.83
+  SITE_URL = https://35-198-247-83.sslip.io
+  ENV_GHI_DE = ba dòng: APP_URL=https://35-198-247-83.sslip.io | DB_HOST=127.0.0.1 | MAIL_MAILER=log
