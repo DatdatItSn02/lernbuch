@@ -1443,6 +1443,7 @@ dat	pest	-	tests/Feature/KhachDayDuTest.php	AI: chưa khai thì cần ngày sinh
 dat	pest	-	tests/Feature/KhachDayDuTest.php	AI: trình duyệt khác (không có cookie) không được hưởng lời đồng ý của người trước; cookie sai khuôn coi như chưa khai
 dat	pest	-	tests/Feature/KhachDayDuTest.php	AI: khách chưa đủ tuổi bị từ chối; chưa đồng ý thì bài viết không được gửi cho AI
 dat	pest	-	tests/Feature/KhachDayDuTest.php	AI: đã khai và đồng ý thì AI chấm bài viết của khách, bài được lưu, lượt AI được đếm
+dat	pest	-	tests/Feature/KhachDayDuTest.php	AI của khách qua lớp cookie của trình duyệt (yêu cầu từ app, Sanctum): cookie khach_ai đi về nguyên dạng, khai và đồng ý xong thì dùng được
 dat	pest	-	tests/Feature/KhachDayDuTest.php	AI tắt chung thì khách cũng không thấy AI
 dat	pest	-	tests/Feature/KhachDayDuTest.php	lượt theo ngày ghi "không giới hạn" thành trần của khách; người thật giữ nguyên; quyền lợi không theo ngày giữ nguyên
 dat	pest	-	tests/Feature/KhachDayDuTest.php	phần tài khoản vẫn đóng với khách đủ tính năng
