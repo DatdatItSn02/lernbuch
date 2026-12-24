@@ -78,6 +78,22 @@ lần lúc push; `may-ao-thu` cũng chạy tay được như vậy). Lên `main`
    `viec=lay-tu-alwaysdata`: sao lưu database ở đó ngay lúc ấy, nạp sang, chép cả thư mục ảnh, audio, file tải lên.
 7. Kiểm: `giam-sat` (từ ngoài), vai khách trên web (`/api/v1/toi` có `shared: true`), `sao-luu-ngoai` chạy được với máy mới.
 
+## Máy chủ cũ còn lấy được gì (xem 24/12/2026, 12:25)
+
+Xem bằng `viec=xem-alwaysdata`, chỉ lệnh đọc, bằng khoá deploy cũ:
+
+- Dòng lệnh (SSH) bị chặn: máy chủ trả "This account is currently not available". Vì vậy `lay-tu-alwaysdata` (cần chạy
+  lệnh ở máy chủ cũ) không dùng được.
+- Đường chép file (SFTP) còn vào được. Trong `shared/`: `anh-ngay` 300 file (70 MB), `anh-tu` 514 file (15 MB), `audio`
+  8.466 file (40 MB), `lernweb` 194 file (127 MB), `storage/app/private` 2 file, `storage/app/public` trống.
+- Bản sao lưu database mới nhất nằm ở đó là `20261222194727-hang-ngay.sql.gz`, chính là bản đã cất ở artifact
+  `sao-luu-20261223`. Sau bản này web có thêm hai đợt `nhap-de-thi` ngày 23/12 (chạy lại được trên máy mới).
+- Việc tải các thư mục trên về (và sao lưu database nối thẳng) đã viết xong ở nhánh `thu/xem-may-cu` (`viec=luu-tu-may-cu`,
+  `nap-file-cu`) nhưng **chưa chạy: phải có lời đồng ý của người dùng** vì là lấy dữ liệu từ máy chủ đang bị khoá.
+  alwaysdata hẹn xoá ngày 26/12/2026.
+- Không lấy được file thì dựng lại: `nap-anh` và `nap-anh-tu` với `tai_lai=co`, `audio`; riêng 194 file `lernweb` (file
+  nhập do người dùng tải lên) phải tải lên lại từ máy người dùng nếu cần nhập lại.
+
 ## Khác với alwaysdata, cần nhớ
 
 - **Thư**: máy ảo không có hộp thư của alwaysdata. `MAIL_MAILER=log` nghĩa là thư chỉ ghi vào log. Web đang tắt đăng nhập nên
