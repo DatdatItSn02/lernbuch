@@ -1345,6 +1345,8 @@ export const vi = {
         // Đợt 27i
         moDe: 'Vào đề',
         tienDo: 'Đã xong {x} trên {n} đề',
+        // 24/12: AI đã mở, người học chưa khai ngày sinh hay chưa đồng ý
+        canAiKhai: 'AI chấm phần viết tự do và phần Nói sau khi bạn khai ngày sinh và đồng ý dùng AI (hỏi một lần, ngay ở phần đó). Chưa khai thì bạn tự chấm theo bài mẫu.',
     },
     tuChamDe: {
         tieuDe: 'Tự chấm',

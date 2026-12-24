@@ -309,12 +309,14 @@ describe("Trình học: hội thoại", () => {
             luot.map((l) => l.querySelector('[lang="de"]')?.textContent),
         ).toEqual(["Hallo!", "Guten Tag.", "Wie geht’s?"]);
         expect(screen.queryByText("Good day.")).toBeNull();
-        await act(async () =>
+        // Máy đọc được dựng trong useEffect của useGiongMay: trên máy bận, test có thể bấm trước khi effect chạy và lần bấm đó
+        // không đọc gì (CI 24/12). Người thật không bấm kịp trong khoảng đó; test bấm lại cho tới khi máy đọc.
+        await waitFor(() => {
             fireEvent.click(
                 screen.getByRole("button", { name: "Nghe từ câu 2" }),
-            ),
-        );
-        await waitFor(() => expect(synth.spoken.map((u) => u.text)).toEqual(["Guten Tag."]));
+            );
+            expect(synth.spoken.map((u) => u.text)).toEqual(["Guten Tag."]);
+        });
         expect(luot[1].getAttribute("aria-current")).toBe("true");
         expect(screen.getByText("Good day.")).toBeTruthy();
         await act(async () => synth.finish());

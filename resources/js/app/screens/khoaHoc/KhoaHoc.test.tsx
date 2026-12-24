@@ -207,7 +207,8 @@ describe('Lộ trình (đợt 27: chặng đang học, giai đoạn, chương)',
         fireEvent.click(screen.getByRole('button', { name: 'Học từ A2' }));
         expect(await screen.findByRole('link', { name: 'Học tiếp' })).toBeTruthy();
         expect(goi.filter((g) => g.method === 'PUT').map((g) => g.body)).toEqual([{ level: 2 }, { level: 2 }]);
-        expect(screen.getByTestId('duong-dan').textContent).toBe('/khoa-hoc');
+        // Danh sách tải lại và đường dẫn bỏ ?cap là hai lần vẽ: trên máy bận, "Học tiếp" có thể hiện trước khi đường dẫn đổi (CI 24/12)
+        await waitFor(() => expect(screen.getByTestId('duong-dan').textContent).toBe('/khoa-hoc'));
         expect(screen.queryByRole('button', { name: 'Học từ A2' })).toBeNull();
         expect(screen.queryByRole('alert')).toBeNull();
     });

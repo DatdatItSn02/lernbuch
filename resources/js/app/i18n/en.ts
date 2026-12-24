@@ -1347,6 +1347,8 @@ export const en: TuDien = {
         // Đợt 27i
         moDe: 'Open this test',
         tienDo: '{x} of {n} tests done',
+        // 24/12: AI đã mở, người học chưa khai ngày sinh hay chưa đồng ý
+        canAiKhai: 'AI grades free writing and speaking once you have entered your date of birth and agreed to AI use (asked once, right in that part). Until then you grade them yourself with the sample answer.',
     },
     tuChamDe: {
         tieuDe: 'Grade yourself',

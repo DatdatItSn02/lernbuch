@@ -102,6 +102,20 @@ describe('Đề luyện: một đề', () => {
         await waitFor(() => expect(screen.queryByText(/chưa bật AI/)).toBeNull());
     });
 
+    it('24/12: AI đã mở nhưng chưa khai ngày sinh hay chưa đồng ý thì nói việc còn lại, không nói "chưa bật AI"', async () => {
+        for (const state of ['need_birth_date', 'need_consent']) {
+            giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau({ shared: true, ai: { state, min_age: 18 } as never }) } }), 'GET /api/v1/de-luyen/3': tuyenDe() });
+            const { unmount } = renderAppCoTaiKhoan('/de-luyen/3');
+            expect(await screen.findByText(/sau khi bạn khai ngày sinh và đồng ý dùng AI/)).toBeTruthy();
+            expect(screen.queryByText(/chưa bật AI/)).toBeNull();
+            unmount();
+        }
+        // Chưa đủ tuổi: AI không mở được, giữ câu cũ
+        giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau({ ai: { state: 'underage', min_age: 18 } as never }) } }), 'GET /api/v1/de-luyen/3': tuyenDe() });
+        renderAppCoTaiKhoan('/de-luyen/3');
+        expect(await screen.findByText(/chưa bật AI/)).toBeTruthy();
+    });
+
     it('khách xem thử: không có nút Bắt đầu', async () => {
         giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau({ guest: true }) } }), 'GET /api/v1/de-luyen/3': tuyenDe({ quota: null }) });
         renderAppCoTaiKhoan('/de-luyen/3');

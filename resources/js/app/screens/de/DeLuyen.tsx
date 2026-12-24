@@ -185,12 +185,14 @@ function ChuaLam({ de }: { de: DeChiTiet }) {
     const { toi } = useTaiKhoan();
     // Phần Nói cần AI đã sẵn sàng (đủ tuổi, đã đồng ý); biểu mẫu thì không, nên chỉ xét khi đề có phần Nói
     const thieuAi = toi != null && toi.ai?.state !== 'ready' && de.parts.some((p) => p.skill === 'speak');
+    // AI đã mở cho người này, chỉ còn khai ngày sinh hay đồng ý (hỏi ngay ở phần Viết, Nói): nói đúng việc còn lại, đừng nói "chưa bật AI"
+    const conKhai = toi?.ai?.state === 'need_birth_date' || toi?.ai?.state === 'need_consent';
     return (
         <section aria-labelledby={`${id}-p`} className={`border-t border-line ${LE} py-5`}>
             <h2 id={`${id}-p`} className="text-title font-bold">
                 {t('deLuyen.cacPhan')}
             </h2>
-            {thieuAi && <p className="mt-2 text-ink-2">{t('deLuyen.canAi')}</p>}
+            {thieuAi && <p className="mt-2 text-ink-2">{t(conKhai ? 'deLuyen.canAiKhai' : 'deLuyen.canAi')}</p>}
             <ol className="mt-3 divide-y divide-line">
                 {de.parts.map((p) => (
                     <li key={p.id} className="flex flex-wrap items-baseline justify-between gap-x-4 py-3">
