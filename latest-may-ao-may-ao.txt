@@ -1,7 +1,17 @@
-workflow: may-ao  job: may-ao  status: failure
-commit: 8bb78c448651b1d069c3127bc7cb673cc1f5a958  ref: work/may-ao  run: 51592296120
+workflow: may-ao  job: may-ao  status: success
+commit: 8bb78c448651b1d069c3127bc7cb673cc1f5a958  ref: work/may-ao  run: 51597590652
 
-✘ Secret MAY_AO_SSH_KEY không đọc được: nó đang chứa khoá riêng CÒN passphrase (phần đầu của khoá ghi kiểu mã hoá aes256-ctr, 8 dòng): workflow không nhập passphrase được. Cần toàn bộ nội dung file khoá riêng lernbuch_mayao (file không có đuôi .pub), khoá không đặt passphrase
 
 ----- cuối log -----
-✘ Secret MAY_AO_SSH_KEY không đọc được: nó đang chứa khoá riêng CÒN passphrase (phần đầu của khoá ghi kiểu mã hoá aes256-ctr, 8 dòng): workflow không nhập passphrase được. Cần toàn bộ nội dung file khoá riêng lernbuch_mayao (file không có đuôi .pub), khoá không đặt passphrase
+Khoá trong secret MAY_AO_SSH_KEY: loại ssh-ed25519, dấu vân SHA256:N8OitoEEon/2aVzHWOaYhGA+CB2FG8lNeyD40VjV+jY, tên ghi trong khoá: "quantri"
+== may-ao: kiem trên 35.198.247.83 (tên của web: 35-198-247-83.sslip.io)
+Vào được máy ảo bằng người quản trị
+Hệ điều hành: Ubuntu 24.04.5 LTS
+Nhân: 2; RAM: 1959 MB; tráo đổi: 0 MB
+Đĩa /: 1.9G dùng, 27G còn
+sudo: có
+Dịch vụ: inactive inactive inactive inactive
+Người dùng lernbuch: chưa (chưa dựng máy)
+Tên 35-198-247-83.sslip.io trỏ về: 35.198.247.83
+curl: (28) Connection timed out after 15002 milliseconds
+Cổng 80 từ ngoài: 000không nối được
