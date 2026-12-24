@@ -73,9 +73,11 @@ lần lúc push; `may-ao-thu` cũng chạy tay được như vậy). Lên `main`
    `gh workflow run ci.yml --ref main`. Lần đầu máy chủ tự sinh `APP_KEY` mới rồi gọi
    `app:don-ma-hoa-cu`: tài khoản nào có mã xác thực hai bước mã hoá bằng khoá cũ thì được gỡ hai bước (đăng nhập bằng mật
    khẩu, bật lại sau). Khoá thông báo đẩy tự sinh lại.
-6. Nạp lại những thứ không nằm trong database: `nap-anh` (ảnh mỗi ngày), `nap-anh-tu` (ảnh thẻ), `audio` (giọng dự phòng),
-   và các lần `nhap-de-thi` chạy sau bản sao lưu. Nếu alwaysdata vào lại được bằng SSH thì thay bước 3 và 6 bằng
-   `viec=lay-tu-alwaysdata`: sao lưu database ở đó ngay lúc ấy, nạp sang, chép cả thư mục ảnh, audio, file tải lên.
+6. File không nằm trong database: `viec=nap-file-cu` (`ban_file=file-cu-20261224`) chép gói file đã cứu từ máy chủ cũ sang
+   thư mục dùng chung của máy ảo (ảnh mỗi ngày, ảnh thẻ, audio, file nguồn nhập) và đếm lại từng thư mục. Không còn gói thì
+   dựng lại bằng `nap-anh`, `nap-anh-tu` (`tai_lai=co`) và `audio`. Sau đó `nhap-de-thi`: `chay-thu` → `xuat-ban` →
+   `xuat-ban` (hai đợt nhập đề ngày 23/12 có sau bản sao lưu). `viec=lay-tu-alwaysdata` chỉ dùng được nếu alwaysdata mở lại
+   dòng lệnh SSH.
 7. Kiểm: `giam-sat` (từ ngoài), vai khách trên web (`/api/v1/toi` có `shared: true`), `sao-luu-ngoai` chạy được với máy mới.
 
 ## Máy chủ cũ còn lấy được gì (xem 24/12/2026, 12:25)
@@ -88,9 +90,12 @@ Xem bằng `viec=xem-alwaysdata`, chỉ lệnh đọc, bằng khoá deploy cũ:
   8.466 file (40 MB), `lernweb` 194 file (127 MB), `storage/app/private` 2 file, `storage/app/public` trống.
 - Bản sao lưu database mới nhất nằm ở đó là `20261222194727-hang-ngay.sql.gz`, chính là bản đã cất ở artifact
   `sao-luu-20261223`. Sau bản này web có thêm hai đợt `nhap-de-thi` ngày 23/12 (chạy lại được trên máy mới).
-- Việc tải các thư mục trên về (và sao lưu database nối thẳng) đã viết xong ở nhánh `thu/xem-may-cu` (`viec=luu-tu-may-cu`,
-  `nap-file-cu`) nhưng **chưa chạy: phải có lời đồng ý của người dùng** vì là lấy dữ liệu từ máy chủ đang bị khoá.
-  alwaysdata hẹn xoá ngày 26/12/2026.
+- **Đã tải về 24/12/2026** (người dùng đồng ý lúc 12:36; `viec=luu-tu-may-cu`, run 51519335008): đủ 9.474 file của bốn thư
+  mục `anh-ngay`, `anh-tu`, `audio`, `lernweb` (253 MB), mã hoá bằng `BACKUP_PASSPHRASE`, giải mã thử đếm đủ, cất ở artifact
+  **`file-cu-20261224`** (hết hạn 22/02/2027). Không tải `.env`, `storage/app/private`, log.
+- Database cũ **không nối thẳng được** từ ngoài: máy chủ database trả "Access denied" cho người dùng `lernbuch_app`. Vì vậy
+  không có bản sao lưu nào mới hơn `sao-luu-20261223` (chụp lúc 19:47 UTC ngày 22/12, tức 02:47 ngày 23/12 giờ Việt Nam).
+  Những gì đổi trên web trong ngày 23/12 ngoài hai đợt nhập đề thì không lấy lại được. alwaysdata hẹn xoá ngày 26/12/2026.
 - Không lấy được file thì dựng lại: `nap-anh` và `nap-anh-tu` với `tai_lai=co`, `audio`. Thư mục `lernweb` là file nguồn
   của các lần nhập Đức–Anh, nội dung đã nằm trong database: phần `lo-trinh/raw_v7` workflow `nhap-lernweb` tự chép lại từ
   nhánh `work/raw-lernweb`; ba gói `lesen`, `schreiben`, `sprechen` do người dùng tự tải lên, chỉ cần tải lại khi muốn nhập lại.
