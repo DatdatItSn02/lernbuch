@@ -1,23 +1,24 @@
-workflow: may-ao  job: may-ao  status: success
-commit: f35808db0c9a82c2f7315b1096300528b1443967  ref: thu/xem-may-cu  run: 51516628198
+workflow: may-ao  job: may-ao  status: failure
+commit: fd12e177bef6b6078825488d8a814e0b59996913  ref: work/may-ao  run: 51519335008
 
 ✘ Dòng lệnh (SSH): không chạy được lệnh. Máy chủ trả lời: This account is currently not available.
 ✔ Đường chép file (SFTP): vào được
-✔ Xong: xem-alwaysdata
+✔ shared/anh-ngay: tải về đủ 300 file, 70M
+✔ shared/anh-tu: tải về đủ 514 file, 16M
+✔ shared/audio: tải về đủ 8466 file, 53M
+✔ shared/lernweb: tải về đủ 194 file, 128M
+✔ Gói file đã mã hoá: 9474 file, 253M; giải mã thử đếm đủ. Artifact: file-cu-20261224
+✘ Database cũ: không nối được. ERROR 1045 (28000): Access denied for user 'lernbuch_app'@'52.232.197.17' (using password: YES)
+✘ luu-tu-may-cu: có phần không làm được (xem các dòng ✘ ở trên)
 
 ----- cuối log -----
-== may-ao: xem-alwaysdata (ssh-lernbuch.alwaysdata.net), chỉ đọc ở máy chủ cũ
+== may-ao: luu-tu-may-cu (ssh-lernbuch.alwaysdata.net), chỉ đọc ở máy chủ cũ
 ✘ Dòng lệnh (SSH): không chạy được lệnh. Máy chủ trả lời: This account is currently not available.
 ✔ Đường chép file (SFTP): vào được
-Trong shared/: .env anh-ngay/ anh-tu/ audio/ lernweb/ storage/ 
-Trong shared/storage/app/: private/ public/ sao-luu/ 
-shared/anh-ngay: 300 file, 70M
-shared/anh-tu: 514 file, 15M
-shared/audio: 8466 file, 40M
-shared/lernweb: 194 file, 127M
-shared/storage/app/public: 0 file, 0
-shared/storage/app/private: 2 file, 21K
-shared/storage/app/sao-luu: 8 file, 39M
-shared/storage/logs: 5 file, 1.1M
-Bản sao lưu database mới nhất ở máy chủ cũ: 20261222194727-hang-ngay.sql.gz
-✔ Xong: xem-alwaysdata
+✔ shared/anh-ngay: tải về đủ 300 file, 70M
+✔ shared/anh-tu: tải về đủ 514 file, 16M
+✔ shared/audio: tải về đủ 8466 file, 53M
+✔ shared/lernweb: tải về đủ 194 file, 128M
+✔ Gói file đã mã hoá: 9474 file, 253M; giải mã thử đếm đủ. Artifact: file-cu-20261224
+✘ Database cũ: không nối được. ERROR 1045 (28000): Access denied for user 'lernbuch_app'@'52.232.197.17' (using password: YES)
+✘ luu-tu-may-cu: có phần không làm được (xem các dòng ✘ ở trên)
