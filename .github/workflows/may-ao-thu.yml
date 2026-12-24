@@ -1,0 +1,142 @@
+name: may-ao-thu
+
+# Thử script dựng máy ảo (deploy/may-ao/dung-may.sh) trên chính máy của GitHub, cùng hệ điều hành Ubuntu 24.04 với máy ảo
+# thật: dọn sạch PHP, MySQL, Apache có sẵn, dựng máy, đóng gói như job deploy, chạy remote-deploy.sh bằng người dùng lernbuch,
+# rồi gọi web qua Apache và chờ cron ghi nhịp. Không đụng máy chủ nào. Chứng chỉ HTTPS không thử ở đây (máy này không có tên).
+# Chạy khi sửa các file liên quan trên nhánh work/may-ao, hoặc bấm Run workflow. Báo cáo: nhánh ci-results, latest-may-ao-thu-thu.txt.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['work/may-ao']
+    paths:
+      - 'deploy/may-ao/**'
+      - 'deploy/remote-*.sh'
+      - '.github/workflows/may-ao-thu.yml'
+      - '.github/scripts/env-production.py'
+      - '.env.production.example'
+
+permissions:
+  contents: write   # chỉ để ghi kết quả vào nhánh ci-results
+
+concurrency:
+  group: may-ao-thu-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  thu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      TEN_MIEN: lernbuch.test
+      LOG: /tmp/may-ao-thu.log
+      APP: /home/lernbuch/lernbuch
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck (script dựng máy và script trên máy chủ)
+        run: shellcheck -S warning deploy/may-ao/*.sh 2>&1 | tee -a "$LOG"
+      - name: Dọn PHP, MySQL, Apache, nginx có sẵn của máy GitHub (máy ảo thật là máy trắng)
+        run: |
+          sudo systemctl stop mysql apache2 nginx 2>/dev/null || true
+          sudo apt-get -y -q purge 'mysql-server*' 'mysql-client*' mysql-common 'php*' apache2 'apache2-*' nginx 'nginx-*' >/dev/null 2>&1 || true
+          sudo apt-get -y -q autoremove >/dev/null 2>&1 || true
+          sudo rm -rf /var/lib/mysql /etc/mysql /etc/php /etc/apache2
+          # Bỏ kho ondrej/php có sẵn để thử cả đoạn tự thêm kho
+          sudo rm -f /etc/apt/sources.list.d/ondrej-* /etc/apt/sources.list.d/*ondrej*
+          command -v php && { echo "✘ vẫn còn php"; exit 1; } || echo "Máy đã sạch PHP"
+      - name: Dựng máy lần 1
+        run: |
+          MK=$(openssl rand -hex 16)
+          echo "::add-mask::$MK"
+          echo "DB_PASSWORD=$MK" >> "$GITHUB_ENV"
+          printf '%s' "$MK" | sudo tee /root/.lernbuch-db >/dev/null
+          sudo chmod 600 /root/.lernbuch-db
+          sudo TEN_MIEN="$TEN_MIEN" HTTPS=khong bash deploy/may-ao/dung-may.sh 2>&1 | tee -a "$LOG"
+          sudo test ! -e /root/.lernbuch-db && echo "✔ File mật khẩu đã bị xoá sau khi dùng" | tee -a "$LOG"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Đóng gói như job deploy (vendor không có gói dev, file Vite đã build)
+        run: |
+          set -eo pipefail
+          { command -v composer >/dev/null || { curl -sS https://getcomposer.org/installer | php -- --quiet && sudo mv composer.phar /usr/local/bin/composer; }
+            composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist --no-progress
+            npm ci --no-audit --no-fund && npm run build
+            NAME="$(date -u +%Y%m%d%H%M%S)-${GITHUB_SHA::7}"
+            echo "$NAME" > RELEASE
+            tar cf "/tmp/$NAME.tar" --exclude=./.git --exclude=./node_modules --exclude=./tests --exclude=./storage \
+              --exclude=./.github --exclude='./import/*.py' --exclude=./import/__pycache__ --exclude=./tools --exclude=./design \
+              --exclude=./public/hot --exclude=./.env --exclude='*.md' .
+            tar rf "/tmp/$NAME.tar" ./import/huong-dan-claude.md
+            gzip -c "/tmp/$NAME.tar" > "/tmp/$NAME.tgz" && rm "/tmp/$NAME.tar"
+            python3 .github/scripts/env-production.py > "/tmp/$NAME.env"
+            echo "NAME=$NAME" >> "$GITHUB_ENV"
+            ls -lh "/tmp/$NAME.tgz"; } 2>&1 | tail -15 | tee -a "$LOG"
+        env:
+          ENV_GHI_DE: |
+            APP_URL=http://lernbuch.test
+            DB_HOST=127.0.0.1
+            MAIL_MAILER=log
+            SESSION_SECURE_COOKIE=false
+      - name: Deploy bằng remote-deploy.sh (người dùng lernbuch, như workflow deploy làm qua SSH)
+        run: |
+          sudo install -o lernbuch -g lernbuch -m 600 "/tmp/$NAME.tgz" "/tmp/$NAME.env" "$APP/incoming/"
+          sudo install -o lernbuch -g lernbuch -m 755 deploy/remote-deploy.sh deploy/remote-rollback.sh deploy/remote-check.sh "$APP/bin/"
+          sudo -u lernbuch -H bash "$APP/bin/remote-deploy.sh" "$NAME" 2>&1 | tee -a "$LOG"
+      - name: Gọi web qua Apache
+        run: |
+          hong=0
+          kiem() { if [ "$2" = "$3" ]; then echo "✔ $1" | tee -a "$LOG"; else echo "✘ $1: mong $3, được $2" | tee -a "$LOG"; hong=1; fi; }
+          goi() { curl -sS --max-time 30 -H "Host: $TEN_MIEN" "$@"; }
+          ma() { curl -sS -o /dev/null -w '%{http_code}' --max-time 30 -H "Host: $TEN_MIEN" "$@" || true; }
+          kiem "/up trả 200" "$(ma http://127.0.0.1/up)" 200
+          kiem "Trang chủ báo bản $NAME" "$(goi http://127.0.0.1/ | grep -c "Bản $NAME" || true)" 1
+          kiem "Khách xem thử đủ tính năng (toi có shared)" "$(goi -H 'Accept: application/json' http://127.0.0.1/api/v1/toi | grep -c '"shared":true' || true)" 1
+          kiem "Khách ghi được vào database qua web (tạo bộ thẻ)" "$(ma -X POST -H 'Accept: application/json' -H 'Content-Type: application/json' -d '{"name":"Thu may ao"}' http://127.0.0.1/api/v1/bo-cua-toi)" 201
+          f=$(sudo ls "$APP/current/public/build/assets" | grep '\.js$' | head -1)
+          kiem "File build trả 200" "$(ma "http://127.0.0.1/build/assets/$f")" 200
+          kiem "File build được giữ lâu ở trình duyệt" "$(goi -I "http://127.0.0.1/build/assets/$f" | grep -ci 'cache-control: public, max-age=31536000, immutable' || true)" 1
+          echo ok | sudo -u lernbuch tee "$APP/shared/anh-ngay/thu.txt" >/dev/null
+          kiem "Thư mục dùng chung nối qua symlink đọc được (/anh-ngay)" "$(ma http://127.0.0.1/anh-ngay/thu.txt)" 200
+          sudo -u lernbuch rm -f "$APP/shared/anh-ngay/thu.txt"
+          kiem "/.env không lộ ra web" "$(ma http://127.0.0.1/.env)" 404
+          kiem "Đường lạ trả 404 của app" "$(ma http://127.0.0.1/khong-co-trang-nay)" 404
+          kiem "PHP chạy bằng người dùng lernbuch" "$(ps -eo user:20,comm | awk '$2 ~ /^php-fpm/ && $1 == "lernbuch"' | head -1 | wc -l)" 1
+          kiem "lernbuch không có sudo" "$(sudo -u lernbuch sudo -n true >/dev/null 2>&1 && echo co || echo khong)" khong
+          kiem ".env chỉ lernbuch đọc được" "$(sudo stat -c '%U %a' "$APP/shared/.env")" "lernbuch 600"
+          kiem "Database có đủ bảng" "$([ "$(sudo mariadb -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = 'lernbuch_app'")" -gt 100 ] && echo du || echo thieu)" du
+          kiem "Sao lưu database chạy được (mariadb-dump)" "$(sudo -u lernbuch -H php "$APP/current/artisan" app:sao-luu --ten=thu -n >/dev/null 2>&1 && echo dat || echo hong)" dat
+          [ "$hong" = 0 ] || { sudo tail -30 /var/log/apache2/lernbuch-error.log | tee -a "$LOG"; sudo -u lernbuch bash -c "tail -40 $APP/shared/storage/logs/*.log" 2>/dev/null | tee -a "$LOG"; exit 1; }
+      - name: Lịch và hàng đợi chạy bằng cron (chờ ba phút rồi đếm nhịp)
+        run: |
+          sleep 200
+          if sudo -u lernbuch -H php "$APP/current/artisan" app:kiem-nhip --phut=3 --toi-thieu=2 -n 2>&1 | tee -a "$LOG"; then
+            echo "✔ Cron ghi nhịp đều" | tee -a "$LOG"
+          else
+            echo "✘ Cron chưa ghi đủ nhịp" | tee -a "$LOG"; grep CRON /var/log/syslog | tail -8 | tee -a "$LOG" || true; exit 1
+          fi
+      - name: Dựng máy lần 2 (chạy lại không hỏng, giữ mật khẩu database, web vẫn chạy)
+        run: |
+          sudo TEN_MIEN="$TEN_MIEN" HTTPS=khong bash deploy/may-ao/dung-may.sh 2>&1 | tail -25 | tee -a "$LOG"
+          up=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 -H "Host: $TEN_MIEN" http://127.0.0.1/up || true)
+          [ "$up" = 200 ] && echo "✔ Sau lần dựng thứ hai /up vẫn trả 200" | tee -a "$LOG" || { echo "✘ Sau lần dựng thứ hai /up trả $up" | tee -a "$LOG"; exit 1; }
+      - name: Nạp lại database từ một bản sao lưu (như khi chuyển máy chủ), web vẫn chạy
+        run: |
+          set -o pipefail
+          ban=$(sudo -u lernbuch bash -c "ls -1t $APP/shared/storage/app/sao-luu/*.sql.gz | head -1")
+          sudo cp "$ban" /tmp/ban.sql.gz && sudo chmod 644 /tmp/ban.sql.gz
+          sudo bash deploy/may-ao/nap-database.sh /tmp/ban.sql.gz 2>&1 | tee /tmp/nap1.log | tee -a "$LOG" && { echo "✘ Database đang có bảng mà vẫn nạp đè khi chưa cho phép" | tee -a "$LOG"; exit 1; } || true
+          grep -q 'đang có' /tmp/nap1.log || { echo "✘ Thiếu lời báo database đang có bảng" | tee -a "$LOG"; exit 1; }
+          echo "✔ Không nạp đè khi database đang có bảng và chưa cho phép" | tee -a "$LOG"
+          sudo GHI_DE=co bash deploy/may-ao/nap-database.sh /tmp/ban.sql.gz 2>&1 | tee -a "$LOG"
+          up=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 -H "Host: $TEN_MIEN" http://127.0.0.1/up || true)
+          [ "$up" = 200 ] && echo "✔ Sau khi nạp lại database /up vẫn trả 200" | tee -a "$LOG" || { echo "✘ Sau khi nạp lại database /up trả $up" | tee -a "$LOG"; exit 1; }
+          printf 'khong phai gzip' > /tmp/hong.sql.gz
+          sudo GHI_DE=co bash deploy/may-ao/nap-database.sh /tmp/hong.sql.gz 2>&1 | tee -a "$LOG" && { echo "✘ File hỏng mà vẫn nạp" | tee -a "$LOG"; exit 1; } || echo "✔ File hỏng thì dừng, database giữ nguyên" | tee -a "$LOG"
+          so=$(sudo mariadb -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = 'lernbuch_app'")
+          [ "$so" -gt 100 ] && echo "✔ Database còn đủ bảng sau lần nạp hỏng ($so)" | tee -a "$LOG" || { echo "✘ Database mất bảng sau lần nạp hỏng ($so)" | tee -a "$LOG"; exit 1; }
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/report.sh thu "${{ job.status }}" "$LOG"

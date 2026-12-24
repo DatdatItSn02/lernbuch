@@ -104,6 +104,45 @@ class DienTapTest(unittest.TestCase):
         self.assertEqual(r.stdout, '')
         self.assertIn('STAGING_DB_PASSWORD', r.stderr)
 
+    # ENV_GHI_DE: web chạy trên máy chủ khác alwaysdata (docs/huong-dan-may-ao.md)
+    def test_ghi_de_thay_dong_co_san_va_them_dong_chua_co(self):
+        mau = '# chú thích APP_URL=cu\nAPP_URL=https://cu.example\nDB_HOST=mysql-cu\nDB_PASSWORD=__DB_PASSWORD__\n'
+        ra = env_production.render(mau, {'DB_PASSWORD': 'abc', 'ENV_GHI_DE': 'APP_URL=https://1-2-3-4.sslip.io\r\n\n# ghi chú\nDB_HOST=127.0.0.1\nMAIL_MAILER=log\n'})
+        self.assertEqual(ra, "# chú thích APP_URL=cu\nAPP_URL='https://1-2-3-4.sslip.io'\nDB_HOST='127.0.0.1'\nDB_PASSWORD=abc\nMAIL_MAILER='log'\n")
+
+    def test_khong_co_ghi_de_thi_giu_nguyen_mau(self):
+        mau = 'APP_URL=https://cu.example\n'
+        self.assertEqual(env_production.render(mau, {}), mau)
+        self.assertEqual(env_production.render(mau, {'ENV_GHI_DE': '  \n# chỉ có ghi chú\n'}), mau)
+
+    def test_ghi_de_gia_tri_rong_va_ky_tu_dac_biet(self):
+        ra = env_production.render('MAIL_HOST=smtp-cu\nAPP_NAME=Lernbuch\n', {'ENV_GHI_DE': "MAIL_HOST=\nAPP_NAME=Lern buch's #1"})
+        self.assertEqual(ra, 'MAIL_HOST=\nAPP_NAME="Lern buch\'s #1"\n')
+
+    def test_ghi_de_sai_khuon_thi_bao_loi_kem_so_dong(self):
+        for sai in ('app_url=x', 'APP_URL', '=x', 'APP URL=x'):
+            with self.assertRaises(ValueError) as loi:
+                env_production.render('APP_URL=cu\n', {'ENV_GHI_DE': 'DB_HOST=127.0.0.1\n' + sai})
+            self.assertIn('dòng 2', str(loi.exception))
+
+    def test_ghi_de_khong_nhan_khoa_cua_bi_mat(self):
+        for khoa in ('DB_PASSWORD', 'APP_KEY', 'GEMINI_API_KEY', 'SEPAY_API_TOKEN', 'MAIL_PASSWORD'):
+            with self.assertRaises(ValueError) as loi:
+                env_production.render('X=1\n', {'ENV_GHI_DE': khoa + '=lo'})
+            self.assertIn('bí mật', str(loi.exception))
+
+    def test_mau_that_ghi_de_cho_may_ao(self):
+        mau = (HERE.parents[1] / '.env.production.example').read_text(encoding='utf-8')
+        ra = env_production.render(mau, {'DB_PASSWORD': 'abc123', 'ENV_GHI_DE': 'APP_URL=https://34-1-2-3.sslip.io\nDB_HOST=127.0.0.1\nMAIL_MAILER=log'})
+        self.assertIn("APP_URL='https://34-1-2-3.sslip.io'\n", ra)
+        self.assertIn("DB_HOST='127.0.0.1'\n", ra)
+        self.assertIn("MAIL_MAILER='log'\n", ra)
+        self.assertNotIn('APP_URL=https://lernbuch.alwaysdata.net', ra)
+        self.assertNotIn('DB_HOST=mysql-lernbuch.alwaysdata.net', ra)
+        self.assertNotIn('MAIL_MAILER=smtp', ra)
+        self.assertEqual(ra.count('\nAPP_URL='), 1)
+        self.assertIn('DB_PASSWORD=abc123\n', ra)
+
 
 if __name__ == '__main__':
     unittest.main()
