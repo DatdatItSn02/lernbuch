@@ -1281,6 +1281,8 @@ dat	pest	-	tests/Feature/DonHetHanLenhTest.php	chỉ đơn pending quá hạn th
 dat	pest	-	tests/Feature/DonHetHanLenhTest.php	lệnh có trong lịch
 dat	pest	-	tests/Feature/DonKhachTest.php	--thu chỉ đếm, không xoá; chạy thật thì xoá dữ liệu học của khách, giữ dòng users; người học khác còn nguyên
 dat	pest	-	tests/Feature/DonKhachTest.php	không có tài khoản khách thì từ chối, không xoá gì
+dat	pest	-	tests/Feature/DonKhachTest.php	bảng nào có cột người học cũng được lệnh dọn xử lý: trong BANG_XOA, BANG_GIU hay BANG_RIENG của lệnh
+dat	pest	-	tests/Feature/DonKhachTest.php	khách đủ tính năng: dọn cả bộ thẻ, thẻ tự viết, bài nghe riêng, lượt làm đề; sau khi dọn chỉ còn dòng ở bảng giữ; của người học khác còn nguyên
 dat	pest	-	tests/Feature/DonThuTest.php	tiếng Việt: tiêu đề có số tiền và mã, giờ theo múi giờ người nhận, hạn, email, hình thức, tổng, nút tới biên nhận
 dat	pest	-	tests/Feature/DonThuTest.php	múi giờ khác thì ngày theo múi giờ người nhận
 dat	pest	-	tests/Feature/DonThuTest.php	tiếng Anh và gói trọn đời
