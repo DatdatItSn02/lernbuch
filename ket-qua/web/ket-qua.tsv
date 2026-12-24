@@ -530,7 +530,7 @@ dat	vitest	-	resources/js/app/screens/HomNayL.test.tsx	Hôm nay L: khối Học 
 dat	vitest	-	resources/js/app/screens/HomNayL.test.tsx	Hôm nay L: khối Học bài mới › chưa chọn trình độ: lời mời chọn, tới Lộ trình
 dat	vitest	-	resources/js/app/screens/HomNayL.test.tsx	Hôm nay L: khối Học bài mới › học hết hay cấp đang khoá, và chưa có khoá học: không có khối bài mới, nút Ôn thành nút chính
 dat	vitest	-	resources/js/app/screens/HomNayL.test.tsx	Hôm nay L: ảnh, lời chào, tiến độ › ảnh ba cỡ phủ hết bề ngang, tên ảnh và link tới các từ; chào bằng tiếng Đức kèm tên
-dat	vitest	-	resources/js/app/screens/HomNayL.test.tsx	Hôm nay L: ảnh, lời chào, tiến độ › tên quá dài và khách xem thử: chào không kèm tên
+dat	vitest	-	resources/js/app/screens/HomNayL.test.tsx	Hôm nay L: ảnh, lời chào, tiến độ › tên quá dài và khách xem thử (chỉ xem hay đủ tính năng): chào không kèm tên
 dat	vitest	-	resources/js/app/screens/HomNayL.test.tsx	Hôm nay L: ảnh, lời chào, tiến độ › chưa có ảnh hoặc ảnh lỗi: hai khối việc vẫn có, không có vùng ảnh, không báo lỗi
 dat	vitest	-	resources/js/app/screens/HomNayL.test.tsx	Hôm nay L: ảnh, lời chào, tiến độ › đang tải thì có khung xương; lỗi thì báo và Thử lại tải được
 dat	vitest	-	resources/js/app/screens/HomNayL.test.tsx	Hôm nay L: ảnh, lời chào, tiến độ › kéo xuống là Tiến độ (h2, 14 ngày, đường lên đỉnh, đến hạn); chuỗi ngày không còn ở đây; không lặp lối vào khoá học
@@ -1352,6 +1352,7 @@ dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: phần
 dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: phần tài khoản › lỗi: máy chủ từ chối mục tiêu thì báo lỗi của máy chủ thay cho Đã lưu
 dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: phần tài khoản › tên để trống thì báo ngay, không gửi; máy chủ từ chối thì hiện lỗi của máy chủ
 dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: phần tài khoản › xem thử (tài khoản khách chung): không có hồ sơ, máy đang đăng nhập, đăng xuất, nhắc học; mục tiêu vẫn chọn được
+dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: phần tài khoản › khách đủ tính năng (shared): vẫn là tài khoản chung nên không có hồ sơ, đăng xuất, nhắc học; có lời dặn dữ liệu dùng chung
 dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: phần tài khoản › tài khoản thường: có hồ sơ ở nhóm Gói và tài khoản, nút đăng xuất ở cuối danh sách nhóm
 dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: phần tài khoản › danh sách máy đang đăng nhập: ghi rõ máy này; đăng xuất máy khác cần đúng mật khẩu
 dat	vitest	-	resources/js/app/screens/caiDat/CaiDat.test.tsx	Cài đặt: phần tài khoản › có nút đăng xuất gửi về trang đăng xuất của máy chủ
@@ -1389,6 +1390,7 @@ dat	vitest	-	resources/js/app/screens/de/DanhSachDe.test.tsx	Đề luyện: danh
 dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › chưa làm: các phần, điểm tối đa, nút Bắt đầu; 403 hiện câu của máy chủ
 dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › đợt 20: đề có phần Nói mà AI chưa bật thì báo phần Viết, Nói tự chấm; AI sẵn sàng thì không báo
 dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › khách xem thử: không có nút Bắt đầu
+dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › khách đủ tính năng (shared, 24/12): có nút Bắt đầu như tài khoản thật
 dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › đợt 21: bấm Bắt đầu thì vào thẳng phần đầu tiên chưa làm
 dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › đang làm: đồng hồ, nút Làm tiếp, link phần có đủ tham số, phần đã nộp không có link; còn 5 phút; nộp hỏi lại; kết quả
 dat	vitest	-	resources/js/app/screens/de/DeLuyen.test.tsx	Đề luyện: một đề › đợt 21: mọi phần đã nộp thì nút chính là Nộp đề, không còn nút Làm tiếp
@@ -1436,6 +1438,7 @@ dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Liên hệ › danh s
 dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Liên hệ › lỗi 422 hiện ngay dưới ô; ô trống thì báo, không gửi
 dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Liên hệ › quá 2.000 ký tự: báo và tắt nút gửi
 dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Liên hệ › khách xem thử: câu mời đăng nhập thay cho form
+dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Liên hệ › khách đủ tính năng (shared): vẫn không gửi yêu cầu hỗ trợ, câu báo không mời đăng nhập
 dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Một yêu cầu › luồng tin: tin của nhân viên ghi Lernbuch, giữ xuống dòng; gửi thêm tin
 dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Một yêu cầu › yêu cầu đã đóng: không có ô gửi thêm
 dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Một yêu cầu › yêu cầu không có (404) hoặc mã sai: Không tìm thấy, có đường về Liên hệ
@@ -1726,7 +1729,7 @@ dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình họ
 dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: khung › phần chỉ có intro: bước mở đầu; phần rỗng: thẳng màn Xong bài
 dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: từ vựng › lật thẻ, Chưa nhớ đưa về cuối, Nhớ rồi tăng đếm, hết thẻ, xem lại; mạo từ có màu; bảng trong details
 dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: từ vựng › khối từ vựng không có bảng: hiện markdown như bước thường
-dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: hội thoại › đợt 18b: các câu đúng thứ tự, bấm câu 2 thì đọc từ câu 2, dịch mở dưới câu đang đọc, chép chính tả
+hong	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: hội thoại › đợt 18b: các câu đúng thứ tự, bấm câu 2 thì đọc từ câu 2, dịch mở dưới câu đang đọc, chép chính tả
 dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: ngữ pháp › ba trang: Trang kế, lùi trang, trang cuối mới có Tiếp
 dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: ngữ pháp › đợt 27e: mở thẳng một trang bằng ?t=; số trang sai thì về trang đầu
 dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: bài tập › chưa làm: link Làm bài làm ngay trong trình học (lam=1), bộ 73 câu có link câu 61–73, Bỏ qua sang bước kế không PUT
@@ -2182,3 +2185,6 @@ dat	playwright	may-tinh	tests/e2e/viet-lernweb.spec.ts	đề viết nhập: danh
 dat	playwright	dien-thoai	tests/e2e/viet-lernweb.spec.ts	đề viết nhập: danh sách, biểu mẫu chấm ngay, viết lại câu tự kiểm
 dat	playwright	may-tinh	tests/e2e/xep-trinh-do.spec.ts	từ màn chọn trình độ làm bài kiểm tra, được gợi ý A1, bắt đầu ở A1 thì lưu trình độ và về bản đồ
 dat	playwright	dien-thoai	tests/e2e/xep-trinh-do.spec.ts	từ màn chọn trình độ làm bài kiểm tra, được gợi ý A1, bắt đầu ở A1 thì lưu trình độ và về bản đồ
+dat	playwright	khach	tests/e2e/khach.spec.ts	GET toi của khách: shared, không có guest, có chuỗi ngày, gói bậc 2 trở lên
+dat	playwright	khach	tests/e2e/khach.spec.ts	khách vào đề thi thử A1: có nút Bắt đầu, vào phần đầu có đồng hồ, nộp biểu mẫu được ghi vào đề
+dat	playwright	khach	tests/e2e/khach.spec.ts	khách ở Cài đặt: lời dặn dữ liệu dùng chung, không có đăng xuất, không có nhắc học
