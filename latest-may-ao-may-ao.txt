@@ -1,22 +1,25 @@
 workflow: may-ao  job: may-ao  status: success
-commit: f1a0bdefc1cc4d831eff046f3dba662ac60e5290  ref: work/may-ao  run: 51621885618
+commit: f1a0bdefc1cc4d831eff046f3dba662ac60e5290  ref: work/may-ao  run: 51622125195
 
-✔ Đã nạp: database lernbuch_app có 125 bảng, 50 migration đã chạy
+✔ shared/anh-ngay: gói có 300 file, máy ảo có 300 file
+✔ shared/anh-tu: gói có 514 file, máy ảo có 514 file
+✔ shared/audio: gói có 8466 file, máy ảo có 8466 file
+✔ shared/lernweb: gói có 194 file, máy ảo có 194 file
 
 ----- cuối log -----
 Khoá trong secret MAY_AO_SSH_KEY: loại ssh-ed25519, dấu vân SHA256:N8OitoEEon/2aVzHWOaYhGA+CB2FG8lNeyD40VjV+jY, tên ghi trong khoá: "quantri"
-== may-ao: nap-database trên 35.198.247.83 (tên của web: 35-198-247-83.sslip.io)
+== may-ao: nap-file-cu trên 35.198.247.83 (tên của web: 35-198-247-83.sslip.io)
 Vào được máy ảo bằng người quản trị
 Hệ điều hành: Ubuntu 24.04.5 LTS
 Nhân: 2; RAM: 1959 MB; tráo đổi: 2047 MB
-Đĩa /: 4.8G dùng, 24G còn
+Đĩa /: 5.0G dùng, 24G còn
 sudo: có
 Dịch vụ: active active active active
 Người dùng lernbuch: có
 Tên 35-198-247-83.sslip.io trỏ về: 35.198.247.83
 Cổng 80 từ ngoài: 403
-Bản sao-luu-20261223: 6.3M sau khi giải mã
-== Nạp lernbuch-ban.sql.gz (6.3M) vào database tạm
-Bản sao lưu có 125 bảng, 50 migration đã chạy
-== Đổi sang database lernbuch_app
-✔ Đã nạp: database lernbuch_app có 125 bảng, 50 migration đã chạy
+Gói file-cu-20261224: 9474 file, 253M
+✔ shared/anh-ngay: gói có 300 file, máy ảo có 300 file
+✔ shared/anh-tu: gói có 514 file, máy ảo có 514 file
+✔ shared/audio: gói có 8466 file, máy ảo có 8466 file
+✔ shared/lernweb: gói có 194 file, máy ảo có 194 file
