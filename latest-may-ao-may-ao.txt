@@ -1,9 +1,10 @@
 workflow: may-ao  job: may-ao  status: failure
-commit: 6c6084e21a80f13bcbd537b4952654b2fc7ad236  ref: work/may-ao  run: 51578440426
+commit: 2e1de4f34a3d84292ced7f913c9f9537f550cb60  ref: work/may-ao  run: 51579125173
 
-✘ Không SSH được vào quantri@35.198.247.83: kiểm khoá công khai đã dán vào máy ảo với tên người dùng quantri chưa, và cổng 22 đã mở chưa
+✘ Máy ảo nhận kết nối nhưng không nhận khoá cho người dùng quantri: ở trang chi tiết máy ảo, mục SSH Keys phải có một dòng tên người dùng quantri với đúng khoá công khai của secret này (dấu vân ở dòng trên)
 
 ----- cuối log -----
+Khoá trong secret MAY_AO_SSH_KEY: loại ssh-ed25519, dấu vân SHA256:4CDbDpOL6k8TLX37qrwTfnrNhqG5g2rmr+y9mYKBicU, tên ghi trong khoá: "lernbuch-deploy"
 == may-ao: kiem trên 35.198.247.83 (tên của web: 35-198-247-83.sslip.io)
-quantri@35.198.247.83: Permission denied (publickey).
-✘ Không SSH được vào quantri@35.198.247.83: kiểm khoá công khai đã dán vào máy ảo với tên người dùng quantri chưa, và cổng 22 đã mở chưa
+Máy ảo trả lời: quantri@35.198.247.83: Permission denied (publickey).
+✘ Máy ảo nhận kết nối nhưng không nhận khoá cho người dùng quantri: ở trang chi tiết máy ảo, mục SSH Keys phải có một dòng tên người dùng quantri với đúng khoá công khai của secret này (dấu vân ở dòng trên)
