@@ -1,0 +1,17 @@
+workflow: may-ao  job: may-ao  status: success
+commit: ffe8f52d99f2c4623dd0f2a4238ea531fbc04dda  ref: work/may-ao  run: 51598622714
+
+
+----- cuối log -----
+Khoá trong secret MAY_AO_SSH_KEY: loại ssh-ed25519, dấu vân SHA256:N8OitoEEon/2aVzHWOaYhGA+CB2FG8lNeyD40VjV+jY, tên ghi trong khoá: "quantri"
+== may-ao: kiem trên 35.198.247.83 (tên của web: 35-198-247-83.sslip.io)
+Vào được máy ảo bằng người quản trị
+Hệ điều hành: Ubuntu 24.04.5 LTS
+Nhân: 2; RAM: 1959 MB; tráo đổi: 2047 MB
+Đĩa /: 4.7G dùng, 24G còn
+sudo: có
+Dịch vụ: active active active active
+Người dùng lernbuch: có
+Tên 35-198-247-83.sslip.io trỏ về: 35.198.247.83
+curl: (28) Connection timed out after 15002 milliseconds
+Cổng 80 từ ngoài: 000không nối được
