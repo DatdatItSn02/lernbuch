@@ -1,5 +1,5 @@
 workflow: may-ao  job: may-ao  status: success
-commit: ffe8f52d99f2c4623dd0f2a4238ea531fbc04dda  ref: work/may-ao  run: 51598622714
+commit: f1a0bdefc1cc4d831eff046f3dba662ac60e5290  ref: work/may-ao  run: 51621342898
 
 
 ----- cuối log -----
@@ -13,5 +13,4 @@ sudo: có
 Dịch vụ: active active active active
 Người dùng lernbuch: có
 Tên 35-198-247-83.sslip.io trỏ về: 35.198.247.83
-curl: (28) Connection timed out after 15002 milliseconds
-Cổng 80 từ ngoài: 000không nối được
+Cổng 80 từ ngoài: 200
