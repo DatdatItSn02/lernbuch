@@ -7,16 +7,24 @@ name: may-ao
 #                      BACKUP_PASSPHRASE rồi nạp vào database của máy ảo (deploy/may-ao/nap-database.sh).
 #   lay-tu-alwaysdata  khi alwaysdata còn vào được bằng SSH: sao lưu database ở đó ngay lúc này, nạp vào máy ảo, và chép
 #                      các thư mục file dùng chung (ảnh, audio, file tải lên) sang máy ảo.
+#   xem-alwaysdata     chỉ xem máy chủ cũ: SSH còn vào được không, bản sao lưu database mới nhất ở đó có từ lúc nào,
+#                      mỗi thư mục file dùng chung có bao nhiêu file. Chỉ lệnh đọc, không ghi gì lên máy chủ cũ, không cần máy ảo.
 # Vào máy ảo bằng người quản trị (biến MAY_AO_QUAN_TRI, mặc định quantri) với khoá ở secret MAY_AO_SSH_KEY; script dựng máy
 # chép khoá đó cho người dùng lernbuch (không có sudo) để deploy. Không in mật khẩu, không in dòng dữ liệu nào.
 # Báo cáo ghi vào nhánh ci-results (latest-may-ao-may-ao.txt).
 on:
+  # GitHub chỉ cho chạy tay một workflow nó đã biết: hoặc file có ở nhánh mặc định, hoặc workflow đã chạy ít nhất một lần.
+  # Lần push này (job bỏ qua, không làm gì) để GitHub ghi nhận workflow khi nó mới chỉ có ở nhánh work/may-ao; sau đó:
+  #   gh workflow run may-ao.yml --ref work/may-ao -f viec=kiem -f may_chu=<IP>
+  push:
+    branches: ['work/may-ao']
+    paths: ['.github/workflows/may-ao.yml']
   workflow_dispatch:
     inputs:
       viec:
-        description: 'kiem: chỉ xem; dung-may: dựng máy chủ; nap-database: nạp bản sao lưu ngoài; lay-tu-alwaysdata: kéo dữ liệu từ máy chủ cũ'
+        description: 'kiem: chỉ xem; dung-may: dựng máy chủ; nap-database: nạp bản sao lưu ngoài; lay-tu-alwaysdata: kéo dữ liệu từ máy chủ cũ; xem-alwaysdata: chỉ xem máy chủ cũ'
         type: choice
-        options: [kiem, dung-may, nap-database, lay-tu-alwaysdata]
+        options: [kiem, dung-may, nap-database, lay-tu-alwaysdata, xem-alwaysdata]
         default: kiem
       may_chu:
         description: 'Địa chỉ IP hay tên của máy ảo (bỏ trống: lấy biến SSH_HOST của repo)'
@@ -51,6 +59,7 @@ concurrency:
 
 jobs:
   may-ao:
+    if: github.event_name == 'workflow_dispatch' && inputs.viec != 'xem-alwaysdata'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
@@ -196,6 +205,57 @@ jobs:
       - name: Dọn
         if: always()
         run: rm -rf /tmp/sl ~/.ssh/id_ed25519 ~/.ssh/id_cu
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/report.sh may-ao "${{ job.status }}" "$LOG"
+
+  xem-alwaysdata:
+    name: xem máy chủ cũ (chỉ đọc)
+    if: github.event_name == 'workflow_dispatch' && inputs.viec == 'xem-alwaysdata'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MAY_CU: ssh-lernbuch.alwaysdata.net
+      LOG: /tmp/may-ao.log
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vào thử bằng SSH rồi xem (chỉ lệnh đọc, không ghi gì lên máy chủ cũ)
+        env:
+          KHOA_CU: ${{ secrets.ALWAYSDATA_SSH_KEY }}
+        run: |
+          set -o pipefail
+          echo "== may-ao: xem-alwaysdata ($MAY_CU), chỉ đọc" | tee -a "$LOG"
+          [ -n "$KHOA_CU" ] || { echo "✘ Không còn secret ALWAYSDATA_SSH_KEY (khoá của máy chủ cũ)" | tee -a "$LOG"; exit 1; }
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$KHOA_CU" > ~/.ssh/id_cu && chmod 600 ~/.ssh/id_cu
+          if ! ssh-keyscan -T 15 -H "$MAY_CU" >> ~/.ssh/known_hosts 2>/dev/null || ! [ -s ~/.ssh/known_hosts ]; then
+            echo "✘ Cổng SSH của máy chủ cũ không trả lời" | tee -a "$LOG"; exit 1
+          fi
+          cu() { ssh -i ~/.ssh/id_cu -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 "lernbuch@$MAY_CU" "$@"; }
+          ra=$(cu 'echo VAO_DUOC' 2>&1 | head -8 | cut -c1-200 || true)
+          if ! grep -q '^VAO_DUOC$' <<<"$ra"; then
+            echo "✘ Không chạy được lệnh trên máy chủ cũ. Máy chủ trả lời:" | tee -a "$LOG"
+            sed 's/^/   /' <<<"${ra:-(không có chữ nào)}" | tee -a "$LOG"
+            exit 1
+          fi
+          echo "✔ Vào được máy chủ cũ bằng SSH và chạy được lệnh" | tee -a "$LOG"
+          cu '
+            cd ~/lernbuch 2>/dev/null || { echo "Không có thư mục ~/lernbuch"; exit 0; }
+            echo "Bản đang chạy: $(basename "$(readlink -f current 2>/dev/null)")"
+            echo "Ba bản sao lưu database mới nhất trên máy chủ (cỡ, giờ UTC, tên):"
+            TZ=UTC ls -lt --time-style=+%Y-%m-%dT%H:%MZ shared/storage/app/sao-luu/*.sql.gz 2>/dev/null | head -3 \
+              | awk "{n=split(\$7,a,\"/\"); printf \"   %d KB  %s  %s\n\", \$5/1024, \$6, a[n]}"
+            for d in anh-ngay anh-tu audio storage/app/public lernweb; do
+              [ -d "shared/$d" ] || { echo "shared/$d: không có"; continue; }
+              echo "shared/$d: $(timeout 60 find "shared/$d" -type f 2>/dev/null | wc -l) file, $(timeout 60 du -sh "shared/$d" 2>/dev/null | cut -f1)"
+            done
+            echo "Cả thư mục nhà: $(timeout 90 du -sh ~ 2>/dev/null | cut -f1)"
+          ' 2>&1 | cut -c1-200 | tee -a "$LOG"
+      - name: Dọn
+        if: always()
+        run: rm -f ~/.ssh/id_cu
       - name: Ghi kết quả vào nhánh ci-results
         if: always()
         env:

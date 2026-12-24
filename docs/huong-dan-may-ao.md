@@ -14,9 +14,14 @@ sang máy chủ tự thuê. Cách làm dưới đây dùng lại được cho m�
 - Hai tác vụ mỗi phút (lịch, hàng đợi) nằm ở `/etc/cron.d/lernbuch`, cùng lệnh với alwaysdata.
 - Tường lửa chỉ mở SSH, 80, 443; chỉ vào SSH bằng khoá; tự cài bản vá bảo mật; chứng chỉ HTTPS của Let's Encrypt tự gia hạn.
 - Database chỉ nghe trên chính máy đó (`127.0.0.1`).
+- PHP có file `/etc/php/8.4/fpm/conf.d/60-lernbuch.ini` với `opcache.revalidate_path = 1` và `realpath_cache_ttl = 1`, đúng
+  hai dòng đã phải thêm ở ô php.ini trên alwaysdata: deploy đổi symlink `current` sang bản mới, thiếu hai dòng này PHP chạy
+  tiếp code của bản cũ và workflow deploy tự quay lại sau 240 giây.
 
-`may-ao-thu` (workflow) thử toàn bộ việc này trên máy của GitHub mỗi khi sửa script: dựng máy trắng, deploy, gọi web, chờ
-cron ghi nhịp, dựng lại lần hai, nạp lại database.
+`may-ao-thu` (workflow) thử toàn bộ việc này trên máy của GitHub mỗi khi sửa script: dựng máy trắng, deploy, gọi web, deploy
+lần hai rồi quay lại bản trước (web phải sang đúng bản trong vài giây), chờ cron ghi nhịp, dựng lại lần hai, nạp lại
+database. Riêng việc xin chứng chỉ HTTPS không thử được ở đó (máy của GitHub không có tên trên mạng): lần đầu nó chạy là
+trên máy ảo thật.
 
 ## Việc của người dùng (một lần)
 
@@ -36,10 +41,21 @@ cron ghi nhịp, dựng lại lần hai, nạp lại database.
 
 ## Việc Claude làm (theo thứ tự)
 
-Mọi việc trên máy ảo đi qua workflow `may-ao` (Actions → may-ao → Run workflow), Claude không cầm khoá hay mật khẩu.
+Mọi việc trên máy ảo đi qua workflow `may-ao`, Claude không cầm khoá hay mật khẩu. Khi workflow mới chỉ có ở nhánh
+`work/may-ao` (chưa lên `main`) thì nút Run workflow chưa hiện, chạy bằng lệnh:
+`gh workflow run may-ao.yml --ref work/may-ao -f viec=kiem -f may_chu=<IP>` (GitHub nhận lệnh này vì workflow đã chạy một
+lần lúc push; `may-ao-thu` cũng chạy tay được như vậy). Lên `main` rồi thì bấm ở Actions → may-ao → Run workflow.
 
+0. `viec=xem-alwaysdata` (không cần máy ảo): xem máy chủ cũ còn vào được bằng SSH không, bản sao lưu database mới nhất ở đó
+   có từ lúc nào, mỗi thư mục dùng chung có bao nhiêu file. Chỉ lệnh đọc, không ghi gì lên máy chủ cũ.
 1. `viec=kiem`, `may_chu=<IP>`: xem vào được máy chưa, có sudo chưa. Không đổi gì.
 2. `viec=dung-may`: dựng máy, xin chứng chỉ HTTPS. Cuối log in sẵn ba biến cần đặt.
+   Tên `<IP>.sslip.io` không nằm trong Public Suffix List (kiểm 24/12/2026), nên Let's Encrypt tính chung mọi tên
+   `*.sslip.io` vào một hạn mức chứng chỉ mỗi tuần (sslip.io ghi họ đã được nâng hạn mức nhiều lần, nhưng vẫn có lúc
+   hết). Bước xin chứng chỉ báo hết hạn mức thì máy vẫn dựng xong và web tạm chạy http; chạy lại `dung-may` với
+   `ten_mien=<IP đổi dấu chấm thành gạch>.nip.io` (cùng kiểu tên, hạn mức riêng). Vẫn không được thì người dùng đăng ký
+   một tên miễn phí ở duckdns.org (có trong Public Suffix List, mỗi tên một hạn mức riêng) trỏ về IP của máy, hoặc mua tên
+   miền, rồi chạy lại với `ten_mien=<tên đó>`. Đổi tên thì đổi cả `SITE_URL` và dòng `APP_URL` của `ENV_GHI_DE`.
 3. `viec=nap-database` (`ban_sao_luu=sao-luu-YYYYMMDD`): tải bản sao lưu ngoài, giải mã bằng `BACKUP_PASSPHRASE`, nạp vào
    database của máy ảo. Database đang có bảng thì dừng, trừ khi `ghi_de=co` (bản đang có được sao lưu trước ở `/root/lernbuch-truoc-khi-nap`).
 4. Đặt ba **biến** của repo (Variables, không phải Secrets; người dùng đồng ý trước):
@@ -52,7 +68,9 @@ Mọi việc trên máy ảo đi qua workflow `may-ao` (Actions → may-ao → R
 
    Có `SSH_HOST` thì mọi workflow (deploy, sao lưu ngoài, giám sát, nhập nội dung...) chuyển sang máy ảo, dùng
    `MAY_AO_SSH_KEY` và `MAY_AO_DB_PASSWORD`. Xoá biến `SSH_HOST` là quay về alwaysdata.
-5. Deploy: chạy `ci` trên `main` (`gh workflow run ci.yml --ref main`). Lần đầu máy chủ tự sinh `APP_KEY` mới rồi gọi
+5. Deploy: đưa nhánh `work/may-ao` lên `main` (người dùng đồng ý trước; phải đặt ba biến xong rồi mới đẩy, nếu không job
+   deploy vẫn nhắm vào alwaysdata), `ci` chạy xong thì job deploy đưa bản lên máy ảo. Những lần sau chạy lại bằng
+   `gh workflow run ci.yml --ref main`. Lần đầu máy chủ tự sinh `APP_KEY` mới rồi gọi
    `app:don-ma-hoa-cu`: tài khoản nào có mã xác thực hai bước mã hoá bằng khoá cũ thì được gỡ hai bước (đăng nhập bằng mật
    khẩu, bật lại sau). Khoá thông báo đẩy tự sinh lại.
 6. Nạp lại những thứ không nằm trong database: `nap-anh` (ảnh mỗi ngày), `nap-anh-tu` (ảnh thẻ), `audio` (giọng dự phòng),

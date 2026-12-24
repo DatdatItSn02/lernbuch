@@ -38,7 +38,18 @@ dung() { echo "✘ $*" >&2; exit 1; }
 . /etc/os-release
 [ "${ID:-}" = ubuntu ] || dung "Script này viết cho Ubuntu (máy đang chạy ${PRETTY_NAME:-không rõ})"
 export DEBIAN_FRONTEND=noninteractive
-APT=(apt-get -y -q -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold)
+# Máy ảo vừa bật thường đang tự cập nhật gói (apt-daily, unattended-upgrades): chờ nó nhả khoá của dpkg tối đa 15 phút
+APT=(apt-get -y -q -o DPkg::Lock::Timeout=900 -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold)
+# Khoá của danh sách gói thì apt không tự chờ: thử lại vài lần
+apt_update() {
+    local i
+    for i in 1 2 3 4 5 6 7 8 9; do
+        "${APT[@]}" update && return 0
+        echo "(apt đang bận hoặc mạng chưa sẵn: chờ 20 giây rồi thử lại, lần $i)"
+        sleep 20
+    done
+    return 1
+}
 
 buoc "Máy: ${PRETTY_NAME}, $(nproc) nhân, $(awk '/MemTotal/ {printf "%d MB RAM", $2/1024}' /proc/meminfo), đĩa còn $(df -h / | awk 'NR==2 {print $4}')"
 
@@ -59,12 +70,14 @@ else
 fi
 
 buoc "Gói hệ thống"
-"${APT[@]}" update
+# Lần bật đầu tiên của máy ảo: chờ cloud-init của nhà cung cấp làm xong phần của nó rồi mới cài gói
+if command -v cloud-init >/dev/null 2>&1; then timeout 300 cloud-init status --wait >/dev/null 2>&1 || true; fi
+apt_update
 "${APT[@]}" install ca-certificates curl gnupg lsb-release software-properties-common acl unzip cron
 if ! apt-cache show "php${PHP_BAN}-fpm" >/dev/null 2>&1; then
     # Ubuntu 24.04 chỉ có PHP 8.3: lấy 8.4 từ kho ondrej/php (kho PHP quen dùng của Debian và Ubuntu)
     add-apt-repository -y ppa:ondrej/php
-    "${APT[@]}" update
+    apt_update
 fi
 "${APT[@]}" install apache2 mariadb-server mariadb-client \
     "php${PHP_BAN}-fpm" "php${PHP_BAN}-cli" "php${PHP_BAN}-mysql" "php${PHP_BAN}-sqlite3" "php${PHP_BAN}-mbstring" \
@@ -146,10 +159,20 @@ php_admin_value[upload_max_filesize] = 32M
 php_admin_value[post_max_size] = 34M
 php_admin_value[max_execution_time] = 60
 php_admin_value[opcache.enable] = 1
-php_admin_value[opcache.memory_consumption] = 192
-php_admin_value[opcache.max_accelerated_files] = 30000
 php_admin_value[expose_php] = 0
 CONF
+# Mọi tiến trình PHP-FPM dùng chung một vùng opcache, cấp lúc khởi động: cỡ vùng đó phải đặt ở php.ini (đặt trong nhóm
+# tiến trình thì không có tác dụng). Hai dòng cuối giống ô php.ini của site trên alwaysdata (docs/huong-dan-alwaysdata.md):
+# deploy đổi symlink current sang bản mới; thiếu hai dòng này PHP chạy tiếp code của bản cũ vì nó nhớ current trỏ vào đâu,
+# và workflow deploy không thấy bản mới sau 240 giây nên tự quay lại.
+cat > "/etc/php/${PHP_BAN}/fpm/conf.d/60-lernbuch.ini" <<'INI'
+; Lernbuch (deploy/may-ao/dung-may.sh ghi file này)
+opcache.memory_consumption = 192
+opcache.max_accelerated_files = 30000
+opcache.interned_strings_buffer = 16
+opcache.revalidate_path = 1
+realpath_cache_ttl = 1
+INI
 # Nhóm www mặc định không dùng tới: tắt cho đỡ tốn RAM (đổi tên, cập nhật gói không ghi đè)
 [ -f "/etc/php/${PHP_BAN}/fpm/pool.d/www.conf" ] && mv -f "/etc/php/${PHP_BAN}/fpm/pool.d/www.conf" "/etc/php/${PHP_BAN}/fpm/pool.d/www.conf.tat"
 "php-fpm${PHP_BAN}" -t 2>&1 | tail -1
