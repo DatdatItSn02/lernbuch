@@ -105,6 +105,12 @@ jobs:
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           # Dán từ Windows có thể kèm ký tự xuống dòng kiểu CRLF, OpenSSH trên Linux không đọc được khoá như vậy: bỏ ký tự \r
           printf '%s\n' "$KHOA" | tr -d '\r' > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          # Các workflow khác (deploy, nhập nội dung...) ghi khoá nguyên văn, không bỏ \r: báo ngay nếu secret có ký tự đó
+          if printf '%s' "$KHOA" | grep -q $'\r'; then
+            echo "⚠ Secret MAY_AO_SSH_KEY có ký tự xuống dòng kiểu Windows (CR): workflow này tự bỏ, các workflow khác thì không đọc được khoá" | tee -a "$LOG"
+          else
+            echo "Secret MAY_AO_SSH_KEY không có ký tự CR (các workflow khác đọc được nguyên văn)" | tee -a "$LOG"
+          fi
           if ! pub=$(ssh-keygen -y -P '' -f ~/.ssh/id_ed25519 2>/tmp/khoa-loi.txt); then
             # Nói rõ secret đang chứa thứ gì (chỉ hình dạng, không in nội dung)
             dau=$(grep -v '^[[:space:]]*$' ~/.ssh/id_ed25519 | head -1 || true)
