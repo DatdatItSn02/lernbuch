@@ -1,0 +1,7 @@
+workflow: may-ao  job: may-ao  status: failure
+commit: 73371d4dfc3540450a1d8460f79552247f699502  ref: work/may-ao  run: 51628588187
+
+✘ Chưa có địa chỉ máy ảo: điền ô may_chu hoặc đặt biến SSH_HOST của repo
+
+----- cuối log -----
+✘ Chưa có địa chỉ máy ảo: điền ô may_chu hoặc đặt biến SSH_HOST của repo
