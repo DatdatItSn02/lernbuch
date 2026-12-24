@@ -1,0 +1,9 @@
+workflow: may-ao  job: may-ao  status: failure
+commit: 07741437b074d93bfdd50866d75f5a87dac2190c  ref: work/may-ao  run: 51515402595
+
+✘ Không chạy được lệnh trên máy chủ cũ. Máy chủ trả lời:
+
+----- cuối log -----
+== may-ao: xem-alwaysdata (ssh-lernbuch.alwaysdata.net), chỉ đọc
+✘ Không chạy được lệnh trên máy chủ cũ. Máy chủ trả lời:
+   This account is currently not available.
