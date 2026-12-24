@@ -1,9 +1,7 @@
-workflow: sao-luu-ngoai  job: sao-luu-ngoai  status: success
-commit: 074c91a115958c495aea959395472dd12dced413  ref: main  run: 51210278116
+workflow: sao-luu-ngoai  job: sao-luu-ngoai  status: failure
+commit: a7132c27df229ec19db2c165517f75cd16c5dc69  ref: main  run: 51474937713
 
-✔ Mã hoá và giải mã thử đúng băm; cỡ 6386 KB; bản sao lưu 4.9 giờ tuổi
-✔ Bản sao lưu mới (dưới 26 giờ)
+✘ Không đọc được giờ của bản sao lưu
 
 ----- cuối log -----
-✔ Mã hoá và giải mã thử đúng băm; cỡ 6386 KB; bản sao lưu 4.9 giờ tuổi
-✔ Bản sao lưu mới (dưới 26 giờ)
+✘ Không đọc được giờ của bản sao lưu
