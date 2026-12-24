@@ -1,0 +1,23 @@
+workflow: may-ao  job: may-ao  status: success
+commit: f35808db0c9a82c2f7315b1096300528b1443967  ref: thu/xem-may-cu  run: 51516628198
+
+✘ Dòng lệnh (SSH): không chạy được lệnh. Máy chủ trả lời: This account is currently not available.
+✔ Đường chép file (SFTP): vào được
+✔ Xong: xem-alwaysdata
+
+----- cuối log -----
+== may-ao: xem-alwaysdata (ssh-lernbuch.alwaysdata.net), chỉ đọc ở máy chủ cũ
+✘ Dòng lệnh (SSH): không chạy được lệnh. Máy chủ trả lời: This account is currently not available.
+✔ Đường chép file (SFTP): vào được
+Trong shared/: .env anh-ngay/ anh-tu/ audio/ lernweb/ storage/ 
+Trong shared/storage/app/: private/ public/ sao-luu/ 
+shared/anh-ngay: 300 file, 70M
+shared/anh-tu: 514 file, 15M
+shared/audio: 8466 file, 40M
+shared/lernweb: 194 file, 127M
+shared/storage/app/public: 0 file, 0
+shared/storage/app/private: 2 file, 21K
+shared/storage/app/sao-luu: 8 file, 39M
+shared/storage/logs: 5 file, 1.1M
+Bản sao lưu database mới nhất ở máy chủ cũ: 20261222194727-hang-ngay.sql.gz
+✔ Xong: xem-alwaysdata
