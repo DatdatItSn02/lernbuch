@@ -1437,10 +1437,10 @@ dat	pest	-	tests/Feature/KhachDayDuTest.php	GET toi: có shared, không có gues
 dat	pest	-	tests/Feature/KhachDayDuTest.php	tắt khach_day_du: về khách chỉ xem (guest, không shared, bậc 1, không tạo bộ thẻ, không khai ngày sinh)
 dat	pest	-	tests/Feature/KhachDayDuTest.php	làm đề: bắt đầu, nộp Đọc và Nghe, chốt lượt; kết quả lưu cho tài khoản khách; chi tiết đề có lượt và quota
 dat	pest	-	tests/Feature/KhachDayDuTest.php	bộ thẻ riêng: khách tạo được và thấy trong danh sách
-hong	pest	-	tests/Feature/KhachDayDuTest.php	AI: chưa khai thì cần ngày sinh, rồi cần đồng ý, rồi dùng được; ngày sinh và lời đồng ý nằm ở cookie, không ghi vào tài khoản chung
-hong	pest	-	tests/Feature/KhachDayDuTest.php	AI: trình duyệt khác (không có cookie) không được hưởng lời đồng ý của người trước; cookie sai khuôn coi như chưa khai
-hong	pest	-	tests/Feature/KhachDayDuTest.php	AI: khách chưa đủ tuổi bị từ chối; chưa đồng ý thì bài viết không được gửi cho AI
-hong	pest	-	tests/Feature/KhachDayDuTest.php	AI: đã khai và đồng ý thì AI chấm bài viết của khách, bài được lưu, lượt AI được đếm
+dat	pest	-	tests/Feature/KhachDayDuTest.php	AI: chưa khai thì cần ngày sinh, rồi cần đồng ý, rồi dùng được; ngày sinh và lời đồng ý nằm ở cookie, không ghi vào tài khoản chung
+dat	pest	-	tests/Feature/KhachDayDuTest.php	AI: trình duyệt khác (không có cookie) không được hưởng lời đồng ý của người trước; cookie sai khuôn coi như chưa khai
+dat	pest	-	tests/Feature/KhachDayDuTest.php	AI: khách chưa đủ tuổi bị từ chối; chưa đồng ý thì bài viết không được gửi cho AI
+dat	pest	-	tests/Feature/KhachDayDuTest.php	AI: đã khai và đồng ý thì AI chấm bài viết của khách, bài được lưu, lượt AI được đếm
 dat	pest	-	tests/Feature/KhachDayDuTest.php	AI tắt chung thì khách cũng không thấy AI
 dat	pest	-	tests/Feature/KhachDayDuTest.php	lượt theo ngày ghi "không giới hạn" thành trần của khách; người thật giữ nguyên; quyền lợi không theo ngày giữ nguyên
 dat	pest	-	tests/Feature/KhachDayDuTest.php	phần tài khoản vẫn đóng với khách đủ tính năng
