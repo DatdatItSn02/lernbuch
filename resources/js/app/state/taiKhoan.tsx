@@ -35,8 +35,14 @@ export type Toi = {
     settings: CaiDatApi;
     /** AI có mở cho người này không và còn thiếu bước nào (khai ngày sinh, đồng ý); xem lib/ai.ts. */
     ai: TrangThaiAi;
-    /** Chế độ xem thử (tạm thời): đang dùng tài khoản khách chung, không có phần tài khoản và đăng xuất. */
+    /** Chế độ xem thử, khách chỉ được xem: đang dùng tài khoản khách chung, app ẩn mọi nút lưu, nộp, AI và phần tài khoản. */
     guest?: boolean;
+    /**
+     * Chế độ xem thử, khách đủ tính năng (24/12/2026): vẫn là tài khoản khách chung nhưng học, lưu, nộp, dùng AI như tài khoản
+     * có gói cao nhất. Không đi cùng guest. Phần thuộc về một người (hồ sơ, đăng xuất, mua gói, hỗ trợ, nhắc học) vẫn ẩn: hỏi
+     * laKhachChung().
+     */
+    shared?: boolean;
     /** G3 tuần 8: có mật khẩu không (tài khoản chỉ đăng nhập Google thì không); bản cũ không có khoá này thì coi là có. */
     has_password?: boolean;
     /** Chỉ có khi đã liên kết Google. */
@@ -54,6 +60,9 @@ export type Toi = {
 
 /** Có hỏi mật khẩu khi xoá tài khoản không. */
 export const coMatKhau = (toi: Toi): boolean => toi.has_password !== false;
+
+/** Đang dùng tài khoản khách chung của chế độ xem thử (khách chỉ xem hay khách đủ tính năng): không có phần tài khoản riêng. */
+export const laKhachChung = (toi: Pick<Toi, 'guest' | 'shared'> | null | undefined): boolean => toi?.guest === true || toi?.shared === true;
 
 export type HoSoMoi = Partial<{ name: string; timezone: string; goal: MucTieu | null; level: number | null; target_level: number | null; ui_locale: 'en' | 'vi' }>;
 

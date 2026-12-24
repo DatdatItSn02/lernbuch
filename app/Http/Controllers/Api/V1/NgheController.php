@@ -41,8 +41,8 @@ class NgheController extends Controller
             'data' => $ds,
             'meta' => [
                 'limit' => BaiNghe::soDuocTao($user), 'can_create' => BaiNghe::taoDuoc($user),
-                'subtitles' => TaiPhuDe::bat() && ! KhachXemThu::la($user),
-                'ai_transcribe' => $cd['transcribe_enabled'] && ! KhachXemThu::la($user),
+                'subtitles' => TaiPhuDe::bat() && ! KhachXemThu::hanChe($user),
+                'ai_transcribe' => $cd['transcribe_enabled'] && ! KhachXemThu::hanChe($user),
                 'ai_transcribe_minutes' => $cd['transcribe_max_minutes'],
                 'current' => KhoaHocChuong::dangHoc($user),
             ],

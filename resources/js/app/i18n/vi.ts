@@ -1188,6 +1188,7 @@ export const vi = {
         emailNhan: 'Email',
         nTuMoiGon: '{n} từ mới',
         moiTuMoiGon: 'mọi từ mới',
+        xemThuDayDu: 'Bạn đang xem thử với đủ tính năng, không cần đăng nhập. Tiến độ, bài đã nộp và thẻ bạn tạo ở đây dùng chung cho mọi người xem thử: đừng nhập thông tin riêng tư.',
     },
     mucTieu: {
         duHoc: 'Du học',
@@ -1661,6 +1662,7 @@ export const vi = {
         chuaThay: 'Chưa thấy câu trả lời?',
         guiOLienHe: 'Gửi yêu cầu ở trang Liên hệ.',
         khongCoFaq: 'Chưa có câu hỏi thường gặp.',
+        khachXemThu: 'Bạn đang xem thử nên chưa gửi yêu cầu hỗ trợ được.',
     },
     loi: {
         chung: 'Có lỗi, thử lại sau.',
@@ -1989,6 +1991,7 @@ export const vi = {
         tiepTuc: 'Tiếp tục thanh toán',
         tuMoiThang: 'Từ {gia} đ mỗi tháng',
         tuaKhoa: 'Bài này thuộc Premium',
+        khachDayDu: 'Bạn đang xem thử với đủ tính năng của Premium.',
     },
     oGo: {
         kyTu: 'Ký tự tiếng Đức',

@@ -270,7 +270,7 @@ final class DeViet
 
         $kieu = (string) ($de->kind ?? 'free');
         $o = self::cacO($de);
-        $lan = KhachXemThu::la($user) ? collect() : self::cacLan((int) $user->id, (int) $de->id)->get();
+        $lan = KhachXemThu::hanChe($user) ? collect() : self::cacLan((int) $user->id, (int) $de->id)->get();
         $moi = $lan->first();
 
         return [

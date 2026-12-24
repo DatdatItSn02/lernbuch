@@ -2,7 +2,9 @@
 
 namespace App\Support\Ai;
 
+use App\Http\Middleware\KhachXemThu;
 use App\Models\User;
+use App\Support\TaiKhoan\KhachRieng;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -10,6 +12,8 @@ use Illuminate\Support\Facades\DB;
  * dòng cũ. Đang đồng ý khi dòng mới nhất có granted = 1 và đúng phiên bản lời đồng ý hiện tại.
  * Phiên bản gồm cả bậc của Gemini (phienBan(): "2026-12-free" hay "2026-12-paid"): bật hay tắt bậc trả tiền ở Cài đặt AI
  * thì mọi người phải đồng ý lại với lời đồng ý của bậc đó. Đổi nhà cung cấp hoặc đổi lời đồng ý trong app thì tăng PHIEN_BAN.
+ * Khách xem thử dùng chung một tài khoản: đang đồng ý hay không đọc từ cookie của trình duyệt (KhachRieng); mỗi lần khách
+ * đồng ý hay rút vẫn thêm một dòng consents của tài khoản khách (có IP, lúc) để có dấu vết, nhưng không dùng để mở cổng.
  */
 final class DongYAi
 {
@@ -28,6 +32,11 @@ final class DongYAi
     /** @param array<string, mixed>|null $cd */
     public static function dangDongY(User $user, ?array $cd = null): bool
     {
+        // Khách dùng chung: lời đồng ý là của từng trình duyệt, không đọc từ bảng consents của tài khoản chung
+        if (KhachXemThu::la($user)) {
+            return KhachRieng::dongY() === self::phienBan($cd);
+        }
+
         $dong = DB::table('consents')->where('user_id', $user->id)->where('kind', self::LOAI)
             ->orderByDesc('created_at')->orderByDesc('id')->first();
 

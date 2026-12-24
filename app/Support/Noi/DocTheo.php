@@ -41,7 +41,7 @@ final class DocTheo
         $goi = Goi::khiKhoa($user);
         $nhom = self::cacCau()->groupBy('group_key', 'level', 'topic')
             ->get(['group_key', 'level', 'topic', DB::raw('COUNT(*) AS n'), DB::raw('MAX(access_tier) AS tier')]);
-        $dat = KhachXemThu::la($user) ? collect() : DB::table('user_speaking_progress')
+        $dat = KhachXemThu::hanChe($user) ? collect() : DB::table('user_speaking_progress')
             ->join('speaking_sentences', 'speaking_sentences.id', '=', 'user_speaking_progress.item_id')
             ->where('user_speaking_progress.user_id', $user->id)->where('user_speaking_progress.kind', self::LOAI)
             ->whereNotNull('user_speaking_progress.done_at')->where('speaking_sentences.status', 'published')->whereNull('speaking_sentences.deleted_at')
@@ -70,7 +70,7 @@ final class DocTheo
         /** @var stdClass $dau */
         $dau = $cau->first();
         self::chan($user, (int) $cau->max('access_tier'), (int) $dau->level);
-        $tienDo = KhachXemThu::la($user) ? collect() : DB::table('user_speaking_progress')->where('user_id', $user->id)->where('kind', self::LOAI)
+        $tienDo = KhachXemThu::hanChe($user) ? collect() : DB::table('user_speaking_progress')->where('user_id', $user->id)->where('kind', self::LOAI)
             ->whereIn('item_id', $cau->pluck('id')->all())->get(['item_id', 'best', 'done_at'])->keyBy('item_id');
 
         return [
@@ -107,7 +107,7 @@ final class DocTheo
     {
         $dau = false;
 
-        if (! KhachXemThu::la($user)) {
+        if (! KhachXemThu::hanChe($user)) {
             $dau = DB::transaction(function () use ($user, $id, $kq): bool {
                 $bay = now()->getTimestamp();
                 $cu = DB::table('user_speaking_progress')->where('user_id', $user->id)->where('kind', self::LOAI)->where('item_id', $id)->lockForUpdate()->first();
@@ -140,7 +140,7 @@ final class DocTheo
     {
         self::cau($user, $id);
 
-        if (KhachXemThu::la($user)) {
+        if (KhachXemThu::hanChe($user)) {
             return $dat;
         }
 

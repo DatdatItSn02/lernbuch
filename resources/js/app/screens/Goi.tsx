@@ -106,6 +106,7 @@ function BangCua({ d, taiLai }: { d: BangGoi; taiLai: () => void }) {
                     </>
                 )}
                 {toi?.guest === true && <p className="mt-2 text-ink-2">{t('goi.khach')}</p>}
+                {toi?.shared === true && !d.plan.open_access && <p className="mt-2 text-ink-2">{t('goi.khachDayDu')}</p>}
             </div>
             <div className={`border-t border-line ${LE} py-5`}>
                 <h2 className="text-title font-bold">{t('goi.soSanh')}</h2>

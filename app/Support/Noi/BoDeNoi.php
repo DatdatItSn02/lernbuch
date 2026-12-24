@@ -50,7 +50,7 @@ final class BoDeNoi
             ->get(['id', 'code', 'title', 'certificate', 'level', 'access_tier', 'rubric_id']);
         $ids = $bo->pluck('id')->all();
         $phan = $ids === [] ? collect() : DB::table('speaking_parts')->whereIn('set_id', $ids)->whereNull('deleted_at')->get(['id', 'set_id', 'part']);
-        $khach = KhachXemThu::la($user);
+        $khach = KhachXemThu::hanChe($user);
         $tienDo = $khach || $phan->isEmpty() ? collect() : DB::table('user_speaking_progress')->where('user_id', $user->id)->where('kind', self::LOAI)
             ->whereIn('item_id', $phan->pluck('id')->all())->get(['item_id', 'done_at', 'score'])->keyBy(fn ($r) => (int) $r->item_id);
         $xong = $tienDo->filter(fn ($r) => $r->done_at !== null)->all();
@@ -110,7 +110,7 @@ final class BoDeNoi
     public static function chiTiet(User $user, stdClass $b): array
     {
         $phan = self::cacPhan((int) $b->id)->get();
-        $xong = KhachXemThu::la($user) ? [] : array_flip(array_map('intval', DB::table('user_speaking_progress')->where('user_id', $user->id)
+        $xong = KhachXemThu::hanChe($user) ? [] : array_flip(array_map('intval', DB::table('user_speaking_progress')->where('user_id', $user->id)
             ->where('kind', self::LOAI)->whereNotNull('done_at')->whereIn('item_id', $phan->pluck('id')->all())->pluck('item_id')->all()));
         /** @var array<string, mixed> $meta */
         $meta = $b->meta !== null ? (json_decode((string) $b->meta, true) ?: []) : [];
@@ -214,7 +214,7 @@ final class BoDeNoi
      */
     private static function dongTuCham(User $user, stdClass $b, $phan): array
     {
-        if (KhachXemThu::la($user)) {
+        if (KhachXemThu::hanChe($user)) {
             return [];
         }
 

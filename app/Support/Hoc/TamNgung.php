@@ -17,7 +17,7 @@ final class TamNgung
     /** Ngưng hay học lại; trả trạng thái sau khi đổi. Thẻ không xem được: 404. Khách xem thử: 403 (tài khoản dùng chung). */
     public static function dat(User $user, int $theId, bool $ngung): bool
     {
-        if (KhachXemThu::la($user)) {
+        if (KhachXemThu::hanChe($user)) {
             throw new TuChoiAi('khach_khong_gui', 403);
         }
 

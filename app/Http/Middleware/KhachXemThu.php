@@ -16,6 +16,12 @@ use Symfony\Component\HttpFoundation\Response;
  * Tài khoản khách không có mật khẩu, không phải nhân viên: không đăng nhập được, không vào được trang quản trị.
  * Người đã đăng nhập thật (ví dụ nhân viên) vẫn là chính họ. Bật, tắt: trang quản trị "Đăng nhập của website"
  * (App\Support\QuanTri\DangNhapWebsite); chưa ai bấm thì theo XEM_THU.
+ *
+ * Từ 24/12/2026 khách dùng đủ tính năng (KHACH_DAY_DU, mặc định bật): học, làm đề, tạo bộ thẻ, nộp bài và dùng AI như người
+ * có gói cao nhất; mọi khách vẫn chung một tài khoản nên dữ liệu học là của chung. Ba điều vẫn giữ với khách (hỏi la()):
+ * phần tài khoản đóng (hồ sơ, cài đặt lưu ở trình duyệt, mua gói, xoá, xuất dữ liệu, hỗ trợ, nhắc học); thống kê và thư
+ * không tính khách; giới hạn tần suất theo IP. Ngày sinh và lời đồng ý AI của khách nằm ở cookie của từng trình duyệt
+ * (App\Support\TaiKhoan\KhachRieng). Lượt theo ngày của khách không bao giờ là "không giới hạn" (App\Support\QuyenLoi).
  */
 class KhachXemThu
 {
@@ -28,9 +34,32 @@ class KhachXemThu
         return ! DangNhapWebsite::bat();
     }
 
+    /** Có phải tài khoản khách dùng chung không. Dùng cho những gì thuộc về MỘT người (hồ sơ, mua gói, hỗ trợ, thống kê). */
     public static function la(mixed $user): bool
     {
         return $user instanceof User && $user->email === self::EMAIL;
+    }
+
+    /** Khách đang được dùng đủ tính năng (config app.khach_day_du, mặc định bật) hay chỉ xem. */
+    public static function dayDu(): bool
+    {
+        return (bool) config('app.khach_day_du', true);
+    }
+
+    /**
+     * Khách chỉ được xem: không lưu tiến độ, không nộp bài, không tạo nội dung riêng, không AI. Mọi chỗ chặn khách ở phần HỌC
+     * hỏi hàm này, không hỏi la(): khách đủ tính năng thì học như tài khoản có gói cao nhất. Chỗ chặn mới mà hỏi nhầm la()
+     * thì khách vẫn bị chặn (sai về phía an toàn).
+     */
+    public static function hanChe(mixed $user): bool
+    {
+        return self::la($user) && ! self::dayDu();
+    }
+
+    /** Tài khoản khách dùng chung đang ở chế độ đủ tính năng. */
+    public static function chungDayDu(mixed $user): bool
+    {
+        return self::la($user) && self::dayDu();
     }
 
     /** Tài khoản khách dùng chung; chưa có thì tạo (đã xác minh email, đang hoạt động). */

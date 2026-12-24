@@ -91,6 +91,14 @@ describe('Liên hệ', () => {
         expect(await screen.findByText('Hãy đăng nhập để gửi yêu cầu.')).toBeTruthy();
         expect(screen.queryByLabelText('Chủ đề')).toBeNull();
     });
+
+    it('khách đủ tính năng (shared): vẫn không gửi yêu cầu hỗ trợ, câu báo không mời đăng nhập', async () => {
+        giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau({ shared: true }) } }), 'GET /api/v1/lien-he': () => ({ json: { data: [] } }) });
+        renderAppCoTaiKhoan('/lien-he');
+        expect(await screen.findByText('Bạn đang xem thử nên chưa gửi yêu cầu hỗ trợ được.')).toBeTruthy();
+        expect(screen.queryByLabelText('Chủ đề')).toBeNull();
+        expect(screen.queryByText('Hãy đăng nhập để gửi yêu cầu.')).toBeNull();
+    });
 });
 
 describe('Một yêu cầu', () => {

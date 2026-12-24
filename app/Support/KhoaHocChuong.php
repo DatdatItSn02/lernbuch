@@ -152,7 +152,7 @@ final class KhoaHocChuong
     /** @return array<string, int> mã chương → số khối đã xong (chỉ khối còn tồn tại) */
     public static function tienDo(User $u): array
     {
-        if (KhachXemThu::la($u)) {
+        if (KhachXemThu::hanChe($u)) {
             return [];
         }
 
@@ -287,7 +287,7 @@ final class KhoaHocChuong
     /** @return list<string> mã đầy đủ của các khối đã xong trong chương */
     public static function daXong(User $u, int $chuongId): array
     {
-        if (KhachXemThu::la($u)) {
+        if (KhachXemThu::hanChe($u)) {
             return [];
         }
 
@@ -325,7 +325,7 @@ final class KhoaHocChuong
             }
         }
 
-        if (KhachXemThu::la($u)) {
+        if (KhachXemThu::hanChe($u)) {
             return [];
         }
 
@@ -345,7 +345,7 @@ final class KhoaHocChuong
     /** Nộp một lượt làm bộ: mọi khối dùng bộ này thành đã xong (đánh dấu lần hai giữ lúc cũ). */
     public static function xongTheoBo(User $u, int $boId, int $luc): void
     {
-        if (KhachXemThu::la($u)) {
+        if (KhachXemThu::hanChe($u)) {
             return;
         }
 
@@ -368,7 +368,7 @@ final class KhoaHocChuong
      */
     public static function xetTuKiem(User $u, array $boIds, int $luc): void
     {
-        if ($boIds === [] || KhachXemThu::la($u)) {
+        if ($boIds === [] || KhachXemThu::hanChe($u)) {
             return;
         }
 
@@ -517,7 +517,7 @@ final class KhoaHocChuong
      */
     public static function hocTiep(User $u, ?array $goi): ?array
     {
-        if (KhachXemThu::la($u)) {
+        if (KhachXemThu::hanChe($u)) {
             return null;
         }
 
@@ -659,7 +659,7 @@ final class KhoaHocChuong
     /** Trình độ người học tự chọn cho lộ trình (user_courses.placement_level của khoá có chương); khách hay chưa chọn: null. */
     public static function trinhDo(User $u): ?int
     {
-        $khoa = KhachXemThu::la($u) ? null : self::khoaLoTrinh();
+        $khoa = KhachXemThu::hanChe($u) ? null : self::khoaLoTrinh();
 
         if ($khoa === null) {
             return null;
@@ -672,7 +672,7 @@ final class KhoaHocChuong
 
     public static function datTrinhDo(User $u, int $cap): void
     {
-        $khoa = KhachXemThu::la($u) ? null : self::khoaLoTrinh();
+        $khoa = KhachXemThu::hanChe($u) ? null : self::khoaLoTrinh();
 
         if ($khoa !== null) {
             KhoaHoc::luuMucTieu($u, $khoa, ['placement_level' => $cap]);

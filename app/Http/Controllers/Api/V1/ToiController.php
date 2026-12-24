@@ -17,6 +17,7 @@ use App\Support\LoTrinh\LoTrinh;
 use App\Support\NgonNgu;
 use App\Support\TaiKhoan\DangNhapGoogle;
 use App\Support\TaiKhoan\DongY;
+use App\Support\TaiKhoan\KhachRieng;
 use App\Support\TaiKhoan\XoaTaiKhoan;
 use App\Support\TaiKhoan\XuatDuLieu;
 use Carbon\CarbonImmutable;
@@ -102,11 +103,11 @@ class ToiController extends Controller
     {
         $user = $this->nguoiDung($request);
 
-        if (KhachXemThu::la($user)) {
+        if (KhachXemThu::hanChe($user)) {
             return LoiApi::json('ai_chua_mo', 403);
         }
 
-        if ($user->getAttribute('birth_date') !== null) {
+        if (TrangThaiAi::ngaySinh($user) !== null) {
             return LoiApi::json('ngay_sinh_da_khai', 409);
         }
 
@@ -114,8 +115,16 @@ class ToiController extends Controller
         $hopLe = $request->validate([
             'birth_date' => ['required', 'string', 'date_format:Y-m-d', 'after_or_equal:1900-01-01', 'before_or_equal:'.$homNay],
         ]);
+        $ngaySinh = (new DateTimeImmutable($hopLe['birth_date'].' 00:00:00', new DateTimeZone('UTC')))->getTimestamp();
 
-        $user->forceFill(['birth_date' => (new DateTimeImmutable($hopLe['birth_date'].' 00:00:00', new DateTimeZone('UTC')))->getTimestamp()])->save();
+        // Khách dùng chung: ngày sinh của từng người nằm ở trình duyệt của họ, không ghi vào tài khoản chung
+        if (KhachXemThu::la($user)) {
+            $cookie = KhachRieng::ghi(['birth' => $ngaySinh]);
+
+            return response()->json(['data' => $this->duLieu($user)])->withCookie($cookie);
+        }
+
+        $user->forceFill(['birth_date' => $ngaySinh])->save();
 
         return response()->json(['data' => $this->duLieu($user)]);
     }
@@ -125,7 +134,7 @@ class ToiController extends Controller
     {
         $user = $this->nguoiDung($request);
 
-        if (KhachXemThu::la($user)) {
+        if (KhachXemThu::hanChe($user)) {
             return LoiApi::json('ai_chua_mo', 403);
         }
         $hopLe = $request->validate([
@@ -133,7 +142,14 @@ class ToiController extends Controller
             'version' => ['required', 'string', Rule::in([DongYAi::phienBan()])],
         ]);
 
+        // Dòng consents là dấu vết (ai, lúc nào, IP nào); với khách dùng chung, cổng AI đọc lời đồng ý từ cookie của trình duyệt
         DongYAi::ghi($user, (bool) $hopLe['granted']);
+
+        if (KhachXemThu::la($user)) {
+            $cookie = KhachRieng::ghi(['consent' => (bool) $hopLe['granted'] ? DongYAi::phienBan() : null]);
+
+            return response()->json(['data' => $this->duLieu($user)])->withCookie($cookie);
+        }
 
         return response()->json(['data' => $this->duLieu($user)]);
     }
@@ -218,9 +234,12 @@ class ToiController extends Controller
             'ai' => TrangThaiAi::choToi($user),
             // Có mật khẩu không (tài khoản chỉ đăng nhập Google thì không): app biết có hỏi mật khẩu khi xoá tài khoản
             'has_password' => $user->password !== null,
-            // Chỉ có khi đang là khách xem thử: app ẩn phần tài khoản, đăng xuất. Người thật thì có chuỗi ngày học cho lửa
-            // chuỗi ở thanh trên (giao diện L đợt 27); khách dùng chung một tài khoản nên không có
-            ...(KhachXemThu::la($user) ? ['guest' => true] : ['streak' => Chuoi::dongBo($user)['streak'], 'streak_today' => Chuoi::hocHomNay($user)]),
+            // guest: khách xem thử chỉ được xem (app ẩn mọi nút lưu, nộp, AI). Người thật và khách đủ tính năng thì có chuỗi
+            // ngày học cho lửa chuỗi ở thanh trên (giao diện L đợt 27)
+            ...(KhachXemThu::hanChe($user) ? ['guest' => true] : ['streak' => Chuoi::dongBo($user)['streak'], 'streak_today' => Chuoi::hocHomNay($user)]),
+            // shared: khách đủ tính năng (24/12/2026): học như tài khoản thật, nhưng là tài khoản dùng chung nên app vẫn ẩn
+            // phần tài khoản, đăng xuất, mua gói, hỗ trợ, nhắc học
+            ...(KhachXemThu::chungDayDu($user) ? ['shared' => true] : []),
             // Chỉ có khi đã liên kết Google (G3 tuần 8)
             ...(SocialAccount::query()->where('user_id', $user->id)->where('provider', DangNhapGoogle::NHA_CUNG_CAP)->exists() ? ['google' => true] : []),
             // Chỉ có khi cần đồng ý Điều khoản và Quyền riêng tư phiên bản hiện tại (G3 tuần 8)

@@ -204,7 +204,7 @@ final class LamDe
     /** @param array<string, int> $chiTiet */
     private static function ghi(User $user, int $maLuot, int $maPhan, string $skill, int $contentId, float $tiLe, array $chiTiet): bool
     {
-        if ($maLuot < 1 || $maPhan < 1 || KhachXemThu::la($user)) {
+        if ($maLuot < 1 || $maPhan < 1 || KhachXemThu::hanChe($user)) {
             return false;
         }
 
@@ -347,7 +347,7 @@ final class LamDe
         $deCo = DeLuyen::thuVien()->orderByRaw('level IS NULL')->orderBy('level')->orderBy('sort')->orderBy('id')
             ->limit(DeLuyen::DANH_SACH_TOI_DA)->get(['id', 'code', 'title', 'level', 'minutes', 'certificate']);
         $tatCaPhan = DeLuyen::cacPhanNhieu($deCo->pluck('id')->map(fn ($i) => (int) $i)->all());
-        $luot = KhachXemThu::la($user) ? collect() : DB::table('exam_attempts')->where('user_id', $user->id)
+        $luot = KhachXemThu::hanChe($user) ? collect() : DB::table('exam_attempts')->where('user_id', $user->id)
             ->whereIn('set_id', $deCo->pluck('id'))->get(['id', 'set_id', 'status', 'percent', 'passed'])->groupBy('set_id');
         $ra = [];
 
@@ -380,7 +380,7 @@ final class LamDe
     public static function chiTietDe(User $user, stdClass $de): array
     {
         $phan = DeLuyen::cacPhan((int) $de->id);
-        $khach = KhachXemThu::la($user);
+        $khach = KhachXemThu::hanChe($user);
         $cacLuot = $khach ? collect() : DB::table('exam_attempts')->where('user_id', $user->id)->where('set_id', $de->id)->orderBy('id')->get();
         $dang = null;
         $daLam = [];

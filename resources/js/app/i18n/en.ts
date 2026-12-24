@@ -1190,6 +1190,7 @@ export const en: TuDien = {
         emailNhan: 'Email',
         nTuMoiGon: '{n} new word||{n} new words',
         moiTuMoiGon: 'all new words',
+        xemThuDayDu: 'You are browsing as a guest with every feature, no sign-in needed. Progress, submitted work and cards you create here are shared by everyone browsing as a guest: do not enter private information.',
     },
     mucTieu: {
         duHoc: 'Study abroad',
@@ -1663,6 +1664,7 @@ export const en: TuDien = {
         chuaThay: 'Did not find an answer?',
         guiOLienHe: 'Send a request on the Contact page.',
         khongCoFaq: 'No frequently asked questions yet.',
+        khachXemThu: 'You are browsing as a guest, so support requests cannot be sent yet.',
     },
     loi: {
         chung: 'Something went wrong. Try again later.',
@@ -1991,6 +1993,7 @@ export const en: TuDien = {
         tiepTuc: 'Continue to payment',
         tuMoiThang: 'From {gia} VND per month',
         tuaKhoa: 'This lesson is part of Premium',
+        khachDayDu: 'You are browsing as a guest with every Premium feature.',
     },
     oGo: {
         kyTu: 'German characters',

@@ -5,7 +5,7 @@ import type { NhacHocApi } from '../../lib/nhacHoc';
 import { cacGoi } from '../../lib/offline';
 import { useApi } from '../../lib/useApi';
 import { useStore } from '../../state/store';
-import { useTaiKhoan } from '../../state/taiKhoan';
+import { laKhachChung, useTaiKhoan } from '../../state/taiKhoan';
 import { useTheoTaiKhoan } from './khung';
 import type { MaNhom } from './nhom';
 
@@ -49,7 +49,7 @@ function NhacHoc() {
 function TaiKhoan() {
     const { toi } = useTaiKhoan();
     if (!toi) return null;
-    if (toi.guest) return t('caiDat.dangXemThu');
+    if (laKhachChung(toi)) return t('caiDat.dangXemThu');
     return noi(toi.plan && (toi.plan.open_access ? 'Beta' : toi.plan.name), toi.email);
 }
 

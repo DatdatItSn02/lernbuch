@@ -281,7 +281,7 @@ final class BaiDoc
 
     public static function datDaDoc(User $user, int $baiId, bool $doc): bool
     {
-        if (KhachXemThu::la($user)) {
+        if (KhachXemThu::hanChe($user)) {
             return false;
         }
 
@@ -309,7 +309,7 @@ final class BaiDoc
         $dung = $kqCham['correct'];
         $kq = $kqCham['results'];
 
-        $ghi = ! KhachXemThu::la($user);
+        $ghi = ! KhachXemThu::hanChe($user);
 
         if ($ghi) {
             $bay = now()->getTimestamp();

@@ -65,12 +65,12 @@ final class BoThe
 
     public static function taoDuoc(User $user): bool
     {
-        return ! KhachXemThu::la($user) && self::cua($user)->count() < self::soBoDuocTao($user);
+        return ! KhachXemThu::hanChe($user) && self::cua($user)->count() < self::soBoDuocTao($user);
     }
 
     public static function chanKhach(User $user): void
     {
-        if (KhachXemThu::la($user)) {
+        if (KhachXemThu::hanChe($user)) {
             throw new TuChoiAi('khach_khong_gui', 403);
         }
     }

@@ -47,7 +47,7 @@ final class BaoLoi
     /** @param array{target_type: string, target_id: int, reason: string, message: ?string} $duLieu */
     public static function gui(User $user, array $duLieu): ContentReport
     {
-        if (KhachXemThu::la($user)) {
+        if (KhachXemThu::hanChe($user)) {
             throw new TuChoiAi('khach_khong_gui', 403);
         }
 

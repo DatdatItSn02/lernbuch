@@ -109,7 +109,7 @@ final class LoTrinh
         $items = DB::table('path_items')->whereIn('module_id', $mods->pluck('id')->all())->orderBy('sort')->orderBy('id')
             ->get(['module_id', 'kind', 'content_id']);
         $coAi = KyNangYeu::coAi($user);
-        $khach = KhachXemThu::la($user);
+        $khach = KhachXemThu::hanChe($user);
         $noiDung = [];
         $tienDo = [];
         $khoa = [];
@@ -442,7 +442,7 @@ final class LoTrinh
     /** @return array{percent: int, next: array{module_id: int, title: string}|null}|null Dòng ở Hôm nay; khách và nhánh trống thì null. */
     public static function homNay(User $user): ?array
     {
-        if (KhachXemThu::la($user) || ! self::coModule()) {
+        if (KhachXemThu::hanChe($user) || ! self::coModule()) {
             return null;
         }
 

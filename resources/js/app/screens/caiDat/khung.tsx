@@ -3,7 +3,7 @@ import { Check, ChevronRight, type LucideIcon } from 'lucide-react';
 import { createContext, useContext, useId, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { canPersist } from '../../state/store';
-import { useTaiKhoan } from '../../state/taiKhoan';
+import { laKhachChung, useTaiKhoan } from '../../state/taiKhoan';
 import { useDuongNay } from '../../lib/duongVe';
 import { t } from '../../i18n';
 
@@ -48,7 +48,7 @@ export function DongLink({ to, icon: Hinh, children }: { to: string; icon: Lucid
 /** Có tài khoản riêng: cài đặt lưu theo tài khoản. Khách xem thử dùng chung một tài khoản nên cài đặt chỉ nằm trên trình duyệt. */
 export function useTheoTaiKhoan(): boolean {
     const { trangThai, toi } = useTaiKhoan();
-    return trangThai === 'xong' && toi !== null && !toi.guest;
+    return trangThai === 'xong' && toi !== null && !laKhachChung(toi);
 }
 
 /** Kết quả lưu hồ sơ (mục tiêu, trình độ), khi khác với kết quả lưu cài đặt. */

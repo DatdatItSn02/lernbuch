@@ -109,6 +109,12 @@ return [
     // Xem App\Support\QuanTri\DangNhapWebsite và App\Http\Middleware\KhachXemThu.
     'xem_thu' => (bool) env('XEM_THU', false),
 
+    // Khách xem thử dùng đủ tính năng (người dùng 24/12/2026): tài khoản khách dùng chung được học, làm bài, lưu tiến độ như
+    // người có gói cao nhất và được dùng AI (vẫn hỏi ngày sinh và lời đồng ý, theo từng trình duyệt). false thì về kiểu cũ:
+    // chỉ xem, không lưu, không AI. Phần tài khoản (hồ sơ, mua gói, xoá, hỗ trợ, nhắc học) luôn đóng với khách.
+    // Xem App\Http\Middleware\KhachXemThu::hanChe.
+    'khach_day_du' => (bool) env('KHACH_DAY_DU', true),
+
     // Audio đọc từ tiếng Đức tạo sẵn bằng Piper (workflow audio, tools/audio): giọng đang dùng và địa chỉ thư mục audio.
     // Trên alwaysdata thư mục audio dùng chung nối vào public/audio khi deploy; chuyển sang kho file khác (R2) chỉ cần
     // chép file và đổi AUDIO_URL.

@@ -24,7 +24,7 @@ class BoTheController extends Controller
     {
         $user = $this->nguoiDung($request);
         $hopLe = $request->validate(['the' => ['sometimes', 'integer', 'min:1']]);
-        $khach = KhachXemThu::la($user);
+        $khach = KhachXemThu::hanChe($user);
 
         return response()->json([
             'data' => $khach ? [] : BoThe::danhSach($user, isset($hopLe['the']) ? (int) $hopLe['the'] : null),

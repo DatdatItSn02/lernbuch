@@ -142,7 +142,7 @@ final class Chuoi
     /** Mua một lượt đóng băng bằng xu. Khách xem thử: 403; đủ lượt, thiếu xu: 422. */
     public static function mua(User $user): void
     {
-        if (KhachXemThu::la($user)) {
+        if (KhachXemThu::hanChe($user)) {
             throw new TuChoiAi('khach_khong_gui', 403);
         }
 

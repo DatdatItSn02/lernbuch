@@ -7,7 +7,7 @@ import { RanhGioiLoi } from '../../components/RanhGioiLoi';
 import { ngonNgu, t } from '../../i18n';
 import { MAN_RONG, useKhopMan } from '../../lib/khopMan';
 import { useTitle } from '../../lib/useTitle';
-import { useTaiKhoan } from '../../state/taiKhoan';
+import { laKhachChung, useTaiKhoan } from '../../state/taiKhoan';
 import { AppDuLieu } from './AppDuLieu';
 import { DangXuat } from './DangXuat';
 import { HienThi } from './HienThi';
@@ -30,7 +30,7 @@ export function CaiDat() {
     // Vừa xin xoá tài khoản (phiên đã hết): chỉ còn lời báo và đường về trang chủ
     const [daXoa, setDaXoa] = useState<number | null>(null);
 
-    const nguoi = trangThai === 'dang-tai' ? 'dang-tai' : trangThai === 'xong' && toi ? (toi.guest ? 'khach' : 'co') : 'khong';
+    const nguoi = trangThai === 'dang-tai' ? 'dang-tai' : trangThai === 'xong' && toi ? (laKhachChung(toi) ? 'khach' : 'co') : 'khong';
     const cac = cacNhom(nguoi);
     const chon = cac.find((m) => m === nhom) ?? null;
     const mo = chon ?? (rong ? 'hien-thi' : null);

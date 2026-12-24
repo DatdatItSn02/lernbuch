@@ -23,7 +23,7 @@ final class HuyHieu
      */
     public static function xet(User $user): array
     {
-        if (! config('hoc.huy_hieu') || KhachXemThu::la($user)) {
+        if (! config('hoc.huy_hieu') || KhachXemThu::hanChe($user)) {
             return [];
         }
 

@@ -117,7 +117,7 @@ function DauGoi({ d }: { d: BangGoi }) {
                 </>
             ) : (
                 <p className={`mt-1.5 opacity-90 ${CHU_TREN_ANH}`}>
-                    {beta ? t('goi.beta') : t('goi.phuFree')}
+                    {beta ? t('goi.beta') : toi?.shared ? t('goi.khachDayDu') : t('goi.phuFree')}
                     {beta && typeof d.plan.open_access_until === 'number' && <> {t('goi.betaToi', { ngay: ngayTat(d.plan.open_access_until, ngonNgu(), true) })}</>}
                 </p>
             )}

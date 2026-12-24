@@ -5,6 +5,7 @@ namespace App\Support\Ai;
 use App\Http\Middleware\KhachXemThu;
 use App\Models\User;
 use App\Support\PhatAm\ChamPhatAm;
+use App\Support\TaiKhoan\KhachRieng;
 use Carbon\CarbonImmutable;
 
 /**
@@ -16,8 +17,21 @@ final class TrangThaiAi
     /** @param array{enabled: bool, audience: string} $cd */
     public static function moChoNguoi(User $user, array $cd): bool
     {
-        // Tài khoản khách xem thử dùng chung: không bao giờ dùng AI (không ai đồng ý thay được cho người khác)
-        return $cd['enabled'] && ! KhachXemThu::la($user) && ($cd['audience'] === 'adults' || DanhSachThu::co($user));
+        if (KhachXemThu::la($user)) {
+            // Tài khoản khách dùng chung: chỉ khi khách đủ tính năng (người dùng 24/12/2026), không theo danh sách thử.
+            // Không ai đồng ý thay được cho người khác: ngày sinh và lời đồng ý của khách theo từng trình duyệt (KhachRieng)
+            return $cd['enabled'] && KhachXemThu::dayDu();
+        }
+
+        return $cd['enabled'] && ($cd['audience'] === 'adults' || DanhSachThu::co($user));
+    }
+
+    /** Ngày sinh đã khai (giây Unix, 00:00 UTC): của tài khoản; khách dùng chung thì của trình duyệt đang gọi. */
+    public static function ngaySinh(User $user): ?int
+    {
+        $ngaySinh = KhachXemThu::la($user) ? KhachRieng::ngaySinh() : $user->getAttribute('birth_date');
+
+        return is_int($ngaySinh) ? $ngaySinh : null;
     }
 
     /**
@@ -25,9 +39,9 @@ final class TrangThaiAi
      */
     public static function duTuoi(User $user, int $tuoi): bool
     {
-        $ngaySinh = $user->getAttribute('birth_date');
+        $ngaySinh = self::ngaySinh($user);
 
-        if (! is_int($ngaySinh)) {
+        if ($ngaySinh === null) {
             return false;
         }
 
@@ -48,7 +62,7 @@ final class TrangThaiAi
             throw new TuChoiAi('ai_chua_mo', 403);
         }
 
-        if ($user->getAttribute('birth_date') === null) {
+        if (self::ngaySinh($user) === null) {
             throw new TuChoiAi('ai_can_ngay_sinh', 403);
         }
 
@@ -72,7 +86,7 @@ final class TrangThaiAi
 
         $tuoi = CaiDatAi::tuoiToiThieu($cd);
 
-        if ($user->getAttribute('birth_date') === null) {
+        if (self::ngaySinh($user) === null) {
             return ['state' => 'need_birth_date', 'min_age' => $tuoi];
         }
 

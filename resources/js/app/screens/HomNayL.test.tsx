@@ -161,8 +161,8 @@ describe('Hôm nay L: ảnh, lời chào, tiến độ', () => {
         expect(h1.getAttribute('lang')).toBe('de');
     });
 
-    it('tên quá dài và khách xem thử: chào không kèm tên', async () => {
-        for (const toi of [toiBeta({ name: 'Nguyễn Hoàng Phương Uyên' }), toiBeta({ guest: true })]) {
+    it('tên quá dài và khách xem thử (chỉ xem hay đủ tính năng): chào không kèm tên', async () => {
+        for (const toi of [toiBeta({ name: 'Nguyễn Hoàng Phương Uyên' }), toiBeta({ guest: true }), toiBeta({ shared: true, name: 'Khách xem thử' })]) {
             mo({ toi });
             await khoiOn();
             await waitFor(() => expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/^Guten (Morgen|Tag|Abend)!$/));

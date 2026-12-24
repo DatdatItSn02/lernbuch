@@ -42,7 +42,7 @@ class NguPhapController extends Controller
         $id = BaiTap::uuTienTieng(NguPhap::cacBai()->where('slug', $slug))->value('id') ?? abort(404);
         $doc = (bool) $request->validate(['read' => ['required', 'boolean']])['read'];
 
-        if (KhachXemThu::la($user)) {
+        if (KhachXemThu::hanChe($user)) {
             return response()->json(['data' => ['read' => false]]);
         }
 

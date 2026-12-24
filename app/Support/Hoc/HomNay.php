@@ -52,10 +52,10 @@ final class HomNay
         $daOn = $thongKeHomNay !== null ? (int) $thongKeHomNay->reviews + (int) $thongKeHomNay->new_cards : 0;
         $gioiHan = (int) $caiDat['review_limit'];
         $ngayHoc = $caiDat['study_days'];
-        $meo = KhachXemThu::la($user) ? null : KyNangYeu::cua($user);
+        $meo = KhachXemThu::hanChe($user) ? null : KyNangYeu::cua($user);
         $loTrinh = LoTrinh::homNay($user);
         // Đức–Anh đợt 3: lối vào khoá học theo chương, chỉ có khi đã có chương xuất bản
-        $khoaHoc = KhachXemThu::la($user) || ! KhoaHocChuong::coChuong() ? null : self::khoaHoc($user);
+        $khoaHoc = KhachXemThu::hanChe($user) || ! KhoaHocChuong::coChuong() ? null : self::khoaHoc($user);
 
         return [
             'date' => self::ngay($homNay, $tz),

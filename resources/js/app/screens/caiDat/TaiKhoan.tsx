@@ -3,7 +3,7 @@ import { useId, useState } from 'react';
 import { t } from '../../i18n';
 import { LoiApi } from '../../lib/api';
 import { cacMuiGio } from '../../lib/muiGio';
-import { useTaiKhoan, type HoSoMoi } from '../../state/taiKhoan';
+import { laKhachChung, useTaiKhoan, type HoSoMoi } from '../../state/taiKhoan';
 import { DongLink, LOP_NHAP, LOP_NUT, LOP_O, OMuc, type Tin } from './khung';
 import { MayDangNhap } from './MayDangNhap';
 
@@ -21,8 +21,8 @@ export function TaiKhoan() {
                     </DongLink>
                 </OMuc>
             )}
-            {toi.guest ? (
-                <p className={`${LOP_O} text-ink-2`}>{t('caiDat.xemThu')}</p>
+            {laKhachChung(toi) ? (
+                <p className={`${LOP_O} text-ink-2`}>{t(toi.shared ? 'caiDat.xemThuDayDu' : 'caiDat.xemThu')}</p>
             ) : (
                 <>
                     <HoSo />

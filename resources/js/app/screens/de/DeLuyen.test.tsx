@@ -109,6 +109,13 @@ describe('Đề luyện: một đề', () => {
         await waitFor(() => expect(screen.queryByRole('button', { name: 'Bắt đầu làm' })).toBeNull());
     });
 
+    it('khách đủ tính năng (shared, 24/12): có nút Bắt đầu như tài khoản thật', async () => {
+        giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau({ shared: true }) } }), 'GET /api/v1/de-luyen/3': tuyenDe() });
+        renderAppCoTaiKhoan('/de-luyen/3');
+        await screen.findByRole('heading', { level: 1, name: 'Übungstest A1' });
+        expect(await screen.findByRole('button', { name: 'Bắt đầu làm' })).toBeTruthy();
+    });
+
     it('đợt 21: bấm Bắt đầu thì vào thẳng phần đầu tiên chưa làm', async () => {
         giaNoiDung({
             'GET /api/v1/de-luyen/3': tuyenDe(),

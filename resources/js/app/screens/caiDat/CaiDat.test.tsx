@@ -218,6 +218,18 @@ describe('Cài đặt: phần tài khoản', () => {
         expect(screen.queryByRole('region', { name: 'Trình độ' })).toBeNull();
     });
 
+    it('khách đủ tính năng (shared): vẫn là tài khoản chung nên không có hồ sơ, đăng xuất, nhắc học; có lời dặn dữ liệu dùng chung', async () => {
+        const goi = giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau({ shared: true, name: 'Khách xem thử', streak: 2, streak_today: true }) } }) });
+        renderAppCoTaiKhoan('/cai-dat');
+        await waitFor(() => expect(cacDong()).toEqual(['Hiển thị', 'Việc học', 'Gói và tài khoản', 'App và dữ liệu', 'Trợ giúp']));
+        expect(screen.queryByRole('button', { name: 'Đăng xuất' })).toBeNull();
+        fireEvent.click(dong('Gói và tài khoản'));
+        expect(await screen.findByText(/Bạn đang xem thử với đủ tính năng, không cần đăng nhập.*đừng nhập thông tin riêng tư/)).toBeTruthy();
+        expect(screen.queryByText(/^Bạn đang xem thử, không cần đăng nhập/)).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Lưu tên' })).toBeNull();
+        expect(goi.some((g) => g.url.includes('/toi/phien') || g.url.includes('/nhac-hoc'))).toBe(false);
+    });
+
     it('tài khoản thường: có hồ sơ ở nhóm Gói và tài khoản, nút đăng xuất ở cuối danh sách nhóm', async () => {
         moi({}, '/cai-dat');
         expect(await screen.findByRole('button', { name: 'Đăng xuất' })).toBeTruthy();

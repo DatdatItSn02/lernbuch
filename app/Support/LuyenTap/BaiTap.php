@@ -425,7 +425,7 @@ final class BaiTap
      */
     public static function thongKeBo(User $user, array $boIds): array
     {
-        if ($boIds === [] || KhachXemThu::la($user)) {
+        if ($boIds === [] || KhachXemThu::hanChe($user)) {
             return [];
         }
 
@@ -508,7 +508,7 @@ final class BaiTap
     /** Bấm "Đã hiểu" (hoặc hoàn tác). Câu người đó chưa làm lần nào: 404. Khách xem thử: 403 (tài khoản dùng chung). */
     public static function daHieu(User $user, int $cauId, bool $daHieu): bool
     {
-        if (KhachXemThu::la($user)) {
+        if (KhachXemThu::hanChe($user)) {
             throw new TuChoiAi('khach_khong_gui', 403);
         }
 

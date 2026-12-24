@@ -11,7 +11,7 @@ import { LoiApi } from '../../lib/api';
 import { GIOI_HAN_HO_TRO, guiThemTin, type ChiTietYeuCau } from '../../lib/hoTro';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
-import { useTaiKhoan } from '../../state/taiKhoan';
+import { laKhachChung, useTaiKhoan } from '../../state/taiKhoan';
 import { KhongThay } from '../KhongThay';
 import { luc, OChu, tenTrangThai } from './chung';
 
@@ -61,7 +61,7 @@ export default function YeuCau() {
 
             {y.status === 'closed' ? (
                 <p className="mt-6 text-ink-2">{t('hoTro.daDong')}</p>
-            ) : toi?.guest ? null : (
+            ) : laKhachChung(toi) ? null : (
                 <GuiThem id={y.id} onXong={(moi) => yc.sua(() => ({ data: moi }))} />
             )}
         </Sheet>

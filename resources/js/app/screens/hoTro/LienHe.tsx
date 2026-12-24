@@ -10,7 +10,7 @@ import { LoiApi } from '../../lib/api';
 import { GIOI_HAN_HO_TRO, guiYeuCau, LOAI_YEU_CAU, type LoaiYeuCau, type YeuCau } from '../../lib/hoTro';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
-import { useTaiKhoan } from '../../state/taiKhoan';
+import { laKhachChung, useTaiKhoan } from '../../state/taiKhoan';
 import { luc, OChu, tenTrangThai } from './chung';
 
 export default function LienHe() {
@@ -23,7 +23,7 @@ export default function LienHe() {
             <h1 className="text-headline font-bold">{t('hoTro.lienHe')}</h1>
             <p className="mt-2 text-ink-2">{t('hoTro.lienHeMoTa')}</p>
 
-            {toi?.guest ? <p className="mt-6 font-semibold">{t('hoTro.khachDangNhap')}</p> : <FormYeuCau onDaGui={ds.taiLai} />}
+            {laKhachChung(toi) ? <p className="mt-6 font-semibold">{t(toi?.shared ? 'hoTro.khachXemThu' : 'hoTro.khachDangNhap')}</p> : <FormYeuCau onDaGui={ds.taiLai} />}
 
             <section aria-labelledby="yeu-cau-cua-ban" className="mt-10 border-t border-line pt-6">
                 <h2 id="yeu-cau-cua-ban" className="text-title font-bold">

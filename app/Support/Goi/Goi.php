@@ -31,6 +31,14 @@ final class Goi
         $tenRieng = $rieng !== null ? $goi->get($rieng->plan_id) ?? DB::table('plans')->where('id', $rieng->plan_id)->first(['code', 'name']) : null;
         $free = $rieng === null ? DB::table('plans')->where('code', 'free')->first(['code', 'name']) : null;
         $ten = $tenRieng ?? $free;
+        $quyenLoi = self::gop($cacGoi);
+
+        // Khách dùng chung: lượt theo ngày hiện đúng số đang áp (QuyenLoi::tranCuaKhach)
+        foreach ($quyenLoi as $ma => $v) {
+            if (is_int($v)) {
+                $quyenLoi[$ma] = QuyenLoi::tranCuaKhach($user, (string) $ma, $v);
+            }
+        }
 
         return [
             'code' => (string) ($ten->code ?? 'free'),
@@ -40,7 +48,7 @@ final class Goi
             'open_access' => $moTam !== null,
             // Cổng mở bán: ngày dự định tắt công tắc (để app báo trước), null khi chưa đặt hoặc công tắc đã tắt
             'open_access_until' => $moTam !== null ? MoDuChucNang::ngayTat() : null,
-            'entitlements' => self::gop($cacGoi),
+            'entitlements' => $quyenLoi,
         ];
     }
 

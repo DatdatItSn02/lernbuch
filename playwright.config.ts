@@ -4,6 +4,9 @@ import { PHIEN_NGUOI_HOC } from './tests/e2e/phien';
 // Test trình duyệt thật cho các trang đã build (npm run build trước khi chạy).
 // Cỡ máy tính và cỡ điện thoại đều dùng Chromium để đọc được font máy đã vẽ qua DevTools.
 const port = Number(process.env.E2E_PORT ?? 8002);
+// Máy chủ thứ hai chạy chế độ xem thử (đăng nhập tắt, XEM_THU=true) cho dự án "khach": ai vào cũng là khách dùng chung như
+// trên web thật. Bài học 24/12/2026: lỗi chỉ có ở vai khách thì test bằng tài khoản thử không bao giờ thấy.
+const portKhach = port + 1;
 // Yêu cầu mạng của service worker cũng đi qua context.route và setOffline (tests/e2e/pwa.spec.ts giả mất mạng thật)
 process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS ??= '1';
 
@@ -37,10 +40,18 @@ export default defineConfig({
         { name: 'dang-nhap', testMatch: /dang-nhap\.setup\.ts/ },
         {
             name: 'may-tinh',
+            testIgnore: /khach\.spec\.ts/,
             use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 }, storageState: PHIEN_NGUOI_HOC, ...MICRO_GIA },
             dependencies: ['dang-nhap'],
         },
-        { name: 'dien-thoai', use: { ...devices['Pixel 7'], storageState: PHIEN_NGUOI_HOC, ...MICRO_GIA }, dependencies: ['dang-nhap'] },
+        { name: 'dien-thoai', testIgnore: /khach\.spec\.ts/, use: { ...devices['Pixel 7'], storageState: PHIEN_NGUOI_HOC, ...MICRO_GIA }, dependencies: ['dang-nhap'] },
+        // Vai khách xem thử: không đăng nhập, cỡ điện thoại, máy chủ xem thử. Sau dang-nhap để database đã có tài khoản thử
+        {
+            name: 'khach',
+            testMatch: /khach\.spec\.ts/,
+            use: { ...devices['Pixel 7'], baseURL: `http://127.0.0.1:${portKhach}`, storageState: { cookies: [], origins: [] } },
+            dependencies: ['dang-nhap'],
+        },
         // Giao diện L, đợt 18f: máy tính bảng chỉ chạy bộ rà ba cỡ màn của các màn luyện tập
         {
             name: 'may-tinh-bang',
@@ -49,12 +60,22 @@ export default defineConfig({
             dependencies: ['dang-nhap'],
         },
     ],
-    webServer: {
-        command: `php artisan serve --host=127.0.0.1 --port=${port} --no-ansi`,
-        // Web thật mặc định tiếng Anh; test trình duyệt mặc định tiếng Việt (test tiếng Anh dùng tài khoản hoặc cookie riêng)
-        env: { ...process.env, NGON_NGU_MAC_DINH: 'vi' } as Record<string, string>,
-        url: `http://127.0.0.1:${port}/up`,
-        reuseExistingServer: !process.env.CI,
-        timeout: 60_000,
-    },
+    webServer: [
+        {
+            command: `php artisan serve --host=127.0.0.1 --port=${port} --no-ansi`,
+            // Web thật mặc định tiếng Anh; test trình duyệt mặc định tiếng Việt (test tiếng Anh dùng tài khoản hoặc cookie riêng)
+            env: { ...process.env, NGON_NGU_MAC_DINH: 'vi' } as Record<string, string>,
+            url: `http://127.0.0.1:${port}/up`,
+            reuseExistingServer: !process.env.CI,
+            timeout: 60_000,
+        },
+        {
+            command: `php artisan serve --host=127.0.0.1 --port=${portKhach} --no-ansi`,
+            // Cùng mã, cùng database; chỉ khác là đăng nhập tắt. KHACH_DAY_DU để mặc định (bật) như web thật
+            env: { ...process.env, NGON_NGU_MAC_DINH: 'vi', XEM_THU: 'true' } as Record<string, string>,
+            url: `http://127.0.0.1:${portKhach}/up`,
+            reuseExistingServer: !process.env.CI,
+            timeout: 60_000,
+        },
+    ],
 });

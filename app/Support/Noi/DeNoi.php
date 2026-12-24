@@ -88,7 +88,7 @@ final class DeNoi
     /** @return array<string, mixed> */
     public static function chiTiet(User $user, stdClass $de): array
     {
-        $luot = KhachXemThu::la($user) ? collect() : self::cacLuot((int) $user->id, (int) $de->id)->get();
+        $luot = KhachXemThu::hanChe($user) ? collect() : self::cacLuot((int) $user->id, (int) $de->id)->get();
         $moi = $luot->first();
 
         return [

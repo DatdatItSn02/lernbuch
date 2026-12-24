@@ -247,6 +247,17 @@ describe('Gói của tôi ở giao diện L', () => {
         });
         renderAppCoTaiKhoan('/goi');
         expect(await screen.findByText('Bạn đang xem thử. Tạo tài khoản để lưu tiến độ.')).toBeTruthy();
+        cleanup();
+
+        // Khách đủ tính năng: không mời tạo tài khoản, không mời nâng cấp; nói đúng điều đang có
+        giaApi({
+            'GET /api/v1/toi': () => ({ json: { data: toiFree({ shared: true }) } }),
+            'GET /api/v1/goi': () => ({ json: { data: bangGoi({ offers: BAN }) } }),
+        });
+        renderAppCoTaiKhoan('/goi');
+        expect(await screen.findByText('Bạn đang xem thử với đủ tính năng của Premium.')).toBeTruthy();
+        expect(screen.queryByText('Bạn đang xem thử. Tạo tài khoản để lưu tiến độ.')).toBeNull();
+        expect(screen.queryByText('Premium mở mọi chương, mọi chế độ học.')).toBeNull();
     });
 
     it('có đơn chờ: dải "đơn LB… đang chờ" và link Tiếp tục thanh toán', async () => {

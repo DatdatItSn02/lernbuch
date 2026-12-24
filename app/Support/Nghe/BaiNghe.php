@@ -79,12 +79,12 @@ final class BaiNghe
 
     public static function taoDuoc(User $user): bool
     {
-        return ! KhachXemThu::la($user) && self::cua($user)->count() < self::soDuocTao($user);
+        return ! KhachXemThu::hanChe($user) && self::cua($user)->count() < self::soDuocTao($user);
     }
 
     public static function chanKhach(User $user): void
     {
-        if (KhachXemThu::la($user)) {
+        if (KhachXemThu::hanChe($user)) {
             throw new TuChoiAi('khach_khong_gui', 403);
         }
     }
@@ -279,7 +279,7 @@ final class BaiNghe
     {
         $cot = ['id', 'title', 'level', 'kind', 'timed', 'segment_count', 'owner_user_id'];
         $thuVien = DeThi::boKhoiThuVien(self::thuVien())->orderByRaw('level IS NULL')->orderBy('level')->orderBy('sort')->orderBy('id')->limit(self::THU_VIEN_TOI_DA)->get($cot);
-        $rieng = KhachXemThu::la($user) ? collect() : self::cua($user)->orderByDesc('id')->get($cot);
+        $rieng = KhachXemThu::hanChe($user) ? collect() : self::cua($user)->orderByDesc('id')->get($cot);
         $dat = self::soDat($user, [...$thuVien->pluck('id')->all(), ...$rieng->pluck('id')->all()]);
         $soCau = self::soCauHoi($thuVien->pluck('id')->map(fn ($i) => (int) $i)->all());
         $ra = fn ($b) => self::tomTat($b, $dat[(int) $b->id] ?? 0, $b->owner_user_id === null ? ($soCau[(int) $b->id] ?? 0) : 0);

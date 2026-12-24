@@ -11,7 +11,7 @@ import { soOnHomNay, type HomNayData } from '../lib/hoc';
 import { useApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
 import { useStore } from '../state/store';
-import { useTaiKhoan } from '../state/taiKhoan';
+import { laKhachChung, useTaiKhoan } from '../state/taiKhoan';
 import { t } from '../i18n';
 import { KhoiBaiMoi } from './homNay/KhoiBaiMoi';
 import { KhoiOnThe } from './homNay/KhoiOnThe';
@@ -96,7 +96,7 @@ export function HomNayL() {
             )}
             <div className={`${LE} pb-10 ${anh || choAnh ? 'pt-2.5 md:pt-5' : 'pt-6 md:pt-10'}`}>
                 <h1 lang="de" className="text-headline font-bold md:text-[calc(2.1rem*var(--type-scale))]">
-                    {`${loiChao(gioO(d.timezone))}${tenChao(toi?.name, toi?.guest)}!`}
+                    {`${loiChao(gioO(d.timezone))}${tenChao(toi?.name, laKhachChung(toi))}!`}
                 </h1>
                 <div className={`mt-3.5 md:mt-5 ${coBai ? HAI_KHOI : 'md:max-w-2xl'}`}>
                     {coBai && <KhoiBaiMoi tiep={tiep} />}
