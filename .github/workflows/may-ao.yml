@@ -84,6 +84,11 @@ jobs:
       GHI_DE: ${{ inputs.ghi_de }}
       BAN: ${{ inputs.ban_sao_luu }}
       BAN_FILE: ${{ inputs.ban_file }}
+      # Biến của repo, chỉ để in ra ở việc kiem (không phải bí mật): gh ở máy Claude không đọc được chúng
+      BIEN_SSH_HOST: ${{ vars.SSH_HOST }}
+      BIEN_SITE_URL: ${{ vars.SITE_URL }}
+      BIEN_ENV_GHI_DE: ${{ vars.ENV_GHI_DE }}
+      BIEN_DEPLOY: ${{ vars.DEPLOY_ENABLED }}
       TEN_NHAP: ${{ inputs.ten_mien }}
       MAY_CU: ssh-lernbuch.alwaysdata.net
       LOG: /tmp/may-ao.log
@@ -185,6 +190,24 @@ jobs:
             dia=$(getent ahostsv4 "$TEN_MIEN" | awk '{print $1}' | head -1 || true)
             echo "Tên $TEN_MIEN trỏ về: ${dia:-chưa trỏ đi đâu}"
             echo "Cổng 80 từ ngoài: $(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "http://$MAY_CHU/" || echo 'không nối được')"; } 2>&1 | tee -a "$LOG"
+          # Ba biến của repo mà job deploy và mọi workflow khác đọc. Thiếu SSH_HOST thì deploy vẫn nhắm vào alwaysdata.
+          { echo "== Biến của repo"
+            sai=0
+            echo "DEPLOY_ENABLED: ${BIEN_DEPLOY:-(chưa đặt)}"
+            if [ "$BIEN_SSH_HOST" = "$MAY_CHU" ]; then echo "✔ SSH_HOST = $BIEN_SSH_HOST"; else echo "✘ SSH_HOST = ${BIEN_SSH_HOST:-(chưa đặt)}, cần là $MAY_CHU"; sai=1; fi
+            if [ "$BIEN_SITE_URL" = "https://$TEN_MIEN" ]; then echo "✔ SITE_URL = $BIEN_SITE_URL"; else echo "✘ SITE_URL = ${BIEN_SITE_URL:-(chưa đặt)}, cần là https://$TEN_MIEN"; sai=1; fi
+            if [ -z "$BIEN_ENV_GHI_DE" ]; then
+              echo "✘ ENV_GHI_DE: chưa đặt"; sai=1
+            elif ra=$(DB_PASSWORD=x MAIL_PASSWORD=x ENV_GHI_DE="$BIEN_ENV_GHI_DE" python3 .github/scripts/env-production.py 2>&1); then
+              # Dựng .env như job deploy sẽ dựng (bí mật thay bằng chữ x) rồi xem ba dòng cần đổi
+              for can in "APP_URL=https://$TEN_MIEN" "DB_HOST=127.0.0.1" "MAIL_MAILER=log"; do
+                co=$(grep -E "^${can%%=*}=" <<<"$ra" | tail -1 | tr -d "\"'")
+                if [ "$co" = "$can" ]; then echo "✔ .env sẽ có dòng $can"; else echo "✘ .env sẽ có dòng ${co:-(không có dòng ${can%%=*})}, cần là $can"; sai=1; fi
+              done
+            else
+              echo "✘ ENV_GHI_DE không dùng được: $(tail -1 <<<"$ra" | cut -c1-200)"; sai=1
+            fi
+            [ "$sai" = 0 ] && echo "✔ Ba biến đúng: deploy và các workflow khác sẽ sang máy ảo" || echo "✘ Biến của repo chưa đúng: chưa nên deploy"; } 2>&1 | tee -a "$LOG"
       - name: Dựng máy
         if: inputs.viec == 'dung-may'
         env:
