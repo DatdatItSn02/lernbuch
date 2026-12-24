@@ -39,7 +39,7 @@ permissions:
 
 env:
   DICH: ${{ inputs.dich }}
-  SSH_HOST: ${{ vars.SSH_HOST || 'ssh-lernbuch.alwaysdata.net' }}
+  SSH_HOST: ${{ vars.SSH_HOST || '35.198.247.83' }}
   SSH_USER: lernbuch
   LOG: /tmp/cong-beta.log
   KQ: /tmp/ket-qua
@@ -219,7 +219,7 @@ jobs:
       - name: Nạp khoá SSH
         run: bash -c "$NAP_SSH"
         env:
-          KHOA: ${{ vars.SSH_HOST && secrets.MAY_AO_SSH_KEY || secrets.ALWAYSDATA_SSH_KEY }}
+          KHOA: ${{ secrets.MAY_AO_SSH_KEY || secrets.ALWAYSDATA_SSH_KEY }}
           NAP_SSH: |
             mkdir -p ~/.ssh && chmod 700 ~/.ssh
             printf '%s\n' "$KHOA" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
@@ -270,7 +270,7 @@ jobs:
       - name: Nạp khoá SSH
         run: bash -c "$NAP_SSH"
         env:
-          KHOA: ${{ vars.SSH_HOST && secrets.MAY_AO_SSH_KEY || secrets.ALWAYSDATA_SSH_KEY }}
+          KHOA: ${{ secrets.MAY_AO_SSH_KEY || secrets.ALWAYSDATA_SSH_KEY }}
           NAP_SSH: |
             mkdir -p ~/.ssh && chmod 700 ~/.ssh
             printf '%s\n' "$KHOA" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
@@ -301,7 +301,7 @@ jobs:
       - name: Nạp khoá SSH
         run: bash -c "$NAP_SSH"
         env:
-          KHOA: ${{ vars.SSH_HOST && secrets.MAY_AO_SSH_KEY || secrets.ALWAYSDATA_SSH_KEY }}
+          KHOA: ${{ secrets.MAY_AO_SSH_KEY || secrets.ALWAYSDATA_SSH_KEY }}
           NAP_SSH: |
             mkdir -p ~/.ssh && chmod 700 ~/.ssh
             printf '%s\n' "$KHOA" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
@@ -335,7 +335,7 @@ jobs:
       - name: Nạp khoá SSH
         run: bash -c "$NAP_SSH"
         env:
-          KHOA: ${{ vars.SSH_HOST && secrets.MAY_AO_SSH_KEY || secrets.ALWAYSDATA_SSH_KEY }}
+          KHOA: ${{ secrets.MAY_AO_SSH_KEY || secrets.ALWAYSDATA_SSH_KEY }}
           NAP_SSH: |
             mkdir -p ~/.ssh && chmod 700 ~/.ssh
             printf '%s\n' "$KHOA" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
@@ -388,7 +388,7 @@ jobs:
       - name: Nạp khoá SSH
         run: bash -c "$NAP_SSH"
         env:
-          KHOA: ${{ vars.SSH_HOST && secrets.MAY_AO_SSH_KEY || secrets.ALWAYSDATA_SSH_KEY }}
+          KHOA: ${{ secrets.MAY_AO_SSH_KEY || secrets.ALWAYSDATA_SSH_KEY }}
           NAP_SSH: |
             mkdir -p ~/.ssh && chmod 700 ~/.ssh
             printf '%s\n' "$KHOA" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519

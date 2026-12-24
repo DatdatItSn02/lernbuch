@@ -58,18 +58,22 @@ lần lúc push; `may-ao-thu` cũng chạy tay được như vậy). Lên `main`
    miền, rồi chạy lại với `ten_mien=<tên đó>`. Đổi tên thì đổi cả `SITE_URL` và dòng `APP_URL` của `ENV_GHI_DE`.
 3. `viec=nap-database` (`ban_sao_luu=sao-luu-YYYYMMDD`): tải bản sao lưu ngoài, giải mã bằng `BACKUP_PASSPHRASE`, nạp vào
    database của máy ảo. Database đang có bảng thì dừng, trừ khi `ghi_de=co` (bản đang có được sao lưu trước ở `/root/lernbuch-truoc-khi-nap`).
-4. Đặt ba **biến** của repo (Variables, không phải Secrets; người dùng đồng ý trước):
+4. Máy chủ mà mọi workflow dùng (deploy, sao lưu ngoài, giám sát, nhập nội dung...). **Từ 25/12/2026 mặc định ghi ngay
+   trong workflow là máy ảo đang có** (`vars.SSH_HOST || '35.198.247.83'`, `vars.SITE_URL ||
+   'https://35-198-247-83.sslip.io'`, khoá `MAY_AO_SSH_KEY`, mật khẩu `MAY_AO_DB_PASSWORD`), nên **không cần đặt biến nào**;
+   không còn workflow nào mặc định chạy sang alwaysdata. Ba **biến** của repo (Variables, không phải Secrets) chỉ để ghi
+   đè khi chuyển sang máy khác mà chưa sửa workflow:
 
-   | Biến | Giá trị |
-   |---|---|
-   | `SSH_HOST` | địa chỉ IP của máy ảo |
-   | `SITE_URL` | `https://<IP đổi dấu chấm thành gạch>.sslip.io` |
-   | `ENV_GHI_DE` | ba dòng: `APP_URL=<SITE_URL>`, `DB_HOST=127.0.0.1`, `MAIL_MAILER=log` |
+   | Biến | Giá trị | Không đặt thì |
+   |---|---|---|
+   | `SSH_HOST` | địa chỉ IP của máy chủ | `35.198.247.83` |
+   | `SITE_URL` | địa chỉ web, có `https://` | `https://35-198-247-83.sslip.io` |
+   | `ENV_GHI_DE` | các dòng `.env` ghi đè, mỗi dòng một cặp | ba dòng: `APP_URL=<SITE_URL>`, `DB_HOST=127.0.0.1`, `MAIL_MAILER=log` |
 
-   Có `SSH_HOST` thì mọi workflow (deploy, sao lưu ngoài, giám sát, nhập nội dung...) chuyển sang máy ảo, dùng
-   `MAY_AO_SSH_KEY` và `MAY_AO_DB_PASSWORD`. Xoá biến `SSH_HOST` là quay về alwaysdata.
-5. Deploy: đưa nhánh `work/may-ao` lên `main` (người dùng đồng ý trước; phải đặt ba biến xong rồi mới đẩy, nếu không job
-   deploy vẫn nhắm vào alwaysdata), `ci` chạy xong thì job deploy đưa bản lên máy ảo. Những lần sau chạy lại bằng
+   `viec=kiem` (không cần điền ô nào) in ra giá trị đang có hiệu lực và dựng thử `.env` như job deploy sẽ dựng.
+   Chuyển sang máy chủ tự thuê: đặt ba biến này, hoặc sửa mặc định trong các workflow bằng một lượt tìm và thay.
+5. Deploy: đưa nhánh `work/may-ao` lên `main` (người dùng đồng ý trước; chạy `viec=kiem` trước để chắc deploy nhắm đúng
+   máy), `ci` chạy xong thì job deploy đưa bản lên máy ảo. Những lần sau chạy lại bằng
    `gh workflow run ci.yml --ref main`. Lần đầu máy chủ tự sinh `APP_KEY` mới rồi gọi
    `app:don-ma-hoa-cu`: tài khoản nào có mã xác thực hai bước mã hoá bằng khoá cũ thì được gỡ hai bước (đăng nhập bằng mật
    khẩu, bật lại sau). Khoá thông báo đẩy tự sinh lại.
@@ -85,9 +89,9 @@ lần lúc push; `may-ao-thu` cũng chạy tay được như vậy). Lên `main`
 Google Cloud, tài khoản dùng thử (300 USD, hết hạn khoảng 24/03/2027), máy `lernbuch`: e2-small ở Singapore, Ubuntu 24.04.5,
 IP tĩnh `35.198.247.83`, tên tạm `35-198-247-83.sslip.io` (đã có chứng chỉ Let's Encrypt). Dựng bằng `viec=dung-may` đêm
 24/12; database nạp từ `sao-luu-20261223` (125 bảng, 50 migration); thư mục dùng chung nạp từ `file-cu-20261224` (9.474 file).
-Ba biến của repo cho máy này: `SSH_HOST` = `35.198.247.83`, `SITE_URL` = `https://35-198-247-83.sslip.io`, `ENV_GHI_DE` =
-ba dòng `APP_URL=https://35-198-247-83.sslip.io`, `DB_HOST=127.0.0.1`, `MAIL_MAILER=log`. Người dùng tự dán ba biến này:
-`gh` ở môi trường của Claude không đọc, không ghi được secret và biến của repo.
+Địa chỉ máy này là mặc định ghi trong mọi workflow (mục "Việc Claude làm", bước 4), không cần biến nào của repo.
+`gh` ở môi trường của Claude không đọc, không ghi được secret và biến của repo: muốn biết giá trị đang có hiệu lực thì
+chạy `viec=kiem`.
 
 Ba lỗi đã gặp khi người dùng làm phần của mình, để lần sau tránh: dán nhầm khoá cũ vào secret; khoá mới có passphrase
 (bỏ bằng `ssh-keygen -p -N "" -f "%USERPROFILE%\.ssh\lernbuch_mayao"` trong cmd, không phải PowerShell); máy tạo lại sau

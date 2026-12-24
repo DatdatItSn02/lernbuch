@@ -146,9 +146,9 @@ jobs:
     timeout-minutes: 30
     concurrency: deploy-production
     env:
-      SSH_HOST: ${{ vars.SSH_HOST || 'ssh-lernbuch.alwaysdata.net' }}
+      SSH_HOST: ${{ vars.SSH_HOST || '35.198.247.83' }}
       SSH_USER: lernbuch
-      SITE_URL: ${{ vars.SITE_URL || 'https://lernbuch.alwaysdata.net' }}
+      SITE_URL: ${{ vars.SITE_URL || 'https://35-198-247-83.sslip.io' }}
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
@@ -174,13 +174,16 @@ jobs:
               --exclude=./public/hot --exclude=./.env --exclude='*.md' .
             tar rf "/tmp/$NAME.tar" ./import/huong-dan-claude.md
             gzip -c "/tmp/$NAME.tar" > "/tmp/$NAME.tgz" && rm "/tmp/$NAME.tar"
+            # Chưa đặt biến ENV_GHI_DE thì ghi đè ba dòng của máy chủ tự quản: địa chỉ web, database và thư nằm ngay trên máy đó
+            if [ -z "$ENV_GHI_DE" ]; then ENV_GHI_DE=$(printf 'APP_URL=%s\nDB_HOST=127.0.0.1\nMAIL_MAILER=log' "$SITE_URL"); export ENV_GHI_DE; fi
             python3 .github/scripts/env-production.py > "/tmp/$NAME.env"
+            grep -E '^(APP_URL|DB_HOST|MAIL_MAILER)=' "/tmp/$NAME.env"
             echo "NAME=$NAME" >> "$GITHUB_ENV"
             ls -lh "/tmp/$NAME.tgz"; } 2>&1 | tee /tmp/deploy.log
         env:
-          # Máy chủ khác alwaysdata (biến SSH_HOST của repo, docs/huong-dan-may-ao.md): mật khẩu database của máy đó,
-          # và các dòng .env ghi đè (APP_URL, DB_HOST, MAIL_MAILER...) lấy từ biến ENV_GHI_DE
-          DB_PASSWORD: ${{ vars.SSH_HOST && secrets.MAY_AO_DB_PASSWORD || secrets.DB_PASSWORD }}
+          # Máy chủ tự quản (docs/huong-dan-may-ao.md): mật khẩu database của máy đó, và các dòng .env ghi đè
+          # (APP_URL, DB_HOST, MAIL_MAILER...) lấy từ biến ENV_GHI_DE, không đặt biến thì lấy ba dòng mặc định ở trên
+          DB_PASSWORD: ${{ secrets.MAY_AO_DB_PASSWORD || secrets.DB_PASSWORD }}
           ENV_GHI_DE: ${{ vars.ENV_GHI_DE }}
           MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -195,7 +198,7 @@ jobs:
       - name: Nạp khoá SSH
         run: |
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
-          printf '%s\n' "${{ vars.SSH_HOST && secrets.MAY_AO_SSH_KEY || secrets.ALWAYSDATA_SSH_KEY }}" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "${{ secrets.MAY_AO_SSH_KEY || secrets.ALWAYSDATA_SSH_KEY }}" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
           ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
           # Máy chủ có lúc rất chậm: báo sớm khi không kết nối được, giữ phiên SSH khi lệnh chạy lâu không in gì
           printf 'Host %s\n  ConnectTimeout 20\n  ServerAliveInterval 15\n  ServerAliveCountMax 8\n' "$SSH_HOST" >> ~/.ssh/config && chmod 600 ~/.ssh/config

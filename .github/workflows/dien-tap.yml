@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
-      SSH_HOST: ${{ vars.SSH_HOST || 'ssh-lernbuch.alwaysdata.net' }}
+      SSH_HOST: ${{ vars.SSH_HOST || '35.198.247.83' }}
       SSH_USER: lernbuch
       LENH: ${{ inputs.lenh }}
       CO_MAT_KHAU: ${{ secrets.STAGING_DB_PASSWORD != '' }}
@@ -74,7 +74,7 @@ jobs:
       - name: Nạp khoá SSH
         run: |
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
-          printf '%s\n' "${{ vars.SSH_HOST && secrets.MAY_AO_SSH_KEY || secrets.ALWAYSDATA_SSH_KEY }}" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "${{ secrets.MAY_AO_SSH_KEY || secrets.ALWAYSDATA_SSH_KEY }}" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
           ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
           printf 'Host %s\n  ConnectTimeout 20\n  ServerAliveInterval 15\n  ServerAliveCountMax 8\n' "$SSH_HOST" >> ~/.ssh/config && chmod 600 ~/.ssh/config
       - name: Diễn tập trên alwaysdata
@@ -91,7 +91,7 @@ jobs:
       - name: Web thật vẫn chạy
         if: always()
         run: |
-          echo "Sau diễn tập: /up của web thật trả $(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "${{ vars.SITE_URL || 'https://lernbuch.alwaysdata.net' }}/up" || true)" | tee -a /tmp/dien-tap.log
+          echo "Sau diễn tập: /up của web thật trả $(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "${{ vars.SITE_URL || 'https://35-198-247-83.sslip.io' }}/up" || true)" | tee -a /tmp/dien-tap.log
       - name: Ghi kết quả vào nhánh ci-results
         if: always()
         env:

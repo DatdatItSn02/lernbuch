@@ -77,7 +77,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      MAY_CHU: ${{ inputs.may_chu || vars.SSH_HOST }}
+      MAY_CHU: ${{ inputs.may_chu || vars.SSH_HOST || '35.198.247.83' }}
       QUAN_TRI: ${{ inputs.quan_tri || vars.MAY_AO_QUAN_TRI || 'quantri' }}
       VIEC: ${{ inputs.viec }}
       HTTPS: ${{ inputs.https }}
@@ -89,6 +89,9 @@ jobs:
       BIEN_SITE_URL: ${{ vars.SITE_URL }}
       BIEN_ENV_GHI_DE: ${{ vars.ENV_GHI_DE }}
       BIEN_DEPLOY: ${{ vars.DEPLOY_ENABLED }}
+      # Giá trị mà mọi workflow khác thật sự dùng: biến của repo, không đặt thì mặc định ghi trong workflow
+      HIEU_LUC_SSH_HOST: ${{ vars.SSH_HOST || '35.198.247.83' }}
+      HIEU_LUC_SITE_URL: ${{ vars.SITE_URL || 'https://35-198-247-83.sslip.io' }}
       TEN_NHAP: ${{ inputs.ten_mien }}
       MAY_CU: ssh-lernbuch.alwaysdata.net
       LOG: /tmp/may-ao.log
@@ -190,24 +193,27 @@ jobs:
             dia=$(getent ahostsv4 "$TEN_MIEN" | awk '{print $1}' | head -1 || true)
             echo "Tên $TEN_MIEN trỏ về: ${dia:-chưa trỏ đi đâu}"
             echo "Cổng 80 từ ngoài: $(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "http://$MAY_CHU/" || echo 'không nối được')"; } 2>&1 | tee -a "$LOG"
-          # Ba biến của repo mà job deploy và mọi workflow khác đọc. Thiếu SSH_HOST thì deploy vẫn nhắm vào alwaysdata.
-          { echo "== Biến của repo"
+          # Máy chủ mà job deploy và mọi workflow khác sẽ dùng: biến của repo, không đặt thì mặc định ghi trong workflow.
+          { echo "== Máy chủ mà deploy và các workflow khác sẽ dùng"
             sai=0
+            nguon() { if [ -n "$1" ]; then echo "biến của repo"; else echo "mặc định trong workflow"; fi; }
             echo "DEPLOY_ENABLED: ${BIEN_DEPLOY:-(chưa đặt)}"
-            if [ "$BIEN_SSH_HOST" = "$MAY_CHU" ]; then echo "✔ SSH_HOST = $BIEN_SSH_HOST"; else echo "✘ SSH_HOST = ${BIEN_SSH_HOST:-(chưa đặt)}, cần là $MAY_CHU"; sai=1; fi
-            if [ "$BIEN_SITE_URL" = "https://$TEN_MIEN" ]; then echo "✔ SITE_URL = $BIEN_SITE_URL"; else echo "✘ SITE_URL = ${BIEN_SITE_URL:-(chưa đặt)}, cần là https://$TEN_MIEN"; sai=1; fi
-            if [ -z "$BIEN_ENV_GHI_DE" ]; then
-              echo "✘ ENV_GHI_DE: chưa đặt"; sai=1
-            elif ra=$(DB_PASSWORD=x MAIL_PASSWORD=x ENV_GHI_DE="$BIEN_ENV_GHI_DE" python3 .github/scripts/env-production.py 2>&1); then
-              # Dựng .env như job deploy sẽ dựng (bí mật thay bằng chữ x) rồi xem ba dòng cần đổi
+            if [ "$HIEU_LUC_SSH_HOST" = "$MAY_CHU" ]; then echo "✔ SSH_HOST = $HIEU_LUC_SSH_HOST ($(nguon "$BIEN_SSH_HOST"))"
+            else echo "✘ SSH_HOST = $HIEU_LUC_SSH_HOST ($(nguon "$BIEN_SSH_HOST")), khác máy đang kiểm là $MAY_CHU"; sai=1; fi
+            if [ "$HIEU_LUC_SITE_URL" = "https://$TEN_MIEN" ]; then echo "✔ SITE_URL = $HIEU_LUC_SITE_URL ($(nguon "$BIEN_SITE_URL"))"
+            else echo "✘ SITE_URL = $HIEU_LUC_SITE_URL ($(nguon "$BIEN_SITE_URL")), khác tên của web là https://$TEN_MIEN"; sai=1; fi
+            # Dựng .env như job deploy sẽ dựng (bí mật thay bằng chữ x) rồi xem ba dòng phải khác mẫu
+            ghi_de="$BIEN_ENV_GHI_DE"
+            [ -n "$ghi_de" ] || ghi_de=$(printf 'APP_URL=%s\nDB_HOST=127.0.0.1\nMAIL_MAILER=log' "$HIEU_LUC_SITE_URL")
+            if ra=$(DB_PASSWORD=x MAIL_PASSWORD=x ENV_GHI_DE="$ghi_de" python3 .github/scripts/env-production.py 2>&1); then
               for can in "APP_URL=https://$TEN_MIEN" "DB_HOST=127.0.0.1" "MAIL_MAILER=log"; do
                 co=$(grep -E "^${can%%=*}=" <<<"$ra" | tail -1 | tr -d "\"'")
-                if [ "$co" = "$can" ]; then echo "✔ .env sẽ có dòng $can"; else echo "✘ .env sẽ có dòng ${co:-(không có dòng ${can%%=*})}, cần là $can"; sai=1; fi
+                if [ "$co" = "$can" ]; then echo "✔ .env sẽ có dòng $can ($(nguon "$BIEN_ENV_GHI_DE"))"; else echo "✘ .env sẽ có dòng ${co:-(không có dòng ${can%%=*})}, cần là $can"; sai=1; fi
               done
             else
               echo "✘ ENV_GHI_DE không dùng được: $(tail -1 <<<"$ra" | cut -c1-200)"; sai=1
             fi
-            [ "$sai" = 0 ] && echo "✔ Ba biến đúng: deploy và các workflow khác sẽ sang máy ảo" || echo "✘ Biến của repo chưa đúng: chưa nên deploy"; } 2>&1 | tee -a "$LOG"
+            if [ "$sai" = 0 ]; then echo "✔ Deploy và các workflow khác sẽ sang máy ảo này"; else echo "✘ Cấu hình máy chủ chưa khớp: chưa nên deploy"; fi; } 2>&1 | tee -a "$LOG"
       - name: Dựng máy
         if: inputs.viec == 'dung-may'
         env:
