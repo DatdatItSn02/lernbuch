@@ -1,10 +1,12 @@
 workflow: may-ao  job: may-ao  status: success
-commit: 73371d4dfc3540450a1d8460f79552247f699502  ref: work/may-ao  run: 51628717360
+commit: a0242cb1ef4a4835e28551014298ec357d89766c  ref: work/may-ao  run: 51629393678
 
-✘ SSH_HOST = (chưa đặt), cần là 35.198.247.83
-✘ SITE_URL = (chưa đặt), cần là https://35-198-247-83.sslip.io
-✘ ENV_GHI_DE: chưa đặt
-✘ Biến của repo chưa đúng: chưa nên deploy
+✔ SSH_HOST = 35.198.247.83 (mặc định trong workflow)
+✔ SITE_URL = https://35-198-247-83.sslip.io (mặc định trong workflow)
+✔ .env sẽ có dòng APP_URL=https://35-198-247-83.sslip.io (mặc định trong workflow)
+✔ .env sẽ có dòng DB_HOST=127.0.0.1 (mặc định trong workflow)
+✔ .env sẽ có dòng MAIL_MAILER=log (mặc định trong workflow)
+✔ Deploy và các workflow khác sẽ sang máy ảo này
 
 ----- cuối log -----
 Secret MAY_AO_SSH_KEY không có ký tự CR (các workflow khác đọc được nguyên văn)
@@ -19,9 +21,11 @@ Dịch vụ: active active active active
 Người dùng lernbuch: có
 Tên 35-198-247-83.sslip.io trỏ về: 35.198.247.83
 Cổng 80 từ ngoài: 403
-== Biến của repo
+== Máy chủ mà deploy và các workflow khác sẽ dùng
 DEPLOY_ENABLED: true
-✘ SSH_HOST = (chưa đặt), cần là 35.198.247.83
-✘ SITE_URL = (chưa đặt), cần là https://35-198-247-83.sslip.io
-✘ ENV_GHI_DE: chưa đặt
-✘ Biến của repo chưa đúng: chưa nên deploy
+✔ SSH_HOST = 35.198.247.83 (mặc định trong workflow)
+✔ SITE_URL = https://35-198-247-83.sslip.io (mặc định trong workflow)
+✔ .env sẽ có dòng APP_URL=https://35-198-247-83.sslip.io (mặc định trong workflow)
+✔ .env sẽ có dòng DB_HOST=127.0.0.1 (mặc định trong workflow)
+✔ .env sẽ có dòng MAIL_MAILER=log (mặc định trong workflow)
+✔ Deploy và các workflow khác sẽ sang máy ảo này
