@@ -186,6 +186,16 @@ jobs:
         run: |
           set -o pipefail
           if [ -n "$MK" ]; then
+            # Kiểm ngay ở đây cho khỏi chờ cả lượt cài gói rồi mới dừng. Chỉ nói lý do, không in độ dài hay ký tự nào.
+            mk_sach=$(printf '%s' "$MK" | tr -d '\r\n')
+            if ! [[ "$mk_sach" =~ ^[A-Za-z0-9]{16,128}$ ]]; then
+              if [[ "$mk_sach" =~ [^A-Za-z0-9] ]]; then ly="có ký tự không phải chữ cái không dấu hay chữ số (dấu cách, ký hiệu, chữ có dấu)"
+              elif [ "${#mk_sach}" -lt 16 ]; then ly="ngắn hơn 16 ký tự"
+              else ly="dài quá 128 ký tự"; fi
+              echo "✘ Secret MAY_AO_DB_PASSWORD không dùng được: $ly. Cần từ 16 đến 128 ký tự, chỉ gồm chữ cái không dấu và chữ số" | tee -a "$LOG"
+              exit 1
+            fi
+            unset mk_sach
             printf '%s' "$MK" | ssh "$QUAN_TRI@$MAY_CHU" 'umask 077; cat > ~/.lernbuch-db'
           else
             echo "Không có secret MAY_AO_DB_PASSWORD: giữ mật khẩu database đang có trên máy (lần dựng đầu thì bắt buộc phải có)" | tee -a "$LOG"
