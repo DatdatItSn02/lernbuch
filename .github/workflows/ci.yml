@@ -138,7 +138,7 @@ jobs:
         run: bash .github/scripts/report.sh web "${{ job.status }}" /tmp/web.log
 
   deploy:
-    name: deploy lên lernbuch.alwaysdata.net
+    name: deploy lên web thật
     needs: [php, web]
     # Tắt sẵn: bật bằng biến DEPLOY_ENABLED=true (Settings → Secrets and variables → Actions → Variables).
     if: vars.DEPLOY_ENABLED == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
@@ -146,9 +146,9 @@ jobs:
     timeout-minutes: 30
     concurrency: deploy-production
     env:
-      SSH_HOST: ssh-lernbuch.alwaysdata.net
+      SSH_HOST: ${{ vars.SSH_HOST || 'ssh-lernbuch.alwaysdata.net' }}
       SSH_USER: lernbuch
-      SITE_URL: https://lernbuch.alwaysdata.net
+      SITE_URL: ${{ vars.SITE_URL || 'https://lernbuch.alwaysdata.net' }}
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
@@ -178,7 +178,10 @@ jobs:
             echo "NAME=$NAME" >> "$GITHUB_ENV"
             ls -lh "/tmp/$NAME.tgz"; } 2>&1 | tee /tmp/deploy.log
         env:
-          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          # Máy chủ khác alwaysdata (biến SSH_HOST của repo, docs/huong-dan-may-ao.md): mật khẩu database của máy đó,
+          # và các dòng .env ghi đè (APP_URL, DB_HOST, MAIL_MAILER...) lấy từ biến ENV_GHI_DE
+          DB_PASSWORD: ${{ vars.SSH_HOST && secrets.MAY_AO_DB_PASSWORD || secrets.DB_PASSWORD }}
+          ENV_GHI_DE: ${{ vars.ENV_GHI_DE }}
           MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
@@ -192,7 +195,7 @@ jobs:
       - name: Nạp khoá SSH
         run: |
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
-          printf '%s\n' "${{ secrets.ALWAYSDATA_SSH_KEY }}" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "${{ vars.SSH_HOST && secrets.MAY_AO_SSH_KEY || secrets.ALWAYSDATA_SSH_KEY }}" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
           ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
           # Máy chủ có lúc rất chậm: báo sớm khi không kết nối được, giữ phiên SSH khi lệnh chạy lâu không in gì
           printf 'Host %s\n  ConnectTimeout 20\n  ServerAliveInterval 15\n  ServerAliveCountMax 8\n' "$SSH_HOST" >> ~/.ssh/config && chmod 600 ~/.ssh/config
@@ -202,7 +205,7 @@ jobs:
             ssh "$SSH_USER@$SSH_HOST" 'cd ~/lernbuch 2>/dev/null && echo "Bản đang chạy: $(basename "$(readlink -f current)")" && ( timeout 60 du -sh releases/* shared . 2>/dev/null || echo "(chưa đo xong trong 60 giây)" ) | sed "s/^/Dung lượng: /"' || true
             # Hai tác vụ định kỳ (schedule:run, queue:work) ghi một nhịp mỗi phút; thiếu nhịp là tác vụ trên alwaysdata đã dừng
             ssh "$SSH_USER@$SSH_HOST" 'php ~/lernbuch/current/artisan app:kiem-nhip -n 2>/dev/null | head -1' || true; } 2>&1 | tee -a /tmp/deploy.log
-      - name: Đưa lên alwaysdata, migrate, đổi bản
+      - name: Đưa lên máy chủ, migrate, đổi bản
         run: |
           set -o pipefail
           { ssh "$SSH_USER@$SSH_HOST" 'mkdir -p ~/lernbuch/incoming ~/lernbuch/bin'

@@ -12,15 +12,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      SSH_HOST: ssh-lernbuch.alwaysdata.net
+      SSH_HOST: ${{ vars.SSH_HOST || 'ssh-lernbuch.alwaysdata.net' }}
       SSH_USER: lernbuch
-      SITE_URL: https://lernbuch.alwaysdata.net
+      SITE_URL: ${{ vars.SITE_URL || 'https://lernbuch.alwaysdata.net' }}
     steps:
       - uses: actions/checkout@v4
       - name: Nạp khoá SSH
         run: |
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
-          printf '%s\n' "${{ secrets.ALWAYSDATA_SSH_KEY }}" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "${{ vars.SSH_HOST && secrets.MAY_AO_SSH_KEY || secrets.ALWAYSDATA_SSH_KEY }}" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
           ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
       - name: Quay lại bản trước
         run: |

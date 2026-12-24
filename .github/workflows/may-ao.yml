@@ -1,0 +1,203 @@
+name: may-ao
+
+# Việc trên máy ảo thay alwaysdata (docs/huong-dan-may-ao.md). Bấm chạy ở Actions → may-ao → Run workflow.
+#   kiem               chỉ xem: hệ điều hành, RAM, đĩa, quyền sudo, dịch vụ, tên của web đã trỏ về máy chưa. Không đổi gì.
+#   dung-may           chạy deploy/may-ao/dung-may.sh trên máy ảo (chạy lại được; mật khẩu database lấy từ secret MAY_AO_DB_PASSWORD).
+#   nap-database       tải một bản sao lưu ngoài (artifact sao-luu-YYYYMMDD của workflow sao-luu-ngoai), giải mã bằng
+#                      BACKUP_PASSPHRASE rồi nạp vào database của máy ảo (deploy/may-ao/nap-database.sh).
+#   lay-tu-alwaysdata  khi alwaysdata còn vào được bằng SSH: sao lưu database ở đó ngay lúc này, nạp vào máy ảo, và chép
+#                      các thư mục file dùng chung (ảnh, audio, file tải lên) sang máy ảo.
+# Vào máy ảo bằng người quản trị (biến MAY_AO_QUAN_TRI, mặc định quantri) với khoá ở secret MAY_AO_SSH_KEY; script dựng máy
+# chép khoá đó cho người dùng lernbuch (không có sudo) để deploy. Không in mật khẩu, không in dòng dữ liệu nào.
+# Báo cáo ghi vào nhánh ci-results (latest-may-ao-may-ao.txt).
+on:
+  workflow_dispatch:
+    inputs:
+      viec:
+        description: 'kiem: chỉ xem; dung-may: dựng máy chủ; nap-database: nạp bản sao lưu ngoài; lay-tu-alwaysdata: kéo dữ liệu từ máy chủ cũ'
+        type: choice
+        options: [kiem, dung-may, nap-database, lay-tu-alwaysdata]
+        default: kiem
+      may_chu:
+        description: 'Địa chỉ IP hay tên của máy ảo (bỏ trống: lấy biến SSH_HOST của repo)'
+        type: string
+        default: ''
+      ten_mien:
+        description: 'Tên của web (bỏ trống: <IP>.sslip.io theo địa chỉ IP của máy)'
+        type: string
+        default: ''
+      https:
+        description: 'dung-may: co = xin chứng chỉ Let''s Encrypt; khong = chỉ http'
+        type: choice
+        options: [co, khong]
+        default: co
+      ban_sao_luu:
+        description: 'nap-database: tên artifact sao lưu ngoài'
+        type: string
+        default: 'sao-luu-20261223'
+      ghi_de:
+        description: 'nap-database, lay-tu-alwaysdata: co = thay hết bảng đang có trên máy ảo (bản đang có được sao lưu trước)'
+        type: choice
+        options: [khong, co]
+        default: khong
+
+permissions:
+  contents: write   # chỉ để ghi kết quả vào nhánh ci-results
+  actions: read     # tải artifact sao lưu ngoài
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  may-ao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      MAY_CHU: ${{ inputs.may_chu || vars.SSH_HOST }}
+      QUAN_TRI: ${{ vars.MAY_AO_QUAN_TRI || 'quantri' }}
+      VIEC: ${{ inputs.viec }}
+      HTTPS: ${{ inputs.https }}
+      GHI_DE: ${{ inputs.ghi_de }}
+      BAN: ${{ inputs.ban_sao_luu }}
+      TEN_NHAP: ${{ inputs.ten_mien }}
+      MAY_CU: ssh-lernbuch.alwaysdata.net
+      LOG: /tmp/may-ao.log
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kiểm đầu vào, nạp khoá SSH
+        env:
+          KHOA: ${{ secrets.MAY_AO_SSH_KEY }}
+        run: |
+          set -o pipefail
+          dung() { echo "✘ $*" | tee -a "$LOG"; exit 1; }
+          [ -n "$MAY_CHU" ] || dung "Chưa có địa chỉ máy ảo: điền ô may_chu hoặc đặt biến SSH_HOST của repo"
+          [[ "$MAY_CHU" =~ ^[A-Za-z0-9]([A-Za-z0-9.-]{0,251}[A-Za-z0-9])?$ ]] || dung "Địa chỉ máy ảo không hợp lệ"
+          [[ "$MAY_CHU" != *alwaysdata* ]] || dung "Địa chỉ này là máy chủ alwaysdata, không phải máy ảo"
+          [[ "$QUAN_TRI" =~ ^[a-z_][a-z0-9_-]{0,31}$ ]] || dung "Tên người quản trị không hợp lệ (biến MAY_AO_QUAN_TRI)"
+          [[ "$BAN" =~ ^[A-Za-z0-9._-]{1,80}$ ]] || dung "Tên artifact không hợp lệ"
+          [ -n "$KHOA" ] || dung "Chưa có secret MAY_AO_SSH_KEY (khoá riêng của máy ảo): docs/huong-dan-may-ao.md, bước 4"
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$KHOA" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          ssh-keygen -y -f ~/.ssh/id_ed25519 >/dev/null 2>&1 || dung "Secret MAY_AO_SSH_KEY không đọc được: phải là toàn bộ file khoá riêng (cả dòng BEGIN và END), khoá không đặt passphrase"
+          ssh-keyscan -H "$MAY_CHU" >> ~/.ssh/known_hosts 2>/dev/null || true
+          printf 'Host *\n  ConnectTimeout 20\n  ServerAliveInterval 15\n  ServerAliveCountMax 8\n  BatchMode yes\n' >> ~/.ssh/config && chmod 600 ~/.ssh/config
+          ten="$TEN_NHAP"
+          if [ -z "$ten" ]; then
+            if [[ "$MAY_CHU" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then ten="${MAY_CHU//./-}.sslip.io"; else ten="$MAY_CHU"; fi
+          fi
+          [[ "$ten" =~ ^[A-Za-z0-9]([A-Za-z0-9.-]{0,251}[A-Za-z0-9])?$ ]] || dung "Tên của web không hợp lệ"
+          echo "TEN_MIEN=$ten" >> "$GITHUB_ENV"
+          echo "== may-ao: $VIEC trên $MAY_CHU (tên của web: $ten)" | tee -a "$LOG"
+          ssh "$QUAN_TRI@$MAY_CHU" 'echo "Vào được máy ảo bằng người quản trị"' 2>&1 | tee -a "$LOG" \
+            || dung "Không SSH được vào $QUAN_TRI@$MAY_CHU: kiểm khoá công khai đã dán vào máy ảo với tên người dùng $QUAN_TRI chưa, và cổng 22 đã mở chưa"
+      - name: Xem máy (không đổi gì)
+        run: |
+          set -o pipefail
+          { ssh "$QUAN_TRI@$MAY_CHU" '
+              . /etc/os-release; echo "Hệ điều hành: $PRETTY_NAME"
+              echo "Nhân: $(nproc); RAM: $(awk "/MemTotal/ {printf \"%d MB\", \$2/1024}" /proc/meminfo); tráo đổi: $(awk "/SwapTotal/ {printf \"%d MB\", \$2/1024}" /proc/meminfo)"
+              echo "Đĩa /: $(df -h / | awk "NR==2 {print \$3\" dùng, \"\$4\" còn\"}")"
+              sudo -n true 2>/dev/null && echo "sudo: có" || echo "sudo: KHÔNG (người quản trị phải có sudo không hỏi mật khẩu)"
+              echo "Dịch vụ: $(systemctl is-active apache2 php8.4-fpm mariadb cron 2>/dev/null | paste -sd" ")"
+              id lernbuch >/dev/null 2>&1 && echo "Người dùng lernbuch: có" || echo "Người dùng lernbuch: chưa (chưa dựng máy)"
+              [ -L /home/lernbuch/lernbuch/current ] 2>/dev/null && echo "Bản đang chạy: $(sudo -n readlink -f /home/lernbuch/lernbuch/current 2>/dev/null | xargs -r basename)" || true
+            '
+            dia=$(getent ahostsv4 "$TEN_MIEN" | awk '{print $1}' | head -1 || true)
+            echo "Tên $TEN_MIEN trỏ về: ${dia:-chưa trỏ đi đâu}"
+            echo "Cổng 80 từ ngoài: $(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "http://$MAY_CHU/" || echo 'không nối được')"; } 2>&1 | tee -a "$LOG"
+      - name: Dựng máy
+        if: inputs.viec == 'dung-may'
+        env:
+          MK: ${{ secrets.MAY_AO_DB_PASSWORD }}
+        run: |
+          set -o pipefail
+          if [ -n "$MK" ]; then
+            printf '%s' "$MK" | ssh "$QUAN_TRI@$MAY_CHU" 'umask 077; cat > ~/.lernbuch-db'
+          else
+            echo "Không có secret MAY_AO_DB_PASSWORD: giữ mật khẩu database đang có trên máy (lần dựng đầu thì bắt buộc phải có)" | tee -a "$LOG"
+          fi
+          scp -q deploy/may-ao/dung-may.sh "$QUAN_TRI@$MAY_CHU:/tmp/lernbuch-dung-may.sh"
+          ssh "$QUAN_TRI@$MAY_CHU" "
+            if [ -f ~/.lernbuch-db ]; then sudo install -m 600 -o root -g root ~/.lernbuch-db /root/.lernbuch-db; rm -f ~/.lernbuch-db; fi
+            sudo TEN_MIEN='$TEN_MIEN' HTTPS='$HTTPS' QUAN_TRI='$QUAN_TRI' bash /tmp/lernbuch-dung-may.sh; rc=\$?
+            rm -f /tmp/lernbuch-dung-may.sh; sudo rm -f /root/.lernbuch-db; exit \$rc" 2>&1 | tee -a "$LOG"
+          ssh "lernbuch@$MAY_CHU" 'echo "✔ Deploy vào được bằng người dùng lernbuch ($(php -r "echo PHP_VERSION;"))"' 2>&1 | tee -a "$LOG" \
+            || { echo "✘ Chưa SSH được bằng lernbuch@$MAY_CHU" | tee -a "$LOG"; exit 1; }
+          gd=$([ "$HTTPS" = co ] && echo https || echo http)
+          echo "Từ ngoài: $gd://$TEN_MIEN/ trả $(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "$gd://$TEN_MIEN/" || echo 'không nối được') (chưa deploy thì 403 hay 404 là đúng)" | tee -a "$LOG"
+          { echo; echo "Việc kế tiếp: đặt ba biến của repo (Settings → Secrets and variables → Actions → Variables):"
+            echo "  SSH_HOST = $MAY_CHU"
+            echo "  SITE_URL = $gd://$TEN_MIEN"
+            echo "  ENV_GHI_DE = ba dòng: APP_URL=$gd://$TEN_MIEN | DB_HOST=127.0.0.1 | MAIL_MAILER=log"; } | tee -a "$LOG"
+      - name: Nạp database từ bản sao lưu ngoài
+        if: inputs.viec == 'nap-database'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -o pipefail
+          umask 077
+          dung() { echo "✘ $*" | tee -a "$LOG"; rm -rf /tmp/sl; exit 1; }
+          [ -n "$BACKUP_PASSPHRASE" ] || dung "Chưa có secret BACKUP_PASSPHRASE: không giải mã được bản sao lưu ngoài"
+          mkdir -p /tmp/sl
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$BAN&per_page=1" --jq '.artifacts[0] | select(.expired == false) | .id' || true)
+          [ -n "$id" ] || dung "Không có artifact $BAN còn hạn (xem Actions → sao-luu-ngoai)"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > /tmp/sl/ban.zip
+          unzip -q -o /tmp/sl/ban.zip -d /tmp/sl
+          f=$(ls -1 /tmp/sl/*.gpg 2>/dev/null | head -1)
+          [ -n "$f" ] || dung "Artifact $BAN không có file .gpg"
+          printf '%s' "$BACKUP_PASSPHRASE" > /tmp/sl/mk
+          gpg --batch --yes --quiet --pinentry-mode loopback --passphrase-file /tmp/sl/mk -d -o /tmp/sl/ban.sql.gz "$f" 2>/dev/null \
+            || dung "Giải mã không được: BACKUP_PASSPHRASE hiện tại không khớp mật khẩu đã mã hoá bản $BAN"
+          rm -f /tmp/sl/mk
+          gzip -t /tmp/sl/ban.sql.gz || dung "Bản sao lưu giải mã ra không phải gzip lành"
+          echo "Bản $BAN: $(du -h /tmp/sl/ban.sql.gz | cut -f1) sau khi giải mã" | tee -a "$LOG"
+          scp -q /tmp/sl/ban.sql.gz "$QUAN_TRI@$MAY_CHU:/tmp/lernbuch-ban.sql.gz"
+          scp -q deploy/may-ao/nap-database.sh "$QUAN_TRI@$MAY_CHU:/tmp/lernbuch-nap-database.sh"
+          rm -rf /tmp/sl
+          ssh "$QUAN_TRI@$MAY_CHU" "sudo GHI_DE='$GHI_DE' bash /tmp/lernbuch-nap-database.sh /tmp/lernbuch-ban.sql.gz; rc=\$?
+            rm -f /tmp/lernbuch-ban.sql.gz /tmp/lernbuch-nap-database.sh; exit \$rc" 2>&1 | tee -a "$LOG"
+      - name: Kéo database và file từ alwaysdata sang máy ảo
+        if: inputs.viec == 'lay-tu-alwaysdata'
+        env:
+          KHOA_CU: ${{ secrets.ALWAYSDATA_SSH_KEY }}
+        run: |
+          set -o pipefail
+          umask 077
+          dung() { echo "✘ $*" | tee -a "$LOG"; rm -rf /tmp/sl; exit 1; }
+          [ -n "$KHOA_CU" ] || dung "Không còn secret ALWAYSDATA_SSH_KEY (khoá của máy chủ cũ)"
+          printf '%s\n' "$KHOA_CU" > ~/.ssh/id_cu && chmod 600 ~/.ssh/id_cu
+          ssh-keyscan -H "$MAY_CU" >> ~/.ssh/known_hosts 2>/dev/null || true
+          cu() { ssh -i ~/.ssh/id_cu -o IdentitiesOnly=yes "lernbuch@$MAY_CU" "$@"; }
+          cu 'echo "Vào được máy chủ cũ"' 2>&1 | tee -a "$LOG" || dung "Không SSH được vào alwaysdata (tài khoản còn bị khoá, hoặc khoá cũ đã đổi)"
+          mkdir -p /tmp/sl
+          echo "== Sao lưu database trên máy chủ cũ ngay lúc này" | tee -a "$LOG"
+          cu 'cd ~/lernbuch/current && php artisan app:sao-luu --ten=chuyen-may -n' 2>&1 | tail -2 | tee -a "$LOG" || dung "Sao lưu trên máy chủ cũ không chạy được"
+          ban=$(cu 'ls -1t ~/lernbuch/shared/storage/app/sao-luu/*.sql.gz | head -1')
+          [ -n "$ban" ] || dung "Không thấy bản sao lưu trên máy chủ cũ"
+          scp -q -i ~/.ssh/id_cu -o IdentitiesOnly=yes "lernbuch@$MAY_CU:$ban" /tmp/sl/ban.sql.gz
+          gzip -t /tmp/sl/ban.sql.gz || dung "Bản sao lưu tải về không phải gzip lành"
+          echo "Bản $(basename "$ban"): $(du -h /tmp/sl/ban.sql.gz | cut -f1)" | tee -a "$LOG"
+          scp -q /tmp/sl/ban.sql.gz "$QUAN_TRI@$MAY_CHU:/tmp/lernbuch-ban.sql.gz"
+          scp -q deploy/may-ao/nap-database.sh "$QUAN_TRI@$MAY_CHU:/tmp/lernbuch-nap-database.sh"
+          rm -rf /tmp/sl
+          ssh "$QUAN_TRI@$MAY_CHU" "sudo GHI_DE='$GHI_DE' bash /tmp/lernbuch-nap-database.sh /tmp/lernbuch-ban.sql.gz; rc=\$?
+            rm -f /tmp/lernbuch-ban.sql.gz /tmp/lernbuch-nap-database.sh; exit \$rc" 2>&1 | tee -a "$LOG"
+          echo "== Chép các thư mục file dùng chung (ảnh mỗi ngày, ảnh thẻ, audio, file tải lên, dữ liệu nhập)" | tee -a "$LOG"
+          for d in anh-ngay anh-tu audio storage/app/public lernweb; do
+            co=$(cu "[ -d ~/lernbuch/shared/$d ] && find ~/lernbuch/shared/$d -type f | wc -l || echo 0")
+            if [ "$co" = 0 ]; then echo "$d: không có file" | tee -a "$LOG"; continue; fi
+            cu "tar czf - -C ~/lernbuch/shared $d" | ssh "lernbuch@$MAY_CHU" 'mkdir -p ~/lernbuch/shared && tar xzf - -C ~/lernbuch/shared'
+            sang=$(ssh "lernbuch@$MAY_CHU" "find ~/lernbuch/shared/$d -type f | wc -l")
+            if [ "$sang" -ge "$co" ]; then echo "✔ $d: $co file ở máy cũ, $sang file ở máy ảo" | tee -a "$LOG"; else echo "✘ $d: $co file ở máy cũ nhưng chỉ $sang file ở máy ảo" | tee -a "$LOG"; exit 1; fi
+          done
+          rm -f ~/.ssh/id_cu
+      - name: Dọn
+        if: always()
+        run: rm -rf /tmp/sl ~/.ssh/id_ed25519 ~/.ssh/id_cu
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/report.sh may-ao "${{ job.status }}" "$LOG"

@@ -21,7 +21,7 @@ jobs:
           sparse-checkout: tools/cong-beta
       - name: Kiểm nhanh web thật
         run: |
-          python3 tools/cong-beta/kiem_ngoai.py https://lernbuch.alwaysdata.net --nhanh && exit 0
+          python3 tools/cong-beta/kiem_ngoai.py "${{ vars.SITE_URL || 'https://lernbuch.alwaysdata.net' }}" --nhanh && exit 0
           echo "Hỏng lần một, chờ 60 giây rồi thử lại"
           sleep 60
-          python3 tools/cong-beta/kiem_ngoai.py https://lernbuch.alwaysdata.net --nhanh
+          python3 tools/cong-beta/kiem_ngoai.py "${{ vars.SITE_URL || 'https://lernbuch.alwaysdata.net' }}" --nhanh
