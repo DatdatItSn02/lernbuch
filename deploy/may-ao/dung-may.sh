@@ -218,9 +218,11 @@ systemctl restart apache2
 buoc "Hai tác vụ mỗi phút: lịch và hàng đợi (như trên alwaysdata)"
 cat > /etc/cron.d/lernbuch <<CRON
 # Lernbuch (deploy/may-ao/dung-may.sh ghi file này). Chưa deploy lần nào thì hai dòng tự bỏ qua.
+# Worker chạy sau lịch 15 giây: cron bật cả hai cùng một giây, worker mà xong trước khi lịch kịp đưa việc của phút đó
+# vào hàng đợi thì việc nằm chờ sang phút sau, và /up/nhip (cần 8 nhịp trong 10 phút) chỉ đếm được chừng 6.
 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 * * * * * $NGUOI [ -f $APP/current/artisan ] && php $APP/current/artisan schedule:run >/dev/null 2>&1
-* * * * * $NGUOI [ -f $APP/current/artisan ] && php $APP/current/artisan queue:work --stop-when-empty --tries=3 --max-time=50 --memory=96 >/dev/null 2>&1
+* * * * * $NGUOI sleep 15; [ -f $APP/current/artisan ] && php $APP/current/artisan queue:work --stop-when-empty --tries=3 --max-time=40 --memory=96 >/dev/null 2>&1
 CRON
 chmod 644 /etc/cron.d/lernbuch
 systemctl enable --now cron >/dev/null

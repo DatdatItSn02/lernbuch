@@ -195,10 +195,12 @@ jobs:
           else
             echo "✘ Sau khi trả lại file php.ini: web chạy bản $(ban), /up trả $up" | tee -a "$LOG"; exit 1
           fi
-      - name: Lịch và hàng đợi chạy bằng cron (chờ ba phút rồi đếm nhịp)
+      - name: Lịch và hàng đợi chạy bằng cron (chờ bốn phút rồi đếm nhịp, gần như phút nào cũng phải có)
         run: |
-          sleep 200
-          if sudo -u lernbuch -H bash -c "cd $APP/current && php artisan app:kiem-nhip --phut=3 --toi-thieu=2 -n" 2>&1 | tee -a "$LOG"; then
+          # /up/nhip của giám sát cần 8 nhịp trong 10 phút. Trên máy ảo thật, khi worker và lịch bật cùng một giây thì chỉ
+          # được chừng 6 (worker xong trước khi lịch kịp đưa việc vào hàng đợi): phép thử lỏng "2 nhịp trong 3 phút" không bắt được.
+          sleep 240
+          if sudo -u lernbuch -H bash -c "cd $APP/current && php artisan app:kiem-nhip --phut=5 --toi-thieu=4 -n" 2>&1 | tee -a "$LOG"; then
             echo "✔ Cron ghi nhịp đều" | tee -a "$LOG"
           else
             echo "✘ Cron chưa ghi đủ nhịp" | tee -a "$LOG"; grep CRON /var/log/syslog | tail -8 | tee -a "$LOG" || true; exit 1
