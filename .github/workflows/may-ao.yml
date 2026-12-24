@@ -9,8 +9,9 @@ name: may-ao
 #                      các thư mục file dùng chung (ảnh, audio, file tải lên) sang máy ảo.
 #   xem-alwaysdata     chỉ xem máy chủ cũ: dòng lệnh (SSH) và đường chép file (SFTP) còn vào được không, mỗi thư mục file dùng
 #                      chung có bao nhiêu file, bản sao lưu database mới nhất ở đó là bản nào. Không ghi gì lên máy chủ cũ, không cần máy ảo.
-#   luu-tu-may-cu      cứu dữ liệu khỏi máy chủ cũ trước khi nó bị xoá, không cần máy ảo, chỉ đọc ở máy chủ cũ: tải các thư mục
-#                      file dùng chung qua SFTP, sao lưu database thẳng từ máy chủ database cũ (TLS); cả hai mã hoá bằng
+#   luu-tu-may-cu      cứu dữ liệu khỏi máy chủ cũ trước khi nó bị xoá, không cần máy ảo, chỉ đọc ở máy chủ cũ: tải bốn thư mục
+#                      file dùng chung (anh-ngay, anh-tu, audio, lernweb) qua SFTP, sao lưu database thẳng từ máy chủ database
+#                      cũ (TLS). Phải có lời đồng ý của người dùng trước khi chạy (đã đồng ý 24/12/2026). Cả hai mã hoá bằng
 #                      BACKUP_PASSPHRASE rồi cất vào artifact file-cu-YYYYMMDD và sao-luu-truc-tiep-YYYYMMDD (giữ 60 ngày).
 #   nap-file-cu        chép gói file-cu-YYYYMMDD (ô ban_file) sang thư mục dùng chung của máy ảo.
 #                      Bản sao-luu-truc-tiep-YYYYMMDD thì nạp bằng nap-database, điền tên vào ô ban_sao_luu.
@@ -308,11 +309,14 @@ jobs:
             lftp -u lernbuch,khong-dung -e "set cmd:fail-exit yes; set net:max-retries 3; set net:timeout 40; set net:reconnect-interval-base 5; set sftp:auto-confirm no; set sftp:connect-program 'ssh -a -x -i $HOME/.ssh/id_cu -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20'; $1; bye" "sftp://$MAY_CU"
           }
           SH
-      - name: Thư mục dùng chung ở máy chủ cũ (tên, số file, cỡ; không đọc nội dung file)
+      - name: Cài lftp (liệt kê cả cây thư mục và tải nhiều file song song qua SFTP)
         if: steps.vao.outputs.sftp == 'co'
         run: |
           sudo apt-get update -q >/dev/null 2>&1 || true
           sudo apt-get install -y -q lftp >/dev/null 2>&1 || { echo "✘ Không cài được lftp trên máy của GitHub" | tee -a "$LOG"; exit 1; }
+      - name: Thư mục dùng chung ở máy chủ cũ (tên, số file, cỡ; không đọc nội dung file)
+        if: inputs.viec == 'xem-alwaysdata' && steps.vao.outputs.sftp == 'co'
+        run: |
           . /tmp/lf.sh
           echo "Trong shared/: $(lf 'cls -1 -B -F lernbuch/shared/' 2>/dev/null | tr '\n' ' ')" | tee -a "$LOG"
           echo "Trong shared/storage/app/: $(lf 'cls -1 -B -F lernbuch/shared/storage/app/' 2>/dev/null | tr '\n' ' ')" | tee -a "$LOG"
@@ -336,7 +340,8 @@ jobs:
           [ -n "$BACKUP_PASSPHRASE" ] || { echo "✘ Chưa có secret BACKUP_PASSPHRASE: không mã hoá được nên không tải file" | tee -a "$LOG"; echo "HONG_FILE=1" >> "$GITHUB_ENV"; exit 0; }
           mkdir -p /tmp/cu/shared "$RA"
           hong=0; tong=0
-          for d in anh-ngay anh-tu audio lernweb storage/app/public; do
+          # Đúng bốn thư mục người dùng đã đồng ý cho tải (24/12/2026); không lấy .env, storage/app/private, log
+          for d in anh-ngay anh-tu audio lernweb; do
             if ! lf "cls -1 lernbuch/shared/$d/" >/dev/null 2>&1; then echo "shared/$d: không có ở máy chủ cũ" | tee -a "$LOG"; continue; fi
             xa=$(lf "find lernbuch/shared/$d" 2>/dev/null | grep -vc '/$' || true)
             mkdir -p "/tmp/cu/shared/$d"
