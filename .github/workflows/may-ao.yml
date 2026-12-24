@@ -103,8 +103,34 @@ jobs:
           [[ "$BAN_FILE" =~ ^[A-Za-z0-9._-]{1,80}$ ]] || dung "Tên artifact gói file không hợp lệ"
           [ -n "$KHOA" ] || dung "Chưa có secret MAY_AO_SSH_KEY (khoá riêng của máy ảo): docs/huong-dan-may-ao.md, bước 4"
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
-          printf '%s\n' "$KHOA" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
-          pub=$(ssh-keygen -y -f ~/.ssh/id_ed25519 2>/dev/null) || dung "Secret MAY_AO_SSH_KEY không đọc được: phải là toàn bộ file khoá riêng (cả dòng BEGIN và END), khoá không đặt passphrase"
+          # Dán từ Windows có thể kèm ký tự xuống dòng kiểu CRLF, OpenSSH trên Linux không đọc được khoá như vậy: bỏ ký tự \r
+          printf '%s\n' "$KHOA" | tr -d '\r' > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          if ! pub=$(ssh-keygen -y -P '' -f ~/.ssh/id_ed25519 2>/tmp/khoa-loi.txt); then
+            # Nói rõ secret đang chứa thứ gì (chỉ hình dạng, không in nội dung)
+            dau=$(grep -v '^[[:space:]]*$' ~/.ssh/id_ed25519 | head -1 || true)
+            cuoi=$(grep -v '^[[:space:]]*$' ~/.ssh/id_ed25519 | tail -1 || true)
+            so_dong=$(grep -vc '^[[:space:]]*$' ~/.ssh/id_ed25519 || true)
+            if [[ "$dau" =~ ^(ssh-(ed25519|rsa|dss)|ecdsa-sha2-[a-z0-9-]+|sk-[a-z0-9@.-]+)[[:space:]] ]]; then
+              la="khoá công khai (nội dung file .pub), không phải khoá riêng"
+            elif [[ "$dau" == PuTTY-User-Key-File* ]]; then
+              la="file .ppk của PuTTY, không phải khoá kiểu OpenSSH"
+            elif [[ "$dau" =~ ^-----BEGIN\ [A-Z\ ]*PRIVATE\ KEY-----$ ]]; then
+              if ! [[ "$cuoi" =~ ^-----END\ [A-Z\ ]*PRIVATE\ KEY-----$ ]]; then
+                la="khoá riêng bị thiếu phần cuối (không có dòng END), $so_dong dòng"
+              elif grep -q -i 'passphrase' /tmp/khoa-loi.txt; then
+                la="khoá riêng có đặt passphrase (workflow không nhập passphrase được)"
+              else
+                la="khoá riêng có dòng BEGIN và END nhưng phần giữa hỏng (thiếu dòng hoặc bị đổi khi dán), $so_dong dòng"
+              fi
+            elif [[ "$dau" == -----BEGIN* ]]; then
+              la="khoá riêng bị dán dồn thành một dòng (mất dấu xuống dòng), $so_dong dòng"
+            else
+              la="thứ không phải file khoá: dòng đầu không phải dòng BEGIN, $so_dong dòng"
+            fi
+            rm -f ~/.ssh/id_ed25519 /tmp/khoa-loi.txt
+            dung "Secret MAY_AO_SSH_KEY không đọc được: nó đang chứa $la. Cần toàn bộ nội dung file khoá riêng lernbuch_mayao (file không có đuôi .pub), khoá không đặt passphrase"
+          fi
+          rm -f /tmp/khoa-loi.txt
           # Chữ ghi kèm trong khoá: Google Cloud lấy phần trước dấu @ của nó làm tên người dùng khi dán khoá công khai vào máy ảo.
           # Dấu vân và tên này không phải bí mật; in ra để so với mục SSH Keys của máy ảo khi không vào được.
           ten_khoa=$(awk '{ $1 = ""; $2 = ""; sub(/^ +/, ""); print }' <<<"$pub" | sed -E 's/@.*$//')
