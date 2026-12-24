@@ -91,8 +91,9 @@ Xem bằng `viec=xem-alwaysdata`, chỉ lệnh đọc, bằng khoá deploy cũ:
 - Việc tải các thư mục trên về (và sao lưu database nối thẳng) đã viết xong ở nhánh `thu/xem-may-cu` (`viec=luu-tu-may-cu`,
   `nap-file-cu`) nhưng **chưa chạy: phải có lời đồng ý của người dùng** vì là lấy dữ liệu từ máy chủ đang bị khoá.
   alwaysdata hẹn xoá ngày 26/12/2026.
-- Không lấy được file thì dựng lại: `nap-anh` và `nap-anh-tu` với `tai_lai=co`, `audio`; riêng 194 file `lernweb` (file
-  nhập do người dùng tải lên) phải tải lên lại từ máy người dùng nếu cần nhập lại.
+- Không lấy được file thì dựng lại: `nap-anh` và `nap-anh-tu` với `tai_lai=co`, `audio`. Thư mục `lernweb` là file nguồn
+  của các lần nhập Đức–Anh, nội dung đã nằm trong database: phần `lo-trinh/raw_v7` workflow `nhap-lernweb` tự chép lại từ
+  nhánh `work/raw-lernweb`; ba gói `lesen`, `schreiben`, `sprechen` do người dùng tự tải lên, chỉ cần tải lại khi muốn nhập lại.
 
 ## Khác với alwaysdata, cần nhớ
 
