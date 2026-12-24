@@ -105,7 +105,9 @@ jobs:
           kiem "lernbuch không có sudo" "$(sudo -u lernbuch sudo -n true >/dev/null 2>&1 && echo co || echo khong)" khong
           kiem ".env chỉ lernbuch đọc được" "$(sudo stat -c '%U %a' "$APP/shared/.env")" "lernbuch 600"
           kiem "Database có đủ bảng" "$([ "$(sudo mariadb -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = 'lernbuch_app'")" -gt 100 ] && echo du || echo thieu)" du
-          if ra=$(sudo -u lernbuch -H php "$APP/current/artisan" app:sao-luu --ten=thu -n 2>&1); then
+          # Chạy artisan bằng lernbuch phải đứng trong thư mục lernbuch vào được (như cron, như deploy): thư mục làm việc
+          # của máy GitHub thì lernbuch không vào được, và lệnh gọi công cụ ngoài của Laravel sẽ hỏng vì vậy
+          if ra=$(sudo -u lernbuch -H bash -c "cd $APP/current && php artisan app:sao-luu --ten=thu -n" 2>&1); then
             echo "✔ Sao lưu database chạy được (mariadb-dump): $(echo "$ra" | tail -1)" | tee -a "$LOG"
           else
             echo "✘ Sao lưu database không chạy được: $(echo "$ra" | tail -3 | tr '\n' ' ')" | tee -a "$LOG"; hong=1
@@ -116,13 +118,13 @@ jobs:
               --default-character-set=utf8mb4 --result-file=/tmp/thu.sql lernbuch_app 2>&1 | head -5 | tee -a "$LOG" || true
             echo "File dump thử: $(sudo -u lernbuch stat -c '%s byte' /tmp/thu.sql 2>/dev/null || echo 'không có'); đuôi: $(sudo -u lernbuch tail -c 60 /tmp/thu.sql 2>/dev/null | tr '\n' ' ')" | tee -a "$LOG"
             sudo -u lernbuch rm -f /tmp/thu.cnf /tmp/thu.sql
-            sudo -u lernbuch bash -c "ls -la $APP/shared/storage/app/ | head -8" | tee -a "$LOG" || true
+            sudo -u lernbuch bash -c "cd / && ls -la $APP/shared/storage/app/ | head -8" | tee -a "$LOG" || true
           fi
           [ "$hong" = 0 ] || { sudo tail -30 /var/log/apache2/lernbuch-error.log | tee -a "$LOG"; sudo -u lernbuch bash -c "tail -40 $APP/shared/storage/logs/*.log" 2>/dev/null | tee -a "$LOG"; exit 1; }
       - name: Lịch và hàng đợi chạy bằng cron (chờ ba phút rồi đếm nhịp)
         run: |
           sleep 200
-          if sudo -u lernbuch -H php "$APP/current/artisan" app:kiem-nhip --phut=3 --toi-thieu=2 -n 2>&1 | tee -a "$LOG"; then
+          if sudo -u lernbuch -H bash -c "cd $APP/current && php artisan app:kiem-nhip --phut=3 --toi-thieu=2 -n" 2>&1 | tee -a "$LOG"; then
             echo "✔ Cron ghi nhịp đều" | tee -a "$LOG"
           else
             echo "✘ Cron chưa ghi đủ nhịp" | tee -a "$LOG"; grep CRON /var/log/syslog | tail -8 | tee -a "$LOG" || true; exit 1
@@ -135,7 +137,7 @@ jobs:
       - name: Nạp lại database từ một bản sao lưu (như khi chuyển máy chủ), web vẫn chạy
         run: |
           set -o pipefail
-          ban=$(sudo -u lernbuch bash -c "ls -1t $APP/shared/storage/app/sao-luu/*.sql.gz | head -1")
+          ban=$(sudo -u lernbuch bash -c "cd / && ls -1t $APP/shared/storage/app/sao-luu/*.sql.gz | head -1")
           sudo cp "$ban" /tmp/ban.sql.gz && sudo chmod 644 /tmp/ban.sql.gz
           sudo bash deploy/may-ao/nap-database.sh /tmp/ban.sql.gz 2>&1 | tee /tmp/nap1.log | tee -a "$LOG" && { echo "✘ Database đang có bảng mà vẫn nạp đè khi chưa cho phép" | tee -a "$LOG"; exit 1; } || true
           grep -q 'đang có' /tmp/nap1.log || { echo "✘ Thiếu lời báo database đang có bảng" | tee -a "$LOG"; exit 1; }

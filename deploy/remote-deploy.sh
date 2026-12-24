@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Chạy trên alwaysdata. Dùng: remote-deploy.sh <tên-bản>
+# Chạy trên máy chủ (alwaysdata hay máy ảo dựng bằng deploy/may-ao/dung-may.sh). Dùng: remote-deploy.sh <tên-bản>
 # Cần sẵn: ~/lernbuch/incoming/<tên-bản>.tgz và ~/lernbuch/incoming/<tên-bản>.env (từ workflow deploy).
 # Sao lưu (khi có migration mới) rồi migration chạy trên bản mới trước khi đổi current: lỗi thì dừng, bản đang chạy giữ nguyên.
 set -euo pipefail
@@ -50,7 +50,8 @@ fi
 mv -f "$APP/shared/.env.new" "$APP/shared/.env"
 ln -sfn "$APP/shared/.env" "$REL/.env"
 cd "$REL"
-if [ -z "$KEY" ]; then php artisan key:generate --force -n; fi
+KHOA_MOI=""
+if [ -z "$KEY" ]; then php artisan key:generate --force -n; KHOA_MOI=1; fi
 
 # Có migration mới thì sao lưu database trước (storage/app/sao-luu, giữ 7 bản); sao lưu hỏng thì dừng, không migrate
 echo "== Sao lưu database (khi có migration mới, giữ 7 bản)"
@@ -61,6 +62,13 @@ php artisan migrate --force -n
 
 echo "== Dữ liệu khởi tạo (seed.sql: ngôn ngữ, khoá học, vai trò; chạy lại không nhân đôi, không đè chỗ đã sửa trong admin)"
 php artisan db:seed --force -n
+
+# Máy chủ vừa sinh APP_KEY (máy mới, database nạp từ máy cũ): mã xác thực hai bước mã hoá bằng khoá cũ không đọc được nữa,
+# gỡ để các tài khoản đó còn đăng nhập được bằng mật khẩu. Lệnh hỏng thì vẫn deploy tiếp (chạy tay được sau).
+if [ -n "$KHOA_MOI" ]; then
+  echo "== APP_KEY mới: gỡ xác thực hai bước không còn giải mã được"
+  php artisan app:don-ma-hoa-cu -n || echo "(bỏ qua: app:don-ma-hoa-cu không chạy được, chạy tay sau khi deploy)"
+fi
 
 echo "== Cache cấu hình, route, view"
 php artisan optimize -n

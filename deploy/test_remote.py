@@ -153,6 +153,29 @@ class RemoteScriptsTest(unittest.TestCase):
         sao_luu = f"artisan app:sao-luu --neu-co-migration --ten={name} -n"
         self.assertEqual(lenh.index(sao_luu) + 1, lenh.index("artisan migrate --force -n"))
 
+    def test_deploy_may_chu_moi_sinh_app_key_thi_go_ma_hai_buoc_cu_lan_sau_thi_khong(self):
+        # Máy chủ mới (chưa có shared/.env): sinh APP_KEY rồi gọi app:don-ma-hoa-cu sau seed, trước khi nhớ cấu hình
+        name = "20260104000000-ddddddd"
+        self.goi_ban(name)
+        r = self.chay("remote-deploy.sh", name)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        lenh = (self.home / "php.log").read_text().splitlines()
+        self.assertIn("artisan key:generate --force -n", lenh)
+        self.assertLess(lenh.index("artisan key:generate --force -n"), lenh.index("artisan migrate --force -n"))
+        self.assertEqual(lenh.index("artisan app:don-ma-hoa-cu -n"), lenh.index("artisan db:seed --force -n") + 1)
+        self.assertLess(lenh.index("artisan app:don-ma-hoa-cu -n"), lenh.index("artisan optimize -n"))
+        self.assertIn("== APP_KEY mới", r.stdout)
+        # Lần deploy sau: máy đã có APP_KEY, không sinh lại và không gỡ gì
+        (self.home / "php.log").unlink()
+        name2 = "20260105000000-eeeeeee"
+        self.goi_ban(name2)
+        r = self.chay("remote-deploy.sh", name2)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        lenh = (self.home / "php.log").read_text().splitlines()
+        self.assertNotIn("artisan key:generate --force -n", lenh)
+        self.assertNotIn("artisan app:don-ma-hoa-cu -n", lenh)
+        self.assertNotIn("== APP_KEY mới", r.stdout)
+
     def test_deploy_khong_do_duoc_database_van_xong(self):
         self.ban("20260101000000-aaaaaaa", tot=True)
         self.dat_current("20260101000000-aaaaaaa")
