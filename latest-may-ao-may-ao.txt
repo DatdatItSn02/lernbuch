@@ -1,24 +1,9 @@
 workflow: may-ao  job: may-ao  status: failure
-commit: fd12e177bef6b6078825488d8a814e0b59996913  ref: work/may-ao  run: 51519335008
+commit: 6c6084e21a80f13bcbd537b4952654b2fc7ad236  ref: work/may-ao  run: 51578440426
 
-✘ Dòng lệnh (SSH): không chạy được lệnh. Máy chủ trả lời: This account is currently not available.
-✔ Đường chép file (SFTP): vào được
-✔ shared/anh-ngay: tải về đủ 300 file, 70M
-✔ shared/anh-tu: tải về đủ 514 file, 16M
-✔ shared/audio: tải về đủ 8466 file, 53M
-✔ shared/lernweb: tải về đủ 194 file, 128M
-✔ Gói file đã mã hoá: 9474 file, 253M; giải mã thử đếm đủ. Artifact: file-cu-20261224
-✘ Database cũ: không nối được. ERROR 1045 (28000): Access denied for user 'lernbuch_app'@'52.232.197.17' (using password: YES)
-✘ luu-tu-may-cu: có phần không làm được (xem các dòng ✘ ở trên)
+✘ Không SSH được vào quantri@35.198.247.83: kiểm khoá công khai đã dán vào máy ảo với tên người dùng quantri chưa, và cổng 22 đã mở chưa
 
 ----- cuối log -----
-== may-ao: luu-tu-may-cu (ssh-lernbuch.alwaysdata.net), chỉ đọc ở máy chủ cũ
-✘ Dòng lệnh (SSH): không chạy được lệnh. Máy chủ trả lời: This account is currently not available.
-✔ Đường chép file (SFTP): vào được
-✔ shared/anh-ngay: tải về đủ 300 file, 70M
-✔ shared/anh-tu: tải về đủ 514 file, 16M
-✔ shared/audio: tải về đủ 8466 file, 53M
-✔ shared/lernweb: tải về đủ 194 file, 128M
-✔ Gói file đã mã hoá: 9474 file, 253M; giải mã thử đếm đủ. Artifact: file-cu-20261224
-✘ Database cũ: không nối được. ERROR 1045 (28000): Access denied for user 'lernbuch_app'@'52.232.197.17' (using password: YES)
-✘ luu-tu-may-cu: có phần không làm được (xem các dòng ✘ ở trên)
+== may-ao: kiem trên 35.198.247.83 (tên của web: 35-198-247-83.sslip.io)
+quantri@35.198.247.83: Permission denied (publickey).
+✘ Không SSH được vào quantri@35.198.247.83: kiểm khoá công khai đã dán vào máy ảo với tên người dùng quantri chưa, và cổng 22 đã mở chưa
