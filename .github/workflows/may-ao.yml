@@ -238,6 +238,15 @@ jobs:
           if ! grep -q '^VAO_DUOC$' <<<"$ra"; then
             echo "✘ Không chạy được lệnh trên máy chủ cũ. Máy chủ trả lời:" | tee -a "$LOG"
             sed 's/^/   /' <<<"${ra:-(không có chữ nào)}" | tee -a "$LOG"
+            # Không có dòng lệnh thì thử đường chép file (SFTP), chỉ liệt kê: còn đường này thì vẫn tải được bản sao lưu và ảnh về
+            sf=$(printf 'ls -l lernbuch/shared/storage/app/sao-luu\n' | sftp -q -b - -i ~/.ssh/id_cu -o IdentitiesOnly=yes -o BatchMode=yes \
+              -o ConnectTimeout=20 "lernbuch@$MAY_CU" 2>&1 | tail -6 | cut -c1-200 || true)
+            if grep -q '\.sql\.gz' <<<"$sf"; then
+              echo "✔ Đường chép file (SFTP) còn vào được, thư mục sao lưu có:" | tee -a "$LOG"
+            else
+              echo "✘ Đường chép file (SFTP) cũng không vào được. Máy chủ trả lời:" | tee -a "$LOG"
+            fi
+            sed 's/^/   /' <<<"${sf:-(không có chữ nào)}" | tee -a "$LOG"
             exit 1
           fi
           echo "✔ Vào được máy chủ cũ bằng SSH và chạy được lệnh" | tee -a "$LOG"
