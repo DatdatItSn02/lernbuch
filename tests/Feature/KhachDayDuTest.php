@@ -101,7 +101,8 @@ it('AI: chưa khai thì cần ngày sinh, rồi cần đồng ý, rồi dùng đ
 
     $r = khachNhanCookie($this->putJson('/api/v1/toi/ngay-sinh', ['birth_date' => '1990-01-01'])->assertOk());
     expect($r->json('data.ai.state'))->toBe('need_consent')->and($this->getJson('/api/v1/toi')->json('data.ai.state'))->toBe('need_consent');
-    $r->assertPlainCookie(KhachRieng::COOKIE, gmmktime(0, 0, 0, 1, 1, 1990).'|');
+    // Cookie: ngày sinh, chưa có lời đồng ý, rồi chữ ký của máy chủ
+    expect((string) $r->getCookie(KhachRieng::COOKIE, false)?->getValue())->toMatch('/^'.gmmktime(0, 0, 0, 1, 1, 1990).'\|\|[0-9a-f]{32}$/');
 
     $r = khachNhanCookie($this->putJson('/api/v1/toi/dong-y-ai', ['granted' => true, 'version' => DongYAi::phienBan()])->assertOk());
     expect($r->json('data.ai.state'))->toBe('ready')->and($r->json('data.ai.limit'))->toBeGreaterThan(0)
@@ -123,10 +124,23 @@ it('AI: trình duyệt khác (không có cookie) không được hưởng lời 
     khachKhaiVaDongY();
     expect($this->getJson('/api/v1/toi')->json('data.ai.state'))->toBe('ready');
 
-    foreach (['', 'abc', '631152000', '631152000|v 1', str_repeat('9', 12).'|x', '|'.DongYAi::phienBan()] as $sai) {
+    $that = (string) collect($this->unencryptedCookies)->get(KhachRieng::COOKIE);
+    $tuViet = [
+        '', 'abc', '631152000', '631152000|v 1', str_repeat('9', 12).'|x', '|'.DongYAi::phienBan(),
+        // Tự viết "đã khai, đã đồng ý" không có chữ ký, chữ ký bịa, và cookie thật bị sửa ngày sinh
+        '631152000|'.DongYAi::phienBan(),
+        '631152000|'.DongYAi::phienBan().'|'.str_repeat('0', 32),
+        preg_replace('/^[^|]*/', '0', $that),
+    ];
+
+    foreach ($tuViet as $sai) {
         $this->withUnencryptedCookie(KhachRieng::COOKIE, $sai);
         expect($this->getJson('/api/v1/toi')->json('data.ai.state'))->toBe('need_birth_date', "cookie: {$sai}");
     }
+
+    // Cookie thật đặt lại thì vẫn dùng được
+    $this->withUnencryptedCookie(KhachRieng::COOKIE, $that);
+    expect($that)->toMatch('/^631152000\|[^|]+\|[0-9a-f]{32}$/')->and($this->getJson('/api/v1/toi')->json('data.ai.state'))->toBe('ready');
 });
 
 it('AI: khách chưa đủ tuổi bị từ chối; chưa đồng ý thì bài viết không được gửi cho AI', function () {
@@ -135,8 +149,9 @@ it('AI: khách chưa đủ tuổi bị từ chối; chưa đồng ý thì bài v
     khachNhanCookie($this->putJson('/api/v1/toi/ngay-sinh', ['birth_date' => now()->subYears(10)->format('Y-m-d')])->assertOk()->assertJsonPath('data.ai.state', 'underage'));
     $this->postJson("/api/v1/viet/{$viet}/nop", ['text' => BAI_VIET_MAU])->assertForbidden()->assertJsonPath('code', 'ai_chua_du_tuoi');
 
-    // Người khác, đủ tuổi nhưng chưa đồng ý
-    $this->withUnencryptedCookie(KhachRieng::COOKIE, gmmktime(0, 0, 0, 1, 1, 1990).'|');
+    // Người khác (trình duyệt khác, chưa có cookie), đủ tuổi nhưng chưa đồng ý
+    $this->unencryptedCookies = [];
+    khachNhanCookie($this->putJson('/api/v1/toi/ngay-sinh', ['birth_date' => '1990-01-01'])->assertOk()->assertJsonPath('data.ai.state', 'need_consent'));
     $this->postJson("/api/v1/viet/{$viet}/nop", ['text' => BAI_VIET_MAU])->assertForbidden()->assertJsonPath('code', 'ai_can_dong_y');
     expect(DB::table('writing_submissions')->count())->toBe(0);
 });
@@ -151,6 +166,17 @@ it('AI: đã khai và đồng ý thì AI chấm bài viết của khách, bài �
 
     expect(DB::table('writing_submissions')->where('user_id', $khach->id)->count())->toBe(1)
         ->and($this->getJson('/api/v1/toi')->json('data.ai.used'))->toBeGreaterThanOrEqual(1);
+});
+
+it('AI của khách qua lớp cookie của trình duyệt (yêu cầu từ app, Sanctum): cookie khach_ai đi về nguyên dạng, khai và đồng ý xong thì dùng được', function () {
+    batAi();
+    // Có Referer của app thì Sanctum coi là yêu cầu từ trình duyệt: lớp mã hoá cookie và phiên chạy như trên web thật.
+    // Cookie khach_ai phải nằm trong danh sách không mã hoá (bootstrap/app.php), nếu không lần sau máy chủ đọc ra rỗng.
+    $this->withHeaders(['Referer' => rtrim((string) config('app.url'), '/').'/app/hoi-ai']);
+    khachKhaiVaDongY();
+
+    expect((string) collect($this->unencryptedCookies)->get(KhachRieng::COOKIE))->toMatch('/^631152000\|[^|]+\|[0-9a-f]{32}$/')
+        ->and($this->getJson('/api/v1/toi')->json('data.ai.state'))->toBe('ready');
 });
 
 it('AI tắt chung thì khách cũng không thấy AI', function () {
