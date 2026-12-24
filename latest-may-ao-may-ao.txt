@@ -1,10 +1,13 @@
 workflow: may-ao  job: may-ao  status: success
-commit: f1a0bdefc1cc4d831eff046f3dba662ac60e5290  ref: work/may-ao  run: 51621342898
+commit: f1a0bdefc1cc4d831eff046f3dba662ac60e5290  ref: work/may-ao  run: 51621522793
 
+✔ Có chứng chỉ, tự gia hạn bằng certbot.timer
+✔ Dựng máy xong
+✔ Deploy vào được bằng người dùng lernbuch (8.4.28)
 
 ----- cuối log -----
 Khoá trong secret MAY_AO_SSH_KEY: loại ssh-ed25519, dấu vân SHA256:N8OitoEEon/2aVzHWOaYhGA+CB2FG8lNeyD40VjV+jY, tên ghi trong khoá: "quantri"
-== may-ao: kiem trên 35.198.247.83 (tên của web: 35-198-247-83.sslip.io)
+== may-ao: dung-may trên 35.198.247.83 (tên của web: 35-198-247-83.sslip.io)
 Vào được máy ảo bằng người quản trị
 Hệ điều hành: Ubuntu 24.04.5 LTS
 Nhân: 2; RAM: 1959 MB; tráo đổi: 2047 MB
@@ -14,3 +17,219 @@ Dịch vụ: active active active active
 Người dùng lernbuch: có
 Tên 35-198-247-83.sslip.io trỏ về: 35.198.247.83
 Cổng 80 từ ngoài: 200
+
+== Máy: Ubuntu 24.04.5 LTS, 2 nhân, 1959 MB RAM, đĩa còn 24G
+
+== Vùng nhớ tráo đổi (máy dưới 4 GB RAM cần để MariaDB và PHP không bị hệ điều hành tắt)
+Không cần hoặc đã có: /swapfile   2G 
+
+== Gói hệ thống
+Hit:1 http://security.ubuntu.com/ubuntu noble-security InRelease
+Hit:2 http://asia-southeast1.gce.archive.ubuntu.com/ubuntu noble InRelease
+Hit:3 http://asia-southeast1.gce.archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:4 http://asia-southeast1.gce.archive.ubuntu.com/ubuntu noble-backports InRelease
+Hit:5 https://ppa.launchpadcontent.net/cloud-images/google-cloud/ubuntu noble InRelease
+Hit:6 https://ppa.launchpadcontent.net/ondrej/php/ubuntu noble InRelease
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+ca-certificates is already the newest version (20261130ubuntu0.24.04.1).
+curl is already the newest version (8.5.0-2ubuntu10.17).
+gnupg is already the newest version (2.4.4-2ubuntu17.7).
+lsb-release is already the newest version (12.0-2).
+software-properties-common is already the newest version (0.99.49.4).
+acl is already the newest version (2.3.2-1build1.1).
+unzip is already the newest version (6.0-28ubuntu4.1).
+cron is already the newest version (3.0pl1-184ubuntu2).
+0 upgraded, 0 newly installed, 0 to remove and 9 not upgraded.
+Reading package lists...
+Building dependency tree...
+Reading state information...
+apache2 is already the newest version (2.4.58-1ubuntu8.21).
+mariadb-server is already the newest version (1:10.11.14-0ubuntu0.24.04.1).
+mariadb-client is already the newest version (1:10.11.14-0ubuntu0.24.04.1).
+php8.4-fpm is already the newest version (8.4.28-2+ubuntu24.04.1+deb.sury.org+1).
+php8.4-cli is already the newest version (8.4.28-2+ubuntu24.04.1+deb.sury.org+1).
+php8.4-mysql is already the newest version (8.4.28-2+ubuntu24.04.1+deb.sury.org+1).
+php8.4-sqlite3 is already the newest version (8.4.28-2+ubuntu24.04.1+deb.sury.org+1).
+php8.4-mbstring is already the newest version (8.4.28-2+ubuntu24.04.1+deb.sury.org+1).
+php8.4-intl is already the newest version (8.4.28-2+ubuntu24.04.1+deb.sury.org+1).
+php8.4-zip is already the newest version (8.4.28-2+ubuntu24.04.1+deb.sury.org+1).
+php8.4-bcmath is already the newest version (8.4.28-2+ubuntu24.04.1+deb.sury.org+1).
+php8.4-gd is already the newest version (8.4.28-2+ubuntu24.04.1+deb.sury.org+1).
+php8.4-curl is already the newest version (8.4.28-2+ubuntu24.04.1+deb.sury.org+1).
+php8.4-xml is already the newest version (8.4.28-2+ubuntu24.04.1+deb.sury.org+1).
+ufw is already the newest version (0.36.2-6).
+fail2ban is already the newest version (1.0.2-3ubuntu0.1).
+unattended-upgrades is already the newest version (2.9.1+nmu4ubuntu1).
+0 upgraded, 0 newly installed, 0 to remove and 9 not upgraded.
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  augeas-lenses libaugeas0 python3-acme python3-augeas python3-certbot
+  python3-configargparse python3-icu python3-josepy python3-openssl
+  python3-parsedatetime python3-rfc3339 python3-tz
+Suggested packages:
+  augeas-doc python-certbot-doc python3-certbot-nginx augeas-tools
+  python-acme-doc python-certbot-apache-doc python-openssl-doc
+  python3-openssl-dbg
+The following NEW packages will be installed:
+  augeas-lenses certbot libaugeas0 python3-acme python3-augeas python3-certbot
+  python3-certbot-apache python3-configargparse python3-icu python3-josepy
+  python3-openssl python3-parsedatetime python3-rfc3339 python3-tz
+0 upgraded, 14 newly installed, 0 to remove and 9 not upgraded.
+Need to get 1737 kB of archives.
+After this operation, 8963 kB of additional disk space will be used.
+Get:1 http://asia-southeast1.gce.archive.ubuntu.com/ubuntu noble/universe amd64 augeas-lenses all 1.14.1-1build2 [323 kB]
+Get:2 http://asia-southeast1.gce.archive.ubuntu.com/ubuntu noble/universe amd64 libaugeas0 amd64 1.14.1-1build2 [166 kB]
+Get:3 http://asia-southeast1.gce.archive.ubuntu.com/ubuntu noble-updates/main amd64 python3-openssl all 23.2.0-1ubuntu0.1 [48.1 kB]
+Get:4 http://asia-southeast1.gce.archive.ubuntu.com/ubuntu noble/universe amd64 python3-josepy all 1.14.0-1 [22.1 kB]
+Get:5 http://asia-southeast1.gce.archive.ubuntu.com/ubuntu noble/main amd64 python3-tz all 2024.1-2 [31.4 kB]
+Get:6 http://asia-southeast1.gce.archive.ubuntu.com/ubuntu noble/universe amd64 python3-rfc3339 all 1.1-4 [6744 B]
+Get:7 http://asia-southeast1.gce.archive.ubuntu.com/ubuntu noble/universe amd64 python3-acme all 2.9.0-1 [48.5 kB]
+Get:8 http://asia-southeast1.gce.archive.ubuntu.com/ubuntu noble/universe amd64 python3-augeas all 0.5.0-1.1 [9124 B]
+Get:9 http://asia-southeast1.gce.archive.ubuntu.com/ubuntu noble/universe amd64 python3-configargparse all 1.7-1 [31.7 kB]
+Get:10 http://asia-southeast1.gce.archive.ubuntu.com/ubuntu noble/universe amd64 python3-parsedatetime all 2.6-3 [32.8 kB]
+Get:11 http://asia-southeast1.gce.archive.ubuntu.com/ubuntu noble-updates/universe amd64 python3-certbot all 2.9.0-1ubuntu0.1 [267 kB]
+Get:12 http://asia-southeast1.gce.archive.ubuntu.com/ubuntu noble-updates/universe amd64 certbot all 2.9.0-1ubuntu0.1 [89.2 kB]
+Get:13 http://asia-southeast1.gce.archive.ubuntu.com/ubuntu noble/universe amd64 python3-certbot-apache all 2.9.0-1 [128 kB]
+Get:14 http://asia-southeast1.gce.archive.ubuntu.com/ubuntu noble/main amd64 python3-icu amd64 2.12-1build2 [534 kB]
+debconf: delaying package configuration, since apt-utils is not installed
+Fetched 1737 kB in 3s (566 kB/s)
+Selecting previously unselected package augeas-lenses.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 69319 files and directories currently installed.)
+Preparing to unpack .../00-augeas-lenses_1.14.1-1build2_all.deb ...
+Unpacking augeas-lenses (1.14.1-1build2) ...
+Selecting previously unselected package libaugeas0:amd64.
+Preparing to unpack .../01-libaugeas0_1.14.1-1build2_amd64.deb ...
+Unpacking libaugeas0:amd64 (1.14.1-1build2) ...
+Selecting previously unselected package python3-openssl.
+Preparing to unpack .../02-python3-openssl_23.2.0-1ubuntu0.1_all.deb ...
+Unpacking python3-openssl (23.2.0-1ubuntu0.1) ...
+Selecting previously unselected package python3-josepy.
+Preparing to unpack .../03-python3-josepy_1.14.0-1_all.deb ...
+Unpacking python3-josepy (1.14.0-1) ...
+Selecting previously unselected package python3-tz.
+Preparing to unpack .../04-python3-tz_2024.1-2_all.deb ...
+Unpacking python3-tz (2024.1-2) ...
+Selecting previously unselected package python3-rfc3339.
+Preparing to unpack .../05-python3-rfc3339_1.1-4_all.deb ...
+Unpacking python3-rfc3339 (1.1-4) ...
+Selecting previously unselected package python3-acme.
+Preparing to unpack .../06-python3-acme_2.9.0-1_all.deb ...
+Unpacking python3-acme (2.9.0-1) ...
+Selecting previously unselected package python3-augeas.
+Preparing to unpack .../07-python3-augeas_0.5.0-1.1_all.deb ...
+Unpacking python3-augeas (0.5.0-1.1) ...
+Selecting previously unselected package python3-configargparse.
+Preparing to unpack .../08-python3-configargparse_1.7-1_all.deb ...
+Unpacking python3-configargparse (1.7-1) ...
+Selecting previously unselected package python3-parsedatetime.
+Preparing to unpack .../09-python3-parsedatetime_2.6-3_all.deb ...
+Unpacking python3-parsedatetime (2.6-3) ...
+Selecting previously unselected package python3-certbot.
+Preparing to unpack .../10-python3-certbot_2.9.0-1ubuntu0.1_all.deb ...
+Unpacking python3-certbot (2.9.0-1ubuntu0.1) ...
+Selecting previously unselected package certbot.
+Preparing to unpack .../11-certbot_2.9.0-1ubuntu0.1_all.deb ...
+Unpacking certbot (2.9.0-1ubuntu0.1) ...
+Selecting previously unselected package python3-certbot-apache.
+Preparing to unpack .../12-python3-certbot-apache_2.9.0-1_all.deb ...
+Unpacking python3-certbot-apache (2.9.0-1) ...
+Selecting previously unselected package python3-icu.
+Preparing to unpack .../13-python3-icu_2.12-1build2_amd64.deb ...
+Unpacking python3-icu (2.12-1build2) ...
+Setting up python3-configargparse (1.7-1) ...
+Setting up python3-parsedatetime (2.6-3) ...
+Setting up python3-icu (2.12-1build2) ...
+Setting up augeas-lenses (1.14.1-1build2) ...
+Setting up python3-openssl (23.2.0-1ubuntu0.1) ...
+Setting up python3-tz (2024.1-2) ...
+Setting up libaugeas0:amd64 (1.14.1-1build2) ...
+Setting up python3-josepy (1.14.0-1) ...
+Setting up python3-augeas (0.5.0-1.1) ...
+Setting up python3-rfc3339 (1.1-4) ...
+Setting up python3-acme (2.9.0-1) ...
+Setting up python3-certbot (2.9.0-1ubuntu0.1) ...
+Setting up certbot (2.9.0-1ubuntu0.1) ...
+Created symlink /etc/systemd/system/timers.target.wants/certbot.timer → /usr/lib/systemd/system/certbot.timer.
+Setting up python3-certbot-apache (2.9.0-1) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.13) ...
+PHP 8.4.28, mariadb 10.11.14-MariaDB, Apache/2.4.58
+
+== Người dùng lernbuch (giữ app, chạy PHP; không có sudo)
+Đã chép 2 khoá SSH của quantri
+
+== MariaDB: database lernbuch_app
+Synchronizing state of mariadb.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable mariadb
+Đã đặt mật khẩu cho người dùng database lernbuch_app
+Số bảng đang có: 0
+
+== PHP-FPM: nhóm tiến trình chạy bằng lernbuch
+[24-Dec-2026 16:09:10] NOTICE: configuration file /etc/php/8.4/fpm/php-fpm.conf test is successful
+Synchronizing state of php8.4-fpm.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable php8.4-fpm
+
+== Apache: site 35-198-247-83.sslip.io trỏ vào /home/lernbuch/lernbuch/current/public
+Syntax OK
+Synchronizing state of apache2.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable apache2
+
+== Hai tác vụ mỗi phút: lịch và hàng đợi (như trên alwaysdata)
+Synchronizing state of cron.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable cron
+
+== Tường lửa: chỉ mở SSH, 80, 443
+Status: active
+
+To                         Action      From
+--                         ------      ----
+OpenSSH                    ALLOW       Anywhere                  
+80/tcp                     ALLOW       Anywhere                  
+443/tcp                    ALLOW       Anywhere                  
+OpenSSH (v6)               ALLOW       Anywhere (v6)             
+80/tcp (v6)                ALLOW       Anywhere (v6)             
+443/tcp (v6)               ALLOW       Anywhere (v6)             
+
+
+== Tự cập nhật bảo mật, chặn dò mật khẩu SSH
+
+== Chứng chỉ HTTPS của Let's Encrypt cho 35-198-247-83.sslip.io
+Saving debug log to /var/log/letsencrypt/letsencrypt.log
+Account registered.
+Requesting a certificate for 35-198-247-83.sslip.io
+
+Successfully received certificate.
+Certificate is saved at: /etc/letsencrypt/live/35-198-247-83.sslip.io/fullchain.pem
+Key is saved at:         /etc/letsencrypt/live/35-198-247-83.sslip.io/privkey.pem
+This certificate expires on 2027-03-24.
+These files will be updated when the certificate renews.
+Certbot has set up a scheduled task to automatically renew this certificate in the background.
+
+Deploying certificate
+Successfully deployed certificate for 35-198-247-83.sslip.io to /etc/apache2/sites-available/lernbuch-le-ssl.conf
+Congratulations! You have successfully enabled HTTPS on https://35-198-247-83.sslip.io
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+If you like Certbot, please consider supporting our work by:
+ * Donating to ISRG / Let's Encrypt:   https://letsencrypt.org/donate
+ * Donating to EFF:                    https://eff.org/donate-le
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+✔ Có chứng chỉ, tự gia hạn bằng certbot.timer
+
+== Kết quả
+Người dùng app: lernbuch (nhà /home/lernbuch, app ở /home/lernbuch/lernbuch)
+Database: lernbuch_app trên 127.0.0.1:3306, người dùng lernbuch_app
+Web: https://35-198-247-83.sslip.io
+Dịch vụ (apache2, php-fpm, mariadb, cron): active active active active
+✔ Dựng máy xong
+✔ Deploy vào được bằng người dùng lernbuch (8.4.28)
+Từ ngoài: https://35-198-247-83.sslip.io/ trả 403 (chưa deploy thì 403 hay 404 là đúng)
+
+Việc kế tiếp: đặt ba biến của repo (Settings → Secrets and variables → Actions → Variables):
+  SSH_HOST = 35.198.247.83
+  SITE_URL = https://35-198-247-83.sslip.io
+  ENV_GHI_DE = ba dòng: APP_URL=https://35-198-247-83.sslip.io | DB_HOST=127.0.0.1 | MAIL_MAILER=log
