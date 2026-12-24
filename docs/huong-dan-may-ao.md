@@ -93,9 +93,32 @@ IP tĩnh `35.198.247.83`, tên tạm `35-198-247-83.sslip.io` (đã có chứng 
 `gh` ở môi trường của Claude không đọc, không ghi được secret và biến của repo: muốn biết giá trị đang có hiệu lực thì
 chạy `viec=kiem`.
 
-Ba lỗi đã gặp khi người dùng làm phần của mình, để lần sau tránh: dán nhầm khoá cũ vào secret; khoá mới có passphrase
-(bỏ bằng `ssh-keygen -p -N "" -f "%USERPROFILE%\.ssh\lernbuch_mayao"` trong cmd, không phải PowerShell); máy tạo lại sau
-lỗi hết đĩa ở một vùng con thì mất hai ô Allow HTTP traffic, Allow HTTPS traffic. `viec=kiem` nói rõ từng trường hợp.
+**Web đã chạy trên máy này từ 00:36 ngày 25/12/2026** (bản `20261224173536-650042a`, deploy bằng `ci` trên `main`):
+`/up` 200, trang chủ có dòng Bản, giám sát ngoài 4/4, nhịp cron 10/10; `nhap-de-thi` chạy lại (30 đề, lần hai 0 mới 0
+sửa); vai khách kiểm bằng GET: `/api/v1/toi` có `shared: true` và gói đủ quyền, `ai.state` là `need_birth_date`, bìa đề
+A1 có nút Bắt đầu, ảnh mỗi ngày và audio đọc được từ thư mục dùng chung.
+
+Lỗi đã gặp trong lúc chuyển, để lần sau tránh (`viec=kiem` nói rõ từng trường hợp):
+
+- Phần của người dùng: dán nhầm khoá cũ vào secret; khoá mới có passphrase (bỏ bằng
+  `ssh-keygen -p -N "" -f "%USERPROFILE%\.ssh\lernbuch_mayao"` trong cmd, không phải PowerShell); mật khẩu database có ký
+  tự ngoài chữ và số; máy tạo lại sau lỗi hết đĩa ở một vùng con thì mất hai ô Allow HTTP traffic, Allow HTTPS traffic;
+  ba biến của repo không được tạo ở thẻ Variables (vì vậy mặc định trong workflow đã đổi sang máy này).
+- Cron bật lịch và worker cùng một giây: worker xong trước khi lịch kịp đưa việc của phút đó vào hàng đợi, nhịp chỉ còn
+  6/10 và `/up/nhip` trả 503. Đã sửa: worker chạy sau lịch 15 giây (`/etc/cron.d/lernbuch`).
+- `composer audit` đỏ ngay lúc deploy vì một cảnh báo mới ra trước đó một giờ: cập nhật gói qua nhánh `deps/**` rồi đẩy lại.
+- PHP nhớ bản cũ sau khi đổi symlink `current`: file `60-lernbuch.ini` (mục Kiến trúc).
+
+## Diễn biến 24 và 25/12/2026 (ghi lại cho đủ)
+
+- 24/12 00:14: alwaysdata gửi thư khoá tài khoản, không ghi lý do, hẹn xoá toàn bộ dữ liệu ngày 26/12; mọi trang trả 503
+  "Account suspended". Người dùng đã gửi ticket. Trước đó, 18/12, alwaysdata báo sự cố bảo mật 15 và 16/12 (mục cuối).
+- 24/12 11:26: người dùng chốt chạy tạm trên máy ảo miễn phí; chọn Google Cloud ở Singapore, tên tạm `sslip.io`.
+- 24/12 12:36: người dùng đồng ý cho tải file và database từ alwaysdata. Tải được 9.474 file qua SFTP (dòng lệnh SSH ở
+  đó đã bị chặn); database cũ từ chối kết nối nên dùng bản sao lưu ngoài `sao-luu-20261223`.
+- 24/12 chiều và tối: người dùng tạo máy ảo, ghi hai secret, mở tường lửa. 23:08 đến 23:14: dựng máy, chứng chỉ, nạp
+  database (125 bảng), chép file.
+- 24/12 23:49: người dùng nói "deploy đi". 25/12 00:36: web chạy trên máy ảo.
 
 ## Máy chủ cũ còn lấy được gì (xem 24/12/2026, 12:25)
 
