@@ -1433,6 +1433,17 @@ dat	pest	-	tests/Feature/HuyHieuTest.php	chấm thẻ và làm bài tập: kết
 dat	pest	-	tests/Feature/HuyHieuTest.php	trang Thành tích: xu, chuỗi, mọi huy hiệu kèm tiến độ (không vượt ngưỡng), 10 dòng sổ xu mới nhất; Hôm nay có badges_today
 dat	pest	-	tests/Feature/HuyHieuTest.php	Hôm nay: ngày đóng băng trong dải 14 ngày có frozen; ngày khác không có khoá này
 dat	pest	-	tests/Feature/HuyHieuTest.php	migration đổi tên huy hiệu sang leo núi, không còn chữ trồng cây; down trả tên cũ
+dat	pest	-	tests/Feature/KhachDayDuTest.php	GET toi: có shared, không có guest, có chuỗi ngày; quyền lợi như người có Premium dù công tắc mở đủ chức năng tắt
+dat	pest	-	tests/Feature/KhachDayDuTest.php	tắt khach_day_du: về khách chỉ xem (guest, không shared, bậc 1, không tạo bộ thẻ, không khai ngày sinh)
+dat	pest	-	tests/Feature/KhachDayDuTest.php	làm đề: bắt đầu, nộp Đọc và Nghe, chốt lượt; kết quả lưu cho tài khoản khách; chi tiết đề có lượt và quota
+dat	pest	-	tests/Feature/KhachDayDuTest.php	bộ thẻ riêng: khách tạo được và thấy trong danh sách
+hong	pest	-	tests/Feature/KhachDayDuTest.php	AI: chưa khai thì cần ngày sinh, rồi cần đồng ý, rồi dùng được; ngày sinh và lời đồng ý nằm ở cookie, không ghi vào tài khoản chung
+hong	pest	-	tests/Feature/KhachDayDuTest.php	AI: trình duyệt khác (không có cookie) không được hưởng lời đồng ý của người trước; cookie sai khuôn coi như chưa khai
+hong	pest	-	tests/Feature/KhachDayDuTest.php	AI: khách chưa đủ tuổi bị từ chối; chưa đồng ý thì bài viết không được gửi cho AI
+hong	pest	-	tests/Feature/KhachDayDuTest.php	AI: đã khai và đồng ý thì AI chấm bài viết của khách, bài được lưu, lượt AI được đếm
+dat	pest	-	tests/Feature/KhachDayDuTest.php	AI tắt chung thì khách cũng không thấy AI
+dat	pest	-	tests/Feature/KhachDayDuTest.php	lượt theo ngày ghi "không giới hạn" thành trần của khách; người thật giữ nguyên; quyền lợi không theo ngày giữ nguyên
+dat	pest	-	tests/Feature/KhachDayDuTest.php	phần tài khoản vẫn đóng với khách đủ tính năng
 dat	pest	-	tests/Feature/KhoBanDichTest.php	laTiengViet: đúng với câu Việt (cả chữ hoa); sai với câu Đức, câu Anh, chữ Hán, chữ Pháp mượn with data set "dataset "câu Việt""
 dat	pest	-	tests/Feature/KhoBanDichTest.php	laTiengViet: đúng với câu Việt (cả chữ hoa); sai với câu Đức, câu Anh, chữ Hán, chữ Pháp mượn with data set "dataset "chữ hoa""
 dat	pest	-	tests/Feature/KhoBanDichTest.php	laTiengViet: đúng với câu Việt (cả chữ hoa); sai với câu Đức, câu Anh, chữ Hán, chữ Pháp mượn with data set "dataset "chỉ có ã""
