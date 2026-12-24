@@ -25,8 +25,11 @@ test('khách vào đề thi thử A1: có nút Bắt đầu, vào phần đầu 
 
     await page.goto('/app/de-luyen');
     await page.getByRole('region', { name: 'Goethe-Format A1' }).getByRole('link', { name: /Übungstest 1/ }).click();
+    // Chờ bìa đề tải xong rồi mới chụp (lần đầu ảnh chỉ có chữ "Đang tải…")
+    const batDau = page.getByRole('button', { name: 'Bắt đầu làm' });
+    await expect(batDau).toBeVisible();
     await chupDu(page, info, 'khach-de-bia');
-    await page.getByRole('button', { name: 'Bắt đầu làm' }).click();
+    await batDau.click();
 
     await expect(page.getByText('Phần 1/11')).toBeVisible();
     await expect(page.getByRole('timer')).toHaveText(/^(80:00|79:\d\d)$/);
