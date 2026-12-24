@@ -190,9 +190,15 @@ test('trang chủ và trang đăng nhập ở giao diện L: không tràn ngang,
 });
 
 test('đợt 9: chỉ còn giao diện L; màu nền là màu giấy L kể cả khi bỏ thuộc tính data-skin; đường xem thử đã bỏ', async ({ page }) => {
-    await page.addInitScript(() => window.localStorage.setItem('lernbuch.caidat.v1', JSON.stringify({ theme: 'light' })));
+    // Ghi cả khoá "cho" (thay đổi chờ đồng bộ) như hai test sáng, tối ở trên: các test chạy song song dùng chung một tài
+    // khoản, thiếu khoá này thì cài đặt "tối" mà test kia vừa đẩy lên máy chủ đè lên "sáng" ở đây (CI 25/12/2026 đỏ vì thế).
+    await page.addInitScript(() => {
+        window.localStorage.setItem('lernbuch.caidat.v1', JSON.stringify({ theme: 'light' }));
+        window.localStorage.setItem('lernbuch.caidat.cho', JSON.stringify({ theme: 'light' }));
+    });
     await page.goto('/app/hom-nay');
     await expect(page.locator('html')).toHaveAttribute('data-skin', 'l');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     await page.addStyleTag({ content: TAT_CHUYEN_DONG });
     const [nen, nenKhongSkin] = await page.evaluate(() => {
         const nen = () => getComputedStyle(document.body).backgroundColor;
