@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import type { TrangThaiAi } from '../../lib/ai';
 import { toiMau, type LanGoi, type Tuyen } from '../../../test/fakeApi';
@@ -130,5 +130,18 @@ describe('Cổng AI', () => {
         await moTabAi(CAN_DONG_Y);
         expect(await screen.findByText(/bậc miễn phí của Google/)).toBeTruthy();
         expect(screen.queryByText(/bậc trả tiền của Google/)).toBeNull();
+    });
+
+    it('khách đủ tính năng (shared): bước đồng ý có thêm lời dặn tài khoản dùng chung; tài khoản thật thì không', async () => {
+        const goi = giaNoiDung({ ...tuyenThe(1), 'GET /api/v1/toi': () => ({ json: { data: toiMau({ ai: CAN_DONG_Y, shared: true }) } }) });
+        renderAppCoTaiKhoan('/tu/1');
+        fireEvent.click(await screen.findByRole('tab', { name: 'Hỏi AI' }));
+        expect(await screen.findByText(/tài khoản dùng chung: bài viết và đoạn trò chuyện bạn gửi ở đây người xem thử khác cũng thấy/)).toBeTruthy();
+        expect(goi.length).toBeGreaterThan(0);
+        cleanup();
+
+        await moTabAi(CAN_DONG_Y);
+        expect(screen.getByRole('heading', { name: 'Trước khi dùng AI' })).toBeTruthy();
+        expect(screen.queryByText(/tài khoản dùng chung/)).toBeNull();
     });
 });

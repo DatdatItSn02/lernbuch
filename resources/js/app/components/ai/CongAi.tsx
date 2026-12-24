@@ -117,10 +117,12 @@ function BuocNgaySinh({ tuoi }: { tuoi: number }) {
 }
 
 function BuocDongY({ phienBan, traTien }: { phienBan: string; traTien: boolean }) {
-    const { nhanToi } = useTaiKhoan();
+    const { nhanToi, toi } = useTaiKhoan();
     const [loi, setLoi] = useState<string | null>(null);
     const [dangGui, setDangGui] = useState(false);
     const y = [t('ai.dongY.y1'), traTien ? t('ai.dongY.y2Paid') : t('ai.dongY.y2Free'), t('ai.dongY.y3'), t('ai.dongY.y4'), t('ai.dongY.y5'), t('ai.dongY.y6')];
+    // Khách đủ tính năng dùng chung một tài khoản: nói rõ trước khi họ gửi gì cho AI
+    if (toi?.shared) y.push(t('ai.dongY.yChung'));
 
     const dongY = async () => {
         setLoi(null);

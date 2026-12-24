@@ -398,7 +398,6 @@
                 <p class="thuoc-ghi"><span style="left:${nguong}%">Đạt từ ${DE.thang.pass_points}</span></p>
                 <ul class="kq-phan">${DE.mo_dun.map((m, n) => `<li>${i(KN[m.kn][0])}<b lang="de">${m.ten}</b><span class="thanh"><i style="width:${(k.theo[n].diem * 100) / k.theo[n].max}%"></i></span><em>${k.theo[n].diem}/${k.theo[n].max}</em></li>`).join('')}</ul>
             </section>
-            <p class="phu" style="margin-top:12px">Bạn đang xem thử nên kết quả chỉ nằm trên máy này.</p>
             <div class="kq-nut">
                 ${S.xem ? '' : `<button class="nut chinh" data-v="xem-lai">${i('eye')}Xem lại bài làm</button>`}
                 <div><button class="nut vien" data-v="lam-lai">${i('rotate-ccw')}Làm lại</button><button class="nut vien" data-v="ngoai">Đề khác</button></div>

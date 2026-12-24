@@ -1708,6 +1708,7 @@ export const vi = {
             y5: 'AI có thể trả lời sai. Hãy đối chiếu với bài học.',
             y6: 'Bạn rút lại đồng ý bất cứ lúc nào trong Cài đặt.',
             nut: 'Tôi đồng ý',
+            yChung: 'Bạn đang xem thử bằng tài khoản dùng chung: bài viết và đoạn trò chuyện bạn gửi ở đây người xem thử khác cũng thấy.',
         },
         giaiThich: 'Giải thích từ này',
         dangTraLoi: 'AI đang trả lời…',

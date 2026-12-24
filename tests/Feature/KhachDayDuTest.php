@@ -19,6 +19,8 @@ beforeEach(function () {
     config(['app.xem_thu' => true, 'app.khach_day_du' => true]);
     // Quyền lợi phải đến từ chính chế độ khách đủ tính năng, không nhờ công tắc "mở đủ chức năng"
     datGoiMo(false);
+    // getJson, putJson... chỉ gửi cookie khi bật withCredentials (trình duyệt thật thì luôn gửi cookie cùng nguồn)
+    $this->withCredentials();
 });
 
 /** Trình duyệt của khách: nhận cookie khach_ai từ câu trả lời và gửi lại ở các yêu cầu sau. */

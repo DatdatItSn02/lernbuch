@@ -1710,6 +1710,7 @@ export const en: TuDien = {
             y5: 'The AI can be wrong. Compare its answers with the lesson.',
             y6: 'You can withdraw your consent at any time in Settings.',
             nut: 'I agree',
+            yChung: 'You are browsing with a shared guest account: other guests can also see the texts and chats you send here.',
         },
         giaiThich: 'Explain this word',
         dangTraLoi: 'The AI is answering…',

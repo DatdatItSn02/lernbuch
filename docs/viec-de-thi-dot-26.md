@@ -9,12 +9,13 @@ Trạng thái: **bản mẫu chờ người dùng duyệt** (24/12). Chưa sửa
 - Web thật đang tắt đăng nhập (người dùng chọn, để xem thử). `KhachXemThu` coi mọi người chưa đăng nhập là một tài khoản khách dùng chung.
 - Phần đề luyện từ G5 tuần 8 chặn khách ở cả hai đầu: app không vẽ nút Bắt đầu (`screens/de/DeLuyen.tsx`, `nutBatDau = !dang && !khach && …`) và không có câu nào giải thích; máy chủ trả 403 ở `LamDe::batDau`, `LamDe::tuCham`, và `LamDe::ghi` trả `false`. Khách mở `/app/de-luyen/92` chỉ thấy tên đề, lời giới thiệu và danh sách phần.
 - Ngày 22/12 người dùng đã báo đúng lỗi này ("ấn vào đề luyện chỉ hiện các phần thay vì bài tập để làm"). Đợt 21 chẩn đoán sai thành "nút Bắt đầu nằm dưới danh sách phần" và chỉ thử bằng tài khoản thử trong CI, không dựng lại ở vai khách trên web thật. **Bài học đã ghi vào `docs/huong-dan-lam-viec.md`: lỗi người dùng báo trên web thật thì dựng lại ở đúng vai của họ trước khi sửa và thử lại ở đúng vai đó sau khi sửa.**
+- **24/12, 07:29, người dùng: "hãy làm cho khách xem thử full tính năng như người đã nạp premium và được bật AI".** Đã làm cùng ngày (`KhachXemThu::hanChe`, config `app.khach_day_du` mặc định bật; ghi ở `docs/huong-dan-lam-viec.md` mục 5): khách dùng chung nay bắt đầu và nộp được đề ngay trong cách làm cũ của đợt 21, lượt làm lưu ở tài khoản khách. Đợt 26 vì vậy không còn phải mở đường cho khách; việc còn lại là làm đề **như thi thật**.
 - Kể cả với tài khoản, cách làm đề hiện nay (đợt 21) không giống thi: mỗi phần là màn luyện thường có thêm dải đồng hồ, nên vẫn tra được nghĩa từng chữ, có bảng từ của bài, bài nghe tua và nghe lại tuỳ ý, câu hỏi hiện từng câu một, thanh menu của app còn nguyên.
 
 ## 2. Quyết định thiết kế
 
 1. **Một trình thi riêng**, đường `/de-luyen/:id/thi`, nằm ngoài `ShellL` như trình học từng bước (`khoa-hoc/:chuong/:phan/hoc`). Trang `/de-luyen/:id` thành **trang bìa** của đề. Các màn luyện Đọc, Nghe, Viết, Nói không còn được mở với `?de=&luot=&phan=`.
-2. **Khách làm được cả đề, máy chủ chấm nhưng không lưu.** Đúng nguyên tắc đang có của khách ("chấm nhưng không ghi", xem `BaiDoc::cham`). Không thêm cột, không cookie, không lệnh dọn. Đã cân nhắc và bỏ cách "lượt làm của khách theo từng trình duyệt lưu ở máy chủ": cần migration, cookie, dọn dữ liệu, sửa trang quyền riêng tư, trong khi khách chỉ tồn tại lúc người dùng còn tắt đăng nhập.
+2. **Khách đi đúng đường của tài khoản.** Từ 24/12 khách xem thử dùng đủ tính năng: lượt làm đề của khách lưu ở tài khoản khách dùng chung như mọi dữ liệu học khác, không có nhánh "chấm không lưu" (bản đầu của file này định làm nhánh đó; đã bỏ). Khi `KHACH_DAY_DU=false` (khách chỉ xem, `KhachXemThu::hanChe`): trang bìa nói rõ "Chế độ xem thử này chỉ xem được đề" ở chỗ của nút Bắt đầu, không im lặng như trước.
 3. **Bài làm nằm ở máy người học tới lúc nộp**, như tờ đề trên bàn. Nộp theo từng phần thi (Hören, Lesen, Schreiben, Sprechen); nộp rồi không quay lại. Lưu tạm vào `localStorage` sau mỗi thay đổi để tải lại trang, đóng tab, hết pin không mất bài.
 4. **Đồng hồ theo từng phần thi**, đúng thời lượng của kỳ thi; hết giờ thì phần đó tự nộp. Trang đầu mỗi phần thi là quãng nghỉ: đồng hồ chưa chạy.
 5. **Bài nghe tự phát**, đúng số lần của kỳ thi, không dừng, không tua, không nghe lại, tốc độ cố định 1×. Vẫn đọc bằng giọng có sẵn của máy (quyết định của người dùng 18/12); file âm thanh là việc khác (mục 9).
@@ -81,15 +82,14 @@ Thân:
 }
 ```
 
-- Luật: `attempt` `sometimes|integer|min:1`; `final` `required|boolean`; `parts` `required|array|list|min:1|max:16`; `parts.*.part` `required|integer|min:1`, không lặp; `answers` như `tra-loi` (tối đa `BaiDoc::CAU_HOI_TOI_DA`); `fields` `array|max:20`, mỗi giá trị `nullable|string|max:200`; `self.done` `array|list|max:20` các `boolean`, `self.language` `integer|between:0,2`.
+- Luật: `attempt` `required|integer|min:1`; `final` `required|boolean`; `parts` `required|array|list|min:1|max:16`; `parts.*.part` `required|integer|min:1`, không lặp; `answers` như `tra-loi` (tối đa `BaiDoc::CAU_HOI_TOI_DA`); `fields` `array|max:20`, mỗi giá trị `nullable|string|max:200`; `self.done` `array|list|max:20` các `boolean`, `self.language` `integer|between:0,2`.
 - Mỗi phần phải thuộc đề `{id}` (không thì 422 `parts`). Chấm theo kỹ năng của phần:
   - `read`, `listen`: `chamCauHoi(…, choThieu: true)`; không gửi `answers` coi như bỏ trống cả phần. Tỉ lệ `correct / total`; `detail` `{correct, total}`; `review` là `results`.
   - `write` kiểu `form`: `ChamBieuMau::cham(DeViet::cacO($de), fields)`; tỉ lệ `score / max`; `detail` `{score, max}`; `review` là `fields` (có `key`).
   - `write` kiểu `free`, `speak`: cần `self`; số phần tử `done` phải bằng số ý của đề (như `LamDe::tuCham`, tách phần tính điểm của hàm đó ra dùng chung); điểm `diemTuCham`; `detail` `{self: 1, done, total, language}`; không có `self` thì 0 điểm, `detail` `{self: 1, done: 0, total, language: 0}`. `write` kiểu `rewrite` (không có trong đề thi thử): 422.
-- **Khách** (`KhachXemThu::la`): `attempt` phải vắng và `final` phải `true` (không thì 422); không ghi gì; phần của đề mà không có trong `parts` tính 0 điểm. Trả kết quả tính bằng đúng công thức của `chot`.
-- **Tài khoản**: phải có `attempt` là lượt `doing` của chính mình thuộc đề này (`layLuot`; không thì 404; lượt đã chốt thì không ghi, trả lượt như đang có). Mỗi phần ghi bằng `self::ghi` (vẫn `insertOrIgnore`: phần đã có kết quả thì `recorded: false`). `final` thì `chot`.
-- Tách phần tính tổng của `chot` và phần dựng mảng của `luot` thành hàm thuần `LamDe::tinh(stdClass $de, array $phan, array $ketQua): array` (vào: điểm và `detail` từng phần; ra: `parts`, `skills`, `score`, `max`, `percent`, `passed`, `scaled`, `groups`) để lượt của tài khoản và kết quả của khách ra cùng một hình. `chot` và `luot` gọi hàm này; test cũ của hai hàm phải giữ nguyên kết quả.
-- Trả `200`: `{ "data": { "attempt": <hình của LamDe::luot; khách: id, no, started_at, deadline_at, finished_at đều null, status "done">, "parts": { "<part id>": { "recorded": true|false|null, "score": 4, "points": 6, "review": … } }, "saved": true|false } }`. `recorded` null với khách.
+- **Khách chỉ xem** (`KhachXemThu::hanChe`): 403 `khach_khong_gui` (qua `BaiNghe::chanKhach` như các route nộp khác). Khách đủ tính năng là một tài khoản như mọi tài khoản.
+- `attempt` bắt buộc (`required|integer|min:1`): là lượt `doing` của chính mình thuộc đề này (`layLuot`; không thì 404; lượt đã chốt thì không ghi, trả lượt như đang có). Mỗi phần ghi bằng `self::ghi` (vẫn `insertOrIgnore`: phần đã có kết quả thì `recorded: false`). `final` thì `chot`.
+- Trả `200`: `{ "data": { "attempt": <hình của LamDe::luot>, "parts": { "<part id>": { "recorded": true|false, "score": 4, "points": 6, "review": … } } } }`.
 
 ### 5.4 Hạn của lượt
 
@@ -97,7 +97,7 @@ Thân:
 
 ### 5.5 Test máy chủ (`tests/Feature/LamDeNopBaiTest.php`, `DinhDangThiTest.php`)
 
-Khách: nộp cả đề A1 đúng hết ra 100 điểm, `passed` true, `saved` false, không dòng nào thêm ở `exam_attempts`, `exam_part_results`, `writing_submissions`; bỏ trống một nửa ra đúng điểm; thiếu hẳn một phần thì phần đó 0; gửi `attempt` hoặc `final: false` thì 422; phần của đề khác thì 422. Tài khoản: nộp từng phần thi rồi `final` thì lượt `done`, điểm khớp `luot`; nộp lại phần đã có thì `recorded` false và điểm không đổi; lượt của người khác 404; lượt quá hạn thì không ghi; `self.done` sai số ý thì 422; đề A2 có ngưỡng theo nhóm kỹ năng vẫn ra `groups` đúng. Giới hạn tần suất có trong `web-check` nếu file đó đang liệt kê route (đợt 21 đã thêm một dòng).
+Khách chỉ xem (`config(['app.khach_day_du' => false])`): 403, không dòng nào thêm. Khách đủ tính năng: làm trọn một đề như tài khoản, lượt nằm ở tài khoản khách. Tài khoản: nộp từng phần thi rồi `final` thì lượt `done`, điểm khớp `luot`; nộp lại phần đã có thì `recorded` false và điểm không đổi; lượt của người khác 404; lượt quá hạn thì không ghi; `self.done` sai số ý thì 422; đề A2 có ngưỡng theo nhóm kỹ năng vẫn ra `groups` đúng. Giới hạn tần suất có trong `web-check` nếu file đó đang liệt kê route (đợt 21 đã thêm một dòng).
 
 ## 6. App (bước 26b đến 26e)
 
@@ -108,7 +108,8 @@ File mới ở `resources/js/app/screens/thi/` và `resources/js/app/lib/thi/`; 
 - Hình trạng thái như `S` của bản mẫu: màn (`bia`, `vao`, `lam`, `cham`, `kq`), phần thi và Teil đang ở, câu trả lời theo phần, trạng thái nghe từng Teil (`cho`, `dang`, `xong`, đoạn, lần), giây còn lại từng phần thi, các phần thi đã nộp, tự chấm, giây đã ghi âm, mã lượt (tài khoản), kết quả đã nhận.
 - Khoá `localStorage`: `lb.thi.<set_id>` (mỗi đề một bài đang làm). Đọc và ghi trong `try/catch`; không có `localStorage` thì vẫn làm được, chỉ mất khả năng làm tiếp sau khi tải lại.
 - Rời phòng thi hoặc tải lại giữa chừng: về trang bìa với "Bạn đang làm dở: phần …" và nút "Làm tiếp". Đồng hồ vẫn chạy khi vắng mặt: lúc quay lại trừ thời gian đã trôi; phần thi đã hết giờ trong lúc vắng thì tự nộp ngay khi quay lại. Bài nghe đang phát dở thì quay về đầu đoạn đang nghe, chờ bấm "Nghe tiếp". Bản ghi âm chỉ nằm trong bộ nhớ: tải lại thì mất bản ghi, vẫn tự chấm được.
-- Tài khoản: `bat-dau` khi bấm "Bắt đầu thi" (hết lượt của gói thì báo như hiện nay); máy chủ báo lượt đã chốt (quá hạn) thì xoá bài lưu tạm và hiện kết quả của lượt đó.
+- `bat-dau` khi bấm "Bắt đầu thi" (hết lượt của gói thì báo như hiện nay); máy chủ báo lượt đã chốt (quá hạn) thì xoá bài lưu tạm và hiện kết quả của lượt đó.
+- Máy chủ báo đang có lượt làm dở (`doing`) mà máy này không có bài lưu tạm của lượt đó (làm ở máy khác; với khách dùng chung thì là lượt của một người xem thử khác): trang bìa nói "Có một lượt đang làm dở ở máy khác" với hai lựa chọn "Nộp lượt đó, bắt đầu lượt mới" (gọi `nop` rồi `bat-dau`) và "Xem đề". Không tự nộp thay người khác khi chưa hỏi.
 
 ### 6.2 Trang bìa (`screens/de/DeLuyen.tsx`, viết lại)
 
@@ -116,7 +117,7 @@ Theo cảnh `bia`, `bia-do`, `bia-xong`: tên đề; dải thời gian; bốn d�
 
 - Tải trước mọi phần bằng các API sẵn có (`GET doc/{id}`, `nghe/{id}`, `viet/{id}`, `noi/{id}`) ngay khi mở bìa; nút Bắt đầu chỉ bật khi đủ. Lỗi tải: câu báo và nút "Thử lại" ngay tại bìa. Đang tải: khung xương.
 - "Thử loa": đọc một câu tiếng Đức bằng `lib/speech.ts`. Máy không có giọng Đức: báo ngay ở bìa, kèm cách thêm giọng (Android: cài giọng tiếng Đức của Google trong phần Chuyển văn bản thành giọng nói; iPhone: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Deutsch) và cho bắt đầu với lựa chọn "Làm đề, bỏ phần Nghe" (phần Nghe 0 điểm, bìa và kết quả ghi rõ "không làm"). Đề không có phần Nghe thì không hiện "Thử loa".
-- Tài khoản: danh sách các lần trước (`attempts`) thành dòng "Lần gần nhất … điểm" mở kết quả; còn lượt và hết lượt như hiện nay. Khách: lần gần nhất lấy từ kết quả lưu ở máy.
+- Danh sách các lần trước (`attempts`) thành dòng "Lần gần nhất … điểm" mở kết quả; còn lượt và hết lượt như hiện nay.
 - Đề chỉ có một phần thi (B1 theo mô-đun, đề luyện Viết): bìa chỉ có một dòng phần thi, bỏ dải thời gian.
 
 ### 6.3 Trình thi (`screens/thi/TrinhThi.tsx` và các mảnh)
@@ -132,9 +133,9 @@ Route `de-luyen/:id/thi` đặt cạnh route `khoa-hoc/:chuong/:phan/hoc` (ngoà
 - **Nói**: thẻ gợi ý từ `points`; ghi âm bằng mảnh ghi của `GhiNgheLai`, thời lượng tối đa lấy từ đề (`max_seconds`; đề nói dài `kind: long` của B1 lấy giới hạn trên của đề và hiện thêm mốc tối thiểu), **một lần ghi** (ghi dưới 3 giây hoặc máy báo lỗi thì được ghi lại); không cho micro thì nút "Tôi đã nói xong" để vẫn tự chấm được. Bản ghi không rời máy.
 - **Phiếu trả lời** (`PhieuTraLoi.tsx`, phiếu trượt sẵn có của đợt 27): lưới số câu và chữ đã chọn theo từng Teil, ô trống viền đứt; bấm một ô thì nhảy tới câu đó (đang phát bài nghe thì không rời Teil). Viết, Nói: mỗi Teil một dòng trạng thái. Có nút "Nộp phần …".
 - **Hỏi nộp**: liệt kê số câu chưa trả lời; "Nộp rồi thì không quay lại phần này được."; Xem lại, Nộp.
-- **Nộp**: tài khoản gửi `nop-bai` (`final: false`) với các phần chấm máy của phần thi vừa nộp; mất mạng thì giữ bài, hiện "Chưa gửi được, thử lại" và không cho sang phần thi sau cho tới khi gửi xong hoặc người học chọn "Làm tiếp, gửi sau" (gửi gộp ở lần nộp kế). Khách không gửi gì cho tới cuối.
-- **Tự chấm** (cảnh `cham`, `cham2`): sau phần thi cuối, mỗi phần Viết tự do và Nói một màn: bài của mình (hoặc nghe lại bản ghi) cạnh bài mẫu (`sample`), đánh dấu các ý, chọn mức tiếng Đức (ba mức, chữ của `tuChamDe.*`), điểm xem trước bằng `diemTuCham` của `lib/deLuyen.ts`; thanh dưới có điểm phần này và nút Tiếp. Xong thì gửi `nop-bai` `final: true` (khách: gửi cả đề một lần).
-- **Kết quả** (cảnh `kq`, `kq-rot`): dấu "Bestanden" hay "Nicht bestanden" (màu kèm icon và chữ), điểm quy đổi lớn, thước có vạch ngưỡng đạt, từng phần thi một dòng có thanh và điểm; đề có ngưỡng theo nhóm kỹ năng (A2) thì thêm dòng báo nhóm chưa đạt như `KetQua` hiện có; khách có câu "kết quả chỉ nằm trên máy này". Nút: "Xem lại bài làm" (màu mơ), "Làm lại", "Đề khác".
+- **Nộp**: gửi `nop-bai` (`final: false`) với các phần chấm máy của phần thi vừa nộp; mất mạng thì giữ bài, hiện "Chưa gửi được, thử lại" và không cho sang phần thi sau cho tới khi gửi xong hoặc người học chọn "Làm tiếp, gửi sau" (gửi gộp ở lần nộp kế).
+- **Tự chấm** (cảnh `cham`, `cham2`): sau phần thi cuối, mỗi phần Viết tự do và Nói một màn: bài của mình (hoặc nghe lại bản ghi) cạnh bài mẫu (`sample`), đánh dấu các ý, chọn mức tiếng Đức (ba mức, chữ của `tuChamDe.*`), điểm xem trước bằng `diemTuCham` của `lib/deLuyen.ts`; thanh dưới có điểm phần này và nút Tiếp. Xong thì gửi `nop-bai` `final: true`.
+- **Kết quả** (cảnh `kq`, `kq-rot`): dấu "Bestanden" hay "Nicht bestanden" (màu kèm icon và chữ), điểm quy đổi lớn, thước có vạch ngưỡng đạt, từng phần thi một dòng có thanh và điểm; đề có ngưỡng theo nhóm kỹ năng (A2) thì thêm dòng báo nhóm chưa đạt như `KetQua` hiện có. Nút: "Xem lại bài làm" (màu mơ), "Làm lại", "Đề khác".
 - **Xem lại** (cảnh `xem`): từng Teil với lựa chọn của mình, đáp án đúng (xanh, dấu tích, chữ "Đáp án" hoặc "Bạn đúng"), lựa chọn sai (đỏ, dấu nhân, "Bạn chọn"), câu bỏ trống, câu dẫn chứng (`evidence`); biểu mẫu: từng ô đúng sai và đáp án; Viết tự do: bài của mình và bài mẫu; Nói: bài mẫu. Dữ liệu lấy từ `review` của `nop-bai`, giữ ở máy cùng kết quả gần nhất (`lb.thi.kq.<set_id>`). Tài khoản mở lại kết quả cũ từ máy khác chỉ thấy điểm (máy chủ không lưu từng lựa chọn; xem mục 9).
 
 ### 6.4 Dọn phần cũ
@@ -145,14 +146,14 @@ Route `de-luyen/:id/thi` đặt cạnh route `khoa-hoc/:chuong/:phan/hoc` (ngoà
 
 ### 6.5 Test app
 
-- Vitest: `trangThai.test.ts` (lưu, mở lại, trừ giờ khi vắng, hết giờ khi vắng), `TeilNghe.test.tsx` (đúng số lần, thứ tự đoạn, không nghe lại, lỗi giọng), `TeilDoc.test.tsx`, `PhieuTraLoi.test.tsx`, `TrinhThi.test.tsx` (đi hết một đề nhỏ ở vai khách và vai tài khoản, mất mạng lúc nộp, hết giờ tự nộp), `DeLuyen.test.tsx` viết lại cho trang bìa (khách có nút Bắt đầu; máy không có giọng Đức).
-- E2E (`tests/e2e/che-do-thi.spec.ts`): **một kịch bản ở vai khách với đăng nhập tắt**, đi từ danh sách đề tới kết quả (đây là đúng tình huống người dùng gặp); một kịch bản tài khoản thử số 48 làm đề, tải lại giữa chừng, làm tiếp, kết quả còn sau khi đăng nhập lại; kiểm khung 390px không tràn ngang. Sửa `de-thi-tu-cham.spec.ts`, `de-luyen-chung-chi.spec.ts` theo luồng mới. Chụp ảnh `[anh]`.
+- Vitest: `trangThai.test.ts` (lưu, mở lại, trừ giờ khi vắng, hết giờ khi vắng), `TeilNghe.test.tsx` (đúng số lần, thứ tự đoạn, không nghe lại, lỗi giọng), `TeilDoc.test.tsx`, `PhieuTraLoi.test.tsx`, `TrinhThi.test.tsx` (đi hết một đề nhỏ, mất mạng lúc nộp, hết giờ tự nộp, có lượt làm dở ở máy khác), `DeLuyen.test.tsx` viết lại cho trang bìa (khách đủ tính năng có nút Bắt đầu; khách chỉ xem có câu báo; máy không có giọng Đức).
+- E2E: **một kịch bản ở vai khách**, đi từ danh sách đề tới kết quả, viết vào `tests/e2e/khach.spec.ts` (dự án `khach` và máy chủ xem thử của `playwright.config.ts` có từ 24/12; thay kịch bản làm đề kiểu cũ ở đó); `tests/e2e/che-do-thi.spec.ts`: một kịch bản tài khoản thử số 48 làm đề, tải lại giữa chừng, làm tiếp, kết quả còn sau khi đăng nhập lại; kiểm khung 390px không tràn ngang. Sửa `de-thi-tu-cham.spec.ts`, `de-luyen-chung-chi.spec.ts` theo luồng mới. Chụp ảnh `[anh]`.
 - Thêm cảnh vào `tools/xem-thu/` thay các cảnh `t{i}b` đến `t{i}e` và `n{i}e-hieu-de`.
 
 ## 7. Thứ tự làm
 
 1. **26a** máy chủ (mục 5), CI xanh.
-2. **26b** trạng thái, trang bìa, khung, đầu phần thi, Đọc, phiếu trả lời, hỏi nộp, kết quả. Làm xong là khách làm trọn được một đề B1 mô-đun Lesen.
+2. **26b** trạng thái, trang bìa, khung, đầu phần thi, Đọc, phiếu trả lời, hỏi nộp, kết quả. Làm xong là làm trọn được một đề B1 mô-đun Lesen trong trình thi.
 3. **26c** Nghe.
 4. **26d** Viết, Nói, tự chấm.
 5. **26e** xem lại, dọn phần cũ, e2e, ảnh, cập nhật `docs/huong-dan-lam-viec.md` (bản đồ code, bẫy), `docs/lo-trinh-de-thi.md`, `CLAUDE.md`.
