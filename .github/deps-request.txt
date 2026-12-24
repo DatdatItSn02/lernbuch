@@ -1,2 +1,0 @@
-# 25/12/2026: composer audit báo PKSA-tkkk-wfhx-zrgy (SQL injection, bản <4.4.1), báo lúc 16:05 UTC ngày 24/12, chặn deploy
-update kirschbaum-development/eloquent-power-joins
