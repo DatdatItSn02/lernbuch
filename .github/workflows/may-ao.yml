@@ -7,8 +7,13 @@ name: may-ao
 #                      BACKUP_PASSPHRASE rồi nạp vào database của máy ảo (deploy/may-ao/nap-database.sh).
 #   lay-tu-alwaysdata  khi alwaysdata còn vào được bằng SSH: sao lưu database ở đó ngay lúc này, nạp vào máy ảo, và chép
 #                      các thư mục file dùng chung (ảnh, audio, file tải lên) sang máy ảo.
-#   xem-alwaysdata     chỉ xem máy chủ cũ: SSH còn vào được không, bản sao lưu database mới nhất ở đó có từ lúc nào,
-#                      mỗi thư mục file dùng chung có bao nhiêu file. Chỉ lệnh đọc, không ghi gì lên máy chủ cũ, không cần máy ảo.
+#   xem-alwaysdata     chỉ xem máy chủ cũ: dòng lệnh (SSH) và đường chép file (SFTP) còn vào được không, mỗi thư mục file dùng
+#                      chung có bao nhiêu file, bản sao lưu database mới nhất ở đó là bản nào. Không ghi gì lên máy chủ cũ, không cần máy ảo.
+#   luu-tu-may-cu      cứu dữ liệu khỏi máy chủ cũ trước khi nó bị xoá, không cần máy ảo, chỉ đọc ở máy chủ cũ: tải các thư mục
+#                      file dùng chung qua SFTP, sao lưu database thẳng từ máy chủ database cũ (TLS); cả hai mã hoá bằng
+#                      BACKUP_PASSPHRASE rồi cất vào artifact file-cu-YYYYMMDD và sao-luu-truc-tiep-YYYYMMDD (giữ 60 ngày).
+#   nap-file-cu        chép gói file-cu-YYYYMMDD (ô ban_file) sang thư mục dùng chung của máy ảo.
+#                      Bản sao-luu-truc-tiep-YYYYMMDD thì nạp bằng nap-database, điền tên vào ô ban_sao_luu.
 # Vào máy ảo bằng người quản trị (biến MAY_AO_QUAN_TRI, mặc định quantri) với khoá ở secret MAY_AO_SSH_KEY; script dựng máy
 # chép khoá đó cho người dùng lernbuch (không có sudo) để deploy. Không in mật khẩu, không in dòng dữ liệu nào.
 # Báo cáo ghi vào nhánh ci-results (latest-may-ao-may-ao.txt).
@@ -22,9 +27,9 @@ on:
   workflow_dispatch:
     inputs:
       viec:
-        description: 'kiem: chỉ xem; dung-may: dựng máy chủ; nap-database: nạp bản sao lưu ngoài; lay-tu-alwaysdata: kéo dữ liệu từ máy chủ cũ; xem-alwaysdata: chỉ xem máy chủ cũ'
+        description: 'kiem: chỉ xem; dung-may: dựng máy chủ; nap-database: nạp bản sao lưu; nap-file-cu: chép gói file sang máy ảo; lay-tu-alwaysdata: kéo thẳng từ máy chủ cũ (cần dòng lệnh ở đó); xem-alwaysdata: chỉ xem máy chủ cũ; luu-tu-may-cu: cứu file và database của máy chủ cũ vào artifact'
         type: choice
-        options: [kiem, dung-may, nap-database, lay-tu-alwaysdata, xem-alwaysdata]
+        options: [kiem, dung-may, nap-database, nap-file-cu, lay-tu-alwaysdata, xem-alwaysdata, luu-tu-may-cu]
         default: kiem
       may_chu:
         description: 'Địa chỉ IP hay tên của máy ảo (bỏ trống: lấy biến SSH_HOST của repo)'
@@ -40,9 +45,13 @@ on:
         options: [co, khong]
         default: co
       ban_sao_luu:
-        description: 'nap-database: tên artifact sao lưu ngoài'
+        description: 'nap-database: tên artifact sao lưu (sao-luu-YYYYMMDD của sao-luu-ngoai, hay sao-luu-truc-tiep-YYYYMMDD của luu-tu-may-cu)'
         type: string
         default: 'sao-luu-20261223'
+      ban_file:
+        description: 'nap-file-cu: tên artifact gói file của luu-tu-may-cu'
+        type: string
+        default: 'file-cu-20261224'
       ghi_de:
         description: 'nap-database, lay-tu-alwaysdata: co = thay hết bảng đang có trên máy ảo (bản đang có được sao lưu trước)'
         type: choice
@@ -59,7 +68,7 @@ concurrency:
 
 jobs:
   may-ao:
-    if: github.event_name == 'workflow_dispatch' && inputs.viec != 'xem-alwaysdata'
+    if: github.event_name == 'workflow_dispatch' && inputs.viec != 'xem-alwaysdata' && inputs.viec != 'luu-tu-may-cu'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
@@ -69,6 +78,7 @@ jobs:
       HTTPS: ${{ inputs.https }}
       GHI_DE: ${{ inputs.ghi_de }}
       BAN: ${{ inputs.ban_sao_luu }}
+      BAN_FILE: ${{ inputs.ban_file }}
       TEN_NHAP: ${{ inputs.ten_mien }}
       MAY_CU: ssh-lernbuch.alwaysdata.net
       LOG: /tmp/may-ao.log
@@ -85,6 +95,7 @@ jobs:
           [[ "$MAY_CHU" != *alwaysdata* ]] || dung "Địa chỉ này là máy chủ alwaysdata, không phải máy ảo"
           [[ "$QUAN_TRI" =~ ^[a-z_][a-z0-9_-]{0,31}$ ]] || dung "Tên người quản trị không hợp lệ (biến MAY_AO_QUAN_TRI)"
           [[ "$BAN" =~ ^[A-Za-z0-9._-]{1,80}$ ]] || dung "Tên artifact không hợp lệ"
+          [[ "$BAN_FILE" =~ ^[A-Za-z0-9._-]{1,80}$ ]] || dung "Tên artifact gói file không hợp lệ"
           [ -n "$KHOA" ] || dung "Chưa có secret MAY_AO_SSH_KEY (khoá riêng của máy ảo): docs/huong-dan-may-ao.md, bước 4"
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           printf '%s\n' "$KHOA" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
@@ -167,6 +178,44 @@ jobs:
           rm -rf /tmp/sl
           ssh "$QUAN_TRI@$MAY_CHU" "sudo GHI_DE='$GHI_DE' bash /tmp/lernbuch-nap-database.sh /tmp/lernbuch-ban.sql.gz; rc=\$?
             rm -f /tmp/lernbuch-ban.sql.gz /tmp/lernbuch-nap-database.sh; exit \$rc" 2>&1 | tee -a "$LOG"
+      - name: Chép gói file của máy chủ cũ (artifact của luu-tu-may-cu) sang máy ảo
+        if: inputs.viec == 'nap-file-cu'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -o pipefail
+          umask 077
+          dung() { echo "✘ $*" | tee -a "$LOG"; rm -rf /tmp/sl; exit 1; }
+          [ -n "$BACKUP_PASSPHRASE" ] || dung "Chưa có secret BACKUP_PASSPHRASE: không giải mã được gói file"
+          ssh "lernbuch@$MAY_CHU" 'test -d ~/lernbuch' || dung "Máy ảo chưa dựng xong (chưa có người dùng lernbuch hay thư mục ~/lernbuch)"
+          mkdir -p /tmp/sl
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$BAN_FILE&per_page=1" --jq '.artifacts[0] | select(.expired == false) | .id' || true)
+          [ -n "$id" ] || dung "Không có artifact $BAN_FILE còn hạn (chạy luu-tu-may-cu trước)"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > /tmp/sl/f.zip
+          unzip -q -o /tmp/sl/f.zip -d /tmp/sl && rm -f /tmp/sl/f.zip
+          f=$(ls -1 /tmp/sl/*.tar.gpg 2>/dev/null | head -1)
+          [ -n "$f" ] || dung "Artifact $BAN_FILE không có file .tar.gpg"
+          printf '%s' "$BACKUP_PASSPHRASE" > /tmp/sl/mk
+          gpg --batch --yes --quiet --pinentry-mode loopback --passphrase-file /tmp/sl/mk -d -o /tmp/sl/f.tar "$f" 2>/dev/null \
+            || dung "Giải mã không được: BACKUP_PASSPHRASE hiện tại không khớp mật khẩu đã mã hoá gói $BAN_FILE"
+          rm -f /tmp/sl/mk "$f"
+          tar tf /tmp/sl/f.tar > /tmp/sl/ds.txt || dung "Gói giải mã ra không phải file tar lành"
+          # Chỉ nhận đường dẫn dưới shared/, không có .., không có file .env
+          grep -v -q -E '^shared/' /tmp/sl/ds.txt && dung "Gói có đường dẫn nằm ngoài shared/"
+          grep -q -E '(^|/)\.\.(/|$)' /tmp/sl/ds.txt && dung "Gói có đường dẫn chứa .."
+          grep -q -E '(^|/)\.env' /tmp/sl/ds.txt && dung "Gói có file .env"
+          echo "Gói $BAN_FILE: $(grep -vc '/$' /tmp/sl/ds.txt || true) file, $(du -h /tmp/sl/f.tar | cut -f1)" | tee -a "$LOG"
+          ssh "lernbuch@$MAY_CHU" 'tar xf - -C ~/lernbuch --no-same-owner' < /tmp/sl/f.tar || dung "Chép sang máy ảo dừng giữa chừng"
+          hong=0
+          for d in $(awk -F/ 'NF > 1 && $2 != "" {print $2}' /tmp/sl/ds.txt | sort -u); do
+            goi=$(grep -c -E "^shared/$d/.*[^/]\$" /tmp/sl/ds.txt || true)
+            may=$(ssh "lernbuch@$MAY_CHU" "find ~/lernbuch/shared/$d -type f | wc -l")
+            if [ "$may" -ge "$goi" ]; then echo "✔ shared/$d: gói có $goi file, máy ảo có $may file" | tee -a "$LOG"
+            else echo "✘ shared/$d: gói có $goi file nhưng máy ảo chỉ có $may file" | tee -a "$LOG"; hong=1; fi
+          done
+          rm -rf /tmp/sl
+          [ "$hong" = 0 ] || exit 1
       - name: Kéo database và file từ alwaysdata sang máy ảo
         if: inputs.viec == 'lay-tu-alwaysdata'
         env:
@@ -211,60 +260,172 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bash .github/scripts/report.sh may-ao "${{ job.status }}" "$LOG"
 
-  xem-alwaysdata:
-    name: xem máy chủ cũ (chỉ đọc)
-    if: github.event_name == 'workflow_dispatch' && inputs.viec == 'xem-alwaysdata'
+  may-chu-cu:
+    name: máy chủ cũ (chỉ đọc)
+    if: github.event_name == 'workflow_dispatch' && (inputs.viec == 'xem-alwaysdata' || inputs.viec == 'luu-tu-may-cu')
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 150
     env:
       MAY_CU: ssh-lernbuch.alwaysdata.net
+      DB_CU: mysql-lernbuch.alwaysdata.net
+      VIEC: ${{ inputs.viec }}
       LOG: /tmp/may-ao.log
+      RA: /tmp/ra
     steps:
       - uses: actions/checkout@v4
-      - name: Vào thử bằng SSH rồi xem (chỉ lệnh đọc, không ghi gì lên máy chủ cũ)
+      - name: Vào thử máy chủ cũ (dòng lệnh, rồi đường chép file SFTP)
+        id: vao
         env:
           KHOA_CU: ${{ secrets.ALWAYSDATA_SSH_KEY }}
         run: |
           set -o pipefail
-          echo "== may-ao: xem-alwaysdata ($MAY_CU), chỉ đọc" | tee -a "$LOG"
+          echo "== may-ao: $VIEC ($MAY_CU), chỉ đọc ở máy chủ cũ" | tee -a "$LOG"
+          echo "NGAY=$(date -u +%Y%m%d)" >> "$GITHUB_ENV"
           [ -n "$KHOA_CU" ] || { echo "✘ Không còn secret ALWAYSDATA_SSH_KEY (khoá của máy chủ cũ)" | tee -a "$LOG"; exit 1; }
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           printf '%s\n' "$KHOA_CU" > ~/.ssh/id_cu && chmod 600 ~/.ssh/id_cu
-          if ! ssh-keyscan -T 15 -H "$MAY_CU" >> ~/.ssh/known_hosts 2>/dev/null || ! [ -s ~/.ssh/known_hosts ]; then
-            echo "✘ Cổng SSH của máy chủ cũ không trả lời" | tee -a "$LOG"; exit 1
+          ssh-keyscan -T 15 -H "$MAY_CU" >> ~/.ssh/known_hosts 2>/dev/null || true
+          [ -s ~/.ssh/known_hosts ] || { echo "✘ Cổng SSH của máy chủ cũ không trả lời" | tee -a "$LOG"; exit 1; }
+          SSH_CU=(-i "$HOME/.ssh/id_cu" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20)
+          ra=$(ssh "${SSH_CU[@]}" "lernbuch@$MAY_CU" 'echo VAO_DUOC' 2>&1 | head -8 | cut -c1-200 || true)
+          if grep -q '^VAO_DUOC$' <<<"$ra"; then
+            echo "✔ Dòng lệnh (SSH): vào được" | tee -a "$LOG"
+          else
+            echo "✘ Dòng lệnh (SSH): không chạy được lệnh. Máy chủ trả lời: $(head -1 <<<"${ra:-(không có chữ nào)}")" | tee -a "$LOG"
           fi
-          cu() { ssh -i ~/.ssh/id_cu -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 "lernbuch@$MAY_CU" "$@"; }
-          ra=$(cu 'echo VAO_DUOC' 2>&1 | head -8 | cut -c1-200 || true)
-          if ! grep -q '^VAO_DUOC$' <<<"$ra"; then
-            echo "✘ Không chạy được lệnh trên máy chủ cũ. Máy chủ trả lời:" | tee -a "$LOG"
-            sed 's/^/   /' <<<"${ra:-(không có chữ nào)}" | tee -a "$LOG"
-            # Không có dòng lệnh thì thử đường chép file (SFTP), chỉ liệt kê: còn đường này thì vẫn tải được bản sao lưu và ảnh về
-            sf=$(printf 'ls -l lernbuch/shared/storage/app/sao-luu\n' | sftp -q -b - -i ~/.ssh/id_cu -o IdentitiesOnly=yes -o BatchMode=yes \
-              -o ConnectTimeout=20 "lernbuch@$MAY_CU" 2>&1 | tail -6 | cut -c1-200 || true)
-            if grep -q '\.sql\.gz' <<<"$sf"; then
-              echo "✔ Đường chép file (SFTP) còn vào được, thư mục sao lưu có:" | tee -a "$LOG"
-            else
-              echo "✘ Đường chép file (SFTP) cũng không vào được. Máy chủ trả lời:" | tee -a "$LOG"
-            fi
+          sf=$(printf 'ls -1 lernbuch/shared\n' | sftp -q -b - "${SSH_CU[@]}" "lernbuch@$MAY_CU" 2>&1 | tail -12 | cut -c1-200 || true)
+          if grep -q 'storage' <<<"$sf"; then
+            echo "✔ Đường chép file (SFTP): vào được" | tee -a "$LOG"
+            echo "sftp=co" >> "$GITHUB_OUTPUT"
+          else
+            echo "✘ Đường chép file (SFTP): không vào được. Máy chủ trả lời:" | tee -a "$LOG"
             sed 's/^/   /' <<<"${sf:-(không có chữ nào)}" | tee -a "$LOG"
-            exit 1
+            echo "sftp=khong" >> "$GITHUB_OUTPUT"
           fi
-          echo "✔ Vào được máy chủ cũ bằng SSH và chạy được lệnh" | tee -a "$LOG"
-          cu '
-            cd ~/lernbuch 2>/dev/null || { echo "Không có thư mục ~/lernbuch"; exit 0; }
-            echo "Bản đang chạy: $(basename "$(readlink -f current 2>/dev/null)")"
-            echo "Ba bản sao lưu database mới nhất trên máy chủ (cỡ, giờ UTC, tên):"
-            TZ=UTC ls -lt --time-style=+%Y-%m-%dT%H:%MZ shared/storage/app/sao-luu/*.sql.gz 2>/dev/null | head -3 \
-              | awk "{n=split(\$7,a,\"/\"); printf \"   %d KB  %s  %s\n\", \$5/1024, \$6, a[n]}"
-            for d in anh-ngay anh-tu audio storage/app/public lernweb; do
-              [ -d "shared/$d" ] || { echo "shared/$d: không có"; continue; }
-              echo "shared/$d: $(timeout 60 find "shared/$d" -type f 2>/dev/null | wc -l) file, $(timeout 60 du -sh "shared/$d" 2>/dev/null | cut -f1)"
-            done
-            echo "Cả thư mục nhà: $(timeout 90 du -sh ~ 2>/dev/null | cut -f1)"
-          ' 2>&1 | cut -c1-200 | tee -a "$LOG"
+          # Hàm gọi lftp qua SFTP bằng khoá cũ, cho các bước sau (liệt kê cả cây thư mục, tải nhiều file song song)
+          cat > /tmp/lf.sh <<'SH'
+          lf() {
+            lftp -u lernbuch,khong-dung -e "set cmd:fail-exit yes; set net:max-retries 3; set net:timeout 40; set net:reconnect-interval-base 5; set sftp:auto-confirm no; set sftp:connect-program 'ssh -a -x -i $HOME/.ssh/id_cu -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20'; $1; bye" "sftp://$MAY_CU"
+          }
+          SH
+      - name: Thư mục dùng chung ở máy chủ cũ (tên, số file, cỡ; không đọc nội dung file)
+        if: steps.vao.outputs.sftp == 'co'
+        run: |
+          sudo apt-get update -q >/dev/null 2>&1 || true
+          sudo apt-get install -y -q lftp >/dev/null 2>&1 || { echo "✘ Không cài được lftp trên máy của GitHub" | tee -a "$LOG"; exit 1; }
+          . /tmp/lf.sh
+          echo "Trong shared/: $(lf 'cls -1 -B -F lernbuch/shared/' 2>/dev/null | tr '\n' ' ')" | tee -a "$LOG"
+          echo "Trong shared/storage/app/: $(lf 'cls -1 -B -F lernbuch/shared/storage/app/' 2>/dev/null | tr '\n' ' ')" | tee -a "$LOG"
+          for d in anh-ngay anh-tu audio lernweb storage/app/public storage/app/private storage/app/sao-luu storage/logs; do
+            if so=$(lf "find lernbuch/shared/$d" 2>/dev/null); then
+              echo "shared/$d: $(grep -vc '/$' <<<"$so" || true) file, $(lf "du -sh lernbuch/shared/$d" 2>/dev/null | awk '{print $1}')" | tee -a "$LOG"
+            else
+              echo "shared/$d: không có" | tee -a "$LOG"
+            fi
+          done
+          echo "Bản sao lưu database mới nhất ở máy chủ cũ: $(lf 'cls -1 -B --sort=name lernbuch/shared/storage/app/sao-luu/' 2>/dev/null | grep '\.sql\.gz$' | tail -1)" | tee -a "$LOG"
+      - name: Tải file dùng chung về, đếm lại, mã hoá
+        id: file
+        if: inputs.viec == 'luu-tu-may-cu' && steps.vao.outputs.sftp == 'co'
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -o pipefail
+          umask 077
+          . /tmp/lf.sh
+          [ -n "$BACKUP_PASSPHRASE" ] || { echo "✘ Chưa có secret BACKUP_PASSPHRASE: không mã hoá được nên không tải file" | tee -a "$LOG"; echo "HONG_FILE=1" >> "$GITHUB_ENV"; exit 0; }
+          mkdir -p /tmp/cu/shared "$RA"
+          hong=0; tong=0
+          for d in anh-ngay anh-tu audio lernweb storage/app/public; do
+            if ! lf "cls -1 lernbuch/shared/$d/" >/dev/null 2>&1; then echo "shared/$d: không có ở máy chủ cũ" | tee -a "$LOG"; continue; fi
+            xa=$(lf "find lernbuch/shared/$d" 2>/dev/null | grep -vc '/$' || true)
+            mkdir -p "/tmp/cu/shared/$d"
+            lf "mirror --parallel=4 --no-perms lernbuch/shared/$d /tmp/cu/shared/$d" > /tmp/lf.log 2>&1 || true
+            ve=$(find "/tmp/cu/shared/$d" -type f | wc -l)
+            if [ "$ve" = "$xa" ]; then
+              echo "✔ shared/$d: tải về đủ $ve file, $(du -sh "/tmp/cu/shared/$d" | cut -f1)" | tee -a "$LOG"
+            else
+              echo "✘ shared/$d: máy chủ cũ có $xa file, tải về được $ve. $(tail -2 /tmp/lf.log | tr '\n' ' ' | cut -c1-200)" | tee -a "$LOG"; hong=1
+            fi
+            tong=$((tong + ve))
+          done
+          echo "HONG_FILE=$hong" >> "$GITHUB_ENV"
+          [ "$tong" -gt 0 ] || { echo "✘ Không tải được file nào" | tee -a "$LOG"; echo "HONG_FILE=1" >> "$GITHUB_ENV"; exit 0; }
+          # Quyền file ghi trong gói: ai cũng đọc được (ảnh và audio là file web trả thẳng), chủ mới ghi được
+          printf '%s' "$BACKUP_PASSPHRASE" > /tmp/cu-mk
+          tar cf - --mode='u=rwX,go=rX' --owner=0 --group=0 --numeric-owner -C /tmp/cu shared \
+            | gpg --batch --yes --quiet --pinentry-mode loopback --passphrase-file /tmp/cu-mk --symmetric --cipher-algo AES256 --compress-algo none -o "$RA/file-cu-$NGAY.tar.gpg"
+          thu=$(gpg --batch --quiet --pinentry-mode loopback --passphrase-file /tmp/cu-mk -d "$RA/file-cu-$NGAY.tar.gpg" 2>/dev/null | tar tf - | grep -vc '/$' || true)
+          rm -f /tmp/cu-mk
+          rm -rf /tmp/cu
+          if [ "$thu" = "$tong" ]; then
+            echo "✔ Gói file đã mã hoá: $tong file, $(du -h "$RA/file-cu-$NGAY.tar.gpg" | cut -f1); giải mã thử đếm đủ. Artifact: file-cu-$NGAY" | tee -a "$LOG"
+            echo "co=co" >> "$GITHUB_OUTPUT"
+          else
+            echo "✘ Giải mã thử gói file: đếm được $thu file, mong $tong" | tee -a "$LOG"; rm -f "$RA/file-cu-$NGAY.tar.gpg"; echo "HONG_FILE=1" >> "$GITHUB_ENV"
+          fi
+      - name: Sao lưu database thẳng từ máy chủ database cũ (chỉ đọc, qua TLS), mã hoá
+        id: db
+        if: inputs.viec == 'luu-tu-may-cu'
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+          MYSQL_PWD: ${{ secrets.DB_PASSWORD }}
+        run: |
+          set -o pipefail
+          umask 077
+          bo() { echo "✘ Database cũ: $*" | tee -a "$LOG"; echo "HONG_DB=1" >> "$GITHUB_ENV"; rm -rf /tmp/db /tmp/db-mk; exit 0; }
+          [ -n "$BACKUP_PASSPHRASE" ] || bo "chưa có secret BACKUP_PASSPHRASE, không mã hoá được nên không sao lưu"
+          [ -n "$MYSQL_PWD" ] || bo "không còn secret DB_PASSWORD"
+          mkdir -p /tmp/db "$RA"
+          # Cùng bản MariaDB 10.11 với máy chủ cũ, cùng tham số với lệnh app:sao-luu. Mật khẩu đi qua biến môi trường, không nằm trên dòng lệnh.
+          db() { docker run --rm -i -e MYSQL_PWD -v /etc/ssl/certs/ca-certificates.crt:/ca.crt:ro mariadb:10.11 "$@"; }
+          NOI=(-h "$DB_CU" -P 3306 -u lernbuch_app --ssl --ssl-verify-server-cert --ssl-ca=/ca.crt)
+          docker pull -q mariadb:10.11 >/dev/null 2>&1 || bo "không tải được công cụ sao lưu (ảnh mariadb:10.11)"
+          if ! so=$(db mariadb "${NOI[@]}" --connect-timeout=20 -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = 'lernbuch_app'" 2> /tmp/db/loi.txt); then
+            bo "không nối được. $(grep -v -i 'warning' /tmp/db/loi.txt | tail -1 | cut -c1-200)"
+          fi
+          echo "Database cũ: nối được qua TLS, đang có $so bảng" | tee -a "$LOG"
+          if ! db mariadb-dump "${NOI[@]}" --single-transaction --quick --no-tablespaces --skip-lock-tables --default-character-set=utf8mb4 lernbuch_app 2> /tmp/db/loi.txt | gzip -c > /tmp/db/ban.sql.gz; then
+            bo "sao lưu dừng giữa chừng. $(grep -v -i 'warning' /tmp/db/loi.txt | tail -1 | cut -c1-200)"
+          fi
+          zcat /tmp/db/ban.sql.gz | tail -c 300 | grep -q 'Dump completed' || bo "file sao lưu không có dòng kết thúc (không đủ)"
+          bang=$(zcat /tmp/db/ban.sql.gz | grep -c '^CREATE TABLE' || true)
+          printf '%s' "$BACKUP_PASSPHRASE" > /tmp/db-mk
+          gpg --batch --yes --quiet --pinentry-mode loopback --passphrase-file /tmp/db-mk --symmetric --cipher-algo AES256 -o "$RA/sao-luu-truc-tiep-$NGAY.sql.gz.gpg" /tmp/db/ban.sql.gz
+          a=$(sha256sum < /tmp/db/ban.sql.gz | cut -d' ' -f1)
+          b=$(gpg --batch --quiet --pinentry-mode loopback --passphrase-file /tmp/db-mk -d "$RA/sao-luu-truc-tiep-$NGAY.sql.gz.gpg" 2>/dev/null | sha256sum | cut -d' ' -f1)
+          rm -f /tmp/db-mk
+          [ "$a" = "$b" ] || { rm -f "$RA/sao-luu-truc-tiep-$NGAY.sql.gz.gpg"; bo "giải mã thử không khớp"; }
+          echo "✔ Database cũ: sao lưu trực tiếp $bang bảng, $(du -h /tmp/db/ban.sql.gz | cut -f1) (đã mã hoá, giải mã thử khớp). Artifact: sao-luu-truc-tiep-$NGAY" | tee -a "$LOG"
+          rm -rf /tmp/db
+          echo "co=co" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: steps.file.outputs.co == 'co'
+        with:
+          name: file-cu-${{ env.NGAY }}
+          path: /tmp/ra/file-cu-*.tar.gpg
+          retention-days: 60
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: steps.db.outputs.co == 'co'
+        with:
+          name: sao-luu-truc-tiep-${{ env.NGAY }}
+          path: /tmp/ra/sao-luu-truc-tiep-*.sql.gz.gpg
+          retention-days: 60
+          compression-level: 0
+          if-no-files-found: error
       - name: Dọn
         if: always()
-        run: rm -f ~/.ssh/id_cu
+        run: rm -rf ~/.ssh/id_cu /tmp/cu /tmp/cu-mk /tmp/db /tmp/db-mk /tmp/ra /tmp/lf.sh /tmp/lf.log
+      - name: Kết luận
+        if: always()
+        run: |
+          hong=0
+          [ "${{ steps.vao.outputs.sftp }}" = co ] || hong=1
+          [ "${HONG_FILE:-0}" = 0 ] || hong=1
+          [ "${HONG_DB:-0}" = 0 ] || hong=1
+          [ "$hong" = 0 ] && echo "✔ Xong: $VIEC" | tee -a "$LOG" || { echo "✘ $VIEC: có phần không làm được (xem các dòng ✘ ở trên)" | tee -a "$LOG"; exit 1; }
       - name: Ghi kết quả vào nhánh ci-results
         if: always()
         env:
