@@ -1,0 +1,7 @@
+workflow: may-ao  job: may-ao  status: failure
+commit: 8bb78c448651b1d069c3127bc7cb673cc1f5a958  ref: work/may-ao  run: 51592296120
+
+✘ Secret MAY_AO_SSH_KEY không đọc được: nó đang chứa khoá riêng CÒN passphrase (phần đầu của khoá ghi kiểu mã hoá aes256-ctr, 8 dòng): workflow không nhập passphrase được. Cần toàn bộ nội dung file khoá riêng lernbuch_mayao (file không có đuôi .pub), khoá không đặt passphrase
+
+----- cuối log -----
+✘ Secret MAY_AO_SSH_KEY không đọc được: nó đang chứa khoá riêng CÒN passphrase (phần đầu của khoá ghi kiểu mã hoá aes256-ctr, 8 dòng): workflow không nhập passphrase được. Cần toàn bộ nội dung file khoá riêng lernbuch_mayao (file không có đuôi .pub), khoá không đặt passphrase
