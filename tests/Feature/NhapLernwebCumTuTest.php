@@ -146,7 +146,7 @@ it('dòng động từ của nguồn khác chỉ được bổ sung; dòng xoá 
     expect($bc['ghi']['dong_tu'])->toBe(['tao' => 4, 'sua' => 1, 'giu' => 0])
         ->and($bc['so'])->toMatchArray(['dong_tu_bo_sung' => 1, 'dong_tu_da_xoa' => 1])
         ->and($lesen->form_du)->toBe('liest-tay')->and($lesen->form_er)->toBe('liest')->and((int) $lesen->level)->toBe(1)
-        ->and(json_decode($lesen->meanings, true))->toBe(['vi' => 'đọc', 'en' => 'to read'])->and($lesen->source_id)->toBeNull()
+        ->and(json_decode($lesen->meanings, true))->toEqual(['vi' => 'đọc', 'en' => 'to read'])->and($lesen->source_id)->toBeNull()
         ->and(json_decode($lesen->extra, true)['example']['de'])->toBe('Sie liest ein Buch.')
         ->and($fahren->form_du)->toBe('cu')->and($fahren->perfect)->toBeNull()
         ->and(collect($bc['canh_bao'])->contains(fn ($c) => str_contains($c, 'fahren đã xoá mềm')))->toBeTrue();
@@ -170,7 +170,7 @@ it('mẫu giới từ: gắn vào thẻ từ nối được, giữ khoá extra k
 
     $sp = theCt('lw-v-00004-1');
     $x = json_decode($sp->extra, true);
-    expect($x['patterns'])->toBe([['pattern' => 'sprechen mit + Dat.', 'question' => 'Mit wem?', 'meaning' => 'to talk with', 'example' => 'Ich spreche mit Anna.']])
+    expect($x['patterns'])->toEqual([['pattern' => 'sprechen mit + Dat.', 'question' => 'Mit wem?', 'meaning' => 'to talk with', 'example' => 'Ich spreche mit Anna.']])
         ->and($x['ipa'])->toBe('ˈʃpʁɛçn̩')->and($x['collocations'])->toBe(['eine Sprache sprechen'])->and((int) $sp->version)->toBe(2)
         ->and(json_decode(theCt('lw-s-'.sprintf('%020x', 109))->extra, true)['patterns'][0]['pattern'])->toBe('die Angst vor + Dat.')
         ->and(json_decode(theCt('lw-v-00003-1')->extra, true)['patterns'])->toBe([['pattern' => 'cũ']]);

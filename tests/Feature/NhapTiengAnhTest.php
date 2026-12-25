@@ -36,7 +36,7 @@ it('file mẫu tiếng Anh: chạy thử toàn tạo mới; xuất bản ghi đ�
 
     $bai = DB::table('grammar_lessons')->where('slug', 'a1-akkusativ-en')->first();
     expect($bai)->toMatchObject(['base_lang' => 'en', 'title' => 'The accusative after möchten and trinken', 'status' => 'published'])
-        ->and(collect(json_decode((string) $bai->blocks, true))->firstWhere('t', 'ex'))->toBe(['t' => 'ex', 'x' => 'Ich möchte einen Kaffee.', 'L' => ['en' => 'I would like a coffee.']])
+        ->and(collect(json_decode((string) $bai->blocks, true))->firstWhere('t', 'ex'))->toEqual(['t' => 'ex', 'x' => 'Ich möchte einen Kaffee.', 'L' => ['en' => 'I would like a coffee.']])
         ->and(DB::table('grammar_chapters')->where('id', $bai->chapter_id)->first())->toMatchObject(['name_vi' => 'Cases', 'name_en' => 'Cases']);
 
     $bo = DB::table('exercise_sets')->where('slug', 'a1-trinken-en')->first();

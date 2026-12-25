@@ -188,7 +188,7 @@ it('Đức–Anh đợt 4: sửa trạng thái câu ghép thì extra còn nguyê
     bangCauHoi($bai)->mountTableAction('edit', $q)->assertTableActionDataSet(['type' => 'match']);
     bangCauHoi($bai)->callTableAction('edit', $q, data: ['status' => 'published'])->assertHasNoTableActionErrors();
 
-    expect($q->refresh()->status)->toBe('published')->and($q->extra)->toBe($cap)->and($q->type)->toBe('match');
+    expect($q->refresh()->status)->toBe('published')->and($q->extra)->toEqual($cap)->and($q->extra['ev'])->toBe([null, null])->and($q->type)->toBe('match');
 
     Livewire::test(EditBaiDoc::class, ['record' => $bai])->assertSee('1 mục')
         ->fillForm(['objective' => 'Understand a shopping trip.', 'minutes' => 25])->call('save')->assertHasNoFormErrors();

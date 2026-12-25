@@ -66,12 +66,12 @@ it('ghi: câu, bảng skill speak, bộ đề và phần, đề dài nối bản
     expect($de)->toMatchObject(['kind' => 'long', 'level' => 3, 'min_seconds' => 120, 'long_seconds' => 180, 'min_words' => 40, 'status' => 'published'])
         ->and((int) $de->rubric_id)->toBe((int) DB::table('rubrics')->where('code', 'LW-LONG-TEXT-B1')->value('id'))
         ->and((int) $de->set_id)->toBe((int) $bo->id)
-        ->and(json_decode((string) $bo->meta, true))->toBe(['prep_minutes' => 15, 'exam_minutes' => 15, 'mode' => 'pair', 'format' => 'adult']);
+        ->and(json_decode((string) $bo->meta, true))->toEqual(['prep_minutes' => 15, 'exam_minutes' => 15, 'mode' => 'pair', 'format' => 'adult']);
 
     $phan2 = DB::table('speaking_parts')->where('set_id', $bo->id)->where('part', 2)->first();
     expect($phan2->type)->toBe('presentation')
         ->and(array_column(json_decode((string) $phan2->content, true), 'l'))->toBe(['option', 'option'])
-        ->and(json_decode((string) $phan2->sample, true)[0]['b'][2])->toBe(['k' => 'qa', 'l' => 'feedback', 'i' => [['q' => 'Reisen Sie allein?', 'a' => 'Nein, mit Freunden.']]]);
+        ->and(json_decode((string) $phan2->sample, true)[0]['b'][2])->toEqual(['k' => 'qa', 'l' => 'feedback', 'i' => [['q' => 'Reisen Sie allein?', 'a' => 'Nein, mit Freunden.']]]);
 });
 
 it('chạy lại: không tạo, không sửa; sửa một câu thì đúng một dòng sửa; bỏ một bộ đề thì chỉ báo', function () {

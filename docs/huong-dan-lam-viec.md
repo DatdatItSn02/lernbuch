@@ -667,7 +667,7 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - Larastan: ghi đè `getEloquentQuery()` thì đừng ghi `@return Builder<Model>`; để như `NguoiHocResource`.
 - `ChonBoNoi::ten()` ngoài production tự về `fake` khi thiếu khoá: test cảnh báo "thiếu khoá" phải `app()->detectEnvironment(fn () => 'production')` rồi trả lại.
 - Test đổi `database.default` (vd sang sqlite) phải trả lại ở `afterEach`, không thì RefreshDatabase lùi transaction nhầm kết nối.
-- **MySQL xếp lại khoá của cột JSON** (ngắn trước, rồi theo chữ cái); MariaDB giữ thứ tự. CI chính là MariaDB, máy người dùng là MySQL 9.7: mảng có khoá chữ đọc từ cột JSON thì so bằng `toEqual`, không dùng `toBe`. Code không được dựa vào thứ tự khoá của cột JSON.
+- **MySQL xếp lại khoá của cột JSON** (ngắn trước, rồi theo chữ cái); MariaDB giữ thứ tự. CI chính là MariaDB, máy người dùng là MySQL 9.7: mảng có khoá chữ đọc từ cột JSON thì so bằng `toEqual`, không dùng `toBe`. Code không được dựa vào thứ tự khoá của cột JSON. Viết test đọc cột JSON thì chạy `nightly` trên nhánh trước khi đưa lên `main`: tám test viết ngày 18 và 20/12 quên điều này làm `nightly` đỏ từ 20/12 tới 25/12 mà không ai thấy, vì `xem_ci.py` chỉ đọc `ci`.
 - Test chạy cả trên Windows: quyền file (`chmod 0600`) không có ở đó, kiểm quyền thì bọc `PHP_OS_FAMILY !== 'Windows'`.
 - `ANALYZE TABLE`, `TRUNCATE` và mọi lệnh đổi cấu trúc tự commit: dùng trong test thì `RefreshDatabase` không lùi được, phải tự xoá dữ liệu trong `finally`.
 - Bộ dò Impeccable báo `monotonous-spacing` khi mọi ô bảng cùng một đệm dọc: tiêu đề cột không đệm trên, có chiều cao, chữ nằm đáy; ô dữ liệu đệm dọc 0, đặt chiều cao (mẫu ở `tu-hay-tra.blade.php`). Thử trên bản DOM đã lưu trước khi sửa mã.

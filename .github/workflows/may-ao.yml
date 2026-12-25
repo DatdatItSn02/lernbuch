@@ -188,7 +188,8 @@ jobs:
               sudo -n true 2>/dev/null && echo "sudo: có" || echo "sudo: KHÔNG (người quản trị phải có sudo không hỏi mật khẩu)"
               echo "Dịch vụ: $(systemctl is-active apache2 php8.4-fpm mariadb cron 2>/dev/null | paste -sd" ")"
               id lernbuch >/dev/null 2>&1 && echo "Người dùng lernbuch: có" || echo "Người dùng lernbuch: chưa (chưa dựng máy)"
-              [ -L /home/lernbuch/lernbuch/current ] 2>/dev/null && echo "Bản đang chạy: $(sudo -n readlink -f /home/lernbuch/lernbuch/current 2>/dev/null | xargs -r basename)" || true
+              # Thư mục nhà của lernbuch để quyền 750: người quản trị phải nhìn qua sudo, không thì dòng này im lặng
+              if sudo -n test -L /home/lernbuch/lernbuch/current 2>/dev/null; then echo "Bản đang chạy: $(sudo -n readlink -f /home/lernbuch/lernbuch/current 2>/dev/null | xargs -r basename)"; fi
               # Lịch và hàng đợi (cron mỗi phút): số nhịp 10 phút qua như /up/nhip đếm, và mấy dòng cron gần nhất
               if sudo -n test -f /home/lernbuch/lernbuch/current/artisan 2>/dev/null; then
                 echo "Nhịp 10 phút qua: $(sudo -n -u lernbuch -H bash -c "cd ~/lernbuch/current && php artisan app:kiem-nhip --phut=10 --toi-thieu=8 -n" 2>&1 | tail -2 | tr "\n" " " | cut -c1-200)"

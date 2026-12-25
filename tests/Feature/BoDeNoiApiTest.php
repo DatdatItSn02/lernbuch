@@ -25,7 +25,7 @@ it('một bộ: thời gian, phần theo thứ tự, khối đề và mẫu, đ�
     $r = $this->getJson('/api/v1/noi/bo-de/lw-sp-goe-a1-01')->assertOk();
     expect($r->json('data.time'))->toBe(['prep' => 0, 'exam' => 15, 'mode' => 'group'])
         ->and(array_column($r->json('data.parts'), 'type'))->toBe(['self_introduction', 'information_exchange', 'request_response'])
-        ->and($r->json('data.parts.0.blocks'))->toBe([['k' => 'list', 'l' => 'cards', 'i' => ['Name', 'Alter', 'Land']],
+        ->and($r->json('data.parts.0.blocks'))->toEqual([['k' => 'list', 'l' => 'cards', 'i' => ['Name', 'Alter', 'Land']],
             ['k' => 'list', 'l' => 'follow_up', 'i' => ['Wie ist Ihre Telefonnummer?', 'Was ist Ihr Hobby?']]])
         ->and(array_column($r->json('data.parts.1.sample'), 'l'))->toBe(['dialogue', 'dialogue', 'extra', 'note'])
         ->and($r->json('data.parts.1.sample.0.turns.1'))->toBe(['s' => 'B', 't' => 'Ja, sehr gern.'])

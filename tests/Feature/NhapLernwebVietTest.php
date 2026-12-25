@@ -113,7 +113,7 @@ it('Đức–Anh đợt 8: bộ đề viết thành đề luyện: đếm, ghi, 
     expect($bc['ghi']['de_luyen']['tao'])->toBe(2)->and($bc['ghi']['phan_de_luyen']['tao'])->toBe(3);
     $a1 = DB::table('exam_sets')->where('code', 'schreiben-goethe-a1-mock-01')->first();
     expect($a1)->toMatchObject(['title' => 'Goethe-Zertifikat A1 · Schreiben 01', 'level' => 1, 'minutes' => 20, 'status' => 'published', 'certificate' => 'Goethe-Zertifikat A1'])
-        ->and(json_decode((string) $a1->scoring, true))->toBe(['raw_max' => 15, 'scaled_max' => 25, 'factor' => 1.66, 'pass_points' => null])
+        ->and(json_decode((string) $a1->scoring, true))->toEqual(['raw_max' => 15, 'scaled_max' => 25, 'factor' => 1.66, 'pass_points' => null])
         ->and(DB::table('exam_parts')->where('set_id', $a1->id)->orderBy('sort')->get(['content_id', 'points'])->map(fn ($p) => [(int) $p->content_id, (int) $p->points])->all())
         ->toBe([[(int) DB::table('writing_tasks')->where('code', 'schreiben-goethe-a1-new-02')->value('id'), 5],
             [(int) DB::table('writing_tasks')->where('code', 'schreiben-goethe-a1-new-01')->value('id'), 10]]);
