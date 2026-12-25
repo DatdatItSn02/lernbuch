@@ -245,6 +245,7 @@
             <div class="thu-loa"><button class="nut vien" data-v="thu-loa">${i('volume-2')}Thử loa</button>${loa}</div>
             <p class="ghi-chu">Đề do Lernbuch tự soạn theo định dạng Start Deutsch 1. <span lang="de">Das ist keine offizielle Prüfung.</span></p>
             <p class="ban-thu">Bản thử để duyệt giao diện: bài nghe đọc bằng giọng của máy nếu có, ghi âm, chữ app nghe được và điểm AI là mô phỏng, không gửi gì lên máy chủ.</p>
+            <div class="xem-nhanh" role="group" aria-label="Xem nhanh một màn của bản thử"><button class="nut vien" data-v="nhay" data-c="noi">Tới phần Nói</button><button class="nut vien" data-v="nhay" data-c="dang-cham">AI chấm</button><button class="nut vien" data-v="nhay" data-c="kq">Kết quả</button></div>
             <div class="bia-chan">
                 <button class="nut chinh rong" data-v="${do_ ? 'lam-tiep' : 'bat-dau'}">${do_ ? 'Làm tiếp' : xong ? 'Làm lại đề' : 'Bắt đầu thi'}${i('arrow-right')}</button>
                 ${do_ ? '<button class="lien" data-v="lam-lai">Bỏ bài này, làm lại từ đầu</button>' : ''}
@@ -633,6 +634,13 @@
             ve();
         },
         ngoai: () => bao('Bản thử chỉ có một đề này'),
+        // Chỉ có ở bản thử: nhảy thẳng tới một màn, các phần trước coi như đã làm
+        nhay(e) {
+            dungDoc();
+            S = { ...macDinh(), loa: S.loa };
+            CANH[e.dataset.c]();
+            ve();
+        },
         'xem-kq'() {
             S.man = 'kq';
             ve();
