@@ -711,6 +711,8 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - Test trình duyệt nào làm nội dung mới hiện ra với người học thì làm lệch test khác đang chạy song song: giữ nội dung ở trạng thái nháp, phần xuất bản kiểm bằng Pest.
 - `MariaDB 10.11` trả các dòng có cùng giá trị `orderBy` theo thứ tự khác các bản mới: test so danh sách thì thêm cột phụ vào `orderBy` (như `client_uid`).
 - Vitest có lúc hỏng một test vì hết giờ khi máy bận; chạy lại cả bộ trước khi kết luận.
+- Bộ chấm giả của bài nói (`BoChamGia`) đổi lời chép khi bản ghi dài từ 4 giây: test e2e nào chen thêm bước vào giữa lúc ghi âm (đo dải sóng, chụp ảnh) thì chen ở lượt ghi dài, đừng chen ở lượt "khoảng 2 giây" (`g5-tuan7.spec.ts`).
+- Vừa ghi âm vừa nhận giọng bằng trình duyệt không chạy được trên điện thoại (Android: hai bên giành micro; iPhone: luồng micro bị tắt tiếng; `SpeechRecognition.start(audioTrack)` chưa có trên Chrome Android, tra 25/12/2026). Cần chữ trong lúc ghi thì nhận chữ từng đoạn ở máy chủ (`docs/viec-de-thi-dot-26.md` mục 4b).
 - Ô chọn kiểu Filament có nút xoá giá trị (`.fi-select-input-value-remove-btn`) nhỏ hơn 24px: theme admin đã nới cỡ nút; ô chọn mới vẫn nên kiểm `target-size` ở `quan-tri.spec.ts`.
 - `nhap.spec.ts` chỉ chạy ở dự án `may-tinh` và không bấm Xuất bản (hai cỡ màn hình dùng chung database và chung khoá của file mẫu).
 - `quan-tri.spec.ts` từng hỏng một lần vì chuyển trang khi trang sửa nguồn chưa nạp xong script (`textareaFormComponent is not defined`); gặp lại thì chờ `networkidle` trước khi rời trang đó.

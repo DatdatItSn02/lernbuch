@@ -2,7 +2,9 @@
 
 Người dùng (23/12, 23:57): "hãy xem lại phần thi thử tại sao vào đề xong sau đó không tương tác gì được. tôi muốn khi vào đề thì người dùng có thể làm đề thi đó như đề thi thật".
 
-Trạng thái: **bản mẫu chờ người dùng duyệt** (24/12). Chưa sửa dòng code nào của app. Duyệt xong thì Opus làm theo mục 7. Đưa lên `main` phải hỏi người dùng (đổi màn hình và cách chấm).
+Người dùng (25/12, 09:11, sau khi làm thử đề A1 trên điện thoại ở vai khách, kèm bảy ảnh chụp): "làm lại toàn bộ giao diện bài luyện thi để trông bắt mắt và đỡ rối hơn. danh sách bài tập chữ và nút nhảy lên nhảy xuống. phần nói khi ghi âm hãy làm giao diện có dải âm thanh giống phần đã làm và hiện chữ đã ghi âm được để người làm biết app đang có ghi nhận đúng không. các phần như phần làm bài đọc có nút another test khi ấn vào thì app nhảy qua menu bài đọc thay vì quay về lại đề thi đang làm".
+
+Trạng thái: **bản mẫu lần hai (25/12) chờ người dùng duyệt**; bản đầu (24/12) chưa được trả lời. Chưa sửa dòng code nào của chế độ thi. Duyệt xong thì làm theo mục 7. Đưa lên `main` phải hỏi người dùng (đổi màn hình và cách chấm). Ba chỗ sửa nhanh trên luồng đang chạy (mục 10) đã ở nhánh `work/may-ao`, chưa lên `main`.
 
 ## 1. Vì sao vào đề không làm được gì
 
@@ -20,8 +22,10 @@ Trạng thái: **bản mẫu chờ người dùng duyệt** (24/12). Chưa sửa
 4. **Đồng hồ theo từng phần thi**, đúng thời lượng của kỳ thi; hết giờ thì phần đó tự nộp. Trang đầu mỗi phần thi là quãng nghỉ: đồng hồ chưa chạy.
 5. **Bài nghe tự phát**, đúng số lần của kỳ thi, không dừng, không tua, không nghe lại, tốc độ cố định 1×. Vẫn đọc bằng giọng có sẵn của máy (quyết định của người dùng 18/12); file âm thanh là việc khác (mục 9).
 6. **Không có trợ giúp khi đang thi**: không tra từ, không bảng từ, không lời thoại, không chấm từng câu, không gợi ý. Câu hỏi của một Teil hiện đủ, trả lời theo thứ tự nào cũng được, bỏ trống được (bỏ trống là sai).
-7. **Viết tự do và Nói: tự chấm theo bài mẫu sau khi nộp cả đề** (cùng công thức `LamDe::diemTuCham` của đợt 21). Chế độ thi không gọi AI. Hiện AI chỉ bật cho danh sách thử nên không ai mất gì lúc này, nhưng đây là thay đổi so với đợt 20 (tài khoản có AI thì AI chấm trong đề): **đã nêu với người dùng trong báo cáo 24/12; muốn giữ AI chấm trong đề thì thêm một bước ở mục 9**.
+7. **Viết tự do và Nói: AI chấm khi tài khoản dùng được AI, không thì tự chấm theo bài mẫu** (đổi ngày 25/12; bản 24/12 định cho chế độ thi không gọi AI). Người dùng đang làm đề với AI chấm (ảnh 25/12: "Scored by AI") và muốn thấy app nghe được gì, nên giữ AI trong đề như đợt 20. Mỗi Teil Nói gửi chấm ngay sau khi ghi xong, bài viết tự do gửi chấm lúc nộp phần Viết, đều qua hai đường sẵn có (`noi/{id}/nop`, `viet/{id}/nop` kèm `exam_attempt`, `exam_part`); **điểm và nhận xét chỉ hiện ở trang kết quả**, đúng luật "nộp xong mới biết điểm". AI không dùng được (chưa khai ngày sinh, chưa đồng ý, hết lượt, máy chủ lỗi, không có micro): phần đó sang bước tự chấm sau khi nộp cả đề (`LamDe::diemTuCham`, như đợt 21).
 8. **Chữ in trên tờ đề là tiếng Đức** (tên phần thi, Teil, câu lệnh), như đề thật. Chữ của app (nút, lời dặn ở bìa, hộp hỏi nộp) theo ngôn ngữ giao diện.
+9. **Ảnh ở bìa và đầu mỗi phần thi** (25/12, người dùng muốn bắt mắt hơn): bìa có ảnh `lt-de` phủ hết bề ngang, nút lui vuông đặt trên ảnh (`NUT_TREN_CANH`); mỗi dòng phần thi có ảnh nhỏ 52px của kỹ năng (`lt-nghe`, `lt-doc`, `lt-viet`, `lt-noi`); tấm giấy đầu mỗi phần thi mở bằng ảnh của kỹ năng đó. Chữ không nằm trên ảnh. Trong lúc làm bài không có ảnh.
+10. **Khi ghi âm phải thấy app đang nghe** (25/12): khối ghi âm là khối mực như "Ghi và nghe lại" của Đọc theo (đợt 18e): đồng hồ lớn, dải sóng 44 cột theo mức âm của micro, và ô "App nghe được" hiện chữ nhận được từng đoạn trong lúc nói. Chi tiết ở mục 4b.
 
 ## 3. Định dạng dùng trong chế độ thi
 
@@ -42,8 +46,32 @@ Chỉ là định dạng (số phần, thời lượng, số lần nghe); không
 
 - `design/mau/thi/`: `index.html`, `thi.css`, `thi.js` là bản mẫu bấm được; `tao_de.py` tạo `de.js` (nội dung đề tự soạn `goethe-a1-01`) và `icon.js`; `chup.mjs` chụp 25 cảnh (`node design/mau/thi/chup.mjs [cảnh…] [--toi] [--mt]`, ảnh ở `/tmp/thi`, tự soát tràn ngang, vùng bấm dưới 44px, quá một nút màu mơ); `dong_goi.py` đóng gói để đăng.
 - Trang bấm thử cho người dùng: "Lernbuch: bản thử chế độ thi (đợt 26)" (trang riêng tư trong claude.ai của người dùng).
-- Cảnh: `bia`, `bia-do` (đang làm dở), `bia-xong` (có lần gần nhất), `vao0`, `vao1` (đầu phần thi), `nghe-cho`, `nghe-dang`, `nghe-xong`, `nghe2`, `doc` (ngăn câu hỏi mở), `doc-thu`, `doc2` (còn dưới 5 phút), `nhieu` (câu 11 lựa chọn của B1), `phieu` (phiếu trả lời), `nop` (hỏi nộp), `viet1` (biểu mẫu), `viet2`, `noi`, `noi-ghi`, `noi-xong`, `cham`, `cham2` (tự chấm), `kq`, `kq-rot`, `xem` (xem lại).
+- Cảnh: `bia`, `bia-do` (đang làm dở), `bia-xong` (có lần gần nhất), `vao0`, `vao1` (đầu phần thi), `nghe-cho`, `nghe-dang`, `nghe-xong`, `nghe2`, `doc` (ngăn câu hỏi mở), `doc-thu`, `doc2` (còn dưới 5 phút), `nhieu` (câu 11 lựa chọn của B1), `phieu` (phiếu trả lời), `nop` (hỏi nộp), `viet1` (biểu mẫu), `viet2`, `noi`, `noi-ghi`, `noi-xong`, `noi-im` (không nghe được chữ nào, có nút Ghi lại), `dang-cham` (AI đang chấm), `cham`, `cham2` (tự chấm; chạy với `?ai=0`), `kq`, `kq-rot`, `xem` (xem lại).
+- Lần hai (25/12): ảnh ở bìa và đầu phần thi; khối ghi âm nền mực có dải sóng và ô "App nghe được"; màn "AI đang chấm Viết và Nói"; phần xem lại của bài AI chấm có chữ app nghe được (hoặc bài viết), bốn mức, một câu cần sửa, bài mẫu gập lại. `?ai=0` xem nhánh tài khoản chưa bật AI (tự chấm). `dong_goi.py` chép năm ảnh vào thư mục `anh/` của bản đóng gói. Ghi âm, chữ nghe được và điểm AI trong bản mẫu là mô phỏng (dừng trước 3,4 giây thì ra cảnh không nghe được chữ nào).
 - Ý hình: ngoài phòng thi (bìa, kết quả) là nền giấy ngà như mọi màn. Vào thi thì khung chuyển sang mực tối (`box`, dấu "đang thi" có từ đợt 21): dải trên có nút rời phòng thi, tên phần thi và Teil, đồng hồ; dưới là thanh bốn đoạn rộng theo số phút; tờ đề là giấy trắng; thanh dưới có Trước, Phiếu trả lời, Tiếp. Ô chọn là ô vuông có chữ a, b, c hoặc R, F; chọn thì ô đảo màu, dòng có nền `tim-tint` và chữ đậm (không dùng dấu ✗ để khỏi lẫn với "sai").
+
+## 4b. Khối ghi âm và chữ app nghe được (dùng chung cho chế độ thi và màn Bài nói)
+
+Một component `components/noi/KhoiGhiAm.tsx`, ba trạng thái như cảnh `noi`, `noi-ghi`, `noi-xong`, `noi-im`:
+
+- **Sẵn sàng**: `0:00 / 0:30`, dải sóng phẳng, nút màu mơ "Ghi âm", một dòng "Chỉ ghi một lần. Bạn nói tới đâu, chữ app nghe được hiện tới đó." (màn Bài nói ngoài đề không có câu "Chỉ ghi một lần").
+- **Đang ghi**: đồng hồ đếm lên, "Đang ghi", dải sóng 44 cột (mức âm mười lần mỗi giây, `onMuc` của `lib/ghiAm.ts`, `DaiSong` của `GhiNgheLai`), nút sáng "Dừng" ngay dưới dải sóng, rồi ô "App nghe được" **cao cố định ba dòng**: chữ mới hiện ở cuối, chữ cũ cuộn lên và mờ ở mép trên. Nút không đổi chỗ khi chữ dài ra. Bắt đầu ghi thì cuộn cả khối vào màn, phía trên thanh dưới.
+- **Ghi xong**: "Đã ghi 0:17", nút nghe lại kèm dải sóng của cả lượt, ô "App nghe được" hiện đủ chữ, dòng "AI chấm sau khi bạn nộp phần Nói." Không nghe được chữ nào: câu "Chưa nghe được chữ nào. Kiểm tra micro rồi ghi lại." và nút màu mơ "Ghi lại" (trường hợp duy nhất được ghi lại, cùng với ghi dưới 3 giây và lỗi micro); nút Tiếp ở thanh dưới khi đó không phải màu mơ.
+- Mỗi màn vẫn một nút màu mơ: Ghi âm, rồi (ghi xong) nút Tiếp.
+
+**Chữ hiện trong lúc ghi lấy từ máy chủ, không dùng bộ nhận giọng của trình duyệt.** Lý do (đã tra 25/12): trên điện thoại, trình duyệt không cho vừa ghi âm vừa nhận giọng cùng lúc. Android: Chrome nhận giọng qua dịch vụ của máy, hai bên giành micro, một bên chỉ còn im lặng; cách đưa luồng âm thanh vào bộ nhận giọng (`SpeechRecognition.start(audioTrack)`) chưa có trên Chrome Android (caniuse, bảng `start: audioTrack parameter`; thư "Intent to Ship: Add MediaStreamTrack support to the Web Speech API" ghi rõ Android không nằm trong đợt đầu). iPhone: bật nhận giọng thì luồng micro kia bị tắt tiếng (lỗi WebKit 179363). Bản ghi âm là thứ Azure chấm, nên không được đánh đổi.
+
+Cách làm:
+
+1. `lib/ghiAm.ts`: `batDauGhi` nhận thêm `onDoan?: (wav: Uint8Array, thuTu: number) => void`. Cùng `AudioContext` đang đo mức âm, lấy mẫu PCM của luồng micro (AudioWorklet; không có thì `ScriptProcessorNode`), đổi về 16 kHz một kênh, cắt đoạn ở quãng lặng (mức âm dưới 0,02 liền 400 ms khi đoạn đã dài từ 1,2 giây) hoặc khi đoạn đủ 6 giây, bỏ đoạn toàn im lặng, mã hoá bằng `maHoaWav` sẵn có.
+2. `lib/ngheTam.ts` (mới): gửi lần lượt từng đoạn (mỗi lúc một lượt gọi, hàng chờ tối đa ba đoạn, đoạn tới sau khi đã dừng ghi vẫn gửi), ghép chữ theo thứ tự. Máy chủ từ chối hay lỗi (403, 429, 5xx, mất mạng) thì thôi gửi tới hết lượt ghi này; ô chữ ghi "Chữ tạm chưa hiện được. App vẫn đang ghi âm." Lượt chấm không phụ thuộc vào các đoạn này.
+3. Máy chủ: `POST /api/v1/noi/{id}/nghe-tam` (mục 5.6).
+4. Bản dự phòng (`mode: browser`, trình duyệt tự nhận giọng, không ghi âm): chữ lấy từ kết quả tạm của chính bộ nhận giọng (`interimResults`), không gọi máy chủ; không có dải sóng.
+5. Tài khoản không dùng được AI hoặc đề `mode: off`: chỉ có dải sóng, không có ô chữ.
+
+**Chi phí**: mỗi lượt nói hiện gửi Azure hai lần độ dài bản ghi (nhận chữ, rồi chấm phát âm; `ChamBaiNoi`). Chữ hiện trong lúc ghi gửi thêm một lần nữa (trừ quãng lặng), tức mỗi lượt nói tốn khoảng gấp rưỡi số giây Azure. Azure tính tiền theo giây âm thanh; gói miễn phí F0 có 5 giờ mỗi tháng (trang giá Azure Speech, xem 25/12/2026). Số giây này cộng vào `HanMucPhatAm::giayThangNay()`; chạm trần tháng thì chữ tạm tắt trước, chấm vẫn chạy. Nếu sau này cần giữ nguyên chi phí: dùng luôn chữ của các đoạn làm lời chép và bỏ lượt nhận chữ cả bài (phải đo độ chính xác trước, chưa làm).
+
+Test: Vitest cho bộ cắt đoạn (quãng lặng, đoạn dài, đoạn im lặng, thứ tự), cho `ngheTam` (ghép chữ, lỗi thì thôi gửi mà không hỏng lượt ghi), cho `KhoiGhiAm` (bốn trạng thái, ô chữ cao cố định, nút Ghi lại); Pest cho đường `nghe-tam` (mục 5.6); e2e với micro giả của Chrome (bộ chấm giả trả chữ cố định cho mỗi đoạn).
 
 ## 5. Máy chủ (bước 26a)
 
@@ -86,7 +114,7 @@ Thân:
 - Mỗi phần phải thuộc đề `{id}` (không thì 422 `parts`). Chấm theo kỹ năng của phần:
   - `read`, `listen`: `chamCauHoi(…, choThieu: true)`; không gửi `answers` coi như bỏ trống cả phần. Tỉ lệ `correct / total`; `detail` `{correct, total}`; `review` là `results`.
   - `write` kiểu `form`: `ChamBieuMau::cham(DeViet::cacO($de), fields)`; tỉ lệ `score / max`; `detail` `{score, max}`; `review` là `fields` (có `key`).
-  - `write` kiểu `free`, `speak`: cần `self`; số phần tử `done` phải bằng số ý của đề (như `LamDe::tuCham`, tách phần tính điểm của hàm đó ra dùng chung); điểm `diemTuCham`; `detail` `{self: 1, done, total, language}`; không có `self` thì 0 điểm, `detail` `{self: 1, done: 0, total, language: 0}`. `write` kiểu `rewrite` (không có trong đề thi thử): 422.
+  - `write` kiểu `free`, `speak` **mà AI không chấm được** (phần AI đã chấm thì đã có dòng kết quả từ `viet/{id}/nop`, `noi/{id}/nop`; app không gửi lại trong `parts`): cần `self`; số phần tử `done` phải bằng số ý của đề (như `LamDe::tuCham`, tách phần tính điểm của hàm đó ra dùng chung); điểm `diemTuCham`; `detail` `{self: 1, done, total, language}`; không có `self` thì 0 điểm, `detail` `{self: 1, done: 0, total, language: 0}`. `write` kiểu `rewrite` (không có trong đề thi thử): 422.
 - **Khách chỉ xem** (`KhachXemThu::hanChe`): 403 `khach_khong_gui` (qua `BaiNghe::chanKhach` như các route nộp khác). Khách đủ tính năng là một tài khoản như mọi tài khoản.
 - `attempt` bắt buộc (`required|integer|min:1`): là lượt `doing` của chính mình thuộc đề này (`layLuot`; không thì 404; lượt đã chốt thì không ghi, trả lượt như đang có). Mỗi phần ghi bằng `self::ghi` (vẫn `insertOrIgnore`: phần đã có kết quả thì `recorded: false`). `final` thì `chot`.
 - Trả `200`: `{ "data": { "attempt": <hình của LamDe::luot>, "parts": { "<part id>": { "recorded": true|false, "score": 4, "points": 6, "review": … } } } }`.
@@ -98,6 +126,18 @@ Thân:
 ### 5.5 Test máy chủ (`tests/Feature/LamDeNopBaiTest.php`, `DinhDangThiTest.php`)
 
 Khách chỉ xem (`config(['app.khach_day_du' => false])`): 403, không dòng nào thêm. Khách đủ tính năng: làm trọn một đề như tài khoản, lượt nằm ở tài khoản khách. Tài khoản: nộp từng phần thi rồi `final` thì lượt `done`, điểm khớp `luot`; nộp lại phần đã có thì `recorded` false và điểm không đổi; lượt của người khác 404; lượt quá hạn thì không ghi; `self.done` sai số ý thì 422; đề A2 có ngưỡng theo nhóm kỹ năng vẫn ra `groups` đúng. Giới hạn tần suất có trong `web-check` nếu file đó đang liệt kê route (đợt 21 đã thêm một dòng).
+
+### 5.6 `POST /api/v1/noi/{id}/nghe-tam` (mới, bước 26d): nhận chữ một đoạn ghi âm
+
+Route đặt sau `noi/{id}/nop/dai`, middleware `['throttle:60,1,noi-nghe-tam', 'goi:speak']`, `whereNumber('id')`. Thân `{ "audio": "<WAV 16 kHz một kênh, base64>", "seq": 0 }`.
+
+- Luật: `audio` bắt buộc, giải mã ra WAV hợp lệ (`Wav`), dài từ 0,3 đến 8 giây; `seq` `integer|between:0,60`. Sai thì 422.
+- Kiểm trước như lượt chấm (`ChamBaiNoi::kiemTruoc($user, CheDoPhatAm::AZURE)`: khách chỉ xem, cổng AI, chế độ chấm) và còn lượt bài nói trong ngày; không đạt thì trả đúng mã lỗi của các đường nộp (app thôi gửi). **Không trừ lượt** bài nói, không ghi dòng `speaking_attempts`.
+- Trần tháng của Azure đã chạm: 429 `nghe_tam_tam_tat`.
+- Gọi `BoCham::nhanChu($wav)` (bộ chấm giả trả chữ cố định theo `seq`). Trả `200 { "data": { "seq": 0, "text": "Guten Tag, ich heiße Linh." } }`; im lặng hay tiếng ồn thì `text` rỗng; Azure lỗi thì 503 như đường nộp.
+- Số mili giây đã gửi cộng vào bộ đếm tháng trong cache (`pron:nghe_tam_ms:<YYYYMM>`), `HanMucPhatAm::giayThangNay()` cộng thêm số này. Không migration. Muốn con số bền hơn cache thì cần một cột hay một bảng: hỏi người dùng trước.
+- Không lưu âm thanh, không lưu chữ; không ghi chữ vào log.
+- Test (`tests/Feature/NgheTamTest.php`): đủ đường đúng; khách chỉ xem 403; AI chưa sẵn sàng; hết lượt trong ngày; chế độ không phải Azure; âm thanh hỏng, quá dài, quá ngắn 422; im lặng trả chữ rỗng; Azure lỗi 503; chạm trần tháng 429; bộ đếm tháng tăng đúng; giới hạn tần suất.
 
 ## 6. App (bước 26b đến 26e)
 
@@ -113,7 +153,7 @@ File mới ở `resources/js/app/screens/thi/` và `resources/js/app/lib/thi/`; 
 
 ### 6.2 Trang bìa (`screens/de/DeLuyen.tsx`, viết lại)
 
-Theo cảnh `bia`, `bia-do`, `bia-xong`: tên đề; dải thời gian; bốn dòng phần thi (icon, tên tiếng Đức, tên theo ngôn ngữ giao diện, số phút); "Cả đề … phút", "Đạt từ …"; ba dòng luật; "Thử loa"; dòng "Đề do Lernbuch tự soạn … Das ist keine offizielle Prüfung." (lấy `intro` của đề); nút màu mơ "Bắt đầu thi" dính đáy trên điện thoại.
+Theo cảnh `bia`, `bia-do`, `bia-xong`: ảnh `lt-de` phủ ngang có nút lui vuông; tên đề; dải thời gian; bốn dòng phần thi (ảnh nhỏ của kỹ năng, tên tiếng Đức, tên theo ngôn ngữ giao diện, số phút); "Cả đề … phút", "Đạt từ …"; ba dòng luật; "Thử loa"; dòng "Đề do Lernbuch tự soạn … Das ist keine offizielle Prüfung." (lấy `intro` của đề); nút màu mơ "Bắt đầu thi" dính đáy trên điện thoại.
 
 - Tải trước mọi phần bằng các API sẵn có (`GET doc/{id}`, `nghe/{id}`, `viet/{id}`, `noi/{id}`) ngay khi mở bìa; nút Bắt đầu chỉ bật khi đủ. Lỗi tải: câu báo và nút "Thử lại" ngay tại bìa. Đang tải: khung xương.
 - "Thử loa": đọc một câu tiếng Đức bằng `lib/speech.ts`. Máy không có giọng Đức: báo ngay ở bìa, kèm cách thêm giọng (Android: cài giọng tiếng Đức của Google trong phần Chuyển văn bản thành giọng nói; iPhone: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Deutsch) và cho bắt đầu với lựa chọn "Làm đề, bỏ phần Nghe" (phần Nghe 0 điểm, bìa và kết quả ghi rõ "không làm"). Đề không có phần Nghe thì không hiện "Thử loa".
@@ -125,18 +165,19 @@ Theo cảnh `bia`, `bia-do`, `bia-xong`: tên đề; dải thời gian; bốn d�
 Route `de-luyen/:id/thi` đặt cạnh route `khoa-hoc/:chuong/:phan/hoc` (ngoài `ShellL`). Vào thẳng đường này khi chưa có bài đang làm thì chuyển về bìa.
 
 - **Khung** (`KhungThi.tsx`): dải trên dính (nút rời phòng thi mở phiếu hỏi; "Hören · Teil 1/3"; đồng hồ `role="timer"`, còn 5 phút thì đổi nền màu mơ kèm icon cảnh báo và một câu báo `role="status"` đúng một lần; hết giờ thì tự nộp phần thi và báo); thanh bốn đoạn; thanh dưới (Trước, nút phiếu trả lời có số đã làm, Tiếp hoặc "Nộp phần …" ở Teil cuối). Mỗi màn đúng một nút màu mơ: ở Nghe là "Nghe" cho tới khi phát xong, ở Nói là "Ghi âm" cho tới khi ghi xong, lúc đó nút Tiếp ở thanh dưới mới thành màu mơ.
-- **Đầu phần thi** (cảnh `vao0`, `vao1`): tên phần thi, số phút, từng Teil kèm "nghe 2 lần", "nói 30 giây", "khoảng 30 từ"; từ phần thi thứ hai có dòng "Đã nộp phần …". Đồng hồ bắt đầu khi bấm "Bắt đầu phần …".
+- **Đầu phần thi** (cảnh `vao0`, `vao1`): ảnh của kỹ năng ở đầu tấm giấy, tên phần thi, số phút, từng Teil kèm "nghe 2 lần", "nói 30 giây", "khoảng 30 từ"; từ phần thi thứ hai có dòng "Đã nộp phần …". Đồng hồ bắt đầu khi bấm "Bắt đầu phần …".
 - **Nghe** (`TeilNghe.tsx`): tách lời thoại thành từng đoạn ở các dòng người nói `Ansage` ("Nummer N."); Teil không có dòng `Ansage` nào (A2 Teil 2 và 4, B1 Teil 2 đến 4: một bài dài) là một đoạn. Mỗi đoạn phát `plays` lần liền nhau (lần đầu có đọc dòng `Ansage`), nghỉ 1,5 giây giữa hai lần, nghỉ 4 giây trước đoạn sau; dùng `useGiongMay` hoặc `speakWith` với tốc độ 1 (không đọc tốc độ đã lưu ở `useTocDo`). Dải máy nghe chỉ có: trước khi nghe là số đoạn, số lần và nút "Nghe"; đang nghe là "Nummer N", "Lần i trên n", vạch từng đoạn; xong là "Đã phát xong Teil N". Không nút dừng, không tua, không chọn tốc độ, không lời thoại. Số câu đang nghe được tô nền màu mơ khi số đoạn bằng số câu (A1) hoặc số câu chia hết cho số đoạn (B1 Teil 1: mỗi bài hai câu, tô cả hai); Teil một đoạn thì không tô. Teil một đoạn: dòng trên của dải là tên Teil thay cho "Nummer N". Bấm Tiếp khi chưa nghe xong: phiếu hỏi "Sang phần sau thì Teil N không nghe lại được". Giọng đọc lỗi giữa chừng (`error`, `no-voice`): dừng ở đầu đoạn đó, hiện "Nghe tiếp" kèm câu báo; đoạn bị lỗi không tính là đã nghe. Dòng "Bỏ qua đoạn nghe" trong bản mẫu chỉ để duyệt, **không làm vào app**. Bài nghe kiểu file hay YouTube (đề quản trị tự tạo): phát bằng trình phát sẵn có, ẩn điều khiển, đếm số lần bằng sự kiện kết thúc.
 - **Đọc** (`TeilDoc.tsx`): bài đọc trên tờ đề, mỗi khối `## …` là một khung có tên; không bấm chữ tra nghĩa, không bảng từ, không "Đánh dấu đã đọc". Điện thoại: câu hỏi nằm trong ngăn kéo dính đáy (mở sẵn, cao tối đa 46dvh, bấm đầu ngăn để thu lại, ô nhỏ cho biết câu nào đã trả lời) để vừa đọc vừa thấy câu hỏi; từ 960px: hai cột, bài trái, câu hỏi phải (dính). Dùng lại `useAnDieuHuong` nếu cần.
 - **Câu hỏi** (`CauThi.tsx`, dùng cho Nghe, Đọc và màn xem lại): nhóm `radiogroup` đúng chuẩn (mũi tên đổi lựa chọn), ô bấm cao từ 48px. Mọi câu của đề thi thử hiện có đều là chọn một (2, 3, 7, 8 hoặc 11 lựa chọn). Hai hoặc ba lựa chọn: như cảnh `nghe-cho`, `doc`. Từ năm lựa chọn: nếu các lựa chọn có mã sẵn ("Anzeige A" … "Anzeige J", kèm "Keine Anzeige passt.") thì vẽ lưới năm cột chỉ in chữ cái, lựa chọn lẻ là một dòng riêng có ô "0" (cảnh `nhieu`), `aria-label` vẫn là chữ đầy đủ; nếu là cụm từ (A2 Hören Teil 2: tám việc) thì xếp hai cột. Phiếu trả lời in đúng ký hiệu đó. Dạng `order`, `match` nếu sau này có trong đề: dùng các mảnh sẵn có của `CauHoiTungCau`, không có nút Kiểm tra.
 - **Viết**: biểu mẫu theo cảnh `viet1` (ô nhập `spellcheck="false"`, `autocapitalize="off"`); viết tự do theo cảnh `viet2` (giấy kẻ dòng, đếm từ, bốn phím ä ö ü ß lấy từ `ThanhNhap`/`OGoDuc`, `spellcheck="false"`).
-- **Nói**: thẻ gợi ý từ `points`; ghi âm bằng mảnh ghi của `GhiNgheLai`, thời lượng tối đa lấy từ đề (`max_seconds`; đề nói dài `kind: long` của B1 lấy giới hạn trên của đề và hiện thêm mốc tối thiểu), **một lần ghi** (ghi dưới 3 giây hoặc máy báo lỗi thì được ghi lại); không cho micro thì nút "Tôi đã nói xong" để vẫn tự chấm được. Bản ghi không rời máy.
+- **Nói**: thẻ gợi ý từ `points`; ghi âm bằng `KhoiGhiAm` (mục 4b), thời lượng tối đa lấy từ đề (`max_seconds`; đề nói dài `kind: long` của B1 lấy giới hạn trên của đề và hiện thêm mốc tối thiểu), **một lần ghi** (ghi dưới 3 giây, máy báo lỗi hoặc app không nghe được chữ nào thì được ghi lại). Ghi xong thì gửi chấm ngay (`noi/{id}/nop` kèm tham số đề); điểm không hiện ở đây. Gửi chấm hỏng thì giữ bản ghi trong bộ nhớ, thử lại lúc nộp phần Nói; vẫn hỏng thì phần đó sang tự chấm. Không cho micro thì nút "Tôi đã nói xong" để vẫn tự chấm được. Bản ghi không lưu ở máy chủ.
 - **Phiếu trả lời** (`PhieuTraLoi.tsx`, phiếu trượt sẵn có của đợt 27): lưới số câu và chữ đã chọn theo từng Teil, ô trống viền đứt; bấm một ô thì nhảy tới câu đó (đang phát bài nghe thì không rời Teil). Viết, Nói: mỗi Teil một dòng trạng thái. Có nút "Nộp phần …".
 - **Hỏi nộp**: liệt kê số câu chưa trả lời; "Nộp rồi thì không quay lại phần này được."; Xem lại, Nộp.
 - **Nộp**: gửi `nop-bai` (`final: false`) với các phần chấm máy của phần thi vừa nộp; mất mạng thì giữ bài, hiện "Chưa gửi được, thử lại" và không cho sang phần thi sau cho tới khi gửi xong hoặc người học chọn "Làm tiếp, gửi sau" (gửi gộp ở lần nộp kế).
-- **Tự chấm** (cảnh `cham`, `cham2`): sau phần thi cuối, mỗi phần Viết tự do và Nói một màn: bài của mình (hoặc nghe lại bản ghi) cạnh bài mẫu (`sample`), đánh dấu các ý, chọn mức tiếng Đức (ba mức, chữ của `tuChamDe.*`), điểm xem trước bằng `diemTuCham` của `lib/deLuyen.ts`; thanh dưới có điểm phần này và nút Tiếp. Xong thì gửi `nop-bai` `final: true`.
+- **AI chấm** (cảnh `dang-cham`): sau phần thi cuối, nếu còn phần Viết tự do hay Nói đang chờ AI thì hiện màn "AI đang chấm Viết và Nói" với từng phần một dòng (xong thì dấu tích), tự sang kết quả khi đủ; chờ quá 60 giây hay AI lỗi thì phần đó sang tự chấm.
+- **Tự chấm** (cảnh `cham`, `cham2`): chỉ cho các phần Viết tự do và Nói mà AI không chấm được, mỗi phần một màn: bài của mình (hoặc nghe lại bản ghi) cạnh bài mẫu (`sample`), đánh dấu các ý, chọn mức tiếng Đức (ba mức, chữ của `tuChamDe.*`), điểm xem trước bằng `diemTuCham` của `lib/deLuyen.ts`; thanh dưới có điểm phần này và nút Tiếp. Xong thì gửi `nop-bai` `final: true`.
 - **Kết quả** (cảnh `kq`, `kq-rot`): dấu "Bestanden" hay "Nicht bestanden" (màu kèm icon và chữ), điểm quy đổi lớn, thước có vạch ngưỡng đạt, từng phần thi một dòng có thanh và điểm; đề có ngưỡng theo nhóm kỹ năng (A2) thì thêm dòng báo nhóm chưa đạt như `KetQua` hiện có. Nút: "Xem lại bài làm" (màu mơ), "Làm lại", "Đề khác".
-- **Xem lại** (cảnh `xem`): từng Teil với lựa chọn của mình, đáp án đúng (xanh, dấu tích, chữ "Đáp án" hoặc "Bạn đúng"), lựa chọn sai (đỏ, dấu nhân, "Bạn chọn"), câu bỏ trống, câu dẫn chứng (`evidence`); biểu mẫu: từng ô đúng sai và đáp án; Viết tự do: bài của mình và bài mẫu; Nói: bài mẫu. Dữ liệu lấy từ `review` của `nop-bai`, giữ ở máy cùng kết quả gần nhất (`lb.thi.kq.<set_id>`). Tài khoản mở lại kết quả cũ từ máy khác chỉ thấy điểm (máy chủ không lưu từng lựa chọn; xem mục 9).
+- **Xem lại** (cảnh `xem`): từng Teil với lựa chọn của mình, đáp án đúng (xanh, dấu tích, chữ "Đáp án" hoặc "Bạn đúng"), lựa chọn sai (đỏ, dấu nhân, "Bạn chọn"), câu bỏ trống, câu dẫn chứng (`evidence`); biểu mẫu: từng ô đúng sai và đáp án; Viết tự do: bài của mình và bài mẫu; Nói: bài mẫu. Dữ liệu lấy từ `review` của `nop-bai`, giữ ở máy cùng kết quả gần nhất (`lb.thi.kq.<set_id>`). Tài khoản mở lại kết quả cũ từ máy khác chỉ thấy điểm (máy chủ không lưu từng lựa chọn; xem mục 9). Phần AI chấm: chữ app nghe được (Nói) hoặc bài viết, các mức điểm thành phần, một câu cần sửa, bài mẫu gập trong `details`, nhãn "AI chấm" cạnh điểm; dữ liệu lấy từ lượt nộp ở máy chủ (`noi/{id}/luot/{luot}`, bài nộp của `viet`), nên máy khác cũng xem được. Dưới bảng điểm có dòng "Viết và Nói do AI chấm, để tham khảo."
 
 ### 6.4 Dọn phần cũ
 
@@ -155,7 +196,7 @@ Route `de-luyen/:id/thi` đặt cạnh route `khoa-hoc/:chuong/:phan/hoc` (ngoà
 1. **26a** máy chủ (mục 5), CI xanh.
 2. **26b** trạng thái, trang bìa, khung, đầu phần thi, Đọc, phiếu trả lời, hỏi nộp, kết quả. Làm xong là làm trọn được một đề B1 mô-đun Lesen trong trình thi.
 3. **26c** Nghe.
-4. **26d** Viết, Nói, tự chấm.
+4. **26d** Viết, Nói: `KhoiGhiAm`, đường `nghe-tam` và bộ cắt đoạn (mục 4b, 5.6), gửi AI chấm, màn AI đang chấm, tự chấm cho phần AI không chấm được. `KhoiGhiAm` thay luôn khối ghi âm của màn Bài nói ngoài đề.
 5. **26e** xem lại, dọn phần cũ, e2e, ảnh, cập nhật `docs/huong-dan-lam-viec.md` (bản đồ code, bẫy), `docs/lo-trinh-de-thi.md`, `CLAUDE.md`.
 6. Soát sáu câu của `DESIGN.md` mục "Luật thiết kế từ 23/12/2026" trên ảnh thật ở 390px, bản sáng và tối. **Thử trên web thật ở vai khách** sau khi đưa lên: mở một đề A1, làm tới kết quả.
 7. Hỏi người dùng trước khi đưa lên `main`.
@@ -168,6 +209,15 @@ Route `de-luyen/:id/thi` đặt cạnh route `khoa-hoc/:chuong/:phan/hoc` (ngoà
 ## 9. Để sau, cần người dùng quyết
 
 - File âm thanh thay giọng máy cho phần Nghe (đang hoãn theo `docs/viec-nghe-thu-giong.md`).
-- AI chấm Viết, Nói trong đề (sau trang kết quả, cho tài khoản có AI).
+- Giữ nguyên chi phí Azure khi có chữ hiện trong lúc ghi (dùng chữ của các đoạn làm lời chép, mục 4b).
 - Lưu từng lựa chọn của tài khoản ở máy chủ để xem lại bài từ máy khác (thêm khoá vào `exam_part_results.detail`, không cần migration).
 - Phần Nói có người hỏi (giọng máy đọc câu hỏi của giám khảo).
+
+## 10. Sửa nhanh ngày 25/12 trên luồng đang chạy (nhánh `work/may-ao`, chờ người dùng cho lên `main`)
+
+Chế độ thi sẽ thay các màn này; ba chỗ dưới đây sửa ngay để web thật đỡ lỗi trong lúc chờ.
+
+- **Danh sách phần** (`screens/de/DeLuyen.tsx`): dòng là lưới hai cột (`HANG_PHAN`), cột phải (điểm, mũi tên, dấu tích) luôn ở giữa dòng; phần chưa làm bấm được cả dòng (tên đọc "Làm phần này: …"), phần đã nộp có dấu tích. Nguyên nhân cũ: `flex flex-wrap`, tên phần dài đẩy điểm hay nút xuống dưới nên dòng lệch nhau. E2E `de-thi-tu-cham.spec.ts` đo mép phải của mười một dòng ở cỡ máy đang chạy và ở 320px.
+- **Bài đọc mở từ đề** (`screens/doc/BaiDoc.tsx`): cuối kết quả là "Về đề thi" (`deLuyen.veDeThi`) thay cho "Bài khác" dẫn sang `/doc`.
+- **Bài nói lúc đang ghi** (`screens/noi/BaiNoi.tsx`): khối mực có đồng hồ, "Đang ghi", dải sóng (`DaiSong`, `SongDangGhi` tự giữ mức âm để cả màn không vẽ lại mười lần mỗi giây), tự cuộn vào màn. Chưa có ô chữ app nghe được (chờ duyệt mục 4b).
+- Xem tại máy: `node tools/xem-thu/chup.mjs de25`.
