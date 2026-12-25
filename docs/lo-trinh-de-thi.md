@@ -23,7 +23,7 @@ Fable viết 22/12 (23:10). Người làm: Opus. Nhánh `work/giao-dien-l`. File
 | 23 | B2 Goethe-Format: 5 bộ × 4 mô-đun | viết theo mẫu đợt 22 và mục 3 | chưa viết |
 | 24 | C1 Goethe-Format: 3 bộ × 4 mô-đun | như trên | chưa viết |
 | 25 | telc: A2 (Start Deutsch 2), B1, B2, mỗi cấp 3 đề | như trên; B1, B2 có phần Sprachbausteine | chưa viết |
-| 26 | **Chế độ thi** (người dùng 23/12: vào đề không làm được gì; muốn làm đề như thi thật): trình thi riêng, khách cũng làm được (chấm không lưu), đồng hồ từng phần thi, bài nghe tự phát đúng số lần, không trợ giúp, tự chấm Viết và Nói sau khi nộp, kết quả và xem lại | `docs/viec-de-thi-dot-26.md`, bản mẫu `design/mau/thi/` | **xong trên nhánh `work/may-ao` 25/12** (người dùng duyệt bản mẫu 25/12 12:34; khách làm được như tài khoản, lượt lưu ở tài khoản khách; Viết và Nói do AI chấm khi có AI); đưa lên `main` khi CI xanh |
+| 26 | **Chế độ thi** (người dùng 23/12: vào đề không làm được gì; muốn làm đề như thi thật): trình thi riêng, khách cũng làm được (chấm không lưu), đồng hồ từng phần thi, bài nghe tự phát đúng số lần, không trợ giúp, tự chấm Viết và Nói sau khi nộp, kết quả và xem lại | `docs/viec-de-thi-dot-26.md`, bản mẫu `design/mau/thi/` | **xong, lên `main` và web thật 25/12** (bản `ebe9528`; người dùng duyệt bản mẫu 25/12 12:34; khách làm được như tài khoản, lượt lưu ở tài khoản khách; Viết và Nói do AI chấm khi có AI) |
 | 27 | File âm thanh thay giọng máy cho phần Nghe; AI chấm Viết, Nói trong đề; lưu từng lựa chọn để xem lại từ máy khác | cần người dùng quyết (giọng đọc đang hoãn, `docs/viec-nghe-thu-giong.md`) | chưa viết |
 
 ## 3. Khung từng kỳ thi
