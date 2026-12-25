@@ -1106,7 +1106,7 @@ dat	pest	-	tests/Feature/DauBaoMatTest.php	lỗi 404 và 500 cũng có đầu b�
 dat	pest	-	tests/Feature/DauBaoMatTest.php	G5 tuần 3: CSP của web có frame-src đúng youtube-nocookie, không mở thêm script hay connect; /admin không có frame-src
 dat	pest	-	tests/Feature/DeLuyenApiTest.php	đề nháp, đã ẩn, đã xoá, đề không còn phần nào dùng được: không có trong danh sách và 404 ở cả hai route có {id}
 dat	pest	-	tests/Feature/DeLuyenApiTest.php	danh sách: xếp theo cấp (chưa xếp cấp cuối), sort; parts và skills chỉ tính phần còn dùng được
-dat	pest	-	tests/Feature/DeLuyenApiTest.php	chi tiết: đủ khoá, tên phần lấy từ nội dung khi trống, max là tổng điểm, quota
+hong	pest	-	tests/Feature/DeLuyenApiTest.php	chi tiết: đủ khoá, tên phần lấy từ nội dung khi trống, max là tổng điểm, quota
 dat	pest	-	tests/Feature/DeLuyenApiTest.php	attempts, best, doing theo từng người; no theo thứ tự làm, mới nhất trước
 dat	pest	-	tests/Feature/DeLuyenApiTest.php	khách xem thử thấy đề, không có lượt, không có quota
 dat	pest	-	tests/Feature/DeLuyenApiTest.php	đợt 21: đề thi thử có mock, family, series, no, module; đề khác không có khoá mới
@@ -1211,6 +1211,18 @@ dat	pest	-	tests/Feature/DienTapLenhTest.php	dem-bang --so-voi: chỉ in bảng 
 dat	pest	-	tests/Feature/DienTapLenhTest.php	thu-trang: gọi đủ sáu trang với tư cách khách, in mã và thời gian, mã 0 khi không trang nào từ 500
 dat	pest	-	tests/Feature/DienTapLenhTest.php	thu-trang: trang lỗi 500 (kể cả ném ngoại lệ) thì mã 1; trang sai dạng bị từ chối
 dat	pest	-	tests/Feature/DienTapLenhTest.php	nap-sao-luu: chặn web thật (production hoặc database lernbuch_app), thiếu --force, sai file; đủ điều kiện thì gọi công cụ với file tạm và nội dung giải nén
+dat	pest	-	tests/Feature/DinhDangThiTest.php	A1: bốn phần thi 20, 25, 20, 15 phút theo thứ tự của đề; nghe 2, 1, 2 lần
+dat	pest	-	tests/Feature/DinhDangThiTest.php	A2: Lesen trước Hören, 30, 30, 30, 15 phút; nghe 2, 1, 1, 2 lần
+dat	pest	-	tests/Feature/DinhDangThiTest.php	B1 theo mô-đun: một phần thi lấy số phút của đề; Hören nghe 2, 1, 1, 2 lần
+dat	pest	-	tests/Feature/DinhDangThiTest.php	đề không thuộc họ nào: một phần thi thì số phút của đề; nhiều phần thi thì null; nghe 2 lần
+dat	pest	-	tests/Feature/DinhDangThiTest.php	thuộc họ có trong bảng nhưng không khớp bảng thì không chia đồng hồ: tổng phút khác, kỹ năng lặp lại, Teil nghe thừa
+dat	pest	-	tests/Feature/DinhDangThiTest.php	họ đề đọc từ mã with data set "('dt-goethe-a1-01', 'goethe-a1')"
+dat	pest	-	tests/Feature/DinhDangThiTest.php	họ đề đọc từ mã with data set "('dt-goethe-b1-05-s', 'goethe-b1')"
+dat	pest	-	tests/Feature/DinhDangThiTest.php	họ đề đọc từ mã with data set "('dt-telc-b1-02', 'telc-b1')"
+dat	pest	-	tests/Feature/DinhDangThiTest.php	họ đề đọc từ mã with data set "('schreiben-goethe-a1-mock-01', '')"
+dat	pest	-	tests/Feature/DinhDangThiTest.php	họ đề đọc từ mã with data set "('dt-goethe-a1', '')"
+dat	pest	-	tests/Feature/DinhDangThiTest.php	họ đề đọc từ mã with data set "(null, '')"
+dat	pest	-	tests/Feature/DinhDangThiTest.php	GET de-luyen/{id} trả format; phần mà nội dung đã gỡ không còn trong phần thi
 dat	pest	-	tests/Feature/DoLoiThoaiTest.php	không --chay: chỉ liệt kê bài YouTube của thư viện có mốc, đủ câu; không gọi AI, không ghi gì
 dat	pest	-	tests/Feature/DoLoiThoaiTest.php	chưa có bài nào: báo, thoát 0
 dat	pest	-	tests/Feature/DoLoiThoaiTest.php	bài của người học không được đo dù truyền mã
@@ -1519,6 +1531,33 @@ dat	pest	-	tests/Feature/KyNangYeuTest.php	người không dùng được AI kh�
 dat	pest	-	tests/Feature/KyNangYeuTest.php	mọi kỹ năng đã luyện: ra kỹ năng trung bình thấp nhất dưới 70; mọi trung bình từ 70 thì null
 dat	pest	-	tests/Feature/KyNangYeuTest.php	lượt cũ hơn 7 ngày không tính
 dat	pest	-	tests/Feature/KyNangYeuTest.php	GET hom-nay có skill_tip khi có, không có khoá khi null; khách không có
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	hạn của lượt: số phút của đề cộng quãng dư cho nghỉ giữa các phần thi và bước chấm
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	nộp từng phần thi rồi final: câu bỏ trống tính sai, biểu mẫu theo khoá, tự chấm, phần không gửi 0 điểm; lượt done
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	phần Viết tự do, Nói gửi mà không có self: 0 điểm, detail ghi tự chấm với 0 ý
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	nộp lại phần đã có kết quả: recorded false, điểm giữ nguyên; phần AI đã chấm cũng giữ
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	lần cuối có thể không còn phần nào để gửi: chốt lượt; chưa phải lần cuối mà parts rỗng: 422
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	lượt quá hạn: không ghi, trả lượt đã chốt ở hạn; trong quãng gia hạn vẫn ghi
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	một phần sai thì cả lượt nộp 422 và không dòng nào được ghi with data set "dataset "tự chấm sai số ý""
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	một phần sai thì cả lượt nộp 422 và không dòng nào được ghi with data set "dataset "tự chấm thiếu mức tiếng Đức""
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	một phần sai thì cả lượt nộp 422 và không dòng nào được ghi with data set "dataset "mức tiếng Đức ngoài 0 đến 2""
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	một phần sai thì cả lượt nộp 422 và không dòng nào được ghi with data set "dataset "ô tự chấm không phải đúng sai""
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	một phần sai thì cả lượt nộp 422 và không dòng nào được ghi with data set "dataset "câu không thuộc bài""
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	một phần sai thì cả lượt nộp 422 và không dòng nào được ghi with data set "dataset "câu lặp""
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	một phần sai thì cả lượt nộp 422 và không dòng nào được ghi with data set "dataset "lựa chọn không thuộc câu""
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	một phần sai thì cả lượt nộp 422 và không dòng nào được ghi with data set "dataset "ô biểu mẫu quá dài""
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	một phần sai thì cả lượt nộp 422 và không dòng nào được ghi with data set "dataset "phần lặp""
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	một phần sai thì cả lượt nộp 422 và không dòng nào được ghi with data set "dataset "phần không có""
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	một phần sai thì cả lượt nộp 422 và không dòng nào được ghi with data set "dataset "thiếu mã phần""
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	phần của đề khác: 422; đề viết lại câu không tự chấm được: 422 khong_tu_cham
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	thân sai dạng: 422 with data set "dataset "thiếu lượt""
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	thân sai dạng: 422 with data set "dataset "final không phải đúng sai""
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	thân sai dạng: 422 with data set "dataset "parts không phải danh sách""
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	thân sai dạng: 422 with data set "dataset "quá nhiều phần""
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	lượt của người khác, lượt của đề khác, lượt không có, đề đã ẩn: 404
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	khách chỉ xem: 403, không dòng nào thêm
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	khách đủ tính năng làm trọn một đề như tài khoản; lượt nằm ở tài khoản khách dùng chung
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	đề có ngưỡng theo nhóm kỹ năng: groups đúng sau lần nộp cuối
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	giới hạn tần suất: quá 20 lượt nộp một phút thì 429
 dat	pest	-	tests/Feature/LamDeTest.php	bắt đầu: 201 rồi gọi lại 200 cùng lượt; hạn đúng; các phần chưa nộp
 dat	pest	-	tests/Feature/LamDeTest.php	khách xem thử bắt đầu: 403
 dat	pest	-	tests/Feature/LamDeTest.php	exam_prep: gói miễn phí mở được một đề; đề thứ hai 403 kèm limit; làm lại đề đã mở vẫn được
