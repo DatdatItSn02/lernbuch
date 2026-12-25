@@ -4,7 +4,7 @@ Người dùng (23/12, 23:57): "hãy xem lại phần thi thử tại sao vào �
 
 Người dùng (25/12, 09:11, sau khi làm thử đề A1 trên điện thoại ở vai khách, kèm bảy ảnh chụp): "làm lại toàn bộ giao diện bài luyện thi để trông bắt mắt và đỡ rối hơn. danh sách bài tập chữ và nút nhảy lên nhảy xuống. phần nói khi ghi âm hãy làm giao diện có dải âm thanh giống phần đã làm và hiện chữ đã ghi âm được để người làm biết app đang có ghi nhận đúng không. các phần như phần làm bài đọc có nút another test khi ấn vào thì app nhảy qua menu bài đọc thay vì quay về lại đề thi đang làm".
 
-Trạng thái: **bản mẫu lần hai (25/12) chờ người dùng duyệt**; bản đầu (24/12) chưa được trả lời. Chưa sửa dòng code nào của chế độ thi. Duyệt xong thì làm theo mục 7. Đưa lên `main` phải hỏi người dùng (đổi màn hình và cách chấm). Ba chỗ sửa nhanh trên luồng đang chạy (mục 10) đã lên `main` và web thật 25/12 (người dùng đồng ý 10:57, bản `be190e0`).
+Trạng thái: **người dùng duyệt bản mẫu lần hai ngày 25/12, 12:34 ("duyệt và làm xong đẩy lên main")**: gồm cả chữ app nghe được lấy từ máy chủ (tốn thêm giây Azure) và AI chấm Viết, Nói trong đề. Đang làm theo mục 7; làm xong, CI xanh thì đưa lên `main` (đã được đồng ý cho đợt này, không hỏi lại). Ba chỗ sửa nhanh trên luồng đang chạy (mục 10) đã lên `main` và web thật 25/12 (người dùng đồng ý 10:57, bản `be190e0`). Số lần nghe của A2 và B1 ở mục 3 đã đối chiếu với bộ đề mẫu chính thức ngày 25/12 (xem mục 3).
 
 ## 1. Vì sao vào đề không làm được gì
 
@@ -37,7 +37,7 @@ Chỉ là định dạng (số phần, thời lượng, số lần nghe); không
 | `goethe-a2` | Lesen 30, Hören 30, Schreiben 30, Sprechen 15 (tổng 105) | 2, 1, 1, 2 |
 | `goethe-b1` (mỗi mô-đun một đề) | theo `minutes` của từng đề: Lesen 65, Hören 40, Schreiben 60, Sprechen 30 (có giờ chuẩn bị) | 2, 1, 1, 2 |
 
-- Thời lượng: trang "Weitere Informationen" của từng kỳ thi trên goethe.de (xem ngày 24/12/2026). Số lần nghe của A1: dòng hướng dẫn ở tờ Kandidatenblätter của bộ đề mẫu chính thức. **Số lần nghe của A2 (Teil 3, 4) và B1 mới theo trí nhớ: trước khi ghi vào code, mở bộ đề mẫu chính thức trên goethe.de và chỉ đọc dòng "einmal / zweimal" của từng Teil để đối chiếu.**
+- Thời lượng: trang "Weitere Informationen" của từng kỳ thi trên goethe.de (xem ngày 24/12/2026). Số lần nghe: dòng "einmal / zweimal" của từng Teil ở tờ Kandidatenblätter của bộ đề mẫu chính thức trên goethe.de (A1 `sd_1_uebungssatz`, A2 `A2_Modellsatz_Erwachsene.pdf`, B1 `b1_modellsatz_erwachsene.pdf`; **đã đối chiếu 25/12/2026: A2 là 2, 1, 1, 2 và B1 là 2, 1, 1, 2, đúng như bảng**). Chỉ đọc dòng hướng dẫn đó, không lấy nội dung nào của đề.
 - Thứ tự phần thi lấy theo thứ tự phần trong đề (`exam_parts.sort`): các phần liền nhau cùng kỹ năng là một phần thi. Đề A1 đã xếp Hören, Lesen, Schreiben, Sprechen; A2 xếp Lesen, Hören, Schreiben, Sprechen (đã kiểm trong `database/data/de-thi/`).
 - Tên từng phần trên dải lấy từ tên phần trong đề ("Teil 1", ở B1 Schreiben là "Aufgabe 1"), không viết cứng chữ "Teil".
 - Đề không thuộc họ nào trong bảng (90 đề luyện Viết, đề quản trị tự tạo): mỗi phần thi không có đồng hồ riêng, cả đề một đồng hồ `minutes`; bài nghe 2 lần.
@@ -110,7 +110,7 @@ Thân:
 }
 ```
 
-- Luật: `attempt` `required|integer|min:1`; `final` `required|boolean`; `parts` `required|array|list|min:1|max:16`; `parts.*.part` `required|integer|min:1`, không lặp; `answers` như `tra-loi` (tối đa `BaiDoc::CAU_HOI_TOI_DA`); `fields` `array|max:20`, mỗi giá trị `nullable|string|max:200`; `self.done` `array|list|max:20` các `boolean`, `self.language` `integer|between:0,2`.
+- Luật: `attempt` `required|integer|min:1`; `final` `required|boolean`; `parts` `array|list|max:16`, phải có ít nhất một phần khi `final` là `false` (lần nộp cuối có thể không còn phần nào để gửi: mọi phần Viết, Nói đã được AI chấm); `parts.*.part` `required|integer|min:1`, không lặp; `answers` như `tra-loi` (tối đa `BaiDoc::CAU_HOI_TOI_DA`); `fields` `array|max:20`, mỗi giá trị `nullable|string|max:200`; `self.done` `array|list|max:20` các `boolean`, `self.language` `integer|between:0,2`.
 - Mỗi phần phải thuộc đề `{id}` (không thì 422 `parts`). Chấm theo kỹ năng của phần:
   - `read`, `listen`: `chamCauHoi(…, choThieu: true)`; không gửi `answers` coi như bỏ trống cả phần. Tỉ lệ `correct / total`; `detail` `{correct, total}`; `review` là `results`.
   - `write` kiểu `form`: `ChamBieuMau::cham(DeViet::cacO($de), fields)`; tỉ lệ `score / max`; `detail` `{score, max}`; `review` là `fields` (có `key`).
