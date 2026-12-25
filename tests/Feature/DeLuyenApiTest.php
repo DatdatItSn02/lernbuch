@@ -56,7 +56,7 @@ it('danh sách: xếp theo cấp (chưa xếp cấp cuối), sort; parts và ski
 it('chi tiết: đủ khoá, tên phần lấy từ nội dung khi trống, max là tổng điểm, quota', function () {
     DB::table('exam_parts')->where('set_id', $this->de)->where('skill', 'write')->update(['title' => 'Teil 3: Schreiben']);
     $d = $this->getJson("/api/v1/de-luyen/{$this->de}")->assertOk()->json('data');
-    expect(array_keys($d))->toBe(['id', 'title', 'intro', 'level', 'minutes', 'pass_percent', 'max', 'parts', 'attempts', 'doing', 'quota'])
+    expect(array_keys($d))->toBe(['id', 'title', 'intro', 'level', 'minutes', 'pass_percent', 'max', 'parts', 'format', 'attempts', 'doing', 'quota'])
         ->and([$d['intro'], $d['minutes'], $d['pass_percent'], $d['max']])->toBe(['Đề mẫu.', 20, 60, 100])
         ->and(array_column($d['parts'], 'title'))->toBe(['Im Supermarkt', 'Im Café', 'Teil 3: Schreiben', 'Sich vorstellen'])
         ->and(array_column($d['parts'], 'points'))->toBe([25, 25, 30, 20])
