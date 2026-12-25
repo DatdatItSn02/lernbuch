@@ -687,7 +687,7 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - Trình phát YouTube (G5 tuần 3): không nạp script của YouTube, chỉ iframe `youtube-nocookie` + `postMessage`; không đặt `referrerpolicy` (YouTube báo lỗi cấu hình); iframe chỉ tạo sau khi bấm tải. Nhận tin thì kiểm cả `origin` lẫn `source`.
 - Phiên bản lời đồng ý AI gồm cả bậc: lấy bằng `DongYAi::phienBan()`, đừng viết thẳng chuỗi trong test PHP; test giao diện dùng chuỗi nào cũng được (app gửi lại chuỗi máy chủ đưa).
 - Sửa lời thoại một bài nghe là xoá hết tiến độ của bài đó (câu mới có mã mới). Đổi tên mà giữ lời thoại thì không.
-- Test màn có `useEffect` gọi `setState` ở con (vd trình phát báo đã sẵn sàng): `findBy…` có thể trả về trước lần vẽ sau; kiểm trạng thái nút bằng `waitFor`.
+- Test màn có `useEffect` gọi `setState` ở con (vd trình phát báo đã sẵn sàng): `findBy…` có thể trả về trước lần vẽ sau; kiểm trạng thái nút bằng `waitFor`. Nút gọi vào một thứ dựng ở hiệu ứng (vd máy đọc giữ trong `ref`) thì dựng nó bằng `useLayoutEffect`, hoặc khoá nút tới khi có: để ở `useEffect` thì cú bấm đầu bị mất khi máy bận, và test `findBy…` rồi bấm ngay hỏng ngẫu nhiên (25/12: `useGiongMay`, `DocLoiThoai`).
 - Trang công khai (G5 tuần 2): không `@vite` (nonce đổi mỗi lần làm ETag đổi; dùng `Vite::asset`), không thẻ `<script>`, không `{!! !!}`, không phiên. Thêm route công khai thì để trong `routes/cong-khai.php`, đừng để trong `web`.
 - Blade: `<h1 @if ($x) lang="de" @endif class=…>` ra hai khoảng trắng liền nhau (`<h1  lang`); test dùng biểu thức chính quy `\s+`, đừng `assertSee('<h1 lang=')`.
 - Dataset của Pest (`->with(fn () => …)`) chạy trước khi có app: không gọi `base_path()` trong đó, dùng `__DIR__`.

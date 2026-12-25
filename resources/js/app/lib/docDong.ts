@@ -1,5 +1,5 @@
 // Giao diện L, đợt 18b (docs/viec-giao-dien-l-dot-18.md mục 4, 12.5): biết đang đọc tới câu nào, chữ nào của lời thoại.
-import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { mayGiongMay, MOC_AO, type CauDoc } from './mayGiongMay';
 import { cauDangPhat } from './nghe';
 import type { TocDo } from './tocDo';
@@ -69,7 +69,8 @@ export function useGiongMay(lines: readonly CauDoc[], tocDo: TocDo = 1) {
     const dangPhat = trangThai === 'dang-phat';
     const { nay, onDoc } = useDoc({ cau, may, dangPhat, tocDo });
 
-    useEffect(() => {
+    // useLayoutEffect: máy dựng xong trước khi nút Phát hiện ra. Để ở useEffect thì cú bấm đầu rơi vào khoảng trống khi máy đang bận.
+    useLayoutEffect(() => {
         const ds = coMocAo(khoa);
         if (khoaCu.current !== khoa) {
             khoaCu.current = khoa;
@@ -84,7 +85,7 @@ export function useGiongMay(lines: readonly CauDoc[], tocDo: TocDo = 1) {
     }, [khoa, onDoc]);
 
     // Sau hiệu ứng dựng máy ở trên: máy mới cũng nhận mốc đang chọn
-    useEffect(() => may.current?.datTocDo(tocDo), [tocDo, khoa]);
+    useLayoutEffect(() => may.current?.datTocDo(tocDo), [tocDo, khoa]);
 
     const phatTu = (i: number) => {
         if (!cau[i]) return;

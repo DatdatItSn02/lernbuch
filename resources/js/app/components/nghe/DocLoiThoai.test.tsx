@@ -1,5 +1,6 @@
 // Đức–Anh đợt 7b (docs/viec-de-en-dot-7b.md mục 5): nút nghe lời thoại bằng giọng có sẵn của máy (giọng giả của test).
 import { act, fireEvent, render, screen } from "@testing-library/react";
+import { useLayoutEffect, useRef } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fakeSpeech } from "../../../test/fakeSpeech";
 import { DocLoiThoai } from "./DocLoiThoai";
@@ -13,6 +14,21 @@ const nghi = () => act(() => new Promise((r) => setTimeout(r, 0)));
 afterEach(() => vi.unstubAllGlobals());
 
 describe("DocLoiThoai", () => {
+    it("bấm ngay lúc nút vừa hiện, trước khi useEffect nào kịp chạy: vẫn đọc", () => {
+        const s = fakeSpeech();
+        const BamNgay = () => {
+            const o = useRef<HTMLDivElement>(null);
+            useLayoutEffect(() => o.current?.querySelector("button")?.click(), []);
+            return (
+                <div ref={o}>
+                    <DocLoiThoai lines={DONG} />
+                </div>
+            );
+        };
+        render(<BamNgay />);
+        expect(s.spoken.map((u) => u.text)).toEqual(["Hallo!"]);
+    });
+
     it("bấm nghe đọc đủ các dòng, mỗi người một giọng; nút thành Dừng; đọc xong về như cũ", async () => {
         const s = fakeSpeech([
             { lang: "de-DE", name: "Anna" },

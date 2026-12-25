@@ -1,5 +1,5 @@
 import { Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { MOC_AO, mayGiongMay, type CauDoc } from "../../lib/mayGiongMay";
 import { useTocDo } from "../../lib/tocDo";
 import type { MayPhat, TrangThaiPhat } from "../../lib/youtube";
@@ -27,7 +27,8 @@ export function DocLoiThoai({
 
     // Dựng lại máy chỉ khi lời thoại đổi thật (mảng mới cùng nội dung sau mỗi lần cha vẽ lại thì giữ máy, không ngắt giọng)
     const khoa = JSON.stringify(lines.map((c) => [c.speaker ?? "", c.text]));
-    useEffect(() => {
+    // useLayoutEffect: máy dựng xong trước khi nút hiện ra, cú bấm đầu không rơi vào khoảng trống (như useGiongMay)
+    useLayoutEffect(() => {
         const ds = JSON.parse(khoa) as [string, string][];
         const m = mayGiongMay(
             ds.map(([speaker, text], i) => ({
@@ -44,7 +45,7 @@ export function DocLoiThoai({
         };
     }, [khoa]);
     // Sau hiệu ứng dựng máy ở trên: máy mới cũng nhận mốc đang chọn
-    useEffect(() => may.current?.datTocDo(tocDo), [tocDo, khoa]);
+    useLayoutEffect(() => may.current?.datTocDo(tocDo), [tocDo, khoa]);
 
     const dang = trangThai === "dang-phat";
     return (

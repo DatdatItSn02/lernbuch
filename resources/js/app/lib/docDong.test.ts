@@ -1,4 +1,5 @@
 import { act, renderHook } from '@testing-library/react';
+import { useLayoutEffect, useRef } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { chuTheoViTri, MS_MOI_KY_TU, useDoc, useGiongMay } from './docDong';
 import type { TocDo } from './tocDo';
@@ -66,6 +67,16 @@ describe('useDoc', () => {
 });
 
 describe('useGiongMay', () => {
+    it('bấm phát ngay lúc nút vừa hiện, trước khi useEffect nào kịp chạy: vẫn đọc, đúng mốc tốc độ', () => {
+        const s = fakeSpeech();
+        renderHook(() => {
+            const may = useGiongMay([{ speaker: 'A', text: 'Eins.' }], 1.5);
+            const phat = useRef(may.phatDung);
+            useLayoutEffect(() => phat.current(), []);
+        });
+        expect(s.spoken.map((u) => [u.text, u.rate])).toEqual([['Eins.', 1.35]]);
+    });
+
     it('phát từ câu bất kỳ, dừng, phát tiếp đúng câu, đổi tốc độ', async () => {
         const s = fakeSpeech();
         const lines = [{ speaker: 'A', text: 'Eins.' }, { speaker: 'B', text: 'Zwei.' }, { speaker: 'A', text: 'Drei.' }];
