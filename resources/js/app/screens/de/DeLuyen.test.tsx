@@ -3,6 +3,7 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { DeChiTiet } from '../../lib/deLuyen';
+import { tachTenDe, tenDeNgan } from '../../lib/thi/deThi';
 import { quenDeThiChoTest } from '../../lib/thi/taiDe';
 import { baiMoi, datBai, layBai, luuKetQua, quenHetChoTest } from '../../lib/thi/trangThai';
 import { SAN_SANG } from '../../../test/aiGia';
@@ -181,6 +182,24 @@ describe('Trang bìa của đề: ai chấm Viết và Nói', () => {
         unmount();
         moBia({ doi: { scoring: undefined } });
         expect(await screen.findByText('Đạt từ 60%')).toBeTruthy();
+    });
+
+    it('tên đề: dòng lớn là tên ngắn của kỳ thi; tên phụ sau dấu hai chấm và số đề nằm ở dòng nhỏ', async () => {
+        expect(tachTenDe('Goethe-Format A1 · Übungstest 1')).toEqual({ ten: 'Goethe-Format A1', phu: 'Übungstest 1' });
+        expect(tachTenDe('Goethe-Format B1 · Übungstest 1 · Hören')).toEqual({ ten: 'Goethe-Format B1', phu: 'Übungstest 1 · Hören' });
+        expect(tachTenDe('Goethe-Zertifikat C2: Großes Deutsches Sprachdiplom · Schreiben 01')).toEqual({ ten: 'Goethe-Zertifikat C2', phu: 'Großes Deutsches Sprachdiplom · Schreiben 01' });
+        expect(tachTenDe('Übungstest A1')).toEqual({ ten: 'Übungstest A1', phu: '' });
+        // Dấu hai chấm ở đầu hay không có gì phía sau thì không tách
+        expect(tachTenDe(': Schreiben')).toEqual({ ten: ': Schreiben', phu: '' });
+        // Một dòng (nút về đề ở trang kết quả): bỏ tên phụ, giữ số đề
+        expect(tenDeNgan('Goethe-Zertifikat C2: Großes Deutsches Sprachdiplom · Schreiben 01')).toBe('Goethe-Zertifikat C2 · Schreiben 01');
+        expect(tenDeNgan('Goethe-Format B1 · Übungstest 1 · Hören')).toBe('Goethe-Format B1 · Übungstest 1 · Hören');
+        expect(tenDeNgan('Übungstest A1')).toBe('Übungstest A1');
+
+        moBia({ de: DE_VIET_C2, doi: { title: 'Goethe-Zertifikat A1: Start Deutsch 1 · Schreiben 01' } });
+        expect(await screen.findByRole('heading', { level: 1, name: 'Goethe-Zertifikat A1' })).toBeTruthy();
+        expect(screen.getByText('Start Deutsch 1 · Schreiben 01').getAttribute('lang')).toBe('de');
+        await waitFor(() => expect(document.title).toContain('Goethe-Zertifikat A1: Start Deutsch 1 · Schreiben 01'));
     });
 
     it('đề nhiều phần thi dùng chung một đồng hồ: không ghi số phút từng phần, luật giờ nói về cả bài', async () => {

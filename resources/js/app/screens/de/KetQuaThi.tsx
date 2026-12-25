@@ -9,7 +9,7 @@ import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import type { DeChiTiet, KetQuaCauThi, KetQuaOThi, KyNang, LuotDe, PhanLuot } from '../../lib/deLuyen';
 import { apiNoi, type LuotNoi } from '../../lib/noi';
 import { CHUA_DAT, DAT, TEN_PHAN_THI } from '../../lib/thi/cauLenh';
-import { loaiTuDo, type DeThi, type PhanThi, type PhanTuDo } from '../../lib/thi/deThi';
+import { loaiTuDo, tenDeNgan, type DeThi, type PhanThi, type PhanTuDo } from '../../lib/thi/deThi';
 import { taiDeThi } from '../../lib/thi/taiDe';
 import { docKetQua, type KetQuaLuu } from '../../lib/thi/trangThai';
 import { useApi } from '../../lib/useApi';
@@ -115,7 +115,7 @@ function KetQua({ de, luot }: { de: DeChiTiet; luot: LuotDe }) {
 
     return (
         <div className={`${KHUNG} pt-5 pb-10 md:pt-10`}>
-            <NutVe macDinh={`/de-luyen/${de.id}`} nhan={de.title} />
+            <NutVe macDinh={`/de-luyen/${de.id}`} nhan={tenDeNgan(de.title)} />
             <h1 ref={tieuDe} tabIndex={-1} className="font-display text-[1.75rem] leading-[1.12] font-extrabold tracking-[-0.02em] outline-none">
                 {t('thi.kq.tieuDe')}
             </h1>

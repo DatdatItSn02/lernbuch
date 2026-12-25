@@ -13,7 +13,7 @@ import { LoiApi } from '../../lib/api';
 import { apiDe, type DeChiTiet, type LuotDaLam } from '../../lib/deLuyen';
 import { canSpeak, germanVoices, speak } from '../../lib/speech';
 import { CAU_THU_LOA, TEN_PHAN_THI } from '../../lib/thi/cauLenh';
-import { kyNangTuDo, loaiTuDo, phutVe, type DeThi } from '../../lib/thi/deThi';
+import { kyNangTuDo, loaiTuDo, phutVe, tachTenDe, type DeThi } from '../../lib/thi/deThi';
 import { taiDeThi } from '../../lib/thi/taiDe';
 import { baiMoi, boBai, choVao, datBai, hetPhanThi, ketQuaGanNhat, layBai, type BaiThi } from '../../lib/thi/trangThai';
 import { useApi } from '../../lib/useApi';
@@ -188,7 +188,7 @@ function Bia({ de, taiLai }: { de: DeChiTiet; taiLai: () => void }) {
         if (kq === 'no-voice' || kq === 'unsupported') setPhieu('giong');
     };
 
-    const [ten, soDe] = de.title.includes(' · ') ? [de.title.split(' · ')[0], de.title.split(' · ').slice(1).join(' · ')] : [de.title, ''];
+    const { ten, phu: soDe } = tachTenDe(de.title);
     const moDun = thi?.moDun ?? [];
     const dat = de.scoring ? (de.scoring.pass_points !== null ? t('thi.bia.datDiem', { x: so(de.scoring.pass_points), m: so(de.scoring.scaled_max) }) : null) : t('thi.bia.datPhanTram', { p: so(de.pass_percent) });
     const phanDangDo = bai && thi ? (hetPhanThi(bai, thi) ? t('thi.bia.choCham') : t('thi.bia.dangDoPhan', { ten: t(`deLuyen.kyNang.${thi.moDun[bai.mo]?.skill ?? 'read'}`) })) : null;

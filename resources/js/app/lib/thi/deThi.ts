@@ -60,6 +60,24 @@ const CO_MA = /^\S+ ([A-Z])$/;
 /** Lựa chọn có mã sẵn ("Anzeige A" … "Anzeige J", kèm một lựa chọn lẻ): ô chỉ in chữ cái. */
 const laCoMa = (o: string[]) => o.length > 4 && o.filter((x) => CO_MA.test(x)).length >= o.length - 1;
 
+/**
+ * Tên đề thành hai dòng: dòng lớn là tên ngắn của kỳ thi, dòng nhỏ là phần còn lại. Tách ở " · " đầu tiên; tên kỳ thi có tên phụ
+ * sau dấu hai chấm ("Goethe-Zertifikat C2: Großes Deutsches Sprachdiplom") thì tên phụ xuống dòng nhỏ, để dòng lớn không dài bốn dòng
+ * trên điện thoại.
+ */
+export function tachTenDe(tieuDe: string): { ten: string; phu: string } {
+    const [dau, ...sau] = tieuDe.split(' · ');
+    const hai = dau.indexOf(': ');
+    const [ten, tenPhu] = hai > 0 ? [dau.slice(0, hai), dau.slice(hai + 2).trim()] : [dau, ''];
+    return { ten, phu: [tenPhu, ...sau].filter(Boolean).join(' · ') };
+}
+
+/** Tên đề trên một dòng (nút về đề ở trang kết quả): bỏ tên phụ sau dấu hai chấm, giữ số đề. */
+export function tenDeNgan(tieuDe: string): string {
+    const [dau, ...sau] = tieuDe.split(' · ');
+    return [tachTenDe(dau).ten, ...sau].join(' · ');
+}
+
 /** "Hören, Teil 1: Kurze Gespräche" → Teil 1 và tên; tên phần không theo lối này thì teil null. */
 export function tachTenPhan(ten: string): { teil: string | null; ten: string } {
     const m = /^[^,:]{1,30},\s*((?:Teil|Aufgabe)\s*\d+)\s*(?::\s*(.*))?$/u.exec(ten.trim());

@@ -179,7 +179,8 @@ const CAU_VIET: [string, string, string][] = [
     ['Die Stadt hat entschieden, die alte Brücke zu schließen.', 'Entscheidung', 'Die Stadt hat die Entscheidung getroffen, die alte Brücke zu schließen.'],
 ];
 const VIET_C2: De = {
-    ten: 'Schreiben C2 · Übungssatz 01',
+    // Tên dài như 15 đề C2 trên web thật: dòng lớn của bìa chỉ lấy phần trước dấu hai chấm
+    ten: 'Goethe-Zertifikat C2: Großes Deutsches Sprachdiplom · Schreiben 01',
     phut: 80,
     gioi_thieu: 'Übungssatz von Lernbuch. Das ist keine offizielle Prüfung.',
     thang: { raw_max: 100, scaled_max: 100, factor: 1, pass_points: 60 },
