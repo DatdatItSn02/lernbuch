@@ -30,7 +30,7 @@ function duongGoi(array $id): array
         ['POST', "nghe/{$id['listen']}/tu-vung", 'listen'], ['POST', "nghe/{$id['listen']}/tu-vung/luu", 'listen'],
         ['GET', "viet/{$id['write']}", 'write'], ['GET', "viet/{$id['write']}/bai/1", 'write'], ['POST', "viet/{$id['write']}/nop", 'write'],
         ['GET', "noi/{$id['speak']}", 'speak'], ['GET', "noi/{$id['speak']}/luot/1", 'speak'], ['POST', "noi/{$id['speak']}/nop", 'speak'],
-        ['POST', "noi/{$id['speak']}/nop/du-phong", 'speak'],
+        ['POST', "noi/{$id['speak']}/nop/du-phong", 'speak'], ['POST', "noi/{$id['speak']}/nghe-tam", 'speak'],
         ['GET', "de-luyen/{$id['exam']}", 'exam'], ['POST', "de-luyen/{$id['exam']}/bat-dau", 'exam'], ['POST', "de-luyen/{$id['exam']}/nop-bai", 'exam'],
         ['GET', "lo-trinh/{$id['module']}", 'module'],
         ['GET', 'ngu-phap/g-A1-22', 'grammar'], ['PUT', 'ngu-phap/g-A1-22/da-doc', 'grammar'],

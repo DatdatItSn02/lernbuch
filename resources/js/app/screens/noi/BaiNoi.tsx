@@ -1,5 +1,5 @@
 import { Mic, Square, X } from 'lucide-react';
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useParams } from 'react-router';
 import { MoiNangCap } from '../../components/Goi';
 import { AudioButton } from '../../components/AudioButton';
@@ -9,8 +9,8 @@ import { DaiDeLuyen } from '../../components/DaiDeLuyen';
 import { NutTuCham, TuChamPhan } from '../../components/de/TuChamPhan';
 import { ConLuotAi, DsLoi, gioMoi, NUT_AI } from '../../components/ai/KetQuaAi';
 import { CanhBai } from '../../components/CanhBai';
-import { DaiSong, GhiNgheLai, NutNgheLai } from '../../components/noi/GhiNgheLai';
-import { dongHo, SO_COT } from '../../components/noi/useGhiNghe';
+import { GhiNgheLai, NutNgheLai } from '../../components/noi/GhiNgheLai';
+import { DauGhi, KHUNG_GHI, ONgheDuoc, SongDangGhi, type NhanMuc } from '../../components/noi/KhoiGhiAm';
 import { NutVe, LinkVe } from '../../components/NutVe';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
@@ -19,6 +19,7 @@ import { thanDe, useThamSoDe } from '../../lib/deLuyen';
 import { laGiaoDienL } from '../../lib/giaoDien';
 import { LoiApi } from '../../lib/api';
 import { batDauGhi, coMicro, LoiGhiAm, sangWav16k, type LoiMicro, type PhienGhi } from '../../lib/ghiAm';
+import { taoNgheTam, type NgheTam } from '../../lib/ngheTam';
 import { coNhanGiong, nhanGiong } from '../../lib/nhanGiong';
 import { apiNoi, tuCanLuyen, type DeNoiChiTiet, type KetQuaNoi, type LuotNoi, type LuotNoiTomTat } from '../../lib/noi';
 import { useApi } from '../../lib/useApi';
@@ -72,25 +73,6 @@ const la404 = (x: unknown) => x instanceof LoiApi && x.trangThai === 404;
 
 type TrangThai = { o: 'san' } | { o: 'ghi'; giay: number } | { o: 'cham' };
 
-type NhanMuc = (muc: number) => void;
-
-/** Dải sóng của lượt đang ghi (như Ghi và nghe lại của Đọc theo). Tự giữ dãy mức âm, để cả màn không vẽ lại mười lần mỗi giây. */
-function SongDangGhi({ nguonRef }: { nguonRef: RefObject<NhanMuc | null> }) {
-    const [muc, setMuc] = useState<number[]>([]);
-    // useLayoutEffect: nhận mức âm ngay từ nhịp đo đầu tiên
-    useLayoutEffect(() => {
-        nguonRef.current = (m) => setMuc((cu) => [...cu.slice(1 - SO_COT), m]);
-        return () => {
-            nguonRef.current = null;
-        };
-    }, [nguonRef]);
-    return (
-        <div className="mt-3 flex h-16">
-            <DaiSong muc={[...Array<number>(Math.max(0, SO_COT - muc.length)).fill(0), ...muc]} />
-        </div>
-    );
-}
-
 function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
     const id = useId();
     const { toi, taiLaiToi } = useTaiKhoan();
@@ -116,6 +98,10 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
     const baoMuc = useRef<NhanMuc | null>(null);
     const conSong = useRef(true);
     const dangXong = useRef(false);
+    // Đợt 26: chữ app nghe được trong lúc nói (máy chủ nhận chữ từng đoạn; bản dự phòng thì lấy chữ tạm của trình duyệt)
+    const [chuTam, setChuTam] = useState('');
+    const [loiChuTam, setLoiChuTam] = useState(false);
+    const ngheTam = useRef<NgheTam | null>(null);
 
     const donDep = useCallback(() => {
         if (dem.current !== undefined) clearInterval(dem.current);
@@ -124,6 +110,8 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
         phien.current = null;
         nghe.current?.huy();
         nghe.current = null;
+        ngheTam.current?.huy();
+        ngheTam.current = null;
     }, []);
 
     useEffect(() => {
@@ -188,6 +176,9 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
         if (!p || dangXong.current) return;
         dangXong.current = true;
         phien.current = null;
+        // Lượt chấm tự nhận chữ cả bài: các đoạn chữ tạm còn dở không cần nữa
+        ngheTam.current?.huy();
+        ngheTam.current = null;
         datTt({ o: 'cham' });
         try {
             const blob = await p.dung();
@@ -205,6 +196,8 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
     };
 
     const ghiAzure = async () => {
+        const n = taoNgheTam(de.id, { onChu: (c) => conSong.current && setChuTam(c), onLoi: () => conSong.current && setLoiChuTam(true) });
+        ngheTam.current = n;
         try {
             datTt({ o: 'ghi', giay: 0 });
             phien.current = await batDauGhi({
@@ -212,10 +205,13 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
                 onGiay: (g) => datTt({ o: 'ghi', giay: g }),
                 onTuDung: () => void guiAzure(),
                 onMuc: (m) => baoMuc.current?.(m),
+                onDoan: (wav, thuTu) => n.nhan(wav, thuTu),
             });
             if (!conSong.current) donDep();
         } catch (e) {
             phien.current = null;
+            n.huy();
+            ngheTam.current = null;
             datTt({ o: 'san' });
             if (conSong.current) setLoi({ chu: t(CHU_MICRO[e instanceof LoiGhiAm ? e.loai : 'loi']) });
         }
@@ -223,7 +219,7 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
 
     // --- Bản dự phòng: trình duyệt nghe, máy chủ chấm lời chép
     const ngheTrinhDuyet = async () => {
-        const n = nhanGiong({ toiDaGiay: de.max_seconds });
+        const n = nhanGiong({ toiDaGiay: de.max_seconds, onChu: (c) => conSong.current && setChuTam(c) });
         nghe.current = n;
         datTt({ o: 'ghi', giay: 0 });
         let g = 0;
@@ -251,6 +247,8 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
 
     const batDau = () => {
         setLoi(null);
+        setChuTam('');
+        setLoiChuTam(false);
         if (de.mode === 'browser') void ngheTrinhDuyet();
         else void ghiAzure();
     };
@@ -308,26 +306,16 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
                     </>
                 )}
                 {tt.o === 'ghi' && (
-                    // 25/12: khối mực như Ghi và nghe lại: đồng hồ lớn, dải sóng theo tiếng micro, để thấy app đang thu được tiếng
-                    <div data-khoi-ghi className="max-w-[34rem] scroll-mt-28 scroll-mb-24 rounded-[20px] bg-box p-4 text-on-box sm:p-5 md:scroll-mb-6">
+                    // Khối mực dùng chung với chế độ thi (KhoiGhiAm): đồng hồ lớn, dải sóng theo tiếng micro, rồi ô chữ app nghe được,
+                    // để người nói thấy app đang thu được tiếng và nghe ra chữ gì
+                    <div data-khoi-ghi className={`${KHUNG_GHI} md:scroll-mb-6`}>
                         <p role="status" className="sr-only">
                             {t(de.mode === 'browser' ? 'phatAm.dangNghe' : 'phatAm.dangGhi', { n: tt.giay, toiDa: de.max_seconds })}
                         </p>
-                        <div aria-hidden="true" className="flex items-baseline justify-between gap-3">
-                            <p className="font-display leading-none font-extrabold tabular-nums">
-                                <span className="text-[2.25rem]">{dongHo(tt.giay)}</span>
-                                <span className="text-on-box-2"> / {dongHo(de.max_seconds)}</span>
-                            </p>
-                            {de.mode !== 'browser' && (
-                                <p className="flex items-center gap-2 text-label font-semibold">
-                                    <span className="size-2.5 rounded-[2px] bg-nhan motion-safe:animate-pulse" />
-                                    {t('ghiNghe.dangGhi')}
-                                </p>
-                            )}
-                        </div>
+                        <DauGhi giay={tt.giay} toiDa={de.max_seconds} dangGhi={de.mode !== 'browser'} />
                         {/* Trình duyệt tự nhận giọng (bản dự phòng) không cho đo mức âm */}
                         {de.mode !== 'browser' && <SongDangGhi nguonRef={baoMuc} />}
-                        <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] gap-2">
+                        <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
                             <button
                                 ref={nutDung}
                                 type="button"
@@ -346,6 +334,7 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
                                 {t('baiNoi.huy')}
                             </button>
                         </div>
+                        <ONgheDuoc chu={chuTam} o="ghi" loi={loiChuTam} />
                     </div>
                 )}
                 {tt.o === 'cham' && <p role="status">{t('phatAm.dangCham')}</p>}

@@ -13,6 +13,7 @@ use App\Support\Noi\ChamBaiNoi;
 use App\Support\Noi\ChamNoiDai;
 use App\Support\Noi\DeNoi;
 use App\Support\Noi\DocTheo;
+use App\Support\Noi\NgheTam;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use stdClass;
@@ -85,6 +86,20 @@ class BaiNoiController extends Controller
         $kq = ChamNoiDai::nop($user, $de, (string) $hopLe['transcript'], (int) $hopLe['seconds']);
 
         return $this->traVe($request, $user, (int) $de->id, $kq);
+    }
+
+    /**
+     * Đề thi thử đợt 26: nhận chữ một đoạn ghi âm ngắn trong lúc người học đang nói (ô "App nghe được"). Không phải lượt chấm:
+     * không trừ lượt, không lưu âm thanh hay chữ. Đề ngắn hay dài đều dùng được.
+     */
+    public function ngheTam(Request $request, string $id): JsonResponse
+    {
+        $user = $this->nguoiDung($request);
+        $de = DeNoi::lay((int) $id);
+        // Giới hạn độ dài nằm trong Wav::doc, kiểm trước khi giải mã
+        $hopLe = $request->validate(['audio' => ['required', 'string'], 'seq' => ['required', 'integer', 'between:0,'.NgheTam::THU_TU_TOI_DA]]);
+
+        return response()->json(['data' => NgheTam::nhan($user, $de, (string) $hopLe['audio'], (int) $hopLe['seq'])]);
     }
 
     /** Đề đúng kiểu (short ghi âm, long chép lời); sai kiểu thì 404. */

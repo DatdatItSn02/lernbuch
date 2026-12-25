@@ -70,7 +70,18 @@ export type DeChiTiet = {
     quota: { limit: number; used: number } | null;
     certificate?: string | null;
     scoring?: { raw_max: number; scaled_max: number; pass_points: number | null };
+    /** Đợt 26: các phần gom thành phần thi (minutes null: cả đề một đồng hồ), số lần nghe của từng phần Nghe theo mã phần. */
+    format?: { modules: { skill: KyNang; minutes: number | null; parts: number[] }[]; plays: Record<string, number> };
 };
+
+/** Đợt 26, chế độ thi: một phần trong lượt nộp theo phần thi. */
+export type PhanNop = { part: number; answers?: { question_id: number; choice: string }[]; fields?: Record<string, string>; self?: { done: boolean[]; language: MucDuc } };
+
+/** Kết quả một phần sau lượt nộp: review là từng câu (Đọc, Nghe), từng ô (biểu mẫu), null (tự chấm). */
+export type KetQuaPhanNop = { recorded: boolean; score: number | null; points: number; review: KetQuaCauThi[] | KetQuaOThi[] | null };
+export type KetQuaCauThi = { question_id: number; correct: boolean; answer: string; evidence: string | null; answered?: boolean };
+export type KetQuaOThi = { id: string; label: string; value: string; correct: boolean; key: string };
+export type KetQuaNopBai = { attempt: LuotDe; parts: Record<string, KetQuaPhanNop> };
 
 /** Phần máy chủ trả thêm khi lượt nộp mang tham số của đề. */
 export type KetQuaGhiDe = { recorded: boolean };
@@ -87,9 +98,13 @@ async function sauKhiGhi<T>(p: Promise<T>): Promise<T> {
 }
 
 export const apiDe = {
-    batDau: (id: number) => sauKhiGhi(api.gui<{ data: LuotDe }>(`/de-luyen/${id}/bat-dau`, {})),
+    /** rieng (đợt 26): khách dùng chung mở lượt của riêng máy này, không nhận lượt đang làm dở của người xem thử khác. */
+    batDau: (id: number, rieng = false) => sauKhiGhi(api.gui<{ data: LuotDe }>(`/de-luyen/${id}/bat-dau`, rieng ? { fresh: true } : {})),
     luot: (luot: number) => api.lay<{ data: LuotDe }>(`/de-luyen/luot/${luot}`),
     nop: (luot: number) => sauKhiGhi(api.gui<{ data: LuotDe }>(`/de-luyen/luot/${luot}/nop`, {})),
+    /** Đợt 26: nộp các phần của một phần thi; final thì chốt lượt. */
+    nopBai: (de: number, attempt: number, parts: PhanNop[], final: boolean) =>
+        sauKhiGhi(api.gui<{ data: KetQuaNopBai }>(`/de-luyen/${de}/nop-bai`, { attempt, final, parts })),
     tuCham: (luot: number, phan: number, done: boolean[], language: MucDuc) =>
         sauKhiGhi(api.gui<{ data: { recorded: boolean; score: number | null; points: number } }>(`/de-luyen/luot/${luot}/phan/${phan}/tu-cham`, { done, language })),
 };

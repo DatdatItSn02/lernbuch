@@ -45,6 +45,13 @@ class AppServiceProvider extends ServiceProvider
             // Khách xem thử dùng chung một tài khoản: tính theo IP để người này không làm người kia hết lượt
             ->by(KhachXemThu::la($request->user()) ? 'khach:'.$request->ip() : ($request->user()?->getAuthIdentifier() ?? $request->ip())));
 
+        // Đề thi thử đợt 26: nộp theo phần thi, và các đoạn ghi âm gửi lên nhận chữ trong lúc nói. Như trên, khách dùng chung tính
+        // theo IP: một người đang nói (vài chục đoạn mỗi phút) không làm người khác mất chữ.
+        $theoNguoi = fn (Request $request, string $ten) => $ten.':'.(KhachXemThu::la($request->user()) ? 'khach:'.$request->ip()
+            : ($request->user()?->getAuthIdentifier() ?? $request->ip()));
+        RateLimiter::for('de-luyen-nop', fn (Request $request) => Limit::perMinute(20)->by($theoNguoi($request, 'de-luyen-nop')));
+        RateLimiter::for('noi-nghe-tam', fn (Request $request) => Limit::perMinute(60)->by($theoNguoi($request, 'noi-nghe-tam')));
+
         // Trang công khai (G5 tuần 2): không phiên nên tính theo IP
         RateLimiter::for('cong-khai', fn (Request $request) => Limit::perMinute(max(1, (int) config('app.cong_khai_moi_phut', 120)))->by('cong-khai:'.$request->ip()));
     }

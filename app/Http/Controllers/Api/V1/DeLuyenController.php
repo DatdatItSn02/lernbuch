@@ -37,7 +37,7 @@ class DeLuyenController extends Controller
     public function batDau(Request $request, string $id): JsonResponse
     {
         $user = $this->nguoiDung($request);
-        $kq = LamDe::batDau($user, DeLuyen::lay((int) $id));
+        $kq = LamDe::batDau($user, DeLuyen::lay((int) $id), $request->boolean('fresh'));
 
         return response()->json(['data' => LamDe::luot($kq['luot'])], $kq['moi'] ? 201 : 200);
     }

@@ -1,5 +1,6 @@
 // Ghi âm bằng micro của trình duyệt (getUserMedia + MediaRecorder), rồi đổi sang WAV 16 kHz một kênh để gửi máy chủ chấm.
 // Micro luôn được tắt khi xong, khi huỷ và khi lỗi. Ghi âm chỉ ở trong bộ nhớ, không lưu ở máy hay máy chủ.
+import { BoCatDoan } from './catDoan';
 import { maHoaWav, TAN_SO } from './wav';
 
 export type LoiMicro = 'tu-choi' | 'khong-co' | 'loi';
@@ -24,28 +25,51 @@ function loaiLoi(e: unknown): LoiMicro {
     return 'loi';
 }
 
-/** Đo mức âm của luồng micro; trình duyệt không có AudioContext thì thôi (chỉ mất dải sóng). Trả hàm dừng đo. */
-function doMuc(luong: MediaStream, bao: (muc: number) => void): () => void {
+/**
+ * Đo mức âm của luồng micro (bao) và, nếu có onDoan, cắt tiếng thành từng đoạn WAV 16 kHz trong lúc ghi (đề thi thử đợt 26: chữ
+ * app nghe được). Trình duyệt không có AudioContext thì thôi (chỉ mất dải sóng và chữ tạm). Trả hàm dừng; dừng thì phần tiếng
+ * còn lại thành đoạn cuối.
+ */
+function doMuc(luong: MediaStream, bao: ((muc: number) => void) | undefined, onDoan?: (wav: Uint8Array, thuTu: number) => void): () => void {
     const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!Ctx) return () => undefined;
     try {
         const ctx = new Ctx();
-        const nghe = ctx.createAnalyser();
-        // Gần trọn một nhịp đo (100 ms), để không lọt tiếng ngắn
-        nghe.fftSize = 4096;
-        ctx.createMediaStreamSource(luong).connect(nghe);
+        const nguon = ctx.createMediaStreamSource(luong);
         // Safari có thể tạo ra ở trạng thái tạm dừng
         void ctx.resume?.();
-        const dem = new Uint8Array(nghe.fftSize);
-        const h = setInterval(() => {
-            nghe.getByteTimeDomainData(dem);
-            let tong = 0;
-            for (const x of dem) tong += ((x - 128) / 128) ** 2;
-            // Giọng nói thường có RMS dưới 0,3: kéo lên cho dễ thấy
-            bao(Math.min(1, Math.sqrt(tong / dem.length) * 3.5));
-        }, 100);
+        let h: ReturnType<typeof setInterval> | undefined;
+        if (bao) {
+            const nghe = ctx.createAnalyser();
+            // Gần trọn một nhịp đo (100 ms), để không lọt tiếng ngắn
+            nghe.fftSize = 4096;
+            nguon.connect(nghe);
+            const dem = new Uint8Array(nghe.fftSize);
+            h = setInterval(() => {
+                nghe.getByteTimeDomainData(dem);
+                let tong = 0;
+                for (const x of dem) tong += ((x - 128) / 128) ** 2;
+                // Giọng nói thường có RMS dưới 0,3: kéo lên cho dễ thấy
+                bao(Math.min(1, Math.sqrt(tong / dem.length) * 3.5));
+            }, 100);
+        }
+        let catDoan: BoCatDoan | null = null;
+        if (onDoan && typeof ctx.createScriptProcessor === 'function') {
+            catDoan = new BoCatDoan(ctx.sampleRate, (mau, thuTu) => onDoan(maHoaWav(mau), thuTu));
+            // ScriptProcessorNode: cũ nhưng trình duyệt nào cũng có và không cần tải thêm file (AudioWorklet phải nạp một file riêng).
+            // Nối qua một nút âm lượng 0 tới loa để trình duyệt chịu chạy, mà không phát lại tiếng micro.
+            const doc = ctx.createScriptProcessor(4096, 1, 1);
+            const cam = ctx.createGain();
+            cam.gain.value = 0;
+            doc.onaudioprocess = (e) => catDoan?.nhan(e.inputBuffer.getChannelData(0));
+            nguon.connect(doc);
+            doc.connect(cam);
+            cam.connect(ctx.destination);
+        }
         return () => {
-            clearInterval(h);
+            if (h !== undefined) clearInterval(h);
+            catDoan?.ket();
+            catDoan = null;
             void ctx.close?.();
         };
     } catch {
@@ -59,12 +83,15 @@ export async function batDauGhi({
     onGiay,
     onTuDung,
     onMuc,
+    onDoan,
 }: {
     toiDaGiay: number;
     onGiay?: (giay: number) => void;
     onTuDung?: () => void;
     /** Mức âm 0 đến 1, mười lần mỗi giây (đợt 18e: dải sóng). */
     onMuc?: (muc: number) => void;
+    /** Đợt 26: từng đoạn tiếng nói (WAV 16 kHz một kênh) trong lúc ghi, cắt ở quãng lặng; đoạn cuối tới khi dừng ghi. */
+    onDoan?: (wav: Uint8Array, thuTu: number) => void;
 }): Promise<PhienGhi> {
     if (!coMicro()) throw new LoiGhiAm('khong-co');
 
@@ -75,7 +102,7 @@ export async function batDauGhi({
         throw new LoiGhiAm(loaiLoi(e));
     }
 
-    const thoiDo = onMuc ? doMuc(luong, onMuc) : () => undefined;
+    const thoiDo = onMuc || onDoan ? doMuc(luong, onMuc, onDoan) : () => undefined;
     const tat = () => {
         thoiDo();
         luong.getTracks().forEach((t) => t.stop());

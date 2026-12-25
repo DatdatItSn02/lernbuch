@@ -664,3 +664,82 @@ html[data-dang-go] [data-an-khi-go] {
 .lb-xem-nen[data-xem="dark"] > i { background: var(--xem-giay); }
 .lb-xem-nen[data-xem="auto"] { background: linear-gradient(112deg, var(--xem-giay) 0 55%, var(--xem-toi) 55%); }
 .lb-xem-nen[data-xem="auto"] > i { background: oklch(60% 0.02 265); }
+
+/* Chế độ thi (đề thi thử đợt 26, bản mẫu design/mau/thi). Vào thi: khung mực khép lại từ trên, tấm giấy trồi lên (khoảnh khắc duy
+   nhất có dựng cảnh); sang Teil khác thì tờ đề trồi nhẹ. */
+@keyframes lb-thi-khep {
+    from { translate: 0 -100%; }
+}
+
+@keyframes lb-thi-troi {
+    from { translate: 0 28px; opacity: 0; }
+}
+
+.lb-thi-troi {
+    animation: lb-thi-troi 350ms var(--ease-out) both;
+}
+
+[data-vua-vao] > .lb-thi-dai {
+    animation: lb-thi-khep 500ms var(--ease-out) both;
+}
+
+[data-vua-vao] .lb-thi-troi {
+    animation: lb-thi-troi 600ms 120ms var(--ease-out) both;
+}
+
+/* Năm cột nhảy khi bài nghe đang phát; data-nghi: quãng lặng giữa hai lần phát. Ba cột nhỏ: AI đang chấm */
+@keyframes lb-thi-song {
+    50% { scale: 1 0.35; }
+}
+
+.lb-thi-song i {
+    display: block;
+    width: 4px;
+    border-radius: 2px;
+    background: var(--color-nhan);
+    transform-origin: bottom;
+    animation: lb-thi-song 900ms ease-in-out infinite;
+}
+
+.lb-thi-song i:nth-child(1) { height: 40%; animation-delay: -200ms; }
+.lb-thi-song i:nth-child(2) { height: 90%; animation-delay: -500ms; }
+.lb-thi-song i:nth-child(3) { height: 60%; animation-delay: -100ms; }
+.lb-thi-song i:nth-child(4) { height: 100%; animation-delay: -700ms; }
+.lb-thi-song i:nth-child(5) { height: 50%; animation-delay: -400ms; }
+
+.lb-thi-song[data-nghi] i {
+    height: 18%;
+    background: var(--color-on-box-2);
+    animation: none;
+}
+
+.lb-thi-song-nho i {
+    background: var(--color-nhan-strong);
+}
+
+/* Dấu đang ghi, đoạn đang nghe, con trỏ sau chữ app nghe được */
+@keyframes lb-thi-nhay {
+    50% { opacity: 0.45; }
+}
+
+.lb-thi-nhay {
+    animation: lb-thi-nhay 1.1s ease-in-out infinite;
+}
+
+/* Giấy kẻ dòng của bài viết tự do: dòng kẻ khớp chiều cao dòng chữ */
+.lb-thi-ke {
+    background-image: repeating-linear-gradient(transparent 0 calc(1.92rem - 1px), var(--color-line) calc(1.92rem - 1px) 1.92rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lb-thi-troi,
+    .lb-thi-dai,
+    .lb-thi-song i,
+    .lb-thi-nhay {
+        animation: none !important;
+    }
+}
+
+[data-motion="reduce"] :is(.lb-thi-troi, .lb-thi-dai, .lb-thi-song i, .lb-thi-nhay) {
+    animation: none !important;
+}

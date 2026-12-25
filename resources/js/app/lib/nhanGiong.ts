@@ -27,14 +27,17 @@ export function coNhanGiong(): boolean {
     return lop() !== undefined;
 }
 
-/** Nghe một lượt (tối đa toiDaGiay giây). Trả { text } hoặc lỗi; dung() kết thúc sớm, huy() bỏ. */
-export function nhanGiong({ toiDaGiay }: { toiDaGiay: number }): { ketQua: Promise<KetQuaNhanGiong>; dung(): void; huy(): void } {
+/**
+ * Nghe một lượt (tối đa toiDaGiay giây). Trả { text } hoặc lỗi; dung() kết thúc sớm, huy() bỏ. onChu (đợt 26): nhận chữ đang
+ * nghe được sau mỗi kết quả, kể cả kết quả tạm, để hiện cho người nói thấy.
+ */
+export function nhanGiong({ toiDaGiay, onChu }: { toiDaGiay: number; onChu?: (chu: string) => void }): { ketQua: Promise<KetQuaNhanGiong>; dung(): void; huy(): void } {
     const L = lop();
     if (!L) return { ketQua: Promise.resolve({ loi: 'loi' }), dung: () => undefined, huy: () => undefined };
 
     const may = new L();
     may.lang = 'de-DE';
-    may.interimResults = false;
+    may.interimResults = onChu !== undefined;
     may.maxAlternatives = 1;
     may.continuous = true;
     let chu = '';
@@ -44,6 +47,7 @@ export function nhanGiong({ toiDaGiay }: { toiDaGiay: number }): { ketQua: Promi
     const ketQua = new Promise<KetQuaNhanGiong>((xong) => {
         may.onresult = (e) => {
             chu = Array.from(e.results, (r) => r[0]?.transcript ?? '').join(' ').trim();
+            onChu?.(chu);
         };
         may.onerror = (e) => {
             loi = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? { loi: 'tu-choi' } : e.error === 'no-speech' ? { loi: 'khong-nghe' } : e.error === 'aborted' ? loi : { loi: 'loi' };

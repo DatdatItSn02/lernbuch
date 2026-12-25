@@ -40,6 +40,51 @@ const CANH = [
         { ten: `de25-${i}b-chua-${co}`, co, toi, d: '/de-luyen/4', caTrang: true },
         { ten: `de25-${i}c-ghi-${co}`, co, toi, ai: true, d: '/noi/13', buoc: async (p) => { await p.getByRole('button', { name: 'Bắt đầu nói' }).click(); await p.waitForTimeout(2600); } },
     ]),
+    // Đề thi thử đợt 26, chế độ thi (đề 30 của de-thi.ts). bai: bài đang làm dở đặt sẵn vào máy, vào bằng nút "Làm tiếp" ở bìa.
+    ...[['hep'], ['dien-thoai'], ['dien-thoai', true], ['may-tinh'], ['may-tinh', true]].flatMap(([co, toi], i) => {
+        const c = (ten, them = {}) => ({ ten: `thi-${i}${ten}-${co}`, co, toi, ai: true, d: '/de-luyen/30', ...them });
+        const vao = async (p) => { await p.getByRole('button', { name: /^(Bắt đầu thi|Làm tiếp)/ }).click(); await p.waitForTimeout(900); };
+        const phut = (n) => Date.now() + n * 60000;
+        const daNghe = { 3001: { tt: 'xong', i: 6, l: 1 }, 3002: { tt: 'xong', i: 4, l: 1 }, 3003: { tt: 'xong', i: 5, l: 1 } };
+        const tlNghe = { 3001: { 300101: 'Im zweiten Stock.', 300102: 'Äpfel.', 300103: 'Um halb acht.' } };
+        const tlDoc = { 3004: { 300401: 'Richtig', 300402: 'Falsch' }, 3005: { 300501: 'Abendschule Nord', 300503: 'Halle 2' } };
+        const baiViet = 'Sehr geehrte Damen und Herren,\n\nich bin neu hier und möchte Volleyball spielen. Ich habe am Montag und Mittwoch Zeit. Was kostet der Verein?\n\nViele Grüße\nLinh Tran';
+        const song = Array.from({ length: 44 }, (_, k) => Math.round((0.2 + 0.6 * Math.abs(Math.sin(k * 0.83))) * 100) / 100);
+        // Đang ở Teil cuối của phần Nói, AI đã chấm bài viết và Teil nói đầu: nộp là ra kết quả
+        const chuNoi = 'Guten Tag, ich heiße Linh Tran. Ich bin 26 Jahre alt und komme aus Vietnam. Ich wohne jetzt in Leipzig.';
+        const baiCuoi = () => bai({ man: 'lam', mo: 3, pi: 10, nop: [0, 1, 2], het: { 3: phut(9) }, tl: { ...tlNghe, ...tlDoc, 3007: { 1: 'Rossi', 2: 'Gartenstraße 8', 3: 'Freiburg' }, 3008: { text: baiViet } }, ghi: { 3009: 17 }, chu: { 3009: chuNoi }, song: { 3009: song }, ai: { 3008: 'xong', 3009: 'xong' } });
+        const nopHet = async (p) => {
+            await p.evaluate(async (text) => { await fetch('/api/v1/viet/3008/nop', { method: 'POST', body: JSON.stringify({ text }) }); await fetch('/api/v1/noi/3009/nop', { method: 'POST', body: '{}' }); }, baiViet);
+            await vao(p);
+            await p.getByRole('button', { name: /^Nộp phần/ }).click();
+            await p.getByRole('button', { name: 'Nộp', exact: true }).click();
+            await p.getByRole('heading', { name: 'Kết quả' }).waitFor({ timeout: 20000 });
+        };
+        return [
+            c('a-bia', { caTrang: true }),
+            c('b-vao', { buoc: vao }),
+            c('c-nghe-cho', { bai: () => bai({ het: { 0: phut(20) } }), buoc: vao }),
+            c('d-nghe-dang', { bai: () => bai({ het: { 0: phut(18.2) }, tl: tlNghe }), buoc: async (p) => { await vao(p); await p.getByRole('button', { name: 'Nghe', exact: true }).click(); await p.waitForTimeout(1500); } }),
+            c('e-nghe-xong', { bai: () => bai({ het: { 0: phut(12.3) }, tl: tlNghe, nghe: daNghe }), buoc: vao }),
+            c('f-vao1', { bai: () => bai({ man: 'vao', mo: 1, pi: 3, nop: [0], nghe: daNghe, tl: tlNghe }), buoc: vao }),
+            c('g-doc', { bai: () => bai({ mo: 1, pi: 3, nop: [0], het: { 1: phut(23.4) }, tl: tlDoc }), buoc: vao }),
+            c('h-doc-thu', { bai: () => bai({ mo: 1, pi: 4, nop: [0], het: { 1: phut(4.8) }, tl: tlDoc }), buoc: async (p) => { await vao(p); if (await p.locator('[data-ngan-cau] > button').isEnabled()) await p.locator('[data-ngan-cau] > button').click({ trial: false }).catch(() => {}); await p.waitForTimeout(500); } }),
+            c('i-phieu', { bai: () => bai({ mo: 1, pi: 3, nop: [0], het: { 1: phut(20) }, tl: tlDoc }), buoc: async (p) => { await vao(p); await p.getByRole('button', { name: /^Phiếu trả lời/ }).click(); await p.waitForTimeout(500); } }),
+            c('j-nop', { bai: () => bai({ mo: 1, pi: 5, nop: [0], het: { 1: phut(20) }, tl: tlDoc }), buoc: async (p) => { await vao(p); await p.getByRole('button', { name: /^Nộp phần/ }).click(); await p.waitForTimeout(500); } }),
+            c('k-viet1', { bai: () => bai({ mo: 2, pi: 6, nop: [0, 1], het: { 2: phut(19) }, tl: { 3007: { 1: 'Rossi', 2: 'Gartenstraße 8' } } }), buoc: vao }),
+            c('l-viet2', { bai: () => bai({ mo: 2, pi: 7, nop: [0, 1], het: { 2: phut(10.9) }, tl: { 3008: { text: baiViet } } }), buoc: vao }),
+            c('m-noi', { bai: () => bai({ mo: 3, pi: 8, nop: [0, 1, 2], het: { 3: phut(15) } }), buoc: vao }),
+            c('n-noi-ghi', { bai: () => bai({ mo: 3, pi: 8, nop: [0, 1, 2], het: { 3: phut(15) } }), buoc: async (p) => { await vao(p); await p.getByRole('button', { name: 'Ghi âm' }).click(); await p.waitForTimeout(7000); } }),
+            c('n2-noi-dung', { bai: () => bai({ mo: 3, pi: 8, nop: [0, 1, 2], het: { 3: phut(15) } }), buoc: async (p) => { await vao(p); await p.getByRole('button', { name: 'Ghi âm' }).click(); await p.waitForTimeout(5200); await p.getByRole('button', { name: 'Dừng', exact: true }).click(); await p.waitForTimeout(2500); } }),
+            c('o-noi-xong', { bai: () => bai({ mo: 3, pi: 8, nop: [0, 1, 2], het: { 3: phut(11.7) }, ghi: { 3009: 17 }, chu: { 3009: 'Guten Tag, ich heiße Linh Tran. Ich bin 26 Jahre alt und komme aus Vietnam. Ich wohne jetzt in Leipzig.' }, song: { 3009: song }, ai: { 3009: 'xong' } }), buoc: vao }),
+            c('p-noi-im', { bai: () => bai({ mo: 3, pi: 8, nop: [0, 1, 2], het: { 3: phut(11.7) }, ghi: { 3009: 2 }, chu: { 3009: '' }, song: { 3009: song.map((x) => x / 8) }, im: [3009] }), buoc: vao }),
+            // Chờ AI: máy chủ chưa trả lời câu hỏi "lượt này đã có điểm chưa", nên màn chờ đứng yên để chụp
+            c('p2-cho-ai', { bai: () => bai({ man: 'ai', mo: 3, pi: 10, nop: [0, 1, 2, 3], tl: { 3008: { text: baiViet } }, ghi: { 3009: 14, 3010: 21 }, ai: { 3008: 'xong', 3009: 'xong', 3010: 'cho' } }), buoc: async (p) => { await p.evaluate(() => { const goc = window.fetch; window.fetch = (u, i) => (String(u).includes('/de-luyen/luot/300') && window.__treo ? new Promise(() => {}) : goc(u, i)); }); await p.getByRole('button', { name: /^(Bắt đầu thi|Làm tiếp)/ }).waitFor(); await p.evaluate(() => { window.__treo = true; }); await vao(p); } }),
+            c('q-cham', { ai: undefined, bai: () => bai({ man: 'cham', mo: 3, pi: 10, nop: [0, 1, 2, 3], tl: { 3008: { text: baiViet } }, ghi: { 3009: 14 }, ai: { 3008: 'loi', 3009: 'loi' }, tc: { 3008: { y: [true, true, false], nn: 1 } } }), buoc: vao }),
+            c('r-kq', { bai: baiCuoi, caTrang: true, buoc: async (p) => { await nopHet(p); await p.waitForTimeout(600); } }),
+            c('s-xem', { bai: baiCuoi, caTrang: true, buoc: async (p) => { await nopHet(p); await p.getByRole('button', { name: 'Xem lại bài làm' }).click(); await p.waitForTimeout(1500); } }),
+        ];
+    }),
     // Giao diện L, đợt 27: h = Hôm nay
     ...[['hep'], ['dien-thoai'], ['may-tinh-bang'], ['may-tinh'], ['dien-thoai', true], ['may-tinh', true]].flatMap(([co, toi], i) => [
         { ten: `h${i}-${co}`, co, toi, ai: true, d: '/hom-nay', caTrang: true },
@@ -205,6 +250,11 @@ const CANH = [
     { ten: 'k-lua-may-tinh', co: 'may-tinh', ai: true, d: '/hom-nay', buoc: async (p) => { await p.getByRole('button', { name: /^Chuỗi/ }).click(); await p.waitForTimeout(500); } },
 ];
 
+/** Bài thi đang làm dở của đề 30 (hình của lib/thi/trangThai BaiThi). */
+function bai(them) {
+    return { v: 1, de: 30, luot: 300, man: 'lam', mo: 0, pi: 0, tl: {}, nghe: {}, het: {}, hetDe: null, nop: [], choGui: [], kq: {}, ghi: {}, chu: {}, song: {}, noiXong: [], im: [], ai: {}, tc: {}, ci: 0, boNghe: false, bao5: [], ...them };
+}
+
 const RA = '/tmp/xem-thu';
 mkdirSync(RA, { recursive: true });
 const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome', args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'] });
@@ -220,6 +270,7 @@ for (const c of CHON) {
         window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
     });
     p.on('pageerror', (e) => console.log(`LỖI ${c.ten}: ${e.message}`));
+    if (c.bai) await p.addInitScript(([k, v]) => localStorage.setItem(k, v), ['lb.thi.30', JSON.stringify(c.bai())]);
     await p.goto(`http://127.0.0.1:5199/tools/xem-thu/index.html?d=${encodeURIComponent(c.d)}${c.toi ? '&toi=1' : ''}${c.ai ? '&ai=1' : ''}${c.bt ? `&bt=${c.bt}` : ''}`);
     await p.locator('#root > *').first().waitFor({ timeout: 60000 });
     await p.waitForTimeout(1200);
@@ -231,6 +282,9 @@ for (const c of CHON) {
     for (const v of violations) console.log(`AXE ${c.ten}: ${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`);
     const tran = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     if (tran > 0) console.log(`TRÀN NGANG ${c.ten}: ${tran}px`);
+    // Phòng thi: nút dính đáy không làm trang tràn ngang nhưng vẫn có thể bị cắt ở mép máy hẹp
+    const cat = await p.evaluate(() => [...document.querySelectorAll('[data-phong-thi] button, [data-phong-thi] [role=timer]')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.right > window.innerWidth + 0.5 || r.left < -0.5); }).map((e) => (e.textContent ?? '').trim().slice(0, 30)));
+    if (cat.length > 0) console.log(`BỊ CẮT ${c.ten}: ${cat.join(' | ')}`);
     await p.screenshot({ path: `${RA}/${c.ten}.png`, fullPage: !!c.caTrang });
 }
 await b.close();

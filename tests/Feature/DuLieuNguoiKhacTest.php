@@ -59,6 +59,7 @@ const ROUTE_THAM_SO = [
     'POST api/v1/noi/{id}/nop' => ['test', 'BaiNoiApiTest.php', 'đề nháp, đã ẩn, đã xoá: không có trong danh sách và 404 ở cả bốn route có {id}'],
     'POST api/v1/noi/{id}/nop/du-phong' => ['test', 'BaiNoiApiTest.php', 'đề nháp, đã ẩn, đã xoá: không có trong danh sách và 404 ở cả bốn route có {id}'],
     'POST api/v1/noi/{id}/nop/dai' => ['test', 'NoiDaiApiTest.php', 'lỗi: thiếu giây 422, sai kiểu đề 404 cả hai chiều, chế độ tắt 503, AI hỏng 502, hết lượt 429, khách 403'],
+    'POST api/v1/noi/{id}/nghe-tam' => ['test', 'NgheTamTest.php', 'đề nháp, đã ẩn, đã xoá: 404, không gọi Azure; đề nói dài cũng nhận'],
     'PUT api/v1/noi/doc-theo/cau/{id}/dat' => ['test', 'DocTheoApiTest.php', 'tự đánh dấu câu đã đạt: ghi, bỏ dấu, không đổi phần trăm máy chấm; sai dạng 422, câu nháp 404, nhóm khoá 403, khách không ghi'],
     'GET api/v1/noi/doc-theo/{nhom}' => ['chung', 'nhóm câu đọc theo hệ thống; câu đã đạt lấy của người đang đăng nhập'],
     'GET api/v1/noi/bo-de/{ma}' => ['chung', 'bộ đề nói hệ thống; phần đã luyện lấy của người đang đăng nhập'],

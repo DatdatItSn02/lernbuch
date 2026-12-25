@@ -54,16 +54,20 @@ final class LamDe
     /**
      * Lượt đang làm của đề (nếu còn) hoặc lượt mới. Khách xem thử: 403.
      *
+     * $rieng (đợt 26): tài khoản khách dùng chung là nhiều người trên nhiều máy, nên máy nào chưa có bài đang làm thì mở một
+     * lượt của riêng nó, không nhận và không đụng tới lượt đang làm dở của người xem thử khác. Tài khoản thường thì bỏ qua cờ này.
+     *
      * @return array{luot: stdClass, moi: bool}
      */
-    public static function batDau(User $user, stdClass $de): array
+    public static function batDau(User $user, stdClass $de, bool $rieng = false): array
     {
         BaiNghe::chanKhach($user);
+        $rieng = $rieng && KhachXemThu::la($user);
 
-        return DB::transaction(function () use ($user, $de): array {
+        return DB::transaction(function () use ($user, $de, $rieng): array {
             // Khoá theo người để hai lần bấm không mở hai lượt
             DB::table('users')->where('id', $user->id)->lockForUpdate()->first(['id']);
-            $dang = DB::table('exam_attempts')->where('user_id', $user->id)->where('set_id', $de->id)->where('status', 'doing')
+            $dang = $rieng ? null : DB::table('exam_attempts')->where('user_id', $user->id)->where('set_id', $de->id)->where('status', 'doing')
                 ->orderByDesc('id')->first();
 
             if ($dang !== null && ($dang = self::capNhat($dang))->status === 'doing') {

@@ -68,6 +68,8 @@ return [
     'noi_khong_nghe' => 'Chưa nghe rõ câu nào. Hãy nói to, rõ hơn, ít nhất một câu, rồi thử lại.',
     'noi_het_luot' => 'Hôm nay bạn đã dùng hết :limit lượt chấm bài nói.',
     'noi_ngan' => 'Bản chép lời cần ít nhất :n từ. Hãy nói thêm rồi nộp lại.',
+    'nghe_tam_tam_tat' => 'Chữ nghe được đang tạm tắt. App vẫn ghi âm và chấm như thường.',
+    'nghe_tam_qua_ngan' => 'Đoạn ghi âm ngắn quá.',
     'the_rieng_du_so' => 'Bạn đã có 1.000 thẻ tự viết. Xoá bớt thẻ cũ để viết thẻ mới.',
     'nhan_vien_khong_xoa' => 'Tài khoản nhân viên được xoá từ trang quản trị.',
     'xoa_sai_email' => 'Email không khớp với tài khoản này.',

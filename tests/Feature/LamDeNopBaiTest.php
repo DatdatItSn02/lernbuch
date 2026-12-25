@@ -208,6 +208,22 @@ it('khách đủ tính năng làm trọn một đề như tài khoản; lượt 
         ->and((int) DB::table('exam_attempts')->where('id', $luot['id'])->value('user_id'))->toBe((int) KhachXemThu::khach()->id);
 });
 
+it('fresh: khách dùng chung mở lượt riêng cho từng máy, không đụng lượt của máy khác; tài khoản thường vẫn nhận lượt đang làm', function () {
+    $this->postJson("/api/v1/de-luyen/{$this->de}/bat-dau", ['fresh' => true])->assertOk()->assertJsonPath('data.id', $this->luot['id']);
+
+    config(['app.xem_thu' => true, 'app.khach_day_du' => true]);
+    datGoiMo(false);
+    $this->app['auth']->forgetGuards();
+    $a = $this->postJson("/api/v1/de-luyen/{$this->de}/bat-dau", ['fresh' => true])->assertCreated()->json('data.id');
+    $b = $this->postJson("/api/v1/de-luyen/{$this->de}/bat-dau", ['fresh' => true])->assertCreated()->json('data.id');
+    expect($b)->not->toBe($a);
+    // Không có cờ: nhận lượt đang làm mới nhất, như trước
+    $this->postJson("/api/v1/de-luyen/{$this->de}/bat-dau")->assertOk()->assertJsonPath('data.id', $b);
+    // Lượt của máy kia vẫn nộp được và không chốt lượt của máy này
+    nopBai($this->de, $a, [['part' => $this->pNghe]], true)->assertOk()->assertJsonPath('data.attempt.status', 'done');
+    expect(DB::table('exam_attempts')->where('id', $b)->value('status'))->toBe('doing');
+});
+
 it('đề có ngưỡng theo nhóm kỹ năng: groups đúng sau lần nộp cuối', function () {
     $nhom = [['skills' => ['read', 'listen', 'write'], 'min' => 60], ['skills' => ['speak'], 'min' => 60]];
     $de = taoDeLuyen([['read', $this->doc, 60], ['speak', $this->noi, 40]], ['title' => 'A2', 'certificate' => 'Format A2',

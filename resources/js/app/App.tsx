@@ -38,6 +38,7 @@ import { PhanKhoaHoc } from './screens/khoaHoc/PhanKhoaHoc';
 import { HocBai } from './screens/khoaHoc/hocBai/HocBai';
 import { XepTrinhDo } from './screens/khoaHoc/XepTrinhDo';
 import { DeLuyen } from './screens/de/DeLuyen';
+import { KetQuaThi } from './screens/de/KetQuaThi';
 import { DanhSachDoc } from './screens/doc/DanhSachDoc';
 import { DanhSachViet } from './screens/viet/DanhSachViet';
 import { DanhSachNoi } from './screens/noi/DanhSachNoi';
@@ -59,6 +60,8 @@ const NhomDocTheo = lazy(() => import('./screens/noi/NhomDocTheo'));
 const BoDeNoi = lazy(() => import('./screens/noi/BoDeNoi'));
 const BoDeNoiChiTiet = lazy(() => import('./screens/noi/BoDeNoiChiTiet'));
 const XemBaiHocAi = lazy(() => import('./screens/ai/XemBaiHocAi'));
+// Trình thi (đợt 26): chỉ tải khi vào làm đề
+const TrinhThi = lazy(() => import('./screens/thi/TrinhThi').then((m) => ({ default: m.TrinhThi })));
 // Hỗ trợ: ít người mở, tải riêng
 const LienHe = lazy(() => import('./screens/hoTro/LienHe'));
 const YeuCau = lazy(() => import('./screens/hoTro/YeuCau'));
@@ -122,6 +125,7 @@ export function AppRoutes() {
             <Route path="bai-tap/chia-dong-tu" element={<KhoaTheoDuong>{(k) => <ChiaDongTu key={k} />}</KhoaTheoDuong>} />
             <Route path="khoa-hoc/:chuong/:phan/hoc" element={<HocBai />} />
             <Route path="khoa-hoc/xep-trinh-do" element={<XepTrinhDo />} />
+            <Route path="de-luyen/:id/thi" element={<Cho><TrinhThi /></Cho>} />
             <Route element={<ShellLayout />}>
                 <Route index element={<Navigate to="/hom-nay" replace />} />
                 <Route path="hom-nay" element={<HomNay />} />
@@ -158,6 +162,7 @@ export function AppRoutes() {
                 <Route path="noi/bo-de/:ma" element={<Cho><BoDeNoiChiTiet /></Cho>} />
                 <Route path="de-luyen" element={<DanhSachDe />} />
                 <Route path="de-luyen/:id" element={<DeLuyen />} />
+                <Route path="de-luyen/:id/ket-qua/:luot" element={<KetQuaThi />} />
                 <Route path="dong-tu" element={<DongTuBang />} />
                 <Route path="tra-tu" element={<TraTu />} />
                 <Route path="so-tay" element={<SoTay />} />

@@ -2,6 +2,7 @@
 import { anhMau } from '../../resources/js/test/anhNgayGia';
 import { toiBeta } from '../../resources/js/test/goiGia';
 import { homNayMau } from '../../resources/js/test/noiDungGia';
+import { API_THI } from './de-thi';
 
 type Muc = unknown | ((url: URL, body: unknown) => unknown);
 
@@ -427,6 +428,9 @@ Object.assign(API, {
         return { data: { ...toi, course: { ...toi.course, ...(b as object) } } };
     },
 });
+
+// Đợt 26: đề 30 (A1 đủ bốn phần thi), đề 31 (B1 Sprechen, bài nói dài) cho chế độ thi
+Object.assign(API, API_THI);
 
 export const BIEN_THE: Record<string, () => Record<string, Muc>> = {
     // Bài nghe của khoá học: tên có mã và loại, ảnh là bìa chương
