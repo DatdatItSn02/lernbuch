@@ -1,113 +1,112 @@
 workflow: nap-anh  job: nap-anh  status: success
-commit: 6a1ea49e3bbcee108434f529d9a0397377487658  ref: main  run: 50021930531
+commit: 9ae6151aea47821b02491c96c4d2c5e529846942  ref: main  run: 51839780607
 
 
 ----- cuối log -----
-== app:nap-anh-ngay (ghi), bản 20261217093148-6a1ea49
+== app:nap-anh-ngay (chay-thu), bản 20261225195441-9ae6151
 GD: co
-+------------------------+----------+---------+
-| Mã                     | Kết quả  | Ghi chú |
-+------------------------+----------+---------+
-| suong-som-bayern       | cập nhật |         |
-| quay-banh-mi           | tạo mới  |         |
-| bang-gia-banh-mi       | tạo mới  |         |
-| o-banh-chua            | tạo mới  |         |
-| ban-an-sang            | tạo mới  |         |
-| banh-sung-bo           | tạo mới  |         |
-| doc-sach-buoi-sang     | tạo mới  |         |
-| dia-salad              | tạo mới  |         |
-| ban-quan-ca-phe        | tạo mới  |         |
-| tach-ca-phe            | tạo mới  |         |
-| choi-game              | tạo mới  |         |
-| rau-ngoai-cho          | tạo mới  |         |
-| sap-hoa-qua            | tạo mới  |         |
-| dau-tay                | tạo mới  |         |
-| can-hoa-qua            | tạo mới  |         |
-| quay-rau-cu            | tạo mới  |         |
-| pho-mat-va-nho         | tạo mới  |         |
-| cua-hang-pho-mat       | tạo mới  |         |
-| banh-mi-nuong          | tạo mới  |         |
-| banh-xoan              | tạo mới  |         |
-| may-tren-thanh-pho     | tạo mới  |         |
-| banh-quy-socola        | tạo mới  |         |
-| ghe-sofa               | tạo mới  |         |
-| mon-an-chay            | tạo mới  |         |
-| tau-dien-tren-pho      | tạo mới  |         |
-| tau-dien-vang          | tạo mới  |         |
-| pho-thanh-pho          | tạo mới  |         |
-| duong-xe-dap           | tạo mới  |         |
-| duong-qua-rung         | tạo mới  |         |
-| phong-cho-san-bay      | tạo mới  |         |
-| canh-dong-tulip        | tạo mới  |         |
-| bo-bien-co-thuyen      | tạo mới  |         |
-| ca-voi                 | tạo mới  |         |
-| tau-ven-song           | tạo mới  |         |
-| cau-treo               | tạo mới  |         |
-| pho-co-luc-toi         | tạo mới  |         |
-| quang-truong           | tạo mới  |         |
-| toa-thi-chinh          | tạo mới  |         |
-| nha-go-xanh            | tạo mới  |         |
-| nha-gach-cu            | tạo mới  |         |
-| lau-dai-neuschwanstein | tạo mới  |         |
-| day-nha-pho            | tạo mới  |         |
-| lang-nho               | tạo mới  |         |
-| dan-cuu                | tạo mới  |         |
-| con-cuu                | tạo mới  |         |
-| hai-con-ngua           | tạo mới  |         |
-| ngua-trong-suong       | tạo mới  |         |
-| meo-ngu                | tạo mới  |         |
-| meo-va-cua-so          | tạo mới  |         |
-| duong-mon-trong-rung   | tạo mới  |         |
-| ho-giua-nui            | tạo mới  |         |
-| nui-in-bong            | tạo mới  |         |
-| dong-co-duoi-nui       | tạo mới  |         |
-| bai-bien-o-du          | tạo mới  |         |
-| ben-thuyen             | tạo mới  |         |
-| bai-cat-vang           | tạo mới  |         |
-| hoa-sen                | tạo mới  |         |
-| hang-rao-dong-co       | tạo mới  |         |
-| canh-dong-cai          | tạo mới  |         |
-| hoa-huong-duong        | tạo mới  |         |
-| bong-huong-duong       | tạo mới  |         |
-| la-roi-mua-thu         | tạo mới  |         |
-| ghe-go-mua-thu         | tạo mới  |         |
-| nui-tuyet              | tạo mới  |         |
-| cao-tuyet              | tạo mới  |         |
-| vuon-nhat              | tạo mới  |         |
-| xem-bong-da            | tạo mới  |         |
-| nha-ben-duong          | tạo mới  |         |
-| ao-phong               | tạo mới  |         |
-| giay-da                | tạo mới  |         |
-| anh-tren-tuong         | tạo mới  |         |
-| phong-khach            | tạo mới  |         |
-| can-phong-cu           | tạo mới  |         |
-| phong-an               | tạo mới  |         |
-| phong-ngu-co           | tạo mới  |         |
-| giuong-hong            | tạo mới  |         |
-| phong-tam              | tạo mới  |         |
-| cua-so-vom             | tạo mới  |         |
-| khung-cua-sang         | tạo mới  |         |
-| nhin-qua-cua-so        | tạo mới  |         |
-| bo-bien-thanh-pho      | tạo mới  |         |
-| san-tennis             | tạo mới  |         |
-| san-quan-vot-xanh      | tạo mới  |         |
-| di-bo-hoang-hon        | tạo mới  |         |
-| ho-va-rung             | tạo mới  |         |
-| rung-trong-suong       | tạo mới  |         |
-| leu-cam-trai           | tạo mới  |         |
-| ba-chiec-leu           | tạo mới  |         |
-| leu-tren-doi           | tạo mới  |         |
-| may-pha-ca-phe         | tạo mới  |         |
-| phim-dan               | tạo mới  |         |
-| choi-piano             | tạo mới  |         |
-| thuy-phi-co            | tạo mới  |         |
-| chim-co-do             | tạo mới  |         |
-| gio-tao                | tạo mới  |         |
-| nha-tho-lang           | tạo mới  |         |
-| lang-va-vuon-nho       | tạo mới  |         |
-| chum-nho               | tạo mới  |         |
-| may-keo                | tạo mới  |         |
-| canh-dong-xanh         | tạo mới  |         |
-+------------------------+----------+---------+
-Tạo mới 99, cập nhật 1, bỏ qua 0. Kho ảnh dùng 69.3 trên 200 MB.
-data-tu-anh: 1; ảnh /anh-ngay/p1-hiw9bjus-1920.jpg trả 200
++------------------------+-------------+---------+
+| Mã                     | Kết quả     | Ghi chú |
++------------------------+-------------+---------+
+| suong-som-bayern       | sẽ cập nhật | 3 từ    |
+| quay-banh-mi           | sẽ cập nhật | 3 từ    |
+| bang-gia-banh-mi       | sẽ cập nhật | 2 từ    |
+| o-banh-chua            | sẽ cập nhật | 3 từ    |
+| ban-an-sang            | sẽ cập nhật | 3 từ    |
+| banh-sung-bo           | sẽ cập nhật | 3 từ    |
+| doc-sach-buoi-sang     | sẽ cập nhật | 3 từ    |
+| dia-salad              | sẽ cập nhật | 3 từ    |
+| ban-quan-ca-phe        | sẽ cập nhật | 3 từ    |
+| tach-ca-phe            | sẽ cập nhật | 3 từ    |
+| choi-game              | sẽ cập nhật | 2 từ    |
+| rau-ngoai-cho          | sẽ cập nhật | 3 từ    |
+| sap-hoa-qua            | sẽ cập nhật | 3 từ    |
+| dau-tay                | sẽ cập nhật | 2 từ    |
+| can-hoa-qua            | sẽ cập nhật | 2 từ    |
+| quay-rau-cu            | sẽ cập nhật | 3 từ    |
+| pho-mat-va-nho         | sẽ cập nhật | 3 từ    |
+| cua-hang-pho-mat       | sẽ cập nhật | 2 từ    |
+| banh-mi-nuong          | sẽ cập nhật | 2 từ    |
+| banh-xoan              | sẽ cập nhật | 2 từ    |
+| may-tren-thanh-pho     | sẽ cập nhật | 2 từ    |
+| banh-quy-socola        | sẽ cập nhật | 2 từ    |
+| ghe-sofa               | sẽ cập nhật | 3 từ    |
+| mon-an-chay            | sẽ cập nhật | 2 từ    |
+| tau-dien-tren-pho      | sẽ cập nhật | 3 từ    |
+| tau-dien-vang          | sẽ cập nhật | 3 từ    |
+| pho-thanh-pho          | sẽ cập nhật | 3 từ    |
+| duong-xe-dap           | sẽ cập nhật | 3 từ    |
+| duong-qua-rung         | sẽ cập nhật | 3 từ    |
+| phong-cho-san-bay      | sẽ cập nhật | 3 từ    |
+| canh-dong-tulip        | sẽ cập nhật | 3 từ    |
+| bo-bien-co-thuyen      | sẽ cập nhật | 3 từ    |
+| ca-voi                 | sẽ cập nhật | 2 từ    |
+| tau-ven-song           | sẽ cập nhật | 3 từ    |
+| cau-treo               | sẽ cập nhật | 3 từ    |
+| pho-co-luc-toi         | sẽ cập nhật | 3 từ    |
+| quang-truong           | sẽ cập nhật | 3 từ    |
+| toa-thi-chinh          | sẽ cập nhật | 3 từ    |
+| nha-go-xanh            | sẽ cập nhật | 3 từ    |
+| nha-gach-cu            | sẽ cập nhật | 3 từ    |
+| lau-dai-neuschwanstein | sẽ cập nhật | 3 từ    |
+| day-nha-pho            | sẽ cập nhật | 3 từ    |
+| lang-nho               | sẽ cập nhật | 3 từ    |
+| dan-cuu                | sẽ cập nhật | 3 từ    |
+| con-cuu                | sẽ cập nhật | 2 từ    |
+| hai-con-ngua           | sẽ cập nhật | 2 từ    |
+| ngua-trong-suong       | sẽ cập nhật | 3 từ    |
+| meo-ngu                | sẽ cập nhật | 2 từ    |
+| meo-va-cua-so          | sẽ cập nhật | 3 từ    |
+| duong-mon-trong-rung   | sẽ cập nhật | 3 từ    |
+| ho-giua-nui            | sẽ cập nhật | 3 từ    |
+| nui-in-bong            | sẽ cập nhật | 3 từ    |
+| dong-co-duoi-nui       | sẽ cập nhật | 3 từ    |
+| bai-bien-o-du          | sẽ cập nhật | 3 từ    |
+| ben-thuyen             | sẽ cập nhật | 3 từ    |
+| bai-cat-vang           | sẽ cập nhật | 3 từ    |
+| hoa-sen                | sẽ cập nhật | 2 từ    |
+| hang-rao-dong-co       | sẽ cập nhật | 3 từ    |
+| canh-dong-cai          | sẽ cập nhật | 3 từ    |
+| hoa-huong-duong        | sẽ cập nhật | 2 từ    |
+| bong-huong-duong       | sẽ cập nhật | 2 từ    |
+| la-roi-mua-thu         | sẽ cập nhật | 2 từ    |
+| ghe-go-mua-thu         | sẽ cập nhật | 2 từ    |
+| nui-tuyet              | sẽ cập nhật | 2 từ    |
+| cao-tuyet              | sẽ cập nhật | 2 từ    |
+| vuon-nhat              | sẽ cập nhật | 3 từ    |
+| xem-bong-da            | sẽ cập nhật | 3 từ    |
+| nha-ben-duong          | sẽ cập nhật | 3 từ    |
+| ao-phong               | sẽ cập nhật | 3 từ    |
+| giay-da                | sẽ cập nhật | 2 từ    |
+| anh-tren-tuong         | sẽ cập nhật | 3 từ    |
+| phong-khach            | sẽ cập nhật | 3 từ    |
+| can-phong-cu           | sẽ cập nhật | 3 từ    |
+| phong-an               | sẽ cập nhật | 3 từ    |
+| phong-ngu-co           | sẽ cập nhật | 3 từ    |
+| giuong-hong            | sẽ cập nhật | 2 từ    |
+| phong-tam              | sẽ cập nhật | 3 từ    |
+| cua-so-vom             | sẽ cập nhật | 2 từ    |
+| khung-cua-sang         | sẽ cập nhật | 3 từ    |
+| nhin-qua-cua-so        | sẽ cập nhật | 2 từ    |
+| bo-bien-thanh-pho      | sẽ cập nhật | 2 từ    |
+| san-tennis             | sẽ cập nhật | 2 từ    |
+| san-quan-vot-xanh      | sẽ cập nhật | 3 từ    |
+| di-bo-hoang-hon        | sẽ cập nhật | 2 từ    |
+| ho-va-rung             | sẽ cập nhật | 3 từ    |
+| rung-trong-suong       | sẽ cập nhật | 2 từ    |
+| leu-cam-trai           | sẽ cập nhật | 2 từ    |
+| ba-chiec-leu           | sẽ cập nhật | 2 từ    |
+| leu-tren-doi           | sẽ cập nhật | 3 từ    |
+| may-pha-ca-phe         | sẽ cập nhật | 2 từ    |
+| phim-dan               | sẽ cập nhật | 2 từ    |
+| choi-piano             | sẽ cập nhật | 3 từ    |
+| thuy-phi-co            | sẽ cập nhật | 3 từ    |
+| chim-co-do             | sẽ cập nhật | 2 từ    |
+| gio-tao                | sẽ cập nhật | 3 từ    |
+| nha-tho-lang           | sẽ cập nhật | 2 từ    |
+| lang-va-vuon-nho       | sẽ cập nhật | 3 từ    |
+| chum-nho               | sẽ cập nhật | 2 từ    |
+| may-keo                | sẽ cập nhật | 3 từ    |
+| canh-dong-xanh         | sẽ cập nhật | 3 từ    |
++------------------------+-------------+---------+
+Tạo mới 0, cập nhật 0, bỏ qua 0. Kho ảnh dùng 69.3 trên 200 MB.
