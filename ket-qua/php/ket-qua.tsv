@@ -1545,10 +1545,14 @@ dat	pest	-	tests/Feature/LamDeNopBaiTest.php	một phần sai thì cả lượt 
 dat	pest	-	tests/Feature/LamDeNopBaiTest.php	một phần sai thì cả lượt nộp 422 và không dòng nào được ghi with data set "dataset "câu lặp""
 dat	pest	-	tests/Feature/LamDeNopBaiTest.php	một phần sai thì cả lượt nộp 422 và không dòng nào được ghi with data set "dataset "lựa chọn không thuộc câu""
 dat	pest	-	tests/Feature/LamDeNopBaiTest.php	một phần sai thì cả lượt nộp 422 và không dòng nào được ghi with data set "dataset "ô biểu mẫu quá dài""
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	một phần sai thì cả lượt nộp 422 và không dòng nào được ghi with data set "dataset "câu viết lại quá dài""
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	một phần sai thì cả lượt nộp 422 và không dòng nào được ghi with data set "dataset "câu viết lại thiếu mã""
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	một phần sai thì cả lượt nộp 422 và không dòng nào được ghi with data set "dataset "ô tự kiểm không phải chuỗi""
 dat	pest	-	tests/Feature/LamDeNopBaiTest.php	một phần sai thì cả lượt nộp 422 và không dòng nào được ghi with data set "dataset "phần lặp""
 dat	pest	-	tests/Feature/LamDeNopBaiTest.php	một phần sai thì cả lượt nộp 422 và không dòng nào được ghi with data set "dataset "phần không có""
 dat	pest	-	tests/Feature/LamDeNopBaiTest.php	một phần sai thì cả lượt nộp 422 và không dòng nào được ghi with data set "dataset "thiếu mã phần""
-dat	pest	-	tests/Feature/LamDeNopBaiTest.php	phần của đề khác: 422; đề viết lại câu không tự chấm được: 422 khong_tu_cham
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	phần của đề khác: 422; kiểu đề viết lạ không chấm được: 422 khong_tu_cham, không ghi gì
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	đề viết lại câu: từ bắt buộc do máy chủ kiểm, ô tự kiểm do người học đánh dấu; câu bỏ trống và câu thiếu từ 0 điểm; trả câu mẫu để xem lại
 dat	pest	-	tests/Feature/LamDeNopBaiTest.php	thân sai dạng: 422 with data set "dataset "thiếu lượt""
 dat	pest	-	tests/Feature/LamDeNopBaiTest.php	thân sai dạng: 422 with data set "dataset "final không phải đúng sai""
 dat	pest	-	tests/Feature/LamDeNopBaiTest.php	thân sai dạng: 422 with data set "dataset "parts không phải danh sách""
