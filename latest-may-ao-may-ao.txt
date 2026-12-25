@@ -1,5 +1,5 @@
 workflow: may-ao  job: may-ao  status: success
-commit: e9d4b6cf322b2c50c450cbcf9efa3129a2d74919  ref: work/may-ao  run: 51639383503
+commit: 879f8fe1e4c93341dc2e2677ca3f06a128189190  ref: main  run: 51694397452
 
 ✔ SSH_HOST = 35.198.247.83 (mặc định trong workflow)
 ✔ SITE_URL = https://35-198-247-83.sslip.io (mặc định trong workflow)
@@ -15,16 +15,16 @@ Khoá trong secret MAY_AO_SSH_KEY: loại ssh-ed25519, dấu vân SHA256:N8OitoE
 Vào được máy ảo bằng người quản trị
 Hệ điều hành: Ubuntu 24.04.5 LTS
 Nhân: 2; RAM: 1959 MB; tráo đổi: 2047 MB
-Đĩa /: 5.4G dùng, 23G còn
+Đĩa /: 5.6G dùng, 23G còn
 sudo: có
 Dịch vụ: active active active active
 Người dùng lernbuch: có
-Nhịp 10 phút qua: Nhịp trong 10 phút qua: 10/10 (cần ít nhất 8). Đạt: lịch và hàng đợi chạy đều. 
+Nhịp 10 phút qua: Nhịp trong 10 phút qua: 9/10 (cần ít nhất 8). Đạt: lịch và hàng đợi chạy đều. 
 Cron 3 phút qua: 6 lệnh đã chạy
-Dec 24 17:58:01 lernbuch CRON[35109]: (lernbuch) CMD ([ -f /home/lernbuch/lernbuch/current/artisan ] && php /home/lernbuch/lernbuch/current/artisan schedule:run >/dev/null 2>&1)
-Dec 24 17:59:01 lernbuch CRON[35149]: (lernbuch) CMD (sleep 15; [ -f /home/lernbuch/lernbuch/current/artisan ] && php /home/lernbuch/lernbuch/current/artisan queue:work --stop-when-empty --tries=3 --m
-Dec 24 17:59:01 lernbuch CRON[35150]: (lernbuch) CMD ([ -f /home/lernbuch/lernbuch/current/artisan ] && php /home/lernbuch/lernbuch/current/artisan schedule:run >/dev/null 2>&1)
-Việc đang chờ trong hàng đợi:   Oldest pending job ..................................................... N/A     
+Dec 25 00:30:01 lernbuch CRON[49665]: (lernbuch) CMD (sleep 15; [ -f /home/lernbuch/lernbuch/current/artisan ] && php /home/lernbuch/lernbuch/current/artisan queue:work --stop-when-empty --tries=3 --m
+Dec 25 00:31:01 lernbuch CRON[49696]: (lernbuch) CMD ([ -f /home/lernbuch/lernbuch/current/artisan ] && php /home/lernbuch/lernbuch/current/artisan schedule:run >/dev/null 2>&1)
+Dec 25 00:31:01 lernbuch CRON[49695]: (lernbuch) CMD (sleep 15; [ -f /home/lernbuch/lernbuch/current/artisan ] && php /home/lernbuch/lernbuch/current/artisan queue:work --stop-when-empty --tries=3 --m
+Việc đang chờ trong hàng đợi:   Oldest pending job ........................................... 11 giây trước     
 Tên 35-198-247-83.sslip.io trỏ về: 35.198.247.83
 Cổng 80 từ ngoài: 200
 == Máy chủ mà deploy và các workflow khác sẽ dùng
