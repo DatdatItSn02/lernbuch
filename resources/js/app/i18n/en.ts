@@ -815,6 +815,13 @@ export const en: TuDien = {
         t6: 'Friday',
         t7: 'Saturday',
         nhan: '{thu}, {thang}/{ngay}',
+        cnHep: 'S',
+        t2Hep: 'M',
+        t3Hep: 'T',
+        t4Hep: 'W',
+        t5Hep: 'T',
+        t6Hep: 'F',
+        t7Hep: 'S',
     },
     homNay: {
         loTrinhTiep: 'Learning path ({p}%): next is {ten}.',

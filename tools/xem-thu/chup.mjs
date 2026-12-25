@@ -290,7 +290,10 @@ for (const c of CHON) {
     });
     p.on('pageerror', (e) => console.log(`LỖI ${c.ten}: ${e.message}`));
     if (c.bai) await p.addInitScript(([k, v]) => localStorage.setItem(k, v), [`lb.thi.${c.bai().de}`, JSON.stringify(c.bai())]);
-    await p.goto(`http://127.0.0.1:5199/tools/xem-thu/index.html?d=${encodeURIComponent(c.d)}${c.toi ? '&toi=1' : ''}${c.ai ? '&ai=1' : ''}${c.bt ? `&bt=${c.bt}` : ''}`);
+    // Tiếng và cỡ chữ: theo cảnh, không có thì theo biến môi trường TIENG=en, CHU=1.125 (chụp lại cả loạt cảnh bằng tiếng Anh, chữ lớn)
+    const tieng = (c) => c.tieng ?? process.env.TIENG;
+    const coChu = (c) => c.chu ?? process.env.CHU;
+    await p.goto(`http://127.0.0.1:5199/tools/xem-thu/index.html?d=${encodeURIComponent(c.d)}${c.toi ? '&toi=1' : ''}${c.ai ? '&ai=1' : ''}${c.bt ? `&bt=${c.bt}` : ''}${tieng(c) ? `&tieng=${tieng(c)}` : ''}${coChu(c) ? `&co=${coChu(c)}` : ''}`);
     await p.locator('#root > *').first().waitFor({ timeout: 60000 });
     await p.waitForTimeout(1200);
     await c.buoc?.(p);

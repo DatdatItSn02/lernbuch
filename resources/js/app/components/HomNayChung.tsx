@@ -18,6 +18,8 @@ import { tGhep } from '../i18n/ghep';
 
 // Tên thứ trong tuần theo getUTCDay() (0 = Chủ nhật)
 export const THU_NGAN = ['ngay.cnNgan', 'ngay.t2Ngan', 'ngay.t3Ngan', 'ngay.t4Ngan', 'ngay.t5Ngan', 'ngay.t6Ngan', 'ngay.t7Ngan'] as const;
+/** Tên thứ hẹp nhất (tiếng Anh một chữ: M, T, W): cho cột chỉ rộng chừng 18px của bảng 14 ngày trên điện thoại. */
+export const THU_HEP = ['ngay.cnHep', 'ngay.t2Hep', 'ngay.t3Hep', 'ngay.t4Hep', 'ngay.t5Hep', 'ngay.t6Hep', 'ngay.t7Hep'] as const;
 export const THU_DAI = ['ngay.cn', 'ngay.t2', 'ngay.t3', 'ngay.t4', 'ngay.t5', 'ngay.t6', 'ngay.t7'] as const;
 
 /** Ngày "YYYY-MM-DD" (ngày theo múi giờ người học, máy chủ đã tính) thành thứ, ngày, tháng; không phụ thuộc giờ của máy. */
@@ -110,10 +112,18 @@ export function MuoiBonNgay({ days, className = 'px-5 md:px-8' }: { days: NgayHo
                                         }`}
                                         style={{ height: x.count === 0 ? '2px' : `${Math.max(6, (x.count / lonNhat) * 100)}%`, maxHeight: '5.5rem' }}
                                     />
-                                    <span className={`text-[calc(0.6875rem*var(--type-scale))] leading-none ${x.kind === 'today' ? 'font-bold text-ink' : ''}`}>
-                                        {x.kind === 'today' ? t('ngay.nayNgan') : t(THU_NGAN[p.thu])}
+                                    {/* Dưới 640px mỗi cột hẹp hơn chữ "Wed", "Today" (người dùng 25/12: chữ đè nhau): chỉ ghi tên thứ hẹp nhất, hôm nay
+                                        nhận ra nhờ ô số ngày nền đậm. Từ 640px mới đủ chỗ cho tên thứ ba chữ và chữ Nay */}
+                                    <span data-thu className={`text-[calc(0.6875rem*var(--type-scale))] leading-none ${x.kind === 'today' ? 'font-bold text-ink' : ''}`}>
+                                        <span className="sm:hidden">{t(THU_HEP[p.thu])}</span>
+                                        <span className="max-sm:hidden">{x.kind === 'today' ? t('ngay.nayNgan') : t(THU_NGAN[p.thu])}</span>
                                     </span>
-                                    <span className={`text-label leading-none font-semibold tabular-nums max-[22.5rem]:text-[calc(0.6875rem*var(--type-scale))] ${x.kind === 'today' ? 'text-ink' : x.kind === 'future' ? 'font-normal' : 'text-ink'}`}>
+                                    <span
+                                        data-so-ngay={x.kind === 'today' ? 'nay' : undefined}
+                                        className={`text-label leading-none font-semibold tabular-nums max-[22.5rem]:text-[calc(0.6875rem*var(--type-scale))] ${
+                                            x.kind === 'today' ? '-my-0.5 rounded-[5px] bg-tim px-[3px] py-0.5 text-on-tim max-[22.5rem]:px-px' : x.kind === 'future' ? 'font-normal' : 'text-ink'
+                                        }`}
+                                    >
                                         {p.ngay}
                                     </span>
                                 </>

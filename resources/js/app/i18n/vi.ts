@@ -813,6 +813,13 @@ export const vi = {
         t6: 'Thứ Sáu',
         t7: 'Thứ Bảy',
         nhan: '{thu}, {ngay}/{thang}',
+        cnHep: 'CN',
+        t2Hep: 'T2',
+        t3Hep: 'T3',
+        t4Hep: 'T4',
+        t5Hep: 'T5',
+        t6Hep: 'T6',
+        t7Hep: 'T7',
     },
     homNay: {
         loTrinhTiep: 'Lộ trình học ({p}%): tiếp theo là {ten}.',

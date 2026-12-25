@@ -1,0 +1,32 @@
+name: soat-anh
+
+# Soát vị trí từ trên ảnh mỗi ngày (database/data/anh-ngay.json): tải bản nhỏ của từng ảnh, vẽ lưới 10% và chấm số ở toạ độ của
+# từng từ, ghép thành tờ (tools/anh-ngay/soat.py). Kết quả ghi vào nhánh ci-results, thư mục anh-ngay-soat/. Nhãn trên web đặt đúng
+# tâm chấm, nên thêm hay sửa ảnh xong thì xem các tờ này: chấm phải nằm giữa vật mà từ gọi tên.
+on:
+  push:
+    branches: ['work/**']
+    paths: ['database/data/anh-ngay.json', 'tools/anh-ngay/soat.py', '.github/workflows/soat-anh.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write   # chỉ để ghi kết quả vào nhánh ci-results
+
+jobs:
+  soat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tải ảnh và vẽ tờ soát
+        run: |
+          set -o pipefail
+          python3 -m pip install -q pillow
+          python3 tools/anh-ngay/soat.py /tmp/anh-ngay-soat 2>&1 | tee /tmp/soat-anh.log
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_FILES: /tmp/anh-ngay-soat
+          REPORT_FILES_TO: anh-ngay-soat
+        run: bash .github/scripts/report.sh soat "${{ job.status }}" /tmp/soat-anh.log

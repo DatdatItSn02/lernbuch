@@ -227,19 +227,21 @@ function BangTu({ ds }: { ds: MucTuDoc[] }) {
     );
 }
 
+/**
+ * Chân bài. Dòng "Nguồn: tên · giấy phép" đã bỏ (người dùng 25/12): bài tự soạn không cần, tên nguồn vẫn có ở trang Nguồn công khai.
+ * Chỉ còn hai thứ buộc phải có: lời ghi công của nguồn mà giấy phép đòi ghi công (bài tự soạn không có), và link bài gốc của bài
+ * tin viết lại. Không có cả hai thì không có chân bài.
+ */
 function Nguon({ bai }: { bai: BaiDocChiTiet }) {
-    if (!bai.source && !bai.source_url) return null;
+    const ghiCong = bai.source?.attribution?.trim() || null;
+    const baiGoc = bai.kind === 'news' ? bai.source_url : null;
+    if (!ghiCong && !baiGoc) return null;
     return (
         <footer lang="vi" className="mt-6 border-t border-line pt-3 text-label text-ink-2">
-            {bai.source && (
-                <p>
-                    {[t('doc.nguon', { ten: bai.source.name }), bai.source.license].filter(Boolean).join(' · ')}
-                    {bai.source.attribution && <span className="block">{bai.source.attribution}</span>}
-                </p>
-            )}
-            {bai.kind === 'news' && bai.source_url && (
-                <p className="mt-1">
-                    <a href={bai.source_url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-tim underline underline-offset-2">
+            {ghiCong && <p>{ghiCong}</p>}
+            {baiGoc && (
+                <p className={ghiCong ? 'mt-1' : undefined}>
+                    <a href={baiGoc} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-tim underline underline-offset-2">
                         {t('doc.baiGoc')}
                     </a>
                 </p>

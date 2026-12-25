@@ -123,7 +123,7 @@ describe('Ảnh của ngày: nhãn và phiếu từ', () => {
 });
 
 describe('Ảnh phủ ngang: đặt nhãn theo khung đã đo', () => {
-    it('đo khung và nhãn rồi đặt đúng vật; vật bị cắt mất thì ẩn nhãn (bàn phím và trình đọc cũng bỏ qua)', async () => {
+    it('đo khung và nhãn rồi cắt ảnh cho các vật nằm trọn trong khung, nhãn đặt đúng vật; khung thấp quá thì vật bị cắt mất ẩn nhãn (bàn phím và trình đọc cũng bỏ qua)', async () => {
         kieuVe = 'ngang';
         let goi: () => void = () => {};
         const thoi = vi.fn();
@@ -139,20 +139,36 @@ describe('Ảnh phủ ngang: đặt nhãn theo khung đã đo', () => {
         );
         const kt = (ten: 'clientWidth' | 'clientHeight' | 'offsetWidth' | 'offsetHeight', v: number) => vi.spyOn(HTMLElement.prototype, ten, 'get').mockReturnValue(v);
         kt('clientWidth', 1200);
-        kt('clientHeight', 400);
+        const cao = kt('clientHeight', 400);
         kt('offsetWidth', 160);
         kt('offsetHeight', 44);
         await mo();
-        // Chưa đo: nhãn chưa hiện để không nhảy chỗ
+        const anh = () => document.querySelector<HTMLImageElement>('[data-khung-ngang] img')!;
+        // Chưa đo: nhãn và ảnh chưa hiện để không nhảy chỗ
         expect(document.querySelectorAll<HTMLElement>('[data-nhan-tu]')[0].style.visibility).toBe('hidden');
+        expect(anh().style.visibility).toBe('hidden');
         act(() => goi());
-        const o = [...document.querySelectorAll<HTMLElement>('[data-nhan-tu]')];
-        // Ảnh 1920 × 1280 phủ khung 1200 × 400: cao 800, cắt 200 trên. das Brötchen 30/40, das Brot 60/50, der Ofen 80/20 (bị cắt)
-        expect(o.map((x) => [x.style.left, x.style.top, x.style.visibility])).toEqual([
-            ['360px', '120px', ''],
-            ['720px', '200px', ''],
-            [o[2].style.left, o[2].style.top, 'hidden'],
+        const o = () => [...document.querySelectorAll<HTMLElement>('[data-nhan-tu]')].map((x) => [x.style.left, x.style.top, x.style.visibility]);
+        // Ảnh 1920 × 1280 phủ khung 1200 × 400: cao 800, khung thấy 400. das Brötchen 30/40 (từ chính), das Brot 60/50, der Ofen 80/20.
+        // Điểm giữ 50/50 muốn cắt 200 ở trên (der Ofen mất); cả ba vật vừa khung kèm lề 64px khi chỉ cắt 96 ở trên (người dùng 25/12)
+        expect(o()).toEqual([
+            ['360px', '224px', ''],
+            ['720px', '304px', ''],
+            ['960px', '64px', ''],
         ]);
+        expect(anh().style.objectPosition).toBe('50% 24%');
+        expect(anh().style.visibility).toBe('');
+        expect(screen.getByRole('button', { name: /^der Ofen/ })).toBeTruthy();
+
+        // Khung thấp 240: không chứa nổi cả ba. Giữ từ chính và das Brot (cắt 256 ở trên), der Ofen nằm ngoài khung nên ẩn nhãn
+        cao.mockReturnValue(240);
+        act(() => goi());
+        expect(o().slice(0, 2)).toEqual([
+            ['360px', '64px', ''],
+            ['720px', '144px', ''],
+        ]);
+        expect(o()[2][2]).toBe('hidden');
+        expect(anh().style.objectPosition).toBe('50% 45.71%');
         expect(screen.queryByRole('button', { name: /^der Ofen/ })).toBeNull();
         cleanup();
         expect(thoi).toHaveBeenCalled();

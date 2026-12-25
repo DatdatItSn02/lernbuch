@@ -33,17 +33,80 @@ export const tuChinh = (a: AnhNgay): TuAnh | undefined => a.words.find((w) => w.
 export type KhungAnh = { rong: number; cao: number };
 type Diem = { x: number; y: number };
 
+/** Cỡ của ảnh khi phủ kín khung (object-fit: cover): một chiều vừa khít khung, chiều kia dài hơn và bị cắt. */
+const coPhu = (k: KhungAnh, tiLe: number) => ({ w: Math.max(k.rong, k.cao * tiLe), h: Math.max(k.cao, k.rong / tiLe) });
+
 /**
- * Điểm (phần trăm trên ảnh gốc) nằm ở đâu trong khung, khi ảnh phủ kín khung (object-fit: cover) và giữ điểm focus
- * (object-position). Ra ngoài khung thì toạ độ âm hoặc quá cỡ khung.
+ * Điểm (phần trăm trên ảnh gốc) nằm ở đâu trong khung, khi ảnh phủ kín khung (object-fit: cover) và đặt theo `focus`
+ * (object-position, phần trăm). Ra ngoài khung thì toạ độ âm hoặc quá cỡ khung.
  */
 export function diemTrongKhung(k: KhungAnh, tiLe: number, focus: Diem, diem: Diem): Diem {
-    const w = Math.max(k.rong, k.cao * tiLe);
-    const h = Math.max(k.cao, k.rong / tiLe);
+    const { w, h } = coPhu(k, tiLe);
     return { x: ((k.rong - w) * focus.x + w * diem.x) / 100, y: ((k.cao - h) * focus.y + h * diem.y) / 100 };
 }
 
 const kepGiua = (v: number, nho: number, lon: number) => Math.min(lon, Math.max(nho, v));
+
+/** Lề quanh một vật có nhãn (px trong khung): nửa nhãn, khoảng hở với mép khung và một phần của chính vật đó. */
+const LE_VAT = 64;
+
+/**
+ * Một chiều của việc cắt ảnh. dai: chiều dài ảnh sau khi phủ (px); khung: chiều dài khung (px); tam: điểm giữ (phần trăm);
+ * diem: các vật có nhãn (phần trăm), vật của từ chính đứng đầu. Trả về object-position (phần trăm) của chiều đó.
+ */
+function catMotChieu(dai: number, khung: number, tam: number, diem: number[], le: number): number {
+    const du = dai - khung;
+    if (du < 0.5 || diem.length === 0) return tam;
+    const px = diem.map((d) => (dai * d) / 100);
+    // Cửa sổ nhìn thấy bắt đầu ở s (px tính từ mép ảnh); điểm giữ muốn s = muon
+    const muon = (du * tam) / 100;
+    const m = Math.min(le, khung * 0.3);
+    let tot: { n: number; lech: number; s: number } | null = null;
+    // Mọi nhóm vật (ảnh có nhiều nhất vài từ): nhóm chứa được trong khung kèm lề, có từ chính, đông nhất; hoà thì gần điểm giữ nhất
+    for (let nhom = 1; nhom < 1 << px.length; nhom += 2) {
+        const trong = px.filter((_, i) => nhom & (1 << i));
+        const thap = kepGiua(Math.max(...trong) + m - khung, 0, du);
+        const cao = kepGiua(Math.min(...trong) - m, 0, du);
+        if (thap > cao + 0.5) continue;
+        const s = kepGiua(muon, thap, cao);
+        const ung = { n: trong.length, lech: Math.abs(s - muon), s };
+        if (tot === null || ung.n > tot.n || (ung.n === tot.n && ung.lech < tot.lech - 0.01)) tot = ung;
+    }
+    // Khung thấp hơn hai lần lề: không nhóm nào vừa, đưa từ chính vào giữa khung
+    const s = tot?.s ?? kepGiua(px[0] - khung / 2, 0, du);
+    return (s / du) * 100;
+}
+
+/**
+ * Chỗ đặt ảnh trong khung (object-position, phần trăm) khi ảnh phủ kín khung và bị cắt bớt một chiều. Điểm giữ (`focus`) của ảnh
+ * chỉ là gợi ý: phần nhìn thấy dời ít nhất khỏi chỗ điểm giữ muốn, sao cho vật của từ chính và nhiều vật khác nhất nằm trọn trong
+ * khung, cách mép khung ít nhất `le` px. Nhờ vậy vật có nhãn không bị mép khung cắt ngang và nhãn không bị đẩy lệch khỏi vật
+ * (người dùng 25/12: ảnh ở Hôm nay bị lệch trên máy tính, nơi khung dẹt chỉ thấy chừng nửa chiều cao ảnh). Ảnh không có từ: theo
+ * điểm giữ.
+ */
+export function chonChoCat(k: KhungAnh, tiLe: number, focus: Diem, tu: (Diem & { main?: boolean })[], le = LE_VAT): Diem {
+    const { w, h } = coPhu(k, tiLe);
+    const chinh = tu.find((x) => x.main) ?? tu[0];
+    // Từ chính đứng đầu (nhóm nào cũng phải có nó); ảnh thường có ba từ, quá tám thì chỉ xét tám từ đầu
+    const ds = chinh ? [chinh, ...tu.filter((x) => x !== chinh)].slice(0, 8) : [];
+    return {
+        x: catMotChieu(w, k.rong, focus.x, ds.map((x) => x.x), le),
+        y: catMotChieu(h, k.cao, focus.y, ds.map((x) => x.y), le),
+    };
+}
+
+/**
+ * Vật (toạ độ px trong khung) nằm sát một mép khung mà ảnh còn tiếp ở ngoài mép đó: mép khung cắt ngang vật, nhãn có đặt cũng phải
+ * đẩy khỏi vật. Mép khung trùng mép ảnh thì không tính (vật vốn nằm sát mép ảnh).
+ */
+export function biMepCat(k: KhungAnh, tiLe: number, viTri: Diem, p: Diem, mep = 32): boolean {
+    const { w, h } = coPhu(k, tiLe);
+    const x0 = ((k.rong - w) * viTri.x) / 100;
+    const y0 = ((k.cao - h) * viTri.y) / 100;
+    return (
+        (x0 < -0.5 && p.x < mep) || (x0 + w > k.rong + 0.5 && p.x > k.rong - mep) || (y0 < -0.5 && p.y < mep) || (y0 + h > k.cao + 0.5 && p.y > k.cao - mep)
+    );
+}
 
 /** Nhãn xa vật của nó hơn chừng này (px) thì người học tưởng là của vật khác: ẩn thay vì đặt xa. */
 const XA_NHAT = 72;

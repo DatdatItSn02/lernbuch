@@ -47,6 +47,13 @@ async function mo(doi: Record<string, Tuyen> = {}, bai = {}) {
     await screen.findByRole('heading', { level: 1, name: 'Im Supermarkt' });
     return goi;
 }
+/** Mở bài và trả lại kết quả render (để gỡ ra, mở bài khác trong cùng một test). */
+async function moLai(bai = {}) {
+    giaNoiDung({ 'GET /api/v1/doc/5': tuyenBai(bai) });
+    const kq = renderApp('/doc/5');
+    await screen.findByRole('heading', { level: 1, name: 'Im Supermarkt' });
+    return kq;
+}
 const KIEM = { 'POST /api/v1/doc/5/kiem-cau': kiemTheo(ketQua) };
 const nopDuoc = (goi: { method: string; url: string; body: unknown }[]) => goi.filter((g) => g.url.endsWith('/tra-loi')).map((g) => g.body);
 const lamHet = async () => {
@@ -55,7 +62,7 @@ const lamHet = async () => {
 };
 
 describe('Bài đọc: một bài', () => {
-    it('đầu bài, các đoạn bấm được chữ để tra, nguồn; truyện không có link bài gốc', async () => {
+    it('đầu bài, các đoạn bấm được chữ để tra; không có dòng Nguồn, chỉ còn lời ghi công giấy phép đòi; truyện không có link bài gốc', async () => {
         await mo();
         expect(screen.getByRole('heading', { level: 1 }).getAttribute('lang')).toBe('de');
         expect(screen.getByText('A1 · Truyện · 68 từ')).toBeTruthy();
@@ -65,8 +72,10 @@ describe('Bài đọc: một bài', () => {
         expect(doan).toHaveLength(2);
         fireEvent.click(within(doan[1]).getByRole('button', { name: 'Brötchen' }));
         expect(await screen.findByRole('region', { name: 'Nghĩa của “Brötchen”' })).toBeTruthy();
-        expect(screen.getByText('Nguồn: Tự soạn · CC BY 4.0')).toBeTruthy();
-        expect(screen.getByText('Bản soạn của nhóm')).toBeTruthy();
+        // Người dùng 25/12: bỏ dòng "Nguồn: tên · giấy phép" ở bài học
+        expect(screen.queryByText(/Nguồn:/)).toBeNull();
+        expect(document.body.textContent).not.toContain('CC BY 4.0');
+        expect(screen.getByRole('contentinfo').textContent).toBe('Bản soạn của nhóm');
         expect(screen.queryByRole('link', { name: /bài gốc/ })).toBeNull();
         expect(screen.getByRole('link', { name: 'Về danh sách bài đọc' }).getAttribute('href')).toBe('/doc');
     });
@@ -77,6 +86,17 @@ describe('Bài đọc: một bài', () => {
         expect(a.getAttribute('href')).toBe('https://example.org/fahrradwege');
         expect(a.getAttribute('target')).toBe('_blank');
         expect(a.getAttribute('rel')).toBe('noopener noreferrer');
+    });
+
+    it('bài tự soạn (nguồn không đòi ghi công) hay bài không có nguồn: không có chân bài nào; truyện có địa chỉ gốc cũng không hiện link', async () => {
+        const tuSoan = { name: 'Lernweb Lesen A1–B2', license: 'tự soạn', attribution: null, url: null };
+        for (const bai of [{ source: tuSoan }, { source: { ...tuSoan, attribution: '  ' } }, { source: null }, { source: tuSoan, source_url: 'https://example.org/x' }]) {
+            const { unmount } = await moLai(bai);
+            expect(screen.queryByRole('contentinfo')).toBeNull();
+            expect(document.body.textContent).not.toMatch(/Nguồn:|Lernweb Lesen|tự soạn/);
+            expect(screen.queryByRole('link', { name: /bài gốc/ })).toBeNull();
+            unmount();
+        }
     });
 
     it('nút đã đọc đổi trạng thái và gọi PUT; lỗi thì trả lại', async () => {

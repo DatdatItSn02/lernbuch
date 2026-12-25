@@ -3,6 +3,7 @@ import { Fragment } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter, MemoryRouter } from 'react-router';
 import { AppRoutes } from '../../resources/js/app/App';
+import { taiNgonNgu } from '../../resources/js/app/i18n';
 import { StoreProvider, initialState } from '../../resources/js/app/state/store';
 import { TaiKhoanProvider } from '../../resources/js/app/state/taiKhoan';
 import { API, BIEN_THE } from './du-lieu';
@@ -20,6 +21,9 @@ window.fetch = (async (u: string, init: RequestInit = {}) => {
 const q = new URLSearchParams(location.search);
 if (q.get('toi')) document.documentElement.dataset.theme = 'dark';
 for (const k of ['v1', 'cho']) localStorage.setItem(`lernbuch.caidat.${k}`, JSON.stringify({ theme: q.get('toi') ? 'dark' : 'light' }));
+// ?tieng=en: giao diện tiếng Anh (mặc định của web thật); ?co=1.3: cỡ chữ lớn (biến --type-scale)
+if (q.get('tieng') === 'en') await taiNgonNgu('en');
+if (q.get('co')) document.documentElement.style.setProperty('--type-scale', String(q.get('co')));
 // ?ai=1: có tài khoản dùng được AI (hiện Viết, Nói)
 const Boc = q.get('ai') ? TaiKhoanProvider : Fragment;
 // ?ls=1: đường dẫn nằm sau dấu #, dùng lịch sử thật của trình duyệt (thử nút lùi, chỗ đang cuộn)
