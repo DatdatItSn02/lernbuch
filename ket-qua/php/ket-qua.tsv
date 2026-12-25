@@ -1106,7 +1106,7 @@ dat	pest	-	tests/Feature/DauBaoMatTest.php	lỗi 404 và 500 cũng có đầu b�
 dat	pest	-	tests/Feature/DauBaoMatTest.php	G5 tuần 3: CSP của web có frame-src đúng youtube-nocookie, không mở thêm script hay connect; /admin không có frame-src
 dat	pest	-	tests/Feature/DeLuyenApiTest.php	đề nháp, đã ẩn, đã xoá, đề không còn phần nào dùng được: không có trong danh sách và 404 ở cả hai route có {id}
 dat	pest	-	tests/Feature/DeLuyenApiTest.php	danh sách: xếp theo cấp (chưa xếp cấp cuối), sort; parts và skills chỉ tính phần còn dùng được
-hong	pest	-	tests/Feature/DeLuyenApiTest.php	chi tiết: đủ khoá, tên phần lấy từ nội dung khi trống, max là tổng điểm, quota
+dat	pest	-	tests/Feature/DeLuyenApiTest.php	chi tiết: đủ khoá, tên phần lấy từ nội dung khi trống, max là tổng điểm, quota
 dat	pest	-	tests/Feature/DeLuyenApiTest.php	attempts, best, doing theo từng người; no theo thứ tự làm, mới nhất trước
 dat	pest	-	tests/Feature/DeLuyenApiTest.php	khách xem thử thấy đề, không có lượt, không có quota
 dat	pest	-	tests/Feature/DeLuyenApiTest.php	đợt 21: đề thi thử có mock, family, series, no, module; đề khác không có khoá mới
