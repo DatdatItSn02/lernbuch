@@ -1556,6 +1556,7 @@ dat	pest	-	tests/Feature/LamDeNopBaiTest.php	thân sai dạng: 422 with data set
 dat	pest	-	tests/Feature/LamDeNopBaiTest.php	lượt của người khác, lượt của đề khác, lượt không có, đề đã ẩn: 404
 dat	pest	-	tests/Feature/LamDeNopBaiTest.php	khách chỉ xem: 403, không dòng nào thêm
 dat	pest	-	tests/Feature/LamDeNopBaiTest.php	khách đủ tính năng làm trọn một đề như tài khoản; lượt nằm ở tài khoản khách dùng chung
+dat	pest	-	tests/Feature/LamDeNopBaiTest.php	fresh: khách dùng chung mở lượt riêng cho từng máy, không đụng lượt của máy khác; tài khoản thường vẫn nhận lượt đang làm
 dat	pest	-	tests/Feature/LamDeNopBaiTest.php	đề có ngưỡng theo nhóm kỹ năng: groups đúng sau lần nộp cuối
 dat	pest	-	tests/Feature/LamDeNopBaiTest.php	giới hạn tần suất: quá 20 lượt nộp một phút thì 429
 dat	pest	-	tests/Feature/LamDeTest.php	bắt đầu: 201 rồi gọi lại 200 cùng lượt; hạn đúng; các phần chưa nộp
@@ -1763,6 +1764,18 @@ dat	pest	-	tests/Feature/NgheHieuTest.php	quản trị: lựa chọn sai trùng 
 dat	pest	-	tests/Feature/NgheKhoaHocApiTest.php	khối khoá học: bài giọng máy có tts và lời thoại; có file thì về dạng file; bài ẩn thì không có clip
 dat	pest	-	tests/Feature/NgheKhoaHocApiTest.php	bộ câu hỏi nghe: set.audio của bài giọng máy có tts và lời thoại; có file thì có url
 dat	pest	-	tests/Feature/NgheKhoaHocApiTest.php	bài giọng máy: kind tts, timed, mốc ảo từng câu; câu có người nói, bản dịch; có ở thư viện; bài cũ không có hai khoá này
+dat	pest	-	tests/Feature/NgheTamTest.php	một đoạn có tiếng: 200, đúng thứ tự và chữ; Azure nhận file một lần; không lượt nói, không nhật ký AI, chỉ ghi số mili giây
+dat	pest	-	tests/Feature/NgheTamTest.php	các đoạn trong một ngày cộng vào một dòng; sang ngày mới (UTC) là dòng mới; đề khác, người khác có dòng riêng
+dat	pest	-	tests/Feature/NgheTamTest.php	không trừ lượt bài nói: sau nhiều đoạn, lượt chấm vẫn là lượt 1 và chỉ lượt chấm được đếm
+dat	pest	-	tests/Feature/NgheTamTest.php	im lặng: chữ rỗng, không gọi Azure, không ghi gì; Azure không nghe ra: chữ rỗng, vẫn tính giây
+dat	pest	-	tests/Feature/NgheTamTest.php	Azure lỗi: 503; đã gửi thì vẫn tính giây, chưa gửi thì không
+dat	pest	-	tests/Feature/NgheTamTest.php	chữ Azure trả về được cắt gọn và giới hạn độ dài
+dat	pest	-	tests/Feature/NgheTamTest.php	thân sai: thiếu audio, thiếu hoặc sai seq 422; file hỏng, quá dài, quá ngắn 422 đúng mã; không gọi Azure, không ghi gì
+dat	pest	-	tests/Feature/NgheTamTest.php	chạm trần tháng của chữ tạm: 429, không gọi Azure; lượt chấm vẫn chạy
+dat	pest	-	tests/Feature/NgheTamTest.php	bị từ chối như lượt chấm: chế độ trình duyệt 409, tắt 503, hết lượt nói 429, hết lượt AI 429; không gọi Azure
+dat	pest	-	tests/Feature/NgheTamTest.php	AI chưa sẵn sàng (chưa đồng ý, chưa mở cho người này): 403 đúng mã; khách chỉ xem: 403
+dat	pest	-	tests/Feature/NgheTamTest.php	đề nháp, đã ẩn, đã xoá: 404, không gọi Azure; đề nói dài cũng nhận
+dat	pest	-	tests/Feature/NgheTamTest.php	giới hạn tần suất: quá 60 đoạn một phút thì 429
 dat	pest	-	tests/Feature/NgheThuVienTest.php	thư viện: chỉ bài đã xuất bản, xếp theo cấp (chưa xếp cấp cuối) rồi thứ tự; nháp, ẩn, xoá không có
 dat	pest	-	tests/Feature/NgheThuVienTest.php	chi tiết bài file có audio_url, bài YouTube có video_id; câu có mốc
 dat	pest	-	tests/Feature/NgheThuVienTest.php	kết quả: ghi mới, ghi lại tăng attempts và đổi passed; passed và failed đúng theo từng người
