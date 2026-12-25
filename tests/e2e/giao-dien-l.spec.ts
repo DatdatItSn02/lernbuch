@@ -481,7 +481,7 @@ function cayChuDeGia() {
     };
 }
 
-test('Chủ đề (đợt 27g): vuốt dải bìa (điện thoại) hay chọn ở danh sách (máy tính) để đổi chương; đổi trình độ trong phiếu; 320px', async ({ page }, info) => {
+test('Chủ đề (đợt 27g): vuốt dải bìa (điện thoại) hay chọn ở kệ ảnh (máy tính) để đổi chương; đổi trình độ trong phiếu; 320px', async ({ page }, info) => {
     await page.route(CAY_CHU_DE, (r) => r.fulfill({ json: { data: cayChuDeGia() } }));
     await page.goto('/app/chu-de');
     const ten = page.locator('main').getByRole('heading', { level: 2 });
@@ -510,9 +510,20 @@ test('Chủ đề (đợt 27g): vuốt dải bìa (điện thoại) hay chọn �
         await phieu.getByRole('button', { name: /^Extra vocabulary A1/ }).click();
         await expect(phieu).toHaveCount(0);
     } else {
+        // Máy tính (làm lại 26/12): chương đang xem nằm ở khung rộng phía trên, mọi chương là kệ ảnh phía dưới; không còn cột danh sách
+        // có thanh cuộn riêng
         const ds = page.getByRole('complementary', { name: 'Tất cả chương' });
         await expect(ds.getByRole('button')).toHaveCount(6);
+        expect(await ds.evaluate((e) => getComputedStyle(e).overflowY), 'kệ chương không được là vùng cuộn riêng').toBe('visible');
+        await kiemMan(page, 'chu-de-may-tinh');
+        await chupDu(page, info, 'l-chu-de-may-tinh');
+        await page.getByRole('button', { name: 'Chương sau' }).click();
+        await expect(ten).toHaveText('Einkaufen');
+        await expect(page).toHaveURL(/nhom=lw-a1&muc=lw-k04-x$/);
         await ds.getByRole('button', { name: /^Extra vocabulary A1/ }).click();
+        // Kệ nằm dưới khung xem: bấm một ô thì khung xem về tầm nhìn, tiêu điểm vào tên chương
+        await expect(ten).toBeFocused();
+        await expect(ten).toBeInViewport();
     }
     await expect(ten).toHaveText('Extra vocabulary A1');
     await expect(page).toHaveURL(/muc=lw-x-a1$/);

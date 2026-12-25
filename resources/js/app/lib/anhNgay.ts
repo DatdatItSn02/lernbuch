@@ -47,8 +47,18 @@ export function diemTrongKhung(k: KhungAnh, tiLe: number, focus: Diem, diem: Die
 
 const kepGiua = (v: number, nho: number, lon: number) => Math.min(lon, Math.max(nho, v));
 
-/** Lề quanh một vật có nhãn (px trong khung): nửa nhãn, khoảng hở với mép khung và một phần của chính vật đó. */
-const LE_VAT = 64;
+/**
+ * Lề quanh một vật có nhãn (px trong khung): nửa nhãn (22), khoảng hở với mép khung (10) và một phần của chính vật đó. Soát trên
+ * 99 ảnh thật ở khung 980 × 304 (26/12): lề 48 giữ được 181 trên 262 nhãn, lề 64 chỉ 166, mà vật sát mép vẫn không bị che nhãn.
+ */
+const LE_VAT = 48;
+
+/**
+ * Vật có nhãn mà khung không chứa nổi: tâm của nó được đẩy ra ngoài khung, cách mép tới chừng này của chiều dài ảnh (theo chiều bị
+ * cắt). Khoảng cố định 72px đủ ở khung 980px, nhưng ở 1280px ảnh hiện to hơn nên lưng ghế của ảnh sương sớm vẫn ló ở mép dưới
+ * (26/12). Soát trên 99 ảnh thật: vật bị loại mà tâm còn gần mép hơn mức này giảm từ 29 xuống 9 ở khung 1280, số nhãn hiện không đổi.
+ */
+const XA_MEP = 0.11;
 
 /**
  * Một chiều của việc cắt ảnh. dai: chiều dài ảnh sau khi phủ (px); khung: chiều dài khung (px); tam: điểm giữ (phần trăm);
@@ -61,28 +71,43 @@ function catMotChieu(dai: number, khung: number, tam: number, diem: number[], le
     // Cửa sổ nhìn thấy bắt đầu ở s (px tính từ mép ảnh); điểm giữ muốn s = muon
     const muon = (du * tam) / 100;
     const m = Math.min(le, khung * 0.3);
-    let tot: { n: number; lech: number; s: number } | null = null;
+    // Vật của từ chính là nhân vật của ảnh, thường to: lề gấp rưỡi, để mép khung không cắt mất nửa nó chỉ vì muốn chứa thêm một vật phụ
+    const lePx = px.map((_, i) => (i === 0 ? Math.min(1.5 * le, khung * 0.3) : m));
+    let tot: { n: number; lech: number; nhom: number; thap: number; cao: number } | null = null;
     // Mọi nhóm vật (ảnh có nhiều nhất vài từ): nhóm chứa được trong khung kèm lề, có từ chính, đông nhất; hoà thì gần điểm giữ nhất
     for (let nhom = 1; nhom < 1 << px.length; nhom += 2) {
-        const trong = px.filter((_, i) => nhom & (1 << i));
-        const thap = kepGiua(Math.max(...trong) + m - khung, 0, du);
-        const cao = kepGiua(Math.min(...trong) - m, 0, du);
+        const trong = px.map((v, i) => ({ v, le: lePx[i] })).filter((_, i) => nhom & (1 << i));
+        const thap = kepGiua(Math.max(...trong.map((x) => x.v + x.le)) - khung, 0, du);
+        const cao = kepGiua(Math.min(...trong.map((x) => x.v - x.le)), 0, du);
         if (thap > cao + 0.5) continue;
-        const s = kepGiua(muon, thap, cao);
-        const ung = { n: trong.length, lech: Math.abs(s - muon), s };
+        const ung = { n: trong.length, lech: Math.abs(kepGiua(muon, thap, cao) - muon), nhom, thap, cao };
         if (tot === null || ung.n > tot.n || (ung.n === tot.n && ung.lech < tot.lech - 0.01)) tot = ung;
     }
     // Khung thấp hơn hai lần lề: không nhóm nào vừa, đưa từ chính vào giữa khung
-    const s = tot?.s ?? kepGiua(px[0] - khung / 2, 0, du);
+    if (tot === null) return (kepGiua(px[0] - khung / 2, 0, du) / du) * 100;
+    // Vật không chứa nổi: nếu được thì đẩy hẳn ra ngoài khung, để mép khung không cắt ngang nó. Chỉ biết tâm của vật, nên đẩy tâm ra
+    // xa mép hết mức còn dời được: tới XA_MEP của chiều dài ảnh (nửa bề cao của một vật cỡ vừa như ghế, tách, giỏ; ảnh hiện càng to
+    // thì vật càng to) nhưng không quá một phần tư khung (màn rất rộng: vật nào cũng to, dời thêm chỉ làm lệch bố cục), ít nhất một
+    // lề rưỡi; không được một lề rưỡi thì để yên
+    const nhom = tot.nhom;
+    const xaNhat = Math.max(1.5 * m, Math.min(XA_MEP * dai, khung / 4));
+    let khoang: [number, number][] = [[tot.thap, tot.cao]];
+    for (const v of px.filter((_, i) => !(nhom & (1 << i)))) {
+        const duoc = Math.max(...khoang.map(([a, b]) => Math.max(v - khung - a, b - v)));
+        if (duoc < 1.5 * m) continue;
+        const xa = Math.min(xaNhat, duoc);
+        khoang = khoang.flatMap(([a, b]): [number, number][] => [[a, Math.min(b, v - khung - xa)], [Math.max(a, v + xa), b]]).filter(([a, b]) => a <= b + 1e-6);
+    }
+    const s = khoang.map(([a, b]) => kepGiua(muon, a, b)).sort((a, b) => Math.abs(a - muon) - Math.abs(b - muon))[0];
     return (s / du) * 100;
 }
 
 /**
  * Chỗ đặt ảnh trong khung (object-position, phần trăm) khi ảnh phủ kín khung và bị cắt bớt một chiều. Điểm giữ (`focus`) của ảnh
  * chỉ là gợi ý: phần nhìn thấy dời ít nhất khỏi chỗ điểm giữ muốn, sao cho vật của từ chính và nhiều vật khác nhất nằm trọn trong
- * khung, cách mép khung ít nhất `le` px. Nhờ vậy vật có nhãn không bị mép khung cắt ngang và nhãn không bị đẩy lệch khỏi vật
- * (người dùng 25/12: ảnh ở Hôm nay bị lệch trên máy tính, nơi khung dẹt chỉ thấy chừng nửa chiều cao ảnh). Ảnh không có từ: theo
- * điểm giữ.
+ * khung, cách mép khung ít nhất `le` px (vật của từ chính: gấp rưỡi); vật nào không chứa nổi thì, nếu được, nằm hẳn ngoài khung.
+ * Nhờ vậy vật có nhãn không bị mép khung cắt ngang và nhãn không bị đẩy lệch khỏi vật (người dùng 25/12: ảnh ở Hôm nay bị lệch
+ * trên máy tính, nơi khung dẹt chỉ thấy chừng nửa chiều cao ảnh). Ảnh không có từ: theo điểm giữ.
  */
 export function chonChoCat(k: KhungAnh, tiLe: number, focus: Diem, tu: (Diem & { main?: boolean })[], le = LE_VAT): Diem {
     const { w, h } = coPhu(k, tiLe);

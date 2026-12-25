@@ -17,23 +17,23 @@
                 "front": "der Nebel",
                 "vi": "sương mù",
                 "en": "fog",
-                "x": 50,
-                "y": 22,
+                "x": 22,
+                "y": 47,
                 "main": true
             },
             {
                 "front": "der Baum",
                 "vi": "cái cây",
                 "en": "tree",
-                "x": 68,
-                "y": 45
+                "x": 73,
+                "y": 38
             },
             {
                 "front": "die Bank",
                 "vi": "ghế dài",
                 "en": "bench",
-                "x": 38,
-                "y": 72
+                "x": 70,
+                "y": 80
             }
         ]
     },
@@ -129,8 +129,8 @@
                 "front": "die Blume",
                 "vi": "bông hoa",
                 "en": "flower",
-                "x": 35,
-                "y": 22
+                "x": 33,
+                "y": 33
             },
             {
                 "front": "das Messer",
@@ -158,8 +158,8 @@
                 "front": "die Tasse",
                 "vi": "cái tách",
                 "en": "cup",
-                "x": 76,
-                "y": 32,
+                "x": 70,
+                "y": 60,
                 "main": true
             },
             {
@@ -195,23 +195,23 @@
                 "front": "das Croissant",
                 "vi": "bánh sừng bò",
                 "en": "croissant",
-                "x": 45,
-                "y": 75,
+                "x": 37,
+                "y": 70,
                 "main": true
             },
             {
                 "front": "der Milchkaffee",
                 "vi": "cà phê sữa",
                 "en": "milky coffee",
-                "x": 83,
+                "x": 60,
                 "y": 30
             },
             {
                 "front": "die Kaffeebohne",
                 "vi": "hạt cà phê",
                 "en": "coffee bean",
-                "x": 92,
-                "y": 75
+                "x": 63,
+                "y": 81
             }
         ]
     },
@@ -552,15 +552,15 @@
                 "front": "der Kürbis",
                 "vi": "quả bí ngô",
                 "en": "pumpkin",
-                "x": 82,
-                "y": 10
+                "x": 76,
+                "y": 16
             },
             {
                 "front": "die Tomate",
                 "vi": "quả cà chua",
                 "en": "tomato",
-                "x": 25,
-                "y": 52
+                "x": 12,
+                "y": 50
             }
         ]
     },
@@ -626,8 +626,8 @@
                 "front": "die Fahne",
                 "vi": "lá cờ",
                 "en": "flag",
-                "x": 47,
-                "y": 22
+                "x": 38,
+                "y": 24
             }
         ]
     },
@@ -843,15 +843,15 @@
                 "front": "die Ampel",
                 "vi": "đèn giao thông",
                 "en": "traffic light",
-                "x": 60,
-                "y": 42
+                "x": 77,
+                "y": 27
             },
             {
                 "front": "der Baum",
                 "vi": "cái cây",
                 "en": "tree",
-                "x": 85,
-                "y": 25
+                "x": 90,
+                "y": 12
             }
         ]
     },
@@ -1072,8 +1072,8 @@
                 "front": "das Feld",
                 "vi": "cánh đồng",
                 "en": "field",
-                "x": 25,
-                "y": 65
+                "x": 20,
+                "y": 75
             }
         ]
     },
@@ -1094,8 +1094,8 @@
                 "front": "das Boot",
                 "vi": "con thuyền",
                 "en": "boat",
-                "x": 68,
-                "y": 50,
+                "x": 69,
+                "y": 60,
                 "main": true
             },
             {
@@ -1131,8 +1131,8 @@
                 "front": "der Wal",
                 "vi": "cá voi",
                 "en": "whale",
-                "x": 62,
-                "y": 45,
+                "x": 50,
+                "y": 55,
                 "main": true
             },
             {
@@ -1206,8 +1206,8 @@
                 "front": "der Berg",
                 "vi": "ngọn núi",
                 "en": "mountain",
-                "x": 85,
-                "y": 50
+                "x": 88,
+                "y": 59
             },
             {
                 "front": "das Wasser",
@@ -1250,8 +1250,8 @@
                 "front": "die Laterne",
                 "vi": "đèn đường",
                 "en": "street lamp",
-                "x": 82,
-                "y": 70
+                "x": 68,
+                "y": 69
             }
         ]
     },
@@ -1272,16 +1272,16 @@
                 "front": "der Platz",
                 "vi": "quảng trường",
                 "en": "square",
-                "x": 30,
-                "y": 80,
+                "x": 20,
+                "y": 66,
                 "main": true
             },
             {
                 "front": "die Gitarre",
                 "vi": "đàn ghi ta",
                 "en": "guitar",
-                "x": 82,
-                "y": 65
+                "x": 48,
+                "y": 54
             },
             {
                 "front": "das Rathaus",
@@ -1317,8 +1317,8 @@
                 "front": "die Uhr",
                 "vi": "đồng hồ",
                 "en": "clock",
-                "x": 79,
-                "y": 15
+                "x": 80,
+                "y": 37
             },
             {
                 "front": "die Säule",
@@ -1531,8 +1531,8 @@
                 "front": "das Schaf",
                 "vi": "con cừu",
                 "en": "sheep",
-                "x": 46,
-                "y": 68,
+                "x": 45,
+                "y": 55,
                 "main": true
             },
             {
@@ -1688,15 +1688,15 @@
         "source_note": "Wikimedia Commons, File:Hungry stray cat (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Hungry_stray_cat_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            55
+            90
         ],
         "words": [
             {
                 "front": "die Katze",
                 "vi": "con mèo",
                 "en": "cat",
-                "x": 32,
-                "y": 65,
+                "x": 33,
+                "y": 76,
                 "main": true
             },
             {
@@ -1925,8 +1925,8 @@
                 "front": "das Schiff",
                 "vi": "con tàu",
                 "en": "ship",
-                "x": 50,
-                "y": 30
+                "x": 46,
+                "y": 42
             },
             {
                 "front": "das Wasser",
@@ -2133,8 +2133,8 @@
                 "front": "die Knospe",
                 "vi": "nụ hoa",
                 "en": "bud",
-                "x": 80,
-                "y": 70
+                "x": 69,
+                "y": 72
             }
         ]
     },
@@ -2245,8 +2245,8 @@
                 "front": "der Fuchs",
                 "vi": "con cáo",
                 "en": "fox",
-                "x": 66,
-                "y": 55,
+                "x": 68,
+                "y": 66,
                 "main": true
             },
             {
@@ -2431,8 +2431,8 @@
                 "front": "der Schnürsenkel",
                 "vi": "dây giày",
                 "en": "shoelace",
-                "x": 40,
-                "y": 18
+                "x": 28,
+                "y": 30
             }
         ]
     },
@@ -2461,15 +2461,15 @@
                 "front": "die Wand",
                 "vi": "bức tường",
                 "en": "wall",
-                "x": 25,
-                "y": 70
+                "x": 32,
+                "y": 18
             },
             {
                 "front": "der Rahmen",
                 "vi": "khung ảnh",
                 "en": "frame",
-                "x": 82,
-                "y": 55
+                "x": 86,
+                "y": 49
             }
         ]
     },
@@ -2527,8 +2527,8 @@
                 "front": "der Vorhang",
                 "vi": "rèm cửa",
                 "en": "curtain",
-                "x": 63,
-                "y": 22,
+                "x": 73,
+                "y": 30,
                 "main": true
             },
             {
@@ -2579,8 +2579,8 @@
                 "front": "der Teppich",
                 "vi": "tấm thảm",
                 "en": "rug",
-                "x": 55,
-                "y": 88
+                "x": 30,
+                "y": 70
             }
         ]
     },
@@ -2617,7 +2617,7 @@
                 "vi": "cái đèn",
                 "en": "lamp",
                 "x": 45,
-                "y": 25
+                "y": 19
             }
         ]
     },
@@ -2735,7 +2735,7 @@
                 "front": "der Kaktus",
                 "vi": "cây xương rồng",
                 "en": "cactus",
-                "x": 65,
+                "x": 45,
                 "y": 45,
                 "main": true
             },
@@ -2899,16 +2899,16 @@
                 "front": "der Rucksack",
                 "vi": "ba lô",
                 "en": "backpack",
-                "x": 30,
-                "y": 30,
+                "x": 25,
+                "y": 43,
                 "main": true
             },
             {
                 "front": "der Wanderer",
                 "vi": "người đi bộ đường dài",
                 "en": "hiker",
-                "x": 18,
-                "y": 75
+                "x": 30,
+                "y": 65
             }
         ]
     },
@@ -2929,16 +2929,16 @@
                 "front": "der See",
                 "vi": "cái hồ",
                 "en": "lake",
-                "x": 40,
-                "y": 25,
+                "x": 60,
+                "y": 27,
                 "main": true
             },
             {
                 "front": "die Insel",
                 "vi": "hòn đảo",
                 "en": "island",
-                "x": 55,
-                "y": 30
+                "x": 37,
+                "y": 28
             },
             {
                 "front": "der Wald",
@@ -3035,7 +3035,7 @@
                 "vi": "chỗ đốt lửa",
                 "en": "fire pit",
                 "x": 50,
-                "y": 75
+                "y": 68
             }
         ]
     },
@@ -3093,8 +3093,8 @@
                 "front": "die Kaffeemaschine",
                 "vi": "máy pha cà phê",
                 "en": "coffee machine",
-                "x": 40,
-                "y": 18,
+                "x": 48,
+                "y": 30,
                 "main": true
             },
             {
@@ -3102,7 +3102,7 @@
                 "vi": "cái tách",
                 "en": "cup",
                 "x": 66,
-                "y": 60
+                "y": 56
             }
         ]
     },
@@ -3153,8 +3153,8 @@
                 "front": "die Hand",
                 "vi": "bàn tay",
                 "en": "hand",
-                "x": 45,
-                "y": 20,
+                "x": 32,
+                "y": 28,
                 "main": true
             },
             {
@@ -3205,8 +3205,8 @@
                 "front": "der Flügel",
                 "vi": "cánh máy bay",
                 "en": "wing",
-                "x": 20,
-                "y": 20
+                "x": 15,
+                "y": 33
             }
         ]
     },
@@ -3227,8 +3227,8 @@
                 "front": "der Vogel",
                 "vi": "con chim",
                 "en": "bird",
-                "x": 60,
-                "y": 40,
+                "x": 52,
+                "y": 50,
                 "main": true
             },
             {
@@ -3257,8 +3257,8 @@
                 "front": "der Apfel",
                 "vi": "quả táo",
                 "en": "apple",
-                "x": 45,
-                "y": 30,
+                "x": 33,
+                "y": 38,
                 "main": true
             },
             {
@@ -3272,8 +3272,8 @@
                 "front": "der Tisch",
                 "vi": "cái bàn",
                 "en": "table",
-                "x": 75,
-                "y": 75
+                "x": 62,
+                "y": 80
             }
         ]
     },
@@ -3369,8 +3369,8 @@
                 "front": "das Blatt",
                 "vi": "chiếc lá",
                 "en": "leaf",
-                "x": 85,
-                "y": 20
+                "x": 15,
+                "y": 75
             }
         ]
     },
@@ -3407,7 +3407,7 @@
                 "vi": "chim mòng biển",
                 "en": "seagull",
                 "x": 20,
-                "y": 55
+                "y": 67
             }
         ]
     },
@@ -3444,7 +3444,7 @@
                 "vi": "khu rừng",
                 "en": "forest",
                 "x": 50,
-                "y": 15
+                "y": 26
             }
         ]
     }

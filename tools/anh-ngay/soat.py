@@ -13,6 +13,7 @@ import json
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -32,12 +33,21 @@ def url_nho(url: str) -> str:
     return url
 
 
+LOI: dict[str, str] = {}
+
+
 def tai(url: str) -> Image.Image | None:
     for lan in range(5):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60) as r:
                 return Image.open(io.BytesIO(r.read())).convert("RGB")
-        except Exception:  # noqa: BLE001 - 429 khi tải dồn: chờ rồi thử lại
+        except urllib.error.HTTPError as e:
+            LOI[url] = f"HTTP {e.code}"
+            if e.code in (400, 403, 404, 410):  # không có bản cỡ này hay ảnh đã bị gỡ: thử lại cũng vậy
+                return None
+            time.sleep(3 * (lan + 1))  # 429 khi tải dồn: chờ rồi thử lại
+        except Exception as e:  # noqa: BLE001 - mạng chập chờn: thử lại
+            LOI[url] = type(e).__name__
             time.sleep(3 * (lan + 1))
     return None
 
@@ -109,8 +119,9 @@ def main(ra: Path, file_json: Path) -> None:
             y += ch + HO
         to.save(ra / f"to-{t // moi_to + 1:02d}.jpg", quality=84)
     (ra / "kich-co.json").write_text(json.dumps(kich_co, ensure_ascii=False, indent=1), encoding="utf-8")
-    if thieu:
-        print(f"✘ không tải được {len(thieu)} ảnh: {', '.join(thieu)}")
+    for a in ds:
+        if a["code"] in thieu:
+            print(f"✘ không tải được {a['code']}: {LOI.get(url_nho(a['url']), '?')} (bản 960px), {LOI.get(a['url'], '?')} (bản gốc)")
     print(f"KẾT QUẢ: {len(o_ds)}/{len(ds)} ảnh, {(len(o_ds) + moi_to - 1) // moi_to} tờ")
     if thieu:
         sys.exit(1)

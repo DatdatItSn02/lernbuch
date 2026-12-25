@@ -22,7 +22,8 @@ describe('diemTrongKhung', () => {
 
 describe('chonChoCat: cắt ảnh theo các vật có nhãn (người dùng 25/12: ảnh ở Hôm nay bị lệch trên máy tính)', () => {
     const tu = (x: number, y: number, main = false) => ({ x, y, main });
-    // Ảnh 3:2 phủ khung dẹt 980 × 304 (bề ngang máy tính): ảnh cao 653, khung chỉ thấy 304
+    // Ảnh 3:2 phủ khung dẹt 980 × 304 (bề ngang máy tính): ảnh cao 653, khung chỉ thấy 304.
+    // Lề: vật thường 48px, vật của từ chính 72px; vật bị đẩy ra ngoài cách mép 72px ở khung này (11% của 653 chưa tới 72)
     const k = { rong: 980, cao: 304 };
     const y = (vt: { x: number; y: number }, d: { x: number; y: number }) => Math.round(diemTrongKhung(k, 1.5, vt, d).y);
 
@@ -31,30 +32,76 @@ describe('chonChoCat: cắt ảnh theo các vật có nhãn (người dùng 25/1
         expect(chonChoCat(k, 1.5, { x: 50, y: 50 }, ds)).toEqual({ x: 50, y: 50 });
     });
 
-    it('điểm giữ làm mép khung cắt ngang vật: dời ít nhất cho từ chính và nhiều vật nhất nằm trọn trong khung, vật ở xa thì bỏ', () => {
+    it('điểm giữ làm mép khung cắt ngang vật: dời ít nhất cho từ chính và nhiều vật nhất nằm trọn trong khung, vật không chứa nổi nằm hẳn ngoài khung', () => {
         // Sương 22 (từ chính), cây 45, ghế 72: khung thấy 46% chiều cao ảnh, không chứa nổi cả ba
         const ds = [tu(50, 22, true), tu(68, 45), tu(38, 72)];
         const vt = chonChoCat(k, 1.5, { x: 50, y: 55 }, ds);
         expect(vt.x).toBe(50);
-        // Từ chính cách mép trên đúng lề 64px, cây ở trong khung, ghế rơi hẳn ra ngoài (không còn bị mép dưới cắt ngang)
-        expect(y(vt, ds[0])).toBe(64);
-        expect(y(vt, ds[1])).toBeGreaterThan(64);
-        expect(y(vt, ds[1])).toBeLessThan(304 - 64);
-        expect(y(vt, ds[2])).toBeGreaterThan(304 + 32);
+        // Từ chính cách mép trên đúng lề 72px, cây ở trong khung, ghế nằm hẳn dưới khung (không còn bị mép dưới cắt ngang)
+        expect(y(vt, ds[0])).toBe(72);
+        expect(y(vt, ds[1])).toBeGreaterThan(48);
+        expect(y(vt, ds[1])).toBeLessThan(304 - 48);
+        expect(y(vt, ds[2])).toBeGreaterThan(304 + 72);
         // Điểm giữ cũ: ghế nằm sát mép dưới, bị cắt ngang
         expect(y({ x: 50, y: 55 }, ds[2])).toBeGreaterThan(304 - 32);
         expect(y({ x: 50, y: 55 }, ds[2])).toBeLessThan(304);
     });
 
-    it('nhiều cách cùng chứa chừng ấy vật: chọn cách gần điểm giữ nhất', () => {
+    it('vật không chứa nổi: đẩy hẳn ra ngoài khung khi còn chỗ; không còn chỗ thì thôi, nhóm vật đã chọn vẫn giữ đủ lề', () => {
+        // Từ chính 50, vật kia 80: cách nhau 196px, khung 304 trừ hai lề (72 và 48) chỉ còn 184 nên không chứa nổi cả hai. Từ chính
+        // còn dời được nên vật kia bị đẩy ra ngoài, cách mép dưới đúng 72px
+        const ds = [tu(50, 50, true), tu(50, 80)];
+        const vt = chonChoCat(k, 1.5, { x: 50, y: 50 }, ds);
+        expect([y(vt, ds[0]), y(vt, ds[1])]).toEqual([180, 304 + 72]);
+        // Vật kia ở 68: cách từ chính 118px, chứa được cả hai, không đẩy ai; vật kia cách mép dưới đúng lề 48px
+        const gan = [tu(50, 50, true), tu(50, 68)];
+        const vt2 = chonChoCat(k, 1.5, { x: 50, y: 50 }, gan);
+        expect(y(vt2, gan[0])).toBeGreaterThanOrEqual(72);
+        expect(y(vt2, gan[1])).toBe(304 - 48);
+        // Hai vật kẹp hai bên từ chính, mỗi bên cách 150px: khung chứa được từ chính với một trong hai, vật còn lại bị đẩy ra ngoài
+        const kep = [tu(50, 50, true), tu(50, 27), tu(50, 73)];
+        const vt3 = chonChoCat(k, 1.5, { x: 50, y: 50 }, kep);
+        expect(kep.map((d) => y(vt3, d))).toEqual([226, 75, 304 + 72]);
+    });
+
+    it('nhiều cách cùng chứa chừng ấy vật: chọn cách gần điểm giữ nhất; vật kia không đẩy xa thêm được thì chỉ nằm ngoài khung', () => {
         const ds = [tu(50, 50, true), tu(20, 30), tu(80, 70)];
         // Khung chỉ chứa được từ chính kèm một trong hai vật còn lại; phần nhìn thấy dời vừa đủ từ chỗ điểm giữ muốn
         const tren = chonChoCat(k, 1.5, { x: 50, y: 20 }, ds);
-        expect([y(tren, ds[0]), y(tren, ds[1])]).toEqual([304 - 64, 109]);
+        expect([y(tren, ds[0]), y(tren, ds[1])]).toEqual([304 - 72, 101]);
         expect(y(tren, ds[2])).toBeGreaterThan(304);
         const duoi = chonChoCat(k, 1.5, { x: 50, y: 80 }, ds);
-        expect([y(duoi, ds[0]), y(duoi, ds[2])]).toEqual([64, 195]);
+        expect([y(duoi, ds[0]), y(duoi, ds[2])]).toEqual([72, 203]);
         expect(y(duoi, ds[1])).toBeLessThan(0);
+    });
+
+    it('ảnh hiện to hơn (khung 1280 × 397): vật bị loại được đẩy xa hơn, tới 11% chiều cao ảnh, để phần trên của nó không ló ở mép khung', () => {
+        // Ảnh sương sớm của người dùng: ảnh cao 853, 11% là 94px. Với 72px lưng ghế vẫn ló chừng 8px ở mép dưới
+        const k2 = { rong: 1280, cao: 397 };
+        const y2 = (vt: { x: number; y: number }, d: { x: number; y: number }) => Math.round(diemTrongKhung(k2, 1.5, vt, d).y);
+        const ds = [tu(22, 47, true), tu(73, 38), tu(70, 80)];
+        const vt = chonChoCat(k2, 1.5, { x: 50, y: 55 }, ds);
+        expect(ds.map((d) => y2(vt, d))).toEqual([209, 132, 397 + 94]);
+        // Không đủ chỗ cho 11% (từ chính sát mép trên của ảnh): đẩy xa hết mức còn dời được, ở đây 81px
+        const chat = [tu(50, 20, true), tu(50, 56)];
+        const vt2 = chonChoCat(k2, 1.5, { x: 50, y: 50 }, chat);
+        expect(vt2.y).toBe(0);
+        expect(chat.map((d) => y2(vt2, d))).toEqual([171, 397 + 81]);
+        // Dời hết mức vẫn chưa được một lề rưỡi (72px): để yên, vật kia ở lại trong khung
+        const sat = [tu(50, 20, true), tu(50, 54)];
+        const vt3 = chonChoCat(k2, 1.5, { x: 50, y: 50 }, sat);
+        expect(sat.map((d) => y2(vt3, d))).toEqual([72, 362]);
+    });
+
+    it('màn rất rộng (khung 1920 × 420, ảnh cao 1280): khoảng đẩy không quá một phần tư khung, để bố cục không lệch xa điểm giữ', () => {
+        const k3 = { rong: 1920, cao: 420 };
+        const y3 = (vt: { x: number; y: number }, d: { x: number; y: number }) => Math.round(diemTrongKhung(k3, 1.5, vt, d).y);
+        const ds = [tu(50, 40, true), tu(50, 75)];
+        // 11% của 1280 là 141px, một phần tư khung là 105px: vật kia cách mép dưới 105px
+        const vt = chonChoCat(k3, 1.5, { x: 50, y: 60 }, ds);
+        expect(ds.map((d) => y3(vt, d))).toEqual([77, 420 + 105]);
+        // Điểm giữ vốn đã để vật kia xa hơn thế: không dời
+        expect(chonChoCat(k3, 1.5, { x: 50, y: 45 }, ds)).toEqual({ x: 50, y: 45 });
     });
 
     it('vật sát mép ảnh: không đòi lề vượt ra ngoài ảnh; không có từ: theo điểm giữ; khung cùng tỉ lệ ảnh: không đổi', () => {
@@ -64,7 +111,8 @@ describe('chonChoCat: cắt ảnh theo các vật có nhãn (người dùng 25/1
         expect(chonChoCat({ rong: 600, cao: 400 }, 1.5, { x: 40, y: 30 }, [tu(90, 90, true)])).toEqual({ x: 40, y: 30 });
     });
 
-    it('khung đứng cắt hai bên: dời theo chiều ngang; khung thấp hơn hai lần lề: từ chính vào giữa', () => {
+    it('khung đứng cắt hai bên: dời theo chiều ngang; khung thấp: lề không quá 30% khung', () => {
+        // Khung rộng 200: lề của từ chính là 60px (30%), không phải 72
         const dung = { rong: 200, cao: 400 };
         const vt = chonChoCat(dung, 1.5, { x: 50, y: 50 }, [tu(15, 50, true)]);
         expect(Math.round(diemTrongKhung(dung, 1.5, vt, { x: 15, y: 50 }).x)).toBe(60);
@@ -72,10 +120,11 @@ describe('chonChoCat: cắt ảnh theo các vật có nhãn (người dùng 25/1
         expect(Math.round(diemTrongKhung(thap, 1.5, chonChoCat(thap, 1.5, { x: 50, y: 50 }, [tu(50, 30, true), tu(50, 34)]), { x: 50, y: 30 }).y)).toBe(24);
     });
 
-    it('không có từ nào đánh dấu chính: từ đầu tiên là chính', () => {
+    it('không có từ nào đánh dấu chính: từ đầu tiên là chính; lề truyền vào thay lề mặc định', () => {
         const ds = [tu(50, 80), tu(50, 10)];
-        const vt = chonChoCat(k, 1.5, { x: 50, y: 50 }, ds);
-        expect(y(vt, ds[0])).toBe(304 - 64);
+        expect(y(chonChoCat(k, 1.5, { x: 50, y: 50 }, ds), ds[0])).toBe(304 - 72);
+        // Lề 60: từ chính cần 90px
+        expect(y(chonChoCat(k, 1.5, { x: 50, y: 50 }, ds, 60), ds[0])).toBe(304 - 90);
     });
 });
 

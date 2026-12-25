@@ -149,26 +149,27 @@ describe('Ảnh phủ ngang: đặt nhãn theo khung đã đo', () => {
         expect(anh().style.visibility).toBe('hidden');
         act(() => goi());
         const o = () => [...document.querySelectorAll<HTMLElement>('[data-nhan-tu]')].map((x) => [x.style.left, x.style.top, x.style.visibility]);
-        // Ảnh 1920 × 1280 phủ khung 1200 × 400: cao 800, khung thấy 400. das Brötchen 30/40 (từ chính), das Brot 60/50, der Ofen 80/20.
-        // Điểm giữ 50/50 muốn cắt 200 ở trên (der Ofen mất); cả ba vật vừa khung kèm lề 64px khi chỉ cắt 96 ở trên (người dùng 25/12)
+        // Ảnh 1920 × 1280 phủ khung 1200 × 400: cao 800, khung thấy 400. das Brötchen 30/40, das Brot 60/50 (từ chính), der Ofen 80/20.
+        // Điểm giữ 50/50 muốn cắt 200 ở trên (der Ofen mất); cả ba vật vừa khung kèm lề (48px, từ chính 72px) khi chỉ cắt 112 ở trên
         expect(o()).toEqual([
-            ['360px', '224px', ''],
-            ['720px', '304px', ''],
-            ['960px', '64px', ''],
+            ['360px', '208px', ''],
+            ['720px', '288px', ''],
+            ['960px', '48px', ''],
         ]);
-        expect(anh().style.objectPosition).toBe('50% 24%');
+        expect(anh().style.objectPosition).toBe('50% 28%');
         expect(anh().style.visibility).toBe('');
         expect(screen.getByRole('button', { name: /^der Ofen/ })).toBeTruthy();
 
-        // Khung thấp 240: không chứa nổi cả ba. Giữ từ chính và das Brot (cắt 256 ở trên), der Ofen nằm ngoài khung nên ẩn nhãn
+        // Khung thấp 240: không chứa nổi cả ba. Giữ từ chính das Brot (cách mép dưới hơn 72px) và das Brötchen (cách mép trên đúng lề
+        // 48px), der Ofen nằm hẳn ngoài khung nên ẩn nhãn
         cao.mockReturnValue(240);
         act(() => goi());
         expect(o().slice(0, 2)).toEqual([
-            ['360px', '64px', ''],
-            ['720px', '144px', ''],
+            ['360px', '48px', ''],
+            ['720px', '128px', ''],
         ]);
         expect(o()[2][2]).toBe('hidden');
-        expect(anh().style.objectPosition).toBe('50% 45.71%');
+        expect(anh().style.objectPosition).toBe('50% 48.57%');
         expect(screen.queryByRole('button', { name: /^der Ofen/ })).toBeNull();
         cleanup();
         expect(thoi).toHaveBeenCalled();

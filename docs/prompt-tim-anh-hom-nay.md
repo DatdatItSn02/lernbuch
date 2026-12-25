@@ -46,9 +46,12 @@ B. TỪ VỰNG TRÊN ẢNH
 2. Kiểm chính tả và giống (der, die, das) của từng từ bằng Duden hoặc DWDS. Sai giống là lỗi nặng nhất.
 3. "vi": nghĩa tiếng Việt ngắn gọn, viết thường. "en": nghĩa tiếng Anh, viết thường.
 4. "x", "y": vị trí tâm của vật, tính bằng PHẦN TRĂM từ mép trái (x) và mép trên (y) của ảnh gốc, số nguyên 0 đến 100.
+   - ĐO TRÊN ẢNH THẬT: mở ảnh, tưởng tượng lưới 10 × 10 phủ lên ảnh rồi đọc toạ độ tâm của đúng vật đó. Không ước lượng từ
+     lời tả ảnh. Vị trí lệch thì nhãn chỉ nhầm sang vật khác;
    - cách mọi mép ít nhất 10;
    - hai từ cách nhau ít nhất 15 theo x hoặc theo y, để hai nhãn không đè lên nhau;
-   - cả ba từ nên nằm trong dải cao khoảng 30 quanh giá trị y của "focus", để còn thấy khi ảnh bị cắt ngang.
+   - cả ba từ nên nằm trong dải cao khoảng 30 quanh giá trị y của "focus", để còn thấy khi ảnh bị cắt ngang (trên máy tính ảnh
+     chỉ hiện một dải ngang cao chừng 35 đến 45 phần trăm; vật nằm ngoài dải đó thì trên máy tính không có nhãn).
 5. Đúng một từ có "main": true: vật nổi bật nhất, cũng là từ đáng học nhất của ảnh.
 
 C. CÁC TRƯỜNG KHÁC
@@ -78,9 +81,9 @@ MẪU MỘT ẢNH
     "source_note": "Unsplash, Dominik Inmann, https://unsplash.com/photos/1bg7tYzg6BA, Unsplash License (kiểm 12/12/2026)",
     "focus": [50, 55],
     "words": [
-      { "front": "der Nebel", "vi": "sương mù", "en": "fog", "x": 50, "y": 42, "main": true },
-      { "front": "der Baum", "vi": "cái cây", "en": "tree", "x": 68, "y": 50 },
-      { "front": "die Bank", "vi": "ghế dài", "en": "bench", "x": 38, "y": 66 }
+      { "front": "der Nebel", "vi": "sương mù", "en": "fog", "x": 22, "y": 47, "main": true },
+      { "front": "der Baum", "vi": "cái cây", "en": "tree", "x": 73, "y": 38 },
+      { "front": "die Bank", "vi": "ghế dài", "en": "bench", "x": 70, "y": 80 }
     ]
   }
 ]
@@ -91,6 +94,7 @@ TỰ KIỂM TRƯỚC KHI TRẢ (từng ảnh)
 [ ] Vật chính nằm trên một dải ngang, không sát mép trên dưới
 [ ] 2 hoặc 3 từ, đúng giống, đúng chính tả, đúng một từ "main"
 [ ] x, y nằm trong 10 đến 90, các từ không đè nhau
+[ ] x, y của từng từ đã đo lại trên ảnh thật: đúng tâm của đúng vật đó
 [ ] "code" đúng dạng, không trùng danh sách đã có
 [ ] Không có mặt người cận cảnh, trẻ em, logo, biển số, rượu bia
 
@@ -121,7 +125,7 @@ Weinberg, die Wolke, der Zaun, das Zelt, der Zug
 
 ## Nạp vào hệ thống
 
-1. Gửi khối JSON cho Claude trong dự án Lernbuch và nói "nạp các ảnh này". Claude kiểm trùng mã, mở thử từng link, soát giống và chính tả của từ, rồi thêm vào cuối mảng trong `database/data/anh-ngay.json`.
+1. Gửi khối JSON cho Claude trong dự án Lernbuch và nói "nạp các ảnh này". Claude kiểm trùng mã, mở thử từng link, soát giống và chính tả của từ, rồi thêm vào cuối mảng trong `database/data/anh-ngay.json`. Đẩy nhánh `work/**` có sửa file này thì workflow `soat-anh` tự tải từng ảnh và vẽ tờ soát (lưới 10%, chấm số ở vị trí từng từ, dấu cộng ở điểm giữ) vào nhánh `ci-results`, thư mục `anh-ngay-soat/`: Claude xem tờ soát và sửa vị trí lệch trước khi nạp (26/12/2026: soát 99 ảnh, 37 ảnh có từ đặt lệch vật, trong đó có ảnh mẫu ở trên).
 2. Kiểm trên máy chủ thử: `php artisan app:nap-anh-ngay --thu` chỉ in bảng "sẽ tạo", "bỏ qua" kèm lý do, không ghi gì.
 3. Sau khi file lên `main`: vào GitHub, Actions, `nap-anh`, Run workflow, chọn `chay-thu` để xem trước rồi `ghi` để nạp thật. Chạy lại không tạo trùng và không tải lại ảnh đã có.
 4. Ảnh đủ điều kiện (rộng từ 1600px, có `alt_vi`, có ít nhất một từ) được bật ngay; ảnh hẹp hơn nằm ở trạng thái nháp. Lịch tự xếp 14 ngày tới và không lặp một ảnh trong 30 ngày.
