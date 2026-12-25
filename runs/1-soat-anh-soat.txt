@@ -1,0 +1,9 @@
+workflow: soat-anh  job: soat  status: failure
+commit: 8c8808bd31ff38fb14614b6dbb2627857f0c448c  ref: work/may-ao  run: 51827671030
+
+✘ không tải được 1 ảnh: bo-bien-thanh-pho
+KẾT QUẢ: 99/100 ảnh, 9 tờ
+
+----- cuối log -----
+✘ không tải được 1 ảnh: bo-bien-thanh-pho
+KẾT QUẢ: 99/100 ảnh, 9 tờ

@@ -1,0 +1,398 @@
+{
+ "suong-som-bayern": [
+  960,
+  641
+ ],
+ "quay-banh-mi": [
+  960,
+  711
+ ],
+ "bang-gia-banh-mi": [
+  960,
+  641
+ ],
+ "o-banh-chua": [
+  960,
+  640
+ ],
+ "ban-an-sang": [
+  960,
+  640
+ ],
+ "banh-sung-bo": [
+  960,
+  640
+ ],
+ "doc-sach-buoi-sang": [
+  960,
+  640
+ ],
+ "dia-salad": [
+  960,
+  640
+ ],
+ "ban-quan-ca-phe": [
+  960,
+  640
+ ],
+ "tach-ca-phe": [
+  960,
+  640
+ ],
+ "choi-game": [
+  960,
+  640
+ ],
+ "rau-ngoai-cho": [
+  960,
+  723
+ ],
+ "sap-hoa-qua": [
+  960,
+  540
+ ],
+ "dau-tay": [
+  960,
+  540
+ ],
+ "can-hoa-qua": [
+  960,
+  640
+ ],
+ "quay-rau-cu": [
+  960,
+  640
+ ],
+ "pho-mat-va-nho": [
+  960,
+  641
+ ],
+ "cua-hang-pho-mat": [
+  960,
+  720
+ ],
+ "banh-mi-nuong": [
+  960,
+  540
+ ],
+ "banh-xoan": [
+  960,
+  638
+ ],
+ "may-tren-thanh-pho": [
+  960,
+  517
+ ],
+ "banh-quy-socola": [
+  960,
+  720
+ ],
+ "ghe-sofa": [
+  960,
+  640
+ ],
+ "mon-an-chay": [
+  960,
+  640
+ ],
+ "tau-dien-tren-pho": [
+  960,
+  640
+ ],
+ "tau-dien-vang": [
+  960,
+  640
+ ],
+ "pho-thanh-pho": [
+  960,
+  640
+ ],
+ "duong-xe-dap": [
+  960,
+  720
+ ],
+ "duong-qua-rung": [
+  960,
+  641
+ ],
+ "phong-cho-san-bay": [
+  960,
+  640
+ ],
+ "canh-dong-tulip": [
+  960,
+  720
+ ],
+ "bo-bien-co-thuyen": [
+  960,
+  720
+ ],
+ "ca-voi": [
+  960,
+  640
+ ],
+ "tau-ven-song": [
+  960,
+  638
+ ],
+ "cau-treo": [
+  960,
+  616
+ ],
+ "pho-co-luc-toi": [
+  960,
+  640
+ ],
+ "quang-truong": [
+  960,
+  638
+ ],
+ "toa-thi-chinh": [
+  960,
+  720
+ ],
+ "nha-go-xanh": [
+  960,
+  640
+ ],
+ "nha-gach-cu": [
+  960,
+  540
+ ],
+ "lau-dai-neuschwanstein": [
+  960,
+  640
+ ],
+ "day-nha-pho": [
+  960,
+  720
+ ],
+ "lang-nho": [
+  960,
+  720
+ ],
+ "dan-cuu": [
+  960,
+  640
+ ],
+ "con-cuu": [
+  960,
+  640
+ ],
+ "hai-con-ngua": [
+  960,
+  640
+ ],
+ "ngua-trong-suong": [
+  960,
+  640
+ ],
+ "meo-ngu": [
+  960,
+  640
+ ],
+ "meo-va-cua-so": [
+  960,
+  638
+ ],
+ "duong-mon-trong-rung": [
+  960,
+  640
+ ],
+ "ho-giua-nui": [
+  960,
+  640
+ ],
+ "nui-in-bong": [
+  960,
+  620
+ ],
+ "dong-co-duoi-nui": [
+  960,
+  720
+ ],
+ "bai-bien-o-du": [
+  960,
+  639
+ ],
+ "ben-thuyen": [
+  960,
+  635
+ ],
+ "bai-cat-vang": [
+  960,
+  723
+ ],
+ "hoa-sen": [
+  960,
+  640
+ ],
+ "hang-rao-dong-co": [
+  960,
+  641
+ ],
+ "canh-dong-cai": [
+  960,
+  641
+ ],
+ "hoa-huong-duong": [
+  960,
+  640
+ ],
+ "bong-huong-duong": [
+  960,
+  720
+ ],
+ "la-roi-mua-thu": [
+  960,
+  640
+ ],
+ "ghe-go-mua-thu": [
+  960,
+  640
+ ],
+ "nui-tuyet": [
+  960,
+  540
+ ],
+ "cao-tuyet": [
+  960,
+  640
+ ],
+ "vuon-nhat": [
+  960,
+  640
+ ],
+ "xem-bong-da": [
+  960,
+  640
+ ],
+ "nha-ben-duong": [
+  960,
+  541
+ ],
+ "ao-phong": [
+  960,
+  720
+ ],
+ "giay-da": [
+  960,
+  638
+ ],
+ "anh-tren-tuong": [
+  960,
+  655
+ ],
+ "phong-khach": [
+  960,
+  522
+ ],
+ "can-phong-cu": [
+  960,
+  720
+ ],
+ "phong-an": [
+  960,
+  720
+ ],
+ "phong-ngu-co": [
+  960,
+  723
+ ],
+ "giuong-hong": [
+  960,
+  732
+ ],
+ "phong-tam": [
+  960,
+  480
+ ],
+ "cua-so-vom": [
+  960,
+  720
+ ],
+ "khung-cua-sang": [
+  960,
+  638
+ ],
+ "nhin-qua-cua-so": [
+  960,
+  640
+ ],
+ "san-tennis": [
+  960,
+  640
+ ],
+ "san-quan-vot-xanh": [
+  960,
+  720
+ ],
+ "di-bo-hoang-hon": [
+  960,
+  640
+ ],
+ "ho-va-rung": [
+  960,
+  638
+ ],
+ "rung-trong-suong": [
+  960,
+  640
+ ],
+ "leu-cam-trai": [
+  960,
+  720
+ ],
+ "ba-chiec-leu": [
+  960,
+  720
+ ],
+ "leu-tren-doi": [
+  960,
+  720
+ ],
+ "may-pha-ca-phe": [
+  960,
+  641
+ ],
+ "phim-dan": [
+  960,
+  720
+ ],
+ "choi-piano": [
+  960,
+  640
+ ],
+ "thuy-phi-co": [
+  960,
+  640
+ ],
+ "chim-co-do": [
+  960,
+  638
+ ],
+ "gio-tao": [
+  960,
+  633
+ ],
+ "nha-tho-lang": [
+  960,
+  640
+ ],
+ "lang-va-vuon-nho": [
+  960,
+  640
+ ],
+ "chum-nho": [
+  960,
+  540
+ ],
+ "may-keo": [
+  960,
+  721
+ ],
+ "canh-dong-xanh": [
+  960,
+  672
+ ]
+}
