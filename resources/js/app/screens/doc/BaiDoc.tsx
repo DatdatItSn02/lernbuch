@@ -3,12 +3,10 @@ import { Link, useParams } from 'react-router';
 import { CauBamDuoc } from '../../components/CauBamDuoc';
 import { CanhBai } from '../../components/CanhBai';
 import { CauHoiTungCau } from '../../components/CauHoiTungCau';
-import { DaiDeLuyen } from '../../components/DaiDeLuyen';
 import { NutVe, LinkVe } from '../../components/NutVe';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { LoiApi } from '../../lib/api';
-import { thanDe, useThamSoDe } from '../../lib/deLuyen';
 import { apiDoc, type BaiDocChiTiet, type MucTuDoc } from '../../lib/doc';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
@@ -60,9 +58,6 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
     const [dangGhi, setDangGhi] = useState(false);
     // Bài vừa bị gỡ (da-doc hay tra-loi trả 404): thay cả thân bằng câu báo
     const [daGo, setDaGo] = useState(false);
-    // G5 tuần 8: mở từ đề luyện thì lượt nộp mang tham số của đề; ghi là câu trả lời của máy chủ
-    const de = useThamSoDe();
-    const [ghi, setGhi] = useState<boolean | null>(null);
     // Đức–Anh đợt 4: câu chứng minh đang tô sáng (đoạn, vị trí đầu, cuối)
     const [sang, setSang] = useState<{ doan: number; tu: number; den: number } | null>(null);
     const than = useRef<HTMLDivElement>(null);
@@ -103,15 +98,10 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
         <CanhBai
             ten="lt-doc"
             rong
-            dau={
-                // Đang làm đề: đường về là "Quay lại đề" ở dải đầu màn
-                de === null && (
-                    <NutVe tren="canh" macDinh="/doc" nhan={t('doc.veDanhSach')} />
-                )
-            }
+            dau={<NutVe tren="canh" macDinh="/doc" nhan={t('doc.veDanhSach')} />}
         >
             <p className="text-label text-on-box/80 tabular-nums">
-                {[de === null ? dongPhu(bai) : bai.level, bai.minutes ? t('doc.soPhut', { n: so(bai.minutes) }) : null].filter(Boolean).join(' · ')}
+                {[dongPhu(bai), bai.minutes ? t('doc.soPhut', { n: so(bai.minutes) }) : null].filter(Boolean).join(' · ')}
             </p>
             <h1 lang="de" className="mt-1 text-headline font-bold break-words">
                 {bai.title}
@@ -141,7 +131,6 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
         <div className={cauDong.length > 0 ? 'md:grid md:grid-cols-[minmax(0,1fr)_minmax(18rem,26rem)] md:gap-6 lg:gap-8' : ''}>
             {/* Điện thoại: chừa chỗ cho ngăn kéo câu hỏi đang thu gọn */}
             <div className={`min-w-0 bg-sheet md:rounded-lg md:border md:border-line ${cauDong.length > 0 ? 'lb-chua-ngan' : ''}`}>
-                <DaiDeLuyen d={de} ghi={ghi} />
                 {canh}
                 <article lang="de" className={`${LE} py-5`}>
                     <p lang="vi" className="mb-3 text-label text-ink-2">
@@ -176,24 +165,13 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
                     khiXemDanChung={xemDanChung}
                     khiLamLai={() => setSang(null)}
                     lanTruoc={bai.quiz}
-                    thi={de !== null}
                     kiem={(tl) => apiDoc.kiemCau(bai.id, tl)}
-                    nop={async (answers) => (await apiDoc.traLoi(bai.id, answers, thanDe(de))).data}
+                    nop={async (answers) => (await apiDoc.traLoi(bai.id, answers)).data}
                     khiGo={() => setDaGo(true)}
-                    khiNop={(kq) => {
-                        setDaDoc(true);
-                        if (kq.exam) setGhi(kq.exam.recorded);
-                    }}
+                    khiNop={() => setDaDoc(true)}
                     sauKetQua={
                         <>
-                            {de === null ? (
-                                <LinkVe macDinh="/doc" nhan={t('doc.baiKhac')} className={`${NUT_VIEN} mt-5 ml-2`} />
-                            ) : (
-                                // Đang làm đề: không rẽ sang thư viện bài đọc, về lại đề đang làm (người dùng 25/12)
-                                <Link to={`/de-luyen/${de.de}`} className={`${NUT_VIEN} mt-5`}>
-                                    {t('deLuyen.veDeThi')}
-                                </Link>
-                            )}
+                            <LinkVe macDinh="/doc" nhan={t('doc.baiKhac')} className={`${NUT_VIEN} mt-5 ml-2`} />
                             {cauMo.length > 0 && (
                                 <div className="-mx-5 mt-5 md:-mx-6">
                                     <CauHoiMo cauHoi={cauMo} />

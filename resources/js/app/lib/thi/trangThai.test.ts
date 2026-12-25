@@ -1,6 +1,6 @@
 // Đề thi thử đợt 26: trạng thái của bài đang làm ở chế độ thi (đồng hồ theo phần thi, thân các lượt nộp, lưu tạm ở máy).
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { DE_THI, deThiMau, luotThi } from '../../../test/deThiGia';
+import { CAU_VIET_LAI, DE_THI, DE_VIET_C2, deThiMau, luotThi } from '../../../test/deThiGia';
 import {
     baiMoi,
     batDauPhanThi,
@@ -10,11 +10,13 @@ import {
     choVao,
     chuaLam,
     coBai,
+    coTuKhoa,
     conLai,
     daLam,
     daLamPhan,
     dangChoAi,
     datBai,
+    diemVietLai,
     diemXemTruoc,
     docKetQua,
     duocVao,
@@ -27,6 +29,7 @@ import {
     moLai,
     ngheBai,
     nhanKetQua,
+    oVietLai,
     quenHetChoTest,
     soOTuCham,
     suaBai,
@@ -193,6 +196,89 @@ describe('AI chấm và tự chấm', () => {
         expect(diemXemTruoc(thi.phan[3], { y: [true, false], nn: 1 })).toBe(4);
         expect(diemXemTruoc(thi.phan[3], { y: [false, false], nn: 2 })).toBe(0);
         expect(diemXemTruoc(thi.phan[3], undefined)).toBe(0);
+    });
+});
+
+describe('đề viết lại câu (đề luyện Viết theo chứng chỉ)', () => {
+    const c2 = deThiMau(DE_VIET_C2);
+    const [vl, tuDo] = c2.phan;
+    const b2 = (doi: Partial<BaiThi> = {}): BaiThi => ({ ...baiMoi(c2, 40), ...doi });
+    const DU = { 1: 'Obwohl es regnete, fand das Spiel statt.', 2: 'Der Bericht muss spätestens Freitag fertig sein.', 3: 'Sie kommt nicht, weil sie keine Zeit hat.' };
+
+    it('đã làm khi mọi câu có chữ; có bài để tự kiểm khi ít nhất một câu có chữ; ô toàn dấu cách không tính', () => {
+        expect(daLamPhan(b2({ tl: { 21: DU } }), vl)).toBe(true);
+        expect(daLamPhan(b2({ tl: { 21: { 1: DU[1], 2: '  ' } } }), vl)).toBe(false);
+        expect(coBai(b2({ tl: { 21: { 2: DU[2] } } }), vl)).toBe(true);
+        expect(coBai(b2({ tl: { 21: { 2: '   ' } } }), vl)).toBe(false);
+        expect(coBai(b2(), vl)).toBe(false);
+        expect(daLam(b2({ tl: { 21: DU } }), c2, 0)).toEqual({ xong: 1, tong: 2 });
+        expect(chuaLam(b2({ tl: { 21: DU } }), c2, 0)).toEqual({ cau: [], teil: ['2'] });
+    });
+
+    it('luôn phải tự kiểm khi có câu đã viết, dù AI dùng được; đã có kết quả thì thôi. Viết tự do của cùng đề theo luật AI', () => {
+        const b = b2({ tl: { 21: { 1: DU[1] }, 22: { text: TU_NHIEU } } });
+        expect(canTuCham(b, c2)).toEqual([0, 1]);
+        expect(canTuCham({ ...b, ai: { 22: 'xong' } }, c2)).toEqual([0]);
+        expect(canTuCham({ ...b, ai: { 22: 'cho' } }, c2)).toEqual([0]);
+        expect(canTuCham({ ...b, kq: { 21: { recorded: true, score: 4, points: 20, review: [] } } }, c2)).toEqual([1]);
+        expect(canTuCham(b2({ tl: { 22: { text: TU_NHIEU } }, ai: { 22: 'xong' } }), c2)).toEqual([]);
+        expect(soOTuCham(vl)).toBe(0);
+        expect(soOTuCham(tuDo)).toBe(3);
+    });
+
+    it('từ bắt buộc: không kể hoa thường, dạng tổ hợp của dấu cũng nhận; câu rỗng thì không', () => {
+        expect(coTuKhoa('trotz der Planung', 'Trotz')).toBe(true);
+        expect(coTuKhoa('Er lässt es zu', 'lassen')).toBe(false);
+        expect(coTuKhoa('Das ist mo\u0308glich.', 'möglich')).toBe(true);
+        expect(coTuKhoa('   ', 'Trotz')).toBe(false);
+    });
+
+    it('ô tự kiểm chỉ được tính ở câu có từ bắt buộc; ô lạ không tính; điểm xem trước làm tròn như máy chủ', () => {
+        const b = b2({
+            tl: { 21: { 1: DU[1], 2: 'Der Bericht muss am Freitag fertig sein.', 3: DU[3] } },
+            vl: { 21: { 1: ['meaning', 'form'], 2: ['meaning', 'form'], 3: ['meaning', 'la'] } },
+        });
+        // Câu 1 đủ hai ô, câu 2 thiếu từ "spätestens" nên 0, câu 3 một ô hợp lệ: 3 trên 6 ô
+        expect(oVietLai(b, vl)).toEqual({ duoc: 3, tong: 6 });
+        expect(diemVietLai(b, vl)).toBe(10);
+        expect(oVietLai(b2(), vl)).toEqual({ duoc: 0, tong: 6 });
+        expect(diemVietLai(b2(), vl)).toBe(0);
+        // Phần không phải viết lại câu
+        expect(oVietLai(b, tuDo)).toEqual({ duoc: 0, tong: 0 });
+        expect(diemVietLai(b, tuDo)).toBe(0);
+    });
+
+    it('nộp phần thi Viết không gửi đề viết lại câu; lượt nộp cuối mới gửi các câu đã viết kèm ô tự kiểm hợp lệ (cắt khoảng trắng, tối đa 400 ký tự)', () => {
+        const b = b2({
+            tl: { 21: { 1: `  ${DU[1]}  `, 2: '   ', 3: 'x'.repeat(450) }, 22: { text: TU_NHIEU } },
+            vl: { 21: { 1: ['form', 'la'], 3: ['meaning'] } },
+            tc: { 22: { y: [true, false, true], nn: 2 } },
+        });
+        expect(thanPhanMay(b, vl)).toBeNull();
+        expect(thanNopPhanThi(b, c2, 0)).toEqual([]);
+        expect(thanNopCuoi(b, c2)).toEqual([
+            {
+                part: 21,
+                items: [
+                    { id: '1', answer: DU[1], checks: ['form'] },
+                    { id: '3', answer: 'x'.repeat(400), checks: ['meaning'] },
+                ],
+            },
+            { part: 22, self: { done: [true, false, true], language: 2 } },
+        ]);
+        // Không viết câu nào: phần đó vẫn gửi để máy chủ ghi 0 điểm; đã có kết quả thì thôi
+        expect(thanNopCuoi(b2(), c2)).toEqual([{ part: 21 }, { part: 22 }]);
+        expect(thanNopCuoi(b2({ kq: { 21: { recorded: true, score: 0, points: 20, review: [] } }, ai: { 22: 'xong' } }), c2)).toEqual([]);
+    });
+
+    it('bài lưu từ bản app chưa có đề viết lại câu (thiếu khoá vl): mở lại vẫn dùng được', () => {
+        const { vl: _bo, ...cu } = b2({ tl: { 21: { 1: DU[1] } } });
+        void _bo;
+        window.localStorage.setItem('lb.thi.12', JSON.stringify(cu));
+        const moi = layBai(12);
+        expect(moi?.vl).toEqual({});
+        expect(moi && oVietLai(moi, vl)).toEqual({ duoc: 0, tong: 6 });
+        expect(CAU_VIET_LAI).toHaveLength(3);
     });
 });
 

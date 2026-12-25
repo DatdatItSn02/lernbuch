@@ -28,7 +28,7 @@ describe('taoNgheTam', () => {
         n.nhan(WAV, 0);
         n.nhan(WAV, 1);
         n.nhan(WAV, 2);
-        expect(await n.ket()).toEqual({ chu: 'Guten Tag, ich heiße Linh.', du: true });
+        expect(await n.ket()).toEqual({ chu: 'Guten Tag, ich heiße Linh.', du: true, soDoan: 3 });
         expect(goi.map((g) => g.body)).toEqual([{ audio: 'TWFu', seq: 0 }, { audio: 'TWFu', seq: 1 }, { audio: 'TWFu', seq: 2 }]);
         expect(onChu.mock.calls.map((c) => c[0])).toEqual(['Guten Tag,', 'Guten Tag,', 'Guten Tag, ich heiße Linh.']);
         expect(onLoi).not.toHaveBeenCalled();
@@ -41,7 +41,7 @@ describe('taoNgheTam', () => {
         n.nhan(WAV, 1);
         expect(goi).toHaveLength(1);
         const kq = n.ket();
-        expect(await kq).toEqual({ chu: 'eins zwei', du: true });
+        expect(await kq).toEqual({ chu: 'eins zwei', du: true, soDoan: 2 });
         expect(seq(goi)).toEqual([0, 1]);
     });
 
@@ -52,7 +52,7 @@ describe('taoNgheTam', () => {
         n.nhan(WAV, 2);
         await vi.waitFor(() => expect(onLoi).toHaveBeenCalledTimes(1));
         n.nhan(WAV, 3);
-        expect(await n.ket()).toEqual({ chu: 'eins', du: false });
+        expect(await n.ket()).toEqual({ chu: 'eins', du: false, soDoan: 4 });
         expect(seq(goi)).toEqual([0, 1]);
         expect(onChu).toHaveBeenCalledTimes(1);
     });
@@ -62,21 +62,21 @@ describe('taoNgheTam', () => {
         const onLoi = vi.fn();
         const n = taoNgheTam(16, { onChu: vi.fn(), onLoi });
         n.nhan(WAV, 0);
-        expect(await n.ket()).toEqual({ chu: '', du: false });
+        expect(await n.ket()).toEqual({ chu: '', du: false, soDoan: 1 });
         expect(onLoi).toHaveBeenCalledTimes(1);
     });
 
     it('hàng chờ quá ba đoạn: bỏ đoạn cũ nhất chưa gửi (chữ chỉ để người nói thấy app đang nghe), du là false', async () => {
         const { goi, n } = may({ 0: 'a', 1: 'b', 2: 'c', 3: 'd', 4: 'e' });
         for (const k of [0, 1, 2, 3, 4]) n.nhan(WAV, k);
-        expect(await n.ket()).toEqual({ chu: 'a c d e', du: false });
+        expect(await n.ket()).toEqual({ chu: 'a c d e', du: false, soDoan: 5 });
         expect(seq(goi)).toEqual([0, 2, 3, 4]);
     });
 
     it('giuHet (bài nói dài dùng chữ làm lời chép): không bỏ đoạn nào', async () => {
         const { goi, n } = may({ 0: 'a', 1: 'b', 2: 'c', 3: 'd', 4: 'e' }, { giuHet: true });
         for (const k of [0, 1, 2, 3, 4]) n.nhan(WAV, k);
-        expect(await n.ket()).toEqual({ chu: 'a b c d e', du: true });
+        expect(await n.ket()).toEqual({ chu: 'a b c d e', du: true, soDoan: 5 });
         expect(seq(goi)).toEqual([0, 1, 2, 3, 4]);
     });
 
@@ -84,7 +84,7 @@ describe('taoNgheTam', () => {
         const { goi, n } = may({ 0: 'a' }, { giuHet: true });
         n.nhan(WAV, 0);
         n.nhan(WAV, DOAN_TOI_DA);
-        expect(await n.ket()).toEqual({ chu: 'a', du: false });
+        expect(await n.ket()).toEqual({ chu: 'a', du: false, soDoan: 2 });
         expect(seq(goi)).toEqual([0]);
     });
 
@@ -94,7 +94,7 @@ describe('taoNgheTam', () => {
         n.nhan(WAV, 1);
         n.huy();
         n.nhan(WAV, 2);
-        expect(await n.ket()).toEqual({ chu: '', du: true });
+        expect(await n.ket()).toEqual({ chu: '', du: true, soDoan: 2 });
         await lang();
         expect(seq(goi)).toEqual([0]);
         expect(onChu).not.toHaveBeenCalled();
@@ -102,6 +102,6 @@ describe('taoNgheTam', () => {
     });
 
     it('chưa có đoạn nào: ket trả chữ rỗng', async () => {
-        expect(await may({}).n.ket()).toEqual({ chu: '', du: true });
+        expect(await may({}).n.ket()).toEqual({ chu: '', du: true, soDoan: 0 });
     });
 });

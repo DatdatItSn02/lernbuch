@@ -144,21 +144,60 @@ it('một phần sai thì cả lượt nộp 422 và không dòng nào được 
     'câu lặp' => [fn ($t) => ['part' => $t->pDoc, 'answers' => [...traLoiThi([$t->d1 => 'die Milch']), ...traLoiThi([$t->d1 => 'das Brot'])]], 'answers'],
     'lựa chọn không thuộc câu' => [fn ($t) => ['part' => $t->pDoc, 'answers' => traLoiThi([$t->d1 => 'der Käse'])], 'answers'],
     'ô biểu mẫu quá dài' => [fn ($t) => ['part' => $t->pForm, 'fields' => ['1' => str_repeat('a', 201)]], 'parts.1.fields.1'],
+    'câu viết lại quá dài' => [fn ($t) => ['part' => $t->pViet, 'items' => [['id' => '1', 'answer' => str_repeat('a', 401)]]], 'parts.1.items.0.answer'],
+    'câu viết lại thiếu mã' => [fn ($t) => ['part' => $t->pViet, 'items' => [['answer' => 'x']]], 'parts.1.items.0.id'],
+    'ô tự kiểm không phải chuỗi' => [fn ($t) => ['part' => $t->pViet, 'items' => [['id' => '1', 'answer' => 'x', 'checks' => [['a']]]]], 'parts.1.items.0.checks.0'],
     'phần lặp' => [fn ($t) => ['part' => $t->pNghe], 'parts.1.part'],
     'phần không có' => [fn ($t) => ['part' => 999999], 'parts'],
     'thiếu mã phần' => [fn ($t) => ['answers' => []], 'parts.1.part'],
 ]);
 
-it('phần của đề khác: 422; đề viết lại câu không tự chấm được: 422 khong_tu_cham', function () {
+it('phần của đề khác: 422; kiểu đề viết lạ không chấm được: 422 khong_tu_cham, không ghi gì', function () {
     $deKhac = taoDeLuyen([['read', $this->doc]], ['title' => 'Anderer']);
     $phanKhac = (int) DB::table('exam_parts')->where('set_id', $deKhac)->value('id');
     nopBai($this->de, $this->luot['id'], [['part' => $phanKhac]])->assertUnprocessable()->assertJsonValidationErrors('parts');
 
-    $vietLai = taoDeViet(['kind' => 'rewrite', 'points' => null, 'items' => json_encode([['id' => '1', 'sentence' => 'Ich komme.', 'keyword' => 'weil', 'sample' => 'x', 'checks' => []]])]);
-    $de = taoDeLuyen([['write', $vietLai, 5]], ['title' => 'Umschreiben']);
+    $la = taoDeViet(['kind' => 'la', 'points' => null]);
+    $de = taoDeLuyen([['write', $la, 5]], ['title' => 'Unbekannt']);
     $luot = $this->postJson("/api/v1/de-luyen/{$de}/bat-dau")->assertCreated()->json('data');
     nopBai($de, $luot['id'], [['part' => $luot['parts'][0]['id']]], true)->assertUnprocessable()->assertJsonPath('code', 'khong_tu_cham');
     expect(DB::table('exam_part_results')->count())->toBe(0);
+});
+
+it('đề viết lại câu: từ bắt buộc do máy chủ kiểm, ô tự kiểm do người học đánh dấu; câu bỏ trống và câu thiếu từ 0 điểm; trả câu mẫu để xem lại', function () {
+    $c = fn (string $id, string $tu) => ['id' => $id, 'sentence' => "Satz {$id}.", 'keyword' => $tu, 'sample' => "Muster {$id} mit {$tu}.",
+        'checks' => [['id' => 'meaning', 'desc' => 'Bedeutung'], ['id' => 'form', 'desc' => 'Form']]];
+    $vietLai = taoDeViet(['kind' => 'rewrite', 'points' => null, 'items' => json_encode([$c('1', 'obwohl'), $c('2', 'Hilfe'), $c('3', 'trotz')])]);
+    $de = taoDeLuyen([['write', $vietLai, 12]], ['title' => 'Umformung']);
+    $luot = $this->postJson("/api/v1/de-luyen/{$de}/bat-dau")->assertCreated()->json('data');
+    $p = $luot['parts'][0]['id'];
+
+    $r = nopBai($de, $luot['id'], [['part' => $p, 'items' => [
+        // Có từ bắt buộc (không kể hoa thường): tính hai ô hợp lệ, ô lạ bỏ qua
+        ['id' => '1', 'answer' => ' Obwohl es regnet, komme ich. ', 'checks' => ['meaning', 'form', 'la', 'form']],
+        // Thiếu từ bắt buộc: 0 điểm dù đã đánh dấu
+        ['id' => '2', 'answer' => 'Ich brauche Unterstützung.', 'checks' => ['meaning', 'form']],
+        // Câu 3 bỏ trống (không gửi): 0 điểm, không 422
+        ['id' => '9', 'answer' => 'Câu không thuộc đề.', 'checks' => ['meaning']],
+    ]]], true)->assertOk()->json('data');
+
+    // 2 trên 6 ô, phần 12 điểm: 4 điểm
+    expect($r['parts'][$p])->toMatchArray(['recorded' => true, 'score' => 4, 'points' => 12])
+        ->and($r['parts'][$p]['review'])->toBe([
+            ['id' => '1', 'answer' => 'Obwohl es regnet, komme ich.', 'keyword_ok' => true, 'score' => 2, 'max' => 2, 'sample' => 'Muster 1 mit obwohl.'],
+            ['id' => '2', 'answer' => 'Ich brauche Unterstützung.', 'keyword_ok' => false, 'score' => 0, 'max' => 2, 'sample' => 'Muster 2 mit Hilfe.'],
+            ['id' => '3', 'answer' => '', 'keyword_ok' => false, 'score' => 0, 'max' => 2, 'sample' => 'Muster 3 mit trotz.'],
+        ])
+        ->and($r['attempt']['status'])->toBe('done')->and($r['attempt']['score'])->toBe(4)
+        ->and($r['attempt']['parts'][0]['detail'])->toEqual(['self' => 1, 'done' => 2, 'total' => 6, 'score' => 2, 'max' => 6])
+        // Chế độ thi không lưu bài viết lại câu thành lần nộp của màn luyện
+        ->and(DB::table('writing_submissions')->count())->toBe(0);
+
+    // Không gửi câu nào: cả phần 0 điểm
+    $luot2 = $this->postJson("/api/v1/de-luyen/{$de}/bat-dau")->assertCreated()->json('data');
+    $r2 = nopBai($de, $luot2['id'], [['part' => $p]], true)->assertOk()->json('data');
+    expect($r2['parts'][$p])->toMatchArray(['recorded' => true, 'score' => 0])
+        ->and(array_column($r2['parts'][$p]['review'], 'score'))->toBe([0, 0, 0]);
 });
 
 it('thân sai dạng: 422', function (array $than, string $khoa) {

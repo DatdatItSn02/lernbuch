@@ -134,7 +134,7 @@ export function TeilDoc({ p, tl, onChon, tieuDe }: { p: PhanDoc; tl: Record<stri
     );
 }
 
-function DeBai({ doan }: { doan: string[] }) {
+export function DeBai({ doan }: { doan: string[] }) {
     return (
         <div lang="de" className="mt-3.5 grid gap-2.5 text-[1.0625rem] leading-[1.55] whitespace-pre-line">
             {doan.map((d, i) => (

@@ -9,18 +9,19 @@ import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import type { DeChiTiet, KetQuaCauThi, KetQuaOThi, KyNang, LuotDe, PhanLuot } from '../../lib/deLuyen';
 import { apiNoi, type LuotNoi } from '../../lib/noi';
 import { CHUA_DAT, DAT, TEN_PHAN_THI } from '../../lib/thi/cauLenh';
-import type { DeThi, PhanThi } from '../../lib/thi/deThi';
+import { loaiTuDo, type DeThi, type PhanThi, type PhanTuDo } from '../../lib/thi/deThi';
 import { taiDeThi } from '../../lib/thi/taiDe';
 import { docKetQua, type KetQuaLuu } from '../../lib/thi/trangThai';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
-import { apiViet, type BaiNop } from '../../lib/viet';
+import { apiViet, type BaiNop, type KetQuaCauVietLai } from '../../lib/viet';
 import { ngonNgu, so, t } from '../../i18n';
 import { useTaiKhoan } from '../../state/taiKhoan';
 import { KhongThay } from '../KhongThay';
 import { CauXemLai } from '../thi/CauThi';
 import { NUT_GIAY_CHINH, NUT_GIAY_VIEN } from '../thi/KhungThi';
 import { tenTeil } from '../thi/ManPhu';
+import { XemVietLai } from '../thi/VietLai';
 
 const ICON: Record<KyNang, LucideIcon> = { listen: Headphones, read: BookOpen, write: PencilLine, speak: Mic };
 const KHUNG = 'mx-auto w-full max-w-[40rem] px-5';
@@ -106,7 +107,8 @@ function KetQua({ de, luot }: { de: DeChiTiet; luot: LuotDe }) {
     const pcNguong = nguong !== null ? Math.max(0, Math.min(100, (nguong * 100) / Math.max(1, max))) : null;
     const thuTu = de.format?.modules.map((m) => m.skill) ?? luot.skills.map((k) => k.skill);
     const kyNang = [...new Set(thuTu)].map((k) => luot.skills.find((x) => x.skill === k)).filter((x): x is LuotDe['skills'][number] => x !== undefined);
-    const coAi = luot.parts.some((p) => p.done && !p.detail?.self && (p.detail?.submission_id !== undefined || p.detail?.attempt_id !== undefined));
+    // Các kỹ năng có phần do AI chấm (để dòng ghi chú nói đúng: Viết và Nói, chỉ bài viết, chỉ bài nói)
+    const aiCham = loaiTuDo(luot.parts.filter((p) => p.done && !p.detail?.self && (p.detail?.submission_id !== undefined || p.detail?.attempt_id !== undefined)).map((p) => p.skill));
     const soTuCham = luot.parts.filter((p) => p.detail?.self && (p.detail.done ?? 0) > 0).length;
     // Khách dùng chung: các lượt khác của tài khoản là của những người xem thử khác, không liệt kê
     const khac = toi?.shared === true ? [] : de.attempts.filter((a) => a.id !== luot.id);
@@ -195,7 +197,7 @@ function KetQua({ de, luot }: { de: DeChiTiet; luot: LuotDe }) {
                 </div>
             </div>
             <p className="mt-3.5 text-center text-label text-ink-2">
-                {[coAi ? t('thi.kq.aiThamKhao') : null, soTuCham > 0 ? t('deLuyen.soTuCham', { n: soTuCham }) : null, luot.scaled ? t('deLuyen.luyenTapThoi') : null].filter(Boolean).join(' ')}
+                {[aiCham ? t(`thi.kq.aiThamKhao.${aiCham}`) : null, soTuCham > 0 ? t('deLuyen.soTuCham', { n: soTuCham }) : null, luot.scaled ? t('deLuyen.luyenTapThoi') : null].filter(Boolean).join(' ')}
             </p>
 
             {xem && (
@@ -297,6 +299,7 @@ function XemTeil({ p, pl, luu }: { p: PhanThi; pl: PhanLuot; luu: KetQuaLuu | nu
                     ))}
                 </div>
             )}
+            {p.skill === 'write' && p.kieu === 'rewrite' && <XemVietLai p={p} review={review as KetQuaCauVietLai[] | null} />}
             {((p.skill === 'write' && p.kieu === 'free') || p.skill === 'speak') &&
                 (laAi ? (
                     <XemAi p={p} pl={pl} />
@@ -327,7 +330,7 @@ function XemTeil({ p, pl, luu }: { p: PhanThi; pl: PhanLuot; luu: KetQuaLuu | nu
 type MucAi = { ten: string; pc: number; de?: boolean };
 
 /** Phần AI chấm: bài viết hoặc chữ app nghe được, các mức điểm thành phần, một chỗ cần sửa, bài mẫu gập lại. */
-function XemAi({ p, pl }: { p: PhanThi & { skill: 'write' | 'speak' }; pl: PhanLuot }) {
+function XemAi({ p, pl }: { p: PhanTuDo; pl: PhanLuot }) {
     const [bai, setBai] = useState<BaiNop | LuotNoi | null>(null);
     const [loi, setLoi] = useState(false);
     const ma = p.skill === 'write' ? pl.detail?.submission_id : pl.detail?.attempt_id;
@@ -344,7 +347,7 @@ function XemAi({ p, pl }: { p: PhanThi & { skill: 'write' | 'speak' }; pl: PhanL
         };
     }, [ma, p.contentId, p.skill]);
 
-    const mau = p.skill === 'write' && p.kieu === 'form' ? null : p.mau;
+    const mau = p.mau;
     const khoiMau = mau && (
         <details className="group">
             <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1.5 font-bold [&::-webkit-details-marker]:hidden">

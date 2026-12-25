@@ -5,7 +5,8 @@ import b1p from '../../database/data/de-thi/goethe-b1-01-p.json';
 
 type Muc = unknown | ((url: URL, body: unknown) => unknown);
 type Cau = { q: string; a: string; sai: string[]; ev: string };
-type Phan = { ma: string; ky_nang: string; ten: string; diem: number; cau?: Cau[]; doan?: string[]; loi_thoai?: [string, string][]; kieu?: string; de?: string; o?: { id: string; label: string; key: string; accept?: string[] }[]; y?: string[]; so_tu?: number; mau?: string; giay?: number; giay_min?: number; giay_max?: number };
+type CauViet = { id: string; sentence: string; keyword: string; sample: string; checks: { id: string; desc: string }[] };
+type Phan = { ma: string; ky_nang: string; ten: string; diem: number; cau_viet?: CauViet[]; cau?: Cau[]; doan?: string[]; loi_thoai?: [string, string][]; kieu?: string; de?: string; o?: { id: string; label: string; key: string; accept?: string[] }[]; y?: string[]; so_tu?: number; mau?: string; giay?: number; giay_min?: number; giay_max?: number };
 type De = { ten: string; phut: number; gioi_thieu: string; thang: { raw_max: number; scaled_max: number; factor: number; pass_points: number }; phan: Phan[] };
 
 const DUONG: Record<string, string> = { read: 'doc', listen: 'nghe', write: 'viet', speak: 'noi' };
@@ -40,7 +41,8 @@ export function taoDeGia(setId: number, luotId: number, de: De, ho: string | nul
             data = { ...chung, kind: 'tts', timed: true, passed: 0, own: false, audio_url: null, video_id: null, segment_count: segments.length, progress: {}, transcript: null, segments, questions };
         } else if (p.ky_nang === 'write') {
             const form = p.kieu === 'form';
-            data = { ...chung, prompt: p.de, note: null, points: form ? [] : p.y, min_words: form ? 10 : p.so_tu, kind: p.kieu, items: form ? p.o?.map((o) => ({ id: o.id, label: o.label })) : undefined, criteria: [], max: p.diem, sample: form ? null : p.mau, submissions: [], latest: null, quota: { limit: 10, used: 0, reset_at: 0 } };
+            const vietLai = p.kieu === 'rewrite';
+            data = { ...chung, prompt: p.de, note: null, points: form || vietLai ? [] : p.y, min_words: form || vietLai ? 10 : p.so_tu, kind: p.kieu, items: form ? p.o?.map((o) => ({ id: o.id, label: o.label })) : vietLai ? p.cau_viet : undefined, criteria: [], max: p.diem, sample: form || vietLai ? null : p.mau, submissions: [], latest: null, quota: { limit: 10, used: 0, reset_at: 0 } };
         } else {
             const dai = p.kieu === 'long';
             data = { ...chung, prompt: p.de, note: null, points: p.y, max_seconds: dai ? 30 : p.giay, kind: dai ? 'long' : 'short', min_seconds: dai ? p.giay_min : undefined, long_seconds: dai ? p.giay_max : undefined, min_words: dai ? p.so_tu : undefined, sample: p.mau, submissions: [], latest: null, quota: { limit: 10, used: 0, reset_at: 0 }, mode: 'azure' };
@@ -104,7 +106,7 @@ export function taoDeGia(setId: number, luotId: number, de: De, ho: string | nul
         return { data: luot() };
     };
     api[`/api/v1/de-luyen/${setId}/nop-bai`] = (_: URL, b: unknown) => {
-        const than = b as { final: boolean; parts: { part: number; answers?: { question_id: number; choice: string }[]; fields?: Record<string, string>; self?: { done: boolean[]; language: number } }[] };
+        const than = b as { final: boolean; parts: { part: number; answers?: { question_id: number; choice: string }[]; fields?: Record<string, string>; items?: { id: string; answer: string; checks: string[] }[]; self?: { done: boolean[]; language: number } }[] };
         const ra: Record<string, unknown> = {};
         for (const x of than.parts) {
             const pi = parts.findIndex((p) => p.id === x.part);
@@ -121,6 +123,18 @@ export function taoDeGia(setId: number, luotId: number, de: De, ho: string | nul
                 score = Math.round((p.diem * dung) / p.cau.length);
                 detail = { correct: dung, total: p.cau.length };
                 review = results;
+            } else if (p.kieu === 'rewrite') {
+                const items = (p.cau_viet ?? []).map((c) => {
+                    const gui = x.items?.find((i) => i.id === c.id);
+                    const answer = (gui?.answer ?? '').trim();
+                    const co = answer !== '' && answer.toLowerCase().includes(c.keyword.toLowerCase());
+                    return { id: c.id, answer, keyword_ok: co, score: co ? c.checks.filter((k) => gui?.checks.includes(k.id)).length : 0, max: c.checks.length, sample: c.sample };
+                });
+                const duoc = items.reduce((a, r) => a + r.score, 0);
+                const max = items.reduce((a, r) => a + r.max, 0);
+                score = Math.round((p.diem * duoc) / Math.max(1, max));
+                detail = { score: duoc, max, self: 1, done: duoc, total: max };
+                review = items;
             } else if (p.kieu === 'form') {
                 const fields = (p.o ?? []).map((o) => {
                     const value = (x.fields?.[o.id] ?? '').trim();
@@ -147,4 +161,36 @@ export function taoDeGia(setId: number, luotId: number, de: De, ho: string | nul
     return api;
 }
 
-export const API_THI: Record<string, Muc> = { ...taoDeGia(30, 300, a1 as unknown as De, 'a1'), ...taoDeGia(31, 310, b1p as unknown as De, null) };
+// Đề 32: đề luyện Viết có viết lại câu với từ bắt buộc (như các đề C2 của dữ liệu Đức–Anh); câu tự đặt cho bản xem thử
+const O_KIEM = [
+    { id: 'meaning', desc: 'Preserve the original meaning, including essential nuances.' },
+    { id: 'form', desc: 'Keep the keyword unchanged in a complete, grammatically correct sentence.' },
+];
+const CAU_VIET: [string, string, string][] = [
+    ['Es regnete stark, aber das Spiel fand statt.', 'Obwohl', 'Obwohl es stark regnete, fand das Spiel statt.'],
+    ['Der Bericht muss bis Freitag fertig sein.', 'spätestens', 'Der Bericht muss spätestens am Freitag fertig sein.'],
+    ['Sie hat keine Zeit, deshalb kommt sie nicht zur Besprechung.', 'weil', 'Sie kommt nicht zur Besprechung, weil sie keine Zeit hat.'],
+    ['Man vermutet, dass die Preise im nächsten Jahr weiter steigen.', 'Vermutung', 'Es besteht die Vermutung, dass die Preise im nächsten Jahr weiter steigen.'],
+    ['Die Stadt hat entschieden, die alte Brücke zu schließen.', 'Entscheidung', 'Die Stadt hat die Entscheidung getroffen, die alte Brücke zu schließen.'],
+];
+const VIET_C2: De = {
+    ten: 'Schreiben C2 · Übungssatz 01',
+    phut: 80,
+    gioi_thieu: 'Übungssatz von Lernbuch. Das ist keine offizielle Prüfung.',
+    thang: { raw_max: 100, scaled_max: 100, factor: 1, pass_points: 60 },
+    phan: [
+        {
+            ma: 's1', ky_nang: 'write', ten: 'Sätze umformen', diem: 20, kieu: 'rewrite',
+            de: `Formulieren Sie die Sätze so um, dass ihre Bedeutung erhalten bleibt. Verwenden Sie das vorgegebene Wort unverändert. Schreiben Sie vollständige Sätze.\n${CAU_VIET.map(([s, k], i) => `${i + 1}. ${s} (${k})`).join('\n')}`,
+            cau_viet: CAU_VIET.map(([sentence, keyword, sample], i) => ({ id: String(i + 1), sentence, keyword, sample, checks: O_KIEM })),
+        },
+        {
+            ma: 's2', ky_nang: 'write', ten: 'Kommentar zur Arbeitswelt', diem: 80, kieu: 'free',
+            de: 'In vielen Betrieben wird diskutiert, ob Beschäftigte nach Feierabend erreichbar sein müssen.\n\nSchreiben Sie einen Kommentar für eine Zeitung.',
+            y: ['Ihre Position', 'Ein Beispiel aus dem Alltag', 'Ein Vorschlag für Betriebe'], so_tu: 350,
+            mau: 'Wer abends noch dienstliche Nachrichten liest, kommt nicht zur Ruhe. Deshalb brauchen Betriebe klare Regeln.',
+        },
+    ],
+};
+
+export const API_THI: Record<string, Muc> = { ...taoDeGia(30, 300, a1 as unknown as De, 'a1'), ...taoDeGia(31, 310, b1p as unknown as De, null), ...taoDeGia(32, 320, VIET_C2, null) };

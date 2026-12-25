@@ -3,8 +3,8 @@ import type { DeChiTiet, KyNang, PhanDe } from '../deLuyen';
 import type { BaiDocChiTiet, CauHoiDoc } from '../doc';
 import type { BaiNgheChiTiet, CauNghe } from '../nghe';
 import type { CheDoNoi, DeNoiChiTiet } from '../noi';
-import type { DeVietChiTiet, OBieuMau } from '../viet';
-import { lenhDoc, lenhNghe, type KieuLuaChon } from './cauLenh';
+import type { CauVietLai, DeVietChiTiet, OBieuMau } from '../viet';
+import { LENH_VIET_LAI, lenhDoc, lenhNghe, type KieuLuaChon } from './cauLenh';
 
 /** Một câu chọn đáp án trên tờ đề: so là số in trên đề, kyHieu là chữ trong ô (a, b, c; R, F; chữ cái của mã; 0). */
 export type CauThi = { id: number; so: number; q: string; o: string[]; kyHieu: string[]; kieu: KieuLuaChon; coMa: boolean };
@@ -24,8 +24,12 @@ export type PhanNghe = Chung & { skill: 'listen'; cau: CauThi[]; doan: DoanNghe[
 export type PhanDoc = Chung & { skill: 'read'; cau: CauThi[]; khoi: KhoiDoc[]; lenh: string };
 export type PhanBieuMau = Chung & { skill: 'write'; kieu: 'form'; de: string[]; o: OBieuMau[] };
 export type PhanVietTuDo = Chung & { skill: 'write'; kieu: 'free'; de: string[]; y: string[]; soTu: number; mau: string | null };
+/** Viết lại câu với từ bắt buộc (đề luyện Viết C2): máy chủ kiểm từ bắt buộc, người học tự đánh dấu các ô tự kiểm theo câu mẫu. */
+export type PhanVietLai = Chung & { skill: 'write'; kieu: 'rewrite'; de: string[]; cau: CauVietLai[] };
 export type PhanNoi = Chung & { skill: 'speak'; kieu: 'short' | 'long'; de: string[]; y: string[]; giay: number; giayMin: number | null; mau: string | null; mode: CheDoNoi };
-export type PhanThi = PhanNghe | PhanDoc | PhanBieuMau | PhanVietTuDo | PhanNoi;
+export type PhanThi = PhanNghe | PhanDoc | PhanBieuMau | PhanVietTuDo | PhanVietLai | PhanNoi;
+/** Phần làm bài tự do: AI chấm khi có AI, không thì tự chấm theo bài mẫu. */
+export type PhanTuDo = PhanVietTuDo | PhanNoi;
 
 /** Một phần thi (Hören, Lesen, Schreiben, Sprechen): phut null khi cả đề dùng một đồng hồ; phan là chỉ số trong DeThi.phan. */
 export type MoDun = { skill: KyNang; phut: number | null; phan: number[] };
@@ -39,6 +43,8 @@ export type DeThi = {
     phan: PhanThi[];
     thang: { max: number; dat: number | null } | null;
     datPhanTram: number;
+    /** Mã các phần chế độ thi chưa trình bày được (dạng câu hỏi lạ, bài nghe không có lời thoại, kiểu đề viết lạ): có thì không cho bắt đầu. */
+    khongLamDuoc: number[];
 };
 
 /** Nội dung của một phần, lấy từ GET doc/{id}, nghe/{id}, viet/{id}, noi/{id}. */
@@ -129,25 +135,61 @@ const doanDe = (chu: string) =>
         .map((x) => x.trim())
         .filter(Boolean);
 
+/** Câu lệnh của đề viết lại câu: đề gốc chép lại từng câu thành dòng đánh số ("1. … (lassen)"); các dòng đó đã thành từng câu trên tờ đề nên bỏ đi. */
+export function lenhVietLai(prompt: string, cau: Pick<CauVietLai, 'sentence'>[]): string[] {
+    const con = prompt
+        .split('\n')
+        .filter((dong) => !(/^\s*\d{1,2}[.)]\s/.test(dong) && cau.some((c) => c.sentence.trim() !== '' && dong.includes(c.sentence.trim()))))
+        .join('\n');
+    const ra = doanDe(con);
+    return ra.length > 0 ? ra : [LENH_VIET_LAI];
+}
+
+/** Các dạng câu hỏi chế độ thi trình bày được: chọn đáp án (kể cả đúng sai). Câu mở (open) máy chủ không chấm nên bỏ qua được. */
+const laCauChon = (c: CauHoiDoc) => c.type === undefined || c.type === 'tfn';
+const laCauLa = (c: CauHoiDoc) => !laCauChon(c) && c.type !== 'open';
+
+/** Phần này chế độ thi có trình bày được không (xem DeThi.khongLamDuoc). */
+export function lamDuoc(p: Pick<PhanDe, 'skill'>, nd: NoiDungPhan): boolean {
+    if (p.skill === 'read') {
+        const cau = (nd as BaiDocChiTiet).questions;
+        return cau.some(laCauChon) && !cau.some(laCauLa);
+    }
+    if (p.skill === 'listen') {
+        const b = nd as BaiNgheChiTiet;
+        const cau = b.questions ?? [];
+        return cau.some(laCauChon) && !cau.some(laCauLa) && tachDoan(b.segments).length > 0;
+    }
+    if (p.skill === 'write') {
+        const b = nd as DeVietChiTiet;
+        return b.kind === 'free' || ((b.kind === 'form' || b.kind === 'rewrite') && (b.items ?? []).length > 0);
+    }
+    return true;
+}
+
 function taoPhan(p: PhanDe, nd: NoiDungPhan, sttDau: number, lan: number): PhanThi {
     const { teil, ten } = tachTenPhan(p.title);
     const chung: Chung = { id: p.id, contentId: p.content_id, diem: p.points, teil, ten, tieuDe: p.title };
     if (p.skill === 'read') {
         const b = nd as BaiDocChiTiet;
         // Chế độ thi chỉ có câu chọn đáp án (kể cả đúng sai); dạng khác bỏ qua ở đây, máy chủ vẫn tính là câu bỏ trống
-        const cau = b.questions.filter((c) => c.type === undefined || c.type === 'tfn').map((c, k) => taoCau(c, sttDau + k));
+        const cau = b.questions.filter(laCauChon).map((c, k) => taoCau(c, sttDau + k));
         const kt = kieuTeil(cau);
         return { ...chung, skill: 'read', cau, khoi: tachKhoi(b.paragraphs), lenh: lenhDoc(kt.kieu, kt.so) };
     }
     if (p.skill === 'listen') {
         const b = nd as BaiNgheChiTiet;
-        const cau = (b.questions ?? []).filter((c) => c.type === undefined || c.type === 'tfn').map((c, k) => taoCau(c, sttDau + k));
+        const cau = (b.questions ?? []).filter(laCauChon).map((c, k) => taoCau(c, sttDau + k));
         const kt = kieuTeil(cau);
         return { ...chung, skill: 'listen', cau, doan: tachDoan(b.segments), lan, lenh: lenhNghe(kt.kieu, kt.so, lan), kieu: b.kind, audio: b.audio_url, video: b.video_id };
     }
     if (p.skill === 'write') {
         const b = nd as DeVietChiTiet;
         if (b.kind === 'form') return { ...chung, skill: 'write', kieu: 'form', de: doanDe(b.prompt), o: ((b.items ?? []) as OBieuMau[]).map((o) => ({ id: String(o.id), label: o.label })) };
+        if (b.kind === 'rewrite') {
+            const cau = ((b.items ?? []) as CauVietLai[]).map((c) => ({ id: String(c.id), sentence: c.sentence, keyword: c.keyword, sample: c.sample, checks: (c.checks ?? []).map((k) => ({ id: String(k.id), desc: k.desc })) }));
+            return { ...chung, skill: 'write', kieu: 'rewrite', de: lenhVietLai(b.prompt, cau), cau };
+        }
         return { ...chung, skill: 'write', kieu: 'free', de: doanDe(b.prompt), y: b.points, soTu: b.min_words, mau: b.sample };
     }
     const b = nd as DeNoiChiTiet;
@@ -170,6 +212,7 @@ export function taoDeThi(de: DeChiTiet, noiDung: ReadonlyMap<number, NoiDungPhan
     const theoMa = new Map(de.parts.map((p, k) => [p.id, k] as const));
     const moDunGoc = de.format?.modules ?? gomMoDun(de.parts);
     const phan: PhanThi[] = [];
+    const khongLamDuoc: number[] = [];
     // Số câu chạy tiếp trong một phần thi khi câu không tự mang số
     const stt = new Map<number, number>();
     for (const m of moDunGoc) {
@@ -177,12 +220,13 @@ export function taoDeThi(de: DeChiTiet, noiDung: ReadonlyMap<number, NoiDungPhan
         for (const id of m.parts) {
             stt.set(id, ke);
             const nd = noiDung.get(id);
-            ke += nd && 'questions' in nd ? (nd.questions?.length ?? 0) : 0;
+            ke += nd && 'questions' in nd ? (nd.questions ?? []).filter(laCauChon).length : 0;
         }
     }
     for (const p of de.parts) {
         const nd = noiDung.get(p.id);
         if (!nd) throw new Error(`thieu noi dung phan ${p.id}`);
+        if (!lamDuoc(p, nd)) khongLamDuoc.push(p.id);
         phan.push(taoPhan(p, nd, stt.get(p.id) ?? 1, de.format?.plays?.[String(p.id)] ?? 2));
     }
     return {
@@ -194,6 +238,7 @@ export function taoDeThi(de: DeChiTiet, noiDung: ReadonlyMap<number, NoiDungPhan
         phan,
         thang: de.scoring ? { max: de.scoring.scaled_max, dat: de.scoring.pass_points } : null,
         datPhanTram: de.pass_percent,
+        khongLamDuoc,
     };
 }
 
@@ -213,6 +258,16 @@ export const duongNoiDung = (p: Pick<PhanDe, 'skill' | 'content_id'>) => `/${{ r
 
 /** Số phút của một phần thi để vẽ dải thời gian: không có đồng hồ riêng thì chia đều số phút của đề. */
 export const phutVe = (de: DeThi, m: MoDun) => m.phut ?? Math.max(1, Math.round(de.phut / de.moDun.length));
+
+/** Đề có những phần làm bài tự do nào: cả viết lẫn nói (ca), chỉ viết, chỉ nói; không có thì null. Để chọn câu nói về việc chấm. */
+export type LoaiTuDo = 'ca' | 'write' | 'speak';
+export function loaiTuDo(kyNang: Iterable<KyNang>): LoaiTuDo | null {
+    const co = new Set(kyNang);
+    return co.has('write') && co.has('speak') ? 'ca' : co.has('write') ? 'write' : co.has('speak') ? 'speak' : null;
+}
+
+/** Kỹ năng của các phần làm bài tự do trên tờ đề (viết tự do, nói). */
+export const kyNangTuDo = (de: DeThi): KyNang[] => de.phan.filter((p) => p.skill === 'speak' || (p.skill === 'write' && p.kieu === 'free')).map((p) => p.skill);
 
 /** Phần này có được AI chấm không (Viết tự do, Nói). aiSan: tài khoản dùng được AI; coMay: máy ghi âm được. */
 export function aiCham(p: PhanThi, aiSan: boolean, coMay: boolean): boolean {

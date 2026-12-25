@@ -1,7 +1,9 @@
 // Đề thi thử đợt 26: dựng tờ đề của chế độ thi từ dữ liệu các API sẵn có.
 import { describe, expect, it } from 'vitest';
+import { CAU_VIET_LAI, DE_VIET_C2, deThiMau, NOI_DUNG_C2 } from '../../../test/deThiGia';
 import type { DeChiTiet } from '../deLuyen';
-import { aiCham, cauCuaDoan, duongNoiDung, phutVe, tachDoan, tachKhoi, tachTenPhan, taoCau, taoDeThi, type NoiDungPhan, type PhanNghe, type PhanNoi, type PhanThi } from './deThi';
+import { LENH_VIET_LAI } from './cauLenh';
+import { aiCham, cauCuaDoan, duongNoiDung, lamDuoc, lenhVietLai, phutVe, tachDoan, tachKhoi, tachTenPhan, taoCau, taoDeThi, type NoiDungPhan, type PhanNghe, type PhanNoi, type PhanThi } from './deThi';
 
 const cau = (id: number, question: string, options: string[]) => ({ id, kind: 'detail' as const, question, options });
 
@@ -151,6 +153,16 @@ describe('taoDeThi', () => {
         expect(n2.lenh).toBe('Richtig oder falsch? Kreuzen Sie an. Sie hören jeden Text einmal.');
     });
 
+    it('số câu chạy tiếp chỉ đếm câu chọn đáp án: câu mở đứng trước không làm nhảy số', () => {
+        const de: DeChiTiet = { ...DE, parts: DE.parts.slice(2, 3).concat({ id: 8, skill: 'read', title: 'Lesen, Teil 2: Anzeigen', points: 5, content_id: 18 }), format: { modules: [{ skill: 'read', minutes: 25, parts: [3, 8] }], plays: {} } };
+        const nd = new Map<number, NoiDungPhan>([
+            [3, { questions: [cau(301, 'Marek wohnt in Hamburg.', ['Richtig', 'Falsch']), { ...cau(302, 'offen', []), type: 'open' }], paragraphs: ['Hallo'] } as unknown as NoiDungPhan],
+            [8, { questions: [cau(801, 'Was passt?', ['x', 'y', 'z'])], paragraphs: ['Anzeige'] } as unknown as NoiDungPhan],
+        ]);
+        const t2 = taoDeThi(de, nd);
+        expect(t2.phan.map((p) => (p.skill === 'read' ? p.cau.map((c) => c.so) : []))).toEqual([[1], [2]]);
+    });
+
     it('Đọc: khối theo "##", câu mang số in sẵn, bỏ dạng câu không phải chọn đáp án', () => {
         const d = thi.phan[2];
         expect(d).toMatchObject({ skill: 'read', khoi: [{ dau: 'Text 1', chu: ['Hallo Anna,'], muc: false }], lenh: 'Lesen Sie die Texte und die Aufgaben. Kreuzen Sie an: richtig oder falsch.' });
@@ -174,6 +186,71 @@ describe('taoDeThi', () => {
         expect((cu.phan[1] as PhanNghe).lan).toBe(2);
         expect(phutVe(cu, cu.moDun[0])).toBe(20);
         expect(phutVe(thi, thi.moDun[1])).toBe(25);
+    });
+});
+
+describe('đề viết lại câu', () => {
+    const c2 = deThiMau(DE_VIET_C2);
+
+    it('đề luyện Viết theo chứng chỉ: không có format nên một phần thi Viết, cả đề một đồng hồ; phần viết lại câu mang từng câu, từ bắt buộc, câu mẫu, ô tự kiểm', () => {
+        expect(c2.moDun).toEqual([{ skill: 'write', phut: null, phan: [0, 1] }]);
+        expect(c2.khongLamDuoc).toEqual([]);
+        expect(c2.phan[0]).toMatchObject({ id: 21, skill: 'write', kieu: 'rewrite', diem: 20, teil: null, ten: 'Sätze umformen' });
+        expect(c2.phan[0].skill === 'write' && c2.phan[0].kieu === 'rewrite' && c2.phan[0].cau).toEqual(CAU_VIET_LAI);
+        expect(c2.phan[1]).toMatchObject({ kieu: 'free', soTu: 350 });
+    });
+
+    it('câu lệnh: bỏ các dòng đánh số chép lại từng câu (đã thành từng câu trên tờ đề); dòng đánh số khác thì giữ; không còn gì thì dùng câu lệnh chung', () => {
+        const de = c2.phan[0].skill === 'write' ? c2.phan[0].de : [];
+        expect(de).toEqual(['Formulieren Sie die Sätze so um, dass ihre Bedeutung erhalten bleibt. Verwenden Sie das vorgegebene Wort unverändert.']);
+        expect(lenhVietLai('Lesen Sie.\n1. Schreiben Sie ganze Sätze.\n2. Ich komme. (weil)', [{ sentence: 'Ich komme.' }])).toEqual(['Lesen Sie.\n1. Schreiben Sie ganze Sätze.']);
+        expect(lenhVietLai('1. Ich komme. (weil)', [{ sentence: 'Ich komme.' }])).toEqual([LENH_VIET_LAI]);
+        expect(lenhVietLai('', [])).toEqual([LENH_VIET_LAI]);
+        // Câu rỗng trong dữ liệu không làm mất mọi dòng đánh số
+        expect(lenhVietLai('1. Erster Hinweis', [{ sentence: '' }])).toEqual(['1. Erster Hinweis']);
+    });
+
+    it('AI không chấm đề viết lại câu (tự kiểm theo câu mẫu); viết tự do thì có', () => {
+        expect(c2.phan.map((p) => aiCham(p, true, true))).toEqual([false, true]);
+    });
+});
+
+describe('lamDuoc: phần chế độ thi trình bày được', () => {
+    const q = (type?: string, options: string[] = ['a', 'b']) => ({ id: 1, kind: 'detail', question: 'x', options, ...(type ? { type } : {}) });
+    const doc = (questions: unknown[]) => ({ questions, paragraphs: ['x'] }) as unknown as NoiDungPhan;
+    const nghe = (questions: unknown[], segments: unknown[]) => ({ kind: 'tts', audio_url: null, video_id: null, questions, segments }) as unknown as NoiDungPhan;
+    const LOI = [{ text: 'Hallo.', speaker: 'Frau' }];
+
+    it('Đọc: câu chọn đáp án và đúng sai thì được, câu mở bỏ qua được; có câu ghép cặp, sắp thứ tự, điền từ, hoặc không có câu chọn nào thì không', () => {
+        expect(lamDuoc({ skill: 'read' }, doc([q(), q('tfn', ['Richtig', 'Falsch']), q('open', [])]))).toBe(true);
+        for (const loai of ['match', 'order', 'gap']) expect(lamDuoc({ skill: 'read' }, doc([q(), q(loai)]))).toBe(false);
+        expect(lamDuoc({ skill: 'read' }, doc([q('open', [])]))).toBe(false);
+        expect(lamDuoc({ skill: 'read' }, doc([]))).toBe(false);
+    });
+
+    it('Nghe: như Đọc, và phải có lời thoại để giọng của máy đọc', () => {
+        expect(lamDuoc({ skill: 'listen' }, nghe([q()], LOI))).toBe(true);
+        expect(lamDuoc({ skill: 'listen' }, nghe([q()], []))).toBe(false);
+        expect(lamDuoc({ skill: 'listen' }, nghe([q()], [{ text: 'Nummer 1.', speaker: 'Ansage' }]))).toBe(false);
+        expect(lamDuoc({ skill: 'listen' }, nghe([q('gap')], LOI))).toBe(false);
+        expect(lamDuoc({ skill: 'listen' }, { kind: 'tts', segments: LOI } as unknown as NoiDungPhan)).toBe(false);
+    });
+
+    it('Viết: tự do, biểu mẫu có ô, viết lại câu có câu thì được; kiểu lạ hay không có ô nào thì không. Nói luôn được', () => {
+        const viet = (kind: string, items?: unknown[]) => ({ kind, prompt: 'x', points: [], min_words: 1, sample: null, items }) as unknown as NoiDungPhan;
+        expect(lamDuoc({ skill: 'write' }, viet('free'))).toBe(true);
+        expect(lamDuoc({ skill: 'write' }, viet('form', [{ id: '1', label: 'Name' }]))).toBe(true);
+        expect(lamDuoc({ skill: 'write' }, viet('rewrite', CAU_VIET_LAI))).toBe(true);
+        expect(lamDuoc({ skill: 'write' }, viet('form', []))).toBe(false);
+        expect(lamDuoc({ skill: 'write' }, viet('rewrite'))).toBe(false);
+        expect(lamDuoc({ skill: 'write' }, viet('la'))).toBe(false);
+        expect(lamDuoc({ skill: 'speak' }, { kind: 'short' } as unknown as NoiDungPhan)).toBe(true);
+    });
+
+    it('tờ đề ghi mã các phần chưa trình bày được; đề 9 và đề 12 thì không có phần nào', () => {
+        expect(deThiMau().khongLamDuoc).toEqual([]);
+        const hong = deThiMau(DE_VIET_C2, { ...NOI_DUNG_C2, '/viet/31': { kind: 'la', prompt: 'x', points: [], min_words: 1, sample: null } });
+        expect(hong.khongLamDuoc).toEqual([21]);
     });
 });
 

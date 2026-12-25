@@ -1,275 +1,359 @@
-// G5 tuần 8, mục tự kiểm 11: màn một đề luyện (chưa làm, đang làm có đồng hồ, nộp đề, hết giờ, kết quả, lượt cũ, làm lại).
-import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { giaApi, toiMau, type Tuyen } from '../../../test/fakeApi';
-import { giaNoiDung } from '../../../test/noiDungGia';
-import { renderApp, renderAppCoTaiKhoan } from '../../../test/render';
+// Đề thi thử đợt 26: trang bìa của một đề ở chế độ thi (thay màn một đề luyện của G5 tuần 8). Các phần thi và số phút, luật làm
+// bài, thử loa, một nút Bắt đầu thi; bài đang làm dở ở máy này, lượt đang làm ở máy khác; khách chỉ xem và khách dùng chung.
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { beforeEach, describe, expect, it } from 'vitest';
+import type { DeChiTiet } from '../../lib/deLuyen';
+import { quenDeThiChoTest } from '../../lib/thi/taiDe';
+import { baiMoi, datBai, layBai, luuKetQua, quenHetChoTest } from '../../lib/thi/trangThai';
+import { SAN_SANG } from '../../../test/aiGia';
+import { DE_THI, DE_VIET_C2, deThiMau, luotThi, mayChuThi } from '../../../test/deThiGia';
+import { giaApi, toiMau, type LanGoi, type Tuyen } from '../../../test/fakeApi';
+import { fakeSpeech } from '../../../test/fakeSpeech';
+import { renderAppCoTaiKhoan } from '../../../test/render';
+import type { Toi } from '../../state/taiKhoan';
 
-const BAY = 1_800_000_000;
-const PHAN = [
-    { id: 1, skill: 'read', title: 'Im Supermarkt', points: 25, content_id: 5 },
-    { id: 2, skill: 'listen', title: 'Im Café', points: 25, content_id: 6 },
-    { id: 3, skill: 'write', title: 'E-Mail', points: 25, content_id: 7 },
-    { id: 4, skill: 'speak', title: 'Sich vorstellen', points: 25, content_id: 8 },
-];
-const luot = (doi = {}) => ({
-    id: 40,
-    set_id: 3,
-    no: 1,
-    status: 'doing',
-    started_at: BAY - 600,
-    deadline_at: BAY + 600,
-    finished_at: null,
-    parts: PHAN.map((p) => ({ ...p, done: p.id === 1, score: p.id === 1 ? 17 : null, detail: null })),
-    skills: [],
-    score: null,
-    max: null,
-    percent: null,
-    passed: null,
-    ...doi,
+const duongDan = () => screen.getByTestId('duong-dan').textContent;
+const hoi = (ten: string) => screen.getByRole('dialog', { name: ten });
+const gui = (goi: LanGoi[]) => goi.filter((g) => g.method === 'POST').map((g) => [g.url, g.body]);
+
+beforeEach(() => {
+    quenHetChoTest();
+    quenDeThiChoTest();
 });
-const XONG = luot({
-    status: 'done',
-    finished_at: BAY + 300,
-    parts: PHAN.map((p) => ({ ...p, done: p.id !== 2, score: { 1: 17, 2: null, 3: 20, 4: 20 }[p.id], detail: null })),
-    skills: [
-        { skill: 'read', score: 17, max: 25, percent: 68 },
-        { skill: 'listen', score: 0, max: 25, percent: 0 },
-        { skill: 'write', score: 20, max: 25, percent: 80 },
-        { skill: 'speak', score: 20, max: 25, percent: 80 },
-    ],
-    score: 57,
-    max: 100,
-    percent: 57,
-    passed: false,
-});
-const deMau = (doi = {}) => ({
-    id: 3,
-    title: 'Übungstest A1',
-    intro: 'Đề mẫu bốn kỹ năng.',
-    level: 'A1',
-    minutes: 20,
-    pass_percent: 60,
-    max: 100,
-    parts: PHAN,
-    attempts: [],
-    doing: null,
-    quota: { limit: -1, used: 0 },
-    ...doi,
-});
-const tuyenDe = (doi = {}): Tuyen => () => ({ json: { data: deMau(doi) } });
 
-describe('Đề luyện: một đề', () => {
-    beforeEach(() => {
-        vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'Date'] });
-        vi.setSystemTime(BAY * 1000);
+type Mo = { toi?: Partial<Toi>; de?: DeChiTiet; doi?: Partial<DeChiTiet>; noiDung?: Record<string, unknown>; tuyen?: Record<string, Tuyen> };
+
+/** Mở trang bìa của một đề; trả các lần gọi API và máy chủ giả. Nút chính bật khi đã tải xong mọi phần của đề. */
+function moBia({ toi = {}, de = DE_THI, doi = {}, noiDung = {}, tuyen = {} }: Mo = {}) {
+    const may = mayChuThi({ de, doi, noiDung });
+    const goi = giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau(toi) } }), ...may.tuyen, ...tuyen });
+    const man = renderAppCoTaiKhoan(`/de-luyen/${de.id}`);
+    return { goi, may, ...man };
+}
+
+/** Nút chính khi đã bấm được. Tìm lại ở mỗi lần thử: trang bìa dựng lại khi dữ liệu của đề đổi (số lượt đã làm), nút cũ rời khỏi trang. */
+function nutChinh(ten: RegExp) {
+    return waitFor(() => {
+        const nut = screen.getByRole('button', { name: ten });
+        expect(nut).toHaveProperty('disabled', false);
+        return nut;
     });
-    afterEach(() => vi.useRealTimers());
+}
 
-    it('chưa làm: các phần, điểm tối đa, nút Bắt đầu; 403 hiện câu của máy chủ', async () => {
-        const goi = giaNoiDung({
-            'GET /api/v1/de-luyen/3': tuyenDe(),
-            'POST /api/v1/de-luyen/3/bat-dau': () => ({ status: 403, json: { code: 'de_luyen_gioi_han', message: 'Gói của bạn làm được 1 đề luyện và bạn đã dùng hết.' } }),
-        });
-        renderApp('/de-luyen/3');
-        expect(await screen.findByRole('heading', { level: 1, name: 'Übungstest A1' })).toBeTruthy();
-        expect(screen.getByText('A1 · Thời gian: 20 phút · Đạt từ 60%')).toBeTruthy();
-        const ds = screen.getByRole('region', { name: 'Các phần' });
-        expect(within(ds).getAllByRole('listitem')).toHaveLength(4);
-        expect(within(ds).getByText('Nghe')).toBeTruthy();
-        expect(within(ds).getAllByText('25 điểm')).toHaveLength(4);
-        expect(screen.queryByRole('timer')).toBeNull();
-        // Nút bắt đầu nằm trên danh sách phần, kèm lời dặn cách làm
-        const nut = screen.getByRole('button', { name: 'Bắt đầu làm' });
-        expect(nut.compareDocumentPosition(ds) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-        expect(screen.getByText(/đồng hồ 20 phút bắt đầu chạy/)).toBeTruthy();
+describe('Trang bìa của đề: chưa làm', () => {
+    it('tên đề tách hai dòng, mỗi phần thi một dòng kèm số phút, cả đề và ngưỡng đạt, luật làm bài; Bắt đầu thì vào phòng thi', async () => {
+        fakeSpeech();
+        const { goi } = moBia();
+        expect(await screen.findByRole('heading', { level: 1, name: 'Goethe-Format A1' })).toBeTruthy();
+        expect(screen.getByText('Übungstest 1').getAttribute('lang')).toBe('de');
 
-        fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu làm' }));
-        expect((await screen.findByRole('alert')).textContent).toBe('Gói của bạn làm được 1 đề luyện và bạn đã dùng hết.');
-        expect(goi.filter((g) => g.method === 'POST')).toHaveLength(1);
+        // Nút chính có ngay nhưng chưa bấm được tới khi mọi phần của đề tải xong (giữa giờ thi không phải chờ mạng)
+        const batDau = screen.getByRole('button', { name: /^Bắt đầu thi/ });
+        expect(batDau).toHaveProperty('disabled', true);
+        await waitFor(() => expect(batDau).toHaveProperty('disabled', false));
+        expect(goi.filter((g) => g.method === 'GET').map((g) => g.url)).toEqual(expect.arrayContaining(['/api/v1/nghe/11', '/api/v1/doc/13', '/api/v1/viet/14', '/api/v1/viet/15', '/api/v1/noi/16']));
+
+        const phan = document.querySelector('[data-phan-thi]') as HTMLElement;
+        expect(within(phan).getAllByRole('listitem').map((li) => li.textContent)).toEqual(['HörenNghe20 phút', 'LesenĐọc25 phút', 'SchreibenViết20 phút', 'SprechenNói15 phút']);
+        expect(screen.getByText('Cả đề 80 phút')).toBeTruthy();
+        expect(screen.getByText('Đạt từ 60/100 điểm')).toBeTruthy();
+        expect(screen.getByText('Bài nghe tự phát. Không dừng, không nghe lại.')).toBeTruthy();
+        expect(screen.getByText('Không tra từ. Nộp xong mới biết điểm.')).toBeTruthy();
+        expect(screen.getByText('Hết giờ phần nào, phần đó tự nộp.')).toBeTruthy();
+        expect(screen.getByText('Viết và Nói: bạn tự chấm theo bài mẫu.')).toBeTruthy();
+        expect(screen.getByText('Übungstest von Lernbuch. Das ist keine offizielle Prüfung.').getAttribute('lang')).toBe('de');
+        // Chưa có gì để làm tiếp hay xem lại
+        expect(document.querySelector('[data-dang-do], [data-may-khac], [data-lan-truoc]')).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Bỏ bài này, làm lại từ đầu' })).toBeNull();
+
+        fireEvent.click(batDau);
+        await waitFor(() => expect(duongDan()).toBe('/de-luyen/9/thi'));
+        // Tài khoản thường: không xin lượt riêng
+        expect(gui(goi)).toEqual([['/api/v1/de-luyen/9/bat-dau', {}]]);
+        expect(layBai(9)).toMatchObject({ de: 9, luot: 40, man: 'vao', mo: 0, nop: [], boNghe: false });
     });
 
-    it('đợt 20: đề có phần Nói mà AI chưa bật thì báo phần Viết, Nói tự chấm; AI sẵn sàng thì không báo', async () => {
-        const mo = (state: string) => {
-            giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau({ ai: { state } as never }) } }), 'GET /api/v1/de-luyen/3': tuyenDe() });
-            return renderAppCoTaiKhoan('/de-luyen/3');
-        };
-        const { unmount } = mo('hidden');
-        expect(await screen.findByText(/chưa bật AI/)).toBeTruthy();
-        unmount();
-        mo('ready');
-        await screen.findByRole('heading', { level: 1, name: 'Übungstest A1' });
-        await waitFor(() => expect(screen.queryByText(/chưa bật AI/)).toBeNull());
+    it('máy chủ từ chối bắt đầu (hết lượt của gói): hiện câu của máy chủ kèm lời mời xem gói, ở lại trang bìa', async () => {
+        fakeSpeech();
+        const { goi } = moBia({ tuyen: { 'POST /api/v1/de-luyen/9/bat-dau': () => ({ status: 403, json: { code: 'de_luyen_gioi_han', message: 'Gói của bạn làm được 1 đề luyện và bạn đã dùng hết.' } }) } });
+        fireEvent.click(await nutChinh(/^Bắt đầu thi/));
+        const bao = await screen.findByRole('alert');
+        expect(within(bao).getByText('Gói của bạn làm được 1 đề luyện và bạn đã dùng hết.')).toBeTruthy();
+        expect(duongDan()).toBe('/de-luyen/9');
+        expect(layBai(9)).toBeNull();
+        expect(gui(goi)).toHaveLength(1);
+        // Bấm lại được (nút không kẹt ở trạng thái đang gửi)
+        expect(screen.getByRole('button', { name: /^Bắt đầu thi/ })).toHaveProperty('disabled', false);
     });
 
-    it('24/12: AI đã mở nhưng chưa khai ngày sinh hay chưa đồng ý thì nói việc còn lại, không nói "chưa bật AI"', async () => {
-        for (const state of ['need_birth_date', 'need_consent']) {
-            giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau({ shared: true, ai: { state, min_age: 18 } as never }) } }), 'GET /api/v1/de-luyen/3': tuyenDe() });
-            const { unmount } = renderAppCoTaiKhoan('/de-luyen/3');
-            expect(await screen.findByText(/sau khi bạn khai ngày sinh và đồng ý dùng AI/)).toBeTruthy();
-            expect(screen.queryByText(/chưa bật AI/)).toBeNull();
-            unmount();
-        }
-        // Chưa đủ tuổi: AI không mở được, giữ câu cũ
-        giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau({ ai: { state: 'underage', min_age: 18 } as never }) } }), 'GET /api/v1/de-luyen/3': tuyenDe() });
-        renderAppCoTaiKhoan('/de-luyen/3');
-        expect(await screen.findByText(/chưa bật AI/)).toBeTruthy();
-    });
-
-    it('khách xem thử: không có nút Bắt đầu', async () => {
-        giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau({ guest: true }) } }), 'GET /api/v1/de-luyen/3': tuyenDe({ quota: null }) });
-        renderAppCoTaiKhoan('/de-luyen/3');
-        await screen.findByRole('heading', { level: 1, name: 'Übungstest A1' });
-        await waitFor(() => expect(screen.queryByRole('button', { name: 'Bắt đầu làm' })).toBeNull());
-    });
-
-    it('khách đủ tính năng (shared, 24/12): có nút Bắt đầu như tài khoản thật', async () => {
-        giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau({ shared: true }) } }), 'GET /api/v1/de-luyen/3': tuyenDe() });
-        renderAppCoTaiKhoan('/de-luyen/3');
-        await screen.findByRole('heading', { level: 1, name: 'Übungstest A1' });
-        expect(await screen.findByRole('button', { name: 'Bắt đầu làm' })).toBeTruthy();
-    });
-
-    it('đợt 21: bấm Bắt đầu thì vào thẳng phần đầu tiên chưa làm', async () => {
-        giaNoiDung({
-            'GET /api/v1/de-luyen/3': tuyenDe(),
-            'POST /api/v1/de-luyen/3/bat-dau': () => ({ status: 201, json: { data: luot() } }),
-            'GET /api/v1/de-luyen/luot/40': () => ({ json: { data: luot() } }),
-            'GET /api/v1/nghe/6': () => ({ status: 404, json: { message: 'x' } }),
-        });
-        renderApp('/de-luyen/3');
-        fireEvent.click(await screen.findByRole('button', { name: 'Bắt đầu làm' }));
-        // Phần 1 đã nộp: sang phần 2 (nghe bài 6)
-        await waitFor(() => expect(screen.queryByRole('heading', { name: 'Übungstest A1' })).toBeNull());
-    });
-
-    it('đang làm: đồng hồ, nút Làm tiếp, link phần có đủ tham số, phần đã nộp không có link; còn 5 phút; nộp hỏi lại; kết quả', async () => {
-        const goi = giaNoiDung({
-            'GET /api/v1/de-luyen/3': tuyenDe({ doing: luot() }),
-            'POST /api/v1/de-luyen/luot/40/nop': () => ({ json: { data: XONG } }),
-        });
-        renderApp('/de-luyen/3');
-        expect((await screen.findByRole('timer')).textContent).toBe('10:00');
-        expect(screen.getByText('1/4 phần đã nộp')).toBeTruthy();
-        expect(screen.getByRole('link', { name: 'Làm tiếp: Im Café' }).getAttribute('href')).toBe('/nghe/6/cau-hoi?de=3&luot=40&phan=2');
-        expect(screen.getByText('Còn 3 phần chưa làm. Nộp bây giờ thì các phần đó tính 0 điểm.')).toBeTruthy();
-        // 25/12: cả dòng của phần chưa làm là một link (tên đọc có "Làm phần này" và tên phần); phần đã nộp là dòng thường
-        const links = screen.getAllByRole('link', { name: /^Làm phần này: / });
-        expect(links.map((a) => a.getAttribute('href'))).toEqual(['/nghe/6/cau-hoi?de=3&luot=40&phan=2', '/viet/7?de=3&luot=40&phan=3', '/noi/8?de=3&luot=40&phan=4']);
-        expect(links[0].textContent).toContain('Im Café');
-        expect(links[0].textContent).toContain('Chưa làm');
-        expect(screen.getByText('Đã nộp · 17/25').closest('a')).toBeNull();
-        expect(screen.getByText('Đã nộp · 17/25').closest('li')?.querySelector('svg')).toBeTruthy();
-        expect(screen.queryByText('Còn 5 phút.')).toBeNull();
-
-        // Cho useEffect của đồng hồ chạy (đặt setInterval) trước khi tua giờ; thiếu bước này test hỏng khi máy CI bận
-        await act(async () => {});
-        await act(async () => vi.advanceTimersByTime(301_000));
-        expect(screen.getByRole('timer').textContent).toBe('04:59');
-        expect(screen.getByText('Còn 5 phút.').getAttribute('role')).toBe('status');
-
-        fireEvent.click(screen.getByRole('button', { name: 'Nộp đề' }));
-        const hoi = screen.getByRole('group', { name: 'Còn 3 phần chưa làm. Phần chưa làm tính 0 điểm. Nộp đề bây giờ?' });
-        fireEvent.click(within(hoi).getByRole('button', { name: 'Làm tiếp' }));
-        expect(screen.queryByRole('group')).toBeNull();
-        expect(goi.filter((g) => g.url.endsWith('/nop'))).toHaveLength(0);
-
-        fireEvent.click(screen.getByRole('button', { name: 'Nộp đề' }));
-        fireEvent.click(within(screen.getByRole('group')).getByRole('button', { name: 'Nộp đề' }));
-        const h = await screen.findByRole('heading', { name: 'Kết quả lượt 1' });
-        await waitFor(() => expect(document.activeElement).toBe(h));
-        // Có kết quả rồi thì nút làm lại nằm sau kết quả, không có lời dặn bắt đầu
-        expect(h.compareDocumentPosition(screen.getByRole('button', { name: 'Làm lại đề' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-        expect(screen.queryByText(/đồng hồ .* bắt đầu chạy/)).toBeNull();
-        expect(screen.getByText('Tổng: 57% (57/100)')).toBeTruthy();
-        expect(screen.getByText('Chưa đạt')).toBeTruthy();
-        expect(screen.getByText('Thời gian làm: 15 phút')).toBeTruthy();
-        const kn = screen.getByRole('table', { name: 'Điểm từng kỹ năng' });
-        expect(within(kn).getByRole('rowheader', { name: 'Viết' })).toBeTruthy();
-        expect(within(kn).getByText('68%')).toBeTruthy();
-        const bp = screen.getByRole('table', { name: 'Điểm từng phần' });
-        expect(within(bp).getByText('Không làm · 0/25')).toBeTruthy();
-        expect(within(bp).getByText('17/25')).toBeTruthy();
-        expect(screen.getAllByRole('link', { name: 'Xem bài đã nộp' }).map((a) => a.getAttribute('href'))).toEqual(['/viet/7', '/noi/8']);
-        expect(screen.getByRole('button', { name: 'Làm lại đề' })).toBeTruthy();
-        expect(screen.getByRole('button', { name: /Lượt 1 · 57% · Chưa đạt/ }).getAttribute('aria-pressed')).toBe('true');
-    });
-
-    it('đợt 21: mọi phần đã nộp thì nút chính là Nộp đề, không còn nút Làm tiếp', async () => {
-        const goi = giaNoiDung({
-            'GET /api/v1/de-luyen/3': tuyenDe({ doing: luot({ parts: PHAN.map((p) => ({ ...p, done: true, score: 20, detail: null })) }) }),
-            'POST /api/v1/de-luyen/luot/40/nop': () => ({ json: { data: XONG } }),
-        });
-        renderApp('/de-luyen/3');
-        await screen.findByText('4/4 phần đã nộp');
-        expect(screen.queryByRole('link', { name: /^Làm tiếp/ })).toBeNull();
-        fireEvent.click(screen.getByRole('button', { name: 'Nộp đề' }));
-        fireEvent.click(within(screen.getByRole('group', { name: 'Nộp đề bây giờ?' })).getByRole('button', { name: 'Nộp đề' }));
-        expect(await screen.findByRole('heading', { name: 'Kết quả lượt 1' })).toBeTruthy();
-        expect(goi.filter((g) => g.url.endsWith('/nop'))).toHaveLength(1);
-    });
-
-    it('đợt 21: kết quả có nhãn tự chấm, dòng đếm, không có link xem bài; ngưỡng theo nhóm', async () => {
-        const tu = { self: 1, done: 2, total: 3, language: 1 };
-        giaNoiDung({
-            'GET /api/v1/de-luyen/3': tuyenDe({ attempts: [{ id: 40, no: 1, finished_at: BAY, percent: 57, passed: false }] }),
-            'GET /api/v1/de-luyen/luot/40': () => ({
-                json: {
-                    data: {
-                        ...XONG,
-                        parts: XONG.parts.map((p) => (p.id >= 3 ? { ...p, detail: tu } : p)),
-                        groups: [
-                            { skills: ['read', 'listen', 'write'], percent: 49, min: 60, passed: false },
-                            { skills: ['speak'], percent: 80, min: 60, passed: true },
-                        ],
-                    },
+    it('mất mạng lúc bắt đầu: câu báo chung, không vào phòng thi', async () => {
+        fakeSpeech();
+        moBia({
+            tuyen: {
+                'POST /api/v1/de-luyen/9/bat-dau': () => {
+                    throw new TypeError('mất mạng');
                 },
-            }),
+            },
         });
-        renderApp('/de-luyen/3');
-        fireEvent.click(await screen.findByRole('button', { name: /^Lượt 1/ }));
-        await screen.findByRole('heading', { name: 'Kết quả lượt 1' });
-        expect(within(screen.getByRole('table', { name: 'Điểm từng phần' })).getAllByText('tự chấm')).toHaveLength(2);
-        expect(screen.getByText('2 phần do bạn tự chấm.')).toBeTruthy();
-        expect(screen.queryByRole('link', { name: 'Xem bài đã nộp' })).toBeNull();
-        const nhom = [...document.querySelectorAll('[data-nhom] li')].map((x) => x.textContent);
-        expect(nhom).toEqual(['Đọc + Nghe + Viết: 49% (cần từ 60%), Chưa đạt', 'Nói: 80% (cần từ 60%), Đạt']);
+        fireEvent.click(await nutChinh(/^Bắt đầu thi/));
+        expect((await screen.findByRole('alert')).textContent).toBe('Chưa bắt đầu được. Thử lại.');
+        expect(duongDan()).toBe('/de-luyen/9');
     });
 
-    it('hết giờ: tải lại lượt, máy chủ đã chốt thì sang kết quả', async () => {
-        const goi = giaNoiDung({
-            'GET /api/v1/de-luyen/3': tuyenDe({ doing: luot({ deadline_at: BAY + 2 }) }),
-            'GET /api/v1/de-luyen/luot/40': () => ({ json: { data: XONG } }),
-        });
-        renderApp('/de-luyen/3');
-        expect((await screen.findByRole('timer')).textContent).toBe('00:02');
-        await act(async () => vi.advanceTimersByTime(3000));
-        // vi.waitFor tự đẩy đồng hồ giả mỗi lần thử (findBy của testing-library dựa vào setInterval đang bị giả)
-        await vi.waitFor(() => expect(screen.getByRole('heading', { name: 'Kết quả lượt 1' })).toBeTruthy(), { timeout: 4000, interval: 50 });
-        expect(screen.getByText('Hết giờ. Đề đã được nộp.').getAttribute('role')).toBe('status');
-        expect(goi.filter((g) => g.url === '/api/v1/de-luyen/luot/40')).toHaveLength(1);
-    });
-
-    it('xem lượt cũ; Làm lại đề gọi bắt đầu', async () => {
-        const goi = giaNoiDung({
-            'GET /api/v1/de-luyen/3': tuyenDe({ attempts: [{ id: 40, no: 1, finished_at: BAY - 86400, percent: 57, passed: false }] }),
-            'GET /api/v1/de-luyen/luot/40': () => ({ json: { data: XONG } }),
-            'POST /api/v1/de-luyen/3/bat-dau': () => ({ status: 201, json: { data: luot({ id: 41, no: 2 }) } }),
-        });
-        renderApp('/de-luyen/3');
-        const ds = await screen.findByRole('region', { name: 'Các lượt đã làm' });
-        fireEvent.click(within(ds).getByRole('button', { name: /^Lượt 1 · 57% · Chưa đạt · / }));
-        expect(await screen.findByRole('heading', { name: 'Kết quả lượt 1' })).toBeTruthy();
-        fireEvent.click(screen.getByRole('button', { name: 'Làm lại đề' }));
-        await waitFor(() => expect(screen.queryByRole('heading', { name: 'Kết quả lượt 1' })).toBeNull());
-        expect(goi.filter((g) => g.method === 'POST' && g.url === '/api/v1/de-luyen/3/bat-dau')).toHaveLength(1);
-        expect(screen.queryByRole('region', { name: 'Các lượt đã làm' })).toBeNull();
+    it('một phần của đề chưa tải được: báo, nút Bắt đầu chưa bấm được; Thử lại thì tải lại và bấm được', async () => {
+        let hong = true;
+        const may = mayChuThi();
+        moBia({ tuyen: { 'GET /api/v1/doc/13': (b, u) => (hong ? { status: 500, json: { message: 'lỗi' } } : may.tuyen['GET /api/v1/doc/13'](b, u)) } });
+        const bao = await screen.findByRole('alert');
+        expect(within(bao).getByText('Chưa tải được đề. Kiểm tra mạng rồi thử lại.')).toBeTruthy();
+        expect(screen.getByRole('button', { name: /^Bắt đầu thi/ })).toHaveProperty('disabled', true);
+        hong = false;
+        fireEvent.click(within(bao).getByRole('button', { name: 'Thử lại' }));
+        expect(await nutChinh(/^Bắt đầu thi/)).toBeTruthy();
+        expect(screen.queryByRole('alert')).toBeNull();
+        expect(document.querySelector('[data-phan-thi]')).not.toBeNull();
     });
 
     it('đề không có (404) hay mã sai: trang không thấy', async () => {
-        giaNoiDung();
-        renderApp('/de-luyen/abc');
-        expect(await screen.findByRole('heading', { level: 1 })).toBeTruthy();
-        expect(screen.queryByRole('button', { name: 'Bắt đầu làm' })).toBeNull();
+        giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau() } }), 'GET /api/v1/de-luyen/77': () => ({ status: 404, json: { code: 'khong_thay', message: '' } }) });
+        const { unmount } = renderAppCoTaiKhoan('/de-luyen/77');
+        expect(await screen.findByRole('heading', { name: 'Không tìm thấy trang này' })).toBeTruthy();
+        unmount();
+        renderAppCoTaiKhoan('/de-luyen/abc');
+        expect(await screen.findByRole('heading', { name: 'Không tìm thấy trang này' })).toBeTruthy();
+    });
+});
+
+describe('Trang bìa của đề: ai chấm Viết và Nói', () => {
+    it('AI dùng được: dòng luật nói AI chấm; AI ẩn hay chưa đủ tuổi: tự chấm, không có nút bật', async () => {
+        const { unmount } = moBia({ toi: { ai: SAN_SANG } });
+        expect(await screen.findByText('Viết và Nói do AI chấm sau khi bạn nộp.')).toBeTruthy();
+        expect(screen.queryByRole('button', { name: 'Bật AI chấm' })).toBeNull();
+        unmount();
+        for (const ai of [{ state: 'hidden' }, { state: 'underage', min_age: 18 }] as Toi['ai'][]) {
+            const man = moBia({ toi: { ai } });
+            expect(await screen.findByText('Viết và Nói: bạn tự chấm theo bài mẫu.')).toBeTruthy();
+            await nutChinh(/^Bắt đầu thi/);
+            expect(screen.queryByRole('button', { name: 'Bật AI chấm' })).toBeNull();
+            man.unmount();
+        }
+    });
+
+    it('AI đã mở nhưng chưa khai ngày sinh hay chưa đồng ý (khách dùng chung trên web thật): có nút "Bật AI chấm" mở cổng AI ngay trên trang bìa', async () => {
+        const { unmount } = moBia({ toi: { shared: true, ai: { state: 'need_birth_date', min_age: 18 } } });
+        expect(await screen.findByText('Viết và Nói: bạn tự chấm theo bài mẫu.')).toBeTruthy();
+        fireEvent.click(screen.getByRole('button', { name: 'Bật AI chấm' }));
+        const phieu = hoi('Bật AI chấm');
+        // Bước khai ngày sinh của cổng AI: ba ô chọn ngày, tháng, năm
+        expect(within(phieu).getAllByRole('combobox')).toHaveLength(3);
+        unmount();
+
+        moBia({ toi: { ai: { state: 'need_consent', min_age: 18, consent_version: '2026-11', tier: 'free' } } });
+        fireEvent.click(await screen.findByRole('button', { name: 'Bật AI chấm' }));
+        expect(within(hoi('Bật AI chấm')).getAllByRole('button').length).toBeGreaterThan(0);
+    });
+
+    it('đề chỉ có phần Viết: một phần thi nên không lặp "Cả đề … phút"; dòng luật chỉ nói về bài viết', async () => {
+        const { unmount } = moBia({ de: DE_VIET_C2, doi: { format: { modules: [{ skill: 'write', minutes: 80, parts: [21, 22] }], plays: {} } }, toi: { ai: SAN_SANG } });
+        expect(await screen.findByText('Bài viết do AI chấm sau khi bạn nộp.')).toBeTruthy();
+        await nutChinh(/^Bắt đầu thi/);
+        expect(within(document.querySelector('[data-phan-thi]') as HTMLElement).getAllByRole('listitem').map((li) => li.textContent)).toEqual(['SchreibenViết80 phút']);
+        expect(screen.queryByText(/^Cả đề/)).toBeNull();
+        expect(screen.getByText('Đạt từ 60/100 điểm')).toBeTruthy();
+        // Không có phần Nghe: không có luật nghe, không có nút thử loa; một đồng hồ cho cả bài
+        expect(screen.queryByText('Bài nghe tự phát. Không dừng, không nghe lại.')).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Thử loa' })).toBeNull();
+        expect(screen.getByText('Hết giờ thì bài tự nộp.')).toBeTruthy();
+        unmount();
+
+        // Máy chủ bản cũ chưa trả format: phần thi không có số phút riêng thì vẫn ghi "Cả đề … phút". Đề đổi khuôn (hết format) nên
+        // tờ đề đã dựng ở lần mở trước không được dùng lại
+        moBia({ de: DE_VIET_C2 });
+        expect(await screen.findByText('Bài viết: bạn tự chấm theo bài mẫu.')).toBeTruthy();
+        expect(await screen.findByText('Cả đề 80 phút')).toBeTruthy();
+    });
+
+    it('đề theo chứng chỉ không có ngưỡng đạt: không ghi "Đạt từ"; đề cũ không có thang điểm: ngưỡng theo phần trăm', async () => {
+        const { unmount } = moBia({ doi: { scoring: { raw_max: 30, scaled_max: 25, pass_points: null } } });
+        await nutChinh(/^Bắt đầu thi/);
+        expect(screen.getByText('Cả đề 80 phút')).toBeTruthy();
+        expect(screen.queryByText(/^Đạt từ/)).toBeNull();
+        unmount();
+        moBia({ doi: { scoring: undefined } });
+        expect(await screen.findByText('Đạt từ 60%')).toBeTruthy();
+    });
+});
+
+describe('Trang bìa của đề: phần Nghe và giọng đọc của máy', () => {
+    it('thử loa: máy đọc một câu tiếng Đức, đọc xong thì báo loa nghe được', async () => {
+        const giong = fakeSpeech();
+        moBia();
+        await nutChinh(/^Bắt đầu thi/);
+        expect(screen.getByText('Nghe một câu để chỉnh âm lượng.')).toBeTruthy();
+        fireEvent.click(screen.getByRole('button', { name: 'Thử loa' }));
+        await waitFor(() => expect(giong.spoken).toHaveLength(1));
+        expect(giong.spoken[0].text).toBe('Dies ist ein Tontest. Hören Sie mich gut?');
+        expect(screen.getByText('Đang đọc câu thử…').getAttribute('role')).toBe('status');
+        expect(screen.getByRole('button', { name: 'Thử loa' })).toHaveProperty('disabled', true);
+        giong.finish();
+        expect(await screen.findByText('Loa nghe được')).toBeTruthy();
+    });
+
+    it('máy không có giọng tiếng Đức: bấm Bắt đầu thì hỏi; "Để sau" không tạo lượt; "Làm đề, bỏ phần Nghe" thì phần Nghe coi như đã nộp', async () => {
+        fakeSpeech([{ lang: 'en-US', name: 'Sam' }]);
+        const { goi } = moBia();
+        fireEvent.click(await nutChinh(/^Bắt đầu thi/));
+        const phieu = await screen.findByRole('dialog', { name: 'Máy chưa có giọng đọc tiếng Đức' });
+        expect(within(phieu).getByText(/^Android:/)).toBeTruthy();
+        expect(within(phieu).getByText(/^iPhone:/)).toBeTruthy();
+        expect(screen.getByText('Máy này chưa có giọng đọc tiếng Đức.')).toBeTruthy();
+        fireEvent.click(within(phieu).getByRole('button', { name: 'Để sau' }));
+        expect(gui(goi)).toEqual([]);
+        expect(duongDan()).toBe('/de-luyen/9');
+
+        fireEvent.click(await nutChinh(/^Bắt đầu thi/));
+        fireEvent.click(within(await screen.findByRole('dialog', { name: 'Máy chưa có giọng đọc tiếng Đức' })).getByRole('button', { name: 'Làm đề, bỏ phần Nghe' }));
+        await waitFor(() => expect(duongDan()).toBe('/de-luyen/9/thi'));
+        // Phần Nghe khoá lại ngay, phần của nó chờ gửi (0 điểm); bắt đầu từ phần Đọc
+        expect(layBai(9)).toMatchObject({ boNghe: true, nop: [0], choGui: [1], mo: 1, man: 'vao' });
+        expect(await screen.findByRole('heading', { level: 1, name: 'Lesen' })).toBeTruthy();
+    });
+
+    it('trình duyệt không có giọng đọc nào: thử loa cũng mở phiếu hướng dẫn', async () => {
+        fakeSpeech([]);
+        moBia();
+        await nutChinh(/^Bắt đầu thi/);
+        fireEvent.click(screen.getByRole('button', { name: 'Thử loa' }));
+        expect(await screen.findByRole('dialog', { name: 'Máy chưa có giọng đọc tiếng Đức' })).toBeTruthy();
+    });
+});
+
+describe('Trang bìa của đề: bài đang làm dở và lượt cũ', () => {
+    const dangDoc = () => datBai({ ...baiMoi(deThiMau(), 40), man: 'lam', mo: 1, pi: 1, nop: [0], het: { 1: Date.now() + 600_000 }, tl: { 2: { 131: 'Richtig' } } });
+
+    it('bài đang làm dở ở máy này: nói đang ở phần nào, nút chính là "Làm tiếp" (không gọi máy chủ), vào lại đúng chỗ', async () => {
+        dangDoc();
+        const { goi } = moBia();
+        expect(await screen.findByText('Bạn đang làm dở: phần Đọc.')).toBeTruthy();
+        fireEvent.click(await nutChinh(/^Làm tiếp/));
+        await waitFor(() => expect(duongDan()).toBe('/de-luyen/9/thi'));
+        expect(gui(goi)).toEqual([]);
+        expect(await screen.findByRole('heading', { level: 2, name: 'Teil 1' })).toBeTruthy();
+    });
+
+    it('đã nộp hết các phần thi, còn bước chấm: nói rõ như vậy', async () => {
+        datBai({ ...baiMoi(deThiMau(), 40), man: 'cham', mo: 3, pi: 4, nop: [0, 1, 2, 3], tl: { 4: { text: 'Hallo' } } });
+        moBia();
+        expect(await screen.findByText('Bạn đã nộp hết các phần, còn bước chấm.')).toBeTruthy();
+    });
+
+    it('bỏ bài đang làm: hỏi trước; "Ở lại" giữ nguyên; "Nộp và bỏ" chốt lượt ở máy chủ, xoá bài ở máy, trang bìa về lại lúc chưa làm', async () => {
+        dangDoc();
+        const { goi } = moBia();
+        await nutChinh(/^Làm tiếp/);
+        fireEvent.click(screen.getByRole('button', { name: 'Bỏ bài này, làm lại từ đầu' }));
+        expect(within(hoi('Bỏ bài đang làm?')).getByText('Lượt này sẽ được nộp với những phần bạn đã nộp. Phần chưa nộp tính 0 điểm.')).toBeTruthy();
+        fireEvent.click(within(hoi('Bỏ bài đang làm?')).getByRole('button', { name: 'Ở lại' }));
+        expect(layBai(9)).not.toBeNull();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Bỏ bài này, làm lại từ đầu' }));
+        fireEvent.click(within(hoi('Bỏ bài đang làm?')).getByRole('button', { name: 'Nộp và bỏ' }));
+        await waitFor(() => expect(layBai(9)).toBeNull());
+        expect(gui(goi)).toEqual([['/api/v1/de-luyen/luot/40/nop', {}]]);
+        await waitFor(() => expect(document.querySelector('[data-dang-do]')).toBeNull());
+        expect(screen.queryByRole('button', { name: 'Bỏ bài này, làm lại từ đầu' })).toBeNull();
+    });
+
+    it('bài lưu ở máy mà máy chủ đã chốt lượt (quá hạn, hay nộp từ máy khác): bỏ bài lưu, hiện lần gần nhất và nút "Làm lại"', async () => {
+        dangDoc();
+        const xong = luotThi({ status: 'done' }, { 1: { score: 6 }, 2: { score: 4 }, 3: { score: 4 }, 4: { score: 5 }, 5: { score: 2 } });
+        moBia({ doi: { attempts: [{ id: 40, no: 1, finished_at: 1_800_003_000, percent: 70, passed: true }] }, tuyen: { 'GET /api/v1/de-luyen/luot/40': () => ({ json: { data: xong } }) } });
+        await waitFor(() => expect(layBai(9)).toBeNull());
+        const lan = await waitFor(() => {
+            const x = document.querySelector<HTMLElement>('[data-lan-truoc]');
+            if (!x) throw new Error('chưa có');
+            return x;
+        });
+        expect(lan.textContent).toBe('Lần gần nhất70%Đạt');
+        expect(await nutChinh(/^Làm lại/)).toBeTruthy();
+        expect(document.querySelector('[data-dang-do]')).toBeNull();
+        fireEvent.click(lan);
+        await waitFor(() => expect(duongDan()).toBe('/de-luyen/9/ket-qua/40'));
+    });
+
+    it('bài lưu ở máy mà lượt không còn ở máy chủ (404): bỏ bài lưu', async () => {
+        dangDoc();
+        moBia({ tuyen: { 'GET /api/v1/de-luyen/luot/40': () => ({ status: 404, json: { code: 'khong_thay', message: '' } }) } });
+        await waitFor(() => expect(layBai(9)).toBeNull());
+        expect(await nutChinh(/^Bắt đầu thi/)).toBeTruthy();
+    });
+
+    it('lượt đang làm ở máy khác (tài khoản thường): báo, nút chính nộp lượt đó rồi mở lượt mới', async () => {
+        fakeSpeech();
+        const { goi } = moBia({ doi: { doing: luotThi({ id: 41 }) }, tuyen: { 'POST /api/v1/de-luyen/luot/41/nop': () => ({ json: { data: luotThi({ id: 41, status: 'done' }) } }) } });
+        expect(await screen.findByText('Có một lượt đang làm dở ở máy khác.')).toBeTruthy();
+        fireEvent.click(await nutChinh(/^Nộp lượt đó, bắt đầu lượt mới/));
+        await waitFor(() => expect(duongDan()).toBe('/de-luyen/9/thi'));
+        expect(gui(goi)).toEqual([['/api/v1/de-luyen/luot/41/nop', {}], ['/api/v1/de-luyen/9/bat-dau', {}]]);
+        expect(layBai(9)?.luot).toBe(40);
+    });
+
+    it('lần gần nhất chưa đạt, hoặc đề không có ngưỡng: ghi đúng như vậy', async () => {
+        const { unmount } = moBia({ doi: { attempts: [{ id: 38, no: 2, finished_at: 1_800_003_000, percent: 45, passed: false }, { id: 37, no: 1, finished_at: 1_800_000_000, percent: 80, passed: true }] } });
+        await nutChinh(/^Làm lại/);
+        expect(document.querySelector('[data-lan-truoc]')?.textContent).toBe('Lần gần nhất45%Chưa đạt');
+        unmount();
+        moBia({ doi: { attempts: [{ id: 38, no: 1, finished_at: 1_800_003_000, percent: 45, passed: null }] } });
+        await nutChinh(/^Làm lại/);
+        expect(document.querySelector('[data-lan-truoc]')?.textContent).toBe('Lần gần nhất45%');
+    });
+});
+
+describe('Trang bìa của đề: khách xem thử', () => {
+    it('khách chỉ xem (guest): xem được đề, không có nút Bắt đầu, không có dòng luật về chấm', async () => {
+        moBia({ toi: { guest: true }, doi: { quota: null } });
+        expect((await screen.findByText('Chế độ xem thử này chỉ xem được đề.')).hasAttribute('data-chi-xem')).toBe(true);
+        await waitFor(() => expect(document.querySelector('[data-phan-thi]')).not.toBeNull());
+        expect(screen.queryByRole('button', { name: /^Bắt đầu thi/ })).toBeNull();
+        expect(screen.queryByText(/tự chấm theo bài mẫu/)).toBeNull();
+        // Vẫn thử loa được
+        expect(screen.getByRole('button', { name: 'Thử loa' })).toBeTruthy();
+    });
+
+    it('khách dùng chung đủ tính năng (web thật): có nút Bắt đầu, mở lượt của riêng máy này; lượt dở của người xem thử khác không tính là "máy khác"', async () => {
+        fakeSpeech();
+        const { goi } = moBia({ toi: { shared: true }, doi: { doing: luotThi({ id: 41 }), attempts: [{ id: 30, no: 1, finished_at: 1_800_000_000, percent: 90, passed: true }] } });
+        const batDau = await nutChinh(/^Bắt đầu thi/);
+        expect(document.querySelector('[data-may-khac]')).toBeNull();
+        // Lần gần nhất của khách lấy từ máy này, không lấy lượt của người khác trong tài khoản chung
+        expect(document.querySelector('[data-lan-truoc]')).toBeNull();
+        fireEvent.click(batDau);
+        await waitFor(() => expect(duongDan()).toBe('/de-luyen/9/thi'));
+        expect(gui(goi)).toEqual([['/api/v1/de-luyen/9/bat-dau', { fresh: true }]]);
+    });
+
+    it('khách dùng chung đã làm đề này ở máy này: lần gần nhất lấy từ kết quả giữ ở máy', async () => {
+        const kq = luotThi({ status: 'done' }, { 1: { score: 6 }, 2: { score: 4 }, 3: { score: 4 }, 4: { score: 5 }, 5: { score: 2 } });
+        luuKetQua(9, baiMoi(deThiMau(), 40), kq);
+        moBia({ toi: { shared: true }, tuyen: { 'GET /api/v1/de-luyen/luot/40': () => ({ json: { data: kq } }) } });
+        await nutChinh(/^Làm lại/);
+        expect(document.querySelector('[data-lan-truoc]')?.textContent).toBe('Lần gần nhất70%Đạt');
+    });
+});
+
+describe('Trang bìa của đề: đề có dạng bài chế độ thi chưa làm được', () => {
+    it('có câu hỏi ghép cặp trong phần Đọc: nói rõ và không có nút Bắt đầu', async () => {
+        const noiDung = { '/doc/13': { id: 13, title: 'Zwei E-Mails', paragraphs: ['Hallo'], questions: [{ id: 131, kind: 'detail', question: 'Was passt?', options: [], type: 'match' }] } };
+        moBia({ noiDung });
+        expect((await screen.findByText('Đề này có dạng bài mà chế độ thi chưa làm được, nên chưa bắt đầu được.')).hasAttribute('data-khong-lam-duoc')).toBe(true);
+        expect(screen.queryByRole('button', { name: /^Bắt đầu thi/ })).toBeNull();
+        // Vẫn xem được các phần thi của đề
+        expect(document.querySelector('[data-phan-thi]')).not.toBeNull();
+    });
+
+    it('bài nghe không có lời thoại để giọng của máy đọc: cũng không cho bắt đầu', async () => {
+        const noiDung = { '/nghe/11': { id: 11, title: 'Kurze Gespräche', kind: 'file', audio_url: '/x.mp3', video_id: null, questions: [{ id: 111, kind: 'detail', question: 'Wo?', options: ['a', 'b', 'c'] }], segments: [] } };
+        moBia({ noiDung });
+        expect(await screen.findByText('Đề này có dạng bài mà chế độ thi chưa làm được, nên chưa bắt đầu được.')).toBeTruthy();
     });
 });

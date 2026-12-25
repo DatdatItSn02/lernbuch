@@ -13,7 +13,7 @@ import { LoiApi } from '../../lib/api';
 import { apiDe, type DeChiTiet, type LuotDaLam } from '../../lib/deLuyen';
 import { canSpeak, germanVoices, speak } from '../../lib/speech';
 import { CAU_THU_LOA, TEN_PHAN_THI } from '../../lib/thi/cauLenh';
-import { phutVe, type DeThi } from '../../lib/thi/deThi';
+import { kyNangTuDo, loaiTuDo, phutVe, type DeThi } from '../../lib/thi/deThi';
 import { taiDeThi } from '../../lib/thi/taiDe';
 import { baiMoi, boBai, choVao, datBai, hetPhanThi, ketQuaGanNhat, layBai, type BaiThi } from '../../lib/thi/trangThai';
 import { useApi } from '../../lib/useApi';
@@ -127,8 +127,11 @@ function Bia({ de, taiLai }: { de: DeChiTiet; taiLai: () => void }) {
         };
     }, [luotLuu, de.id, taiLai]);
 
+    // Đề có phần chế độ thi chưa trình bày được (dạng câu hỏi lạ, bài nghe không lời thoại): không cho bắt đầu, kể cả làm tiếp
+    const khongLamDuoc = (thi?.khongLamDuoc.length ?? 0) > 0;
     const coNghe = de.parts.some((p) => p.skill === 'listen');
-    const coTuDo = de.parts.some((p) => p.skill === 'speak') || (thi?.phan.some((p) => p.skill === 'write' && p.kieu === 'free') ?? de.parts.some((p) => p.skill === 'write'));
+    // Đề có bài viết tự do hay bài nói: một dòng luật nói ai chấm (tờ đề chưa tải xong thì đoán theo kỹ năng của các phần)
+    const tuDo = loaiTuDo(thi ? kyNangTuDo(thi) : de.parts.map((p) => p.skill).filter((k) => k === 'write' || k === 'speak'));
     const aiSan = toi?.ai?.state === 'ready';
     const aiCanKhai = toi?.ai?.state === 'need_birth_date' || toi?.ai?.state === 'need_consent';
     // Tài khoản thường: máy chủ có lượt đang làm mà máy này không giữ bài của lượt đó (làm ở máy khác). Khách dùng chung thì mỗi
@@ -222,10 +225,13 @@ function Bia({ de, taiLai }: { de: DeChiTiet; taiLai: () => void }) {
                             </li>
                         ))}
                     </ol>
-                    <p className="mt-2.5 flex flex-wrap justify-between gap-x-3 gap-y-0.5 pr-4 pl-3 font-bold tabular-nums">
-                        <span className="whitespace-nowrap">{t('thi.bia.caDe', { n: so(de.minutes) })}</span>
-                        {dat && <span className="whitespace-nowrap">{dat}</span>}
-                    </p>
+                    {/* Đề một phần thi: dòng của phần thi đã ghi số phút, không lặp lại "Cả đề … phút" */}
+                    {(moDun.length > 1 || moDun[0]?.phut == null || dat) && (
+                        <p className="mt-2.5 flex flex-wrap justify-between gap-x-3 gap-y-0.5 pr-4 pl-3 font-bold tabular-nums">
+                            {(moDun.length > 1 || moDun[0]?.phut == null) && <span className="whitespace-nowrap">{t('thi.bia.caDe', { n: so(de.minutes) })}</span>}
+                            {dat && <span className="whitespace-nowrap">{dat}</span>}
+                        </p>
+                    )}
                 </>
             ) : loiTai ? (
                 <div role="alert" className="mt-[22px] rounded-md border-[1.5px] border-line-strong p-4">
@@ -283,11 +289,11 @@ function Bia({ de, taiLai }: { de: DeChiTiet; taiLai: () => void }) {
                 {coNghe && <Luat icon={<Headphones size={20} aria-hidden="true" />} chu={t('thi.bia.luatNghe')} />}
                 <Luat icon={<EyeOff size={20} aria-hidden="true" />} chu={t('thi.bia.luatTra')} />
                 <Luat icon={<Clock size={20} aria-hidden="true" />} chu={t(moDun.length > 1 ? 'thi.bia.luatGio' : 'thi.bia.luatGioMot')} />
-                {coTuDo && !chiXem && (
+                {tuDo && !chiXem && (
                     <li className="grid grid-cols-[24px_minmax(0,1fr)] items-start gap-2.5">
                         <Sparkles size={20} aria-hidden="true" className="mt-0.5 text-ink-2" />
                         <p>
-                            {t(aiSan ? 'thi.bia.luatAi' : 'thi.bia.luatTuCham')}
+                            {t(`thi.bia.${aiSan ? 'luatAi' : 'luatTuCham'}.${tuDo}`)}
                             {!aiSan && aiCanKhai && (
                                 <>
                                     {' '}
@@ -328,9 +334,9 @@ function Bia({ de, taiLai }: { de: DeChiTiet; taiLai: () => void }) {
             )}
 
             <div data-an-khi-go className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-10 grid gap-1 border-t border-line bg-paper px-5 py-3 md:static md:mt-7 md:border-0 md:bg-transparent md:p-0 print:hidden">
-                {chiXem ? (
-                    <p data-chi-xem className="mx-auto w-full max-w-[32.5rem] rounded-md bg-sunken px-4 py-3 text-center font-semibold md:max-w-none">
-                        {t('thi.bia.chiXem')}
+                {chiXem || khongLamDuoc ? (
+                    <p data-chi-xem={chiXem ? '' : undefined} data-khong-lam-duoc={chiXem ? undefined : ''} className="mx-auto w-full max-w-[32.5rem] rounded-md bg-sunken px-4 py-3 text-center font-semibold md:max-w-none">
+                        {t(chiXem ? 'thi.bia.chiXem' : 'thi.bia.khongLamDuoc')}
                     </p>
                 ) : (
                     <>

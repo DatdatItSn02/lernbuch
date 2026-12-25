@@ -6,7 +6,7 @@ import { AnhPhu } from '../../components/OAnh';
 import { bia } from '../../lib/bia';
 import type { KyNang, MucDuc } from '../../lib/deLuyen';
 import { TEN_PHAN_THI } from '../../lib/thi/cauLenh';
-import type { DeThi, MoDun, PhanThi } from '../../lib/thi/deThi';
+import { loaiTuDo, type DeThi, type MoDun, type PhanThi, type PhanTuDo } from '../../lib/thi/deThi';
 import { daLamPhan, diemXemTruoc, soOTuCham, type AiTT, type BaiThi, type TuChamTT } from '../../lib/thi/trangThai';
 import { demTu } from '../../lib/viet';
 import { so, t } from '../../i18n';
@@ -34,6 +34,7 @@ function nhacTeil(p: PhanThi): string | null {
     if (p.skill === 'listen') return t('thi.vao.nghe', { n: p.lan });
     if (p.skill === 'speak') return p.giay >= 90 ? t('thi.vao.noiPhut', { n: so(Math.round(p.giay / 60)) }) : t('thi.vao.noiGiay', { n: so(p.giay) });
     if (p.skill === 'write' && p.kieu === 'free') return t('thi.vao.vietTu', { n: so(p.soTu) });
+    if (p.skill === 'write' && p.kieu === 'rewrite') return t('thi.vao.vietCau', { n: so(p.cau.length) });
     return null;
 }
 
@@ -85,7 +86,7 @@ export function DangCham({ ds, ai, coMay, tieuDe }: { ds: PhanThi[]; ai: Record<
     return (
         <TamGiay>
             <h1 ref={tieuDe} tabIndex={-1} className="font-display text-[1.75rem] leading-[1.12] font-extrabold tracking-[-0.02em] outline-none">
-                {t('thi.cham.aiDang')}
+                {t(`thi.cham.aiDang.${loaiTuDo(ds.map((p) => p.skill)) ?? 'ca'}`)}
             </h1>
             {coMay && <p className="mt-1 text-ink-2">{t('thi.cham.mayXong')}</p>}
             <ol className="mt-[18px] mb-3.5 border-t border-line">
@@ -155,15 +156,14 @@ export function TuCham({
     onDoi,
     tieuDe,
 }: {
-    p: PhanThi & { skill: 'write' | 'speak' };
+    p: PhanTuDo;
     bai: BaiThi;
     tc: TuChamTT;
     url: string | null;
     onDoi: (tc: TuChamTT) => void;
     tieuDe: RefObject<HTMLHeadingElement | null>;
 }) {
-    const y = p.skill === 'write' && p.kieu === 'form' ? [] : p.y;
-    const mau = p.skill === 'write' && p.kieu === 'form' ? null : p.mau;
+    const { y, mau } = p;
     const viet = p.skill === 'write';
     const chu = bai.tl[p.id]?.text?.trim() ?? '';
     return (
@@ -231,13 +231,13 @@ export function TuCham({
     );
 }
 
-/** Thanh dưới của bước tự chấm: điểm xem trước của phần này và nút sang bước sau. */
-export function ChanTuCham({ p, tc, cuoi, dangGui, onTiep }: { p: PhanThi; tc: TuChamTT; cuoi: boolean; dangGui: boolean; onTiep: () => void }) {
+/** Thanh dưới của bước tự chấm: điểm xem trước của phần này và nút sang bước sau. diem: điểm xem trước tính sẵn (đề viết lại câu). */
+export function ChanTuCham({ p, tc, diem, cuoi, dangGui, onTiep }: { p: PhanThi; tc: TuChamTT; diem?: number; cuoi: boolean; dangGui: boolean; onTiep: () => void }) {
     return (
         <>
             <p className="grid text-[0.8125rem] leading-[1.15] font-semibold text-on-box-2">
                 <span>{t('thi.cham.diemPhan')}</span>
-                <b data-diem-xem className="font-display text-[1.35rem] font-extrabold text-on-box tabular-nums">{`${so(diemXemTruoc(p, tc))}/${so(p.diem)}`}</b>
+                <b data-diem-xem className="font-display text-[1.35rem] font-extrabold text-on-box tabular-nums">{`${so(diem ?? diemXemTruoc(p, tc))}/${so(p.diem)}`}</b>
             </p>
             <button type="button" onClick={onTiep} disabled={dangGui} className={NUT_THI_CHINH}>
                 {cuoi ? t('deLuyen.xemKetQua') : t('thi.tiep')}
@@ -294,7 +294,9 @@ export function BangTraLoi({ de, bai, mo, onToi, onNop }: { de: DeThi; bai: BaiT
                     p.skill === 'write'
                         ? p.kieu === 'form'
                             ? t('thi.phieu.soO', { x: so(p.o.filter((o) => (tl[o.id] ?? '').trim() !== '').length), n: so(p.o.length) })
-                            : t('thi.phieu.soTu', { n: so(demTu(tl.text ?? '')) })
+                            : p.kieu === 'rewrite'
+                              ? t('thi.phieu.soCauViet', { x: so(p.cau.filter((c) => (tl[c.id] ?? '').trim() !== '').length), n: so(p.cau.length) })
+                              : t('thi.phieu.soTu', { n: so(demTu(tl.text ?? '')) })
                         : (bai.ghi[p.id] ?? 0) > 0
                           ? t('thi.noi.daGhi', { x: phutGiay(bai.ghi[p.id]) })
                           : daLamPhan(bai, p)

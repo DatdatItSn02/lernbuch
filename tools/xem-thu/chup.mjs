@@ -85,6 +85,21 @@ const CANH = [
             c('s-xem', { bai: baiCuoi, caTrang: true, buoc: async (p) => { await nopHet(p); await p.getByRole('button', { name: 'Xem lại bài làm' }).click(); await p.waitForTimeout(1500); } }),
         ];
     }),
+    // Đề 32 (de-thi.ts): đề luyện Viết có viết lại câu với từ bắt buộc: Teil đang làm, bước tự kiểm, xem lại
+    ...[['hep'], ['dien-thoai'], ['dien-thoai', true], ['may-tinh'], ['may-tinh', true]].flatMap(([co, toi], i) => {
+        const c = (ten, them = {}) => ({ ten: `thi-${i}${ten}-${co}`, co, toi, ai: true, d: '/de-luyen/32', ...them });
+        const vao = async (p) => { await p.getByRole('button', { name: /^(Bắt đầu thi|Làm tiếp)/ }).click(); await p.waitForTimeout(900); };
+        const b32 = (them) => bai({ de: 32, luot: 320, mo: 0, pi: 0, ...them });
+        const tl = { 3201: { 1: 'Obwohl es stark regnete, fand das Spiel trotzdem statt.', 2: 'Der Bericht muss am Freitag fertig sein.', 3: 'Sie kommt nicht zur Besprechung, weil sie keine Zeit hat.' } };
+        const baiTuDo = 'Viele Beschäftigte lesen abends noch dienstliche Nachrichten. Ich halte das für ein Problem, weil niemand mehr richtig abschalten kann.';
+        return [
+            c('t-bia-vl', { caTrang: true }),
+            c('u-viet-lai', { bai: () => b32({ het: { 0: Date.now() + 71.5 * 60000 }, tl }), buoc: vao }),
+            c('u2-viet-lai-ca', { bai: () => b32({ het: { 0: Date.now() + 71.5 * 60000 }, tl }), caTrang: true, buoc: vao }),
+            c('v-tu-kiem', { ai: undefined, bai: () => b32({ man: 'cham', nop: [0], tl: { ...tl, 3202: { text: baiTuDo } }, vl: { 3201: { 1: ['meaning', 'form'], 3: ['meaning'] } } }), caTrang: true, buoc: vao }),
+            c('w-xem-vl', { ai: undefined, bai: () => b32({ man: 'cham', nop: [0], tl, vl: { 3201: { 1: ['meaning', 'form'], 3: ['meaning'] } } }), caTrang: true, buoc: async (p) => { await vao(p); await p.getByRole('button', { name: /^Xem kết quả/ }).click(); await p.getByRole('heading', { name: 'Kết quả' }).waitFor({ timeout: 20000 }); await p.getByRole('button', { name: 'Xem lại bài làm' }).click(); await p.waitForTimeout(1500); } }),
+        ];
+    }),
     // Giao diện L, đợt 27: h = Hôm nay
     ...[['hep'], ['dien-thoai'], ['may-tinh-bang'], ['may-tinh'], ['dien-thoai', true], ['may-tinh', true]].flatMap(([co, toi], i) => [
         { ten: `h${i}-${co}`, co, toi, ai: true, d: '/hom-nay', caTrang: true },
@@ -252,7 +267,7 @@ const CANH = [
 
 /** Bài thi đang làm dở của đề 30 (hình của lib/thi/trangThai BaiThi). */
 function bai(them) {
-    return { v: 1, de: 30, luot: 300, man: 'lam', mo: 0, pi: 0, tl: {}, nghe: {}, het: {}, hetDe: null, nop: [], choGui: [], kq: {}, ghi: {}, chu: {}, song: {}, noiXong: [], im: [], ai: {}, tc: {}, ci: 0, boNghe: false, bao5: [], ...them };
+    return { v: 1, de: 30, luot: 300, man: 'lam', mo: 0, pi: 0, tl: {}, nghe: {}, het: {}, hetDe: null, nop: [], choGui: [], kq: {}, ghi: {}, chu: {}, song: {}, noiXong: [], im: [], ai: {}, tc: {}, vl: {}, ci: 0, boNghe: false, bao5: [], ...them };
 }
 
 const RA = '/tmp/xem-thu';
@@ -270,7 +285,7 @@ for (const c of CHON) {
         window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
     });
     p.on('pageerror', (e) => console.log(`LỖI ${c.ten}: ${e.message}`));
-    if (c.bai) await p.addInitScript(([k, v]) => localStorage.setItem(k, v), ['lb.thi.30', JSON.stringify(c.bai())]);
+    if (c.bai) await p.addInitScript(([k, v]) => localStorage.setItem(k, v), [`lb.thi.${c.bai().de}`, JSON.stringify(c.bai())]);
     await p.goto(`http://127.0.0.1:5199/tools/xem-thu/index.html?d=${encodeURIComponent(c.d)}${c.toi ? '&toi=1' : ''}${c.ai ? '&ai=1' : ''}${c.bt ? `&bt=${c.bt}` : ''}`);
     await p.locator('#root > *').first().waitFor({ timeout: 60000 });
     await p.waitForTimeout(1200);

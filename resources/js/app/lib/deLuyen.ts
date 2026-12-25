@@ -2,6 +2,7 @@
 import { useSearchParams } from 'react-router';
 import { api } from './api';
 import { quenDaTai } from './useApi';
+import type { KetQuaCauVietLai } from './viet';
 
 export type KyNang = 'read' | 'listen' | 'write' | 'speak';
 
@@ -75,10 +76,17 @@ export type DeChiTiet = {
 };
 
 /** Đợt 26, chế độ thi: một phần trong lượt nộp theo phần thi. */
-export type PhanNop = { part: number; answers?: { question_id: number; choice: string }[]; fields?: Record<string, string>; self?: { done: boolean[]; language: MucDuc } };
+export type PhanNop = {
+    part: number;
+    answers?: { question_id: number; choice: string }[];
+    fields?: Record<string, string>;
+    /** Viết lại câu: các câu đã viết kèm ô tự kiểm đã đánh dấu. */
+    items?: { id: string; answer: string; checks: string[] }[];
+    self?: { done: boolean[]; language: MucDuc };
+};
 
-/** Kết quả một phần sau lượt nộp: review là từng câu (Đọc, Nghe), từng ô (biểu mẫu), null (tự chấm). */
-export type KetQuaPhanNop = { recorded: boolean; score: number | null; points: number; review: KetQuaCauThi[] | KetQuaOThi[] | null };
+/** Kết quả một phần sau lượt nộp: review là từng câu (Đọc, Nghe), từng ô (biểu mẫu), từng câu viết lại, null (tự chấm). */
+export type KetQuaPhanNop = { recorded: boolean; score: number | null; points: number; review: KetQuaCauThi[] | KetQuaOThi[] | KetQuaCauVietLai[] | null };
 export type KetQuaCauThi = { question_id: number; correct: boolean; answer: string; evidence: string | null; answered?: boolean };
 export type KetQuaOThi = { id: string; label: string; value: string; correct: boolean; key: string };
 export type KetQuaNopBai = { attempt: LuotDe; parts: Record<string, KetQuaPhanNop> };

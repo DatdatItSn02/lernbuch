@@ -174,18 +174,27 @@ final class ChamBaiViet
     }
 
     /**
-     * Đề viết lại câu: phải đủ mọi câu; điểm theo từ khoá và ô tự kiểm.
+     * Các câu của một đề viết lại câu, đủ khoá.
      *
-     * @param  list<mixed>  $vao
-     * @return array{bai: array<string, mixed>, meta: array<string, mixed>}
+     * @return list<array{id: string, sentence: string, keyword: string, sample: string, checks: list<array{id: string, desc: string}>}>
      */
-    private static function nopVietLai(User $user, stdClass $de, array $vao): array
+    private static function cauVietLai(stdClass $de): array
     {
-        $cau = array_map(fn ($x) => [
+        return array_map(fn ($x) => [
             'id' => (string) ($x['id'] ?? ''), 'sentence' => (string) ($x['sentence'] ?? ''), 'keyword' => (string) ($x['keyword'] ?? ''),
             'sample' => (string) ($x['sample'] ?? ''),
             'checks' => array_map(fn ($c) => ['id' => (string) ($c['id'] ?? ''), 'desc' => (string) ($c['desc'] ?? '')], is_array($x['checks'] ?? null) ? $x['checks'] : []),
         ], DeViet::cacO($de));
+    }
+
+    /**
+     * Bài gửi lên của đề viết lại câu, theo mã câu. Phần tử sai dạng thì bỏ qua.
+     *
+     * @param  array<mixed>  $vao  [{id, answer, checks}]
+     * @return array<string, array{answer: string, checks: list<string>}>
+     */
+    private static function baiVietLai(array $vao): array
+    {
         $bai = [];
 
         foreach ($vao as $x) {
@@ -194,6 +203,32 @@ final class ChamBaiViet
                     'checks' => array_values(array_filter(is_array($x['checks'] ?? null) ? $x['checks'] : [], 'is_string'))];
             }
         }
+
+        return $bai;
+    }
+
+    /**
+     * Chấm một đề viết lại câu, không ghi gì (chế độ thi, đề thi thử đợt 26): câu bỏ trống hay thiếu từ khoá được 0 điểm, không
+     * bắt phải đủ mọi câu như lượt nộp ở màn luyện.
+     *
+     * @param  array<mixed>  $vao  [{id, answer, checks}]
+     * @return array{items: list<array{id: string, answer: string, keyword_ok: bool, score: int, max: int, sample: string}>, score: int, max: int}
+     */
+    public static function chamVietLai(stdClass $de, array $vao): array
+    {
+        return ChamBieuMau::chamVietLai(self::cauVietLai($de), self::baiVietLai($vao));
+    }
+
+    /**
+     * Đề viết lại câu: phải đủ mọi câu; điểm theo từ khoá và ô tự kiểm.
+     *
+     * @param  list<mixed>  $vao
+     * @return array{bai: array<string, mixed>, meta: array<string, mixed>}
+     */
+    private static function nopVietLai(User $user, stdClass $de, array $vao): array
+    {
+        $cau = self::cauVietLai($de);
+        $bai = self::baiVietLai($vao);
 
         foreach ($cau as $c) {
             if (trim($bai[$c['id']]['answer'] ?? '') === '') {

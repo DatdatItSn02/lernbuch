@@ -218,8 +218,9 @@ final class LamDe
     }
 
     /**
-     * Chế độ thi (đề thi thử đợt 26): nộp các phần chấm máy của một phần thi (Đọc, Nghe, biểu mẫu; câu bỏ trống tính sai) và
-     * các phần Viết tự do, Nói mà AI không chấm được (tự chấm theo bài mẫu). Mọi phần được chấm xong rồi mới ghi: một phần sai
+     * Chế độ thi (đề thi thử đợt 26): nộp các phần chấm máy của một phần thi (Đọc, Nghe, biểu mẫu; câu bỏ trống tính sai), đề
+     * viết lại câu (từ bắt buộc do máy chủ kiểm, ô tự kiểm do người học đánh dấu) và các phần Viết tự do, Nói mà AI không chấm
+     * được (tự chấm theo bài mẫu). Mọi phần được chấm xong rồi mới ghi: một phần sai
      * dạng thì cả lượt nộp 422 và không dòng nào được ghi. Phần đã có kết quả (AI đã chấm, hay đã nộp ở lần trước) giữ nguyên,
      * recorded false. final thì chốt lượt. Lượt đã chốt (quá hạn) thì không ghi, trả lượt như đang có.
      *
@@ -267,7 +268,7 @@ final class LamDe
      * Chấm một phần của lượt nộp ở chế độ thi, không ghi gì.
      *
      * @param  array{id: int, skill: string, points: int, content_id: int}  $p
-     * @param  array<string, mixed>  $v  {part, answers?, fields?, self?}
+     * @param  array<string, mixed>  $v  {part, answers?, fields?, items?, self?}
      * @return array{ti_le: float, detail: array<string, int>, review: mixed}
      */
     private static function chamPhan(array $p, array $v): array
@@ -289,6 +290,14 @@ final class LamDe
             $kq = ChamBaiViet::chamBieuMau($bai, is_array($v['fields'] ?? null) ? $v['fields'] : []);
 
             return ['ti_le' => $kq['score'] / max(1, $kq['max']), 'detail' => ['score' => $kq['score'], 'max' => $kq['max']], 'review' => $kq['fields']];
+        }
+
+        // Viết lại câu: máy chủ kiểm từ bắt buộc, người học tự đánh dấu các ô tự kiểm theo câu mẫu; câu bỏ trống 0 điểm
+        if ($p['skill'] === 'write' && $bai->kind === 'rewrite') {
+            $kq = ChamBaiViet::chamVietLai($bai, is_array($v['items'] ?? null) ? $v['items'] : []);
+
+            return ['ti_le' => $kq['score'] / max(1, $kq['max']), 'review' => $kq['items'],
+                'detail' => ['self' => 1, 'done' => $kq['score'], 'total' => $kq['max'], 'score' => $kq['score'], 'max' => $kq['max']]];
         }
 
         if ($p['skill'] === 'write' && $bai->kind !== 'free') {

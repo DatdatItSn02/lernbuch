@@ -134,8 +134,15 @@ function NgheLai({ url }: { url: string }) {
 /** Một lượt đã ghi: số giây, chữ app nghe được, dải sóng của cả lượt; im: app không nghe được chữ nào (được ghi lại). */
 export type LuotGhi = { giay: number; chu: string; song: number[]; im: boolean };
 
-/** Kết quả vừa ghi xong: du là chữ có đủ mọi đoạn (không lỗi, không bỏ đoạn nào), cần cho bài nói dài dùng chữ làm lời chép. */
-export type VuaGhi = { blob: Blob; giay: number; chu: string; du: boolean; song: number[] };
+/**
+ * Kết quả vừa ghi xong: du là chữ có đủ mọi đoạn (không lỗi, không bỏ đoạn nào), cần cho bài nói dài dùng chữ làm lời chép.
+ * im: app chắc chắn không thu được tiếng nói nào (được ghi lại): micro không lên mức âm nào, hoặc mọi đoạn có tiếng gửi lên đều
+ * không ra chữ. Máy chủ từ chối nhận chữ, hay máy không cắt đoạn được, thì không coi là im: lượt chấm tự nhận chữ cả bài.
+ */
+export type VuaGhi = { blob: Blob; giay: number; chu: string; du: boolean; im: boolean; song: number[] };
+
+/** Mức âm (0 đến 1, như onMuc của lib/ghiAm) từ đó coi là micro có thu được tiếng; thấp hơn nữa thì máy chủ cũng coi là im lặng. */
+export const MUC_CO_TIENG = 0.03;
 
 type TrangThai = { o: 'san' } | { o: 'xin' } | { o: 'ghi'; giay: number } | { o: 'xuLy'; giay: number } | { o: 'loi'; loai: LoiMicro };
 
@@ -230,10 +237,13 @@ export function KhoiGhiAm({
             const n = nghe.current;
             nghe.current = null;
             // Đoạn cuối vừa được cắt lúc dừng ghi: chờ chữ của nó, nhưng không chờ mãi
-            const kq = n ? await Promise.race([n.ket(), new Promise<{ chu: string; du: boolean }>((tra) => setTimeout(() => tra({ chu: '', du: false }), CHO_CHU_MS))]) : { chu: '', du: false };
+            const chuaCo = { chu: '', du: false, soDoan: 0 };
+            const kq = n ? await Promise.race([n.ket(), new Promise<typeof chuaCo>((tra) => setTimeout(() => tra(chuaCo), CHO_CHU_MS))]) : chuaCo;
             n?.huy();
             if (ma !== luot.current) return;
-            baoXong.current({ blob, giay: g, chu: kq.chu, du: kq.du, song: gomSong(muc.current).map((x) => Math.round(x * 100) / 100) });
+            const coTieng = muc.current.some((m) => m >= MUC_CO_TIENG);
+            const im = kq.chu.trim() === '' && (!coTieng || (kq.du && kq.soDoan > 0));
+            baoXong.current({ blob, giay: g, chu: kq.chu, du: kq.du, im, song: gomSong(muc.current).map((x) => Math.round(x * 100) / 100) });
             setTt({ o: 'san' });
         } catch (e) {
             if (ma === luot.current) setTt({ o: 'loi', loai: e instanceof LoiGhiAm ? e.loai : 'loi' });
@@ -336,7 +346,7 @@ export function KhoiGhiAm({
                     {url && <NgheLai url={url} />}
                     <SongTinh muc={da.song} />
                 </div>
-                {deNoi !== null && <ONgheDuoc chu={da.chu} o="xong" />}
+                {deNoi !== null ? <ONgheDuoc chu={da.chu} o="xong" /> : da.im && <p className="font-semibold">{t('thi.noi.khongTieng')}</p>}
                 {duocGhiLai ? nutGhi(t('thi.noi.ghiLai')) : <p className="text-label text-on-box-2">{ghiChu.xong}</p>}
                 {children}
             </div>

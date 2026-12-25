@@ -42,6 +42,8 @@ export type BaiThi = {
     im: number[];
     ai: Record<string, AiTT>;
     tc: Record<string, TuChamTT>;
+    /** Viết lại câu: các ô tự kiểm đã đánh dấu, theo mã phần rồi mã câu. */
+    vl: Record<string, Record<string, string[]>>;
     /** Đang tự chấm phần thứ mấy trong danh sách cần tự chấm. */
     ci: number;
     /** Máy không có giọng Đức và người học chọn làm đề, bỏ phần Nghe. */
@@ -55,7 +57,7 @@ const GIAY_BAO = 300;
 export function baiMoi(de: DeThi, luot: number, boNghe = false): BaiThi {
     const b: BaiThi = {
         v: 1, de: de.id, luot, man: 'vao', mo: 0, pi: 0, tl: {}, nghe: {}, het: {}, hetDe: null, nop: [], choGui: [], kq: {}, ghi: {}, chu: {}, song: {},
-        noiXong: [], im: [], ai: {}, tc: {}, ci: 0, boNghe, bao5: [],
+        noiXong: [], im: [], ai: {}, tc: {}, vl: {}, ci: 0, boNghe, bao5: [],
     };
     if (boNghe) {
         de.moDun.forEach((m, k) => {
@@ -99,7 +101,8 @@ export const canBao5 = (b: BaiThi, con: number | null) => con !== null && con <=
 
 /** Mở lại sau khi rời phòng thi hay tải lại trang: bài nghe đang phát dở quay về đầu đoạn đang nghe, chờ bấm nghe tiếp. */
 export function moLai(b: BaiThi): BaiThi {
-    return { ...b, nghe: Object.fromEntries(Object.entries(b.nghe).map(([k, v]) => [k, v.tt === 'dang' ? { ...v, tt: 'cho' as const } : v])) };
+    // vl: bài lưu từ bản app chưa có đề viết lại câu thì thiếu khoá này
+    return { ...b, vl: b.vl ?? {}, nghe: Object.fromEntries(Object.entries(b.nghe).map(([k, v]) => [k, v.tt === 'dang' ? { ...v, tt: 'cho' as const } : v])) };
 }
 
 const coChu = (s: string | undefined) => (s ?? '').trim() !== '';
@@ -108,7 +111,7 @@ const coChu = (s: string | undefined) => (s ?? '').trim() !== '';
 export function daLamPhan(b: BaiThi, p: PhanThi): boolean {
     const tl = b.tl[p.id] ?? {};
     if (p.skill === 'read' || p.skill === 'listen') return p.cau.every((c) => coChu(tl[c.id]));
-    if (p.skill === 'write') return p.kieu === 'form' ? p.o.every((o) => coChu(tl[o.id])) : demTu(tl.text ?? '') > 0;
+    if (p.skill === 'write') return p.kieu === 'form' ? p.o.every((o) => coChu(tl[o.id])) : p.kieu === 'rewrite' ? p.cau.every((c) => coChu(tl[c.id])) : demTu(tl.text ?? '') > 0;
     return ((b.ghi[p.id] ?? 0) > 0 && !b.im.includes(p.id)) || b.noiXong.includes(p.id);
 }
 
@@ -161,14 +164,51 @@ export function thanNopPhanThi(b: BaiThi, de: DeThi, mo: number): PhanNop[] {
     return [...ma].map((id) => phanTheoMa(de, id)).flatMap((p) => (p && !b.kq[p.id] ? [thanPhanMay(b, p)].filter((x): x is PhanNop => x !== null) : []));
 }
 
-/** Phần Viết tự do, Nói có bài để chấm không (có chữ, có bản ghi, hoặc đã bấm "Tôi đã nói xong"). */
-export const coBai = (b: BaiThi, p: PhanThi) => (p.skill === 'write' ? p.kieu === 'free' && demTu(b.tl[p.id]?.text ?? '') > 0 : p.skill === 'speak' && daLamPhan(b, p));
+/** Phần Viết tự do, viết lại câu, Nói có bài để chấm không (có chữ, có câu đã viết, có bản ghi, hoặc đã bấm "Tôi đã nói xong"). */
+export function coBai(b: BaiThi, p: PhanThi): boolean {
+    if (p.skill === 'speak') return daLamPhan(b, p);
+    if (p.skill !== 'write') return false;
+    if (p.kieu === 'free') return demTu(b.tl[p.id]?.text ?? '') > 0;
+    return p.kieu === 'rewrite' && p.cau.some((c) => coChu(b.tl[p.id]?.[c.id]));
+}
 
 const laTuDo = (p: PhanThi) => (p.skill === 'write' && p.kieu === 'free') || p.skill === 'speak';
+const laVietLai = (p: PhanThi) => p.skill === 'write' && p.kieu === 'rewrite';
 
-/** Các phần (chỉ số) phải tự chấm: Viết tự do, Nói có bài mà AI không chấm được. Phần còn chờ AI chưa tính. */
+/**
+ * Các phần (chỉ số) phải tự chấm: Viết tự do, Nói có bài mà AI không chấm được (phần còn chờ AI chưa tính), và viết lại câu có
+ * câu đã viết (luôn tự kiểm theo câu mẫu).
+ */
 export function canTuCham(b: BaiThi, de: DeThi): number[] {
-    return de.phan.map((_, k) => k).filter((k) => laTuDo(de.phan[k]) && coBai(b, de.phan[k]) && b.ai[de.phan[k].id] !== 'xong' && b.ai[de.phan[k].id] !== 'cho' && !b.kq[de.phan[k].id]);
+    return de.phan
+        .map((_, k) => k)
+        .filter((k) => {
+            const p = de.phan[k];
+            if (b.kq[p.id] || !coBai(b, p)) return false;
+            return laVietLai(p) || (laTuDo(p) && b.ai[p.id] !== 'xong' && b.ai[p.id] !== 'cho');
+        });
+}
+
+/** Câu viết lại có chứa từ bắt buộc không (không kể hoa thường), như máy chủ kiểm. */
+export const coTuKhoa = (cau: string, tuKhoa: string) => cau.trim() !== '' && cau.normalize('NFC').toLowerCase().includes(tuKhoa.normalize('NFC').toLowerCase());
+
+/** Số ô tự kiểm được tính và tổng số ô của một đề viết lại câu: chỉ câu có từ bắt buộc mới được tính ô đã đánh dấu. */
+export function oVietLai(b: BaiThi, p: PhanThi): { duoc: number; tong: number } {
+    if (p.skill !== 'write' || p.kieu !== 'rewrite') return { duoc: 0, tong: 0 };
+    let duoc = 0;
+    let tong = 0;
+    for (const c of p.cau) {
+        const hop = c.checks.map((k) => k.id);
+        tong += hop.length;
+        if (coTuKhoa(b.tl[p.id]?.[c.id] ?? '', c.keyword)) duoc += hop.filter((k) => (b.vl?.[p.id]?.[c.id] ?? []).includes(k)).length;
+    }
+    return { duoc, tong };
+}
+
+/** Điểm xem trước của một đề viết lại câu (máy chủ làm tròn tỉ lệ ô được tính nhân điểm của phần). */
+export function diemVietLai(b: BaiThi, p: PhanThi): number {
+    const { duoc, tong } = oVietLai(b, p);
+    return tong > 0 ? Math.round((p.diem * duoc) / tong) : 0;
 }
 
 /** Các phần (mã) còn chờ AI trả kết quả. */
@@ -180,15 +220,22 @@ export function diemXemTruoc(p: PhanThi, tc: TuChamTT | undefined): number {
     return diemTuCham(p.diem, tc.y.filter(Boolean).length, Math.max(1, tc.y.length), tc.nn);
 }
 
-/** Số ô tự chấm của một phần: mỗi ý của đề một ô, đề không có ý nào thì một ô "đã làm bài". */
-export const soOTuCham = (p: PhanThi) => (p.skill === 'read' || p.skill === 'listen' || (p.skill === 'write' && p.kieu === 'form') ? 0 : Math.max(1, p.y.length));
+/** Số ô tự chấm của một phần Viết tự do hay Nói: mỗi ý của đề một ô, đề không có ý nào thì một ô "đã làm bài". */
+export const soOTuCham = (p: PhanThi) => (laTuDo(p) && 'y' in p ? Math.max(1, p.y.length) : 0);
 
-/** Lượt nộp cuối: phần Viết tự do, Nói mà AI chưa ghi điểm (có tự chấm thì kèm, không thì 0 điểm), cùng các phần còn chờ gửi. */
+/**
+ * Lượt nộp cuối: phần Viết tự do, Nói mà AI chưa ghi điểm (có tự chấm thì kèm, không thì 0 điểm), đề viết lại câu (các câu đã
+ * viết kèm ô tự kiểm đã đánh dấu), cùng các phần còn chờ gửi.
+ */
 export function thanNopCuoi(b: BaiThi, de: DeThi): PhanNop[] {
     const ra: PhanNop[] = [];
     for (const p of de.phan) {
         if (b.kq[p.id]) continue;
-        if (laTuDo(p)) {
+        if (p.skill === 'write' && p.kieu === 'rewrite') {
+            const tl = b.tl[p.id] ?? {};
+            const items = p.cau.filter((c) => coChu(tl[c.id])).map((c) => ({ id: c.id, answer: tl[c.id].trim().slice(0, 400), checks: (b.vl?.[p.id]?.[c.id] ?? []).filter((k) => c.checks.some((x) => x.id === k)) }));
+            ra.push(items.length > 0 ? { part: p.id, items } : { part: p.id });
+        } else if (laTuDo(p)) {
             if (b.ai[p.id] === 'xong') continue;
             const tc = b.tc[p.id];
             ra.push(tc && coBai(b, p) && tc.y.length === soOTuCham(p) ? { part: p.id, self: { done: tc.y, language: tc.nn } } : { part: p.id });

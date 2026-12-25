@@ -7,8 +7,11 @@ import { sangBase64 } from './wav';
 export type NgheTam = {
     /** Nhận một đoạn WAV 16 kHz một kênh; thuTu tăng dần từ 0. */
     nhan(wav: Uint8Array, thuTu: number): void;
-    /** Hết lượt ghi: chờ các đoạn còn lại, trả chữ đã nghe được và có đủ mọi đoạn không (không lỗi, không bỏ đoạn nào). */
-    ket(): Promise<{ chu: string; du: boolean }>;
+    /**
+     * Hết lượt ghi: chờ các đoạn còn lại, trả chữ đã nghe được, có đủ mọi đoạn không (không lỗi, không bỏ đoạn nào) và số đoạn
+     * có tiếng đã nhận (0: bộ cắt đoạn không chạy được trên máy này, hoặc người nói im lặng suốt).
+     */
+    ket(): Promise<{ chu: string; du: boolean; soDoan: number }>;
     /** Bỏ lượt này (rời màn, ghi lại): không gửi gì nữa, không báo gì nữa. */
     huy(): void;
 };
@@ -28,6 +31,7 @@ export function taoNgheTam(deId: number, { onChu, onLoi, giuHet = false }: { onC
     let hong = false;
     let thieu = false;
     let daHuy = false;
+    let soDoan = 0;
     let xong: (() => void) | null = null;
 
     const ghep = () =>
@@ -60,7 +64,9 @@ export function taoNgheTam(deId: number, { onChu, onLoi, giuHet = false }: { onC
 
     return {
         nhan(wav, thuTu) {
-            if (hong || daHuy) return;
+            if (daHuy) return;
+            soDoan++;
+            if (hong) return;
             if (thuTu >= DOAN_TOI_DA) {
                 thieu = true;
                 return;
@@ -74,7 +80,7 @@ export function taoNgheTam(deId: number, { onChu, onLoi, giuHet = false }: { onC
         },
         ket() {
             return new Promise((tra) => {
-                const bao = () => tra({ chu: ghep(), du: !hong && !thieu });
+                const bao = () => tra({ chu: ghep(), du: !hong && !thieu, soDoan });
                 if (!dangGui || daHuy) return bao();
                 xong = bao;
             });

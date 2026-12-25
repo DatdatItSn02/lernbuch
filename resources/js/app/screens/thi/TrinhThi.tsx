@@ -20,6 +20,7 @@ import {
     canTuCham,
     chuaLam,
     coBai,
+    diemVietLai,
     conLai,
     daLam,
     dangChoAi,
@@ -51,6 +52,7 @@ import { BangTraLoi, ChanTuCham, DangCham, DauPhanThi, TuCham, tuChamMoi } from 
 import { TeilNghe } from './TeilNghe';
 import { TeilNoi } from './TeilNoi';
 import { TeilBieuMau, TeilDoc, TeilVietTuDo } from './ToDe';
+import { TeilVietLai, TuKiemVietLai } from './VietLai';
 
 /** Chờ AI chấm tối đa ngần này (ms); quá thì phần còn chờ sang tự chấm. */
 export const CHO_AI_MS = 60_000;
@@ -401,7 +403,7 @@ function PhongLam({ de }: { de: DeThi }) {
     const ghiXong = (kq: VuaGhi) => {
         if (p.skill !== 'speak') return;
         giuBanGhi(de.id, p.id, kq.blob);
-        const im = coAiNoi && kq.du && kq.chu.trim() === '';
+        const im = kq.im;
         doi((b) => ({
             ...b,
             ghi: { ...b.ghi, [p.id]: kq.giay },
@@ -547,7 +549,7 @@ function PhongLam({ de }: { de: DeThi }) {
         const ds = canTuCham(bai, de);
         const k = ds[Math.min(bai.ci, ds.length - 1)];
         const ph = k === undefined ? null : de.phan[k];
-        if (!ph || (ph.skill !== 'write' && ph.skill !== 'speak')) {
+        if (!ph || (ph.skill !== 'write' && ph.skill !== 'speak') || (ph.skill === 'write' && ph.kieu === 'form')) {
             return (
                 <PhongThi ten={t('thi.cham.tieuDe')} con={null} ray={ray} onThoat={moThoat}>
                     <TamGiay>
@@ -559,11 +561,16 @@ function PhongLam({ de }: { de: DeThi }) {
         }
         const tc = bai.tc[ph.id] ?? tuChamMoi(ph);
         const cuoi = bai.ci >= ds.length - 1;
+        const vietLai = ph.skill === 'write' && ph.kieu === 'rewrite';
         return (
             <PhongThi ten={t('tuChamDe.tieuDe')} phu={`${Math.min(bai.ci, ds.length - 1) + 1}/${ds.length}`} con={null} ray={ray} onThoat={moThoat}>
-                <TuCham key={ph.id} p={ph} bai={bai} tc={tc} url={layBanGhi(de.id, ph.id)?.url ?? null} tieuDe={tieuDe} onDoi={(moi) => doi((b) => ({ ...b, tc: { ...b.tc, [ph.id]: moi } }))} />
+                {vietLai ? (
+                    <TuKiemVietLai key={ph.id} p={ph} bai={bai} tieuDe={tieuDe} onDoi={(cau, o) => doi((b) => ({ ...b, vl: { ...b.vl, [ph.id]: { ...(b.vl?.[ph.id] ?? {}), [cau]: o } } }))} />
+                ) : (
+                    <TuCham key={ph.id} p={ph} bai={bai} tc={tc} url={layBanGhi(de.id, ph.id)?.url ?? null} tieuDe={tieuDe} onDoi={(moi) => doi((b) => ({ ...b, tc: { ...b.tc, [ph.id]: moi } }))} />
+                )}
                 <ChanThi hai nhan={t('thi.cham.thanhDuoi')}>
-                    <ChanTuCham p={ph} tc={tc} cuoi={cuoi} dangGui={false} onTiep={() => (cuoi ? void nopCuoi() : void doi((b) => ({ ...b, ci: b.ci + 1 })))} />
+                    <ChanTuCham p={ph} tc={tc} diem={vietLai ? diemVietLai(bai, ph) : undefined} cuoi={cuoi} dangGui={false} onTiep={() => (cuoi ? void nopCuoi() : void doi((b) => ({ ...b, ci: b.ci + 1 })))} />
                 </ChanThi>
                 {cacPhieu}
             </PhongThi>
@@ -581,7 +588,9 @@ function PhongLam({ de }: { de: DeThi }) {
             {p.skill === 'read' && <TeilDoc key={p.id} p={p} tl={tlPhan} tieuDe={tieuDe} onChon={ghiTl} />}
             {p.skill === 'write' && (
                 <div className="flex flex-1 flex-col min-[60rem]:mx-auto min-[60rem]:w-full min-[60rem]:max-w-[47.5rem] min-[60rem]:flex-none min-[60rem]:px-4 min-[60rem]:pb-[5.5rem]">
-                    {p.kieu === 'form' ? <TeilBieuMau key={p.id} p={p} tl={tlPhan} tieuDe={tieuDe} onGo={ghiTl} /> : <TeilVietTuDo key={p.id} p={p} chu={tlPhan.text ?? ''} tieuDe={tieuDe} onGo={(chu) => ghiTl('text', chu)} />}
+                    {p.kieu === 'form' && <TeilBieuMau key={p.id} p={p} tl={tlPhan} tieuDe={tieuDe} onGo={ghiTl} />}
+                    {p.kieu === 'rewrite' && <TeilVietLai key={p.id} p={p} tl={tlPhan} tieuDe={tieuDe} onGo={ghiTl} />}
+                    {p.kieu === 'free' && <TeilVietTuDo key={p.id} p={p} chu={tlPhan.text ?? ''} tieuDe={tieuDe} onGo={(chu) => ghiTl('text', chu)} />}
                 </div>
             )}
             {p.skill === 'speak' && (

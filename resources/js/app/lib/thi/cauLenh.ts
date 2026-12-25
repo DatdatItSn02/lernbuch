@@ -7,6 +7,8 @@ export const TEN_PHAN_THI: Record<KyNang, string> = { listen: 'Hören', read: 'L
 export const DAT = 'Bestanden';
 export const CHUA_DAT = 'Nicht bestanden';
 export const TEN_BIEU_MAU = 'Formular';
+/** Câu lệnh của Teil viết lại câu khi đề không có câu lệnh riêng. */
+export const LENH_VIET_LAI = 'Formulieren Sie die Sätze um. Die Bedeutung bleibt gleich. Verwenden Sie das vorgegebene Wort unverändert.';
 /** Câu thử loa ở trang bìa. */
 export const CAU_THU_LOA = 'Dies ist ein Tontest. Hören Sie mich gut?';
 
