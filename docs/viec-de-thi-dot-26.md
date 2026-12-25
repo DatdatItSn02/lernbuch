@@ -4,7 +4,7 @@ Người dùng (23/12, 23:57): "hãy xem lại phần thi thử tại sao vào �
 
 Người dùng (25/12, 09:11, sau khi làm thử đề A1 trên điện thoại ở vai khách, kèm bảy ảnh chụp): "làm lại toàn bộ giao diện bài luyện thi để trông bắt mắt và đỡ rối hơn. danh sách bài tập chữ và nút nhảy lên nhảy xuống. phần nói khi ghi âm hãy làm giao diện có dải âm thanh giống phần đã làm và hiện chữ đã ghi âm được để người làm biết app đang có ghi nhận đúng không. các phần như phần làm bài đọc có nút another test khi ấn vào thì app nhảy qua menu bài đọc thay vì quay về lại đề thi đang làm".
 
-Trạng thái: **bản mẫu lần hai (25/12) chờ người dùng duyệt**; bản đầu (24/12) chưa được trả lời. Chưa sửa dòng code nào của chế độ thi. Duyệt xong thì làm theo mục 7. Đưa lên `main` phải hỏi người dùng (đổi màn hình và cách chấm). Ba chỗ sửa nhanh trên luồng đang chạy (mục 10) đã ở nhánh `work/may-ao`, chưa lên `main`.
+Trạng thái: **bản mẫu lần hai (25/12) chờ người dùng duyệt**; bản đầu (24/12) chưa được trả lời. Chưa sửa dòng code nào của chế độ thi. Duyệt xong thì làm theo mục 7. Đưa lên `main` phải hỏi người dùng (đổi màn hình và cách chấm). Ba chỗ sửa nhanh trên luồng đang chạy (mục 10) đã lên `main` và web thật 25/12 (người dùng đồng ý 10:57, bản `be190e0`).
 
 ## 1. Vì sao vào đề không làm được gì
 
@@ -213,7 +213,7 @@ Route `de-luyen/:id/thi` đặt cạnh route `khoa-hoc/:chuong/:phan/hoc` (ngoà
 - Lưu từng lựa chọn của tài khoản ở máy chủ để xem lại bài từ máy khác (thêm khoá vào `exam_part_results.detail`, không cần migration).
 - Phần Nói có người hỏi (giọng máy đọc câu hỏi của giám khảo).
 
-## 10. Sửa nhanh ngày 25/12 trên luồng đang chạy (nhánh `work/may-ao`, chờ người dùng cho lên `main`)
+## 10. Sửa nhanh ngày 25/12 trên luồng đang chạy (đã lên `main` và web thật 25/12, bản `be190e0`)
 
 Chế độ thi sẽ thay các màn này; ba chỗ dưới đây sửa ngay để web thật đỡ lỗi trong lúc chờ.
 
@@ -221,3 +221,4 @@ Chế độ thi sẽ thay các màn này; ba chỗ dưới đây sửa ngay đ�
 - **Bài đọc mở từ đề** (`screens/doc/BaiDoc.tsx`): cuối kết quả là "Về đề thi" (`deLuyen.veDeThi`) thay cho "Bài khác" dẫn sang `/doc`.
 - **Bài nói lúc đang ghi** (`screens/noi/BaiNoi.tsx`): khối mực có đồng hồ, "Đang ghi", dải sóng (`DaiSong`, `SongDangGhi` tự giữ mức âm để cả màn không vẽ lại mười lần mỗi giây), tự cuộn vào màn. Chưa có ô chữ app nghe được (chờ duyệt mục 4b).
 - Xem tại máy: `node tools/xem-thu/chup.mjs de25`.
+- Dựng lại trên web thật ở vai khách, chỉ xem (đo danh sách phần của đề 92 khi danh sách rộng 350px, tức điện thoại 390px, và 280px, tức 320px): bản `b32eb8f` trước khi sửa có một dòng rơi điểm xuống dưới tên phần ("Sprechen, Teil 2: Fragen und antworten") ở 350px và bảy dòng ở 280px; bản `be190e0` sau khi sửa không còn dòng nào, mép phải của mười một dòng trùng nhau. Khối ghi âm (`data-khoi-ghi`) và chữ "Về đề thi" có trong các tệp của bản đang chạy; hai chỗ này chưa bấm thử trên web thật (ở đó chỉ xem, không tạo lượt làm bài), đã chạy trong e2e của CI ở cỡ máy tính và điện thoại.
