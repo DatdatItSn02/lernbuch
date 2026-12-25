@@ -2,7 +2,6 @@ import { useId, useRef, useState } from "react";
 import { LoiApi } from "../../lib/api";
 import { DuoiO } from "../../components/ThanhNhap";
 import { O_GO_DUC } from "../../lib/banPhim";
-import { thanDe, useThamSoDe } from "../../lib/deLuyen";
 import {
     apiViet,
     type BaiNop,
@@ -15,7 +14,6 @@ import { KhungDeLe, LE, NUT_CHINH, NUT_VIEN } from "./ChungDeLe";
 /** Đề viết lại câu (Đức–Anh đợt 5): viết từng câu, xem câu mẫu, tự đánh dấu, máy chủ kiểm từ bắt buộc. */
 export function VietLai({ de }: { de: DeVietChiTiet }) {
     const id = useId();
-    const thamDe = useThamSoDe();
     const cacCau = (de.items ?? []) as CauVietLai[];
     const [tl, setTl] = useState<Record<string, string>>({});
     const [danh, setDanh] = useState<Record<string, string[]>>({});
@@ -25,7 +23,6 @@ export function VietLai({ de }: { de: DeVietChiTiet }) {
     );
     const [dang, setDang] = useState(false);
     const [loi, setLoi] = useState<string | null>(null);
-    const [ghi, setGhi] = useState<boolean | null>(null);
     const tieuDeKq = useRef<HTMLHeadingElement>(null);
     const du = cacCau.every((c) => (tl[c.id] ?? "").trim() !== "");
 
@@ -52,9 +49,7 @@ export function VietLai({ de }: { de: DeVietChiTiet }) {
                     answer: (tl[c.id] ?? "").trim(),
                     checks: danh[c.id] ?? [],
                 })),
-                thanDe(thamDe),
             );
-            if (r.exam) setGhi(r.exam.recorded);
             setKq(r.data);
             window.setTimeout(() => tieuDeKq.current?.focus(), 0);
         } catch (x) {
@@ -78,12 +73,7 @@ export function VietLai({ de }: { de: DeVietChiTiet }) {
     if (kq?.items) {
         const theoMa = new Map(cacCau.map((c) => [c.id, c]));
         return (
-            <KhungDeLe
-                de={de}
-                thamDe={thamDe}
-                ghi={ghi}
-                phu={t("baiViet.kieuRewrite")}
-            >
+            <KhungDeLe de={de} phu={t("baiViet.kieuRewrite")}>
                 <section
                     aria-labelledby={`${id}-kq`}
                     className={`border-t border-line ${LE} py-5`}
@@ -139,12 +129,7 @@ export function VietLai({ de }: { de: DeVietChiTiet }) {
     }
 
     return (
-        <KhungDeLe
-            de={de}
-            thamDe={thamDe}
-            ghi={ghi}
-            phu={t("baiViet.kieuRewrite")}
-        >
+        <KhungDeLe de={de} phu={t("baiViet.kieuRewrite")}>
             <section
                 aria-labelledby={`${id}-cc`}
                 className={`border-t border-line ${LE} py-5`}

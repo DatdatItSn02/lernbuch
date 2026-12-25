@@ -498,19 +498,49 @@ describe('Trình thi: AI chấm Viết và Nói', () => {
         expect(layBai(9)).toMatchObject({ ghi: { 5: 9 }, chu: { 5: 'Ich heiße Linh.' } });
     });
 
-    it('app không nghe được chữ nào: không gửi chấm, cho ghi lại, nút Tiếp chưa phải việc chính', async () => {
+    it('micro không thu được tiếng nào (máy đo chạy, toàn mức 0): không gửi chấm, cho ghi lại, nút Tiếp chưa phải việc chính', async () => {
         vi.mocked(coMicro).mockReturnValue(true);
-        vi.mocked(batDauGhi).mockImplementation(async () => ({ dung: async () => new Blob(['ghi']), huy: () => undefined }));
+        let tuy: Parameters<typeof batDauGhi>[0] | null = null;
+        vi.mocked(batDauGhi).mockImplementation(async (t) => {
+            tuy = t;
+            return { dung: async () => new Blob(['ghi']), huy: () => undefined };
+        });
         vi.stubGlobal('URL', Object.assign(URL, { createObjectURL: () => 'blob:x', revokeObjectURL: () => undefined }));
         const { goi } = await vaoPhong({ ...cuoiNoi }, { ai: true });
         bam('Ghi âm');
-        fireEvent.click(await screen.findByRole('button', { name: 'Dừng' }));
-        // Không có đoạn nào gửi lên nên chữ rỗng mà không thiếu đoạn: app không nghe được gì
+        const dung = await screen.findByRole('button', { name: 'Dừng' });
+        act(() => {
+            tuy?.onGiay?.(6);
+            for (let k = 0; k < 8; k++) tuy?.onMuc?.(0);
+        });
+        fireEvent.click(dung);
         expect(await screen.findByText('Chưa nghe được chữ nào. Kiểm tra micro rồi ghi lại.')).toBeTruthy();
         expect(screen.getByRole('button', { name: 'Ghi lại' })).toBeTruthy();
         expect(layBai(9)).toMatchObject({ im: [5], ai: {} });
         expect(goi.some((g) => g.url === '/api/v1/noi/16/nop')).toBe(false);
         expect(screen.getByRole('button', { name: 'Nộp phần Nói' }).hasAttribute('data-chinh')).toBe(false);
+    });
+
+    it('máy đo mức âm không chạy và chưa có chữ nào: vẫn gửi bản ghi cho máy chủ chấm; máy chủ không nghe được chữ thì mới cho ghi lại', async () => {
+        vi.mocked(coMicro).mockReturnValue(true);
+        let tuy: Parameters<typeof batDauGhi>[0] | null = null;
+        vi.mocked(batDauGhi).mockImplementation(async (t) => {
+            tuy = t;
+            return { dung: async () => new Blob(['ghi']), huy: () => undefined };
+        });
+        vi.stubGlobal('URL', Object.assign(URL, { createObjectURL: () => 'blob:x', revokeObjectURL: () => undefined }));
+        const { goi } = await vaoPhong(
+            { ...cuoiNoi },
+            { ai: true, tuyen: { 'POST /api/v1/noi/16/nop': () => ({ status: 422, json: { code: 'noi_khong_nghe', message: 'Không nghe được chữ nào.' } }) } },
+        );
+        bam('Ghi âm');
+        const dung = await screen.findByRole('button', { name: 'Dừng' });
+        act(() => tuy?.onGiay?.(6));
+        fireEvent.click(dung);
+        await waitFor(() => expect(goi.some((g) => g.url === '/api/v1/noi/16/nop')).toBe(true));
+        // Máy chủ trả "không nghe được": Teil này được ghi lại, không còn chờ AI
+        await waitFor(() => expect(layBai(9)).toMatchObject({ im: [5], ai: {} }));
+        expect(await screen.findByRole('button', { name: 'Ghi lại' })).toBeTruthy();
     });
 });
 

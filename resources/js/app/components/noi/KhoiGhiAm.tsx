@@ -143,6 +143,8 @@ export type VuaGhi = { blob: Blob; giay: number; chu: string; du: boolean; im: b
 
 /** Mức âm (0 đến 1, như onMuc của lib/ghiAm) từ đó coi là micro có thu được tiếng; thấp hơn nữa thì máy chủ cũng coi là im lặng. */
 export const MUC_CO_TIENG = 0.03;
+/** Số lần đo tối thiểu (mười lần mỗi giây) để dám nói "micro không thu được tiếng nào". */
+const SO_DO_TOI_THIEU = 5;
 
 type TrangThai = { o: 'san' } | { o: 'xin' } | { o: 'ghi'; giay: number } | { o: 'xuLy'; giay: number } | { o: 'loi'; loai: LoiMicro };
 
@@ -241,8 +243,12 @@ export function KhoiGhiAm({
             const kq = n ? await Promise.race([n.ket(), new Promise<typeof chuaCo>((tra) => setTimeout(() => tra(chuaCo), CHO_CHU_MS))]) : chuaCo;
             n?.huy();
             if (ma !== luot.current) return;
+            // Im lặng: máy đo có chạy (đủ nửa giây số đo) mà không lần nào lên mức có tiếng, hoặc mọi đoạn có tiếng đều không ra
+            // chữ. Máy đo không chạy được (trình duyệt giữ AudioContext ở trạng thái tạm dừng) thì không kết luận gì: bản ghi vẫn
+            // được tính, máy chủ (hay người học lúc tự chấm) là nơi xét tiếp.
+            const doDuoc = muc.current.length >= SO_DO_TOI_THIEU;
             const coTieng = muc.current.some((m) => m >= MUC_CO_TIENG);
-            const im = kq.chu.trim() === '' && (!coTieng || (kq.du && kq.soDoan > 0));
+            const im = kq.chu.trim() === '' && ((doDuoc && !coTieng) || (kq.du && kq.soDoan > 0));
             baoXong.current({ blob, giay: g, chu: kq.chu, du: kq.du, im, song: gomSong(muc.current).map((x) => Math.round(x * 100) / 100) });
             setTt({ o: 'san' });
         } catch (e) {

@@ -1,5 +1,4 @@
-// Đề luyện (G5 tuần 8): kiểu dữ liệu, lời gọi API /de-luyen, tham số đề mang theo khi mở màn của một phần.
-import { useSearchParams } from 'react-router';
+// Đề luyện (G5 tuần 8; chế độ thi từ đề thi thử đợt 26): kiểu dữ liệu và lời gọi API /de-luyen.
 import { api } from './api';
 import { quenDaTai } from './useApi';
 import type { KetQuaCauVietLai } from './viet';
@@ -94,10 +93,8 @@ export type KetQuaNopBai = { attempt: LuotDe; parts: Record<string, KetQuaPhanNo
 /** Phần máy chủ trả thêm khi lượt nộp mang tham số của đề. */
 export type KetQuaGhiDe = { recorded: boolean };
 
-/** Thân thêm vào lượt nộp của một phần: rỗng khi không làm đề. */
+/** Thân thêm vào lượt nộp của một phần (bài viết, bài nói gửi AI chấm trong lúc thi): rỗng khi không làm đề. */
 export type ThanDe = { exam_attempt?: number; exam_part?: number };
-
-export type ThamSoDe = { de: number; luot: number; phan: number };
 
 async function sauKhiGhi<T>(p: Promise<T>): Promise<T> {
     const kq = await p;
@@ -113,8 +110,6 @@ export const apiDe = {
     /** Đợt 26: nộp các phần của một phần thi; final thì chốt lượt. */
     nopBai: (de: number, attempt: number, parts: PhanNop[], final: boolean) =>
         sauKhiGhi(api.gui<{ data: KetQuaNopBai }>(`/de-luyen/${de}/nop-bai`, { attempt, final, parts })),
-    tuCham: (luot: number, phan: number, done: boolean[], language: MucDuc) =>
-        sauKhiGhi(api.gui<{ data: { recorded: boolean; score: number | null; points: number } }>(`/de-luyen/luot/${luot}/phan/${phan}/tu-cham`, { done, language })),
 };
 
 /** Điểm tự chấm: k trong n ý đã có, nhân mức tiếng Đức. Cùng công thức số nguyên với LamDe::diemTuCham ở máy chủ. */
@@ -122,50 +117,3 @@ export function diemTuCham(points: number, k: number, n: number, muc: MucDuc): n
     return Math.floor((2 * points * k * (4 + 3 * muc) + 10 * n) / (20 * n));
 }
 
-/** Phần nên làm kế: phần chưa nộp đầu tiên đứng sau phần này, không có thì phần chưa nộp đầu tiên của đề; hết thì null. */
-export function phanTiep(parts: PhanLuot[], nay: number | null = null): PhanLuot | null {
-    const i = parts.findIndex((p) => p.id === nay);
-    const con = (p: PhanLuot) => !p.done && p.id !== nay;
-    return parts.slice(i + 1).find(con) ?? parts.find(con) ?? null;
-}
-
-const SO = /^[1-9]\d{0,17}$/;
-
-/** Đọc ba tham số de, luot, phan từ địa chỉ; thiếu hay sai một cái thì null. */
-export function docThamSoDe(p: URLSearchParams): ThamSoDe | null {
-    const [de, luot, phan] = ['de', 'luot', 'phan'].map((k) => p.get(k) ?? '');
-    if (!SO.test(de) || !SO.test(luot) || !SO.test(phan)) return null;
-    return { de: Number(de), luot: Number(luot), phan: Number(phan) };
-}
-
-export function useThamSoDe(): ThamSoDe | null {
-    const [p] = useSearchParams();
-    return docThamSoDe(p);
-}
-
-export function thanDe(d: ThamSoDe | null): ThanDe {
-    return d ? { exam_attempt: d.luot, exam_part: d.phan } : {};
-}
-
-const DUONG: Record<KyNang, (id: number) => string> = {
-    read: (id) => `/doc/${id}`,
-    listen: (id) => `/nghe/${id}/cau-hoi`,
-    write: (id) => `/viet/${id}`,
-    speak: (id) => `/noi/${id}`,
-};
-
-/** Đường tới màn của một phần, kèm ba tham số của đề. */
-export function duongPhan(de: number, luot: number, p: Pick<PhanDe, 'id' | 'skill' | 'content_id'>): string {
-    return `${DUONG[p.skill](p.content_id)}?de=${de}&luot=${luot}&phan=${p.id}`;
-}
-
-/** Đường tới bài đã nộp của phần Viết, Nói (màn của đề viết, đề nói hiện các lần nộp). */
-export function duongBaiNop(p: Pick<PhanDe, 'skill' | 'content_id'>): string | null {
-    return p.skill === 'write' ? `/viet/${p.content_id}` : p.skill === 'speak' ? `/noi/${p.content_id}` : null;
-}
-
-/** Giây còn lại dạng mm:ss (giờ trên 60 phút vẫn ghi bằng phút). */
-export function dongHo(giay: number): string {
-    const g = Math.max(0, Math.floor(giay));
-    return `${String(Math.floor(g / 60)).padStart(2, '0')}:${String(g % 60).padStart(2, '0')}`;
-}

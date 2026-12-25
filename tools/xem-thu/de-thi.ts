@@ -6,8 +6,9 @@ import b1p from '../../database/data/de-thi/goethe-b1-01-p.json';
 type Muc = unknown | ((url: URL, body: unknown) => unknown);
 type Cau = { q: string; a: string; sai: string[]; ev: string };
 type CauViet = { id: string; sentence: string; keyword: string; sample: string; checks: { id: string; desc: string }[] };
-type Phan = { ma: string; ky_nang: string; ten: string; diem: number; cau_viet?: CauViet[]; cau?: Cau[]; doan?: string[]; loi_thoai?: [string, string][]; kieu?: string; de?: string; o?: { id: string; label: string; key: string; accept?: string[] }[]; y?: string[]; so_tu?: number; mau?: string; giay?: number; giay_min?: number; giay_max?: number };
-type De = { ten: string; phut: number; gioi_thieu: string; thang: { raw_max: number; scaled_max: number; factor: number; pass_points: number }; phan: Phan[] };
+type Phan = { ma: string; ky_nang: string; ten: string; diem: number; cau_viet?: CauViet[]; cau?: Cau[]; doan?: string[]; loi_thoai?: [string | null, string][]; kieu_nghe?: 'file'; kieu?: string; de?: string; o?: { id: string; label: string; key: string; accept?: string[] }[]; y?: string[]; so_tu?: number; mau?: string; giay?: number; giay_min?: number; giay_max?: number };
+/** thang null: đề tự ghép không theo chứng chỉ (tính phần trăm, đạt từ 60%); pass_points null: đề luyện một phần thi, không kết luận đạt. */
+type De = { ten: string; phut: number; gioi_thieu: string; thang: { raw_max: number; scaled_max: number; factor: number; pass_points: number | null } | null; phan: Phan[] };
 
 const DUONG: Record<string, string> = { read: 'doc', listen: 'nghe', write: 'viet', speak: 'noi' };
 const PHUT: Record<string, Record<string, number>> = { a1: { listen: 20, read: 25, write: 20, speak: 15 } };
@@ -38,7 +39,7 @@ export function taoDeGia(setId: number, luotId: number, de: De, ho: string | nul
         if (p.ky_nang === 'read') data = { ...chung, kind: 'story', words: 120, intro: null, paragraphs: p.doan, source: null, source_url: null, read: false, quiz: null, questions };
         else if (p.ky_nang === 'listen') {
             const segments = (p.loi_thoai ?? []).map(([speaker, text], k) => ({ id: id * 100 + k, start_ms: k * 10000, end_ms: k * 10000 + 9999, text, speaker }));
-            data = { ...chung, kind: 'tts', timed: true, passed: 0, own: false, audio_url: null, video_id: null, segment_count: segments.length, progress: {}, transcript: null, segments, questions };
+            data = { ...chung, kind: p.kieu_nghe ?? 'tts', timed: true, passed: 0, own: false, audio_url: p.kieu_nghe ? '/mau/im-cafe.wav' : null, video_id: null, segment_count: segments.length, progress: {}, transcript: null, segments, questions };
         } else if (p.ky_nang === 'write') {
             const form = p.kieu === 'form';
             const vietLai = p.kieu === 'rewrite';
@@ -76,7 +77,11 @@ export function taoDeGia(setId: number, luotId: number, de: De, ho: string | nul
     const luot = () => {
         const cacPhan = parts.map((p) => ({ ...p, done: kq.has(p.id), score: kq.get(p.id)?.score ?? null, detail: kq.get(p.id)?.detail ?? null }));
         const tho = cacPhan.reduce((a, p) => a + (p.score ?? 0), 0);
-        const quyDoi = Math.min(de.thang.scaled_max, Math.round(tho * de.thang.factor));
+        const thang = de.thang;
+        const max = thang?.raw_max ?? parts.reduce((a, p) => a + p.points, 0);
+        const phanTram = Math.round((tho * 100) / max);
+        const quyDoi = thang ? Math.min(thang.scaled_max, Math.round(tho * thang.factor)) : 0;
+        const dat = thang ? (thang.pass_points === null ? null : quyDoi >= thang.pass_points) : phanTram >= 60;
         const skills = [...new Set(parts.map((p) => p.skill))].map((skill) => {
             const cua = cacPhan.filter((p) => p.skill === skill);
             const score = cua.reduce((a, p) => a + (p.score ?? 0), 0);
@@ -85,14 +90,14 @@ export function taoDeGia(setId: number, luotId: number, de: De, ho: string | nul
         });
         return {
             id: luotId, set_id: setId, no: 1, status: xong ? 'done' : 'doing', started_at: 1766600000, deadline_at: 1766600000 + de.phut * 60 + 1800, finished_at: xong ? 1766603000 : null, parts: cacPhan,
-            skills: xong ? skills : [], score: xong ? tho : null, max: xong ? de.thang.raw_max : null, percent: xong ? Math.round((tho * 100) / de.thang.raw_max) : null, passed: xong ? quyDoi >= de.thang.pass_points : null,
-            ...(xong ? { scaled: { score: quyDoi, max: de.thang.scaled_max, pass_points: de.thang.pass_points } } : {}),
+            skills: xong ? skills : [], score: xong ? tho : null, max: xong ? max : null, percent: xong ? phanTram : null, passed: xong ? dat : null,
+            ...(xong && thang ? { scaled: { score: quyDoi, max: thang.scaled_max, pass_points: thang.pass_points } } : {}),
         };
     };
     const chiTiet = () => ({
-        id: setId, title: de.ten, intro: de.gioi_thieu, level: 'A1', minutes: de.phut, pass_percent: 60, max: de.thang.raw_max, parts, format: { modules, plays },
+        id: setId, title: de.ten, intro: de.gioi_thieu, level: 'A1', minutes: de.phut, pass_percent: 60, max: de.thang?.raw_max ?? parts.reduce((a, p) => a + p.points, 0), parts, format: { modules, plays },
         attempts: xong ? [{ id: luotId, no: 1, finished_at: 1766603000, percent: luot().percent, passed: luot().passed }] : [], doing: null, quota: null,
-        certificate: 'Format Goethe-Zertifikat A1', scoring: { raw_max: de.thang.raw_max, scaled_max: de.thang.scaled_max, pass_points: de.thang.pass_points },
+        certificate: de.thang ? 'Format Goethe-Zertifikat A1' : null, scoring: de.thang ? { raw_max: de.thang.raw_max, scaled_max: de.thang.scaled_max, pass_points: de.thang.pass_points } : undefined,
     });
     api[`/api/v1/de-luyen/${setId}`] = () => ({ data: chiTiet() });
     api[`/api/v1/de-luyen/${setId}/bat-dau`] = () => {
@@ -193,4 +198,58 @@ const VIET_C2: De = {
     ],
 };
 
-export const API_THI: Record<string, Muc> = { ...taoDeGia(30, 300, a1 as unknown as De, 'a1'), ...taoDeGia(31, 310, b1p as unknown as De, null), ...taoDeGia(32, 320, VIET_C2, null) };
+// Đề 33: đề tự ghép bốn kỹ năng, cả đề một đồng hồ, bài nghe kiểu file chỉ có lời thoại: như đề mẫu "Übungstest A1" của test
+// trình duyệt (NoiDungThuSeeder::deLuyenMau). Đề 34: đề luyện Viết A1 theo chứng chỉ (biểu mẫu và tin nhắn), không có ngưỡng đạt.
+const DE_MAU: De = {
+    ten: 'Übungstest A1',
+    phut: 20,
+    gioi_thieu: 'Đề mẫu bốn kỹ năng.',
+    thang: null,
+    phan: [
+        {
+            ma: 'l', ky_nang: 'read', ten: 'Im Supermarkt', diem: 25,
+            doan: ['Heute ist Samstag. Anna geht in den Supermarkt. Sie braucht Brot, Milch und Äpfel.', 'Das Brot ist frisch und kostet zwei Euro. Die Milch findet Anna nicht. Sie fragt eine Verkäuferin: „Entschuldigung, wo ist die Milch?“ Die Verkäuferin sagt: „Die Milch steht neben dem Käse.“', 'Anna kauft auch sechs Äpfel. An der Kasse bezahlt sie mit Karte. Dann geht sie nach Hause und frühstückt mit ihrem Bruder.'],
+            cau: [
+                { q: 'Worum geht es im Text?', a: 'Anna kauft im Supermarkt ein.', sai: ['Anna arbeitet im Supermarkt.', 'Anna kocht mit ihrem Bruder.'], ev: 'Anna geht in den Supermarkt.' },
+                { q: 'Was findet Anna nicht?', a: 'die Milch', sai: ['das Brot', 'die Äpfel'], ev: 'Die Milch findet Anna nicht.' },
+                { q: 'Wie bezahlt Anna?', a: 'mit Karte', sai: ['bar', 'gar nicht'], ev: 'An der Kasse bezahlt sie mit Karte.' },
+            ],
+        },
+        {
+            ma: 'h', ky_nang: 'listen', ten: 'Im Café', diem: 25, kieu_nghe: 'file',
+            loi_thoai: [[null, 'Guten Morgen.'], [null, 'Ich hätte gern einen Kaffee.'], [null, 'Danke schön.']],
+            cau: [
+                { q: 'Was möchte die Person?', a: 'einen Kaffee', sai: ['einen Tee', 'ein Wasser'], ev: 'Ich hätte gern einen Kaffee.' },
+                { q: 'Welche Tageszeit ist es?', a: 'Morgen', sai: ['Abend', 'Nacht'], ev: 'Guten Morgen.' },
+            ],
+        },
+        {
+            ma: 's', ky_nang: 'write', kieu: 'free', ten: 'E-Mail: Einladung zum Geburtstag', diem: 25, so_tu: 30,
+            de: 'Sie haben am Samstag Geburtstag und machen eine Party. Schreiben Sie eine E-Mail an Ihre Freundin Lena.',
+            y: ['Warum schreiben Sie?', 'Wann und wo ist die Party?', 'Was soll Lena mitbringen?'],
+            mau: 'Liebe Lena,\n\nich habe am Samstag Geburtstag und mache eine Party. Ich lade dich herzlich ein. Die Party beginnt um 18 Uhr bei mir zu Hause. Kannst du bitte einen Salat mitbringen?\n\nViele Grüße\nAnna',
+        },
+        { ma: 'p', ky_nang: 'speak', ten: 'Sich vorstellen', diem: 25, giay: 30, de: 'Stellen Sie sich vor.', y: ['Wie heißen Sie?', 'Woher kommen Sie?', 'Wo wohnen Sie?', 'Was machen Sie beruflich?'], mau: 'Ich heiße Anna und ich komme aus Vietnam. Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.' },
+    ],
+};
+const VIET_A1: De = {
+    ten: 'Goethe-Zertifikat A1 · Schreiben 01',
+    phut: 20,
+    gioi_thieu: 'Übungssatz von Lernbuch. Das ist keine offizielle Prüfung.',
+    thang: { raw_max: 15, scaled_max: 25, factor: 1.66, pass_points: null },
+    phan: [
+        {
+            ma: 's1', ky_nang: 'write', kieu: 'form', ten: 'Anmeldung Sprachkurs', diem: 5, de: 'Herr Lang meldet sich zum Kurs an. Füllen Sie das Formular aus.',
+            o: [{ id: '1', label: 'Vorname', key: 'Peter' }, { id: '2', label: 'Familienname', key: 'Lang' }, { id: '3', label: 'Geburtsdatum', key: '5.3.1990', accept: ['05.03.1990'] }, { id: '4', label: 'Telefonnummer', key: '030 12345' }, { id: '5', label: 'Wohnort', key: 'Bonn' }],
+        },
+        { ma: 's2', ky_nang: 'write', kieu: 'free', ten: 'Nachricht an Tom', diem: 10, so_tu: 30, de: 'Sie wollen mit Tom ins Kino gehen.\nSchreiben Sie eine kurze Nachricht.', y: ['Wann?', 'Welcher Film?', 'Wo treffen?'], mau: 'Musterantwort für Nachricht an Tom.' },
+    ],
+};
+
+export const API_THI: Record<string, Muc> = {
+    ...taoDeGia(30, 300, a1 as unknown as De, 'a1'),
+    ...taoDeGia(31, 310, b1p as unknown as De, null),
+    ...taoDeGia(32, 320, VIET_C2, null),
+    ...taoDeGia(33, 330, DE_MAU, null),
+    ...taoDeGia(34, 340, VIET_A1, null),
+};

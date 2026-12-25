@@ -1,8 +1,6 @@
 import type { ReactNode } from "react";
-import { DaiDeLuyen } from "../../components/DaiDeLuyen";
 import { NutVe } from "../../components/NutVe";
 import { Sheet } from "../../components/Shell";
-import type { ThamSoDe } from "../../lib/deLuyen";
 import type { DeVietChiTiet, LanNop } from "../../lib/viet";
 import { so, t } from "../../i18n";
 
@@ -15,23 +13,18 @@ export const NUT_VIEN =
 /** Khung chung của đề biểu mẫu và viết lại câu (Đức–Anh đợt 5): về danh sách, tên đề, đề bài, lần nộp gần nhất. */
 export function KhungDeLe({
     de,
-    thamDe,
-    ghi,
     phu,
     children,
 }: {
     de: DeVietChiTiet;
-    thamDe: ThamSoDe | null;
-    ghi: boolean | null;
     phu: string;
     children: ReactNode;
 }) {
     const lan: LanNop | undefined = de.submissions[0];
     return (
         <Sheet>
-            <DaiDeLuyen d={thamDe} ghi={ghi} />
             <div className={`${LE} pt-6 pb-4`}>
-                {thamDe === null && <NutVe macDinh="/viet" nhan={t("baiViet.veDanhSach")} />}
+                <NutVe macDinh="/viet" nhan={t("baiViet.veDanhSach")} />
                 <h1 lang="de" className="text-headline font-bold break-words">
                     {de.title}
                 </h1>

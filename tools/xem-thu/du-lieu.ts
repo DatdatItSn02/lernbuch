@@ -457,6 +457,18 @@ export const BIEN_THE: Record<string, () => Record<string, Muc>> = {
     // Cài đặt: AI dùng được, gói Premium thật; khách xem thử; lưu lên máy chủ hỏng
     'cd-ai': () => thay('/api/v1/toi', { ai: { state: 'ready', consent_version: '2026-11', limit: 50, used: 3, reset_at: 1764262800 }, google: true, plan: { ...toiBeta().plan, name: 'Premium', open_access: false } }),
     'cd-khach': () => thay('/api/v1/toi', { guest: true }),
+    // Khách đủ tính năng chưa qua cổng AI (như web thật): khai ngày sinh, đồng ý, rồi dùng được AI. Dùng với ?ai=1
+    'khach-ai': () => {
+        const sang = (ai: Obj) => {
+            Object.assign(API, thay('/api/v1/toi', { ai }));
+            return { data: (API['/api/v1/toi'] as { data: Obj }).data };
+        };
+        return {
+            ...thay('/api/v1/toi', { shared: true, ai: { state: 'need_birth_date', min_age: 18 } }),
+            '/api/v1/toi/ngay-sinh': () => sang({ state: 'need_consent', min_age: 18, consent_version: '2026-11', tier: 'free' }),
+            '/api/v1/toi/dong-y-ai': () => sang({ state: 'ready', consent_version: '2026-11', tier: 'free', limit: 50, used: 0, reset_at: 1764262800 }),
+        };
+    },
     // Thẻ từ khi máy chấm phát âm đang bật (đợt 27f)
     'cham': () => ({
         ...thay('/api/v1/toi', { ai: { state: 'ready', consent_version: '2026-11', limit: 50, used: 3, reset_at: 1764262800, pron: { mode: 'azure', limit: 20, used: 2, reset_at: 1764262800, max_seconds: 15 } } }),

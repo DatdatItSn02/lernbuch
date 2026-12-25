@@ -22,9 +22,3 @@ export async function lamCau(viec: () => void, sang = true) {
 export const chonO = (ten: string) => () => {
     fireEvent.click(screen.getByRole('radio', { name: ten }));
 };
-
-/** Đợt 20: trong đề luyện không chấm từng câu; bấm Câu tiếp, câu cuối là Nộp phần này. */
-export async function lamCauThi(viec: () => void) {
-    viec();
-    fireEvent.click(await screen.findByRole('button', { name: /^(Câu tiếp|Nộp phần này)$/ }));
-}

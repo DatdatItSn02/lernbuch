@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { useParams } from 'react-router';
 import { CauBamDuoc } from '../../components/CauBamDuoc';
 import { CanhBai } from '../../components/CanhBai';
 import { CauHoiTungCau } from '../../components/CauHoiTungCau';

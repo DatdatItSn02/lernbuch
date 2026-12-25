@@ -244,44 +244,16 @@ describe("Nói dài", () => {
         expect(await screen.findByRole("alert")).toBeTruthy();
     });
 
-    it("đợt 21: trong đề, bài mẫu ẩn tới lúc tự chấm; ghi xong thì hiện lại; có AI thì nút phụ", async () => {
-        const mo1 = (ai: TrangThaiAi) => {
-            giaApi({
-                "GET /api/v1/toi": () => ({ json: { data: toiMau({ ai }) } }),
-                "GET /api/v1/noi/9": () => ({ json: { data: DE } }),
-                "POST /api/v1/de-luyen/luot/40/phan/11/tu-cham": () => ({
-                    json: { data: { recorded: false, score: null, points: 33 } },
-                }),
-            });
-            return renderAppCoTaiKhoan("/noi/9?de=3&luot=40&phan=11");
-        };
-        const { unmount } = mo1({ state: "hidden" });
-        const nut = await screen.findByRole("button", {
-            name: "Nói xong, xem bài mẫu và tự chấm",
+    it("đợt 26: đường cũ còn mang tham số của đề (?de=…) mở như một bài luyện thường: bài mẫu xem được ngay, không có nút tự chấm", async () => {
+        giaApi({
+            "GET /api/v1/toi": () => ({ json: { data: toiMau({ ai: { state: "hidden" } }) } }),
+            "GET /api/v1/noi/9": () => ({ json: { data: DE } }),
         });
-        expect(screen.queryByText("Ich stehe um sechs Uhr auf.")).toBeNull();
-        fireEvent.click(nut);
+        renderAppCoTaiKhoan("/noi/9?de=3&luot=40&phan=11");
         expect(
-            await screen.findByText("Ich stehe um sechs Uhr auf."),
-        ).toBeTruthy();
-        fireEvent.click(screen.getByRole("radio", { name: /^Khó hiểu/ }));
-        fireEvent.click(
-            screen.getByRole("button", { name: "Ghi điểm vào đề" }),
-        );
-        expect(
-            await screen.findByText(/Kết quả này không được ghi vào đề/),
-        ).toBeTruthy();
-        expect(
-            screen.getByText("Ich stehe um sechs Uhr auf.").closest("details"),
-        ).toBeTruthy();
-        unmount();
-
-        mo1(SAN_SANG);
-        expect(
-            await screen.findByRole("button", { name: "Bắt đầu nói" }),
-        ).toBeTruthy();
-        expect(
-            screen.getByRole("button", { name: "Tự chấm (không dùng lượt AI)" }),
-        ).toBeTruthy();
+            (await screen.findAllByText("Ich stehe um sechs Uhr auf.")).length,
+        ).toBeGreaterThan(0);
+        expect(screen.queryByText(/Bạn đang làm một đề luyện/)).toBeNull();
+        expect(screen.queryByRole("button", { name: /tự chấm/i })).toBeNull();
     });
 });

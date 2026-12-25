@@ -6,7 +6,7 @@ import type { Tuyen } from '../../../test/fakeApi';
 import { fakeSpeech } from '../../../test/fakeSpeech';
 import { giaNoiDung } from '../../../test/noiDungGia';
 import { renderApp } from '../../../test/render';
-import { chonO, kiemTheo, lamCau, lamCauThi } from '../../../test/tungCau';
+import { chonO, kiemTheo, lamCau } from '../../../test/tungCau';
 
 const CAU = [
     { id: 31, kind: 'detail', question: 'Was möchte die Person?', options: ['einen Tee', 'einen Kaffee', 'ein Wasser'] },
@@ -108,47 +108,33 @@ describe('Nghe hiểu', () => {
         expect(container.querySelector('audio')).toBeNull();
     });
 
-    it('trong đề luyện: dải đề, thân có tham số đề, recorded true đổi câu', async () => {
-        const goi = giaNoiDung({ ...KIEM, 'GET /api/v1/nghe/5': tuyenBai(), 'POST /api/v1/nghe/5/tra-loi': ketQua({ exam: { recorded: true } }) });
+    it('đợt 26: đường cũ còn mang tham số của đề (?de=…) mở như một bài luyện thường: có hàng tab và nút về, chấm từng câu, lượt nộp không mang tham số đề', async () => {
+        const goi = giaNoiDung({ ...KIEM, 'GET /api/v1/nghe/5': tuyenBai(), 'POST /api/v1/nghe/5/tra-loi': ketQua() });
         renderApp('/nghe/5/cau-hoi?de=3&luot=40&phan=8');
         await screen.findByRole('heading', { level: 1 });
-        expect(screen.getByText(/Bạn đang làm một đề luyện/)).toBeTruthy();
-        // Lời thoại là đáp án: làm trong đề thì không có hàng tab, cũng không có nút rời đề
-        expect(screen.queryByRole('navigation', { name: 'Cách luyện' })).toBeNull();
-        expect(screen.queryByRole('link', { name: 'Về danh sách bài nghe' })).toBeNull();
-        // Đợt 20: không lộ đáp án từng câu, chỉ thấy sau khi nộp cả phần
-        await lamCauThi(chonO('einen Kaffee'));
-        expect(await screen.findByRole('heading', { name: 'Welche Tageszeit ist es?' })).toBeTruthy();
-        expect(screen.queryByText('Đúng')).toBeNull();
-        expect(screen.queryByText('Ich hätte gern einen Kaffee.')).toBeNull();
-        await lamCauThi(chonO('Abend'));
-        expect(await screen.findByText('Đã ghi kết quả phần này vào đề.')).toBeTruthy();
-        expect(goi.some((g) => g.url.endsWith('/kiem-cau'))).toBe(false);
-        expect(goi.find((g) => g.url.endsWith('/tra-loi'))?.body).toMatchObject({
-            answers: [
-                { question_id: 31, choice: 'einen Kaffee' },
-                { question_id: 32, choice: 'Abend' },
-            ],
-        });
-        expect(screen.getByRole('heading', { name: '1/2 câu đúng' })).toBeTruthy();
-        expect(screen.queryByRole('button', { name: 'Làm lại' })).toBeNull();
-        expect(goi.find((g) => g.url.endsWith('/tra-loi'))?.body).toMatchObject({ exam_attempt: 40, exam_part: 8 });
+        expect(screen.queryByText(/Bạn đang làm một đề luyện/)).toBeNull();
+        expect(screen.getByRole('navigation', { name: 'Cách luyện' })).toBeTruthy();
+        await lamHet();
+        expect(await screen.findByRole('heading', { name: '1/2 câu đúng' })).toBeTruthy();
+        expect(goi.some((g) => g.url.endsWith('/kiem-cau'))).toBe(true);
+        expect(Object.keys(goi.find((g) => g.url.endsWith('/tra-loi'))?.body as object)).toEqual(['answers']);
+        expect(screen.getByRole('button', { name: 'Làm lại' })).toBeTruthy();
     });
 
-    it('trong đề luyện: nộp lỗi thì báo, bấm gửi lại vẫn đủ câu, không trùng', async () => {
+    it('nộp lỗi thì báo, bấm gửi lại vẫn đủ câu, không trùng', async () => {
         let lan = 0;
         const goi = giaNoiDung({
+            ...KIEM,
             'GET /api/v1/nghe/5': tuyenBai(),
-            'POST /api/v1/nghe/5/tra-loi': (b, u) => (++lan === 1 ? { status: 500, json: null } : ketQua({ exam: { recorded: true } })(b, u)),
+            'POST /api/v1/nghe/5/tra-loi': (b, u) => (++lan === 1 ? { status: 500, json: null } : ketQua()(b, u)),
         });
-        renderApp('/nghe/5/cau-hoi?de=3&luot=40&phan=8');
+        renderApp('/nghe/5/cau-hoi');
         await screen.findByRole('heading', { level: 1 });
-        await lamCauThi(chonO('einen Kaffee'));
-        await screen.findByRole('heading', { name: 'Welche Tageszeit ist es?' });
-        await lamCauThi(chonO('Abend'));
+        await lamHet();
         fireEvent.click(await screen.findByRole('button', { name: 'Gửi lại' }));
-        expect(await screen.findByText('Đã ghi kết quả phần này vào đề.')).toBeTruthy();
+        expect(await screen.findByRole('heading', { name: '1/2 câu đúng' })).toBeTruthy();
         const gui = goi.filter((g) => g.url.endsWith('/tra-loi'));
+        expect(gui).toHaveLength(2);
         expect((gui[1].body as { answers: unknown[] }).answers).toHaveLength(2);
     });
 

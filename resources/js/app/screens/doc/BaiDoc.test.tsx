@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { toiMau, type Tuyen } from '../../../test/fakeApi';
 import { giaNoiDung } from '../../../test/noiDungGia';
 import { renderApp, renderAppCoTaiKhoan } from '../../../test/render';
-import { chonO, kiemTheo, lamCau, lamCauThi, nutKiem } from '../../../test/tungCau';
+import { chonO, kiemTheo, lamCau, nutKiem } from '../../../test/tungCau';
 
 const CAU = [
     { id: 11, kind: 'main', question: 'Was kauft Anna?', options: ['Brot', 'Milch', 'Äpfel'] },
@@ -52,11 +52,6 @@ const nopDuoc = (goi: { method: string; url: string; body: unknown }[]) => goi.f
 const lamHet = async () => {
     await lamCau(chonO('Brot'));
     await lamCau(chonO('das Brot'));
-};
-const lamHetThi = async () => {
-    await lamCauThi(chonO('Brot'));
-    await screen.findByRole('heading', { name: 'Was findet Anna nicht?' });
-    await lamCauThi(chonO('das Brot'));
 };
 
 describe('Bài đọc: một bài', () => {
@@ -222,38 +217,19 @@ describe('Bài đọc: một bài', () => {
         expect(await screen.findByRole('heading', { level: 1 })).toBeTruthy();
     });
 
-    it.each([
-        [true, 'Đã ghi kết quả phần này vào đề.'],
-        [false, /Kết quả này không được ghi vào đề/],
-    ])('G5 tuần 8: mở từ đề luyện thì có dải đề, lượt nộp mang tham số đề; recorded %s', async (ghi, chu) => {
-        const goi = giaNoiDung({
-            ...KIEM,
-            'GET /api/v1/doc/5': tuyenBai(),
-            'POST /api/v1/doc/5/tra-loi': () => ({ json: { data: { ...(ketQua(null, new URL('http://x')).json as { data: object }).data, exam: { recorded: ghi } } } }),
-        });
+    it('đợt 26: đường cũ còn mang tham số của đề (?de=…) mở như một bài luyện thường: không có dải đề, chấm từng câu, lượt nộp không mang tham số đề', async () => {
+        const goi = giaNoiDung({ ...KIEM, 'GET /api/v1/doc/5': tuyenBai(), 'POST /api/v1/doc/5/tra-loi': ketQua });
         renderApp('/doc/5?de=3&luot=40&phan=7');
         await screen.findByRole('heading', { level: 1, name: 'Im Supermarkt' });
-        expect(screen.getByText(/Bạn đang làm một đề luyện/)).toBeTruthy();
-        expect(screen.getByRole('link', { name: 'Quay lại đề' }).getAttribute('href')).toBe('/de-luyen/3');
-        await lamHetThi();
-        expect(await screen.findByText(chu)).toBeTruthy();
-        expect(nopDuoc(goi)[0]).toMatchObject({ exam_attempt: 40, exam_part: 7 });
-        expect(goi.some((g) => g.url.endsWith('/kiem-cau'))).toBe(false);
-        // 25/12: cuối kết quả là đường về đề đang làm; không có "Bài khác" dẫn sang thư viện bài đọc
-        expect(screen.getByRole('link', { name: 'Về đề thi' }).getAttribute('href')).toBe('/de-luyen/3');
-        expect(screen.queryByRole('link', { name: 'Bài khác' })).toBeNull();
-    });
-
-    it('G5 tuần 8: không có tham số đề (hay tham số sai) thì không có dải, thân gửi đi như cũ', async () => {
-        const goi = giaNoiDung({ ...KIEM, 'GET /api/v1/doc/5': tuyenBai(), 'POST /api/v1/doc/5/tra-loi': ketQua });
-        renderApp('/doc/5?de=3&luot=abc&phan=7');
-        await screen.findByRole('heading', { level: 1, name: 'Im Supermarkt' });
         expect(screen.queryByText(/Bạn đang làm một đề luyện/)).toBeNull();
+        expect(screen.queryByRole('link', { name: 'Quay lại đề' })).toBeNull();
         await lamHet();
         await screen.findByRole('heading', { name: '1/2 câu đúng' });
+        expect(goi.some((g) => g.url.endsWith('/kiem-cau'))).toBe(true);
         expect(Object.keys(nopDuoc(goi)[0] as object)).toEqual(['answers']);
         expect(screen.getByRole('link', { name: 'Bài khác' }).getAttribute('href')).toBe('/doc');
         expect(screen.queryByRole('link', { name: 'Về đề thi' })).toBeNull();
+        expect(screen.getByRole('button', { name: 'Làm lại' })).toBeTruthy();
     });
 
     // Việc từ, nghe, đọc B6: ba loại câu hỏi mới

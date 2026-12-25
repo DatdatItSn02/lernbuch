@@ -75,7 +75,8 @@ describe('Kết quả một lượt thi', () => {
         expect(screen.getByText('2 phần do bạn tự chấm. Kết quả luyện tập, không phải điểm thi chính thức.')).toBeTruthy();
         expect(screen.getByRole('link', { name: 'Làm lại' }).getAttribute('href')).toBe('/de-luyen/9');
         expect(screen.getByRole('link', { name: 'Đề khác' }).getAttribute('href')).toBe('/de-luyen');
-        expect(document.title).toContain('Kết quả: Goethe-Format A1 · Übungstest 1');
+        // Tên trang đặt trong effect, chạy sau khi màn đã hiện
+        await waitFor(() => expect(document.title).toContain('Kết quả: Goethe-Format A1 · Übungstest 1'));
     });
 
     it('chưa đạt: dấu "Nicht bestanden"; đề có ngưỡng theo nhóm kỹ năng mà một nhóm chưa đạt thì liệt kê từng nhóm', async () => {

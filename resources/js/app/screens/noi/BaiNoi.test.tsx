@@ -242,47 +242,25 @@ describe('Bài nói: một đề', () => {
         expect(screen.queryByRole('button', { name: 'Bắt đầu nói' })).toBeNull();
     });
 
-    it('G5 tuần 8: mở từ đề luyện thì có dải đề, nộp gửi exam_attempt, exam_part; recorded false thì câu không ghi', async () => {
+    it('đợt 26: đường cũ còn mang tham số của đề (?de=…) mở như một bài luyện thường: không có dải đề, không có nút tự chấm, lượt nộp không mang tham số đề', async () => {
         const goi = giaApi({
             'GET /api/v1/toi': () => ({ json: { data: toiMau({ ai: SAN_SANG }) } }),
             'GET /api/v1/noi/5': () => ({ json: { data: DE } }),
-            'POST /api/v1/noi/5/nop': () => ({ status: 201, json: { data: L1, meta: META, quota: { limit: 10, used: 1, reset_at: 0 }, exam: { recorded: false } } }),
+            'POST /api/v1/noi/5/nop': () => ({ status: 201, json: { data: L1, meta: META, quota: { limit: 10, used: 1, reset_at: 0 } } }),
         });
         renderAppCoTaiKhoan('/noi/5?de=3&luot=40&phan=11');
         fireEvent.click(await screen.findByRole('button', { name: 'Bắt đầu nói' }));
-        expect(screen.getByText(/Bạn đang làm một đề luyện/)).toBeTruthy();
+        expect(screen.queryByText(/Bạn đang làm một đề luyện/)).toBeNull();
+        expect(screen.queryByRole('button', { name: /tự chấm/i })).toBeNull();
         fireEvent.click(await screen.findByRole('button', { name: 'Dừng và nộp' }));
-        expect(await screen.findByText(/Kết quả này không được ghi vào đề/)).toBeTruthy();
-        expect(daGui(goi, '/noi/5/nop')[0].body).toMatchObject({ exam_attempt: 40, exam_part: 11 });
+        await waitFor(() => expect(daGui(goi, '/noi/5/nop')).toHaveLength(1));
+        expect(Object.keys(daGui(goi, '/noi/5/nop')[0].body as object)).toEqual(['audio']);
     });
 
-    it('đợt 21: trong đề, không có AI: ghi rồi tự chấm; bài mẫu chỉ hiện lúc tự chấm; có AI thì là nút phụ', async () => {
-        const mo1 = (ai: TrangThaiAi) => {
-            const goi = giaApi({
-                'GET /api/v1/toi': () => ({ json: { data: toiMau({ ai }) } }),
-                'GET /api/v1/noi/5': () => ({ json: { data: { ...DE, sample: 'Ich heiße Anna Lang.' } } }),
-                'POST /api/v1/de-luyen/luot/40/phan/11/tu-cham': () => ({ json: { data: { recorded: true, score: 3, points: 3 } } }),
-            });
-            return { goi, ...renderAppCoTaiKhoan('/noi/5?de=3&luot=40&phan=11') };
-        };
-        const { goi, unmount } = mo1({ state: 'hidden' });
-        const nut = await screen.findByRole('button', { name: 'Nói xong, xem bài mẫu và tự chấm' });
-        expect(screen.getByRole('button', { name: 'Bấm để nói' })).toBeTruthy();
-        expect(screen.queryByText('Ich heiße Anna Lang.')).toBeNull();
-        fireEvent.click(nut);
-        const khoi = await screen.findByRole('region', { name: 'Tự chấm' });
-        expect(within(khoi).getByText('Ich heiße Anna Lang.')).toBeTruthy();
-        fireEvent.click(within(khoi).getByRole('checkbox', { name: 'Wie heißen Sie?' }));
-        fireEvent.click(within(khoi).getByRole('radio', { name: /^Hiểu được/ }));
-        fireEvent.click(within(khoi).getByRole('button', { name: 'Ghi điểm vào đề' }));
-        expect(await screen.findByText('Đã ghi kết quả phần này vào đề.')).toBeTruthy();
-        expect(goi.find((g) => g.method === 'POST')?.body).toEqual({ done: [true, false], language: 1 });
-        unmount();
-
-        mo1(SAN_SANG);
-        expect(await screen.findByRole('button', { name: 'Bắt đầu nói' })).toBeTruthy();
-        fireEvent.click(screen.getByRole('button', { name: 'Tự chấm (không dùng lượt AI)' }));
-        expect(await screen.findByRole('region', { name: 'Tự chấm' })).toBeTruthy();
-        expect(screen.queryByRole('button', { name: 'Bắt đầu nói' })).toBeNull();
+    it('không có AI: vẫn ghi và nghe lại được, bài mẫu có sẵn để so (không còn bước tự chấm ngoài chế độ thi)', async () => {
+        giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau({ ai: { state: 'hidden' } }) } }), 'GET /api/v1/noi/5': () => ({ json: { data: { ...DE, sample: 'Ich heiße Anna Lang.' } } }) });
+        renderAppCoTaiKhoan('/noi/5?de=3&luot=40&phan=11');
+        expect(await screen.findByRole('button', { name: 'Bấm để nói' })).toBeTruthy();
+        expect(screen.queryByRole('button', { name: /tự chấm/i })).toBeNull();
     });
 });

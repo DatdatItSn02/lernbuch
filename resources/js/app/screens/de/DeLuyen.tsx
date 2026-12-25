@@ -288,21 +288,20 @@ function Bia({ de, taiLai }: { de: DeChiTiet; taiLai: () => void }) {
             <ul className="mt-[26px] grid gap-2.5">
                 {coNghe && <Luat icon={<Headphones size={20} aria-hidden="true" />} chu={t('thi.bia.luatNghe')} />}
                 <Luat icon={<EyeOff size={20} aria-hidden="true" />} chu={t('thi.bia.luatTra')} />
-                <Luat icon={<Clock size={20} aria-hidden="true" />} chu={t(moDun.length > 1 ? 'thi.bia.luatGio' : 'thi.bia.luatGioMot')} />
+                {/* Từng phần thi có đồng hồ riêng thì hết giờ phần nào nộp phần đó; cả đề một đồng hồ thì hết giờ là nộp cả bài */}
+                <Luat icon={<Clock size={20} aria-hidden="true" />} chu={t(moDun.length > 1 && moDun[0]?.phut != null ? 'thi.bia.luatGio' : 'thi.bia.luatGioMot')} />
                 {tuDo && !chiXem && (
                     <li className="grid grid-cols-[24px_minmax(0,1fr)] items-start gap-2.5">
                         <Sparkles size={20} aria-hidden="true" className="mt-0.5 text-ink-2" />
-                        <p>
-                            {t(`thi.bia.${aiSan ? 'luatAi' : 'luatTuCham'}.${tuDo}`)}
+                        <div>
+                            <p>{t(`thi.bia.${aiSan ? 'luatAi' : 'luatTuCham'}.${tuDo}`)}</p>
+                            {/* Khách và tài khoản chưa qua cổng AI: bật ngay tại đây. Dòng riêng cao 44px cho dễ bấm trên điện thoại */}
                             {!aiSan && aiCanKhai && (
-                                <>
-                                    {' '}
-                                    <button type="button" onClick={() => setPhieu('ai')} className="font-semibold underline underline-offset-[3px]">
-                                        {t('thi.bia.batAi')}
-                                    </button>
-                                </>
+                                <button type="button" onClick={() => setPhieu('ai')} className="-mb-2.5 inline-flex min-h-11 items-center font-semibold underline underline-offset-[3px]">
+                                    {t('thi.bia.batAi')}
+                                </button>
                             )}
-                        </p>
+                        </div>
                     </li>
                 )}
             </ul>

@@ -3,7 +3,6 @@ import { useId, useRef, useState, type FormEvent } from "react";
 import { LoiApi } from "../../lib/api";
 import { DuoiO } from "../../components/ThanhNhap";
 import { O_GO_DUC } from "../../lib/banPhim";
-import { thanDe, useThamSoDe } from "../../lib/deLuyen";
 import {
     apiViet,
     type BaiNop,
@@ -16,7 +15,6 @@ import { KhungDeLe, LE, NUT_CHINH, NUT_VIEN } from "./ChungDeLe";
 /** Đề biểu mẫu (Đức–Anh đợt 5): điền từng ô, máy chủ so với đáp án, không dùng AI. */
 export function BieuMau({ de }: { de: DeVietChiTiet }) {
     const id = useId();
-    const thamDe = useThamSoDe();
     const cacO = (de.items ?? []) as OBieuMau[];
     const [giaTri, setGiaTri] = useState<Record<string, string>>({});
     const [kq, setKq] = useState<BaiNop | null>(
@@ -24,7 +22,6 @@ export function BieuMau({ de }: { de: DeVietChiTiet }) {
     );
     const [dang, setDang] = useState(false);
     const [loi, setLoi] = useState<string | null>(null);
-    const [ghi, setGhi] = useState<boolean | null>(null);
     const tieuDeKq = useRef<HTMLHeadingElement>(null);
     const du = cacO.every((o) => (giaTri[o.id] ?? "").trim() !== "");
 
@@ -35,8 +32,7 @@ export function BieuMau({ de }: { de: DeVietChiTiet }) {
         setDang(true);
         setLoi(null);
         try {
-            const r = await apiViet.nopBieuMau(de.id, giaTri, thanDe(thamDe));
-            if (r.exam) setGhi(r.exam.recorded);
+            const r = await apiViet.nopBieuMau(de.id, giaTri);
             setKq(r.data);
             window.setTimeout(() => tieuDeKq.current?.focus(), 0);
         } catch (x) {
@@ -51,12 +47,7 @@ export function BieuMau({ de }: { de: DeVietChiTiet }) {
     };
 
     return (
-        <KhungDeLe
-            de={de}
-            thamDe={thamDe}
-            ghi={ghi}
-            phu={t("baiViet.kieuForm")}
-        >
+        <KhungDeLe de={de} phu={t("baiViet.kieuForm")}>
             {kq?.fields ? (
                 <section
                     aria-labelledby={`${id}-kq`}

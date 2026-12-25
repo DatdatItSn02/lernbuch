@@ -1,8 +1,17 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
 import { chupDu, dangNhap, emailHoc } from "./phien";
+import {
+    batDauPhanThi,
+    goXong,
+    nopPhanThi,
+    sangTeil,
+    vaoPhongThi,
+    xemKetQua,
+} from "./thi";
 
-// Đức–Anh đợt 8 (docs/viec-de-en-dot-8.md mục 6): đề luyện Viết theo chứng chỉ (bộ đề A1 của mẫu tests/fixtures/lernweb/schreiben) và tự
+// Đức–Anh đợt 8 (docs/viec-de-en-dot-8.md mục 6): đề luyện Viết theo chứng chỉ (bộ đề A1 của mẫu tests/fixtures/lernweb/schreiben; từ đợt 26
+// làm ở chế độ thi, docs/viec-de-thi-dot-26.md) và tự
 // chấm bộ đề nói "Arbeit" theo bảng điểm thi (mẫu tests/fixtures/lernweb/sprechen), nhập ở .github/scripts/web-checks.sh. Hai cỡ màn hình,
 // tài khoản 43 (NguoiHocThuSeeder: AI dùng được, Premium; xoá lượt đề, bài viết, tiến độ nói mỗi lần chạy). Đạt WCAG 2.2 AA hai nền,
 // không tràn ngang, không lỗi console.
@@ -58,16 +67,7 @@ async function kiem(page: Page, info: TestInfo, ten: string) {
     await chupDu(page, info, `de-chung-chi-${ten}`);
 }
 
-async function veDe(page: Page, soPhanDaNop: number) {
-    await expect(page.getByText("Đã ghi kết quả phần này vào đề.")).toBeVisible(
-        { timeout: 15_000 },
-    );
-    await page.getByRole("link", { name: "Quay lại đề" }).click();
-    await expect(page.getByRole("timer")).toBeVisible();
-    await expect(page.getByText(/^Đã nộp · /)).toHaveCount(soPhanDaNop);
-}
-
-test("đề luyện Viết A1 theo chứng chỉ: điểm thô, quy đổi, không kết luận đạt", async ({
+test("đề luyện Viết A1 theo chứng chỉ ở chế độ thi: AI chấm bài viết, điểm quy đổi 25/25, không kết luận đạt", async ({
     page,
 }, info) => {
     const loi = ghiLoi(page);
@@ -82,64 +82,84 @@ test("đề luyện Viết A1 theo chứng chỉ: điểm thô, quy đổi, khô
     await page
         .getByRole("link", { name: /^Goethe-Zertifikat A1 · Schreiben 01/ })
         .click();
+
+    // Trang bìa (đợt 26): một phần thi nên không lặp "Cả đề … phút"; đề không có ngưỡng đạt riêng; không có phần Nghe
     await expect(
-        page.getByText(
-            "A1 · Thời gian: 20 phút · Thang điểm của kỳ thi: 25 điểm · phần này không có ngưỡng đạt riêng",
-        ),
+        page.getByRole("heading", { level: 1, name: "Goethe-Zertifikat A1" }),
     ).toBeVisible();
+    await expect(
+        page.locator("[data-phan-thi]").getByRole("listitem"),
+    ).toHaveText(["SchreibenViết20 phút"]);
+    await expect(page.getByText(/^Cả đề/)).toHaveCount(0);
+    await expect(page.getByText(/^Đạt từ/)).toHaveCount(0);
+    await expect(page.getByText("Hết giờ thì bài tự nộp.")).toBeVisible();
+    await expect(
+        page.getByText("Bài viết do AI chấm sau khi bạn nộp."),
+    ).toBeVisible();
+    await expect(page.getByRole("button", { name: "Thử loa" })).toHaveCount(0);
+    await expect(
+        page.getByRole("button", { name: /^Bắt đầu thi/ }),
+    ).toBeEnabled({ timeout: 20_000 });
     await kiem(page, info, "de");
-    await page.getByRole("button", { name: "Bắt đầu làm" }).click();
-    await expect(page.getByRole("timer")).toBeVisible();
+    await vaoPhongThi(page);
 
-    // Phần 1 mở ngay sau khi bắt đầu: biểu mẫu, đúng cả năm ô
-    await page.getByRole("textbox", { name: "Vorname" }).fill("Peter");
-    await page.getByRole("textbox", { name: "Familienname" }).fill("Lang");
-    await page
-        .getByRole("textbox", { name: "Geburtsdatum" })
-        .fill("05.03.1990");
-    await page
-        .getByRole("textbox", { name: "Telefonnummer" })
-        .fill("030 12345");
-    await page.getByRole("textbox", { name: "Wohnort" }).fill("Bonn");
-    await page.getByRole("button", { name: "Nộp biểu mẫu" }).click();
+    // Một phần thi Viết, đồng hồ 20 phút; Teil 1 là biểu mẫu, đúng cả năm ô
+    await expect(page.getByText("Viết · 20 phút")).toBeVisible();
+    await expect(page.getByText("khoảng 30 từ")).toBeVisible();
+    await batDauPhanThi(page, "Schreiben", "Viết");
+    await expect(page.getByRole("timer")).toHaveText(/^(20:00|19:5\d)$/);
     await expect(
-        page.getByRole("heading", { name: "Tổng điểm: 5/5" }),
+        page.getByRole("heading", { level: 2, name: "Anmeldung Sprachkurs" }),
     ).toBeVisible();
-    await expect(
-        page.getByText("Đã ghi kết quả phần này vào đề."),
-    ).toBeVisible({ timeout: 15_000 });
+    const o = {
+        Vorname: "Peter",
+        Familienname: "Lang",
+        Geburtsdatum: "05.03.1990",
+        Telefonnummer: "030 12345",
+        Wohnort: "Bonn",
+    };
+    for (const [ten, chu] of Object.entries(o))
+        await page.getByRole("textbox", { name: ten, exact: true }).fill(chu);
+    await goXong(page);
+    await kiem(page, info, "bieu-mau");
 
-    // Phần 2, sang bằng nút Phần tiếp: bài có "deshalb" (AI giả đủ điểm)
-    await page.getByRole("link", { name: /^Phần tiếp: / }).click();
+    // Teil 2: bài có "deshalb" (AI giả đủ điểm). Điểm không hiện trong lúc thi
+    await sangTeil(page, "Nachricht an Tom");
     await page
         .getByLabel("Bài viết của bạn")
         .fill(
             "Hallo Tom, ich möchte am Samstag mit dir ins Kino gehen. Der neue Film mit Anna Berg läuft um acht Uhr, deshalb treffen wir uns um halb acht vor dem Kino am Markt. Bis Samstag, Peter",
         );
-    await page.getByRole("button", { name: "Nộp cho AI chấm" }).click();
-    await expect(page.getByText("Tổng điểm: 10/10")).toBeVisible({
-        timeout: 15_000,
+    await goXong(page);
+    await nopPhanThi(page, "Viết", {
+        nhac: "Bạn đã làm đủ. Nộp rồi thì không quay lại phần này được.",
     });
-    await veDe(page, 2);
 
-    await page.getByRole("button", { name: "Nộp đề" }).click();
-    await page
-        .getByRole("group")
-        .getByRole("button", { name: "Nộp đề" })
-        .click();
+    // AI chấm xong thì ra kết quả: điểm thô 15/15, quy đổi 25/25, không có dấu đạt hay chưa đạt
+    await xemKetQua(page, {
+        diem: "25/25",
+        dau: null,
+        phan: { Schreiben: "15/15" },
+    });
     await expect(
-        page.getByRole("heading", { name: "Kết quả lượt 1" }),
+        page.getByText(
+            "Bài viết do AI chấm, để tham khảo. Kết quả luyện tập, không phải điểm thi chính thức.",
+        ),
     ).toBeVisible();
-    await expect(
-        page.getByText("Điểm thô 15/15 · quy đổi 25/25"),
-    ).toBeVisible();
-    await expect(
-        page.getByText("Kết quả luyện tập, không phải điểm thi chính thức."),
-    ).toBeVisible();
-    const kq = page.getByRole("region", { name: "Kết quả lượt 1" });
-    await expect(kq.getByText("Đạt", { exact: true })).toHaveCount(0);
-    await expect(kq.getByText("Chưa đạt", { exact: true })).toHaveCount(0);
+    const kq = page.locator("[data-to-kq]");
+    await expect(kq.getByText(/Bestanden|Đạt|Chưa đạt/)).toHaveCount(0);
     await kiem(page, info, "ket-qua");
+
+    // Xem lại: biểu mẫu đúng cả năm ô, bài viết có nhãn AI chấm
+    await page.getByRole("button", { name: "Xem lại bài làm" }).click();
+    const viet = page.locator('[data-xem-phan="write"]');
+    await expect(viet.locator('[data-o="dung"]')).toHaveCount(5);
+    await expect(viet.getByText("AI chấm")).toBeVisible();
+    await expect(viet.locator("[data-xem-ai]")).toContainText(
+        "deshalb treffen wir uns",
+        { timeout: 20_000 },
+    );
+    await kiem(page, info, "xem-lai");
 
     expect(loi).toEqual([]);
 });

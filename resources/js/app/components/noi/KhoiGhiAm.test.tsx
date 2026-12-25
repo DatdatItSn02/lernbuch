@@ -151,12 +151,23 @@ describe('KhoiGhiAm', () => {
         expect(onXong.mock.calls[0][0]).toMatchObject({ chu: '', du: false, im: false });
     });
 
-    it('im lặng: micro không lên mức âm nào, hoặc mọi đoạn có tiếng đều không ra chữ, thì báo im để được ghi lại', async () => {
+    it('im lặng: máy đo chạy mà micro không lên mức âm nào, hoặc mọi đoạn có tiếng đều không ra chữ, thì báo im để được ghi lại', async () => {
         const a = mo();
-        fireEvent.click(await batDau());
+        const dungA = await batDau();
+        act(() => {
+            for (let k = 0; k < 6; k++) tuy.onMuc?.(k % 2 ? 0.01 : 0);
+        });
+        fireEvent.click(dungA);
         await waitFor(() => expect(a.onXong).toHaveBeenCalledTimes(1));
         expect(a.onXong.mock.calls[0][0]).toMatchObject({ chu: '', du: true, im: true });
         a.unmount();
+
+        // Máy đo không chạy (không có số đo nào, không cắt được đoạn nào): không kết luận là im, bản ghi vẫn được tính
+        const d = mo();
+        fireEvent.click(await batDau());
+        await waitFor(() => expect(d.onXong).toHaveBeenCalledTimes(1));
+        expect(d.onXong.mock.calls[0][0]).toMatchObject({ chu: '', du: true, im: false });
+        d.unmount();
 
         const b = mo();
         const dung = await batDau();

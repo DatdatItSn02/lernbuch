@@ -22,8 +22,6 @@ export type CachNghe = 'loi-thoai' | 'chep' | 'cau-hoi';
 type Props = {
     bai: BaiNgheChiTiet;
     nay: CachNghe;
-    /** Đang làm trong một đề thi: không có tab (lời thoại là đáp án), không có nút quay lại. */
-    trongDe?: boolean;
     /** Máy phát nối liền ngay dưới; điện thoại bỏ dải ảnh (xem CanhBai). */
     gon?: boolean;
     /** Bài của mình: sửa lời thoại (chỉ ở Chép chính tả). */
@@ -36,15 +34,15 @@ const anhCua = (title: string) => {
     return chuong && bia(chuong) ? chuong : 'lt-nghe';
 };
 
-export function DauNghe({ bai, nay, trongDe = false, gon = false, onSua }: Props) {
+export function DauNghe({ bai, nay, gon = false, onSua }: Props) {
     const { toi } = useTaiKhoan();
     const [mo, setMo] = useState(false);
     const nut = useRef<HTMLButtonElement>(null);
     const ten = tenBaiNghe(bai.title);
     const rutTu = toi?.guest !== true && coTabAi(toi?.ai) && bai.segments.length >= DU_CAU;
-    const coMenu = !trongDe && (rutTu || onSua !== undefined);
+    const coMenu = rutTu || onSua !== undefined;
     return (
-        <CanhBai ten={anhCua(bai.title)} rong gon={gon} dau={!trongDe && <NutVe tren="canh" macDinh="/nghe" nhan={t('nghe.veNghe')} />}>
+        <CanhBai ten={anhCua(bai.title)} rong gon={gon} dau={<NutVe tren="canh" macDinh="/nghe" nhan={t('nghe.veNghe')} />}>
             <div className="flex items-start justify-between gap-2">
                 <h1 lang="de" className={`min-w-0 leading-tight font-bold break-words ${gon ? 'text-title md:text-headline' : 'text-headline'}`}>
                     {ten}
@@ -62,7 +60,7 @@ export function DauNghe({ bai, nay, trongDe = false, gon = false, onSua }: Props
                     </button>
                 )}
             </div>
-            {!trongDe && <TabNghe bai={bai} nay={nay} />}
+            <TabNghe bai={bai} nay={nay} />
             {mo && (
                 <Phieu tieuDe={ten} langTieuDe="de" onDong={() => setMo(false)} nut={nut}>
                     <ViecThem id={bai.id} rutTu={rutTu} onSua={onSua} />

@@ -5,8 +5,6 @@ import { MoiNangCap } from '../../components/Goi';
 import { AudioButton } from '../../components/AudioButton';
 import { chuLoi, CongAi } from '../../components/ai/CongAi';
 import { BangDiemL } from '../../components/BangDiemL';
-import { DaiDeLuyen } from '../../components/DaiDeLuyen';
-import { NutTuCham, TuChamPhan } from '../../components/de/TuChamPhan';
 import { ConLuotAi, DsLoi, gioMoi, NUT_AI } from '../../components/ai/KetQuaAi';
 import { CanhBai } from '../../components/CanhBai';
 import { GhiNgheLai, NutNgheLai } from '../../components/noi/GhiNgheLai';
@@ -15,7 +13,6 @@ import { NutVe, LinkVe } from '../../components/NutVe';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { coTabAi } from '../../lib/ai';
-import { thanDe, useThamSoDe } from '../../lib/deLuyen';
 import { laGiaoDienL } from '../../lib/giaoDien';
 import { LoiApi } from '../../lib/api';
 import { batDauGhi, coMicro, LoiGhiAm, sangWav16k, type LoiMicro, type PhienGhi } from '../../lib/ghiAm';
@@ -87,9 +84,6 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
     const [daGo, setDaGo] = useState(false);
     const [lanDua, setLanDua] = useState(0);
     const [banGhi, setBanGhi] = useState<Blob | null>(null);
-    // G5 tuần 8: mở từ đề luyện thì lượt nộp mang tham số của đề
-    const thamDe = useThamSoDe();
-    const [ghi, setGhi] = useState<boolean | null>(null);
     const tieuDeKq = useRef<HTMLHeadingElement>(null);
     const nutDung = useRef<HTMLButtonElement>(null);
     const phien = useRef<PhienGhi | null>(null);
@@ -148,7 +142,6 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
 
     const nhanKq = (r: KetQuaNoi) => {
         if (!conSong.current) return;
-        if (r.exam) setGhi(r.exam.recorded);
         setMoiNhat(r.data);
         setDaTai((cu) => ({ ...cu, [r.data.id]: r.data }));
         setLan((cu) => [{ id: r.data.id, attempt: r.data.attempt, created_at: r.data.created_at, overall: r.data.scores.overall }, ...cu.filter((l) => l.id !== r.data.id)].slice(0, 10));
@@ -184,7 +177,7 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
             const blob = await p.dung();
             if (conSong.current) setBanGhi(blob);
             const wav = await sangWav16k(blob);
-            nhanKq(await apiNoi.nop(de.id, sangBase64(wav), thanDe(thamDe)));
+            nhanKq(await apiNoi.nop(de.id, sangBase64(wav)));
         } catch (e) {
             if (e instanceof LoiGhiAm) {
                 datTt({ o: 'san' });
@@ -239,7 +232,7 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
         }
         datTt({ o: 'cham' });
         try {
-            nhanKq(await apiNoi.nopDuPhong(de.id, kq.text, thanDe(thamDe)));
+            nhanKq(await apiNoi.nopDuPhong(de.id, kq.text));
         } catch (e) {
             baoLoiApi(e);
         }
@@ -265,19 +258,14 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
     const viTri = lan.findIndex((l) => l.id === xem);
     const luotXem = xem !== null ? daTai[xem] : undefined;
 
-    // Đợt 21: đang làm đề và phần chưa có điểm thì tự chấm được; bài mẫu chỉ hiện từ lúc tự chấm
-    const [moTuCham, setMoTuCham] = useState(false);
-    const choTuCham = thamDe !== null && ghi === null;
-    const dangTuCham = choTuCham && moTuCham;
-    const mayCham = coAi && de.mode !== 'off' && (de.mode === 'azure' ? coMicro() : coNhanGiong());
 
     // Đợt 18e: máy không chấm được thì vẫn nói, ghi và nghe lại
     const tuGhi = (cau: Khoa) => (
         <>
-            <p className="max-w-prose text-ink-2">{t(thamDe !== null ? 'deLuyen.noiTuCham' : cau)}</p>
+            <p className="max-w-prose text-ink-2">{t(cau)}</p>
             {coMicro() && (
                 <div className="mt-3">
-                    <GhiNgheLai toiDaGiay={de.max_seconds} mau={de.sample && (!choTuCham || dangTuCham) ? { chu: de.sample } : null} />
+                    <GhiNgheLai toiDaGiay={de.max_seconds} mau={de.sample ? { chu: de.sample } : null} />
                 </div>
             )}
         </>
@@ -351,16 +339,7 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
 
     return (
         <Sheet>
-            <DaiDeLuyen d={thamDe} ghi={ghi} />
-            <CanhBai
-                ten="lt-noi"
-                rong
-                dau={
-                    thamDe === null && (
-                        <NutVe tren="canh" macDinh="/noi" nhan={t('baiNoi.veDanhSach')} />
-                    )
-                }
-            >
+            <CanhBai ten="lt-noi" rong dau={<NutVe tren="canh" macDinh="/noi" nhan={t('baiNoi.veDanhSach')} />}>
                 <h1 lang="de" className="text-headline font-bold break-words">
                     {de.title}
                 </h1>
@@ -394,12 +373,7 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
                     </section>
 
                     <section className={`border-t border-line ${LE} py-5`}>
-                        {!coAi || dangTuCham ? tuGhi('baiNoi.khongAi') : <CongAi>{khoiNoi()}</CongAi>}
-                        {dangTuCham ? (
-                            <TuChamPhan de={thamDe} cacY={de.points} mau={de.sample ?? null} noi onXong={setGhi} />
-                        ) : (
-                            choTuCham && tt.o === 'san' && <NutTuCham chinh={!mayCham} noi onClick={() => setMoTuCham(true)} />
-                        )}
+                        {!coAi ? tuGhi('baiNoi.khongAi') : <CongAi>{khoiNoi()}</CongAi>}
                     </section>
 
                     {xem !== null && (

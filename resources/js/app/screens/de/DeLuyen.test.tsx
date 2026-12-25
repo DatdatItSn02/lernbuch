@@ -182,6 +182,16 @@ describe('Trang bìa của đề: ai chấm Viết và Nói', () => {
         moBia({ doi: { scoring: undefined } });
         expect(await screen.findByText('Đạt từ 60%')).toBeTruthy();
     });
+
+    it('đề nhiều phần thi dùng chung một đồng hồ: không ghi số phút từng phần, luật giờ nói về cả bài', async () => {
+        const chung = DE_THI.format?.modules.map((m) => ({ ...m, minutes: null })) ?? [];
+        moBia({ doi: { format: { modules: chung, plays: { '1': 2 } } } });
+        await nutChinh(/^Bắt đầu thi/);
+        expect(within(document.querySelector('[data-phan-thi]') as HTMLElement).getAllByRole('listitem').map((li) => li.textContent)).toEqual(['HörenNghe', 'LesenĐọc', 'SchreibenViết', 'SprechenNói']);
+        expect(screen.getByText('Cả đề 80 phút')).toBeTruthy();
+        expect(screen.getByText('Hết giờ thì bài tự nộp.')).toBeTruthy();
+        expect(screen.queryByText('Hết giờ phần nào, phần đó tự nộp.')).toBeNull();
+    });
 });
 
 describe('Trang bìa của đề: phần Nghe và giọng đọc của máy', () => {

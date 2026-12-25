@@ -46,6 +46,8 @@ function doMuc(luong: MediaStream, bao: ((muc: number) => void) | undefined, onD
             nguon.connect(nghe);
             const dem = new Uint8Array(nghe.fftSize);
             h = setInterval(() => {
+                // Trình duyệt còn giữ AudioContext tạm dừng thì số đo toàn 0: không báo, để nơi dùng không tưởng micro im lặng
+                if (ctx.state === 'suspended') return;
                 nghe.getByteTimeDomainData(dem);
                 let tong = 0;
                 for (const x of dem) tong += ((x - 128) / 128) ** 2;

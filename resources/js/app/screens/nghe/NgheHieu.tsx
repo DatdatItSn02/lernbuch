@@ -1,14 +1,12 @@
 import { useRef, useState } from 'react';
 import { useParams } from 'react-router';
 import { CauHoiTungCau } from '../../components/CauHoiTungCau';
-import { DaiDeLuyen } from '../../components/DaiDeLuyen';
 import { ChonTocDo } from '../../components/nghe/ChonTocDo';
 import { DauNghe } from '../../components/nghe/DauNghe';
 import { MayPhatDay } from '../../components/nghe/MayPhatDay';
 import { TrinhPhat } from '../../components/nghe/TrinhPhat';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
-import { thanDe, useThamSoDe } from '../../lib/deLuyen';
 import { useGiongMay, useMocVaoMay } from '../../lib/docDong';
 import { apiNghe, type BaiNgheChiTiet } from '../../lib/nghe';
 import { tenBaiNghe } from '../../lib/theoChuong';
@@ -51,8 +49,6 @@ function TaiBai({ id }: { id: number }) {
 }
 
 function Hieu({ bai }: { bai: BaiNgheChiTiet }) {
-    const de = useThamSoDe();
-    const [ghi, setGhi] = useState<boolean | null>(null);
     const [daGo, setDaGo] = useState(false);
     const cauHoi = bai.questions ?? [];
 
@@ -60,9 +56,8 @@ function Hieu({ bai }: { bai: BaiNgheChiTiet }) {
     return (
         <div className={coHoi ? 'md:grid md:grid-cols-[minmax(0,1fr)_minmax(18rem,26rem)] md:gap-6 lg:gap-8' : ''}>
             <div className={`min-w-0 self-start ${coHoi ? 'lb-chua-ngan' : ''}`}>
-                <DaiDeLuyen d={de} ghi={ghi} />
                 {/* Đợt 27e: tên bài và máy phát là một khối; điện thoại không có dải ảnh để cả máy phát nằm trên khay câu hỏi */}
-                <DauNghe bai={bai} nay="cau-hoi" gon={coHoi} trongDe={de !== null} />
+                <DauNghe bai={bai} nay="cau-hoi" gon={coHoi} />
                 {!coHoi ? (
                     <p role={daGo ? 'alert' : undefined} className={`${LE} py-5`}>
                         {t('nghe.hieuKhongCo')}
@@ -80,13 +75,10 @@ function Hieu({ bai }: { bai: BaiNgheChiTiet }) {
                     cauHoi={cauHoi}
                     lanTruoc={null}
                     moSan
-                    thi={de !== null}
                     kiem={(tl) => apiNghe.kiemCau(bai.id, tl)}
-                    nop={async (answers) => (await apiNghe.traLoi(bai.id, answers, thanDe(de))).data}
+                    nop={async (answers) => (await apiNghe.traLoi(bai.id, answers)).data}
                     khiGo={() => setDaGo(true)}
-                    khiNop={(kq) => {
-                        if (kq.exam) setGhi(kq.exam.recorded);
-                    }}
+                    khiNop={() => undefined}
                 />
             )}
         </div>

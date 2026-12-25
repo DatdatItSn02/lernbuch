@@ -103,7 +103,9 @@ function PhongLam({ de }: { de: DeThi }) {
     const luot = bai.luot;
     useTitle(de.ten);
 
-    useEffect(() => ngheBai((b) => b.de === de.id && setBai(b)), [de.id]);
+    // Theo dõi bài ngay trong lúc màn vừa hiện (useLayoutEffect, không phải useEffect): cú bấm đầu tiên, dù rất sớm, cũng đã có
+    // người nghe, nên màn không bao giờ đứng yên sau một lần bấm
+    useLayoutEffect(() => ngheBai((b) => b.de === de.id && setBai(b)), [de.id]);
     useEffect(() => {
         conSong.current = true;
         return () => {

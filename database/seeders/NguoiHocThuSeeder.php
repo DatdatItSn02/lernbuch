@@ -135,7 +135,7 @@ class NguoiHocThuSeeder extends Seeder
      */
     public const TAI_KHOAN_LO_TRINH_HOC = [45, 46, 47];
 
-    /** Tài khoản của tests/e2e/de-thi-tu-cham.spec.ts (đề thi thử đợt 21): Premium, không có AI; xoá lượt làm đề mỗi lần chạy. */
+    /** Tài khoản của tests/e2e/che-do-thi.spec.ts (đề thi thử đợt 21; từ đợt 26 làm đề ở chế độ thi): Premium, không có AI; xoá lượt làm đề mỗi lần chạy. */
     public const TAI_KHOAN_TU_CHAM_DE = [48];
 
     /** Tài khoản dùng giao diện tiếng Anh; mỗi lần chạy seeder thì đặt lại ui_locale = en. */

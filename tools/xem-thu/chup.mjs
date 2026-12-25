@@ -25,21 +25,11 @@ const CANH = [
     { ten: '9-toi-nghe', co: 'dien-thoai', d: '/nghe/5/loi-thoai', toi: true, buoc: async (p) => { await p.getByRole('button', { name: 'Nghe từ câu 2' }).click(); await p.waitForTimeout(800); } },
     // Đợt 19: màn Kỹ năng
     ...[['hep'], ['dien-thoai'], ['may-tinh-bang'], ['may-tinh'], ['dien-thoai', true]].map(([co, toi], i) => ({ ten: `k${i + 1}-ky-nang-${co}`, co, toi, ai: true, d: '/bai-tap', caTrang: true })),
-    // Đề thi thử đợt 21: danh sách, đang làm, tự chấm, vừa ghi, kết quả
-    ...[['hep'], ['dien-thoai'], ['may-tinh-bang'], ['may-tinh'], ['dien-thoai', true]].flatMap(([co, toi], i) => [
-        { ten: `t${i}a-ds-${co}`, co, toi, d: '/de-luyen', caTrang: true },
-        { ten: `t${i}b-lam-${co}`, co, toi, d: '/de-luyen/3', caTrang: true },
-        { ten: `t${i}c-cham-${co}`, co, toi, d: '/viet/90?de=3&luot=40&phan=2', caTrang: true, buoc: async (p) => { await p.getByRole('textbox').fill('Liebe Lena ich komme gern zu deiner Party am Samstag um acht'); await p.getByRole('button', { name: /tự chấm/ }).click(); await p.getByText('Wann?', { exact: true }).last().click(); await p.getByText('Hiểu được, còn nhiều lỗi').click(); } },
-        { ten: `t${i}d-doc-${co}`, co, toi, d: '/doc/7?de=3&luot=40&phan=1', buoc: async (p) => { await p.mouse.wheel(0, 250); } },
-        { ten: `t${i}e-kq-${co}`, co, toi, d: '/de-luyen/4', caTrang: true, buoc: async (p) => { await p.getByRole('button', { name: /^Lượt 1/ }).click(); } },
-    ]),
+    // Danh sách đề (các màn của một đề: cảnh thi-* ở dưới, chế độ thi của đợt 26)
+    ...[['hep'], ['dien-thoai'], ['may-tinh-bang'], ['may-tinh'], ['dien-thoai', true]].map(([co, toi], i) => ({ ten: `t${i}a-ds-${co}`, co, toi, d: '/de-luyen', caTrang: true })),
     { ten: 'k6-khong-ai', co: 'may-tinh', d: '/bai-tap', caTrang: true },
-    // 25/12: de25 = danh sách phần của đề (cột phải đứng yên), khối ghi âm có dải sóng
-    ...[['hep'], ['dien-thoai'], ['dien-thoai', true], ['may-tinh']].flatMap(([co, toi], i) => [
-        { ten: `de25-${i}a-phan-${co}`, co, toi, d: '/de-luyen/3', caTrang: true },
-        { ten: `de25-${i}b-chua-${co}`, co, toi, d: '/de-luyen/4', caTrang: true },
-        { ten: `de25-${i}c-ghi-${co}`, co, toi, ai: true, d: '/noi/13', buoc: async (p) => { await p.getByRole('button', { name: 'Bắt đầu nói' }).click(); await p.waitForTimeout(2600); } },
-    ]),
+    // Màn Bài nói: khối ghi âm có dải sóng và chữ app nghe được (dùng chung với chế độ thi)
+    ...[['hep'], ['dien-thoai'], ['dien-thoai', true], ['may-tinh']].map(([co, toi], i) => ({ ten: `de25-${i}c-ghi-${co}`, co, toi, ai: true, d: '/noi/13', buoc: async (p) => { await p.getByRole('button', { name: 'Bắt đầu nói' }).click(); await p.waitForTimeout(2600); } })),
     // Đề thi thử đợt 26, chế độ thi (đề 30 của de-thi.ts). bai: bài đang làm dở đặt sẵn vào máy, vào bằng nút "Làm tiếp" ở bìa.
     ...[['hep'], ['dien-thoai'], ['dien-thoai', true], ['may-tinh'], ['may-tinh', true]].flatMap(([co, toi], i) => {
         const c = (ten, them = {}) => ({ ten: `thi-${i}${ten}-${co}`, co, toi, ai: true, d: '/de-luyen/30', ...them });
@@ -53,6 +43,7 @@ const CANH = [
         // Đang ở Teil cuối của phần Nói, AI đã chấm bài viết và Teil nói đầu: nộp là ra kết quả
         const chuNoi = 'Guten Tag, ich heiße Linh Tran. Ich bin 26 Jahre alt und komme aus Vietnam. Ich wohne jetzt in Leipzig.';
         const baiCuoi = () => bai({ man: 'lam', mo: 3, pi: 10, nop: [0, 1, 2], het: { 3: phut(9) }, tl: { ...tlNghe, ...tlDoc, 3007: { 1: 'Rossi', 2: 'Gartenstraße 8', 3: 'Freiburg' }, 3008: { text: baiViet } }, ghi: { 3009: 17 }, chu: { 3009: chuNoi }, song: { 3009: song }, ai: { 3008: 'xong', 3009: 'xong' } });
+        const congAi = async (p) => { await p.getByRole('button', { name: 'Bật AI chấm' }).click(); for (const [o, gt] of [['Ngày', '15'], ['Tháng', '6'], ['Năm', '1990']]) await p.getByLabel(o, { exact: true }).selectOption(gt); await p.getByRole('button', { name: 'Tiếp tục' }).click(); };
         const nopHet = async (p) => {
             await p.evaluate(async (text) => { await fetch('/api/v1/viet/3008/nop', { method: 'POST', body: JSON.stringify({ text }) }); await fetch('/api/v1/noi/3009/nop', { method: 'POST', body: '{}' }); }, baiViet);
             await vao(p);
@@ -83,6 +74,11 @@ const CANH = [
             c('q-cham', { ai: undefined, bai: () => bai({ man: 'cham', mo: 3, pi: 10, nop: [0, 1, 2, 3], tl: { 3008: { text: baiViet } }, ghi: { 3009: 14 }, ai: { 3008: 'loi', 3009: 'loi' }, tc: { 3008: { y: [true, true, false], nn: 1 } } }), buoc: vao }),
             c('r-kq', { bai: baiCuoi, caTrang: true, buoc: async (p) => { await nopHet(p); await p.waitForTimeout(600); } }),
             c('s-xem', { bai: baiCuoi, caTrang: true, buoc: async (p) => { await nopHet(p); await p.getByRole('button', { name: 'Xem lại bài làm' }).click(); await p.waitForTimeout(1500); } }),
+            // Khách đủ tính năng chưa qua cổng AI (như web thật): dòng luật mời bật AI chấm; phiếu khai ngày sinh, đồng ý, đã bật
+            c('x-khach-bia', { bt: 'khach-ai', buoc: async (p) => { await p.getByRole('button', { name: 'Bật AI chấm' }).scrollIntoViewIfNeeded(); await p.mouse.wheel(0, 160); await p.waitForTimeout(400); } }),
+            c('x2-cong-ai', { bt: 'khach-ai', buoc: async (p) => { await p.getByRole('button', { name: 'Bật AI chấm' }).click(); await p.waitForTimeout(500); } }),
+            c('x3-dong-y', { bt: 'khach-ai', buoc: async (p) => { await congAi(p); await p.waitForTimeout(500); } }),
+            c('x4-da-bat', { bt: 'khach-ai', buoc: async (p) => { await congAi(p); await p.getByRole('button', { name: 'Tôi đồng ý' }).click(); await p.waitForTimeout(500); } }),
         ];
     }),
     // Đề 32 (de-thi.ts): đề luyện Viết có viết lại câu với từ bắt buộc: Teil đang làm, bước tự kiểm, xem lại
@@ -98,6 +94,15 @@ const CANH = [
             c('u2-viet-lai-ca', { bai: () => b32({ het: { 0: Date.now() + 71.5 * 60000 }, tl }), caTrang: true, buoc: vao }),
             c('v-tu-kiem', { ai: undefined, bai: () => b32({ man: 'cham', nop: [0], tl: { ...tl, 3202: { text: baiTuDo } }, vl: { 3201: { 1: ['meaning', 'form'], 3: ['meaning'] } } }), caTrang: true, buoc: vao }),
             c('w-xem-vl', { ai: undefined, bai: () => b32({ man: 'cham', nop: [0], tl, vl: { 3201: { 1: ['meaning', 'form'], 3: ['meaning'] } } }), caTrang: true, buoc: async (p) => { await vao(p); await p.getByRole('button', { name: /^Xem kết quả/ }).click(); await p.getByRole('heading', { name: 'Kết quả' }).waitFor({ timeout: 20000 }); await p.getByRole('button', { name: 'Xem lại bài làm' }).click(); await p.waitForTimeout(1500); } }),
+        ];
+    }),
+    // Đề 33 (bốn phần thi chung một đồng hồ, bài nghe một đoạn) và đề 34 (đề luyện Viết A1, không có ngưỡng đạt): trang bìa và tấm đầu phần thi
+    ...[['hep'], ['dien-thoai'], ['dien-thoai', true], ['may-tinh'], ['may-tinh', true]].flatMap(([co, toi], i) => {
+        const vao = async (p) => { await p.getByRole('button', { name: /^(Bắt đầu thi|Làm tiếp)/ }).click(); await p.waitForTimeout(900); };
+        return [
+            { ten: `thi-${i}y-bia-chung-${co}`, co, toi, ai: true, d: '/de-luyen/33', caTrang: true },
+            { ten: `thi-${i}y2-vao-chung-${co}`, co, toi, ai: true, d: '/de-luyen/33', buoc: vao },
+            { ten: `thi-${i}z-bia-viet-${co}`, co, toi, ai: true, d: '/de-luyen/34', caTrang: true },
         ];
     }),
     // Giao diện L, đợt 27: h = Hôm nay
@@ -131,7 +136,6 @@ const CANH = [
             { ten: `n${i}a-loi-thoai-${co}`, co, toi, ai: true, d: `/nghe/5/loi-thoai?ve=${ve}`, buoc: cau2 },
             { ten: `n${i}b-chep-${co}`, co, toi, ai: true, d: `/nghe/5?ve=${ve}`, caTrang: true },
             { ten: `n${i}c-hieu-${co}`, co, toi, ai: true, d: `/nghe/5/cau-hoi?ve=${ve}` },
-            { ten: `n${i}e-hieu-de-${co}`, co, toi, ai: true, d: '/nghe/5/cau-hoi?de=3&luot=40&phan=1' },
             { ten: `n${i}d-hoi-thoai-${co}`, co, toi, ai: true, d: '/khoa-hoc/K05/S02/hoc?b=3', buoc: cau2 },
         ];
     }),
