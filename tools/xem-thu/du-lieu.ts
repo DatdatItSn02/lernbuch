@@ -14,6 +14,8 @@ const cau = (id: number, d: object) => ({
 // Đề thi thử (đợt 21)
 const DE_PHAN = [
     ['read', 'Lesen, Teil 1: Zwei E-Mails', 5, 7], ['write', 'Schreiben, Teil 2: Eine E-Mail', 10, 90], ['speak', 'Sprechen, Teil 1: Sich vorstellen', 3, 91], ['listen', 'Hören, Teil 1: Kurze Gespräche', 6, 5],
+    // Hai tên dài: trước 25/12 điểm và nút của các dòng này rơi xuống dưới tên phần
+    ['listen', 'Hören, Teil 3: Nachrichten am Telefon', 5, 5], ['speak', 'Sprechen, Teil 2: Fragen und antworten', 6, 13],
 ].map(([skill, title, points, content_id], i) => ({ id: i + 1, skill, title, points, content_id }));
 const deLuot = (xong: number[], them: object = {}) => ({
     id: 40, set_id: 3, no: 1, status: 'doing', started_at: Date.now() / 1000 - 900, deadline_at: Date.now() / 1000 + 1421, finished_at: null,
@@ -377,6 +379,13 @@ Object.assign(API, {
         data: {
             id: 12, title: 'Mein Tag', level: 'A1', prompt: 'Erzählen Sie von Ihrem Tag.', note: null, points: ['Wann stehen Sie auf?', 'Was machen Sie am Vormittag?', 'Was machen Sie am Abend?'], max_seconds: 60,
             submissions: [], latest: null, quota: { limit: 3, used: 0, reset_at: 0 }, mode: 'browser',
+        },
+    },
+    // Bài nói chấm bằng ghi âm (dải sóng khi đang ghi); không có đường nộp: cảnh chỉ chụp lúc đang ghi
+    '/api/v1/noi/13': {
+        data: {
+            id: 13, title: 'Sprechen, Teil 2: Fragen und antworten', level: 'A1', prompt: 'Thema: Wohnen. Stellen Sie zu jedem Wort eine Frage und antworten Sie selbst.', note: null, points: ['Zimmer', 'Stadt', 'Nachbarn'], max_seconds: 30,
+            submissions: [], latest: null, quota: { limit: 10, used: 2, reset_at: 0 }, mode: 'azure',
         },
     },
     '/api/v1/lien-he': { data: [{ id: 3, subject: 'Không nghe được bài K03', category: 'bug', status: 'answered', last_reply_at: 1766300000, created_at: 1766200000 }] },

@@ -1,6 +1,7 @@
 // Bản mẫu bấm được của chế độ thi (đề thi thử đợt 26). Một trang, nhiều màn; dữ liệu là đề tự soạn goethe-a1-01 (de.js).
 // Thứ tự màn: bìa → đầu phần thi → làm từng Teil → nộp phần thi → … → tự chấm Viết, Nói → kết quả → xem lại.
-// Khác app thật: không gọi máy chủ; bài nghe đọc bằng giọng của máy nếu có, không thì chạy mô phỏng; ghi âm là mô phỏng.
+// Khác app thật: không gọi máy chủ; bài nghe đọc bằng giọng của máy nếu có, không thì chạy mô phỏng; ghi âm, chữ app nghe được và
+// điểm AI là mô phỏng. ?ai=0: nhánh tài khoản chưa bật AI (Viết, Nói tự chấm theo bài mẫu).
 (() => {
     const DE = window.DE;
     const app = document.getElementById('app');
@@ -13,8 +14,15 @@
     const phutGiay = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
     const soTu = (s) => (s.trim().match(/\S+/g) ?? []).length;
     const chuan = (s) => s.trim().toLowerCase().replace(/\s+/g, ' ');
+    // Ảnh bìa có sẵn của app (public/anh/bia); dong_goi.py đổi đường dẫn này thành thư mục anh/ đi kèm
+    const DUONG_ANH = '../../../public/anh/bia/';
+    const ANH_KN = { listen: 'lt-nghe', read: 'lt-doc', write: 'lt-viet', speak: 'lt-noi' };
+    const anh = (ten) => `<img src="${DUONG_ANH}${ten}-600.jpg" alt="" decoding="async">`;
+    const CO_AI = q.get('ai') !== '0';
+    // Cảnh dựng sẵn để chụp ảnh thì đứng yên (không tự chạy bước chấm)
+    const DUNG_YEN = q.has('canh');
 
-    const macDinh = () => ({ man: 'bia', mo: 0, pi: 0, tl: {}, nghe: {}, han: {}, nop: [], tc: {}, ci: 0, ghi: {}, loa: null, ngan: true, xem: false, roi: 0 });
+    const macDinh = () => ({ man: 'bia', mo: 0, pi: 0, tl: {}, nghe: {}, han: {}, nop: [], tc: {}, ci: 0, ghi: {}, chu: {}, song: {}, daAi: 0, loa: null, ngan: true, xem: false, roi: 0 });
     let S = macDinh();
     const luu = () => {
         try {
@@ -44,11 +52,21 @@
         if (p.cau) return { diem: p.cau.filter((c) => tl[c.so] === c.dung).length, max: p.diem };
         if (p.kieu === 'form') return { diem: p.o.filter((o) => dungO(o, tl[o.id])).length, max: p.diem };
         const tc = S.tc[pi];
-        if (!tc) return { diem: 0, max: p.diem };
+        if (!tc) return { diem: CO_AI ? diemAi(pi) : 0, max: p.diem };
         const n = p.y.length;
         const k = tc.y.filter(Boolean).length;
         return { diem: Math.floor((2 * p.diem * k * (4 + 3 * tc.nn) + 10 * n) / (20 * n)), max: p.diem };
     }
+    // Kết quả AI mô phỏng cho bản mẫu: tỉ lệ điểm, bốn mức, một câu cần sửa
+    const AI = {
+        s2: { ti: 0.8, muc: [['Đủ ý', 90], ['Từ vựng', 75], ['Ngữ pháp', 70]], sua: 'Thiếu „bei Ihnen“: ich möchte bei Ihnen Volleyball spielen.' },
+        p1: { ti: 0.67, muc: [['Phát âm', 78], ['Trôi chảy', 72], ['Từ vựng', 85], ['Ngữ pháp', 80]], sua: 'Bạn chưa nói ý „Sprachen“.' },
+        p2: { ti: 0.83, muc: [['Phát âm', 81], ['Trôi chảy', 76], ['Từ vựng', 88], ['Ngữ pháp', 84]], sua: 'Câu hỏi có động từ đứng đầu: Gehen Sie oft ins Restaurant?' },
+        p3: { ti: 0.67, muc: [['Phát âm', 74], ['Trôi chảy', 70], ['Từ vựng', 80], ['Ngữ pháp', 72]], sua: 'Lời nhờ lịch sự: Können Sie bitte das Fenster öffnen?' },
+    };
+    const coBai = (pi) => (DE.phan[pi].kn === 'write' ? soTu(S.tl[pi]?.text ?? '') > 0 : !!S.chu[pi]);
+    const diemAi = (pi) => (coBai(pi) ? Math.round(DE.phan[pi].diem * AI[DE.phan[pi].ma].ti) : 0);
+    const daNoi = (pi) => (CO_AI ? !!S.chu[pi] : !!S.ghi[pi]);
     function tongKet() {
         const theo = DE.mo_dun.map((m) => m.phan.reduce((a, pi) => ({ diem: a.diem + diemPhan(pi).diem, max: a.max + diemPhan(pi).max }), { diem: 0, max: 0 }));
         const tho = theo.reduce((a, m) => a + m.diem, 0);
@@ -211,11 +229,11 @@
                     ? '<p>Đang đọc câu thử…</p>'
                     : '<p class="phu">Nghe một câu để chỉnh âm lượng.</p>';
         return `<main class="bia">
-            <a class="lui" href="#" data-v="ngoai">${i('chevron-left')}Đề thi thử</a>
+            <div class="bia-anh">${anh('lt-de')}<a class="nut-anh" href="#" data-v="ngoai" aria-label="Về danh sách đề thi thử">${i('chevron-left')}</a></div>
             <h1 lang="de" tabindex="-1">${esc(ten)}</h1>
             <p class="bia-so" lang="de">${esc(so)}</p>
             <div class="dai-gio" aria-hidden="true">${DE.mo_dun.map((m) => `<i style="flex:${m.phut}"></i>`).join('')}</div>
-            <ol class="chang">${DE.mo_dun.map((m) => `<li><span class="o-icon">${i(KN[m.kn][0])}</span><p><b lang="de">${m.ten}</b><span>${KN[m.kn][1]}</span></p><em class="so">${m.phut} phút</em></li>`).join('')}</ol>
+            <ol class="chang">${DE.mo_dun.map((m) => `<li>${anh(ANH_KN[m.kn])}<p><b lang="de">${m.ten}</b><span>${KN[m.kn][1]}</span></p><em class="so">${m.phut} phút</em></li>`).join('')}</ol>
             <p class="tong"><span>Cả đề ${DE.phut} phút</span><span>Đạt từ ${DE.thang.pass_points}/${DE.thang.scaled_max} điểm</span></p>
             ${do_ ? `<p class="dang-do">${i('timer')}Bạn đang làm dở: ${S.nop.length < DE.mo_dun.length ? `phần ${KN[DE.mo_dun[S.mo].kn][1]}` : 'chờ tự chấm'}.</p>` : ''}
             ${xong ? `<button class="lan-truoc" data-v="xem-kq"><span>Lần gần nhất</span><b class="so">${k.diem}/${DE.thang.scaled_max}</b><em class="${k.dat ? 'dat' : 'rot'}">${i(k.dat ? 'check' : 'x')}${k.dat ? 'Đạt' : 'Chưa đạt'}</em>${i('chevron-right')}</button>` : ''}
@@ -226,7 +244,7 @@
             </ul>
             <div class="thu-loa"><button class="nut vien" data-v="thu-loa">${i('volume-2')}Thử loa</button>${loa}</div>
             <p class="ghi-chu">Đề do Lernbuch tự soạn theo định dạng Start Deutsch 1. <span lang="de">Das ist keine offizielle Prüfung.</span></p>
-            <p class="ban-thu">Bản thử để duyệt giao diện: bài nghe đọc bằng giọng của máy nếu có, ghi âm là mô phỏng, không gửi gì lên máy chủ.</p>
+            <p class="ban-thu">Bản thử để duyệt giao diện: bài nghe đọc bằng giọng của máy nếu có, ghi âm, chữ app nghe được và điểm AI là mô phỏng, không gửi gì lên máy chủ.</p>
             <div class="bia-chan">
                 <button class="nut chinh rong" data-v="${do_ ? 'lam-tiep' : 'bat-dau'}">${do_ ? 'Làm tiếp' : xong ? 'Làm lại đề' : 'Bắt đầu thi'}${i('arrow-right')}</button>
                 ${do_ ? '<button class="lien" data-v="lam-lai">Bỏ bài này, làm lại từ đầu</button>' : ''}
@@ -239,9 +257,9 @@
         const m = moDun();
         const truoc = S.mo > 0 ? DE.mo_dun[S.mo - 1] : null;
         return `<div class="phong${S.vuaVao ? ' vua-vao' : ''}">${dai(m.ten, '', false)}
-            <main class="tam"><section class="doi">
+            <main class="tam"><section class="doi co-anh">
+                <div class="vao-anh">${anh(ANH_KN[m.kn])}</div>
                 ${truoc ? `<p class="da-nop">${i('check')}Đã nộp phần ${KN[truoc.kn][1]}</p>` : ''}
-                <span class="o-icon">${i(KN[m.kn][0])}</span>
                 <h1 lang="de" tabindex="-1">${m.ten}</h1>
                 <p>${KN[m.kn][1]} · ${m.phut} phút</p>
                 <ol class="ds-teil">${m.phan.map((pi) => {
@@ -292,16 +310,63 @@
         return `${dauTeil(p)}${de}<ul class="the-noi" lang="de">${p.y.map((y) => `<li>${esc(y)}</li>`).join('')}</ul><div class="thu" id="thu">${thu()}</div>`;
     };
     let dangGhi = null;
+    const SO_COT = 44;
+    const cotSong = (muc, lop = '') => `<div class="song-dai${lop}" aria-hidden="true">${muc.map((m) => `<i style="height:${Math.max(7, Math.round(m * 100))}%"></i>`).join('')}</div>`;
+    // Gom dãy mức âm về đúng số cột, lấy mức cao nhất của mỗi khoảng (như gomSong của app)
+    const gomSong = (muc) =>
+        muc.length === 0
+            ? Array(SO_COT).fill(0)
+            : Array.from({ length: SO_COT }, (_, k) => {
+                  const a = Math.floor((k * muc.length) / SO_COT);
+                  return Math.max(...muc.slice(a, Math.max(a + 1, Math.floor(((k + 1) * muc.length) / SO_COT))));
+              });
+    // Mức âm mô phỏng (mười lần mỗi giây): từng câu có lên xuống, giữa hai câu là quãng lặng. Cùng t thì cùng mức, để ảnh chụp không đổi.
+    const ngau = (k) => ((Math.sin(k * 127.1) * 43758.5453) % 1 + 1) % 1;
+    const mucGia = (t) => (t % 34 > 27 ? 0.03 + 0.05 * ngau(t) : Math.min(1, 0.22 + 0.62 * Math.abs(Math.sin(t * 0.83)) * (0.5 + 0.5 * ngau(t))));
+    const songGia = (giay) => gomSong(Array.from({ length: giay * 10 }, (_, k) => mucGia(k + 1)));
+    const cauMau = (p) => p.mau.split(/(?<=[.!?])\s+/);
+    // Cứ khoảng 3,4 giây app nhận xong một câu (app thật: mỗi quãng lặng gửi một đoạn lên máy chủ nhận chữ)
+    const cauNgheDuoc = (p, t) => cauMau(p).slice(0, Math.floor(t / 34));
+    const ngheDuoc = (ds, o) =>
+        `<div class="nghe-duoc" id="nghe-duoc"${o === 'ghi' ? ' aria-live="polite"' : ''}><h3>App nghe được</h3>${
+            ds.length
+                ? `<p class="nghe-chu" lang="de">${ds.map((c, k) => `<span${o === 'ghi' && k === ds.length - 1 ? ' class="moi"' : ''}>${esc(c)}</span>`).join(' ')}${o === 'ghi' ? '<i class="con-tro"></i>' : ''}</p>`
+                : `<p class="cho">${o === 'ghi' ? 'Đang nghe…' : 'Chưa nghe được chữ nào. Kiểm tra micro rồi ghi lại.'}</p>`
+        }</div>`;
+    // Chữ dài hơn ô thì cuộn tới dòng mới nhất và làm mờ mép trên
+    const cuonChu = () =>
+        document.querySelectorAll('.ghi[data-o="ghi"] .nghe-chu').forEach((e) => {
+            e.scrollTop = e.scrollHeight;
+            e.classList.toggle('tran', e.scrollHeight > e.clientHeight + 1);
+        });
+    const hienKhoiGhi = (em = false) => document.getElementById('thu')?.scrollIntoView({ block: 'end', behavior: em && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
     function thu() {
         const p = P();
-        if (dangGhi) return `<p class="giay-dem so" id="dem-ghi" role="timer">${phutGiay(dangGhi.con)}</p><div class="song" role="img" aria-label="Đang ghi âm"><i></i><i></i><i></i><i></i><i></i></div><button class="nut muc" data-v="dung-ghi">${i('square')}Dừng</button>`;
-        if (S.ghi[S.pi]) return `<p class="da-ghi">${i('check')}Đã ghi ${phutGiay(S.ghi[S.pi])}</p><p class="phu">Bạn nghe lại và tự chấm sau khi nộp cả đề.</p>`;
-        return `<button class="nut chinh" data-v="ghi">${i('mic')}Ghi âm</button><p class="phu">Nói tối đa ${p.giay} giây. Chỉ ghi một lần.</p>`;
+        const toiDa = `<span> / ${phutGiay(p.giay)}</span>`;
+        if (dangGhi)
+            return `<div class="ghi" data-o="ghi">
+                <div class="ghi-dau"><p class="giay-dem so" id="dem-ghi" role="timer">${phutGiay(p.giay - dangGhi.con)}${toiDa}</p><p class="dang-ghi" role="status"><i></i>Đang ghi</p></div>
+                ${cotSong([...Array(Math.max(0, SO_COT - dangGhi.muc.length)).fill(0), ...dangGhi.muc.slice(-SO_COT)])}
+                <button class="nut sang rong" data-v="dung-ghi">${i('square')}Dừng</button>
+                ${CO_AI ? ngheDuoc(dangGhi.chu, 'ghi') : ''}</div>`;
+        if (S.ghi[S.pi]) {
+            const chu = S.chu[S.pi] ?? '';
+            return `<div class="ghi" data-o="xong">
+                <div class="ghi-dau"><p class="da-ghi">${i('check')}Đã ghi ${phutGiay(S.ghi[S.pi])}</p></div>
+                <div class="dong-nghe"><button class="nut-nghe" data-v="nghe-lai" aria-label="Nghe lại bản ghi của bạn">${i('play')}</button>${cotSong(S.song[S.pi] ?? gomSong([]), ' tinh')}</div>
+                ${CO_AI ? ngheDuoc(chu ? [chu] : [], 'xong') : ''}
+                ${daNoi(S.pi) ? `<p class="ghi-ghi-chu">${CO_AI ? 'AI chấm sau khi bạn nộp phần Nói.' : 'Bạn nghe lại và tự chấm sau khi nộp cả đề.'}</p>` : `<button class="nut chinh rong" data-v="ghi-lai">${i('mic')}Ghi lại</button>`}</div>`;
+        }
+        return `<div class="ghi" data-o="san">
+            <div class="ghi-dau"><p class="giay-dem so">0:00${toiDa}</p></div>
+            ${cotSong(gomSong([]))}
+            <button class="nut chinh rong" data-v="ghi">${i('mic')}Ghi âm</button>
+            <p class="ghi-ghi-chu">Chỉ ghi một lần.${CO_AI ? ' Bạn nói tới đâu, chữ app nghe được hiện tới đó.' : ''}</p></div>`;
     }
     const nutTiep = () => {
         const p = P();
         const cuoi = moDun().phan.at(-1) === S.pi;
-        const chua = (p.kn === 'listen' && S.nghe[S.pi]?.tt !== 'xong') || (p.kn === 'speak' && !S.ghi[S.pi]);
+        const chua = (p.kn === 'listen' && S.nghe[S.pi]?.tt !== 'xong') || (p.kn === 'speak' && !daNoi(S.pi));
         return `<button class="nut ${chua ? 'toi' : 'chinh'}" data-v="tiep">${cuoi ? `Nộp phần ${KN[p.kn][1]}` : 'Tiếp'}${cuoi ? '' : i('chevron-right')}</button>`;
     };
     const chan = () => `
@@ -360,6 +425,35 @@
     }
     const TEN_MO = { listen: 'Hören', read: 'Lesen', write: 'Schreiben', speak: 'Sprechen' };
 
+    /* ---------- 4b. AI chấm Viết, Nói (tài khoản có AI) ---------- */
+    const dongCham = (k) => (k < S.daAi ? 'xong' : k === S.daAi ? 'dang' : '');
+    function veDangCham() {
+        return `<div class="phong">${dai('Chấm bài', '', false)}
+            <main class="tam"><section class="doi">
+                <h1 tabindex="-1">AI đang chấm Viết và Nói</h1>
+                <p>Nghe và Đọc đã chấm xong.</p>
+                <ol class="ds-cham">${cacTuCham().map((pi, k) => `<li class="${dongCham(k)}"><b lang="de">${TEN_MO[DE.phan[pi].kn]} · ${DE.phan[pi].teil}</b><span>${i('check')}<span class="song" aria-hidden="true"><i></i><i></i><i></i></span></span></li>`).join('')}</ol>
+                <p class="phu" role="status">Mất chừng nửa phút. Bạn cứ để màn này mở.</p>
+            </section></main></div>`;
+    }
+    let henCham;
+    function chayCham() {
+        clearInterval(henCham);
+        if (DUNG_YEN) return;
+        henCham = setInterval(() => {
+            if (S.man !== 'dang-cham') return clearInterval(henCham);
+            S.daAi++;
+            if (S.daAi > cacTuCham().length) {
+                clearInterval(henCham);
+                S.man = 'kq';
+                S.daCham = true;
+                return ve();
+            }
+            document.querySelectorAll('.ds-cham li').forEach((li, k) => (li.className = dongCham(k)));
+            luu();
+        }, 750);
+    }
+
     /* ---------- 5. Kết quả, xem lại ---------- */
     function xemTeil(pi) {
         const p = DE.phan[pi];
@@ -380,9 +474,17 @@
                 const dung = dungO(o, tl[o.id]);
                 return `<p class="o xem ${dung ? 'dung' : 'sai'}" style="grid-template-columns:1fr auto"><span><span class="phu" lang="de">${esc(o.label)}</span><br><b lang="de">${esc(tl[o.id]?.trim() || '(bỏ trống)')}</b></span><small>${dung ? `${i('check')}Đúng` : `${i('x')}<span lang="de">${esc(o.key)}</span>`}</small></p>`;
             }).join('')}</div>`;
-        else
+        else if (CO_AI && !S.tc[pi]) {
+            const a = AI[p.ma];
+            const cua = p.kn === 'write' ? tl.text?.trim() : S.chu[pi];
+            than = `<div class="cham-bai"><h3>${p.kn === 'write' ? 'Bài của bạn' : 'App nghe được'}</h3><p class="khung-bai" lang="de">${esc(cua || (p.kn === 'write' ? '(Bạn chưa viết gì.)' : '(Không nghe được chữ nào.)'))}</p>
+                ${cua ? `<ul class="muc-ai">${a.muc.map(([ten, so]) => `<li><span>${ten}</span><span class="thanh"><i style="width:${so}%"></i></span><em>${so}</em></li>`).join('')}</ul>
+                <p class="nhan-xet">${i('triangle-alert')}<span lang="de">${esc(a.sua)}</span></p>` : ''}
+                <details class="mau-an"><summary>${i('chevron-down')}Bài mẫu</summary><p class="khung-bai mau" lang="de">${esc(p.mau)}</p></details></div>`;
+        } else
             than = `<div class="cham-bai">${p.kn === 'write' ? `<h3>Bài của bạn</h3><p class="khung-bai" lang="de">${esc(tl.text?.trim() || '(Bạn chưa viết gì.)')}</p>` : ''}<h3>Bài mẫu</h3><p class="khung-bai mau" lang="de">${esc(p.mau)}</p></div>`;
-        return `<section class="xem-teil"><header><b lang="de">${p.teil} · ${esc(p.ten)}</b><em>${d.diem}/${d.max}</em></header>${than}</section>`;
+        const aiCham = CO_AI && !p.cau && p.kieu !== 'form' && !S.tc[pi];
+        return `<section class="xem-teil"><header><b lang="de">${p.teil} · ${esc(p.ten)}</b><em>${aiCham ? '<span class="the-ai">AI chấm</span>' : ''}${d.diem}/${d.max}</em></header>${than}</section>`;
     }
     function veKq() {
         const k = tongKet();
@@ -402,6 +504,7 @@
                 ${S.xem ? '' : `<button class="nut chinh" data-v="xem-lai">${i('eye')}Xem lại bài làm</button>`}
                 <div><button class="nut vien" data-v="lam-lai">${i('rotate-ccw')}Làm lại</button><button class="nut vien" data-v="ngoai">Đề khác</button></div>
             </div>
+            ${CO_AI ? '<p class="kq-ai phu">Viết và Nói do AI chấm, để tham khảo.</p>' : ''}
             ${S.xem ? DE.mo_dun.map((m) => `<section class="xem-phan" id="xem-${m.kn}"><h2 lang="de">${i(KN[m.kn][0])}${m.ten}</h2>${m.phan.map(xemTeil).join('')}</section>`).join('') : ''}
         </main>`;
     }
@@ -447,13 +550,18 @@
     let daBam = false; // tiêu điểm chỉ dời sau cú bấm đầu tiên (trang nhúng không cho dời tiêu điểm khi chưa có thao tác)
     function ve(giuCuon = false) {
         const y = scrollY;
-        app.innerHTML = { bia: veBia, vao: veVao, lam: veLam, cham: veCham, kq: veKq }[S.man]();
+        app.innerHTML = { bia: veBia, vao: veVao, lam: veLam, cham: veCham, 'dang-cham': veDangCham, kq: veKq }[S.man]();
         veIcon(app);
         S.vuaVao = false;
         document.documentElement.style.background = ['bia', 'kq'].includes(S.man) ? '' : 'var(--box)';
         scrollTo(0, giuCuon ? y : 0);
         if (!giuCuon && daBam) app.querySelector('h1[tabindex], h2[tabindex]')?.focus({ preventScroll: true });
         if (S.man === 'lam' && P().kn === 'listen') veMay(S.nghe[S.pi]?.nghi);
+        if (S.man === 'dang-cham') chayCham();
+        if (dangGhi) {
+            hienKhoiGhi();
+            cuonChu();
+        }
         luu();
     }
     let henBao;
@@ -475,8 +583,9 @@
             S.pi = moDun().phan[0];
             S.man = 'vao';
         } else {
-            S.man = cacTuCham().length ? 'cham' : 'kq';
+            S.man = !cacTuCham().length ? 'kq' : CO_AI ? 'dang-cham' : 'cham';
             S.ci = 0;
+            S.daAi = 0;
         }
         ve();
         if (hetGio) bao(`${i('clock')}Hết giờ. Phần này đã tự nộp.`);
@@ -484,7 +593,10 @@
     function dungGhi() {
         clearInterval(dangGhi.hen);
         S.ghi[S.pi] = Math.max(1, P().giay - dangGhi.con);
+        S.chu[S.pi] = dangGhi.chu.join(' ');
+        S.song[S.pi] = gomSong(dangGhi.muc).map((x) => Math.round(x * 100) / 100);
         dangGhi = null;
+        veChan();
         const e = document.getElementById('thu');
         if (e) {
             e.innerHTML = thu();
@@ -511,7 +623,7 @@
         'lam-tiep'() {
             if (S.roi && S.han[S.mo] !== undefined && S.nop.length < DE.mo_dun.length) S.han[S.mo] = Math.max(1, S.han[S.mo] - Math.round((Date.now() - S.roi) / 1000));
             S.roi = 0;
-            S.man = S.nop.length === DE.mo_dun.length ? 'cham' : S.han[S.mo] === undefined ? 'vao' : 'lam';
+            S.man = S.nop.length === DE.mo_dun.length ? (CO_AI ? 'dang-cham' : 'cham') : S.han[S.mo] === undefined ? 'vao' : 'lam';
             S.vuaVao = S.man === 'vao';
             ve();
         },
@@ -593,15 +705,38 @@
             o.focus();
         },
         ghi() {
-            dangGhi = { con: P().giay, hen: setInterval(() => {
-                dangGhi.con--;
-                const e = document.getElementById('dem-ghi');
-                if (e) e.textContent = phutGiay(dangGhi.con);
-                if (dangGhi.con <= 0) dungGhi();
-            }, 1000) };
+            const p = P();
+            dangGhi = { con: p.giay, t: 0, muc: [], chu: [], hen: setInterval(() => {
+                const g = dangGhi;
+                g.t++;
+                g.muc.push(mucGia(g.t));
+                const song = [...Array(Math.max(0, SO_COT - g.muc.length)).fill(0), ...g.muc.slice(-SO_COT)];
+                document.querySelectorAll('#thu .song-dai i').forEach((e, k) => (e.style.height = `${Math.max(7, Math.round(song[k] * 100))}%`));
+                if (g.t % 10 === 0) {
+                    g.con--;
+                    const e = document.getElementById('dem-ghi');
+                    if (e) e.firstChild.textContent = phutGiay(p.giay - g.con);
+                }
+                const nghe = cauNgheDuoc(p, g.t);
+                if (nghe.length > g.chu.length) {
+                    g.chu = nghe;
+                    const e = document.getElementById('nghe-duoc');
+                    if (e) e.outerHTML = ngheDuoc(g.chu, 'ghi');
+                    cuonChu();
+                }
+                if (g.con <= 0) dungGhi();
+            }, 100) };
             const e = document.getElementById('thu');
             e.innerHTML = thu();
             veIcon(e);
+            e.querySelector('button')?.focus({ preventScroll: true });
+            hienKhoiGhi(true);
+        },
+        'ghi-lai'() {
+            delete S.ghi[S.pi];
+            delete S.chu[S.pi];
+            delete S.song[S.pi];
+            V.ghi();
         },
         'dung-ghi': dungGhi,
         truoc() {
@@ -715,7 +850,11 @@
             if (p.cau) S.tl[pi] = Object.fromEntries(p.cau.map((c) => [c.so, sai.has(c.so) && p.kn !== 'read' ? c.o.find((o) => o !== c.dung) : c.dung]));
             else if (p.kieu === 'form') S.tl[pi] = { 1: 'Rossi', 2: 'Gartenstraße 8', 3: 'Freiburg', 4: 'Koch', 5: 'am Abend' };
             else if (p.kn === 'write') S.tl[pi] = { text: 'Sehr geehrte Damen und Herren,\n\nich bin neu hier und möchte Volleyball spielen. Ich habe am Montag und Mittwoch Zeit. Was kostet der Verein?\n\nViele Grüße\nLinh Tran' };
-            else S.ghi[pi] = 21 + pi;
+            else {
+                S.ghi[pi] = 13 + pi;
+                S.chu[pi] = cauNgheDuoc(p, (13 + pi) * 10).join(' ');
+                S.song[pi] = songGia(13 + pi);
+            }
             if (p.kn === 'listen') S.nghe[pi] = { tt: 'xong', i: p.doan.length, l: 1 };
         }
     }
@@ -779,11 +918,19 @@
         },
         'noi-ghi'() {
             CANH.noi();
-            dangGhi = { con: 17, hen: 0 };
+            dangGhi = { con: 13, t: 170, hen: 0, muc: Array.from({ length: 170 }, (_, k) => mucGia(k + 1)), chu: cauNgheDuoc(DE.phan[8], 170) };
+        },
+        'noi-im'() {
+            CANH.noi();
+            Object.assign(S, { ghi: { ...S.ghi, 8: 2 }, chu: { ...S.chu, 8: '' }, song: { ...S.song, 8: gomSong(Array.from({ length: 20 }, (_, k) => 0.03 + 0.04 * ngau(k))) } });
         },
         'noi-xong'() {
             dienMau(9);
             Object.assign(S, { man: 'lam', mo: 3, pi: 9, nop: [0, 1, 2], han: { 3: 700 } });
+        },
+        'dang-cham'() {
+            dienMau(10);
+            Object.assign(S, { man: 'dang-cham', mo: 3, nop: [0, 1, 2, 3], daAi: 2 });
         },
         cham() {
             dienMau(10);
@@ -795,13 +942,16 @@
         },
         kq() {
             dienMau(10);
-            Object.assign(S, { man: 'kq', mo: 3, nop: [0, 1, 2, 3], daCham: true, tc: { 7: { y: [true, true, true], nn: 1 }, 8: { y: [true, true, true, true, true, true], nn: 2 }, 9: { y: [true, true, false], nn: 1 }, 10: { y: [true, true, true], nn: 1 } } });
+            Object.assign(S, { man: 'kq', mo: 3, nop: [0, 1, 2, 3], daCham: true, tc: CO_AI ? {} : { 7: { y: [true, true, true], nn: 1 }, 8: { y: [true, true, true, true, true, true], nn: 2 }, 9: { y: [true, true, false], nn: 1 }, 10: { y: [true, true, true], nn: 1 } } });
         },
         'kq-rot'() {
             CANH.kq();
             for (const pi of [0, 1, 2, 4, 5]) S.tl[pi] = Object.fromEntries(DE.phan[pi].cau.map((c, k) => [c.so, k % 3 === 0 ? c.dung : c.o.find((o) => o !== c.dung)]));
             delete S.tl[2][13];
-            S.tc[7] = { y: [true, false, false], nn: 0 };
+            if (CO_AI) {
+                S.tl[7] = {};
+                S.chu[9] = '';
+            } else S.tc[7] = { y: [true, false, false], nn: 0 };
         },
         nhieu() {
             CANH.doc();

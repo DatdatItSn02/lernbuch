@@ -55,13 +55,13 @@ const DE = {
 const L1 = luot(21, 1, 78);
 const L2 = luot(22, 2, 90, { scores: { overall: 90, pron: 92, fluency: 88, vocab: 90, grammar: 90 } });
 
-type PhienGia = { dung: ReturnType<typeof vi.fn>; huy: ReturnType<typeof vi.fn>; tuDung: () => void; giay: (g: number) => void };
+type PhienGia = { dung: ReturnType<typeof vi.fn>; huy: ReturnType<typeof vi.fn>; tuDung: () => void; giay: (g: number) => void; muc: (m: number) => void };
 let phien: PhienGia;
 
 beforeEach(() => {
     vi.mocked(coMicro).mockReturnValue(true);
-    vi.mocked(batDauGhi).mockImplementation(async ({ onGiay, onTuDung }) => {
-        phien = { dung: vi.fn(async () => new Blob(['ghi'])), huy: vi.fn(), tuDung: () => onTuDung?.(), giay: (g) => onGiay?.(g) };
+    vi.mocked(batDauGhi).mockImplementation(async ({ onGiay, onTuDung, onMuc }) => {
+        phien = { dung: vi.fn(async () => new Blob(['ghi'])), huy: vi.fn(), tuDung: () => onTuDung?.(), giay: (g) => onGiay?.(g), muc: (m) => onMuc?.(m) };
         return { dung: phien.dung as () => Promise<Blob>, huy: phien.huy as () => void };
     });
     vi.mocked(sangWav16k).mockResolvedValue(new Uint8Array([77, 97, 110]));
@@ -96,6 +96,19 @@ describe('Bài nói: một đề', () => {
         await waitFor(() => expect(document.activeElement).toBe(dung));
         act(() => phien.giay(2));
         expect(screen.getByText('Đang ghi 2/30 giây').getAttribute('role')).toBe('status');
+        // 25/12: khối ghi âm có đồng hồ và dải sóng theo mức âm của micro (cột mới nhất ở cuối, tiếng nhỏ vẫn còn một vạch)
+        const khoi = dung.closest('[data-khoi-ghi]') as HTMLElement;
+        expect(khoi.textContent).toContain('0:02 / 0:30');
+        const cot = () => [...khoi.querySelectorAll<HTMLElement>('[data-song] i')].map((e) => e.style.height);
+        expect(cot()).toHaveLength(44);
+        expect(new Set(cot())).toEqual(new Set(['6%']));
+        act(() => {
+            phien.muc(0.5);
+            phien.muc(0.02);
+            phien.muc(1);
+        });
+        expect(cot().slice(-3)).toEqual(['50%', '6%', '100%']);
+        expect(cot().slice(0, 41).every((h) => h === '6%')).toBe(true);
         fireEvent.click(dung);
 
         const h = await screen.findByRole('heading', { name: 'Kết quả lượt 1' });
@@ -149,6 +162,9 @@ describe('Bài nói: một đề', () => {
 
         fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu nói' }));
         expect((await screen.findByText('Đang nghe 0/30 giây')).getAttribute('role')).toBe('status');
+        // Trình duyệt tự nhận giọng thì không đo được mức âm: khối có đồng hồ, không có dải sóng
+        expect(document.querySelector('[data-khoi-ghi]')?.textContent).toContain('0:00 / 0:30');
+        expect(document.querySelector('[data-khoi-ghi] [data-song]')).toBeNull();
         await act(async () => tra({ text: 'Ich heiße Anna.' }));
         expect(await screen.findByRole('heading', { name: 'Kết quả lượt 1' })).toBeTruthy();
         expect(daGui(goi, '/noi/5/nop/du-phong')[0].body).toEqual({ heard: 'Ich heiße Anna.' });

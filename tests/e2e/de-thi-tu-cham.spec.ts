@@ -28,6 +28,29 @@ async function kiem(page: Page, info: TestInfo, ten: string) {
     if (co) await page.setViewportSize(co);
 }
 
+/** 25/12 (người dùng: "chữ và nút nhảy lên nhảy xuống"): cột phải của mọi dòng (mũi tên, dấu tích) thẳng một hàng dọc và nằm cạnh khối chữ, không rơi xuống dưới tên phần. */
+async function cotPhaiDungYen(page: Page, ten: string) {
+    const co = page.viewportSize();
+    for (const rong of [co?.width ?? 1280, 320]) {
+        await page.setViewportSize({ width: rong, height: co?.height ?? 800 });
+        const dong = await page
+            .getByRole('listitem')
+            .filter({ hasText: /Teil \d/ })
+            .evaluateAll((ds) =>
+                ds.map((li) => {
+                    const hang = li.firstElementChild as HTMLElement;
+                    const phai = (hang.lastElementChild as Element).getBoundingClientRect();
+                    const chu = ((hang.lastElementChild as Element).previousElementSibling as Element).getBoundingClientRect();
+                    return { ten: (li.textContent ?? '').slice(0, 40), mep: Math.round(phai.right), canh: phai.left >= chu.right - 1, giua: phai.top >= chu.top - 1 && phai.bottom <= chu.bottom + 1 };
+                }),
+            );
+        expect(dong.length, `${ten}, ${rong}px`).toBe(11);
+        expect([...new Set(dong.map((d) => d.mep))].length, `mép phải lệch ở ${ten}, ${rong}px`).toBe(1);
+        expect(dong.filter((d) => !d.canh || !d.giua), `cột phải rơi khỏi dòng ở ${ten}, ${rong}px`).toEqual([]);
+    }
+    if (co) await page.setViewportSize(co);
+}
+
 test('đề A1 không có AI: vào thẳng phần đầu, biểu mẫu, e-mail tự chấm, nộp đề có nhãn tự chấm', async ({ page }, info) => {
     const loi: string[] = [];
     page.on('pageerror', (e) => loi.push(String(e)));
@@ -47,6 +70,7 @@ test('đề A1 không có AI: vào thẳng phần đầu, biểu mẫu, e-mail t
     await page.getByRole('link', { name: 'Quay lại đề' }).click();
     await expect(page.getByRole('link', { name: 'Làm tiếp: Hören, Teil 1: Kurze Gespräche' })).toBeVisible();
     await kiem(page, info, 'dang-lam');
+    await cotPhaiDungYen(page, 'dang-lam');
 
     await page.getByRole('listitem').filter({ hasText: 'Schreiben, Teil 1' }).getByRole('link', { name: 'Làm phần này' }).click();
     const o = { Familienname: 'Rossi', 'Straße, Hausnummer': 'Gartenstraße 8', Wohnort: 'Freiburg', Beruf: 'Köchin', 'Kurs am Vormittag, am Nachmittag oder am Abend?': 'am Abend' };
@@ -73,6 +97,8 @@ test('đề A1 không có AI: vào thẳng phần đầu, biểu mẫu, e-mail t
 
     await page.getByRole('link', { name: 'Quay lại đề' }).click();
     await expect(page.getByText('2/11 phần đã nộp')).toBeVisible();
+    // Hai dòng đã nộp (dấu tích) và chín dòng còn làm (mũi tên) vẫn thẳng một cột
+    await cotPhaiDungYen(page, 'da-nop-hai-phan');
     await page.getByRole('button', { name: 'Nộp đề' }).click();
     await page.getByRole('group').getByRole('button', { name: 'Nộp đề' }).click();
     await expect(page.getByRole('heading', { name: 'Kết quả lượt 1' })).toBeFocused();

@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const goc = dirname(fileURLToPath(import.meta.url));
 const ra = '/tmp/thi';
 mkdirSync(ra, { recursive: true });
-const CANH = ['bia', 'bia-do', 'bia-xong', 'vao0', 'vao1', 'nghe-cho', 'nghe-dang', 'nghe-xong', 'nghe2', 'doc', 'doc-thu', 'doc2', 'nhieu', 'phieu', 'nop', 'viet1', 'viet2', 'noi', 'noi-ghi', 'noi-xong', 'cham', 'cham2', 'kq', 'kq-rot', 'xem'];
+const CANH = ['bia', 'bia-do', 'bia-xong', 'vao0', 'vao1', 'nghe-cho', 'nghe-dang', 'nghe-xong', 'nghe2', 'doc', 'doc-thu', 'doc2', 'nhieu', 'phieu', 'nop', 'viet1', 'viet2', 'noi', 'noi-ghi', 'noi-xong', 'noi-im', 'dang-cham', 'cham', 'cham2', 'kq', 'kq-rot', 'xem'];
 const thamSo = process.argv.slice(2);
 const chon = thamSo.filter((t) => !t.startsWith('--'));
 const toi = thamSo.includes('--toi');
@@ -20,7 +20,8 @@ for (const ten of CANH) {
     const trang = await trinh.newPage({ viewport: { width: co.width, height: co.height }, deviceScaleFactor: co.dpr, hasTouch: co.ten === 'dt' });
     trang.on('console', (m) => m.type() !== 'log' && console.log(`  [${ten}] ${m.type()}: ${m.text()}`));
     trang.on('pageerror', (e) => (loi++, console.log(`  [${ten}] lỗi: ${e.message}`)));
-    await trang.goto(`file://${join(goc, 'index.html')}?canh=${ten}&toi=${toi ? 1 : 0}`);
+    // Hai cảnh tự chấm thuộc nhánh tài khoản chưa bật AI
+    await trang.goto(`file://${join(goc, 'index.html')}?canh=${ten}&toi=${toi ? 1 : 0}${ten.startsWith('cham') ? '&ai=0' : ''}`);
     await trang.evaluate(() => document.fonts.ready);
     await trang.waitForTimeout(750);
     // Tràn ngang, chữ bị cắt và vùng bấm thấp hơn 44px là lỗi của bản mẫu

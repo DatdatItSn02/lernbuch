@@ -70,6 +70,12 @@ test('vào Bài nói từ Bài tập; nói 2 giây rồi nộp bằng bàn phím
     // Lượt 2: khoảng 5 giây, có "weil"
     await page.getByRole('button', { name: 'Nói lại' }).click();
     await expect(page.getByText(/Đang ghi 5\/30 giây/)).toBeVisible({ timeout: 8000 });
+    // 25/12: khối ghi âm có dải sóng 44 cột, cột cao lên theo tiếng của micro (micro giả của Chrome kêu bíp từng nhịp).
+    // Kiểm ở lượt này vì bộ chấm giả đổi lời chép khi bản ghi từ 4 giây: lượt 1 phải dừng ngay.
+    const cot = page.locator('[data-khoi-ghi] [data-song] i');
+    await expect(cot).toHaveCount(44);
+    await expect.poll(async () => Math.max(...(await cot.evaluateAll((ds) => ds.map((e) => parseFloat((e as HTMLElement).style.height))))), { timeout: 5000 }).toBeGreaterThan(6);
+    await chupDu(page, info, 'noi-dang-ghi', false);
     await page.getByRole('button', { name: 'Dừng và nộp' }).click();
     await expect(page.getByRole('heading', { name: 'Kết quả lượt 2' })).toBeVisible({ timeout: 15_000 });
     await expect(page.getByText('Điểm tổng: 90/100')).toBeVisible();

@@ -8,7 +8,8 @@ import { CHU_MICRO, dongHo, gomSong, SO_COT, useGhiNghe, type BaiMau } from './u
 
 export { gomSong, SO_COT, tachCau } from './useGhiNghe';
 
-function DaiSong({ muc, phan }: { muc: number[]; /** Phần đã nghe (0 đến 1); không có thì mọi cột cùng màu. */ phan?: number }) {
+/** Dải sóng: mỗi cột một mức âm (0 đến 1). Cũng dùng ở khối ghi âm của Bài nói (25/12). */
+export function DaiSong({ muc, phan }: { muc: number[]; /** Phần đã nghe (0 đến 1); không có thì mọi cột cùng màu. */ phan?: number }) {
     return (
         <span aria-hidden="true" data-song className="flex h-full min-w-0 flex-1 items-center gap-[3px]">
             {muc.map((m, i) => (

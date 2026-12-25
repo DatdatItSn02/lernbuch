@@ -1,4 +1,4 @@
-import { ArrowRight, Check, X } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, X } from 'lucide-react';
 import { useId, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { MoiNangCap } from '../../components/Goi';
@@ -21,6 +21,9 @@ const NUT_CHINH =
     'inline-flex min-h-11 items-center rounded-md bg-tim px-4 font-semibold text-on-tim transition-colors duration-200 hover:bg-tim-strong disabled:opacity-60';
 const NUT_NHAN = 'inline-flex min-h-12 w-full items-center rounded-md bg-nhan font-bold text-on-nhan transition-colors duration-200 hover:bg-nhan-strong disabled:opacity-60';
 const NUT_BAT_DAU = `${NUT_NHAN} justify-center px-6 md:w-auto`;
+// Một dòng của danh sách phần: chữ bên trái tự xuống dòng, cột phải (điểm, mũi tên, dấu tích) luôn đứng yên ở giữa dòng.
+// Trước 25/12 dòng là flex-wrap: tên phần dài thì điểm hay nút rơi xuống dưới, dòng lệch trên lệch dưới.
+const HANG_PHAN = 'grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 py-3';
 
 /** Một đề luyện (G5 tuần 8): xem đề rồi bắt đầu; đang làm (đồng hồ, các phần, nộp đề); kết quả một lượt. */
 export function DeLuyen() {
@@ -195,14 +198,14 @@ function ChuaLam({ de }: { de: DeChiTiet }) {
             {thieuAi && <p className="mt-2 text-ink-2">{t(conKhai ? 'deLuyen.canAiKhai' : 'deLuyen.canAi')}</p>}
             <ol className="mt-3 divide-y divide-line">
                 {de.parts.map((p) => (
-                    <li key={p.id} className="flex flex-wrap items-baseline justify-between gap-x-4 py-3">
-                        <span>
+                    <li key={p.id} className={HANG_PHAN}>
+                        <span className="min-w-0">
                             <span className="block text-label font-semibold text-ink-2">{t(`deLuyen.kyNang.${p.skill}`)}</span>
                             <span lang="de" className="font-semibold break-words">
                                 {p.title}
                             </span>
                         </span>
-                        <span className="text-label text-ink-2 tabular-nums">{t('deLuyen.diemToiDa', { n: p.points })}</span>
+                        <span className="text-label whitespace-nowrap text-ink-2 tabular-nums">{t('deLuyen.diemToiDa', { n: p.points })}</span>
                     </li>
                 ))}
             </ol>
@@ -273,8 +276,8 @@ function DangLam({ de, luot, dangGui, nop, khiHet }: { de: DeChiTiet; luot: Luot
                     {t('deLuyen.cacPhan')}
                 </h2>
                 <ol className="mt-3 divide-y divide-line">
-                    {luot.parts.map((p) => (
-                        <li key={p.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3">
+                    {luot.parts.map((p) => {
+                        const chu = (
                             <span className="min-w-0">
                                 <span className="block text-label font-semibold text-ink-2">{t(`deLuyen.kyNang.${p.skill}`)}</span>
                                 <span lang="de" className={`break-words ${p.id === tiep?.id ? 'font-extrabold' : 'font-semibold'}`}>
@@ -284,13 +287,24 @@ function DangLam({ de, luot, dangGui, nop, khiHet }: { de: DeChiTiet; luot: Luot
                                     {p.done ? t('deLuyen.phanDaNop', { x: so(p.score ?? 0), m: so(p.points) }) : t('deLuyen.phanChuaLam')}
                                 </span>
                             </span>
-                            {!p.done && (
-                                <Link to={duongPhan(de.id, luot.id, p)} className={NUT_VIEN}>
-                                    {t('deLuyen.lamPhan')}
-                                </Link>
-                            )}
-                        </li>
-                    ))}
+                        );
+                        return (
+                            <li key={p.id}>
+                                {p.done ? (
+                                    <div className={HANG_PHAN}>
+                                        {chu}
+                                        <Check size={20} strokeWidth={2.6} aria-hidden="true" className="text-success-ink" />
+                                    </div>
+                                ) : (
+                                    <Link to={duongPhan(de.id, luot.id, p)} className={`${HANG_PHAN} -mx-2 rounded-md px-2 transition-colors duration-200 hover:bg-sunken`}>
+                                        <span className="sr-only">{t('deLuyen.lamPhan')}:</span>{' '}
+                                        {chu}
+                                        <ChevronRight size={20} aria-hidden="true" className="text-ink-2" />
+                                    </Link>
+                                )}
+                            </li>
+                        );
+                    })}
                 </ol>
                 {tiep &&
                     (hoi ? (

@@ -239,6 +239,9 @@ describe('Bài đọc: một bài', () => {
         expect(await screen.findByText(chu)).toBeTruthy();
         expect(nopDuoc(goi)[0]).toMatchObject({ exam_attempt: 40, exam_part: 7 });
         expect(goi.some((g) => g.url.endsWith('/kiem-cau'))).toBe(false);
+        // 25/12: cuối kết quả là đường về đề đang làm; không có "Bài khác" dẫn sang thư viện bài đọc
+        expect(screen.getByRole('link', { name: 'Về đề thi' }).getAttribute('href')).toBe('/de-luyen/3');
+        expect(screen.queryByRole('link', { name: 'Bài khác' })).toBeNull();
     });
 
     it('G5 tuần 8: không có tham số đề (hay tham số sai) thì không có dải, thân gửi đi như cũ', async () => {
@@ -249,6 +252,8 @@ describe('Bài đọc: một bài', () => {
         await lamHet();
         await screen.findByRole('heading', { name: '1/2 câu đúng' });
         expect(Object.keys(nopDuoc(goi)[0] as object)).toEqual(['answers']);
+        expect(screen.getByRole('link', { name: 'Bài khác' }).getAttribute('href')).toBe('/doc');
+        expect(screen.queryByRole('link', { name: 'Về đề thi' })).toBeNull();
     });
 
     // Việc từ, nghe, đọc B6: ba loại câu hỏi mới

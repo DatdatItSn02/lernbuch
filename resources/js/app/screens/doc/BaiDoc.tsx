@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useParams } from 'react-router';
+import { Link, useParams } from 'react-router';
 import { CauBamDuoc } from '../../components/CauBamDuoc';
 import { CanhBai } from '../../components/CanhBai';
 import { CauHoiTungCau } from '../../components/CauHoiTungCau';
@@ -186,7 +186,14 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
                     }}
                     sauKetQua={
                         <>
-                            <LinkVe macDinh="/doc" nhan={t('doc.baiKhac')} className={`${NUT_VIEN} mt-5 ml-2`} />
+                            {de === null ? (
+                                <LinkVe macDinh="/doc" nhan={t('doc.baiKhac')} className={`${NUT_VIEN} mt-5 ml-2`} />
+                            ) : (
+                                // Đang làm đề: không rẽ sang thư viện bài đọc, về lại đề đang làm (người dùng 25/12)
+                                <Link to={`/de-luyen/${de.de}`} className={`${NUT_VIEN} mt-5`}>
+                                    {t('deLuyen.veDeThi')}
+                                </Link>
+                            )}
                             {cauMo.length > 0 && (
                                 <div className="-mx-5 mt-5 md:-mx-6">
                                     <CauHoiMo cauHoi={cauMo} />

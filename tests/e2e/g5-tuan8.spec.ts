@@ -92,6 +92,9 @@ test('Bài tập → Đề luyện → làm bốn phần ở các màn đã có 
     await chon(page, 'Worum geht es im Text?', 'Anna kauft im Supermarkt ein.');
     await chon(page, 'Was findet Anna nicht?', 'die Milch');
     await chon(page, 'Wie bezahlt Anna?', 'bar');
+    // 25/12: cuối kết quả của phần Đọc dẫn về đề đang làm, không rẽ sang thư viện bài đọc
+    await expect(page.getByRole('link', { name: 'Về đề thi' })).toHaveAttribute('href', /\/de-luyen\/\d+$/);
+    await expect(page.getByRole('link', { name: 'Bài khác' })).toHaveCount(0);
     await veDe(page, '17/25', 1);
 
     // Nghe hiểu: hai câu đúng

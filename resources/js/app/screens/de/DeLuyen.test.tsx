@@ -153,9 +153,13 @@ describe('Đề luyện: một đề', () => {
         expect(screen.getByText('1/4 phần đã nộp')).toBeTruthy();
         expect(screen.getByRole('link', { name: 'Làm tiếp: Im Café' }).getAttribute('href')).toBe('/nghe/6/cau-hoi?de=3&luot=40&phan=2');
         expect(screen.getByText('Còn 3 phần chưa làm. Nộp bây giờ thì các phần đó tính 0 điểm.')).toBeTruthy();
-        const links = screen.getAllByRole('link', { name: 'Làm phần này' }).map((a) => a.getAttribute('href'));
-        expect(links).toEqual(['/nghe/6/cau-hoi?de=3&luot=40&phan=2', '/viet/7?de=3&luot=40&phan=3', '/noi/8?de=3&luot=40&phan=4']);
-        expect(screen.getByText('Đã nộp · 17/25')).toBeTruthy();
+        // 25/12: cả dòng của phần chưa làm là một link (tên đọc có "Làm phần này" và tên phần); phần đã nộp là dòng thường
+        const links = screen.getAllByRole('link', { name: /^Làm phần này: / });
+        expect(links.map((a) => a.getAttribute('href'))).toEqual(['/nghe/6/cau-hoi?de=3&luot=40&phan=2', '/viet/7?de=3&luot=40&phan=3', '/noi/8?de=3&luot=40&phan=4']);
+        expect(links[0].textContent).toContain('Im Café');
+        expect(links[0].textContent).toContain('Chưa làm');
+        expect(screen.getByText('Đã nộp · 17/25').closest('a')).toBeNull();
+        expect(screen.getByText('Đã nộp · 17/25').closest('li')?.querySelector('svg')).toBeTruthy();
         expect(screen.queryByText('Còn 5 phút.')).toBeNull();
 
         // Cho useEffect của đồng hồ chạy (đặt setInterval) trước khi tua giờ; thiếu bước này test hỏng khi máy CI bận

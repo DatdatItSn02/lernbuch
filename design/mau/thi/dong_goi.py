@@ -2,7 +2,8 @@
 
     python3 design/mau/thi/tao_de.py && python3 design/mau/thi/dong_goi.py /tmp/thi-web
 
-Phông nạp từ cdn.jsdelivr.net, đúng phiên bản trong node_modules. Thư mục kết quả không commit.
+Phông nạp từ cdn.jsdelivr.net, đúng phiên bản trong node_modules. Ảnh bìa chép từ public/anh/bia vào thư mục anh/ đi kèm.
+Thư mục kết quả không commit.
 """
 import json
 import re
@@ -11,6 +12,8 @@ import sys
 from pathlib import Path
 
 GOC = Path(__file__).resolve().parent
+ANH = ('lt-de', 'lt-nghe', 'lt-doc', 'lt-viet', 'lt-noi')
+DUONG_ANH = "const DUONG_ANH = '../../../public/anh/bia/';"
 PHONG = re.compile(r"@import url\('\.\./\.\./\.\./node_modules/(@fontsource/[a-z-]+)/(\d+)\.css'\);\n")
 
 
@@ -30,9 +33,17 @@ def main() -> int:
     html = (GOC / 'index.html').read_text(encoding='utf-8')
     html = html.replace('<link rel="stylesheet" href="thi.css">', '\n'.join(the) + '\n<link rel="stylesheet" href="thi.css">')
     (ra / 'index.html').write_text(html, encoding='utf-8')
-    for f in ('thi.js', 'de.js', 'icon.js'):
+    for f in ('de.js', 'icon.js'):
         shutil.copyfile(GOC / f, ra / f)
-    print('Đã ghi', ra, '·', len(the), 'tệp phông từ CDN')
+    js = (GOC / 'thi.js').read_text(encoding='utf-8')
+    if js.count(DUONG_ANH) != 1:
+        print('Không thấy dòng DUONG_ANH trong thi.js', file=sys.stderr)
+        return 1
+    (ra / 'thi.js').write_text(js.replace(DUONG_ANH, "const DUONG_ANH = 'anh/';"), encoding='utf-8')
+    (ra / 'anh').mkdir(exist_ok=True)
+    for t in ANH:
+        shutil.copyfile(GOC.parents[2] / 'public' / 'anh' / 'bia' / f'{t}-600.jpg', ra / 'anh' / f'{t}-600.jpg')
+    print('Đã ghi', ra, '·', len(the), 'tệp phông từ CDN ·', len(ANH), 'ảnh')
     return 0
 
 
