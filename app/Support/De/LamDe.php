@@ -5,9 +5,11 @@ namespace App\Support\De;
 use App\Http\Middleware\KhachXemThu;
 use App\Models\User;
 use App\Support\Ai\TuChoiAi;
+use App\Support\Doc\BaiDoc;
 use App\Support\Nghe\BaiNghe;
 use App\Support\NoiDung;
 use App\Support\QuyenLoi;
+use App\Support\Viet\ChamBaiViet;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -78,7 +80,7 @@ final class LamDe
             $bay = now()->getTimestamp();
             $id = DB::table('exam_attempts')->insertGetId([
                 'user_id' => $user->id, 'set_id' => $de->id, 'status' => 'doing', 'started_at' => $bay,
-                'deadline_at' => $bay + (int) $de->minutes * 60, 'created_at' => $bay,
+                'deadline_at' => $bay + (int) $de->minutes * 60 + DeLuyen::DU_GIAY, 'created_at' => $bay,
             ]);
 
             return ['luot' => DB::table('exam_attempts')->where('id', $id)->first(), 'moi' => true];
@@ -180,19 +182,120 @@ final class LamDe
             throw new TuChoiAi('khong_tu_cham', 422);
         }
 
+        $kq = self::chamTuCham($phan['points'], $bai, $done, $language, 'done');
+        $ghi = self::ghi($user, $maLuot, $maPhan, $phan['skill'], $phan['content_id'], $kq['diem'] / max(1, $phan['points']), $kq['detail']);
+
+        return ['recorded' => $ghi, 'score' => $ghi ? $kq['diem'] : null, 'points' => $phan['points']];
+    }
+
+    /**
+     * Điểm tự chấm của một đề Viết tự do hay Nói: số phần tử của $done phải bằng số ý của đề (đề không có ý nào: một ô "đã làm
+     * bài"); sai thì 422 ở khoá $khoaLoi. $done null (chế độ thi: phần bỏ trống): 0 điểm.
+     *
+     * @param  list<bool>|null  $done
+     * @return array{diem: int, detail: array{self: int, done: int, total: int, language: int}}
+     */
+    private static function chamTuCham(int $diemToiDa, stdClass $bai, ?array $done, int $language, string $khoaLoi): array
+    {
         $cacY = json_decode((string) $bai->points, true);
         $n = max(1, is_array($cacY) ? count($cacY) : 0);
 
+        if ($done === null) {
+            return ['diem' => 0, 'detail' => ['self' => 1, 'done' => 0, 'total' => $n, 'language' => 0]];
+        }
+
         if (count($done) !== $n) {
-            throw ValidationException::withMessages(['done' => __('api.tu_cham_so_y', ['n' => $n])]);
+            throw ValidationException::withMessages([$khoaLoi => __('api.tu_cham_so_y', ['n' => $n])]);
         }
 
         $k = count(array_filter($done));
-        $diem = self::diemTuCham($phan['points'], $k, $n, $language);
-        $ghi = self::ghi($user, $maLuot, $maPhan, $phan['skill'], $phan['content_id'], $diem / max(1, $phan['points']),
-            ['self' => 1, 'done' => $k, 'total' => $n, 'language' => $language]);
 
-        return ['recorded' => $ghi, 'score' => $ghi ? $diem : null, 'points' => $phan['points']];
+        return ['diem' => self::diemTuCham($diemToiDa, $k, $n, $language), 'detail' => ['self' => 1, 'done' => $k, 'total' => $n, 'language' => $language]];
+    }
+
+    /**
+     * Chế độ thi (đề thi thử đợt 26): nộp các phần chấm máy của một phần thi (Đọc, Nghe, biểu mẫu; câu bỏ trống tính sai) và
+     * các phần Viết tự do, Nói mà AI không chấm được (tự chấm theo bài mẫu). Mọi phần được chấm xong rồi mới ghi: một phần sai
+     * dạng thì cả lượt nộp 422 và không dòng nào được ghi. Phần đã có kết quả (AI đã chấm, hay đã nộp ở lần trước) giữ nguyên,
+     * recorded false. final thì chốt lượt. Lượt đã chốt (quá hạn) thì không ghi, trả lượt như đang có.
+     *
+     * @param  array{attempt: int, final: bool, parts: list<array<string, mixed>>}  $vao  đã qua luật của controller
+     * @return array{attempt: array<string, mixed>, parts: array<int, array{recorded: bool, score: int|null, points: int, review: mixed}>|stdClass}
+     */
+    public static function nopBai(User $user, stdClass $de, array $vao): array
+    {
+        BaiNghe::chanKhach($user);
+        $luot = self::layLuot($user, (int) $vao['attempt']);
+
+        if ((int) $luot->set_id !== (int) $de->id) {
+            abort(404);
+        }
+
+        $phan = collect(DeLuyen::cacPhan((int) $de->id))->keyBy('id');
+        $cham = [];
+
+        foreach ($vao['parts'] as $v) {
+            $p = $phan->get((int) ($v['part'] ?? 0)) ?? throw ValidationException::withMessages(['parts' => __('api.de_phan_khong_thuoc')]);
+            $cham[] = [$p, self::chamPhan($p, $v)];
+        }
+
+        $daGhi = [];
+
+        foreach ($cham as [$p, $k]) {
+            $daGhi[$p['id']] = self::ghi($user, (int) $luot->id, $p['id'], $p['skill'], $p['content_id'], $k['ti_le'], $k['detail']);
+        }
+
+        /** @var stdClass $luot */
+        $luot = DB::table('exam_attempts')->where('id', $luot->id)->first();
+        $luot = $vao['final'] ? self::chot(self::capNhat($luot)) : self::capNhat($luot);
+        $ketQua = self::ketQua((int) $luot->id);
+        $ra = [];
+
+        foreach ($cham as [$p, $k]) {
+            $ra[$p['id']] = ['recorded' => $daGhi[$p['id']], 'score' => isset($ketQua[$p['id']]) ? (int) $ketQua[$p['id']]->score : null,
+                'points' => $p['points'], 'review' => $k['review']];
+        }
+
+        return ['attempt' => self::luot($luot), 'parts' => $ra === [] ? new stdClass : $ra];
+    }
+
+    /**
+     * Chấm một phần của lượt nộp ở chế độ thi, không ghi gì.
+     *
+     * @param  array{id: int, skill: string, points: int, content_id: int}  $p
+     * @param  array<string, mixed>  $v  {part, answers?, fields?, self?}
+     * @return array{ti_le: float, detail: array<string, int>, review: mixed}
+     */
+    private static function chamPhan(array $p, array $v): array
+    {
+        $traLoi = is_array($v['answers'] ?? null) ? $v['answers'] : [];
+
+        if ($p['skill'] === 'read' || $p['skill'] === 'listen') {
+            $kq = $p['skill'] === 'read'
+                ? BaiDoc::chamCauHoi(BaiDoc::cauDeCham($p['content_id']), $traLoi, true)
+                : BaiNghe::chamNgheHieu(DeLuyen::noiDung('listen')->where('id', $p['content_id'])->first() ?? abort(404), $traLoi, true);
+
+            return ['ti_le' => $kq['correct'] / max(1, $kq['total']), 'detail' => ['correct' => $kq['correct'], 'total' => $kq['total']],
+                'review' => $kq['results']];
+        }
+
+        $bai = DB::table(DeLuyen::BANG[$p['skill']])->where('id', $p['content_id'])->first() ?? abort(404);
+
+        if ($p['skill'] === 'write' && $bai->kind === 'form') {
+            $kq = ChamBaiViet::chamBieuMau($bai, is_array($v['fields'] ?? null) ? $v['fields'] : []);
+
+            return ['ti_le' => $kq['score'] / max(1, $kq['max']), 'detail' => ['score' => $kq['score'], 'max' => $kq['max']], 'review' => $kq['fields']];
+        }
+
+        if ($p['skill'] === 'write' && $bai->kind !== 'free') {
+            throw new TuChoiAi('khong_tu_cham', 422);
+        }
+
+        $tu = is_array($v['self'] ?? null) ? $v['self'] : null;
+        $kq = self::chamTuCham($p['points'], $bai, $tu !== null ? array_map('boolval', array_values((array) ($tu['done'] ?? []))) : null,
+            (int) ($tu['language'] ?? 0), 'parts');
+
+        return ['ti_le' => $kq['diem'] / max(1, $p['points']), 'detail' => $kq['detail'], 'review' => null];
     }
 
     /** Điểm tự chấm, tính bằng số nguyên để app (lib/deLuyen.ts diemTuCham) xem trước ra đúng số này. */
@@ -403,6 +506,8 @@ final class LamDe
             'level' => $de->level !== null ? (NoiDung::CAP[(int) $de->level] ?? null) : null,
             'minutes' => (int) $de->minutes, 'pass_percent' => (int) $de->pass_percent,
             'max' => array_sum(array_column($phan, 'points')), 'parts' => $phan,
+            // Đợt 26: phần thi, số phút từng phần thi, số lần nghe từng Teil
+            'format' => DinhDangThi::cua($de, $phan),
             'attempts' => array_reverse($daLam),
             'doing' => $dang !== null ? self::luot($dang) : null,
             'quota' => $khach ? null : self::quota($user),

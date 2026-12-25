@@ -146,11 +146,7 @@ final class ChamBaiViet
      */
     private static function nopBieuMau(User $user, stdClass $de, array $giaTri): array
     {
-        $o = array_map(fn ($x) => [
-            'id' => (string) ($x['id'] ?? ''), 'label' => (string) ($x['label'] ?? ''), 'key' => (string) ($x['key'] ?? ''),
-            'accept' => array_map('strval', is_array($x['accept'] ?? null) ? $x['accept'] : []),
-        ], DeViet::cacO($de));
-        $kq = ChamBieuMau::cham($o, array_map(fn ($v) => is_string($v) ? $v : '', $giaTri));
+        $kq = self::chamBieuMau($de, $giaTri);
         $chu = implode("\n", array_map(fn (array $f) => "{$f['label']}: {$f['value']}", $kq['fields']));
         $id = self::luu($user, $de, $chu, ['fields' => $kq['fields']], (float) $kq['score'], (float) $kq['max'], BaiDoc::soTu($chu), null, false);
 
@@ -158,6 +154,23 @@ final class ChamBaiViet
         $dong = DB::table('writing_submissions')->where('id', $id)->first();
 
         return ['bai' => self::baiNop($dong), 'meta' => []];
+    }
+
+    /**
+     * Chấm một đề điền biểu mẫu theo khoá, không ghi gì (dùng chung với chế độ thi, đề thi thử đợt 26). Giá trị không phải chuỗi
+     * coi như bỏ trống.
+     *
+     * @param  array<mixed>  $giaTri  mã ô → chữ người học
+     * @return array{fields: list<array{id: string, label: string, value: string, correct: bool, key: string}>, score: int, max: int}
+     */
+    public static function chamBieuMau(stdClass $de, array $giaTri): array
+    {
+        $o = array_map(fn ($x) => [
+            'id' => (string) ($x['id'] ?? ''), 'label' => (string) ($x['label'] ?? ''), 'key' => (string) ($x['key'] ?? ''),
+            'accept' => array_map('strval', is_array($x['accept'] ?? null) ? $x['accept'] : []),
+        ], DeViet::cacO($de));
+
+        return ChamBieuMau::cham($o, array_map(fn ($v) => is_string($v) ? $v : '', $giaTri));
     }
 
     /**

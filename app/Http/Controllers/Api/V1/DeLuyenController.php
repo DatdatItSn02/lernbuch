@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Support\De\DeLuyen;
 use App\Support\De\LamDe;
+use App\Support\Doc\BaiDoc;
 use App\Support\Goi\KhoaNoiDung;
 use App\Support\KhoaHocChuong;
 use Illuminate\Http\JsonResponse;
@@ -52,6 +53,34 @@ class DeLuyenController extends Controller
         $d = $request->validate(['done' => ['required', 'array', 'list', 'max:20'], 'done.*' => ['required', 'boolean'], 'language' => ['required', 'integer', 'between:0,2']]);
 
         return response()->json(['data' => LamDe::tuCham($this->nguoiDung($request), (int) $luot, (int) $phan, array_map('boolval', $d['done']), (int) $d['language'])]);
+    }
+
+    /**
+     * Chế độ thi (đợt 26): nộp các phần của một phần thi trong một lượt gọi; final thì chốt lượt. Lần nộp cuối có thể không còn
+     * phần nào để gửi (mọi phần Viết, Nói đã được AI chấm), nên parts chỉ bắt buộc có phần tử khi chưa phải lần cuối.
+     */
+    public function nopBai(Request $request, string $id): JsonResponse
+    {
+        $user = $this->nguoiDung($request);
+        $de = DeLuyen::lay((int) $id);
+        $d = $request->validate([
+            'attempt' => ['required', 'integer', 'min:1'],
+            'final' => ['required', 'boolean'],
+            'parts' => [$request->boolean('final') ? 'present' : 'required', 'array', 'list', 'max:'.DeLuyen::PHAN_TOI_DA],
+            'parts.*' => ['required', 'array'],
+            'parts.*.part' => ['required', 'integer', 'min:1', 'distinct'],
+            'parts.*.answers' => ['sometimes', 'array', 'max:'.BaiDoc::TRA_LOI_TOI_DA],
+            'parts.*.fields' => ['sometimes', 'array', 'max:20'],
+            'parts.*.fields.*' => ['nullable', 'string', 'max:200'],
+            'parts.*.self' => ['sometimes', 'array'],
+            'parts.*.self.done' => ['required_with:parts.*.self', 'array', 'list', 'max:20'],
+            'parts.*.self.done.*' => ['required', 'boolean'],
+            'parts.*.self.language' => ['required_with:parts.*.self', 'integer', 'between:0,2'],
+        ]);
+
+        return response()->json(['data' => LamDe::nopBai($user, $de, [
+            'attempt' => (int) $d['attempt'], 'final' => $request->boolean('final'), 'parts' => array_values((array) $request->input('parts', [])),
+        ])]);
     }
 
     public function nop(Request $request, string $luot): JsonResponse

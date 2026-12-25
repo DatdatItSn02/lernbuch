@@ -31,7 +31,7 @@ function duongGoi(array $id): array
         ['GET', "viet/{$id['write']}", 'write'], ['GET', "viet/{$id['write']}/bai/1", 'write'], ['POST', "viet/{$id['write']}/nop", 'write'],
         ['GET', "noi/{$id['speak']}", 'speak'], ['GET', "noi/{$id['speak']}/luot/1", 'speak'], ['POST', "noi/{$id['speak']}/nop", 'speak'],
         ['POST', "noi/{$id['speak']}/nop/du-phong", 'speak'],
-        ['GET', "de-luyen/{$id['exam']}", 'exam'], ['POST', "de-luyen/{$id['exam']}/bat-dau", 'exam'],
+        ['GET', "de-luyen/{$id['exam']}", 'exam'], ['POST', "de-luyen/{$id['exam']}/bat-dau", 'exam'], ['POST', "de-luyen/{$id['exam']}/nop-bai", 'exam'],
         ['GET', "lo-trinh/{$id['module']}", 'module'],
         ['GET', 'ngu-phap/g-A1-22', 'grammar'], ['PUT', 'ngu-phap/g-A1-22/da-doc', 'grammar'],
         ['GET', 'chu-de/banh-mi-tu-vung', 'topic'],

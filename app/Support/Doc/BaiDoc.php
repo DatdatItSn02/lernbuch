@@ -327,12 +327,15 @@ final class BaiDoc
     /**
      * Kiểm và chấm câu trả lời trắc nghiệm, không ghi gì (dùng chung cho bài đọc và nghe hiểu, G5 tuần 8).
      *
+     * $choThieu (chế độ thi, đề thi thử đợt 26): câu không có trong $traLoi là câu bỏ trống, tính sai và mang answered false,
+     * thay vì từ chối cả lượt nộp. Câu lạ, câu lặp, lựa chọn không thuộc câu vẫn 422.
+     *
      * @param  Collection<int|string, stdClass>  $cau  câu hỏi có id, answer, distractors, evidence, đã keyBy('id')
-     * @return array{correct: int, total: int, results: list<array{question_id: int, correct: bool, answer: string, evidence: string|null, type?: string, items?: list<string>}>}
+     * @return array{correct: int, total: int, results: list<array{question_id: int, correct: bool, answer: string, evidence: string|null, type?: string, items?: list<string>, answered?: bool}>}
      *
      * @throws ValidationException
      */
-    public static function chamCauHoi(Collection $cau, mixed $traLoi): array
+    public static function chamCauHoi(Collection $cau, mixed $traLoi, bool $choThieu = false): array
     {
         $sai = fn (string $chu) => ValidationException::withMessages(['answers' => $chu]);
 
@@ -362,7 +365,7 @@ final class BaiDoc
             $chon[$ma] = $tl;
         }
 
-        if (count($chon) !== $cau->count()) {
+        if (! $choThieu && count($chon) !== $cau->count()) {
             throw $sai('Cần trả lời đủ mọi câu hỏi.');
         }
 
@@ -370,7 +373,9 @@ final class BaiDoc
         $dung = 0;
 
         foreach ($cau as $ma => $q) {
-            $r = self::chamMotCau($q, $chon[$ma]);
+            $r = array_key_exists($ma, $chon)
+                ? self::chamMotCau($q, $chon[$ma])
+                : [...self::chamMotCau($q, ''), 'correct' => false, 'answered' => false];
             $dung += $r['correct'] ? 1 : 0;
             $kq[] = $r;
         }

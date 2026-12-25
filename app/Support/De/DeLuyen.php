@@ -35,6 +35,12 @@ final class DeLuyen
     /** Giây cho phép nộp muộn sau hạn (mạng chậm). */
     public const GIA_HAN_GIAY = 60;
 
+    /**
+     * Giây cộng thêm vào hạn của lượt (đề thi thử đợt 26). Đồng hồ thật là đồng hồ từng phần thi ở app; hạn ở máy chủ chỉ để
+     * chốt lượt bỏ dở, nên phải đủ rộng cho quãng nghỉ giữa các phần thi, lúc chờ AI chấm và bước tự chấm.
+     */
+    public const DU_GIAY = 1800;
+
     public const DANH_SACH_TOI_DA = 300;
 
     /** Thứ tự chuẩn của kỹ năng. */

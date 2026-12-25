@@ -69,6 +69,7 @@ const ROUTE_THAM_SO = [
     'GET api/v1/lo-trinh/{id}' => ['test', 'LoTrinhApiTest.php', 'module nháp, đã ẩn, đã xoá, module không còn mục nào hiện được: không có trong bản đồ và 404 ở route có {id}'],
     'GET api/v1/de-luyen/{id}' => ['test', 'DeLuyenApiTest.php', 'đề nháp, đã ẩn, đã xoá, đề không còn phần nào dùng được: không có trong danh sách và 404 ở cả hai route có {id}'],
     'POST api/v1/de-luyen/{id}/bat-dau' => ['test', 'DeLuyenApiTest.php', 'đề nháp, đã ẩn, đã xoá, đề không còn phần nào dùng được: không có trong danh sách và 404 ở cả hai route có {id}'],
+    'POST api/v1/de-luyen/{id}/nop-bai' => ['test', 'LamDeNopBaiTest.php', 'lượt của người khác, lượt của đề khác, lượt không có, đề đã ẩn: 404'],
     'GET api/v1/de-luyen/luot/{luot}' => ['test', 'LamDeTest.php', 'lượt làm đề của người khác, lượt của đề đã ẩn: 404 ở cả hai route có {luot}'],
     'POST api/v1/de-luyen/luot/{luot}/nop' => ['test', 'LamDeTest.php', 'lượt làm đề của người khác, lượt của đề đã ẩn: 404 ở cả hai route có {luot}'],
     'POST api/v1/de-luyen/luot/{luot}/phan/{phan}/tu-cham' => ['test', 'LamDeTuChamTest.php', 'lượt của người khác, phần của đề khác, nội dung đã gỡ: 404; khách xem thử: 403'],

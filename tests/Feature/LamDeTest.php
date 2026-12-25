@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\KhachXemThu;
 use App\Models\User;
+use App\Support\De\DeLuyen;
 use App\Support\PhatAm\CaiDatPhatAm;
 use Illuminate\Support\Facades\DB;
 
@@ -48,7 +49,8 @@ function thamDe(array $luot, int $phan): array
 it('bắt đầu: 201 rồi gọi lại 200 cùng lượt; hạn đúng; các phần chưa nộp', function () {
     $this->freezeTime();
     $l = batDauDe($this->de);
-    expect([$l['status'], $l['no'], $l['deadline_at'] - $l['started_at'], $l['score'], $l['skills']])->toBe(['doing', 1, 1200, null, []])
+    // Đợt 26: hạn là số phút của đề cộng DeLuyen::DU_GIAY (nghỉ giữa các phần thi, chờ chấm)
+    expect([$l['status'], $l['no'], $l['deadline_at'] - $l['started_at'], $l['score'], $l['skills']])->toBe(['doing', 1, 1200 + DeLuyen::DU_GIAY, null, []])
         ->and(array_column($l['parts'], 'done'))->toBe([false, false, false, false])
         ->and(array_column($l['parts'], 'score'))->toBe([null, null, null, null]);
     $this->postJson("/api/v1/de-luyen/{$this->de}/bat-dau")->assertOk()->assertJsonPath('data.id', $l['id']);
@@ -151,7 +153,7 @@ it('sai content_id: cùng kỹ năng nhưng bài khác thì không ghi', functio
 
 it('lượt đã chốt, quá hạn hơn 60 giây: không ghi; trong 60 giây gia hạn vẫn ghi', function () {
     $l = batDauDe($this->de);
-    $this->travel(20 * 60 + 30)->seconds();
+    $this->travel(20 * 60 + DeLuyen::DU_GIAY + 30)->seconds();
     nopNghe($this->nghe, [$this->n1 => 'einen Kaffee', $this->n2 => 'Morgen'], thamDe($l, $this->phan['listen']))->assertJsonPath('data.exam.recorded', true);
     $this->travel(31)->seconds();
     nopDoc($this->doc, [$this->d1 => 'die Milch', $this->d2 => 'mit Karte', $this->d3 => 'sechs'], thamDe($l, $this->phan['read']))

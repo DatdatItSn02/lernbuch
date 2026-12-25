@@ -261,9 +261,9 @@ final class BaiNghe
      *
      * @return array{correct: int, total: int, results: list<array{question_id: int, correct: bool, answer: string, evidence: string|null, type?: string, items?: list<string>}>}
      */
-    public static function chamNgheHieu(stdClass $b, mixed $traLoi): array
+    public static function chamNgheHieu(stdClass $b, mixed $traLoi, bool $choThieu = false): array
     {
-        return BaiDoc::chamCauHoi(self::cauDeCham($b), $traLoi);
+        return BaiDoc::chamCauHoi(self::cauDeCham($b), $traLoi, $choThieu);
     }
 
     /** Câu nghe hiểu của bài thư viện, đủ cột để chấm; bài riêng thì rỗng. */

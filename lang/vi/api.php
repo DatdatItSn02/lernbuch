@@ -62,6 +62,7 @@ return [
     'de_luyen_gioi_han' => 'Gói của bạn làm được :limit đề luyện và bạn đã dùng hết. Bạn vẫn làm lại được đề đã mở.',
     'khong_tu_cham' => 'Phần này không tự chấm được.',
     'tu_cham_so_y' => 'Cần đánh dấu đủ :n ý của đề.',
+    'de_phan_khong_thuoc' => 'Phần này không thuộc đề đang làm.',
     'can_goi' => 'Nội dung này thuộc gói Premium.',
     'viet_het_luot' => 'Hôm nay bạn đã dùng hết :limit lượt chấm bài viết.',
     'noi_khong_nghe' => 'Chưa nghe rõ câu nào. Hãy nói to, rõ hơn, ít nhất một câu, rồi thử lại.',

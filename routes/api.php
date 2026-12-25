@@ -134,6 +134,7 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     Route::get('de-luyen', [DeLuyenController::class, 'index']);
     Route::get('de-luyen/{id}', [DeLuyenController::class, 'show'])->whereNumber('id')->middleware('goi:exam');
     Route::post('de-luyen/{id}/bat-dau', [DeLuyenController::class, 'batDau'])->whereNumber('id')->middleware(['throttle:10,1,de-luyen', 'goi:exam']);
+    Route::post('de-luyen/{id}/nop-bai', [DeLuyenController::class, 'nopBai'])->whereNumber('id')->middleware(['throttle:20,1,de-luyen-nop', 'goi:exam']);
     Route::get('de-luyen/luot/{luot}', [DeLuyenController::class, 'luot'])->whereNumber('luot');
     Route::post('de-luyen/luot/{luot}/nop', [DeLuyenController::class, 'nop'])->whereNumber('luot')->middleware('throttle:10,1,de-luyen');
     Route::post('de-luyen/luot/{luot}/phan/{phan}/tu-cham', [DeLuyenController::class, 'tuCham'])->whereNumber(['luot', 'phan'])->middleware('throttle:30,1,de-luyen-tu-cham');
