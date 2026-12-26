@@ -190,6 +190,23 @@ Object.assign(API, Object.fromEntries([
     theGia(6, { own: true, suspended: true, front: 'die Brezel', article: 'die', word: 'Brezel', forms: 'die Brezeln', level: null, meanings: { vi: 'bánh xoắn' }, topic: null, nav: null }),
 ].map((x) => [`/api/v1/the/${x.id}`, { data: x }])));
 
+// Lời giải thích AI (26/12): bấm "Giải thích từ này" thì máy chủ trả bản này rồi lưu. Biến thể 'da-giai-thich': thẻ 1, 2, 3, 5 đã có sẵn
+const TIENG_ANH = new URLSearchParams(location.search).get('tieng') === 'en';
+export const LOI_GIAI: Record<string, unknown> = TIENG_ANH
+    ? {
+          id: 71, reviewed: false, meaning: "A suggestion or proposal that you put forward so that other people can think about it and decide.",
+          usage: "Very common with the verb 'machen': 'einen Vorschlag machen' means to make a suggestion. In offices and meetings you also hear 'einen Vorschlag annehmen' (to accept) and 'einen Vorschlag ablehnen' (to turn down).",
+          examples: [{ de: 'Ich habe einen Vorschlag für heute Abend.', vi: 'I have a suggestion for tonight.' }, { de: 'Ich finde deinen Vorschlag gut.', vi: 'I like your suggestion.' }, { de: 'Der Chef hat unseren Vorschlag leider abgelehnt.', vi: 'Unfortunately the boss turned down our proposal.' }],
+          common_mistakes: ["Saying 'einen Vorschlag geben'. German uses 'machen', not 'geben'.", "Mixing it up with 'der Rat' (advice): a 'Vorschlag' is an idea, a 'Rat' tells someone what is best for them."],
+      }
+    : {
+          id: 71, reviewed: false, meaning: 'Ý kiến hay đề xuất bạn đưa ra để người khác cân nhắc rồi quyết định.',
+          usage: 'Hay đi với động từ "machen": "einen Vorschlag machen" là đưa ra đề xuất. Ở chỗ làm còn gặp "einen Vorschlag annehmen" (chấp nhận) và "einen Vorschlag ablehnen" (từ chối).',
+          examples: [{ de: 'Ich habe einen Vorschlag für heute Abend.', vi: 'Mình có một gợi ý cho tối nay.' }, { de: 'Ich finde deinen Vorschlag gut.', vi: 'Mình thấy đề xuất của bạn hay.' }, { de: 'Der Chef hat unseren Vorschlag leider abgelehnt.', vi: 'Tiếc là sếp đã từ chối đề xuất của chúng tôi.' }],
+          common_mistakes: ['Nói "einen Vorschlag geben" theo tiếng Việt "đưa ra đề xuất". Tiếng Đức dùng "machen", không dùng "geben".', 'Nhầm với "der Rat" (lời khuyên): "Vorschlag" là một ý để bàn, "Rat" là điều nên làm.'],
+      };
+API['/api/v1/ai/giai-thich-tu'] = () => ({ data: LOI_GIAI, meta: { cached: false, limit: 50, used: 4, remaining: 46, reset_at: 1764262800 } });
+
 // Lộ trình (đợt 27)
 const TEN_CHUONG = ['Hallo!', 'Zahlen, Zeit und Kalender', 'Meine Familie', 'Essen und Trinken', 'Mein Tag', 'Freizeit und Hobbys', 'Meine Wohnung', 'In der Stadt', 'Einkaufen und Kleidung', 'Wetter und Jahreszeiten', 'Reisen und Verkehr', 'Beim Arzt'];
 const chuongGia = (i: number, level: number, khoa = false) => ({
@@ -242,6 +259,9 @@ Object.values(import.meta.glob('./that/*.json', { eager: true, import: 'default'
 
 type Obj = Record<string, unknown>;
 const thay = (duong: string, doi: Obj) => ({ [duong]: { data: { ...(API[duong] as { data: Obj }).data, ...doi } } });
+
+/** Tài khoản dùng được AI, mặc định đã dùng 3 trong 50 lượt. */
+const toiAi = (doi: Obj) => thay('/api/v1/toi', { ai: { state: 'ready', consent_version: '2026-11', limit: 50, used: 3, reset_at: 1764262800, ...doi } });
 
 /** Biến thể dữ liệu của một màn: cảnh trong chup.mjs đặt bt: 'tên'. */
 // Trang Chủ đề (đợt 27g): A1 có bìa (đang học chương 3), A2 chưa có bìa, B1 trở lên cần gói, hai nhóm theo chủ đề, Giao tiếp
@@ -452,6 +472,19 @@ export const BIEN_THE: Record<string, () => Record<string, Muc>> = {
         const p = API['/api/v1/khoa-hoc/K05/S02'] as { data: { blocks: Obj[] } };
         return { '/api/v1/khoa-hoc/K05/S02': { ...p, data: { ...p.data, blocks: p.data.blocks.map((k) => (k.kind === 'exercises' ? { ...k, set: { slug: 'x', title: 'K05B · Übungen', items: 4 } } : k)) } } };
     },
+    // Thẻ đã có lời giải thích AI lưu sẵn; bản đã duyệt; sắp hết lượt; hết lượt; đang viết (không trả lời); lỗi
+    'da-giai-thich': () => ({ ...toiAi({}), ...Object.fromEntries([1, 2, 3, 5].map((i) => Object.entries(thay(`/api/v1/the/${i}`, { ai_explain: LOI_GIAI }))[0])) }),
+    'da-duyet': () => thay('/api/v1/the/1', { ai_explain: { ...LOI_GIAI, reviewed: true } }),
+    'sap-het': () => toiAi({ limit: 5, used: 2 }),
+    'het-luot-ai': () => toiAi({ limit: 5, used: 5 }),
+    'moi-giai-thich': () => toiAi({}),
+    'phien-giai-thich': () => ({
+        ...toiAi({}),
+        '/api/v1/hoc/phien': (u: URL, than: unknown) => {
+            const p = phienGia(u, than);
+            return { data: { ...p.data, cards: [{ ...tuGia(1, 'der Vorschlag', 'đề xuất, gợi ý', { forms: 'die Vorschläge', ai_explained: true }), example: { sentence: 'Ich finde deinen Vorschlag gut.', translations: { vi: 'Mình thấy đề xuất của bạn hay.' } }, topic: null, due_at: null }, ...p.data.cards] } };
+        },
+    }),
     // Bộ thẻ chưa có bộ nào; sổ tay trống
     'trong': () => ({ '/api/v1/bo-cua-toi': { data: [], meta: { limit: 50, can_create: true, own_cards: 0 } }, '/api/v1/tra-tu/lich-su': { data: [] }, '/api/v1/so-tay': { data: [], meta: { page: 1, per_page: 20, total: 0, pages: 1, counts: { all: 0, starred: 0, noted: 0, suspended: 0, mistakes: 0 } } } }),
     // Cài đặt: AI dùng được, gói Premium thật; khách xem thử; lưu lên máy chủ hỏng

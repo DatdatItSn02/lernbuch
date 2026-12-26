@@ -57,7 +57,7 @@ def php_log(chang='20.0', tong='11.5', hong=()):
 
 
 def web_log(goi=True):
-    return log('web', [(g1.BUOC_TUONG_PHAN, True), (g2.BUOC_GOI, goi)], 'Gói chính 310 KB, Hỏi AI 42 KB (tải riêng: 4/4 màn)', run=201)
+    return log('web', [(g1.BUOC_TUONG_PHAN, True), (g2.BUOC_GOI, goi)], 'Gói chính 310 KB, Hỏi AI 42 KB (tải riêng: 3/3 màn)', run=201)
 
 
 def deploy_log(nha='540M', db='44.0M', sao_luu=True):

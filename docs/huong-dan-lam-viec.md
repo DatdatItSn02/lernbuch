@@ -98,7 +98,7 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Danh sách thử, đồng ý | `DanhSachThu::co()`, `dat()`; `DongYAi::ghi()`, `dangDongY()` | Phiên bản lời đồng ý `2026-11` |
 | Hàm test AI | `tests/Pest.php` | `batAi($doi)`, `nguoiHocAi($doi, $thu, $dongY)`, `aiGia()`, `theMau($front)`, `giaiThich($the)`, `dongAi($user, $soDong, $doi)` |
 | Quản trị AI | `app/Filament/Pages/TrangCaiDatAi.php`, `app/Support/QuanTri/AiNguoiHoc.php` | Quyền `ai.manage`; test mẫu `tests/Feature/AiCaiDatTest.php` |
-| AI ở app học | `lib/ai.ts`, `components/ai/CongAi.tsx` (`CongAi`, `chuLoi`), `screens/ai/TabHoiAi.tsx` | `coTabAi(toi.ai)`; `MA_DOI_TRANG_THAI` thì gọi `taiLaiToi()`; test mẫu `TabHoiAi.test.tsx` |
+| AI ở app học | `lib/ai.ts`, `components/ai/CongAi.tsx` (`CongAi`, `chuLoi`), `components/ai/GiaiThichAi.tsx` | `coTabAi(toi.ai)`; `MA_DOI_TRANG_THAI` thì gọi `taiLaiToi()`; test mẫu `GiaiThichAi.test.tsx` |
 | Test trình duyệt AI | `tests/e2e/ai.spec.ts`, `NguoiHocThuSeeder::TAI_KHOAN_AI` | Seeder bật `ai.enabled` và xoá trạng thái AI của các tài khoản thử mỗi lần chạy |
 
 **AI có thêm từ tuần 2 của G2**
@@ -683,7 +683,7 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - `ANALYZE TABLE`, `TRUNCATE` và mọi lệnh đổi cấu trúc tự commit: dùng trong test thì `RefreshDatabase` không lùi được, phải tự xoá dữ liệu trong `finally`.
 - Bộ dò Impeccable báo `monotonous-spacing` khi mọi ô bảng cùng một đệm dọc: tiêu đề cột không đệm trên, có chiều cao, chữ nằm đáy; ô dữ liệu đệm dọc 0, đặt chiều cao (mẫu ở `tu-hay-tra.blade.php`). Thử trên bản DOM đã lưu trước khi sửa mã.
 - Không chạy `prettier` trên file của repo: không có cấu hình, bản mặc định đổi nháy và thụt lề cả file. Chỉ `eslint` và `tsc`; trình bày chép theo file bên cạnh.
-- Nhập tĩnh một hàm từ file màn AI (`import { GiaiThich } from '../../screens/ai/TabHoiAi'`) kéo cả màn vào gói chính: dùng `lazy(() => import(...).then((m) => ({ default: m.Ten })))`.
+- Nhập tĩnh một hàm từ file màn AI (`import { … } from '../../screens/ai/HoiAi'`) kéo cả màn vào gói chính: dùng `lazy(() => import(...).then((m) => ({ default: m.Ten })))`.
 - Pest: tên test trong `KIEM_TEST` của công cụ tự kiểm phải khớp từng chữ, kể cả dấu ngoặc và dấu chấm phẩy.
 
 - Tách câu (G5 tuần 4): bản PHP `TachCau` và bản Python `tools/nghe/tach_cau.py` phải cùng qua `tools/nghe/tach_cau_mau.json`; sửa một bên thì sửa bên kia. Dạng "mốc chữ" mỗi dòng (dạng `xuat` in ra) không bị tách lại, nên `doc(xuat(x))` giữ nguyên câu.
@@ -707,7 +707,7 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - Trang dài thêm (một nút mới) làm phần tử nằm dưới thanh trên sticky lúc axe chạy, axe báo `target-size` giả: cuộn `window.scrollTo(0, 0)` trước axe.
 - Repo không có cấu hình Prettier: `npx prettier --write` không tuỳ chọn đổi cả file (nháy kép, độ rộng 80). Chỉ chạy cho file mới, kèm `--print-width 160 --single-quote --tab-width 4`; file đang có thì sửa tay theo cách trình bày sẵn có.
 
-- Màn tải bằng `lazy` (tab Hỏi AI, trang Hỏi AI): trong Vitest phải `await waitFor`/`findBy…` trước khi tìm nội dung.
+- Màn tải bằng `lazy` (trang Hỏi AI): trong Vitest phải `await waitFor`/`findBy…` trước khi tìm nội dung.
 - Thêm trường vào `Toi` thì sửa cả `toiMau()` trong `resources/js/test/fakeApi.ts`.
 - Test trình duyệt chạy song song hai cỡ màn hình trên cùng database: test nào ghi dữ liệu thì mỗi cỡ dùng một tài khoản riêng (`emailHoc(duAn, so)` trong `phien.ts`).
 - Service worker bị chặn trong test trình duyệt, trừ `pwa.spec.ts`.
@@ -825,3 +825,12 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - iPhone chỉ cho phát tiếng trong cú bấm: đừng thêm `await` trước `play()` hay `speak()`; mã file tính bằng `sha1` đồng bộ cũng vì vậy.
 - Đọc sai một từ: `python3 tools/giong/doc_chu.py "<chữ>"` để xem chữ gửi cho máy đọc, sửa `tools/giong/cach-doc.json`, chạy lại `tao`, `chep`.
 - `.htaccess`: file giọng không có thì Apache trả 404 ngay, không gọi Laravel; file có thì trình duyệt giữ 30 ngày. Tạo lại một file cùng chữ thì người đã nghe có thể còn nghe bản cũ tới 30 ngày.
+
+**Lời giải thích AI lưu chung (26/12, `docs/viec-giai-thich-chung.md`)**
+
+- "Giải thích từ này" là chức năng AI duy nhất lưu câu trả lời cho mọi người: bảng `card_ai_explanations`, một dòng cho một thẻ và một tiếng giao diện. Đọc bằng `GiaiThichTu::lay()` (một thẻ) hay `coSan()` (nhiều thẻ, một truy vấn); đừng gọi `HoiAi` loại `word` ở chỗ khác.
+- Đã có bản thì API trả ngay, không qua cổng AI: màn nào hiện `ai_explain` thì hiện cho cả người chưa bật AI. Chỗ mời bấm "Giải thích từ này" mới cần `coTabAi(toi.ai)`.
+- Người khác cũng đọc bản đó nên prompt dùng cấp của thẻ (`GiaiThichTu::trinhDo`), không dùng `TrinhDoAi::cua($user)`.
+- Test: lời giải thích nằm lại trong database, nên hai lần gọi liền nhau cho một thẻ thì lần hai không tới AI. Muốn đếm lượt AI thì xoá dòng giữa hai lần hoặc dùng `traAi()`. E2E: mỗi ca và mỗi cỡ màn hình một từ riêng.
+- Ô câu ví dụ có nút nghe, bấm chữ để tra: `components/theTu/OViDu.tsx`. Phiếu báo lỗi dùng ở nhiều chỗ: `components/theTu/PhieuBaoLoi.tsx`.
+- Phiếu đóng lại mà nút mở nó đã biến mất (chữ thay chỗ nút): tiêu điểm phải về khối chứa nó, đặt trong `useLayoutEffect` (`useOLai` ở `GiaiThichAi.tsx`).

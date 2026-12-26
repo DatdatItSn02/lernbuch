@@ -1,5 +1,6 @@
 // Kiểu dữ liệu và đường dẫn của API nội dung (/api/v1): loại thẻ, cây chủ đề, trang chủ đề, thẻ từ, sổ tay, tra từ.
 import { so, t, type Khoa } from '../i18n';
+import type { GiaiThichTu } from './ai';
 
 export type MaoTu = 'der' | 'die' | 'das';
 export type NgonNguNghia = 'vi' | 'en' | 'zh';
@@ -121,6 +122,8 @@ export type TheChiTiet = TheTomTat & {
     bookmark: SoTay;
     /** Thẻ đang tạm ngưng (G3 tuần 5). */
     suspended?: boolean;
+    /** Lời giải thích AI đã lưu cho mọi người, theo tiếng giao diện; chưa có ai bấm thì không có khoá (26/12/2026). */
+    ai_explain?: GiaiThichTu;
     /** Chỉ có khi giao diện có bản dịch máy: mt = ghi chú hay mẹo đang hiện bản chưa duyệt; vi = trường còn tiếng Việt. */
     mt?: boolean;
     vi?: ('note' | 'tip')[];

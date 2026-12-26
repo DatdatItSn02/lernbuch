@@ -276,6 +276,30 @@ const CANH = [
     { ten: 'm8-dang', co: 'may-tinh', ai: true, d: '/khoa-hoc/K03', caTrang: true },
     ...['chua-hoc', 'chuoi-0', 'het-the', 'khong-anh'].map((bt) => ({ ten: `i-${bt}`, co: 'dien-thoai', ai: true, bt, d: '/hom-nay' })),
     ...['het-the', 'khong-anh'].map((bt) => ({ ten: `j-${bt}`, co: 'may-tinh', ai: true, bt, d: '/hom-nay' })),
+    // ga = lời giải thích AI trong tab Nghĩa và ví dụ (26/12): a mời bấm, b đang viết, c vừa viết xong, d đã có sẵn, e có sẵn (cả trang)
+    ...[['hep'], ['dien-thoai'], ['may-tinh-bang'], ['may-tinh'], ['dien-thoai', true], ['may-tinh', true]].flatMap(([co, toi], i) => {
+        const bam = async (p) => { await p.getByRole('button', { name: /^(Giải thích từ này|Explain this word)/ }).click(); };
+        const treo = async (p) => { await p.evaluate(() => { const goc = window.fetch; window.fetch = (u, x) => (String(u).includes('/ai/giai-thich-tu') ? new Promise(() => {}) : goc(u, x)); }); await bam(p); await p.waitForTimeout(700); };
+        const c = (ten, them = {}) => ({ ten: `ga${i}${ten}-${co}${toi ? '-toi' : ''}`, co, toi, ai: true, bt: 'moi-giai-thich', d: '/tu/2', ...them });
+        return [
+            c('a-moi', { caTrang: true }), c('b-dang', { buoc: treo }), c('c-xong', { buoc: async (p) => { await bam(p); await p.waitForTimeout(900); } }),
+            c('d-san', { bt: 'da-giai-thich' }), c('e-san-ca', { bt: 'da-giai-thich', caTrang: true }),
+            c('f-cuon', { bt: 'da-giai-thich', buoc: async (p) => { await p.evaluate(() => window.scrollTo(0, 1e6)); await p.waitForTimeout(300); } }),
+        ];
+    }),
+    // gb = các trạng thái khác của lời giải thích: sắp hết lượt, hết lượt (bấm thì báo), cổng AI trong phiếu, báo lỗi, bản đã duyệt, ít nội dung, phiên học
+    ...[['dien-thoai'], ['may-tinh'], ['hep', true]].flatMap(([co, toi], i) => {
+        const bam = async (p) => { await p.getByRole('button', { name: /^Giải thích từ này/ }).click(); await p.waitForTimeout(700); };
+        const cuon = async (p) => { await p.getByRole('button', { name: /^Giải thích từ này/ }).scrollIntoViewIfNeeded(); await p.mouse.wheel(0, 400); await p.waitForTimeout(400); };
+        const c = (ten, them = {}) => ({ ten: `gb${i}${ten}-${co}${toi ? '-toi' : ''}`, co, toi, ai: true, d: '/tu/1', ...them });
+        return [
+            c('a-sap-het', { bt: 'sap-het', buoc: cuon }), c('b-het', { bt: 'het-luot-ai', buoc: async (p) => { await p.evaluate(() => { const goc = window.fetch; window.fetch = (u, x) => (String(u).includes('/ai/giai-thich-tu') ? Promise.resolve(new Response(JSON.stringify({ code: 'ai_het_luot', message: 'Bạn đã dùng hết lượt AI hôm nay.', reset_at: 1764262800, limit: 5 }), { status: 429 })) : goc(u, x)); }); await bam(p); await p.mouse.wheel(0, 400); } }),
+            c('c-cong', { bt: 'khach-ai', buoc: bam }), c('d-bao-loi', { bt: 'da-giai-thich', buoc: async (p) => { await p.getByRole('button', { name: 'Báo lỗi' }).click(); await p.waitForTimeout(500); } }),
+            c('e-duyet', { bt: 'da-duyet', caTrang: true }), c('f-it', { bt: 'da-giai-thich', d: '/tu/5', caTrang: true }), c('g-tu-viet', { d: '/tu/6', caTrang: true }),
+            c('h-phien', { bt: 'phien-giai-thich', d: '/hoc?che-do=flashcard', buoc: async (p) => { await p.getByRole('button', { name: /Lật thẻ/ }).click(); await p.waitForTimeout(500); await bam(p); }, caTrang: true }),
+            c('i-phien-chua', { bt: 'phien-giai-thich', d: '/hoc?che-do=flashcard', buoc: async (p) => { await p.getByRole('button', { name: /Lật thẻ/ }).click(); await p.waitForTimeout(500); }, caTrang: true }),
+        ];
+    }),
     { ten: 'k-lua-sang', co: 'dien-thoai', ai: true, d: '/hom-nay', buoc: async (p) => { await p.getByRole('button', { name: /^Chuỗi/ }).click(); await p.waitForTimeout(500); } },
     { ten: 'k-lua-chua', co: 'dien-thoai', ai: true, bt: 'chua-hoc', d: '/chu-de', buoc: async (p) => { await p.getByRole('button', { name: /^Chuỗi/ }).click(); await p.waitForTimeout(500); } },
     { ten: 'k-lua-0', co: 'dien-thoai', ai: true, bt: 'chuoi-0', toi: true, d: '/hom-nay', buoc: async (p) => { await p.getByRole('button', { name: /^Chuỗi/ }).click(); await p.waitForTimeout(500); } },
@@ -322,6 +346,8 @@ for (const c of CHON) {
     const cat = await p.evaluate(() => [...document.querySelectorAll('[data-phong-thi] button, [data-phong-thi] [role=timer]')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.right > window.innerWidth + 0.5 || r.left < -0.5); }).map((e) => (e.textContent ?? '').trim().slice(0, 30)));
     if (cat.length > 0) console.log(`BỊ CẮT ${c.ten}: ${cat.join(' | ')}`);
     await p.screenshot({ path: `${RA}/${c.ten}.png`, fullPage: !!c.caTrang });
+    // Đóng từng cảnh: để mở thì vài chục cảnh ăn hết bộ nhớ của máy
+    await p.context().close();
 }
 await b.close();
 // Ghép các ảnh cao 840px thành một tấm để xem một lần

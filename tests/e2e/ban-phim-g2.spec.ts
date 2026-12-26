@@ -18,12 +18,12 @@ async function tabToi(page: Page, dich: Locator, toiDa = 40) {
     await expect(dich, `không tới được bằng Tab sau ${toiDa} lần`).toBeFocused();
 }
 
-/** Mở thẻ das Brötchen từ trang chủ đề, bằng Tab và Enter. */
-async function moThe(page: Page) {
+/** Mở một thẻ từ trang chủ đề, bằng Tab và Enter. */
+async function moThe(page: Page, tu = 'das Brötchen') {
     await page.goto('/app/chu-de/banh-mi-tu-vung');
-    await tabToi(page, page.getByRole('link', { name: 'das Brötchen', exact: true }), 80);
+    await tabToi(page, page.getByRole('link', { name: tu, exact: true }), 80);
     await page.keyboard.press('Enter');
-    await expect(page.locator('h1')).toHaveText('das Brötchen');
+    await expect(page.locator('h1')).toHaveText(tu);
 }
 
 test('chỉ bàn phím: Dịch, đổi tab, Giải thích từ trên thẻ, chấm phát âm', async ({ page }, info) => {
@@ -48,18 +48,15 @@ test('chỉ bàn phím: Dịch, đổi tab, Giải thích từ trên thẻ, ch�
     await expect(page.getByRole('tab', { name: 'Sửa ngữ pháp' })).toBeFocused();
     await expect(page.getByRole('tab', { name: 'Sửa ngữ pháp' })).toHaveAttribute('aria-selected', 'true');
 
-    // Thẻ từ: tab Hỏi AI bằng mũi tên, Giải thích từ bằng Enter
-    await moThe(page);
-    const tabDangChon = page.getByRole('tab', { selected: true });
-    await tabToi(page, tabDangChon, 60);
-    for (let i = 0; i < 6; i++) {
-        if ((await page.getByRole('tab', { name: 'Hỏi AI' }).getAttribute('aria-selected')) === 'true') break;
-        await page.keyboard.press('ArrowRight');
-    }
-    await expect(page.getByRole('tab', { name: 'Hỏi AI' })).toBeFocused();
-    await tabToi(page, page.getByRole('button', { name: 'Giải thích từ này' }));
+    // Thẻ từ: Tab tới dòng Giải thích từ này, Enter; tiêu điểm ở lại khối vừa có chữ, Tab đi tiếp vào câu ví dụ mới. Lời giải thích lưu
+    // chung cho mọi người, nên mỗi cỡ màn hình một từ, và không trùng từ của ai.spec.ts
+    const tu = may === 'may-tinh' ? 'backen' : 'süß';
+    await moThe(page, tu);
+    await tabToi(page, page.getByRole('button', { name: /^Giải thích từ này/ }), 60);
     await page.keyboard.press('Enter');
-    await expect(page.getByText('Nghĩa của das Brötchen (AI giả).')).toBeVisible();
+    await expect(page.getByText(`Nghĩa của ${tu} (AI giả).`)).toBeVisible();
+    await expect(page.getByRole('group', { name: 'Giải thích từ này' })).toBeFocused();
+    await tabToi(page, page.getByRole('group', { name: 'Giải thích từ này' }).getByRole('button', { name: 'Nghe câu ví dụ' }), 5);
 
     // Chấm phát âm: Enter ở nút micro là ghi luôn, Enter ở nút Dừng
     await moThe(page);

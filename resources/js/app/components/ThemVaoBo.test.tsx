@@ -77,12 +77,12 @@ describe('Thêm vào bộ', () => {
 });
 
 describe('Trang của thẻ tự viết', () => {
-    it('có nhãn; phiếu ba chấm có Sửa thẻ, không có Thêm vào bộ và Báo lỗi; không có tab Hỏi AI', async () => {
+    it('có nhãn; phiếu ba chấm có Sửa thẻ, không có Thêm vào bộ và Báo lỗi; không mời AI giải thích', async () => {
         giaApi({ ...toi({ ai: { state: 'ready' } as never }), ...the(2, { own: true, topic: null, nav: null }) });
         renderAppCoTaiKhoan('/tu/2');
         const dau = (await screen.findByRole('heading', { level: 1 })).closest('header') as HTMLElement;
         expect(within(dau).getByText('Thẻ tự viết')).toBeTruthy();
-        expect(screen.queryByRole('tab', { name: /Hỏi AI/ })).toBeNull();
+        expect(screen.queryByRole('button', { name: /^Giải thích từ này/ })).toBeNull();
         fireEvent.click(within(dau).getByRole('button', { name: 'Thêm lựa chọn' }));
         const phieu = screen.getByRole('dialog', { name: 'das Brot' });
         expect(within(phieu).getByRole('button', { name: 'Sửa thẻ' })).toBeTruthy();

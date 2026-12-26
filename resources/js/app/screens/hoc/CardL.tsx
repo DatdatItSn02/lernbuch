@@ -91,7 +91,7 @@ export function CardL(props: CardProps) {
                                             </div>
                                         )}
                                     </div>
-                                    <NutGiaiThichTu cardId={card.id} />
+                                    <NutGiaiThichTu the={card} />
                                 </div>
                             </div>
                         </div>

@@ -37,7 +37,7 @@ def t(*ds):
 KIEM_TEP = {
     1: ('nền AI: trần tháng, model theo chức năng, lời đồng ý bản mới (việc lẻ 0)', 'mọi test của việc lẻ 0 đạt',
         t(F + 'AiGiaiThichTuApiTest.php', F + 'AiModelGiaTest.php', F + 'AiThongKeTest.php', F + 'AiTranTest.php', F + 'AiTroChuyenTest.php',
-          F + 'AiTuoiDongYTest.php', A + 'components/ai/CongAi.test.tsx', A + 'screens/ai/TabHoiAi.test.tsx')),
+          F + 'AiTuoiDongYTest.php', A + 'components/ai/CongAi.test.tsx', A + 'components/ai/GiaiThichAi.test.tsx')),
     2: ('bộ thẻ tự tạo, thẻ tự viết (tuần 1)', 'mọi test và spec của tuần 1 đạt',
         t(F + 'BoTheApiTest.php', F + 'BoThePhienTest.php', F + 'TheRiengTest.php', A + 'components/ThemVaoBo.test.tsx', A + 'lib/boThe.test.ts',
           A + 'screens/BoThe.test.tsx', A + 'screens/BoTheChiTiet.test.tsx', E + 'g5-tuan1.spec.ts')),

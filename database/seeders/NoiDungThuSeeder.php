@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Support\Ai\GiaiThichTu;
 use App\Support\CongKhai\CongKhai;
 use App\Support\DichMay\KhoBanDich;
 use App\Support\Doc\BaiDoc;
@@ -89,6 +90,7 @@ class NoiDungThuSeeder extends Seeder
         self::baiDocMau();
         self::baiDocBonLoai();
         self::giaiThichMau();
+        self::giaiThichAiMau();
         self::deVietMau();
         self::deNoiMau();
         self::cauHoiNgheMau();
@@ -275,6 +277,30 @@ class NoiDungThuSeeder extends Seeder
                 DB::table('card_translations')->where('card_id', $id)->where('lang', 'vi')->whereNull('note')->update(['note' => $chu]);
             }
         }
+    }
+
+    /** Từ đã có lời giải thích AI lưu sẵn (26/12/2026, dùng ở tests/e2e/ai.spec.ts và trang quản trị Lời giải thích AI). */
+    public const TU_CO_GIAI_THICH_AI = 'dreißig';
+
+    /** Một lời giải thích AI đã lưu, chưa duyệt, bản tiếng Việt. Chạy lại không nhân đôi. */
+    public static function giaiThichAiMau(): void
+    {
+        $id = DB::table('cards')->whereNull('owner_user_id')->where('front', self::TU_CO_GIAI_THICH_AI)->value('id');
+
+        if ($id === null || DB::table('card_ai_explanations')->where('card_id', $id)->exists()) {
+            return;
+        }
+
+        DB::table('card_ai_explanations')->insert([
+            'card_id' => $id, 'lang' => 'vi', 'src_hash' => GiaiThichTu::khoaNguon(self::TU_CO_GIAI_THICH_AI, 'số ba mươi'), 'model' => 'gemini-3.1-flash-lite',
+            'content' => json_encode([
+                'meaning' => 'Số ba mươi.',
+                'usage' => 'Đứng trước danh từ thì không đổi đuôi: dreißig Euro, dreißig Minuten.',
+                'examples' => [['de' => 'Der Bus kommt in dreißig Minuten.', 'vi' => 'Ba mươi phút nữa xe buýt đến.'], ['de' => 'Das kostet dreißig Euro.', 'vi' => 'Cái này giá ba mươi euro.']],
+                'common_mistakes' => ['Viết đuôi -zig như các số chục khác: "dreizig" là sai, chỉ số này có đuôi -ßig.'],
+            ], JSON_UNESCAPED_UNICODE),
+            'created_at' => time(), 'updated_at' => time(),
+        ]);
     }
 
     /** Bài đọc có đủ bốn loại câu hỏi (việc từ, nghe, đọc B6, e2e tu-nghe-doc.spec.ts). */

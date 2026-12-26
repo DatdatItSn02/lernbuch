@@ -2526,3 +2526,27 @@ CREATE TABLE user_speaking_progress (
   PRIMARY KEY (user_id, kind, item_id),
   KEY ix_usp_item (item_id, kind)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Tiến độ đọc theo và bộ đề nói';
+
+CREATE TABLE card_ai_explanations (
+  id           BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  card_id      BIGINT UNSIGNED NOT NULL,
+  lang         VARCHAR(8) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT 'tiếng của lời giải thích: tiếng giao diện của người đã hỏi (vi, en)',
+  content      JSON NOT NULL COMMENT '{meaning, usage, examples: [{de, vi}], common_mistakes: [chuỗi]}: khuôn word của KhuonAi',
+  src_hash     CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT 'sha256 của từ và nghĩa đã gửi AI: thẻ đổi từ hay nghĩa thì bản chưa duyệt hết hiệu lực',
+  cache_hash   CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL COMMENT 'mục ai_cache của câu trả lời này, xoá cùng khi xoá dòng',
+  prompt_id    INT UNSIGNED NULL,
+  model        VARCHAR(60) CHARACTER SET ascii COLLATE ascii_bin NULL COMMENT 'model đã viết',
+  reviewed_at  INT UNSIGNED NULL COMMENT 'NULL = chưa duyệt (app ghi rõ AI viết, có thể sai)',
+  reviewed_by  BIGINT UNSIGNED NULL,
+  created_at   INT UNSIGNED NULL,
+  created_by   BIGINT UNSIGNED NULL,
+  updated_at   INT UNSIGNED NULL,
+  updated_by   BIGINT UNSIGNED NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_cae_card (card_id, lang),
+  KEY ix_cae_review (reviewed_at),
+  KEY ix_cae_prompt (prompt_id),
+  KEY ix_cae_reviewed_by (reviewed_by),
+  KEY ix_cae_created_by (created_by),
+  KEY ix_cae_updated_by (updated_by)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Lời giải thích từ do AI viết, lưu một lần cho mọi người; chưa duyệt thì hiện kèm lời nhắc AI có thể sai';

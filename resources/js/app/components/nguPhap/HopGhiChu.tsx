@@ -3,15 +3,16 @@ import type { ReactNode } from 'react';
 import type { LoaiGhiChu } from '../../lib/mauNguPhap';
 import { t, type Khoa } from '../../i18n';
 
-const HOP: Record<LoaiGhiChu | 'tom-tat' | 'nhac-lai', { nhan: Khoa; Icon: typeof Bookmark; nen: string; chu: string }> = {
+const HOP: Record<LoaiGhiChu | 'tom-tat' | 'nhac-lai' | 'loi-hay-gap', { nhan: Khoa; Icon: typeof Bookmark; nen: string; chu: string }> = {
     meo: { nhan: 'nguPhap.meo', Icon: Lightbulb, nen: 'bg-gp-meo-nen', chu: 'text-gp-meo' },
     'chu-y': { nhan: 'nguPhap.chuY', Icon: TriangleAlert, nen: 'bg-gp-chu-y-nen', chu: 'text-gp-chu-y' },
     nho: { nhan: 'nguPhap.nho', Icon: Bookmark, nen: 'bg-gp-nho-nen', chu: 'text-gp-nho' },
+    'loi-hay-gap': { nhan: 'ai.loiHayGap', Icon: TriangleAlert, nen: 'bg-gp-chu-y-nen', chu: 'text-gp-chu-y' },
     'nhac-lai': { nhan: 'nguPhap.nhacLai', Icon: Bookmark, nen: 'bg-gp-nho-nen', chu: 'text-gp-nho' },
     'tom-tat': { nhan: 'nguPhap.tomTat', Icon: ListChecks, nen: 'bg-gp-nho-nen', chu: 'text-gp-nho' },
 };
 
-/** Ô ghi chú (đợt 27): Mẹo xanh lá, Chú ý cam, Nhớ xanh dương, luôn có hình và nhãn chữ; không có loại thì ô nền chìm. */
+/** Ô ghi chú (đợt 27): Mẹo xanh lá, Chú ý (và Lỗi hay gặp) cam, Nhớ xanh dương, luôn có hình và nhãn chữ; không có loại thì ô nền chìm. */
 export function HopGhiChu({ loai, lang, children }: { loai: keyof typeof HOP | null; lang?: string; children: ReactNode }) {
     if (!loai) {
         return (

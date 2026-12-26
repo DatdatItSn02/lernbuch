@@ -102,6 +102,9 @@ it('lượt trúng cache không bị trần chặn', function () {
 
     batAi(['rpm_cap' => 1]);
     giaiThich(theMau('das Brötchen'))->assertOk()->assertJsonPath('meta.cached', true);
+    // Bỏ bản đã lưu cho mọi người: câu trả lời lấy từ bộ nhớ đệm cũng không bị trần chặn
+    DB::table('card_ai_explanations')->delete();
+    giaiThich(theMau('das Brötchen'))->assertOk()->assertJsonPath('meta.cached', true);
     giaiThich(theMau('das Mehl'))->assertStatus(503);
 });
 

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Support\Ai\GiaiThichTu;
 use App\Support\DichMay\KhoBanDich;
 use App\Support\Goi\Goi;
 use App\Support\Goi\KhoaNoiDung;
@@ -203,8 +204,12 @@ class NoiDungController extends Controller
             }
         }
 
+        $tomTat = NoiDung::tomTat([$t], $user)[0];
+        // Lời giải thích AI đã lưu cho mọi người (26/12/2026); thẻ tự viết không có
+        $giaiThich = $t->owner_user_id === null ? GiaiThichTu::lay((int) $t->id, (string) $t->front, (array) $tomTat['meanings']) : null;
+
         return response()->json(['data' => [
-            ...NoiDung::tomTat([$t], $user)[0],
+            ...$tomTat,
             'collection_name' => NoiDung::boThe((string) $t->collection)['name'],
             'note' => $chu['note'],
             'tip' => $chu['tip'],
@@ -217,6 +222,7 @@ class NoiDungController extends Controller
             'bookmark' => ['starred' => (bool) ($soTay->is_starred ?? false), 'note' => $soTay->note ?? null],
             'suspended' => DB::table('card_progress')->where('user_id', $user->id)->where('card_id', $t->id)->whereNotNull('suspended_at')->exists(),
             ...$co,
+            ...($giaiThich !== null ? ['ai_explain' => $giaiThich] : []),
             // G5 tuần 1: thẻ tự viết của người học
             ...($t->owner_user_id !== null ? ['own' => true] : []),
         ]]);

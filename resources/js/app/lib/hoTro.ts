@@ -1,7 +1,7 @@
 // Hỗ trợ người học: báo lỗi nội dung, yêu cầu Liên hệ (có trả lời qua email), câu hỏi thường gặp.
 import { api } from './api';
 
-export type LoaiMuc = 'card' | 'card_example' | 'exercise' | 'grammar_lesson' | 'verb';
+export type LoaiMuc = 'card' | 'card_example' | 'card_ai' | 'exercise' | 'grammar_lesson' | 'verb';
 export type LyDoBaoLoi = 'wrong_meaning' | 'typo' | 'audio' | 'grammar' | 'other';
 export const LY_DO_BAO_LOI: readonly LyDoBaoLoi[] = ['wrong_meaning', 'typo', 'audio', 'grammar', 'other'];
 

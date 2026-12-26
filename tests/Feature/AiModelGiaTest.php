@@ -115,6 +115,8 @@ it('đổi model của word: bộ nhớ của word bắt đầu lại, bộ nh�
     expect(aiGia()->daNhan)->toHaveCount(2);
 
     batAi(['models' => ['word' => 'gemini-2.5-flash']]);
+    // Bản đã lưu cho mọi người (26/12) không viết lại khi đổi model: bỏ nó đi để xem riêng bộ nhớ đệm
+    DB::table('card_ai_explanations')->delete();
     giaiThich(theMau('das Brot'))->assertOk()->assertJsonPath('meta.cached', false);
     $this->postJson($traTu['url'], $traTu['than'])->assertOk()->assertJsonPath('meta.cached', true);
     expect(aiGia()->daNhan)->toHaveCount(3);

@@ -1,9 +1,9 @@
 import { ChevronLeft, ChevronRight, Ellipsis, Mic, PauseCircle, Snail, Volume2 } from 'lucide-react';
-import { lazy, Suspense, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Article, coDang, DongDang, tenSacThai, TuDuc } from '../components/Article';
 import { NutPhatAm, useCoMayCham } from '../components/ai/ChamPhatAm';
-import { CauBamDuoc } from '../components/CauBamDuoc';
+import { KhoiGiaiThichAi } from '../components/ai/GiaiThichAi';
 import { GiaiThich } from '../components/GiaiThich';
 import { HinhSao } from '../components/HinhSao';
 import { KhungXuong, Xuong } from '../components/KhungXuong';
@@ -11,15 +11,16 @@ import { docMoRong, KhoiMoRong, NguonPhienAm } from '../components/MoRongThe';
 import { HopGhiChu } from '../components/nguPhap/HopGhiChu';
 import { NutVe } from '../components/NutVe';
 import { Phieu } from '../components/Phieu';
-import { DangTai, LoiTai } from '../components/TaiNoiDung';
+import { LoiTai } from '../components/TaiNoiDung';
 import { GhiGon } from '../components/theTu/GhiGon';
 import { MeoGiong } from '../components/theTu/MeoGiong';
+import { OViDu } from '../components/theTu/OViDu';
 import { TuLon } from '../components/theTu/TuLon';
 import { PhieuCuaThe } from '../components/theTu/PhieuCuaThe';
 import { useTamNgung } from '../components/theTu/tamNgung';
-import { coTabAi } from '../lib/ai';
+import type { GiaiThichTu } from '../lib/ai';
 import { api } from '../lib/api';
-import { useCoGiongDuc, useCoMau } from '../lib/coMau';
+import { useCoMau } from '../lib/coMau';
 import { useTuDau } from '../lib/duongVe';
 import { coMicro } from '../lib/ghiAm';
 import { suaHoacCho } from '../lib/ghiSau';
@@ -36,16 +37,13 @@ import { KhongThay } from './KhongThay';
 import { t, type Khoa } from '../i18n';
 import { tGhep } from '../i18n/ghep';
 
-type TabId = 'nghia' | 'ngu-phap' | 'ghi-chu' | 'ai';
+type TabId = 'nghia' | 'ngu-phap' | 'ghi-chu';
 type Tab = { id: TabId; readonly label: string };
 const TABS: readonly Tab[] = [
     { id: 'nghia', get label() { return t('theTu.tabNghia'); } },
     { id: 'ngu-phap', get label() { return t('khung.nguPhap'); } },
     { id: 'ghi-chu', get label() { return t('theTu.tabGhiChu'); } },
 ];
-/** Tab Hỏi AI: chỉ có khi AI mở cho tài khoản này (xem lib/ai.ts). Phần AI tải riêng, lúc mở tab. */
-const TAB_AI: Tab = { id: 'ai', get label() { return t('ai.tab'); } };
-const TabHoiAi = lazy(() => import('./ai/TabHoiAi'));
 
 // short: mã ngắn trên nút (giữ nguyên ở mọi ngôn ngữ giao diện)
 const GENDER_NAME = { der: 'theTu.giongDuc', die: 'theTu.giongCai', das: 'theTu.giongTrung' } as const satisfies Record<MaoTu, Khoa>;
@@ -152,6 +150,7 @@ function The({ word, taiLai, sua }: { word: TheChiTiet; taiLai: () => void; sua:
     // Sao và ghi chú đổi riêng từng phần: lưu ghi chú không ghi đè sao vừa bấm, và ngược lại
     const doiSoTay = (moi: Partial<SoTay>) =>
         sua((cu) => ({ data: { ...cu.data, bookmark: { ...cu.data.bookmark, ...moi }, starred: moi.starred ?? cu.data.starred } }));
+    const doiGiaiThich = (d: GiaiThichTu) => sua((cu) => ({ data: { ...cu.data, ai_explain: d } }));
 
     const tenChuDe = word.topic ? tachTen(word.topic.name, '—')[0] : '';
     return (
@@ -171,7 +170,7 @@ function The({ word, taiLai, sua }: { word: TheChiTiet; taiLai: () => void; sua:
 
             <article ref={khung} className={`mt-0.5 touch-pan-y ${THE}`}>
                 <DauThe word={word} doiSoTay={doiSoTay} taiLai={taiLai} />
-                <NoiDungThe word={word} doiSoTay={doiSoTay} />
+                <NoiDungThe word={word} doiSoTay={doiSoTay} doiGiaiThich={doiGiaiThich} />
             </article>
         </div>
     );
@@ -260,7 +259,8 @@ function DauThe({ word, doiSoTay, taiLai }: { word: TheChiTiet; doiSoTay: (s: Pa
     const laSoNhieu = word.pos === 'noun' && !!word.forms && word.forms !== '–' && !word.stems;
 
     return (
-        <header data-dau-the className="grid grid-cols-[minmax(0,1fr)_auto] content-start gap-x-3.5 p-4 pb-3.5 min-[56rem]:p-6">
+        // Máy tính: cột phải dài ra khi có lời giải thích, nên từ và các nút nghe đứng yên trong lúc cuộn đọc
+        <header data-dau-the className="grid grid-cols-[minmax(0,1fr)_auto] content-start gap-x-3.5 p-4 pb-3.5 min-[56rem]:sticky min-[56rem]:top-16 min-[56rem]:self-start min-[56rem]:p-6">
             <AnhDau word={word} />
             <div className="@container col-start-1 row-start-1 min-w-0 min-[56rem]:col-span-2 min-[56rem]:row-start-auto">
                 <TuLon the={word} co="the" />
@@ -366,15 +366,11 @@ function DauThe({ word, doiSoTay, taiLai }: { word: TheChiTiet; doiSoTay: (s: Pa
 }
 
 /** Các tab của thẻ. Đổi tab bằng phím mũi tên, Home, End; tab Ngữ pháp chỉ có khi thẻ có gì để nói về ngữ pháp. */
-function NoiDungThe({ word, doiSoTay }: { word: TheChiTiet; doiSoTay: (s: Partial<SoTay>) => void }) {
+function NoiDungThe({ word, doiSoTay, doiGiaiThich }: { word: TheChiTiet; doiSoTay: (s: Partial<SoTay>) => void; doiGiaiThich: (d: GiaiThichTu) => void }) {
     const baseId = useId();
-    const { toi } = useTaiKhoan();
     const [tab, setTab] = useState<TabId>('nghia');
     const tabsRef = useRef<HTMLDivElement>(null);
-    // Đang mở tab Hỏi AI thì giữ tab dù trạng thái vừa đổi (vd khai ngày sinh xong mà chưa đủ tuổi: vẫn thấy câu giải thích)
-    // Thẻ tự viết (G5 tuần 1) chưa dùng AI
-    const coAi = (coTabAi(toi?.ai) || tab === 'ai') && word.own !== true;
-    const tabs = [...TABS, TAB_AI].filter((x) => (x.id !== 'ngu-phap' || coNguPhap(word)) && (x.id !== 'ai' || coAi));
+    const tabs = TABS.filter((x) => x.id !== 'ngu-phap' || coNguPhap(word));
 
     const mo = (x: TabId) => {
         if (x !== tab) rung('chon');
@@ -432,14 +428,9 @@ function NoiDungThe({ word, doiSoTay }: { word: TheChiTiet; doiSoTay: (s: Partia
                 tabIndex={0}
                 className="lb-doi p-4 pb-5 min-[56rem]:px-6 min-[56rem]:py-5.5"
             >
-                {tab === 'nghia' && <MeaningTab word={word} />}
+                {tab === 'nghia' && <MeaningTab word={word} onGiaiThich={doiGiaiThich} />}
                 {tab === 'ngu-phap' && <GrammarTab word={word} />}
                 {tab === 'ghi-chu' && <NoteTab word={word} onLuu={doiSoTay} />}
-                {tab === 'ai' && (
-                    <Suspense fallback={<DangTai />}>
-                        <TabHoiAi cardId={word.id} />
-                    </Suspense>
-                )}
             </div>
         </div>
     );
@@ -448,7 +439,8 @@ function NoiDungThe({ word, doiSoTay }: { word: TheChiTiet; doiSoTay: (s: Partia
 /** Tên nhỏ của một phần trong tab Nghĩa. */
 const TenPhan = ({ children }: { children: ReactNode }) => <h2 className="mt-4 mb-1.5 text-label font-bold text-ink-2">{children}</h2>;
 
-function MeaningTab({ word }: { word: TheChiTiet }) {
+/** Nghĩa, mẹo, cụm từ, câu ví dụ, ghi chú, rồi lời giải thích AI (lưu chung cho mọi người, 26/12/2026: trước đó ở tab Hỏi AI riêng). */
+function MeaningTab({ word, onGiaiThich }: { word: TheChiTiet; onGiaiThich: (d: GiaiThichTu) => void }) {
     // Đợt 27: tiếng của nghĩa chỉ chọn ở Cài đặt (ba ô VI, EN, 中 ở đây đã bỏ)
     const { langs } = useStore().settings;
     const none = !langs.vi && !langs.en && !langs.zh;
@@ -497,7 +489,7 @@ function MeaningTab({ word }: { word: TheChiTiet }) {
                     <TenPhan>{t('theTu.viDu')}</TenPhan>
                     <ul className="space-y-1.5">
                         {cauHien(word.examples, langs).map((ex) => (
-                            <ViDu key={ex.sentence} ex={ex} />
+                            <OViDu key={ex.sentence} cau={ex.sentence} ma={ex.id} dich={thuTuTieng().flatMap((l) => (langs[l] && ex.translations[l] ? [{ tieng: l, chu: ex.translations[l] }] : []))} />
                         ))}
                     </ul>
                 </>
@@ -517,58 +509,12 @@ function MeaningTab({ word }: { word: TheChiTiet }) {
                 </HopGhiChu>
             )}
             {word.mt && <p className="mt-3 text-label text-ink-2">{t('chung.dichMay')}</p>}
-            <NguonPhienAm m={moRong} className="mt-4" />
+            <KhoiGiaiThichAi the={word} onCo={onGiaiThich} />
+            <NguonPhienAm m={moRong} className={word.ai_explain && !word.ai_explain.reviewed ? 'mt-1' : 'mt-4'} />
         </>
     );
 }
 const TIENG = ['vi', 'en', 'zh'] as const;
-
-/** Một câu ví dụ: câu (bấm một chữ để tra), nghĩa, nút nghe ở cuối ô; máy chấm phát âm dùng được thì có thêm nút đọc theo. */
-function ViDu({ ex }: { ex: TheChiTiet['examples'][number] }) {
-    const { langs } = useStore().settings;
-    const { dang, phat, loi } = useNghe();
-    const mayCham = useCoMayCham();
-    const coGiong = useCoGiongDuc();
-    const coDocTheo = mayCham && coGiong && ex.id !== undefined;
-    const [moDoc, setMoDoc] = useState(false);
-    return (
-        <li className="rounded-md bg-sunken py-1 pr-1 pl-3.5" data-vi-du>
-            <div className="flex items-center gap-0.5">
-                <div className="min-w-0 flex-1 py-1.5">
-                    <CauBamDuoc
-                        cau={ex.sentence}
-                        className="font-semibold"
-                        sauCau={thuTuTieng().map((l) =>
-                            langs[l] && ex.translations[l] ? (
-                                <p key={l} lang={l} className={`text-label leading-snug text-ink-2 ${l === 'zh' ? 'font-zh' : ''}`}>
-                                    {ex.translations[l]}
-                                </p>
-                            ) : null,
-                        )}
-                    />
-                </div>
-                {coDocTheo && (
-                    <button type="button" onClick={() => setMoDoc((x) => !x)} aria-expanded={moDoc} aria-label={t('phatAm.nutViDu')} title={t('phatAm.nutViDu')} className={`${O44} ${moDoc ? 'bg-tim text-on-tim' : 'text-ink-2 hover:bg-sheet hover:text-ink'}`}>
-                        <Mic size={20} aria-hidden="true" />
-                    </button>
-                )}
-                <button type="button" onClick={() => void phat(ex.sentence)} aria-busy={dang !== null} aria-label={t('nghe.viDu')} className={`${O44} text-ink-2 hover:bg-sheet hover:text-ink`}>
-                    <Volume2 size={20} aria-hidden="true" className={dang !== null ? 'animate-pulse text-ink' : ''} />
-                </button>
-            </div>
-            {loi && (
-                <p role="status" className="pb-2 text-label text-danger-ink">
-                    {loi}
-                </p>
-            )}
-            {coDocTheo && moDoc && (
-                <div className="lb-doi pr-2 pb-2.5 *:mt-0">
-                    <NutPhatAm exampleId={ex.id} chu={ex.sentence} nhan={t('phatAm.nutViDu')} batDauNgay />
-                </div>
-            )}
-        </li>
-    );
-}
 
 /** Bảng chia 6 ngôi (ich … sie/Sie). */
 function BangChia({ tieuDe, dang }: { tieuDe: string; dang: string[] }) {
