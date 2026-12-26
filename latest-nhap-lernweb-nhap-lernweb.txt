@@ -1,16 +1,13 @@
 workflow: nhap-lernweb  job: nhap-lernweb  status: success
-commit: a17e32573a19ec3d9856745495159d9bd51906a0  ref: main  run: 51896077238
+commit: a17e32573a19ec3d9856745495159d9bd51906a0  ref: main  run: 51896194461
 
 
 ----- cuối log -----
-== app:nhap-lernweb tu-vi (ghi, nháp: khong), bản 20261226040422-a17e325
+== app:nhap-lernweb tu-vi (chay-thu, nháp: khong), bản 20261226040422-a17e325
 Gói tu-vi: /home/lernbuch/lernbuch/releases/20261226040422-a17e325/database/data/lernweb-vi (trong mã nguồn; không đọc /home/lernbuch/lernbuch/shared/lernweb/lo-trinh)
-Đọc được: dong 1.399 · cau 1.394 · meo 574 · the_khop 1.399
-Nguồn: lernbuch-tu-vi (vừa tạo, quyền dùng allowed)
-Đã ghi vào database:
-  Nghĩa tiếng Việt: mới 1.399, sửa 0, giữ nguyên 0
-  Câu ví dụ có bản dịch tiếng Việt: mới 1.339, sửa 55, giữ nguyên 0
-  Mẹo giống từ: mới 574, sửa 0, giữ nguyên 0
+Đọc được: dong 1.399 · cau 1.394 · meo 574 · the_khop 1.399 · nghia_vi sẽ tạo 0 · nghia_vi sẽ sửa 0 · vi_du_vi sẽ tạo 0 · vi_du_vi sẽ sửa 0 · meo_giong sẽ tạo 0 · meo_giong sẽ sửa 0
+Nguồn: lernbuch-tu-vi (đã có, quyền dùng allowed)
+Chạy thử xong, chưa ghi gì. Thêm --ghi để ghi vào database.
 == app:soat-cap
 == A1
   Thẻ từ: tong 1.217 · nghia_vi 785 · nghia_en 1.217 · co_vi_du 1.217 · vi_du_vi 784 · vi_du_en 1.217 · danh_tu 619 · co_meo 309 · co_anh 260 · danh_tu_chua_anh 359
