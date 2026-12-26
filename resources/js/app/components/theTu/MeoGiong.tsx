@@ -16,6 +16,8 @@ const Mao = ({ giong }: { giong: MaoTu }) => (
     </span>
 );
 
+const TIEN_TO_GE = 'Ge-';
+
 /** Câu riêng của vài đuôi; đuôi khác dùng "Đuôi …: die" hay "thường là die" khi đuôi có ngoại lệ. */
 const DUOI_RIENG: Record<string, { khoa: Khoa; chu: string }> = {
     '-e': { khoa: 'meoGiong.duoiE', chu: '-e' },
@@ -41,7 +43,7 @@ function cauMeo(meo: Meo, giong: MaoTu): ReactNode {
             return tGhep(rieng?.khoa ?? (meo.often ? 'meoGiong.duoiThuong' : 'meoGiong.duoi'), { duoi: <Duc>{rieng?.chu ?? meo.ending}</Duc>, giong: mao });
         }
         case 'group':
-            return tGhep(`meoGiong.nhom.${meo.group}`, { giong: mao, ge: <Duc>Ge-</Duc> });
+            return tGhep(`meoGiong.nhom.${meo.group}`, { giong: mao, ge: <Duc>{TIEN_TO_GE}</Duc> });
         case 'exception':
             return tGhep('meoGiong.ngoaiLe', { duoi: <Duc>{meo.ending}</Duc>, thuong: <Mao giong={meo.usual} />, giong: mao });
         case 'person':
