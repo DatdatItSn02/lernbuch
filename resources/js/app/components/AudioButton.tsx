@@ -6,7 +6,7 @@ import { t } from '../i18n';
 
 type Props = {
     text: string;
-    /** Địa chỉ file máy chủ cho sẵn (thẻ từ); không có thì nghe() tự tính từ chữ. */
+    /** File Piper của thẻ, chỉ dùng khi web chưa bật bộ giọng Lernbuch; bật rồi thì nghe() tự tính địa chỉ từ chữ. */
     url?: string | null;
     slow?: boolean;
     label?: string;

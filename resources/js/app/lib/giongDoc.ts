@@ -1,7 +1,7 @@
 // Giọng đọc của Lernbuch (docs/viec-giong-lernbuch.md): file MP3 tạo sẵn bằng Supertonic 3, để mọi máy nghe cùng một giọng.
 // Tên file tính được từ chữ cần đọc: /audio/<giọng>/<2 ký tự đầu>/<sha1("giọng|normal|chữ")>.mp3, như App\Support\AmThanh và
 // tools/giong. Vì vậy màn nào đọc chữ tiếng Đức cũng dùng được mà không cần máy chủ gửi kèm địa chỉ.
-// Bộ gom chữ để tạo file (tools/giong/gom.ts) dùng chính các hàm ở đây: đổi hàm nào thì phải chạy lại workflow giong-doc.
+// Bộ gom chữ để tạo file (gomGiong.ts, tools/giong/gom.mjs) dùng chính các hàm ở đây: đổi hàm nào thì phải chạy lại workflow giong-doc.
 import { NGUOI_NAM, NGUOI_NU } from '../data/tenNguoi';
 
 /** Mã giọng: st3 là Supertonic 3, phần sau là tên giọng dựng sẵn (F là nữ, M là nam). */

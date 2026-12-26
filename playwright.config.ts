@@ -10,6 +10,9 @@ const portKhach = port + 1;
 // Yêu cầu mạng của service worker cũng đi qua context.route và setOffline (tests/e2e/pwa.spec.ts giả mất mạng thật)
 process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS ??= '1';
 
+/** Các file test chạy ở vai khách (dự án "khach"), không chạy bằng tài khoản thử. */
+const VAI_KHACH = /(?:khach|giong-lernbuch)\.spec\.ts/;
+
 const MICRO_GIA = {
     permissions: ['microphone'],
     launchOptions: { args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] },
@@ -43,15 +46,15 @@ export default defineConfig({
         { name: 'dang-nhap', testMatch: /dang-nhap\.setup\.ts/ },
         {
             name: 'may-tinh',
-            testIgnore: /khach\.spec\.ts/,
+            testIgnore: VAI_KHACH,
             use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 }, storageState: PHIEN_NGUOI_HOC, ...MICRO_GIA },
             dependencies: ['dang-nhap'],
         },
-        { name: 'dien-thoai', testIgnore: /khach\.spec\.ts/, use: { ...devices['Pixel 7'], storageState: PHIEN_NGUOI_HOC, ...MICRO_GIA }, dependencies: ['dang-nhap'] },
+        { name: 'dien-thoai', testIgnore: VAI_KHACH, use: { ...devices['Pixel 7'], storageState: PHIEN_NGUOI_HOC, ...MICRO_GIA }, dependencies: ['dang-nhap'] },
         // Vai khách xem thử: không đăng nhập, cỡ điện thoại, máy chủ xem thử. Sau dang-nhap để database đã có tài khoản thử
         {
             name: 'khach',
-            testMatch: /khach\.spec\.ts/,
+            testMatch: VAI_KHACH,
             use: { ...devices['Pixel 7'], baseURL: `http://127.0.0.1:${portKhach}`, storageState: { cookies: [], origins: [] } },
             dependencies: ['dang-nhap'],
         },

@@ -130,7 +130,8 @@ export function taiTruocGiong(url: string | null): void {
 const giongMangKhiMatMang = () => matMang() && germanVoice()?.localService === false;
 
 /**
- * Đọc một chữ: file của giọng Lernbuch trước (url máy chủ cho, không có thì địa chỉ tính từ chữ), rồi giọng của máy.
+ * Đọc một chữ: file của giọng Lernbuch trước (địa chỉ tính từ chữ), rồi giọng của máy. Web chưa bật bộ giọng thì giọng của máy trước,
+ * `url` (file Piper của thẻ) là dự phòng.
  * 'interrupted' (bấm nghe lại, bấm nút khác) không rơi xuống giọng của máy. Cả hai đều không được thì trả kết quả của giọng máy,
  * để nút nghe hiện đúng lời nhắc (vd 'no-voice': cách thêm giọng Deutsch).
  */
@@ -143,7 +144,8 @@ export async function nghe(chu: string, { url = null, cham = false }: { url?: st
         if (r === 'ok' || r === 'interrupted' || !url) return r ?? 'error';
         return (await phatGiong(url, tocDo)) ?? r ?? speak(chu, cham);
     }
-    const tep = url ?? diaChiGiong(chu);
+    // Không dùng url: dữ liệu thẻ đã lưu trên máy người học có thể còn trỏ tới file của giọng cũ
+    const tep = diaChiGiong(chu);
     const f = tep ? await phatGiong(tep, tocDo) : null;
     return f ?? speak(chu, cham);
 }

@@ -8,7 +8,6 @@ import { batDauNghe, CHO_FILE_MS, datTocDoFile, dungPhat, nghe, phanDaPhat, taiT
 import { datThuMucGiong, diaChiGiong } from './giongDoc';
 
 // Giọng đọc tạo sẵn (docs/viec-giong-lernbuch.md): file của giọng Lernbuch trước, giọng tiếng Đức của máy là dự phòng.
-const URL_FILE = '/audio/st3-f4/2a/2aa53b81696a0f3cca04aca687df1cfa4409c930.mp3';
 const nhip = () => new Promise((r) => setTimeout(r, 0));
 
 afterEach(() => vi.useRealTimers());
@@ -26,11 +25,11 @@ describe('nghe: file của giọng Lernbuch trước', () => {
         expect(synth.spoken).toHaveLength(0);
     });
 
-    it('máy chủ cho sẵn địa chỉ thì dùng địa chỉ đó; nghe chậm ở 0,75, giữ cao độ', async () => {
+    it('thẻ còn địa chỉ file của giọng cũ thì bỏ qua, vẫn đọc giọng Lernbuch; nghe chậm ở 0,75, giữ cao độ', async () => {
         const am = fakeAudio();
         datThuMucGiong('/audio');
-        const kq = nghe('das Brötchen', { url: URL_FILE, cham: true });
-        expect(am.cacLan).toEqual([{ url: URL_FILE, tocDo: TOC_DO_CHAM }]);
+        const kq = nghe('das Brötchen', { url: '/audio/de_DE-kerstin-low/2a/2aa53b81696a0f3cca04aca687df1cfa4409c930.mp3', cham: true });
+        expect(am.cacLan).toEqual([{ url: diaChiGiong('das Brötchen'), tocDo: TOC_DO_CHAM }]);
         expect(am.the?.playbackRate).toBe(TOC_DO_CHAM);
         expect(am.the?.preservesPitch).toBe(true);
         am.xong();
