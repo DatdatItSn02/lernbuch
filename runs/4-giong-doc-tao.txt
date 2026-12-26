@@ -1,0 +1,22 @@
+workflow: giong-doc  job: tao  status: success
+commit: 5a3a900a6e122ee0a3169176484d30fbab6a2bfe  ref: work/giong-doc  run: 51929182372
+
+✔ 39902 file, 26.5 giờ tiếng, 599 MB; đọc lại 933; máy nghe còn chép lệch 84 (0.2%)
+
+----- cuối log -----
+Lượt chạy: 51929182372
+✔ 39902 file, 26.5 giờ tiếng, 599 MB; đọc lại 933; máy nghe còn chép lệch 84 (0.2%)
+   st3-f4: 37384
+   st3-m4: 1057
+   st3-f1: 605
+   st3-m1: 291
+   st3-f3: 210
+   st3-m3: 138
+   st3-f5: 129
+   st3-f2: 51
+   st3-m5: 28
+   st3-m2: 9
+   lệch từ 0.5 tới 9: 0
+   lệch từ 0.25 tới 0.5: 0
+   lệch từ 0.1 tới 0.25: 24
+   lệch từ 0.02 tới 0.1: 60
