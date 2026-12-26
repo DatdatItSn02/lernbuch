@@ -35,6 +35,8 @@ export type TheHoc = TheTomTat & {
     suspended?: true;
     /** Chỉ có ở Quiz, Ghép cặp, Hỗn hợp. */
     options?: DapAnNhieu[];
+    /** Thẻ đã có lời giải thích AI lưu sẵn: ai cũng mở xem được, không tốn lượt (26/12/2026). */
+    ai_explained?: true;
 };
 
 export type PhienHoc = {

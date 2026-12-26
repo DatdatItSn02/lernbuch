@@ -1,6 +1,6 @@
 // Giao diện L, đợt 27f: nút ba chấm của thẻ từ. Việc ít dùng (thêm vào bộ, tạm ngưng, báo lỗi, sửa thẻ tự viết) nằm trong một phiếu,
 // chọn việc nào thì phiếu đổi sang nội dung của việc đó.
-import { CircleCheck, FolderPlus, Flag, PauseCircle, PencilLine, PlayCircle } from 'lucide-react';
+import { FolderPlus, Flag, PauseCircle, PencilLine, PlayCircle } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type RefObject } from 'react';
 import { t } from '../../i18n';
 import type { LoaiMuc } from '../../lib/hoTro';
@@ -12,6 +12,7 @@ import { SuaTheRieng } from '../FormTheRieng';
 import { FormBaoLoi } from '../NutBaoLoi';
 import { Phieu, useDongPhieu } from '../Phieu';
 import { CacBo } from '../ThemVaoBo';
+import { DaGuiBaoLoi } from './PhieuBaoLoi';
 import type { useTamNgung } from './tamNgung';
 
 type Viec = 'chon' | 'bo' | 'loi' | 'sua';
@@ -83,43 +84,30 @@ function NoiDung({ viec, setViec, the, tamNgung, onSua }: Omit<Props, 'onDong' |
     );
 }
 
-/** Báo lỗi: chọn lỗi ở từ hay ở câu ví dụ nào (trước đợt 27 mỗi câu có một nút Báo lỗi riêng), rồi lý do. */
+/** Báo lỗi: chọn lỗi ở từ, ở câu ví dụ nào hay ở lời giải thích AI (trước đợt 27 mỗi câu có một nút Báo lỗi riêng), rồi lý do. */
 function BaoLoi({ the, dong }: { the: TheChiTiet; dong: () => void }) {
     const id = useId();
-    const cau = the.examples.filter((x): x is typeof x & { id: number } => x.id !== undefined);
-    const [cauLoi, setCauLoi] = useState<number | null>(null);
+    const cho: { loai: LoaiMuc; ma: number; chu: string; duc?: true }[] = [
+        { loai: 'card', ma: the.id, chu: t('theTu.loiCaThe') },
+        ...the.examples.flatMap((x) => (x.id !== undefined ? [{ loai: 'card_example' as const, ma: x.id, chu: x.sentence, duc: true as const }] : [])),
+        ...(the.ai_explain ? [{ loai: 'card_ai' as const, ma: the.ai_explain.id, chu: t('theTu.loiGiaiThichAi') }] : []),
+    ];
+    const [chon, setChon] = useState(0);
     const [daGui, setDaGui] = useState(false);
-    const nut = useRef<HTMLButtonElement>(null);
-    useEffect(() => {
-        if (daGui) nut.current?.focus();
-    }, [daGui]);
-    if (daGui) {
-        return (
-            <div className="py-2">
-                <p role="status" className="flex items-center gap-2 font-semibold">
-                    <CircleCheck size={20} aria-hidden="true" className="shrink-0 text-success-ink" />
-                    {t('hoTro.daGui')}
-                </p>
-                <button ref={nut} type="button" onClick={dong} className="mt-4 inline-flex min-h-11 items-center rounded-md border border-line-strong px-4 font-semibold hover:bg-sunken">
-                    {t('chung.dong')}
-                </button>
-            </div>
-        );
-    }
-    const muc: { loai: LoaiMuc; ma: number } = cauLoi === null ? { loai: 'card', ma: the.id } : { loai: 'card_example', ma: cauLoi };
+    if (daGui) return <DaGuiBaoLoi />;
     return (
         <>
-            {cau.length > 0 && (
+            {cho.length > 1 && (
                 <fieldset className="mb-4">
                     <legend className="text-label font-semibold">{t('theTu.loiODau')}</legend>
                     <div className="mt-2 space-y-1.5">
-                        {[{ id: null, chu: t('theTu.loiCaThe') }, ...cau.map((x) => ({ id: x.id, chu: x.sentence }))].map((x) => (
+                        {cho.map((x, i) => (
                             <label
-                                key={x.id ?? 0}
+                                key={`${x.loai}-${x.ma}`}
                                 className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md border border-line px-3 py-1.5 has-checked:border-ink has-checked:bg-tim-tint has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus"
                             >
-                                <input type="radio" name={`${id}-dau`} checked={cauLoi === x.id} onChange={() => setCauLoi(x.id)} className="size-5 shrink-0 accent-tim" />
-                                <span lang={x.id === null ? undefined : 'de'} className="min-w-0 break-words">
+                                <input type="radio" name={`${id}-dau`} checked={chon === i} onChange={() => setChon(i)} className="size-5 shrink-0 accent-tim" />
+                                <span lang={x.duc ? 'de' : undefined} className="min-w-0 break-words">
                                     {x.chu}
                                 </span>
                             </label>
@@ -127,7 +115,7 @@ function BaoLoi({ the, dong }: { the: TheChiTiet; dong: () => void }) {
                     </div>
                 </fieldset>
             )}
-            <FormBaoLoi tuDau={cau.length === 0} loai={muc.loai} ma={muc.ma} onXong={() => setDaGui(true)} onHuy={dong} />
+            <FormBaoLoi tuDau={cho.length === 1} loai={cho[chon].loai} ma={cho[chon].ma} onXong={() => setDaGui(true)} onHuy={dong} />
         </>
     );
 }

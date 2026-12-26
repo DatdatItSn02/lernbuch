@@ -1,11 +1,13 @@
 <?php
 
 use App\Models\User;
+use App\Support\Ai\TrinhDoAi;
 use App\Support\Hoc\LapLich;
 use Database\Seeders\NoiDungThuSeeder;
 use Illuminate\Support\Facades\DB;
 
-// Chức năng AI đầu tiên chạy trọn tám chặng: Giải thích từ trên thẻ (POST /api/v1/ai/giai-thich-tu).
+// Chức năng AI đầu tiên chạy trọn tám chặng: Giải thích từ trên thẻ (POST /api/v1/ai/giai-thich-tu). Phần lưu lại cho mọi người ở
+// GiaiThichChungTest.
 
 beforeEach(function () {
     $this->seed();
@@ -19,7 +21,7 @@ it('trả đúng khuôn và số lượt; nhật ký ghi loại, thẻ, token v�
 
     $r = $this->actingAs($user)->postJson('/api/v1/ai/giai-thich-tu', ['card_id' => $id])->assertOk();
 
-    expect(array_keys($r->json('data')))->toBe(['meaning', 'usage', 'examples', 'common_mistakes'])
+    expect(array_keys($r->json('data')))->toBe(['id', 'meaning', 'usage', 'examples', 'common_mistakes', 'reviewed'])
         ->and($r->json('data.meaning'))->toContain('das Brötchen')
         ->and($r->json('meta'))->toBe([
             'cached' => false, 'limit' => 50, 'used' => 1, 'remaining' => 49,
@@ -57,17 +59,17 @@ it('AI nhận đúng từ và nghĩa tiếng Việt của thẻ, gói trong prom
         ->and($yc->khuon)->not->toBeNull();
 });
 
-it('trình độ trong prompt: trình độ tự chọn, chưa chọn thì cấp của thẻ, không có thì A1', function () {
+it('trình độ trong prompt: cấp của thẻ, dù người bấm chọn trình độ khác, vì nhiều người cùng đọc một bản; thẻ chưa xếp cấp thì A1', function () {
     (new NoiDungThuSeeder)->tao();
-    $tuChon = nguoiHocAi();
-    $this->actingAs($tuChon)->putJson('/api/v1/toi/ho-so', ['level' => 3])->assertOk();
-    giaiThich(theMau('das Brötchen'))->assertOk();
+    $user = nguoiHocAi();
+    $this->actingAs($user)->putJson('/api/v1/toi/ho-so', ['level' => 3])->assertOk();
+    expect(TrinhDoAi::cua($user->refresh()))->toBe('B1');
 
-    $this->actingAs(nguoiHocAi());
-    giaiThich(theMau('das Mehl'))->assertOk();
-    giaiThich(theMau('süß'))->assertOk();
+    foreach (['das Brötchen', 'das Mehl', 'süß'] as $tu) {
+        giaiThich(theMau($tu))->assertOk();
+    }
 
-    expect(array_map(fn ($yc) => $yc->thamSo['level'], aiGia()->daNhan))->toBe(['B1', 'A2', 'A1']);
+    expect(array_map(fn ($yc) => $yc->thamSo['level'], aiGia()->daNhan))->toBe(['A1', 'A2', 'A1']);
 });
 
 it('thẻ không có, thẻ nháp, thẻ riêng của người khác: 404 và không gọi AI', function () {

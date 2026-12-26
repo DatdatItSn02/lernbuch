@@ -22,7 +22,7 @@ final class NoiDungDoc
     /** @return Generator<int, array<string, mixed>> */
     public static function dong(): Generator
     {
-        foreach ([self::the(), self::viDu(), self::anhNgay(), self::dongTu(), self::nguPhap(), self::khoaHoc(), self::baiNghe(), self::noi()] as $phan) {
+        foreach ([self::the(), self::viDu(), self::viDuAi(), self::anhNgay(), self::dongTu(), self::nguPhap(), self::khoaHoc(), self::baiNghe(), self::noi()] as $phan) {
             foreach ($phan as $d) {
                 yield $d;
             }
@@ -61,6 +61,21 @@ final class NoiDungDoc
 
         foreach ($q->lazyById(2000, 'card_examples.id', 'id') as $v) {
             yield self::cau((string) $v->sentence);
+        }
+    }
+
+    /** Câu ví dụ trong lời giải thích AI đã lưu cho mọi người (mọi tiếng giao diện). @return Generator<int, array<string, mixed>> */
+    private static function viDuAi(): Generator
+    {
+        $q = DB::table('card_ai_explanations')->join('cards', 'cards.id', '=', 'card_ai_explanations.card_id')
+            ->where('cards.status', 'published')->whereNull('cards.deleted_at')->select(['card_ai_explanations.id', 'card_ai_explanations.content']);
+
+        foreach ($q->lazyById(1000, 'card_ai_explanations.id', 'id') as $d) {
+            foreach (self::mang($d->content)['examples'] ?? [] as $v) {
+                if (is_array($v) && is_string($v['de'] ?? null)) {
+                    yield self::cau($v['de']);
+                }
+            }
         }
     }
 

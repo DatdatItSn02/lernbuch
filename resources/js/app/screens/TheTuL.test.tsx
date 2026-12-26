@@ -138,7 +138,7 @@ describe('Ghi âm và nghe lại: chỉ khi có bài mẫu', () => {
         it('không có giọng mẫu: không mời đọc cả từ lẫn câu', async () => {
             fakeSpeech([]);
             await mo(1, the, TOI_CHAM);
-            await screen.findByRole('tab', { name: 'Hỏi AI' });
+            await screen.findByRole('button', { name: /^Giải thích từ này/ });
             expect(screen.queryByRole('button', { name: /chấm phát âm/ })).toBeNull();
             expect(nutGhi()).toBeNull();
         });

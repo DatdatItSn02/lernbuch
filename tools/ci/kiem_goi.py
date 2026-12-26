@@ -1,7 +1,8 @@
 """Kiểm mã Hỏi AI nằm trong gói tải riêng (mục tự kiểm 20 của G2), đọc manifest của Vite sau khi build.
 
-Bốn màn AI phải là gói tải sau (isDynamicEntry) và không bị gói chính nhập thẳng ở bất kỳ tầng nào (chuỗi "imports"):
-người học không dùng AI thì không phải tải mã AI.
+Ba màn AI phải là gói tải sau (isDynamicEntry) và không bị gói chính nhập thẳng ở bất kỳ tầng nào (chuỗi "imports"):
+người học không dùng AI thì không phải tải mã AI. Lời giải thích từ (components/ai/GiaiThichAi.tsx) nằm trong gói chính từ 26/12/2026: nó
+là một phần của tab Nghĩa và ví dụ, hiện cho cả người không dùng AI.
 
 Dùng: python3 tools/ci/kiem_goi.py [--manifest public/build/manifest.json]
 Mã thoát: 0 đạt; 1 có màn sai, thiếu, hoặc manifest đọc không được.
@@ -16,7 +17,6 @@ MAN_AI = [
     'resources/js/app/screens/ai/HoiAi.tsx',
     'resources/js/app/screens/ai/CuocTroChuyen.tsx',
     'resources/js/app/screens/ai/XemBaiHocAi.tsx',
-    'resources/js/app/screens/ai/TabHoiAi.tsx',
 ]
 
 

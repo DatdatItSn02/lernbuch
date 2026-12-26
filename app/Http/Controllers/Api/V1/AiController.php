@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Support\Ai\ChuNhap;
 use App\Support\Ai\DoanNguPhap;
+use App\Support\Ai\GiaiThichTu;
 use App\Support\Ai\HoiAi;
 use App\Support\Ai\TrinhDoAi;
 use App\Support\LoiApi;
@@ -21,26 +22,24 @@ use Illuminate\Validation\ValidationException;
 use stdClass;
 
 /**
- * Các chức năng AI của app học không lưu gì ngoài nhật ký. Mỗi lượt đi qua tám chặng của HoiAi; lỗi của từng chặng
- * thành JSON ở LoiApi. Chữ người học gõ kiểm bằng ChuNhap::luat (có chữ cái, không quá giới hạn).
+ * Các chức năng AI của app học không lưu gì ngoài nhật ký, trừ Giải thích từ (GiaiThichTu) và Viết câu (writing_submissions). Mỗi lượt
+ * đi qua tám chặng của HoiAi; lỗi của từng chặng thành JSON ở LoiApi. Chữ người học gõ kiểm bằng ChuNhap::luat (có chữ cái, không quá
+ * giới hạn).
  */
 class AiController extends Controller
 {
-    /** Giải thích một từ trên thẻ: nghĩa, cách dùng, ví dụ, lỗi người Việt hay gặp. Nội dung lấy từ thẻ, không có ô nhập. */
+    /**
+     * Giải thích một từ trên thẻ: nghĩa, cách dùng, ví dụ, lỗi hay gặp. Nội dung lấy từ thẻ, không có ô nhập. AI viết một lần rồi lưu
+     * cho mọi người (GiaiThichTu): đã có bản lưu thì ai cũng xem được, không qua cổng AI, không trừ lượt.
+     */
     public function giaiThichTu(Request $request): JsonResponse
     {
         $user = $this->nguoiDung($request);
         $hopLe = $request->validate(['card_id' => ['required', 'integer', 'min:1']]);
-        // Thẻ tự viết (G5 tuần 1) chưa dùng AI: bộ nhớ đệm AI lưu theo thẻ, chưa có luật cho chữ riêng của người học
+        // Thẻ tự viết (G5 tuần 1) chưa dùng AI: bản lưu dùng chung cho mọi người, chưa có luật cho chữ riêng của người học
         $the = NoiDung::cacThe($user)->whereNull('cards.owner_user_id')->where('cards.id', (int) $hopLe['card_id'])->first() ?? abort(404);
-        $id = (int) $the->id;
-        $tu = (string) $the->front;
 
-        return response()->json(HoiAi::hoi($user, 'word', [
-            'word' => $tu,
-            'meaning' => self::nghiaTheoTieng($id),
-            'level' => TrinhDoAi::cua($user, self::cap($the)),
-        ], $tu, 'card', $id));
+        return response()->json(GiaiThichTu::hoi($user, $the));
     }
 
     /** Dịch Việt sang Đức hoặc Đức sang Việt, kèm nghĩa từng từ và ghi chú ngữ pháp. */

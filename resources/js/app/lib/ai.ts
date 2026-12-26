@@ -16,11 +16,12 @@ export type BacAi = 'free' | 'paid';
 /** Chấm phát âm: cách chấm đang dùng (azure, browser: bản dự phòng, off), lượt mỗi ngày, số giây ghi âm tối đa. */
 export type TrangThaiPhatAm = { mode: 'azure' | 'browser' | 'off'; limit: number; used: number; reset_at: number; max_seconds: number };
 
-export type GiaiThichTu = { meaning: string; usage: string; examples: { de: string; vi: string }[]; common_mistakes: string[] };
+/** Lời giải thích từ do AI viết, máy chủ lưu một lần cho mọi người (26/12/2026). reviewed: quản trị đã đọc và duyệt. */
+export type GiaiThichTu = { id: number; meaning: string; usage: string; examples: { de: string; vi: string }[]; common_mistakes: string[]; reviewed: boolean };
 
 export type MetaAi = { cached: boolean; limit: number; used: number; remaining: number; reset_at: number };
 
-/** Các trạng thái có tab Hỏi AI ở thẻ từ: còn bước để làm hoặc đã dùng được. */
+/** Tài khoản này được mời dùng AI: còn bước để làm (khai ngày sinh, đồng ý) hoặc đã dùng được. */
 export function coTabAi(ai: TrangThaiAi | undefined): boolean {
     return ai?.state === 'need_birth_date' || ai?.state === 'need_consent' || ai?.state === 'ready';
 }
@@ -39,6 +40,7 @@ export const khaiNgaySinh = (ngay: string) => api.sua<{ data: Toi }>('/toi/ngay-
 /** Gửi đồng ý hay rút đồng ý với đúng phiên bản máy chủ đưa (consent_version, gồm cả bậc); máy chủ từ chối phiên bản khác. */
 export const guiDongY = (granted: boolean, version: string) => api.sua<{ data: Toi }>('/toi/dong-y-ai', { granted, version });
 
+/** Lời giải thích của một từ: đã lưu thì máy chủ trả ngay (cached, không trừ lượt), chưa có thì AI viết rồi lưu. */
 export const giaiThichTu = (cardId: number) => api.gui<{ data: GiaiThichTu; meta: MetaAi }>('/ai/giai-thich-tu', { card_id: cardId });
 
 // ---------------------------------------------------------------- G2 tuần 2: chín chức năng chữ
@@ -132,3 +134,44 @@ export const soanBaiHoc = (topic: string, level: string, words: string[]) =>
 export const xemBaiHoc = (id: number) => api.lay<{ data: NoiDungBaiHoc; lesson: BaiHocDaLuu }>(`/ai/bai-hoc/${id}`);
 export const ghiDiemBaiHoc = (id: number, score: number) => api.sua<{ data: BaiHocDaLuu }>(`/ai/bai-hoc/${id}/ket-qua`, { score });
 export const xoaBaiHoc = (id: number) => api.xoa(`/ai/bai-hoc/${id}`);
+
+// ---------------------------------------------------------------- Chữ AI viết
+
+const DAU_NGOAC: Record<string, string> = { '"': '"“”', '„': '“”"', '“': '”"', "'": "'’", '‘': "’'", '«': '»', '`': '`' };
+/** Trong ngoặc dài hơn chừng này là một câu trích, không phải một từ cần nổi lên. */
+const NGOAC_TOI_DA = 60;
+const truocNgoac = (c: string | undefined) => c === undefined || /[\s([{/=→–—-]/.test(c);
+const sauNgoac = (c: string | undefined) => c === undefined || /[\s.,;:!?)\]}/=→–—-]/.test(c);
+
+/**
+ * Tách đoạn chữ AI viết thành phần thường và phần đậm: chữ trong ngoặc ('die Eltern', "Mein Eltern", „…“, «…») hay giữa hai dấu ** là từ
+ * đang được nói tới, app hiện đậm và bỏ dấu ngoặc. Dấu lược (it's, geht's, parents') không phải ngoặc. Ngoặc không khép thì giữ nguyên.
+ */
+export function tachNgoac(chu: string): { chu: string; dam: boolean }[] {
+    const ra: { chu: string; dam: boolean }[] = [];
+    let thuong = '';
+    const them = (dam: string) => {
+        if (thuong) ra.push({ chu: thuong, dam: false });
+        thuong = '';
+        ra.push({ chu: dam, dam: true });
+    };
+    for (let i = 0; i < chu.length; i++) {
+        const sao = chu.startsWith('**', i);
+        const dong = sao ? '*' : DAU_NGOAC[chu[i]];
+        const dau = i + (sao ? 2 : 1);
+        if (dong && truocNgoac(chu[i - 1])) {
+            let j = dau;
+            while (j < chu.length && j - dau <= NGOAC_TOI_DA && chu[j] !== '\n' && !(sao ? chu.startsWith('**', j) : dong.includes(chu[j]) && sauNgoac(chu[j + 1]))) j++;
+            const trong = chu.slice(dau, j);
+            const khep = j < chu.length && j - dau <= NGOAC_TOI_DA && chu[j] !== '\n';
+            if (khep && trong.trim() !== '' && trong === trong.trim()) {
+                them(trong);
+                i = sao ? j + 1 : j;
+                continue;
+            }
+        }
+        thuong += chu[i];
+    }
+    if (thuong) ra.push({ chu: thuong, dam: false });
+    return ra;
+}

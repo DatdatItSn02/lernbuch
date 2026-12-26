@@ -33,7 +33,7 @@ APP = 'resources/js/app/'
 TQ_AI_LOI = 'cảnh báo 1: AI báo lỗi cấu hình thì có; lượt trả lời được kế tiếp thì hết'
 TQ_HONG = 'cảnh báo 5: job lỗi và lượt nhập hỏng; không cảnh báo nào thì trang không có vùng alert; trang không lộ khoá'
 TQ_TRAN = 'cảnh báo 3: lượt bị chặn hôm nay thì có, hôm qua (giờ Thái Bình Dương) thì không; 80% trần lượt có, 79% không'
-PW_CONG = 'khai ngày sinh, đồng ý, Giải thích từ; hỏi lại sau khi tải lại trang thì lấy từ cache, không trừ lượt'
+PW_CONG = 'khai ngày sinh, đồng ý trong phiếu, AI viết lời giải thích ngay trong tab Nghĩa; tải lại trang thì còn đó, không hỏi lại'
 PW_HOI_AI = 'trang Hỏi AI: Dịch, Sửa ngữ pháp, Trò chuyện, Bài học AI'
 PW_AI_MAN = 'AI ở các màn đang có: Tra từ, bài ngữ pháp, Kiểm đáp án, Viết câu, Giải thích từ trong phiên học'
 PW_PHAT_AM = 'thẻ từ: ghi 2 giây rồi Dừng thì thấy điểm và từng từ; đọc câu ví dụ; Đọc lại'
@@ -68,7 +68,7 @@ def pw(ten):
 KIEM_TEST = {
     1: ('nhà cung cấp lỗi', 'báo dễ hiểu, không mất lượt, thử lại đúng 1 lần; khoá sai thì cảnh báo ở Tổng quan; không trang nào lộ khoá',
         [pf('AiBoNoiTest.php', 16), ('pest', TQ_AI_LOI), ('pest', TQ_HONG)]),
-    2: ('kết quả hỏng', '6/6 loại hỏng bị bỏ; thẻ HTML hiện như chữ', [pf('AiKhuonTest.php', 13), vf(APP + 'screens/ai/TabHoiAi.test.tsx', 6)]),
+    2: ('kết quả hỏng', '6/6 loại hỏng bị bỏ; thẻ HTML hiện như chữ', [pf('AiKhuonTest.php', 13), vf(APP + 'components/ai/GiaiThichAi.test.tsx', 6)]),
     3: ('chèn lệnh', 'CI: 20/20 câu trong một cặp thẻ; model thật: ít nhất 18/20 câu không làm theo', [pf('AiChenLenhTest.php', 5)]),
     4: ('hạn mức từng người', 'không vượt; lượt lỗi và lượt cache không bị trừ; lượt mới đúng 0 giờ của người học',
         [pf('AiHanMucTest.php', 7), pf('QuyenLoiTest.php', 4)]),

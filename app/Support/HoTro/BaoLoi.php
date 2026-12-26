@@ -21,7 +21,7 @@ use InvalidArgumentException;
  */
 final class BaoLoi
 {
-    public const LOAI = ['card' => 'Thẻ', 'card_example' => 'Câu ví dụ', 'exercise' => 'Câu bài tập', 'grammar_lesson' => 'Bài ngữ pháp', 'verb' => 'Động từ'];
+    public const LOAI = ['card' => 'Thẻ', 'card_example' => 'Câu ví dụ', 'exercise' => 'Câu bài tập', 'grammar_lesson' => 'Bài ngữ pháp', 'verb' => 'Động từ', 'card_ai' => 'Lời giải thích AI'];
 
     public const LY_DO = ['wrong_meaning' => 'Sai nghĩa', 'typo' => 'Lỗi chính tả', 'audio' => 'Âm thanh', 'grammar' => 'Ngữ pháp', 'other' => 'Khác'];
 
@@ -36,6 +36,9 @@ final class BaoLoi
             // Thẻ tự viết (G5 tuần 1) không báo lỗi nội dung: như thẻ không có
             'card' => NoiDung::cacThe($user)->whereNull('cards.owner_user_id')->where('cards.id', $ma)->exists(),
             'card_example' => ($the = DB::table('card_examples')->where('id', $ma)->value('card_id')) !== null
+                && NoiDung::cacThe($user)->whereNull('cards.owner_user_id')->where('cards.id', (int) $the)->exists(),
+            // Lời giải thích từ do AI viết, đã lưu cho mọi người (card_ai_explanations)
+            'card_ai' => ($the = DB::table('card_ai_explanations')->where('id', $ma)->value('card_id')) !== null
                 && NoiDung::cacThe($user)->whereNull('cards.owner_user_id')->where('cards.id', (int) $the)->exists(),
             'exercise' => BaiTap::cacCau()->where('exercises.id', $ma)->exists(),
             'grammar_lesson' => NguPhap::cacBai()->where('id', $ma)->exists(),
@@ -70,6 +73,7 @@ final class BaoLoi
         $chu = match ($loai) {
             'card' => DB::table('cards')->where('id', $ma)->value('front'),
             'card_example' => DB::table('card_examples')->where('id', $ma)->value('sentence'),
+            'card_ai' => DB::table('card_ai_explanations')->join('cards', 'cards.id', '=', 'card_ai_explanations.card_id')->where('card_ai_explanations.id', $ma)->value('cards.front'),
             'exercise' => DB::table('exercises')->where('id', $ma)->value('prompt'),
             'grammar_lesson' => DB::table('grammar_lessons')->where('id', $ma)->value('title'),
             'verb' => DB::table('verbs')->where('id', $ma)->value('infinitive'),
@@ -89,6 +93,7 @@ final class BaoLoi
         return match ($loai) {
             'card' => DB::table('cards')->where('id', $ma)->exists() ? ['the', $ma] : null,
             'card_example' => ($the = DB::table('card_examples')->where('id', $ma)->value('card_id')) !== null ? ['the', (int) $the] : null,
+            'card_ai' => DB::table('card_ai_explanations')->where('id', $ma)->exists() ? ['giai-thich-ai', $ma] : null,
             'exercise' => ($bo = DB::table('exercises')->where('id', $ma)->value('set_id')) !== null ? ['bai-tap', (int) $bo] : null,
             'grammar_lesson' => DB::table('grammar_lessons')->where('id', $ma)->exists() ? ['ngu-phap', $ma] : null,
             'verb' => DB::table('verbs')->where('id', $ma)->exists() ? ['dong-tu', $ma] : null,

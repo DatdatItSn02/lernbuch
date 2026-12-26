@@ -216,7 +216,7 @@ function DapAnThe({ the, langs, hienTu = true, nghia = 'het', sai = false, coGia
                     </p>
                 </div>
             )}
-            <NutGiaiThichTu cardId={the.id} sai={sai} />
+            <NutGiaiThichTu the={the} sai={sai} />
         </div>
     );
 }

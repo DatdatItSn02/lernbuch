@@ -91,3 +91,19 @@ it('nút mở mục dẫn tới trang sửa đúng chỗ: câu ví dụ mở th�
     Livewire::test(ViewBaoLoi::class, ['record' => $vd->id])->assertActionHasUrl('mo-muc', url('/admin/the/'.theMau('das Brötchen').'/edit'));
     Livewire::test(ViewBaoLoi::class, ['record' => $cau->id])->assertActionHasUrl('mo-muc', url('/admin/bai-tap/'.$bo.'/edit'));
 });
+
+it('báo lỗi lời giải thích AI: hiện từ của thẻ, nút mở mục tới trang sửa lời giải thích; xoá lời giải thích rồi thì "(không còn)"', function () {
+    $this->actingAs(nhanVien('admin'));
+    $ai = DB::table('card_ai_explanations')->insertGetId([
+        'card_id' => theMau('das Brötchen'), 'lang' => 'vi', 'content' => json_encode(['meaning' => 'x', 'usage' => '', 'examples' => [], 'common_mistakes' => []]),
+        'src_hash' => str_repeat('a', 64), 'created_at' => time(), 'updated_at' => time(),
+    ]);
+    $r = taoBaoLoi($this->nguoiHoc->id, ['target_type' => 'card_ai', 'target_id' => $ai]);
+
+    $this->get('/admin/bao-loi/'.$r->id)->assertOk()->assertSee('Lời giải thích AI')->assertSee('das Brötchen');
+    Livewire::test(ViewBaoLoi::class, ['record' => $r->id])->assertActionHasUrl('mo-muc', url('/admin/giai-thich-ai/'.$ai.'/edit'));
+
+    DB::table('card_ai_explanations')->delete();
+    $this->get('/admin/bao-loi/'.$r->id)->assertOk()->assertSee('(không còn)');
+    Livewire::test(ViewBaoLoi::class, ['record' => $r->id])->assertActionHidden('mo-muc');
+});

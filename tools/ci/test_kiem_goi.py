@@ -35,14 +35,14 @@ class KiemGoi(unittest.TestCase):
         ma, ra = self.chay(manifest_dat())
         self.assertEqual(ma, 0, ra)
         self.assertIn('Gói chính 4 KB', ra)
-        self.assertIn('4/4 màn', ra)
+        self.assertIn('3/3 màn', ra)
 
     def test_thieu_khoa(self):
         m = manifest_dat()
-        del m['resources/js/app/screens/ai/TabHoiAi.tsx']
+        del m['resources/js/app/screens/ai/XemBaiHocAi.tsx']
         ma, ra = self.chay(m)
         self.assertEqual(ma, 1)
-        self.assertIn('✘ resources/js/app/screens/ai/TabHoiAi.tsx: không có trong manifest', ra)
+        self.assertIn('✘ resources/js/app/screens/ai/XemBaiHocAi.tsx: không có trong manifest', ra)
 
     def test_khong_phai_goi_tai_sau(self):
         m = manifest_dat()

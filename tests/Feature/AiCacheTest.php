@@ -4,8 +4,10 @@ use App\Support\Ai\BoNhoAi;
 use App\Support\Ai\CaiDatAi;
 use Database\Seeders\NoiDungThuSeeder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Testing\TestResponse;
 
-// Mục tự kiểm 9: cache dùng chung. Trúng cache thì không gọi nhà cung cấp, không trừ lượt.
+// Mục tự kiểm 9: cache dùng chung. Trúng cache thì không gọi nhà cung cấp, không trừ lượt. Từ 26/12 lời giải thích từ được lưu hẳn ở bảng
+// riêng (GiaiThichChungTest), nên cache thử bằng Tra từ AI.
 
 beforeEach(function () {
     $this->seed();
@@ -13,11 +15,17 @@ beforeEach(function () {
     batAi();
 });
 
-it('hỏi lại cùng thẻ: chỉ gọi AI một lần, lần hai lấy từ cache, không trừ lượt, đếm số lần dùng', function () {
+/** Tra từ AI: loại lưu cache, kết quả không cất ở bảng nào khác. */
+function traAi(string $chu = 'Fernweh'): TestResponse
+{
+    return test()->postJson('/api/v1/ai/tra-tu', ['text' => $chu]);
+}
+
+it('hỏi lại cùng từ: chỉ gọi AI một lần, lần hai lấy từ cache, không trừ lượt, đếm số lần dùng', function () {
     $this->actingAs(nguoiHocAi());
 
-    $mot = giaiThich(theMau('das Brötchen'))->assertOk()->assertJsonPath('meta.cached', false)->json('data');
-    $hai = giaiThich(theMau('das Brötchen'))->assertOk()->assertJsonPath('meta.cached', true)->assertJsonPath('meta.used', 1)->json('data');
+    $mot = traAi()->assertOk()->assertJsonPath('meta.cached', false)->json('data');
+    $hai = traAi()->assertOk()->assertJsonPath('meta.cached', true)->assertJsonPath('meta.used', 1)->json('data');
     // MySQL xếp lại khoá của cột JSON (ai_cache.response): so nội dung, không so thứ tự khoá
     expect($hai)->toEqual($mot);
 
@@ -28,14 +36,14 @@ it('hỏi lại cùng thẻ: chỉ gọi AI một lần, lần hai lấy từ ca
 
 it('người thứ hai cùng trình độ lấy từ cache; khác trình độ thì gọi lại', function () {
     $this->actingAs(nguoiHocAi());
-    giaiThich(theMau('das Brötchen'))->assertOk();
+    traAi()->assertOk();
 
     $this->actingAs(nguoiHocAi());
-    giaiThich(theMau('das Brötchen'))->assertOk()->assertJsonPath('meta.cached', true);
+    traAi()->assertOk()->assertJsonPath('meta.cached', true);
 
     $this->actingAs(nguoiHocAi());
     $this->putJson('/api/v1/toi/ho-so', ['level' => 2])->assertOk();
-    giaiThich(theMau('das Brötchen'))->assertOk()->assertJsonPath('meta.cached', false);
+    traAi()->assertOk()->assertJsonPath('meta.cached', false);
 
     expect(aiGia()->daNhan)->toHaveCount(2);
 });
@@ -54,26 +62,26 @@ it('khoá cache: giống nhau khi chỉ khác khoảng trắng hay dạng Unicod
 
 it('prompt lên phiên bản 2 hay đổi model thì không dùng kết quả cũ', function () {
     $this->actingAs(nguoiHocAi());
-    giaiThich(theMau('das Brötchen'))->assertOk();
+    traAi()->assertOk();
 
-    $cu = (array) DB::table('ai_prompts')->where('kind', 'word')->first();
+    $cu = (array) DB::table('ai_prompts')->where('kind', 'lookup')->first();
     unset($cu['id']);
     DB::table('ai_prompts')->insert(['version' => 2] + $cu);
-    giaiThich(theMau('das Brötchen'))->assertOk()->assertJsonPath('meta.cached', false);
-    expect(DB::table('ai_requests')->latest('id')->value('prompt_id'))->toBe(DB::table('ai_prompts')->where('kind', 'word')->where('version', 2)->value('id'));
+    traAi()->assertOk()->assertJsonPath('meta.cached', false);
+    expect(DB::table('ai_requests')->latest('id')->value('prompt_id'))->toBe(DB::table('ai_prompts')->where('kind', 'lookup')->where('version', 2)->value('id'));
 
     CaiDatAi::luu(['default_model' => 'gemini-2.5-flash-lite'], null);
-    giaiThich(theMau('das Brötchen'))->assertOk()->assertJsonPath('meta.cached', false);
+    traAi()->assertOk()->assertJsonPath('meta.cached', false);
     expect(aiGia()->daNhan)->toHaveCount(3)->and(aiGia()->daNhan[2]->model)->toBe('gemini-2.5-flash-lite');
 });
 
 it('sau 91 ngày mục cache hết hạn: gọi lại và ghi đè', function () {
     $this->actingAs(nguoiHocAi());
-    giaiThich(theMau('das Brötchen'))->assertOk();
-    giaiThich(theMau('das Brötchen'))->assertOk()->assertJsonPath('meta.cached', true);
+    traAi()->assertOk();
+    traAi()->assertOk()->assertJsonPath('meta.cached', true);
 
     $this->travel(91)->days();
-    giaiThich(theMau('das Brötchen'))->assertOk()->assertJsonPath('meta.cached', false);
+    traAi()->assertOk()->assertJsonPath('meta.cached', false);
 
     $dong = DB::table('ai_cache')->sole();
     expect((int) $dong->hits)->toBe(0)
@@ -84,7 +92,7 @@ it('sau 91 ngày mục cache hết hạn: gọi lại và ghi đè', function ()
 it('kết quả hỏng không được lưu; bốn loại chứa chữ riêng của người học không bao giờ lưu', function () {
     $this->actingAs(nguoiHocAi());
     aiGia()->kich(['không phải json']);
-    giaiThich(theMau('das Brötchen'))->assertStatus(502);
+    traAi()->assertStatus(502);
 
     expect(DB::table('ai_cache')->count())->toBe(0);
     foreach (['translate', 'grammar', 'chat', 'ask'] as $loai) {

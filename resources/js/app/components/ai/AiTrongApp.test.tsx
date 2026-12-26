@@ -12,7 +12,7 @@ import { renderAppCoTaiKhoan } from '../../../test/render';
 // AI ở các màn đang có (mục tự kiểm 10, phần giao diện): Tra từ AI, Hỏi AI trong bài ngữ pháp, Kiểm đáp án,
 // Giải thích từ trong phiên học, Viết câu, tuỳ chọn AI tự giải thích khi sai. AI chưa mở thì không có nút nào.
 
-const GIAI_THICH = { meaning: 'đếm', usage: '', examples: [], common_mistakes: [] };
+const GIAI_THICH = { id: 4, meaning: 'Đếm từng cái một.', usage: '', examples: [], common_mistakes: [], reviewed: false };
 const DAP_AN: KetQuaDapAn = { ok: false, why: 'Buch là giống trung.', better: 'Das Buch ist interessant.' };
 
 function mo(path: string, ai: TrangThaiAi = SAN_SANG, them: Record<string, Tuyen> = {}, autoExplain = false): LanGoi[] {
@@ -150,7 +150,7 @@ describe('Giải thích từ trong phiên luyện', () => {
         fireEvent.change(o, { target: { value: 'rechnen' } });
         fireEvent.keyDown(o, { key: 'Enter' });
         await waitFor(() => expect(daGui(goi, '/ai/giai-thich-tu')).toHaveLength(1));
-        expect(await screen.findByRole('heading', { name: 'Nghĩa' })).toBeTruthy();
+        expect(await screen.findByText('Đếm từng cái một.')).toBeTruthy();
     });
 });
 
@@ -188,7 +188,7 @@ describe('Cài đặt: AI tự giải thích khi sai', () => {
         const goi = mo('/cai-dat/viec-hoc', SAN_SANG, { 'PUT /api/v1/toi/cai-dat': (b) => ({ json: { data: { ...toiMau().settings, ...(b as object) } } }) });
         const o = (await screen.findByRole('switch', { name: 'AI tự giải thích khi trả lời sai' })) as HTMLInputElement;
         expect(o.checked).toBe(false);
-        expect(within(o.closest('label')!).getByText('Mỗi lần sai tốn một lượt AI.')).toBeTruthy();
+        expect(within(o.closest('label')!).getByText('Mỗi lần AI phải viết mới tốn một lượt. Từ đã có lời giải thích thì không tốn.')).toBeTruthy();
         fireEvent.click(o);
         await waitFor(() => expect(goi.find((g) => g.method === 'PUT' && (g.body as Record<string, unknown>).ai_auto_explain !== undefined)?.body).toEqual({ ai_auto_explain: true }));
         await waitFor(() => expect(goi.filter((g) => g.url === '/api/v1/toi').length).toBeGreaterThanOrEqual(2));

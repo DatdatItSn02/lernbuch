@@ -45,6 +45,7 @@ const MAN: [string, string, RegExp | null][] = [
     // G3 tuần 3: bản dịch máy (NoiDungThuSeeder::taoBanDich có sẵn ba dòng)
     ['ban-dich', '/admin/ban-dich', /\/admin\/ban-dich\/\d+\/edit$/],
     ['ban-dich-them', '/admin/ban-dich/create', null],
+    ['giai-thich-ai', '/admin/giai-thich-ai', /\/admin\/giai-thich-ai\/\d+\/edit$/],
     // Chỉ mở xem, không bấm nút: đổi trạng thái đăng nhập làm hỏng các test khác đang chạy song song
     ['dang-nhap-website', '/admin/dang-nhap-website', null],
     // G4 tuần 1: gói và quyền lợi; mở đủ chức năng chỉ xem (không có nút tắt)

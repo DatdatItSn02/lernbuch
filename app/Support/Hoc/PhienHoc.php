@@ -4,6 +4,7 @@ namespace App\Support\Hoc;
 
 use App\Models\User;
 use App\Models\UserSetting;
+use App\Support\Ai\GiaiThichTu;
 use App\Support\AmThanh;
 use App\Support\Goi\KhoaNoiDung;
 use App\Support\KhoaHoc;
@@ -530,6 +531,8 @@ final class PhienHoc
             ->get(['card_id', 'box', 'due_at', 'lapses', 'last_seen_at', 'stability', 'difficulty', 'suspended_at'])->keyBy('card_id');
         $fsrs = LichOn::fsrsTu() !== null;
         $chuDe = NoiDung::cacChuDe()->whereIn('id', $dong->pluck('topic_id')->filter()->unique()->values()->all())->get()->keyBy('id');
+        // Thẻ đã có lời giải thích AI lưu sẵn: phiên hiện nút Giải thích từ này cho mọi người, bấm là có ngay
+        $giaiThich = GiaiThichTu::coSan($tomTat->map(fn (array $t): array => ['front' => (string) $t['front'], 'meanings' => (array) $t['meanings']])->all());
         $ra = [];
 
         foreach ($ids as $id) {
@@ -550,6 +553,7 @@ final class PhienHoc
                 // Chỉ gói tải về có thẻ tạm ngưng (phiên không lấy thẻ ngưng): đánh dấu để phiên lập trên máy bỏ qua
                 ...($p !== null && $p->suspended_at !== null ? ['suspended' => true] : []),
                 ...($nhieu !== null ? ['options' => $nhieu[$id] ?? []] : []),
+                ...(isset($giaiThich[$id]) ? ['ai_explained' => true] : []),
             ];
         }
 

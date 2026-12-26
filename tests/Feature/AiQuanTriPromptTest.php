@@ -119,6 +119,8 @@ it('Dùng bản này: lượt hỏi kế tiếp dùng chữ mới và prompt_id 
     $moi = PromptAi::taoBanMoi($this->word, banMoi());
     Livewire::test(ViewAiPrompt::class, ['record' => $moi->id])->callAction('dung');
 
+    // Bản đã lưu cho mọi người (26/12) không viết lại khi đổi prompt: bỏ nó đi để xem riêng bộ nhớ đệm
+    DB::table('card_ai_explanations')->delete();
     $this->actingAs($hoc);
     giaiThich(theMau('das Brötchen'))->assertOk()->assertJsonPath('meta.cached', false);
 
