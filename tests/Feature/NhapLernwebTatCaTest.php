@@ -102,7 +102,7 @@ it('gốc chỉ có raw_v7: doc, viet, noi thiếu, mã 1; --bo-qua-thieu thì m
     // Artisan::call chứ không phải artisan() của test: lệnh con phải in ra output thật thì mới biết gói nào chỉ đang chờ gói khác
     foreach ([1 => [], 0 => ['--bo-qua-thieu' => true]] as $ma => $them) {
         expect(Artisan::call('app:nhap-lernweb-tat-ca', ['--goc' => $goc, ...$them]))->toBe($ma)
-            ->and(Artisan::output())->toContain("Gói thiếu file hoặc chưa đủ điều kiện: doc, viet, noi\n");
+            ->and(Artisan::output())->toContain('Gói thiếu file hoặc chưa đủ điều kiện: doc, viet, noi'.PHP_EOL);
     }
 });
 
