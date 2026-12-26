@@ -83,6 +83,7 @@ dat	pest	-	tests/Unit/ChuyenBaiTapLernwebTest.php	chữ của câu: đậm nghi�
 dat	pest	-	tests/Unit/ChuyenBaiTapLernwebTest.php	khối Grammatik không có điểm đánh số thành một khối md; tên bài quá 200 ký tự thì bỏ bớt điểm và thêm …
 dat	pest	-	tests/Unit/ChuyenBaiTapLernwebTest.php	nhóm: lỗi khi mode không hợp dạng, trắc nghiệm thiếu đáp án, match không có lựa chọn chung, câu mở không có mẫu
 dat	pest	-	tests/Unit/ChuyenBaiTapLernwebTest.php	sắp xếp có mảnh không khớp đáp án: đổi thành điền có tự chấm và cảnh báo
+dat	pest	-	tests/Unit/ChuyenBaiTapLernwebTest.php	câu viết có đề giữ chỗ "Model answer.": đề để trống, giữ lời dặn và bài mẫu
 dat	pest	-	tests/Unit/ChuyenBangThiNoiLernwebTest.php	dòng: mã tiêu chí theo phần, lưới đều cho dòng không có lưới, tổng thô, luật
 dat	pest	-	tests/Unit/ChuyenBangThiNoiLernwebTest.php	A1 không có dòng: dựng ba phần từ hằng, ba mức, guide lấy luật A1; cấp khác không có dòng thì cảnh báo
 dat	pest	-	tests/Unit/ChuyenBangThiNoiLernwebTest.php	lỗi: phần sai, lưới không giảm, số cuối khác 0, không lưới không max, tổng nhân hệ số lệch with data set "dataset "phần sai""
@@ -238,6 +239,42 @@ dat	pest	-	tests/Unit/TuChamNoiTest.php	lỗi: nhóm rỗng, thiếu mã, thừa
 dat	pest	-	tests/Unit/TuChamNoiTest.php	lỗi: nhóm rỗng, thiếu mã, thừa mã, bậc ngoài khoảng, bậc không phải số nguyên with data set "dataset "thừa mã""
 dat	pest	-	tests/Unit/TuChamNoiTest.php	lỗi: nhóm rỗng, thiếu mã, thừa mã, bậc ngoài khoảng, bậc không phải số nguyên with data set "dataset "bậc 5""
 dat	pest	-	tests/Unit/TuChamNoiTest.php	lỗi: nhóm rỗng, thiếu mã, thừa mã, bậc ngoài khoảng, bậc không phải số nguyên with data set "dataset "bậc chuỗi""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	mẹo giống từ: đọc đúng năm loại, bỏ khoá lạ with data set "dataset "từ ghép""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	mẹo giống từ: đọc đúng năm loại, bỏ khoá lạ with data set "dataset "đuôi""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	mẹo giống từ: đọc đúng năm loại, bỏ khoá lạ with data set "dataset "đuôi có ngoại lệ""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	mẹo giống từ: đọc đúng năm loại, bỏ khoá lạ with data set "dataset "often không phải true thì bỏ""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	mẹo giống từ: đọc đúng năm loại, bỏ khoá lạ with data set "dataset "nhóm""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	mẹo giống từ: đọc đúng năm loại, bỏ khoá lạ with data set "dataset "ngoại lệ""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	mẹo giống từ: đọc đúng năm loại, bỏ khoá lạ with data set "dataset "người""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	mẹo giống từ: dữ liệu sai dạng thì null with data set "dataset "không phải mảng""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	mẹo giống từ: dữ liệu sai dạng thì null with data set "dataset "null""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	mẹo giống từ: dữ liệu sai dạng thì null with data set "dataset "không có kind""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	mẹo giống từ: dữ liệu sai dạng thì null with data set "dataset "loại lạ""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	mẹo giống từ: dữ liệu sai dạng thì null with data set "dataset "từ ghép thiếu nửa sau""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	mẹo giống từ: dữ liệu sai dạng thì null with data set "dataset "từ ghép có chữ trống""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	mẹo giống từ: dữ liệu sai dạng thì null with data set "dataset "từ ghép quá dài""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	mẹo giống từ: dữ liệu sai dạng thì null with data set "dataset "đuôi thiếu dấu gạch""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	mẹo giống từ: dữ liệu sai dạng thì null with data set "dataset "đuôi chữ hoa""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	mẹo giống từ: dữ liệu sai dạng thì null with data set "dataset "đuôi có thẻ HTML""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	mẹo giống từ: dữ liệu sai dạng thì null with data set "dataset "nhóm lạ""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	mẹo giống từ: dữ liệu sai dạng thì null with data set "dataset "ngoại lệ thiếu giống thường gặp""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	mẹo giống từ: dữ liệu sai dạng thì null with data set "dataset "giống lạ""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	cuaExtra: nhận chuỗi JSON hay mảng; không có, hỏng thì null
+dat	pest	-	tests/Unit/TuViLernwebTest.php	file thật database/data/lernweb-vi: không lỗi, đủ số dòng, câu, mẹo ghi ở config
+dat	pest	-	tests/Unit/TuViLernwebTest.php	đọc nhiều file, cắt khoảng trắng, vd và meo tuỳ chọn
+dat	pest	-	tests/Unit/TuViLernwebTest.php	dòng sai: báo tên file, số dòng, lý do; dòng đó không vào kết quả with data set "dataset "JSON hỏng""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	dòng sai: báo tên file, số dòng, lý do; dòng đó không vào kết quả with data set "dataset "mã sai""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	dòng sai: báo tên file, số dòng, lý do; dòng đó không vào kết quả with data set "dataset "mã trùng""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	dòng sai: báo tên file, số dòng, lý do; dòng đó không vào kết quả with data set "dataset "thiếu mặt trước""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	dòng sai: báo tên file, số dòng, lý do; dòng đó không vào kết quả with data set "dataset "nghĩa trống""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	dòng sai: báo tên file, số dòng, lý do; dòng đó không vào kết quả with data set "dataset "nghĩa quá dài""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	dòng sai: báo tên file, số dòng, lý do; dòng đó không vào kết quả with data set "dataset "câu thiếu bản dịch""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	dòng sai: báo tên file, số dòng, lý do; dòng đó không vào kết quả with data set "dataset "câu không phải mảng""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	dòng sai: báo tên file, số dòng, lý do; dòng đó không vào kết quả with data set "dataset "mẹo sai dạng""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	dòng sai: báo tên file, số dòng, lý do; dòng đó không vào kết quả with data set "dataset "mẹo ở từ không có mạo từ""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	dòng sai: báo tên file, số dòng, lý do; dòng đó không vào kết quả with data set "dataset "ngoại lệ trùng giống thường""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	dòng sai: báo tên file, số dòng, lý do; dòng đó không vào kết quả with data set "dataset "khoá lạ""
+dat	pest	-	tests/Unit/TuViLernwebTest.php	thư mục không có file tu-*.jsonl thì ném lỗi có tên thư mục
 dat	pest	-	tests/Feature/AdminAccessTest.php	chưa đăng nhập vào /admin thì về trang đăng nhập
 dat	pest	-	tests/Feature/AdminAccessTest.php	trang đăng nhập quản trị mở được
 dat	pest	-	tests/Feature/AdminAccessTest.php	người học thường không vào được trang quản trị
@@ -617,7 +654,6 @@ dat	pest	-	tests/Feature/AnhNgayNapTest.php	chạy lại: không tạo thêm, kh
 dat	pest	-	tests/Feature/AnhNgayNapTest.php	ảnh lỗi (404, không phải ảnh, thiếu trường, quá 3 từ) bị bỏ qua, ảnh khác vẫn vào, mã thoát 0
 dat	pest	-	tests/Feature/AnhNgayNapTest.php	--bat: ảnh hẹp, ảnh không có từ, ảnh thiếu mô tả vẫn là nháp
 dat	pest	-	tests/Feature/AnhNgayNapTest.php	file không có hay không phải mảng: mã thoát 1; --thu không ghi gì
-dat	pest	-	tests/Feature/AnhNgayNapTest.php	mục có status off (ảnh ngừng dùng): ảnh đã có thì tắt, chữ và từ giữ nguyên, không tải; chưa có thì không tạo; --thu chỉ báo
 dat	pest	-	tests/Feature/AnhNgayNapTest.php	file mặc định database/data/anh-ngay.json: 100 ảnh, mã không trùng, mỗi ảnh 1 đến 3 từ, một từ chính, chạy thử không lỗi
 dat	pest	-	tests/Feature/AnhNgayNapTest.php	tải ảnh qua mạng có ghi tên trình gửi (Wikimedia từ chối yêu cầu không tên)
 dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	quyền: người sửa nội dung mở được ba trang; vai trò khác 403
@@ -1371,6 +1407,14 @@ dat	pest	-	tests/Feature/GoogleDangNhapTest.php	email Google chưa xác minh, th
 dat	pest	-	tests/Feature/GoogleDangNhapTest.php	tài khoản bị khoá, đang chờ xoá: đúng lời báo, không đăng nhập with data set "('suspended', 'bi_khoa')"
 dat	pest	-	tests/Feature/GoogleDangNhapTest.php	tài khoản bị khoá, đang chờ xoá: đúng lời báo, không đăng nhập with data set "('pending_deletion', 'cho_xoa')"
 dat	pest	-	tests/Feature/GoogleDangNhapTest.php	quá trần tạo tài khoản của mạng này: google_qua_nhieu, người đã có vẫn vào được
+dat	pest	-	tests/Feature/HaiTiengNghiaTest.php	Quiz: thẻ có nghĩa Việt thì mọi đáp án nhiễu có nghĩa Việt, dù chủ đề có nhiều thẻ chỉ có nghĩa Anh
+dat	pest	-	tests/Feature/HaiTiengNghiaTest.php	Quiz: chủ đề không đủ thẻ cùng tiếng thì lấy thêm thẻ có tiếng đó ở chủ đề khác
+dat	pest	-	tests/Feature/HaiTiengNghiaTest.php	Quiz: gần như không thẻ nào có nghĩa Việt thì vẫn đủ đáp án nhiễu (app hỏi cả bốn bằng tiếng Anh)
+dat	pest	-	tests/Feature/HaiTiengNghiaTest.php	Quiz giao diện tiếng Anh: không đổi, đáp án nhiễu theo nghĩa Anh
+dat	pest	-	tests/Feature/HaiTiengNghiaTest.php	câu ví dụ của phiên: câu có bản dịch tiếng giao diện; không câu nào có thì câu đầu, kể cả khi thẻ không có câu ở chỗ 0
+dat	pest	-	tests/Feature/HaiTiengNghiaTest.php	trang từ công khai: câu có bản dịch của tiếng đang xem; câu của nguồn bị cấm không lấy dù có bản dịch
+dat	pest	-	tests/Feature/HaiTiengNghiaTest.php	tiengChinh, nghiaChinh: tiếng giao diện, rồi en, rồi vi, rồi tiếng còn lại; chữ trống coi như không có
+dat	pest	-	tests/Feature/HaiTiengNghiaTest.php	xepViDu: câu có bản dịch lên trước, giữ thứ tự trong mỗi nhóm; bản dịch hỏng hay trống coi như không có
 dat	pest	-	tests/Feature/HangDoiTest.php	lịch có việc ghi nhịp chạy mỗi phút
 dat	pest	-	tests/Feature/HangDoiTest.php	job thử chạy xong qua hàng đợi database
 dat	pest	-	tests/Feature/HangDoiTest.php	job cố ý lỗi vào failed_jobs sau đúng 3 lần thử
@@ -1990,12 +2034,25 @@ dat	pest	-	tests/Feature/NhapLernwebNoiTest.php	chạy lại: không tạo, khô
 dat	pest	-	tests/Feature/NhapLernwebNoiTest.php	--ban-nhap ghi nháp; đã xuất bản thì không kéo về nháp
 dat	pest	-	tests/Feature/NhapLernwebNoiTest.php	lỗi: thiếu file mã 2 và kể tên; JSON hỏng mã 2; phần lệch bài mẫu mã 1, không ghi gì; nguồn cấm thì ghi nháp
 dat	pest	-	tests/Feature/NhapLernwebNoiTest.php	Đức–Anh đợt 8: bảng điểm thi nói ghi skill speak_exam, bộ đề nối bảng; bảng lỗi thì mã 1, không ghi gì
-dat	pest	-	tests/Feature/NhapLernwebTatCaTest.php	chạy thử: đủ các gói, nghe chờ khoa-hoc, mã 0, không ghi dòng nào
+dat	pest	-	tests/Feature/NhapLernwebTatCaTest.php	chạy thử: đủ các gói, tu-vi chờ tu-vung, nghe chờ khoa-hoc, mã 0, không ghi dòng nào
 dat	pest	-	tests/Feature/NhapLernwebTatCaTest.php	ghi: đủ nội dung của các gói; lần hai --kiem --khong-doi khớp số và 0 tạo, 0 sửa
 dat	pest	-	tests/Feature/NhapLernwebTatCaTest.php	ghi lại sau khi câu bài nghe bị sửa tay: --khong-doi báo lệch, mã 1
 dat	pest	-	tests/Feature/NhapLernwebTatCaTest.php	--kiem: số mong đợi sai hoặc mục không có trong báo cáo thì mã 1
-dat	pest	-	tests/Feature/NhapLernwebTatCaTest.php	gốc chỉ có raw_v7: doc, viet, noi thiếu, mã 1; --bo-qua-thieu thì mã 0 và vẫn kể gói thiếu
+hong	pest	-	tests/Feature/NhapLernwebTatCaTest.php	gốc chỉ có raw_v7: doc, viet, noi thiếu, mã 1; --bo-qua-thieu thì mã 0 và vẫn kể gói thiếu
 dat	pest	-	tests/Feature/NhapLernwebTatCaTest.php	--chi chỉ chạy một gói; gói lạ mã 2; --ban-nhap ghi bài đọc ở dạng nháp
+dat	pest	-	tests/Feature/NhapLernwebTatCaTest.php	--chi=tu-vi: chưa có thẻ từ thì mã 1 kèm lý do; có thẻ rồi thì ghi
+dat	pest	-	tests/Feature/NhapLernwebTatCaTest.php	--chi=nghe chạy được sau khi đã có khoá học (gói không có thư mục con)
+hong	pest	-	tests/Feature/NhapLernwebTuViTest.php	chạy thử: báo số sẽ tạo, sẽ sửa, không ghi gì
+dat	pest	-	tests/Feature/NhapLernwebTuViTest.php	ghi: nghĩa Việt, câu mới, câu có sẵn nhận bản dịch, mẹo; nghĩa Anh và khoá extra khác còn nguyên; chữ để tìm có tiếng Việt
+dat	pest	-	tests/Feature/NhapLernwebTuViTest.php	chạy lại: 0 tạo, 0 sửa, version giữ nguyên; tu-vung chạy lại cũng 0 sửa
+dat	pest	-	tests/Feature/NhapLernwebTuViTest.php	file đổi: sửa nghĩa, câu, mẹo của gói; bỏ mẹo khỏi file thì gỡ khỏi thẻ
+dat	pest	-	tests/Feature/NhapLernwebTuViTest.php	tu-vung ghi lại một thẻ đã đổi: nghĩa Việt, câu của gói tu-vi, bản dịch của câu có sẵn, mẹo và chữ để tìm còn nguyên
+dat	pest	-	tests/Feature/NhapLernwebTuViTest.php	người quản trị đã sửa ở trang Thẻ: nghĩa và câu ví dụ giữ nguyên, câu đã xoá không thêm lại; chỉ đếm
+dat	pest	-	tests/Feature/NhapLernwebTuViTest.php	nghĩa Việt đã duyệt hay của nguồn khác thì giữ; lời giải thích của dòng nghĩa không mất khi gói sửa nghĩa
+dat	pest	-	tests/Feature/NhapLernwebTuViTest.php	thẻ trong file chưa có, hay mặt trước khác file: bỏ qua và cảnh báo, các thẻ khác vẫn ghi
+dat	pest	-	tests/Feature/NhapLernwebTuViTest.php	file hỏng thì mã 1, không ghi gì; chưa có thẻ nào của file, nguồn khác, thiếu thư mục thì mã 2
+dat	pest	-	tests/Feature/NhapLernwebTuViTest.php	--ban-nhap và nguồn bị cấm dùng: không ghi, báo lý do
+dat	pest	-	tests/Feature/NhapLernwebTuViTest.php	API: thẻ, danh sách chủ đề có nghĩa Việt và mẹo; câu có bản dịch tiếng giao diện đứng trước; tìm bằng tiếng Việt không dấu
 dat	pest	-	tests/Feature/NhapLernwebTuVungTest.php	chạy thử: đọc đủ, đếm theo cấp, cảnh báo loại từ lạ; không ghi dòng nào, không tạo nguồn
 dat	pest	-	tests/Feature/NhapLernwebTuVungTest.php	--ghi: hai nguồn mặc định, cây ba tầng, thẻ đã xuất bản với nghĩa en, câu ví dụ, extra, dạng từ, card_count; nhật ký
 dat	pest	-	tests/Feature/NhapLernwebTuVungTest.php	chạy lần hai: không tạo gì, tất cả giữ nguyên, nguồn không nhân đôi; đổi một nghĩa thì đúng một thẻ sửa, tăng version
@@ -2339,6 +2396,19 @@ dat	pest	-	tests/Feature/SoanCauHoiTest.php	chuỗi </text> trong bài bị bỏ
 dat	pest	-	tests/Feature/SoanCauHoiTest.php	bài 199 ký tự, bài đủ 20 câu, chạm trần: từ chối, không gọi AI, không ghi
 dat	pest	-	tests/Feature/SoanCauHoiTest.php	bộ nối lỗi, JSON hỏng, không câu nào dùng được: báo lỗi, ai_requests ghi error, không thêm câu
 dat	pest	-	tests/Feature/SoanCauHoiTest.php	nút ở trang sửa chạy được; lời hỏi có câu về bậc miễn phí khi paid_tier tắt; người không có content.edit không vào được
+dat	pest	-	tests/Feature/SoatCapTest.php	đếm thẻ từ theo cấp: nghĩa, ví dụ, bản dịch, ảnh; thẻ nháp, thẻ riêng không tính
+dat	pest	-	tests/Feature/SoatCapTest.php	đếm khoá học: chương, khối, bộ, câu; bộ ẩn hay hết câu thì báo mã khối
+dat	pest	-	tests/Feature/SoatCapTest.php	lệnh in số, ghi JSON; cấp lạ thì hỏng
+dat	pest	-	tests/Feature/SuaKhoaHocTest.php	sửa đề, đáp án, lựa chọn, thêm đáp án, lời dặn, đoạn chữ; chạy lại không sửa gì
+dat	pest	-	tests/Feature/SuaKhoaHocTest.php	ẩn câu đã nhập: về nháp, số câu của bộ giảm, tiến độ còn, người đã làm vẫn mở được bài
+dat	pest	-	tests/Feature/SuaKhoaHocTest.php	mã lạ, đoạn không thấy, lựa chọn lạ, ẩn hết câu của khối: mã 1, không ghi gì with data set "dataset "mã câu""
+dat	pest	-	tests/Feature/SuaKhoaHocTest.php	mã lạ, đoạn không thấy, lựa chọn lạ, ẩn hết câu của khối: mã 1, không ghi gì with data set "dataset "mã phần""
+dat	pest	-	tests/Feature/SuaKhoaHocTest.php	mã lạ, đoạn không thấy, lựa chọn lạ, ẩn hết câu của khối: mã 1, không ghi gì with data set "dataset "đoạn""
+dat	pest	-	tests/Feature/SuaKhoaHocTest.php	mã lạ, đoạn không thấy, lựa chọn lạ, ẩn hết câu của khối: mã 1, không ghi gì with data set "dataset "lựa chọn""
+dat	pest	-	tests/Feature/SuaKhoaHocTest.php	mã lạ, đoạn không thấy, lựa chọn lạ, ẩn hết câu của khối: mã 1, không ghi gì with data set "dataset "thêm đáp án cho trắc nghiệm""
+dat	pest	-	tests/Feature/SuaKhoaHocTest.php	mã lạ, đoạn không thấy, lựa chọn lạ, ẩn hết câu của khối: mã 1, không ghi gì with data set "dataset "ẩn hết""
+dat	pest	-	tests/Feature/SuaKhoaHocTest.php	chương trùng mã khác số câu thì không đụng; file hỏng thì dừng, mã 2
+dat	pest	-	tests/Feature/SuaKhoaHocTest.php	file sửa thật: đọc được, không vừa ẩn vừa sửa một câu, số khớp config
 dat	pest	-	tests/Feature/TachCauTest.php	ra y hệt bản Python trên mọi trường hợp của bộ mẫu
 dat	pest	-	tests/Feature/TachCauTest.php	bất biến: không mất chữ, mốc không lùi, câu không chồng lên câu sau
 dat	pest	-	tests/Feature/TachCauTest.php	câu hết giữa mảnh được tách, câu sau bắt đầu giữa mảnh
