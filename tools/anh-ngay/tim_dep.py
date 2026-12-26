@@ -30,7 +30,7 @@ from scipy.ndimage import gaussian_filter
 API = "https://commons.wikimedia.org/w/api.php"
 UA = "LernbuchBot/1.1 (https://github.com/DatdatItSn02/lernbuch; tim anh phong canh CC0)"
 GOC = Path(__file__).resolve().parents[2]
-KHUNG = 1536 / 420  # tỉ lệ dải ảnh ở máy tính 1920px phóng 125%
+KHUNG = 1880 / 608  # tỉ lệ dải ảnh ở máy tính 1920px phóng 125%
 KHO = {
     "unsplash": 'insource:"unsplash.com" filetype:bitmap filew:>2399',
     "pexels": 'insource:"pexels.com" filetype:bitmap filew:>2399',
@@ -204,7 +204,7 @@ def main(ra: Path, lay: int) -> None:
             h = min(o_cao, round(o_rong * anh.height / anh.width))
             nh = anh.resize((o_rong, round(o_rong * anh.height / anh.width)), Image.LANCZOS)
             tren, duoi = round(cs[i][0] * nh.height), round(cs[i][1] * nh.height)
-            toi = nh.point(lambda v: v * 38 // 100)
+            toi = nh.point(lambda v: v * 88 // 100)
             toi.paste(nh.crop((0, tren, o_rong, duoi)), (0, tren))
             # Ảnh cao hơn ô: giữ phần quanh dải nhìn thấy
             bo = max(0, min(nh.height - h, (tren + duoi) // 2 - h // 2))

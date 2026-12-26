@@ -1,6 +1,4092 @@
 [
     {
+        "code": "ho-seealpsee",
+        "title_vi": "Hồ Seealpsee trong sương",
+        "title_en": "Seealpsee in the mist",
+        "place": "Appenzell, Schweiz",
+        "alt_vi": "Rừng thu vàng và dải sương mỏng soi xuống mặt hồ xanh thẫm",
+        "alt_en": "Golden trees and a veil of mist above a dark green lake",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Seealpsee%2C_Schwende_District%2C_Switzerland_%28Unsplash%29.jpg/1920px-Seealpsee%2C_Schwende_District%2C_Switzerland_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Seealpsee, Schwende District, Switzerland (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Seealpsee,_Schwende_District,_Switzerland_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            46
+        ],
+        "keep": [
+            30,
+            62
+        ],
+        "words": [
+            {
+                "front": "der See",
+                "vi": "cái hồ",
+                "en": "lake",
+                "x": 62,
+                "y": 60,
+                "main": true
+            },
+            {
+                "front": "der Wald",
+                "vi": "khu rừng",
+                "en": "forest",
+                "x": 40,
+                "y": 37
+            },
+            {
+                "front": "die Insel",
+                "vi": "hòn đảo",
+                "en": "island",
+                "x": 30,
+                "y": 56
+            }
+        ]
+    },
+    {
+        "code": "ho-oeschinen",
+        "title_vi": "Sương lướt trên hồ núi",
+        "title_en": "Mist drifting over a mountain lake",
+        "place": "Oeschinensee, Schweiz",
+        "alt_vi": "Dải sương trắng lướt dưới vách núi phủ tuyết, bên mặt hồ phẳng lặng",
+        "alt_en": "White mist drifting below snowy cliffs beside a still lake",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/The_fog_was_rolling_in_%28Unsplash%29.jpg/1920px-The_fog_was_rolling_in_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:The fog was rolling in (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:The_fog_was_rolling_in_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            20
+        ],
+        "keep": [
+            13,
+            50
+        ],
+        "words": [
+            {
+                "front": "der Felsen",
+                "vi": "tảng đá",
+                "en": "rock",
+                "x": 20,
+                "y": 38,
+                "main": true
+            },
+            {
+                "front": "der Nebel",
+                "vi": "sương mù",
+                "en": "fog",
+                "x": 77,
+                "y": 40
+            },
+            {
+                "front": "der Schnee",
+                "vi": "tuyết",
+                "en": "snow",
+                "x": 57,
+                "y": 27
+            }
+        ]
+    },
+    {
+        "code": "thung-lung-tuyet",
+        "title_vi": "Nắng sớm thung lũng tuyết",
+        "title_en": "Morning sun in a snowy valley",
+        "place": "Mittelberg, Österreich",
+        "alt_vi": "Căn nhà gỗ nhỏ giữa tuyết trắng, nắng sớm rọi chéo qua rừng thông",
+        "alt_en": "A small wooden hut in white snow with morning light slanting across the forest",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Mittelberg_Landscape_%28Unsplash%29.jpg/1920px-Mittelberg_Landscape_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Mittelberg Landscape (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Mittelberg_Landscape_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            90
+        ],
+        "keep": [
+            59,
+            91
+        ],
+        "words": [
+            {
+                "front": "die Hütte",
+                "vi": "nhà gỗ nhỏ",
+                "en": "hut",
+                "x": 70,
+                "y": 80,
+                "label": [
+                    70,
+                    84
+                ],
+                "main": true
+            },
+            {
+                "front": "der Wald",
+                "vi": "khu rừng",
+                "en": "forest",
+                "x": 22,
+                "y": 70
+            },
+            {
+                "front": "der Schnee",
+                "vi": "tuyết",
+                "en": "snow",
+                "x": 40,
+                "y": 86
+            }
+        ]
+    },
+    {
+        "code": "matterhorn-hoang-hon",
+        "title_vi": "Matterhorn lúc hoàng hôn",
+        "title_en": "The Matterhorn at sunset",
+        "place": "Zermatt, Schweiz",
+        "alt_vi": "Ngọn Matterhorn quấn mây giữa trời hoàng hôn hồng cam",
+        "alt_en": "The Matterhorn wrapped in clouds under a pink and orange sky",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Matterhorn_sunset_2016_%28Unsplash%29.jpg/1920px-Matterhorn_sunset_2016_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Matterhorn sunset 2016 (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Matterhorn_sunset_2016_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            48
+        ],
+        "keep": [
+            30.5,
+            67
+        ],
+        "words": [
+            {
+                "front": "die Wolke",
+                "vi": "đám mây",
+                "en": "cloud",
+                "x": 70,
+                "y": 48,
+                "main": true
+            },
+            {
+                "front": "der Berg",
+                "vi": "ngọn núi",
+                "en": "mountain",
+                "x": 44,
+                "y": 56
+            },
+            {
+                "front": "der Himmel",
+                "vi": "bầu trời",
+                "en": "sky",
+                "x": 17,
+                "y": 40
+            }
+        ]
+    },
+    {
+        "code": "duong-ve-adelboden",
+        "title_vi": "Chạng vạng ở Adelboden",
+        "title_en": "Dusk in Adelboden",
+        "place": "Schweiz",
+        "alt_vi": "Vệt nắng cuối ngày rực lên giữa hai dãy núi tuyết",
+        "alt_en": "The last light of day glowing between two snowy mountain ridges",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Beautiful_Switzerland_%28Unsplash%29.jpg/1920px-Beautiful_Switzerland_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Beautiful Switzerland (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Beautiful_Switzerland_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            83
+        ],
+        "keep": [
+            53,
+            88
+        ],
+        "words": [
+            {
+                "front": "die Wolke",
+                "vi": "đám mây",
+                "en": "cloud",
+                "x": 49,
+                "y": 63,
+                "label": [
+                    45,
+                    62
+                ],
+                "main": true
+            },
+            {
+                "front": "die Dämmerung",
+                "vi": "chạng vạng",
+                "en": "twilight",
+                "x": 44,
+                "y": 75,
+                "label": [
+                    53,
+                    72
+                ]
+            },
+            {
+                "front": "der Gipfel",
+                "vi": "đỉnh núi",
+                "en": "peak",
+                "x": 89,
+                "y": 63
+            }
+        ]
+    },
+    {
+        "code": "dinh-nui-adelboden",
+        "title_vi": "Mây sau đỉnh núi",
+        "title_en": "Clouds behind the peak",
+        "place": "Adelboden, Schweiz",
+        "alt_vi": "Mây trắng cuộn sau đỉnh núi đá, bên dưới là rừng và đồi xanh",
+        "alt_en": "White clouds billowing behind a rocky peak above forest and green hills",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Adelboden_village_landscape_%28Unsplash%29.jpg/1920px-Adelboden_village_landscape_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Adelboden village landscape (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Adelboden_village_landscape_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            64
+        ],
+        "keep": [
+            41,
+            77
+        ],
+        "words": [
+            {
+                "front": "die Wolke",
+                "vi": "đám mây",
+                "en": "cloud",
+                "x": 60,
+                "y": 50,
+                "main": true
+            },
+            {
+                "front": "der Gipfel",
+                "vi": "đỉnh núi",
+                "en": "peak",
+                "x": 34,
+                "y": 55,
+                "label": [
+                    33,
+                    63
+                ]
+            },
+            {
+                "front": "der Wald",
+                "vi": "khu rừng",
+                "en": "forest",
+                "x": 75,
+                "y": 68
+            }
+        ]
+    },
+    {
+        "code": "doi-hirzel-nang-vang",
+        "title_vi": "Đồi Hirzel trong nắng vàng",
+        "title_en": "Golden light over Hirzel",
+        "place": "Schweiz",
+        "alt_vi": "Đồi tuyết và hàng cây trong ánh vàng cam của buổi chiều đông",
+        "alt_en": "Snowy hills and trees in the orange glow of a winter evening",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Hirzel%2C_Switzerland_%28Unsplash_t4j5LVOQzmc%29.jpg/1920px-Hirzel%2C_Switzerland_%28Unsplash_t4j5LVOQzmc%29.jpg",
+        "source_note": "Wikimedia Commons, File:Hirzel, Switzerland (Unsplash t4j5LVOQzmc).jpg, https://commons.wikimedia.org/wiki/File:Hirzel,_Switzerland_(Unsplash_t4j5LVOQzmc).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            74
+        ],
+        "keep": [
+            49,
+            82
+        ],
+        "words": [
+            {
+                "front": "der Hügel",
+                "vi": "ngọn đồi",
+                "en": "hill",
+                "x": 70,
+                "y": 57,
+                "main": true
+            },
+            {
+                "front": "der Baum",
+                "vi": "cái cây",
+                "en": "tree",
+                "x": 25,
+                "y": 62
+            },
+            {
+                "front": "der Schnee",
+                "vi": "tuyết",
+                "en": "snow",
+                "x": 72,
+                "y": 71
+            }
+        ]
+    },
+    {
+        "code": "doi-hirzel-mua-dong",
+        "title_vi": "Đồng tuyết dưới dãy Alps",
+        "title_en": "Snowy fields below the Alps",
+        "place": "Hirzel, Schweiz",
+        "alt_vi": "Dãy Alps phủ tuyết sau lớp sương, trước mặt là đồi trắng và cây trụi lá",
+        "alt_en": "The snowy Alps behind the haze, with white hills and bare trees in front",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Swiss_winter_046_%28Unsplash%29.jpg/1920px-Swiss_winter_046_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Swiss winter 046 (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Swiss_winter_046_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            57
+        ],
+        "keep": [
+            32,
+            77
+        ],
+        "words": [
+            {
+                "front": "die Alpen",
+                "vi": "dãy Alps",
+                "en": "the Alps",
+                "x": 62,
+                "y": 41,
+                "main": true
+            },
+            {
+                "front": "der Nebel",
+                "vi": "sương mù",
+                "en": "fog",
+                "x": 60,
+                "y": 64
+            },
+            {
+                "front": "der Baum",
+                "vi": "cái cây",
+                "en": "tree",
+                "x": 19,
+                "y": 73
+            }
+        ]
+    },
+    {
+        "code": "binh-minh-tren-alps",
+        "title_vi": "Nắng đầu ngày trên dãy Alps",
+        "title_en": "First light on the Alps",
+        "place": "Niesen, Schweiz",
+        "alt_vi": "Các đỉnh núi tuyết bắt nắng sớm, thung lũng còn chìm trong bóng tối",
+        "alt_en": "Snowy peaks catching the first sun while the valley lies in shadow",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Swiss_Alps_under_a_blue_sky_%28Unsplash%29.jpg/1920px-Swiss_Alps_under_a_blue_sky_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Swiss Alps under a blue sky (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Swiss_Alps_under_a_blue_sky_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            44
+        ],
+        "keep": [
+            29,
+            64
+        ],
+        "words": [
+            {
+                "front": "der Gipfel",
+                "vi": "đỉnh núi",
+                "en": "peak",
+                "x": 47,
+                "y": 34,
+                "label": [
+                    47,
+                    41
+                ],
+                "main": true
+            },
+            {
+                "front": "der Schatten",
+                "vi": "cái bóng",
+                "en": "shadow",
+                "x": 82,
+                "y": 52
+            },
+            {
+                "front": "der Hang",
+                "vi": "sườn dốc",
+                "en": "slope",
+                "x": 40,
+                "y": 55
+            }
+        ]
+    },
+    {
+        "code": "ho-xanh-giua-tuyet",
+        "title_vi": "Hồ xanh giữa mùa tuyết",
+        "title_en": "Blue lake in the snow",
+        "place": "Graubünden, Schweiz",
+        "alt_vi": "Một người áo đỏ đứng nhìn mặt hồ xanh ngọc giữa rừng tuyết",
+        "alt_en": "A person in red looking at a turquoise lake in a snowy forest",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Canton_in_Switzerland_%28Unsplash%29.jpg/1920px-Canton_in_Switzerland_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Canton in Switzerland (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Canton_in_Switzerland_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            80
+        ],
+        "keep": [
+            51,
+            87
+        ],
+        "words": [
+            {
+                "front": "der See",
+                "vi": "cái hồ",
+                "en": "lake",
+                "x": 28,
+                "y": 77,
+                "main": true
+            },
+            {
+                "front": "das Eis",
+                "vi": "băng",
+                "en": "ice",
+                "x": 72,
+                "y": 65
+            },
+            {
+                "front": "der Schnee",
+                "vi": "tuyết",
+                "en": "snow",
+                "x": 30,
+                "y": 57
+            }
+        ]
+    },
+    {
+        "code": "duong-qua-vuon-nho",
+        "title_vi": "Con đường qua vườn nho",
+        "title_en": "Road through the vineyards",
+        "place": "Mölsheim, Deutschland",
+        "alt_vi": "Con đường cong ôm lấy vườn nho trong nắng chiều vàng",
+        "alt_en": "A curving road along the vineyards in golden evening light",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Sunset_in_Zellertal_Germany_%28Unsplash%29.jpg/1920px-Sunset_in_Zellertal_Germany_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Sunset in Zellertal Germany (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Sunset_in_Zellertal_Germany_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            55
+        ],
+        "keep": [
+            34,
+            72
+        ],
+        "words": [
+            {
+                "front": "der Weinberg",
+                "vi": "vườn nho",
+                "en": "vineyard",
+                "x": 32,
+                "y": 59,
+                "main": true
+            },
+            {
+                "front": "die Sonne",
+                "vi": "mặt trời",
+                "en": "sun",
+                "x": 20,
+                "y": 38
+            },
+            {
+                "front": "die Straße",
+                "vi": "con đường",
+                "en": "road",
+                "x": 72,
+                "y": 62
+            }
+        ]
+    },
+    {
+        "code": "ngoi-ben-ho",
+        "title_vi": "Ngồi bên hồ",
+        "title_en": "Sitting by the lake",
+        "place": "Morges, Schweiz",
+        "alt_vi": "Cô gái ngồi cuối cầu tàu, nhìn ra mặt hồ và dãy núi xa",
+        "alt_en": "A woman sitting at the end of a jetty, looking across the lake to distant mountains",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Admiring_the_lake_from_a_pier_%28Unsplash%29.jpg/1920px-Admiring_the_lake_from_a_pier_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Admiring the lake from a pier (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Admiring_the_lake_from_a_pier_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            47
+        ],
+        "keep": [
+            30,
+            66
+        ],
+        "words": [
+            {
+                "front": "der See",
+                "vi": "cái hồ",
+                "en": "lake",
+                "x": 28,
+                "y": 50,
+                "main": true
+            },
+            {
+                "front": "der Steg",
+                "vi": "cầu tàu",
+                "en": "jetty",
+                "x": 66,
+                "y": 62
+            },
+            {
+                "front": "die Frau",
+                "vi": "người phụ nữ",
+                "en": "woman",
+                "x": 78,
+                "y": 38,
+                "label": [
+                    75,
+                    36
+                ]
+            }
+        ]
+    },
+    {
+        "code": "di-trong-rung-tuyet",
+        "title_vi": "Đi trong rừng tuyết",
+        "title_en": "A walk in the snowy woods",
+        "place": "Neukirchen, Österreich",
+        "alt_vi": "Một người đi một mình trên lối mòn phủ tuyết giữa rừng cây cao",
+        "alt_en": "Someone walking alone on a snowy path between tall trees",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/In_a_forest_on_a_winter%27s_day_%28Unsplash%29.jpg/1920px-In_a_forest_on_a_winter%27s_day_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:In a forest on a winter's day (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:In_a_forest_on_a_winter%27s_day_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            63
+        ],
+        "keep": [
+            40,
+            76
+        ],
+        "words": [
+            {
+                "front": "der Wald",
+                "vi": "khu rừng",
+                "en": "forest",
+                "x": 62,
+                "y": 54,
+                "main": true
+            },
+            {
+                "front": "der Schnee",
+                "vi": "tuyết",
+                "en": "snow",
+                "x": 18,
+                "y": 71
+            },
+            {
+                "front": "der Mantel",
+                "vi": "áo khoác dài",
+                "en": "coat",
+                "x": 26,
+                "y": 51,
+                "label": [
+                    29,
+                    52
+                ]
+            }
+        ]
+    },
+    {
+        "code": "cau-go-luzern",
+        "title_vi": "Cầu gỗ ở Luzern",
+        "title_en": "Wooden bridge in Lucerne",
+        "place": "Schweiz",
+        "alt_vi": "Cầu gỗ cổ và tháp nước Luzern, dãy nhà cũ soi bóng xuống sông",
+        "alt_en": "The old wooden bridge and water tower of Lucerne, with old houses along the river",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Buildings_on_a_lakeside_in_Lucerne_%28Unsplash%29.jpg/1920px-Buildings_on_a_lakeside_in_Lucerne_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Buildings on a lakeside in Lucerne (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Buildings_on_a_lakeside_in_Lucerne_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            29
+        ],
+        "keep": [
+            18.5,
+            55
+        ],
+        "words": [
+            {
+                "front": "der Turm",
+                "vi": "toà tháp",
+                "en": "tower",
+                "x": 72,
+                "y": 34,
+                "label": [
+                    64,
+                    34
+                ],
+                "main": true
+            },
+            {
+                "front": "der Himmel",
+                "vi": "bầu trời",
+                "en": "sky",
+                "x": 34,
+                "y": 26
+            },
+            {
+                "front": "die Brücke",
+                "vi": "cây cầu",
+                "en": "bridge",
+                "x": 88,
+                "y": 49
+            }
+        ]
+    },
+    {
+        "code": "song-bang-aletsch",
+        "title_vi": "Bình minh trên sông băng",
+        "title_en": "Dawn over the glacier",
+        "place": "Aletsch, Schweiz",
+        "alt_vi": "Sông băng uốn quanh sườn núi dưới bầu trời hồng lúc bình minh",
+        "alt_en": "A glacier winding past the mountains under a pink dawn sky",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Sunrise_Bettmerhorn_snowy_mountains_%28Unsplash%29.jpg/1920px-Sunrise_Bettmerhorn_snowy_mountains_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Sunrise Bettmerhorn snowy mountains (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Sunrise_Bettmerhorn_snowy_mountains_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            32
+        ],
+        "keep": [
+            20.5,
+            57
+        ],
+        "words": [
+            {
+                "front": "der Felsen",
+                "vi": "tảng đá",
+                "en": "rock",
+                "x": 18,
+                "y": 44,
+                "main": true
+            },
+            {
+                "front": "der Gletscher",
+                "vi": "sông băng",
+                "en": "glacier",
+                "x": 54,
+                "y": 51
+            },
+            {
+                "front": "der Gipfel",
+                "vi": "đỉnh núi",
+                "en": "peak",
+                "x": 30,
+                "y": 29,
+                "label": [
+                    30,
+                    32
+                ]
+            }
+        ]
+    },
+    {
+        "code": "nui-trong-suong-pontresina",
+        "title_vi": "Rừng linh sam trong sương",
+        "title_en": "Fir trees in the mist",
+        "place": "Pontresina, Schweiz",
+        "alt_vi": "Hàng linh sam sẫm màu, phía sau là ngọn núi ẩn hiện trong sương",
+        "alt_en": "Dark fir trees with a mountain half hidden in mist behind them",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Misty_mountain_%28Unsplash%29.jpg/1920px-Misty_mountain_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Misty mountain (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Misty_mountain_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            69
+        ],
+        "keep": [
+            44,
+            80
+        ],
+        "words": [
+            {
+                "front": "die Tanne",
+                "vi": "cây linh sam",
+                "en": "fir",
+                "x": 18,
+                "y": 67,
+                "main": true
+            },
+            {
+                "front": "der Berg",
+                "vi": "ngọn núi",
+                "en": "mountain",
+                "x": 54,
+                "y": 56
+            },
+            {
+                "front": "der Nebel",
+                "vi": "sương mù",
+                "en": "fog",
+                "x": 82,
+                "y": 52
+            }
+        ]
+    },
+    {
+        "code": "frankfurt-ve-dem",
+        "title_vi": "Frankfurt lên đèn",
+        "title_en": "Frankfurt lights up",
+        "place": "Deutschland",
+        "alt_vi": "Các toà nhà cao tầng Frankfurt sáng đèn, ánh vàng soi xuống sông Main",
+        "alt_en": "Frankfurt's towers lit up at night, golden light on the river Main",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Frankfurt_Skyline_at_night_%28Unsplash%29.jpg/1920px-Frankfurt_Skyline_at_night_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Frankfurt Skyline at night (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Frankfurt_Skyline_at_night_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            45
+        ],
+        "keep": [
+            28.5,
+            65
+        ],
+        "words": [
+            {
+                "front": "die Stadt",
+                "vi": "thành phố",
+                "en": "city",
+                "x": 35,
+                "y": 52,
+                "label": [
+                    26,
+                    58
+                ],
+                "main": true
+            },
+            {
+                "front": "der Himmel",
+                "vi": "bầu trời",
+                "en": "sky",
+                "x": 82,
+                "y": 35
+            },
+            {
+                "front": "das Hochhaus",
+                "vi": "nhà cao tầng",
+                "en": "high-rise",
+                "x": 50,
+                "y": 40,
+                "label": [
+                    44,
+                    37
+                ]
+            }
+        ]
+    },
+    {
+        "code": "nui-xanh-noville",
+        "title_vi": "Vệt nắng trên sườn núi",
+        "title_en": "A ray of light on the mountains",
+        "place": "Noville, Schweiz",
+        "alt_vi": "Một vệt nắng xuyên qua những lớp núi xanh mờ buổi sáng",
+        "alt_en": "A beam of light cutting through layers of hazy blue mountains",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Noville_mountains_in_the_morning_%28Unsplash%29.jpg/1920px-Noville_mountains_in_the_morning_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Noville mountains in the morning (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Noville_mountains_in_the_morning_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            44
+        ],
+        "keep": [
+            28,
+            64
+        ],
+        "words": [
+            {
+                "front": "das Licht",
+                "vi": "ánh sáng",
+                "en": "light",
+                "x": 60,
+                "y": 58,
+                "main": true
+            },
+            {
+                "front": "der Berg",
+                "vi": "ngọn núi",
+                "en": "mountain",
+                "x": 48,
+                "y": 36,
+                "label": [
+                    50,
+                    41
+                ]
+            },
+            {
+                "front": "der Schatten",
+                "vi": "cái bóng",
+                "en": "shadow",
+                "x": 16,
+                "y": 48
+            }
+        ]
+    },
+    {
+        "code": "cao-nguyen-chieu-tim",
+        "title_vi": "Chiều tím trên cao nguyên",
+        "title_en": "Purple evening on the plateau",
+        "place": "Seiser Alm, Italien",
+        "alt_vi": "Vách núi ửng hồng dưới trời tím, đồng cỏ và rừng cây trải bên dưới",
+        "alt_en": "Mountain walls glowing pink under a violet sky above meadows and forest",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Idyllic_Seiser_Alm_meadow_%28Unsplash%29.jpg/1920px-Idyllic_Seiser_Alm_meadow_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Idyllic Seiser Alm meadow (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Idyllic_Seiser_Alm_meadow_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            60
+        ],
+        "keep": [
+            38,
+            74
+        ],
+        "words": [
+            {
+                "front": "das Gebirge",
+                "vi": "dãy núi",
+                "en": "mountain range",
+                "x": 62,
+                "y": 44,
+                "label": [
+                    60,
+                    51
+                ],
+                "main": true
+            },
+            {
+                "front": "der Himmel",
+                "vi": "bầu trời",
+                "en": "sky",
+                "x": 18,
+                "y": 43
+            },
+            {
+                "front": "der Wald",
+                "vi": "khu rừng",
+                "en": "forest",
+                "x": 76,
+                "y": 64
+            }
+        ]
+    },
+    {
+        "code": "cau-rong-da-nang",
+        "title_vi": "Cầu Rồng về đêm",
+        "title_en": "Dragon Bridge at night",
+        "place": "Đà Nẵng, Vietnam",
+        "alt_vi": "Cầu Rồng sáng đèn xanh, ánh đèn nhiều màu loang trên sông Hàn",
+        "alt_en": "The Dragon Bridge lit in green, coloured lights shimmering on the Han River",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Dragon_Bridge_at_night_%28Danang%29_-_DSC02093.JPG/1920px-Dragon_Bridge_at_night_%28Danang%29_-_DSC02093.JPG",
+        "source_note": "Wikimedia Commons, File:Dragon Bridge at night (Danang) - DSC02093.JPG, https://commons.wikimedia.org/wiki/File:Dragon_Bridge_at_night_(Danang)_-_DSC02093.JPG, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            60
+        ],
+        "keep": [
+            32,
+            79
+        ],
+        "words": [
+            {
+                "front": "der Fluss",
+                "vi": "dòng sông",
+                "en": "river",
+                "x": 30,
+                "y": 71,
+                "main": true
+            },
+            {
+                "front": "die Brücke",
+                "vi": "cây cầu",
+                "en": "bridge",
+                "x": 32,
+                "y": 44,
+                "label": [
+                    34,
+                    48
+                ]
+            },
+            {
+                "front": "das Riesenrad",
+                "vi": "vòng đu quay",
+                "en": "Ferris wheel",
+                "x": 93,
+                "y": 52,
+                "label": [
+                    90,
+                    44
+                ]
+            }
+        ]
+    },
+    {
+        "code": "sa-pa-trong-suong",
+        "title_vi": "Sa Pa trong nắng chiều",
+        "title_en": "Sa Pa in the evening haze",
+        "place": "Vietnam",
+        "alt_vi": "Mặt trời lặn sau những lớp núi xanh mờ sương",
+        "alt_en": "The sun setting behind layers of hazy blue-green mountains",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Hazy_mountaintops_at_dusk_%28Unsplash%29.jpg/1920px-Hazy_mountaintops_at_dusk_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Hazy mountaintops at dusk (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Hazy_mountaintops_at_dusk_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            28
+        ],
+        "keep": [
+            18,
+            54
+        ],
+        "words": [
+            {
+                "front": "der Nebel",
+                "vi": "sương mù",
+                "en": "fog",
+                "x": 50,
+                "y": 47,
+                "main": true
+            },
+            {
+                "front": "die Sonne",
+                "vi": "mặt trời",
+                "en": "sun",
+                "x": 75,
+                "y": 34,
+                "label": [
+                    76,
+                    29
+                ]
+            },
+            {
+                "front": "der Berg",
+                "vi": "ngọn núi",
+                "en": "mountain",
+                "x": 25,
+                "y": 35
+            }
+        ]
+    },
+    {
+        "code": "nha-go-len-den",
+        "title_vi": "Nhà gỗ lên đèn",
+        "title_en": "Cabin with the lights on",
+        "place": "Yellowstone, USA",
+        "alt_vi": "Căn nhà gỗ sáng đèn dưới bầu trời xanh thẫm lúc chập tối",
+        "alt_en": "A log cabin with glowing windows under a deep blue evening sky",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Slough_Creek_cabin_during_blue_hour_%2848689002191%29.jpg/1920px-Slough_Creek_cabin_during_blue_hour_%2848689002191%29.jpg",
+        "source_note": "Wikimedia Commons, File:Slough Creek cabin during blue hour (48689002191).jpg, https://commons.wikimedia.org/wiki/File:Slough_Creek_cabin_during_blue_hour_(48689002191).jpg, Public domain (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            73
+        ],
+        "keep": [
+            47,
+            82
+        ],
+        "words": [
+            {
+                "front": "die Hütte",
+                "vi": "nhà gỗ nhỏ",
+                "en": "hut",
+                "x": 36,
+                "y": 66,
+                "label": [
+                    44,
+                    56
+                ],
+                "main": true
+            },
+            {
+                "front": "der Himmel",
+                "vi": "bầu trời",
+                "en": "sky",
+                "x": 82,
+                "y": 51
+            },
+            {
+                "front": "das Fenster",
+                "vi": "cửa sổ",
+                "en": "window",
+                "x": 57,
+                "y": 64,
+                "label": [
+                    62,
+                    64
+                ]
+            }
+        ]
+    },
+    {
+        "code": "di-bo-tren-bien",
+        "title_vi": "Bãi biển trong nắng chiều",
+        "title_en": "Beach in the evening sun",
+        "place": "San Diego, USA",
+        "alt_vi": "Người lướt sóng đi trên bãi cát ướt loá nắng vàng",
+        "alt_en": "A surfer walking across wet sand shining in golden light",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/San_diego_surfer_sunset_%28Unsplash%29.jpg/1920px-San_diego_surfer_sunset_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:San diego surfer sunset (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:San_diego_surfer_sunset_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            47
+        ],
+        "keep": [
+            30,
+            66
+        ],
+        "words": [
+            {
+                "front": "der Strand",
+                "vi": "bãi biển",
+                "en": "beach",
+                "x": 28,
+                "y": 60,
+                "main": true
+            },
+            {
+                "front": "der Surfer",
+                "vi": "người lướt sóng",
+                "en": "surfer",
+                "x": 61,
+                "y": 48,
+                "label": [
+                    58,
+                    49
+                ]
+            },
+            {
+                "front": "die Wolke",
+                "vi": "đám mây",
+                "en": "cloud",
+                "x": 20,
+                "y": 36
+            }
+        ]
+    },
+    {
+        "code": "nha-tho-ben-ho-thu",
+        "title_vi": "Nhà thờ bên hồ mùa thu",
+        "title_en": "Church by an autumn lake",
+        "place": "Eaton, USA",
+        "alt_vi": "Nhà thờ trắng nhỏ giữa rừng thu, sương mỏng phủ trên mặt hồ",
+        "alt_en": "A small white church among autumn trees, thin mist over the lake",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/The_Little_White_Church_%28Unsplash%29.jpg/1920px-The_Little_White_Church_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:The Little White Church (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:The_Little_White_Church_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            18
+        ],
+        "keep": [
+            12.5,
+            48
+        ],
+        "words": [
+            {
+                "front": "die Kirche",
+                "vi": "nhà thờ",
+                "en": "church",
+                "x": 72,
+                "y": 30,
+                "label": [
+                    68,
+                    31
+                ],
+                "main": true
+            },
+            {
+                "front": "das Laub",
+                "vi": "tán lá",
+                "en": "foliage",
+                "x": 40,
+                "y": 26
+            },
+            {
+                "front": "der Nebel",
+                "vi": "sương mù",
+                "en": "fog",
+                "x": 22,
+                "y": 44
+            }
+        ]
+    },
+    {
+        "code": "ngam-hoang-hon",
+        "title_vi": "Ngắm hoàng hôn",
+        "title_en": "Watching the sunset",
+        "place": "Gunnamatta, Australien",
+        "alt_vi": "Người đàn ông đứng trên bãi cát ngắm mặt trời lặn xuống biển",
+        "alt_en": "A man on the sand watching the sun go down over the sea",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Gunnamatta_Sunset_%28Unsplash%29.jpg/1920px-Gunnamatta_Sunset_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Gunnamatta Sunset (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Gunnamatta_Sunset_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            53
+        ],
+        "keep": [
+            34,
+            70
+        ],
+        "words": [
+            {
+                "front": "das Meer",
+                "vi": "biển",
+                "en": "sea",
+                "x": 80,
+                "y": 49,
+                "main": true
+            },
+            {
+                "front": "der Mann",
+                "vi": "người đàn ông",
+                "en": "man",
+                "x": 46,
+                "y": 51,
+                "label": [
+                    41,
+                    51
+                ]
+            },
+            {
+                "front": "der Strand",
+                "vi": "bãi biển",
+                "en": "beach",
+                "x": 76,
+                "y": 65
+            }
+        ]
+    },
+    {
+        "code": "cuc-quang",
+        "title_vi": "Cực quang trên rừng",
+        "title_en": "Northern lights over the forest",
+        "alt_vi": "Cực quang xanh lục nhảy múa trên hàng cây đen thẫm",
+        "alt_en": "Green northern lights dancing above a dark line of trees",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Polar_lights_over_dark_trees_%28Unsplash%29.jpg/1920px-Polar_lights_over_dark_trees_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Polar lights over dark trees (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Polar_lights_over_dark_trees_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            82
+        ],
+        "keep": [
+            52,
+            88
+        ],
+        "words": [
+            {
+                "front": "das Nordlicht",
+                "vi": "cực quang",
+                "en": "northern lights",
+                "x": 80,
+                "y": 64,
+                "main": true
+            },
+            {
+                "front": "der Wald",
+                "vi": "khu rừng",
+                "en": "forest",
+                "x": 16,
+                "y": 78
+            },
+            {
+                "front": "der Himmel",
+                "vi": "bầu trời",
+                "en": "sky",
+                "x": 58,
+                "y": 57
+            }
+        ]
+    },
+    {
+        "code": "nang-qua-vuon-cay",
+        "title_vi": "Nắng qua vườn cây",
+        "title_en": "Sunlight through the orchard",
+        "alt_vi": "Nhà kho cũ và hàng cây trụi lá đổ bóng dài trên cỏ trong nắng thấp",
+        "alt_en": "An old barn and bare trees casting long shadows on the grass in low sun",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Sunset_field_%28Unsplash%29.jpg/1920px-Sunset_field_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Sunset field (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Sunset_field_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            38
+        ],
+        "keep": [
+            25,
+            61
+        ],
+        "words": [
+            {
+                "front": "die Scheune",
+                "vi": "nhà kho",
+                "en": "barn",
+                "x": 20,
+                "y": 41,
+                "label": [
+                    19,
+                    52
+                ],
+                "main": true
+            },
+            {
+                "front": "der Schatten",
+                "vi": "cái bóng",
+                "en": "shadow",
+                "x": 60,
+                "y": 57
+            },
+            {
+                "front": "die Sonne",
+                "vi": "mặt trời",
+                "en": "sun",
+                "x": 43,
+                "y": 39,
+                "label": [
+                    46,
+                    31
+                ]
+            }
+        ]
+    },
+    {
+        "code": "cau-vong",
+        "title_vi": "Cầu vồng trên đồng hoang",
+        "title_en": "Rainbow over the plain",
+        "place": "Great Sand Dunes, USA",
+        "alt_vi": "Cầu vồng vắt qua sườn núi, một cái cây đơn độc giữa đồng",
+        "alt_en": "A rainbow falling across the mountains beside a lone tree on the plain",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Rainbow_and_Lone_Tree_North_of_the_Dunes_%2853206856075%29.jpg/1920px-Rainbow_and_Lone_Tree_North_of_the_Dunes_%2853206856075%29.jpg",
+        "source_note": "Wikimedia Commons, File:Rainbow and Lone Tree North of the Dunes (53206856075).jpg, https://commons.wikimedia.org/wiki/File:Rainbow_and_Lone_Tree_North_of_the_Dunes_(53206856075).jpg, Public domain (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            26
+        ],
+        "keep": [
+            17,
+            53.5
+        ],
+        "words": [
+            {
+                "front": "das Gebirge",
+                "vi": "dãy núi",
+                "en": "mountain range",
+                "x": 25,
+                "y": 28,
+                "main": true
+            },
+            {
+                "front": "der Regenbogen",
+                "vi": "cầu vồng",
+                "en": "rainbow",
+                "x": 78,
+                "y": 36,
+                "label": [
+                    81,
+                    28
+                ]
+            },
+            {
+                "front": "der Baum",
+                "vi": "cái cây",
+                "en": "tree",
+                "x": 55,
+                "y": 45,
+                "label": [
+                    41,
+                    46
+                ]
+            }
+        ]
+    },
+    {
+        "code": "paris-chang-vang",
+        "title_vi": "Paris lúc chạng vạng",
+        "title_en": "Paris at dusk",
+        "place": "Frankreich",
+        "alt_vi": "Vòng đu quay và tháp Eiffel in bóng trên nền trời hồng xanh",
+        "alt_en": "A Ferris wheel and the Eiffel Tower silhouetted against a pink and blue sky",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/The_Skyline_in_Paris_at_Sunset_as_Secretary_Kerry_Visits_the_City_%2831534091195%29.jpg/1920px-The_Skyline_in_Paris_at_Sunset_as_Secretary_Kerry_Visits_the_City_%2831534091195%29.jpg",
+        "source_note": "Wikimedia Commons, File:The Skyline in Paris at Sunset as Secretary Kerry Visits the City (31534091195).jpg, https://commons.wikimedia.org/wiki/File:The_Skyline_in_Paris_at_Sunset_as_Secretary_Kerry_Visits_the_City_(31534091195).jpg, Public domain (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            74
+        ],
+        "keep": [
+            50,
+            80
+        ],
+        "words": [
+            {
+                "front": "der Turm",
+                "vi": "toà tháp",
+                "en": "tower",
+                "x": 60,
+                "y": 67,
+                "label": [
+                    54,
+                    69
+                ],
+                "main": true
+            },
+            {
+                "front": "die Wolke",
+                "vi": "đám mây",
+                "en": "cloud",
+                "x": 28,
+                "y": 63
+            },
+            {
+                "front": "das Riesenrad",
+                "vi": "vòng đu quay",
+                "en": "Ferris wheel",
+                "x": 73,
+                "y": 65,
+                "label": [
+                    80,
+                    60
+                ]
+            }
+        ]
+    },
+    {
+        "code": "co-trong-nang",
+        "title_vi": "Đồng cỏ ngược nắng",
+        "title_en": "Meadow against the sun",
+        "alt_vi": "Bông cỏ lấp lánh trong nắng, phía sau là cái cây và dãy đồi thấp",
+        "alt_en": "Grass glittering in the sun with a tree and low hills behind it",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Dapo_Oni_2016_%28Unsplash%29.jpg/1920px-Dapo_Oni_2016_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Dapo Oni 2016 (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Dapo_Oni_2016_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            30
+        ],
+        "keep": [
+            19,
+            56
+        ],
+        "words": [
+            {
+                "front": "der Baum",
+                "vi": "cái cây",
+                "en": "tree",
+                "x": 19,
+                "y": 34,
+                "label": [
+                    19,
+                    44
+                ],
+                "main": true
+            },
+            {
+                "front": "der Hügel",
+                "vi": "ngọn đồi",
+                "en": "hill",
+                "x": 80,
+                "y": 38
+            },
+            {
+                "front": "das Gras",
+                "vi": "cỏ",
+                "en": "grass",
+                "x": 60,
+                "y": 52
+            }
+        ]
+    },
+    {
+        "code": "may-cam-tren-ho",
+        "title_vi": "Mây cam trên hồ",
+        "title_en": "Orange clouds over the lake",
+        "place": "Yellowstone, USA",
+        "alt_vi": "Mây cam rực cả bầu trời, soi xuống mặt hồ lặng",
+        "alt_en": "Glowing orange clouds filling the sky above a calm lake",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Sunrise_on_Yellowstone_Lake_%28Flat_Mountain_Arm%29_%2832985162453%29.jpg/1920px-Sunrise_on_Yellowstone_Lake_%28Flat_Mountain_Arm%29_%2832985162453%29.jpg",
+        "source_note": "Wikimedia Commons, File:Sunrise on Yellowstone Lake (Flat Mountain Arm) (32985162453).jpg, https://commons.wikimedia.org/wiki/File:Sunrise_on_Yellowstone_Lake_(Flat_Mountain_Arm)_(32985162453).jpg, Public domain (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            31
+        ],
+        "keep": [
+            20,
+            56
+        ],
+        "words": [
+            {
+                "front": "der Horizont",
+                "vi": "chân trời",
+                "en": "horizon",
+                "x": 26,
+                "y": 51,
+                "main": true
+            },
+            {
+                "front": "die Wolke",
+                "vi": "đám mây",
+                "en": "cloud",
+                "x": 62,
+                "y": 28
+            },
+            {
+                "front": "der See",
+                "vi": "cái hồ",
+                "en": "lake",
+                "x": 76,
+                "y": 52
+            }
+        ]
+    },
+    {
+        "code": "hang-cay-mua-thu",
+        "title_vi": "Nắng sớm qua hàng cây",
+        "title_en": "Sunrise behind the aspens",
+        "place": "Utah, USA",
+        "alt_vi": "Mặt trời ló sau hàng cây lá vàng trên triền đồi",
+        "alt_en": "The sun peeking through a row of golden trees on a hillside",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Sage_and_aspen_sunrise_%2853250898246%29.jpg/1920px-Sage_and_aspen_sunrise_%2853250898246%29.jpg",
+        "source_note": "Wikimedia Commons, File:Sage and aspen sunrise (53250898246).jpg, https://commons.wikimedia.org/wiki/File:Sage_and_aspen_sunrise_(53250898246).jpg, Public domain (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            42
+        ],
+        "keep": [
+            26.5,
+            63
+        ],
+        "words": [
+            {
+                "front": "das Laub",
+                "vi": "tán lá",
+                "en": "foliage",
+                "x": 78,
+                "y": 34,
+                "main": true
+            },
+            {
+                "front": "die Sonne",
+                "vi": "mặt trời",
+                "en": "sun",
+                "x": 55,
+                "y": 43,
+                "label": [
+                    55,
+                    50
+                ]
+            },
+            {
+                "front": "der Baum",
+                "vi": "cái cây",
+                "en": "tree",
+                "x": 30,
+                "y": 42
+            }
+        ]
+    },
+    {
+        "code": "ho-suong-som",
+        "title_vi": "Sương trên mặt hồ",
+        "title_en": "Mist on the lake",
+        "place": "Portage Lake, Alaska",
+        "alt_vi": "Dải sương trắng nằm giữa những ngọn núi và bóng của chúng dưới hồ",
+        "alt_en": "A band of white mist between the mountains and their reflection in the lake",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Misty_morning-Chugach-SAO-013_%2852502228147%29.jpg/1920px-Misty_morning-Chugach-SAO-013_%2852502228147%29.jpg",
+        "source_note": "Wikimedia Commons, File:Misty morning-Chugach-SAO-013 (52502228147).jpg, https://commons.wikimedia.org/wiki/File:Misty_morning-Chugach-SAO-013_(52502228147).jpg, Public domain (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            53
+        ],
+        "keep": [
+            30,
+            73
+        ],
+        "words": [
+            {
+                "front": "der Nebel",
+                "vi": "sương mù",
+                "en": "fog",
+                "x": 28,
+                "y": 56,
+                "main": true
+            },
+            {
+                "front": "die Spiegelung",
+                "vi": "hình phản chiếu",
+                "en": "reflection",
+                "x": 62,
+                "y": 69
+            },
+            {
+                "front": "der Gipfel",
+                "vi": "đỉnh núi",
+                "en": "peak",
+                "x": 66,
+                "y": 36,
+                "label": [
+                    66,
+                    40
+                ]
+            }
+        ]
+    },
+    {
+        "code": "nui-vang-ben-ho",
+        "title_vi": "Núi vàng bên hồ",
+        "title_en": "Golden mountain by the lake",
+        "place": "Isolation Lake, USA",
+        "alt_vi": "Ngọn núi đá bừng sáng trong nắng cuối ngày, soi xuống hồ",
+        "alt_en": "A rocky mountain ablaze in the last sun, reflected in a lake",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Snow_and_sunset_at_Isolation_Lake_%28Unsplash%29.jpg/1920px-Snow_and_sunset_at_Isolation_Lake_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Snow and sunset at Isolation Lake (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Snow_and_sunset_at_Isolation_Lake_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            47
+        ],
+        "keep": [
+            27,
+            70
+        ],
+        "words": [
+            {
+                "front": "der See",
+                "vi": "cái hồ",
+                "en": "lake",
+                "x": 62,
+                "y": 63,
+                "main": true
+            },
+            {
+                "front": "der Felsen",
+                "vi": "tảng đá",
+                "en": "rock",
+                "x": 48,
+                "y": 41
+            },
+            {
+                "front": "der Stein",
+                "vi": "hòn đá",
+                "en": "stone",
+                "x": 12,
+                "y": 60
+            }
+        ]
+    },
+    {
+        "code": "nui-hong-cuoi-ngay",
+        "title_vi": "Núi hồng cuối ngày",
+        "title_en": "Rosy mountain at day's end",
+        "alt_vi": "Ngọn đồi tuyết ửng hồng dưới lớp mây chiều",
+        "alt_en": "A snowy hill glowing pink below the evening clouds",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Golden_hour_on_Cerro_Abrigo._%284c832338-992c-442f-874c-be435f382f30%29.JPG/1920px-Golden_hour_on_Cerro_Abrigo._%284c832338-992c-442f-874c-be435f382f30%29.JPG",
+        "source_note": "Wikimedia Commons, File:Golden hour on Cerro Abrigo. (4c832338-992c-442f-874c-be435f382f30).JPG, https://commons.wikimedia.org/wiki/File:Golden_hour_on_Cerro_Abrigo._(4c832338-992c-442f-874c-be435f382f30).JPG, Public domain (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            96
+        ],
+        "keep": [
+            61,
+            97
+        ],
+        "words": [
+            {
+                "front": "der Schnee",
+                "vi": "tuyết",
+                "en": "snow",
+                "x": 34,
+                "y": 84,
+                "main": true
+            },
+            {
+                "front": "die Wolke",
+                "vi": "đám mây",
+                "en": "cloud",
+                "x": 28,
+                "y": 67
+            },
+            {
+                "front": "der Hang",
+                "vi": "sườn dốc",
+                "en": "slope",
+                "x": 78,
+                "y": 80,
+                "label": [
+                    69,
+                    87
+                ]
+            }
+        ]
+    },
+    {
+        "code": "dai-ngan-ha",
+        "title_vi": "Dải Ngân Hà trên núi",
+        "title_en": "Milky Way over the mountains",
+        "alt_vi": "Dải Ngân Hà dựng lên từ rặng núi đen giữa trời đầy sao",
+        "alt_en": "The Milky Way rising from a dark ridge in a sky full of stars",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Milky_Way_over_the_San_Francisco_Peaks.jpg/1920px-Milky_Way_over_the_San_Francisco_Peaks.jpg",
+        "source_note": "Wikimedia Commons, File:Milky Way over the San Francisco Peaks.jpg, https://commons.wikimedia.org/wiki/File:Milky_Way_over_the_San_Francisco_Peaks.jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            71
+        ],
+        "keep": [
+            45,
+            81
+        ],
+        "words": [
+            {
+                "front": "der Stern",
+                "vi": "ngôi sao",
+                "en": "star",
+                "x": 24,
+                "y": 54,
+                "main": true
+            },
+            {
+                "front": "die Milchstraße",
+                "vi": "dải Ngân Hà",
+                "en": "Milky Way",
+                "x": 56,
+                "y": 62,
+                "label": [
+                    62,
+                    58
+                ]
+            },
+            {
+                "front": "der Berg",
+                "vi": "ngọn núi",
+                "en": "mountain",
+                "x": 28,
+                "y": 77
+            }
+        ]
+    },
+    {
+        "code": "khuc-song-uon",
+        "title_vi": "Khúc sông uốn trong nắng sớm",
+        "title_en": "River bend at dawn",
+        "alt_vi": "Dòng sông uốn khúc lấp lánh dưới thung lũng lúc mặt trời lên",
+        "alt_en": "A river winding and glinting through the valley at sunrise",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Dawn-landscape-mountains-nature-3_%2824243399521%29.jpg/1920px-Dawn-landscape-mountains-nature-3_%2824243399521%29.jpg",
+        "source_note": "Wikimedia Commons, File:Dawn-landscape-mountains-nature-3 (24243399521).jpg, https://commons.wikimedia.org/wiki/File:Dawn-landscape-mountains-nature-3_(24243399521).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            65
+        ],
+        "keep": [
+            41,
+            78
+        ],
+        "words": [
+            {
+                "front": "der Himmel",
+                "vi": "bầu trời",
+                "en": "sky",
+                "x": 40,
+                "y": 48,
+                "main": true
+            },
+            {
+                "front": "der Fluss",
+                "vi": "dòng sông",
+                "en": "river",
+                "x": 44,
+                "y": 66,
+                "label": [
+                    30,
+                    72
+                ]
+            },
+            {
+                "front": "der Hügel",
+                "vi": "ngọn đồi",
+                "en": "hill",
+                "x": 82,
+                "y": 68
+            }
+        ]
+    },
+    {
+        "code": "nha-do-trong-tuyet",
+        "title_vi": "Nhà đỏ trong tuyết",
+        "title_en": "Red house in the snow",
+        "place": "Dalvík, Island",
+        "alt_vi": "Ngôi nhà đỏ nhỏ xíu giữa tuyết trắng, sau lưng là biển và núi",
+        "alt_en": "A tiny red house in white snow with the sea and mountains behind",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/A_cabin_with_snow_by_the_lake_%28Unsplash%29.jpg/1920px-A_cabin_with_snow_by_the_lake_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:A cabin with snow by the lake (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:A_cabin_with_snow_by_the_lake_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            76
+        ],
+        "keep": [
+            48,
+            84
+        ],
+        "words": [
+            {
+                "front": "das Haus",
+                "vi": "ngôi nhà",
+                "en": "house",
+                "x": 50,
+                "y": 72,
+                "label": [
+                    43,
+                    72
+                ],
+                "main": true
+            },
+            {
+                "front": "der Schnee",
+                "vi": "tuyết",
+                "en": "snow",
+                "x": 75,
+                "y": 79
+            },
+            {
+                "front": "der Berg",
+                "vi": "ngọn núi",
+                "en": "mountain",
+                "x": 36,
+                "y": 57
+            }
+        ]
+    },
+    {
+        "code": "nha-go-giua-dong-hoa",
+        "title_vi": "Nhà gỗ giữa đồng hoa",
+        "title_en": "Hut among the crocuses",
+        "place": "Tatra, Polen",
+        "alt_vi": "Nhà gỗ bên sườn đồi đầy hoa nghệ tây tím, xa xa là núi tuyết",
+        "alt_en": "A wooden hut on a slope full of purple crocuses with snowy peaks beyond",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Hillside-cabin-and-crocus_%28Unsplash%29.jpg/1920px-Hillside-cabin-and-crocus_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Hillside-cabin-and-crocus (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Hillside-cabin-and-crocus_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            65
+        ],
+        "keep": [
+            41,
+            78
+        ],
+        "words": [
+            {
+                "front": "die Hütte",
+                "vi": "nhà gỗ nhỏ",
+                "en": "hut",
+                "x": 26,
+                "y": 64,
+                "label": [
+                    40,
+                    61
+                ],
+                "main": true
+            },
+            {
+                "front": "der Krokus",
+                "vi": "hoa nghệ tây",
+                "en": "crocus",
+                "x": 66,
+                "y": 68
+            },
+            {
+                "front": "der Berg",
+                "vi": "ngọn núi",
+                "en": "mountain",
+                "x": 44,
+                "y": 46
+            }
+        ]
+    },
+    {
+        "code": "cau-tau-chieu-ta",
+        "title_vi": "Cầu tàu lúc chiều tà",
+        "title_en": "Jetty at dusk",
+        "place": "Strahan, Australien",
+        "alt_vi": "Cầu tàu gỗ vươn ra mặt nước phẳng dưới trời tím hồng",
+        "alt_en": "A wooden jetty reaching into still water under a pink and purple sky",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Sunset_by_the_Pier_%28Unsplash%29.jpg/1920px-Sunset_by_the_Pier_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Sunset by the Pier (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Sunset_by_the_Pier_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            60
+        ],
+        "keep": [
+            38,
+            74
+        ],
+        "words": [
+            {
+                "front": "das Wasser",
+                "vi": "nước",
+                "en": "water",
+                "x": 84,
+                "y": 60,
+                "main": true
+            },
+            {
+                "front": "der Steg",
+                "vi": "cầu tàu",
+                "en": "jetty",
+                "x": 51,
+                "y": 63
+            },
+            {
+                "front": "der Horizont",
+                "vi": "chân trời",
+                "en": "horizon",
+                "x": 16,
+                "y": 45
+            }
+        ]
+    },
+    {
+        "code": "cheo-kayak",
+        "title_vi": "Chèo về phía mặt trời",
+        "title_en": "Paddling towards the sun",
+        "alt_vi": "Người chèo kayak một mình trên biển lặng lúc mặt trời mọc",
+        "alt_en": "A lone kayaker on a calm sea at sunrise",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Chasing_the_horizon.jpg/1920px-Chasing_the_horizon.jpg",
+        "source_note": "Wikimedia Commons, File:Chasing the horizon.jpg, https://commons.wikimedia.org/wiki/File:Chasing_the_horizon.jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            82
+        ],
+        "keep": [
+            52,
+            88
+        ],
+        "words": [
+            {
+                "front": "das Meer",
+                "vi": "biển",
+                "en": "sea",
+                "x": 78,
+                "y": 72,
+                "main": true
+            },
+            {
+                "front": "das Kajak",
+                "vi": "thuyền kayak",
+                "en": "kayak",
+                "x": 41,
+                "y": 74,
+                "label": [
+                    31,
+                    76
+                ]
+            },
+            {
+                "front": "die Sonne",
+                "vi": "mặt trời",
+                "en": "sun",
+                "x": 50,
+                "y": 62,
+                "label": [
+                    56,
+                    61
+                ]
+            }
+        ]
+    },
+    {
+        "code": "luot-song",
+        "title_vi": "Lướt sóng chiều vàng",
+        "title_en": "Golden surf",
+        "place": "Mexiko",
+        "alt_vi": "Người ôm ván lướt sóng đứng giữa những con sóng vàng óng",
+        "alt_en": "A surfer with a board standing among golden waves",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Orange_sunset_surfer_%28Unsplash%29.jpg/1920px-Orange_sunset_surfer_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Orange sunset surfer (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Orange_sunset_surfer_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            76
+        ],
+        "keep": [
+            46,
+            85
+        ],
+        "words": [
+            {
+                "front": "die Welle",
+                "vi": "con sóng",
+                "en": "wave",
+                "x": 24,
+                "y": 74,
+                "main": true
+            },
+            {
+                "front": "das Surfbrett",
+                "vi": "ván lướt sóng",
+                "en": "surfboard",
+                "x": 74,
+                "y": 73,
+                "label": [
+                    81,
+                    74
+                ]
+            },
+            {
+                "front": "die Insel",
+                "vi": "hòn đảo",
+                "en": "island",
+                "x": 48,
+                "y": 53
+            }
+        ]
+    },
+    {
+        "code": "coi-gio-binh-minh",
+        "title_vi": "Tua-bin gió lúc bình minh",
+        "title_en": "Wind turbines at sunrise",
+        "place": "Biedesheim, Deutschland",
+        "alt_vi": "Mặt trời đỏ rực mọc sau cánh đồng có những tua-bin gió",
+        "alt_en": "A blazing red sun rising behind a field of wind turbines",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Wind_turbines_at_sunrise_%28Unsplash%29.jpg/1920px-Wind_turbines_at_sunrise_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Wind turbines at sunrise (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Wind_turbines_at_sunrise_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            57
+        ],
+        "keep": [
+            36,
+            73
+        ],
+        "words": [
+            {
+                "front": "das Windrad",
+                "vi": "tua-bin gió",
+                "en": "wind turbine",
+                "x": 22,
+                "y": 50,
+                "label": [
+                    29,
+                    43
+                ],
+                "main": true
+            },
+            {
+                "front": "die Wolke",
+                "vi": "đám mây",
+                "en": "cloud",
+                "x": 74,
+                "y": 43
+            },
+            {
+                "front": "die Sonne",
+                "vi": "mặt trời",
+                "en": "sun",
+                "x": 50,
+                "y": 66,
+                "label": [
+                    60,
+                    69
+                ]
+            }
+        ]
+    },
+    {
+        "code": "huou-trong-suong",
+        "title_vi": "Hươu trong sương sớm",
+        "title_en": "Deer in the morning mist",
+        "place": "London, England",
+        "alt_vi": "Hai con hươu trong màn sương vàng buổi sớm",
+        "alt_en": "Two deer in golden morning mist",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Grazing_At_Dawn_%28Unsplash%29.jpg/1920px-Grazing_At_Dawn_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Grazing At Dawn (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Grazing_At_Dawn_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            58
+        ],
+        "keep": [
+            37,
+            73
+        ],
+        "words": [
+            {
+                "front": "der Hirsch",
+                "vi": "con hươu",
+                "en": "stag",
+                "x": 43,
+                "y": 52,
+                "label": [
+                    48,
+                    57
+                ],
+                "main": true
+            },
+            {
+                "front": "der Nebel",
+                "vi": "sương mù",
+                "en": "fog",
+                "x": 88,
+                "y": 45
+            },
+            {
+                "front": "das Gras",
+                "vi": "cỏ",
+                "en": "grass",
+                "x": 24,
+                "y": 68
+            }
+        ]
+    },
+    {
+        "code": "nha-vang-ben-bien",
+        "title_vi": "Nhà vàng bên biển",
+        "title_en": "Yellow house by the sea",
+        "place": "Lofoten, Norwegen",
+        "alt_vi": "Nhà gỗ vàng và đỏ mái cỏ bên bờ biển phủ tuyết",
+        "alt_en": "Yellow and red wooden houses with grass roofs on a snowy shore",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Cabins_%28Unsplash%29.jpg/1920px-Cabins_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Cabins (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Cabins_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            72
+        ],
+        "keep": [
+            45.5,
+            82
+        ],
+        "words": [
+            {
+                "front": "das Meer",
+                "vi": "biển",
+                "en": "sea",
+                "x": 22,
+                "y": 58,
+                "main": true
+            },
+            {
+                "front": "das Dach",
+                "vi": "mái nhà",
+                "en": "roof",
+                "x": 84,
+                "y": 56
+            },
+            {
+                "front": "der Schnee",
+                "vi": "tuyết",
+                "en": "snow",
+                "x": 48,
+                "y": 78
+            }
+        ]
+    },
+    {
+        "code": "khinh-khi-cau-soi-bong",
+        "title_vi": "Khinh khí cầu trên hồ",
+        "title_en": "Hot-air balloon over the lake",
+        "place": "Napa Valley, USA",
+        "alt_vi": "Khinh khí cầu nhiều màu bay trên vườn nho và mặt hồ mờ sương",
+        "alt_en": "A colourful balloon floating over vineyards and a misty lake",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Hot_air_balloon_%28Unsplash%29.jpg/1920px-Hot_air_balloon_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Hot air balloon (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Hot_air_balloon_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            20
+        ],
+        "keep": [
+            12.5,
+            51
+        ],
+        "words": [
+            {
+                "front": "der Hügel",
+                "vi": "ngọn đồi",
+                "en": "hill",
+                "x": 46,
+                "y": 37,
+                "main": true
+            },
+            {
+                "front": "der Heißluftballon",
+                "vi": "khinh khí cầu",
+                "en": "hot-air balloon",
+                "x": 75,
+                "y": 25,
+                "label": [
+                    74,
+                    43
+                ]
+            },
+            {
+                "front": "der Weinberg",
+                "vi": "vườn nho",
+                "en": "vineyard",
+                "x": 22,
+                "y": 46
+            }
+        ]
+    },
+    {
+        "code": "london-chang-vang",
+        "title_vi": "London lúc chạng vạng",
+        "title_en": "London at dusk",
+        "place": "England",
+        "alt_vi": "Tháp đồng hồ Big Ben và cầu Westminster in bóng trên trời chiều",
+        "alt_en": "Big Ben and Westminster Bridge silhouetted against the evening sky",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Westminster_Bridge_seen_from_the_south_2016-unsplash.jpg/1920px-Westminster_Bridge_seen_from_the_south_2016-unsplash.jpg",
+        "source_note": "Wikimedia Commons, File:Westminster Bridge seen from the south 2016-unsplash.jpg, https://commons.wikimedia.org/wiki/File:Westminster_Bridge_seen_from_the_south_2016-unsplash.jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            48
+        ],
+        "keep": [
+            31,
+            66
+        ],
+        "words": [
+            {
+                "front": "die Brücke",
+                "vi": "cây cầu",
+                "en": "bridge",
+                "x": 26,
+                "y": 59,
+                "main": true
+            },
+            {
+                "front": "die Uhr",
+                "vi": "đồng hồ",
+                "en": "clock",
+                "x": 55,
+                "y": 43,
+                "label": [
+                    60,
+                    42
+                ]
+            },
+            {
+                "front": "das Gebäude",
+                "vi": "toà nhà",
+                "en": "building",
+                "x": 80,
+                "y": 54
+            }
+        ]
+    },
+    {
+        "code": "con-cat-chieu",
+        "title_vi": "Cồn cát dưới chân núi",
+        "title_en": "Dunes below the mountains",
+        "place": "Utah, USA",
+        "alt_vi": "Cồn cát hồng mịn trải dài dưới rặng núi chiều",
+        "alt_en": "Soft pink dunes stretching below an evening mountain range",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Utah_Dunes_Landscape_-_West_Desert_District.jpg/1920px-Utah_Dunes_Landscape_-_West_Desert_District.jpg",
+        "source_note": "Wikimedia Commons, File:Utah Dunes Landscape - West Desert District.jpg, https://commons.wikimedia.org/wiki/File:Utah_Dunes_Landscape_-_West_Desert_District.jpg, Public domain (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            18
+        ],
+        "keep": [
+            11,
+            47.5
+        ],
+        "words": [
+            {
+                "front": "die Düne",
+                "vi": "cồn cát",
+                "en": "dune",
+                "x": 24,
+                "y": 42,
+                "main": true
+            },
+            {
+                "front": "das Gebirge",
+                "vi": "dãy núi",
+                "en": "mountain range",
+                "x": 52,
+                "y": 24
+            },
+            {
+                "front": "der Sand",
+                "vi": "cát",
+                "en": "sand",
+                "x": 80,
+                "y": 45
+            }
+        ]
+    },
+    {
+        "code": "rung-bang-ben-ho",
+        "title_vi": "Rừng phủ băng bên hồ",
+        "title_en": "Frosted forest by the lake",
+        "place": "Lake Louise, Kanada",
+        "alt_vi": "Rừng thông trắng băng giá đứng bên mặt hồ xanh ngọc",
+        "alt_en": "A white frosted forest beside a turquoise lake",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Lake_Louise_%28Unsplash_FJQAjFZwz0w%29.jpg/1920px-Lake_Louise_%28Unsplash_FJQAjFZwz0w%29.jpg",
+        "source_note": "Wikimedia Commons, File:Lake Louise (Unsplash FJQAjFZwz0w).jpg, https://commons.wikimedia.org/wiki/File:Lake_Louise_(Unsplash_FJQAjFZwz0w).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            58
+        ],
+        "keep": [
+            37,
+            73
+        ],
+        "words": [
+            {
+                "front": "das Ufer",
+                "vi": "bờ hồ",
+                "en": "shore",
+                "x": 50,
+                "y": 55,
+                "main": true
+            },
+            {
+                "front": "der Wald",
+                "vi": "khu rừng",
+                "en": "forest",
+                "x": 24,
+                "y": 43
+            },
+            {
+                "front": "der See",
+                "vi": "cái hồ",
+                "en": "lake",
+                "x": 72,
+                "y": 67
+            }
+        ]
+    },
+    {
+        "code": "doi-lop-lop",
+        "title_vi": "Những lớp đồi lúc bình minh",
+        "title_en": "Layers of hills at sunrise",
+        "place": "Shenandoah, USA",
+        "alt_vi": "Mặt trời đỏ mọc sau những lớp đồi xanh mờ",
+        "alt_en": "A red sun rising behind layers of misty blue hills",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Late_Fall_Sunrise_%2822683263486%29.jpg/1920px-Late_Fall_Sunrise_%2822683263486%29.jpg",
+        "source_note": "Wikimedia Commons, File:Late Fall Sunrise (22683263486).jpg, https://commons.wikimedia.org/wiki/File:Late_Fall_Sunrise_(22683263486).jpg, Public domain (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            16
+        ],
+        "keep": [
+            10,
+            53
+        ],
+        "words": [
+            {
+                "front": "der Hügel",
+                "vi": "ngọn đồi",
+                "en": "hill",
+                "x": 28,
+                "y": 41,
+                "main": true
+            },
+            {
+                "front": "die Sonne",
+                "vi": "mặt trời",
+                "en": "sun",
+                "x": 70,
+                "y": 22,
+                "label": [
+                    70,
+                    18
+                ]
+            },
+            {
+                "front": "der Wald",
+                "vi": "khu rừng",
+                "en": "forest",
+                "x": 80,
+                "y": 47
+            }
+        ]
+    },
+    {
+        "code": "may-ngang-nui",
+        "title_vi": "Mây vắt ngang núi",
+        "title_en": "Clouds drifting across the peaks",
+        "alt_vi": "Dải mây hồng vắt ngang sườn núi, trên cao là đỉnh tuyết",
+        "alt_en": "Pink clouds drifting across the slopes below snowy peaks",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Summits_in_the_sky_%28Unsplash%29.jpg/1920px-Summits_in_the_sky_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Summits in the sky (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Summits_in_the_sky_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            58
+        ],
+        "keep": [
+            37,
+            73
+        ],
+        "words": [
+            {
+                "front": "die Wolke",
+                "vi": "đám mây",
+                "en": "cloud",
+                "x": 53,
+                "y": 67,
+                "main": true
+            },
+            {
+                "front": "der Gipfel",
+                "vi": "đỉnh núi",
+                "en": "peak",
+                "x": 80,
+                "y": 43
+            },
+            {
+                "front": "der Schnee",
+                "vi": "tuyết",
+                "en": "snow",
+                "x": 24,
+                "y": 53
+            }
+        ]
+    },
+    {
+        "code": "duong-ham-la-vang",
+        "title_vi": "Con đường mùa thu",
+        "title_en": "Autumn path",
+        "alt_vi": "Lối đi phủ lá vàng dẫn vào vòm sáng giữa rừng thu",
+        "alt_en": "A leaf-covered path leading into the light of an autumn wood",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Pexels-photo-1114896.jpg/1920px-Pexels-photo-1114896.jpg",
+        "source_note": "Wikimedia Commons, File:Pexels-photo-1114896.jpg, https://commons.wikimedia.org/wiki/File:Pexels-photo-1114896.jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            61
+        ],
+        "keep": [
+            39,
+            75
+        ],
+        "words": [
+            {
+                "front": "das Laub",
+                "vi": "tán lá",
+                "en": "foliage",
+                "x": 74,
+                "y": 46,
+                "main": true
+            },
+            {
+                "front": "der Weg",
+                "vi": "lối đi",
+                "en": "path",
+                "x": 48,
+                "y": 71
+            },
+            {
+                "front": "der Baum",
+                "vi": "cái cây",
+                "en": "tree",
+                "x": 17,
+                "y": 50
+            }
+        ]
+    },
+    {
+        "code": "cay-don-doc",
+        "title_vi": "Cái cây giữa đồng",
+        "title_en": "A tree in the open field",
+        "place": "Oregon, USA",
+        "alt_vi": "Một cái cây xanh đứng giữa cánh đồng cỏ vàng",
+        "alt_en": "A green tree standing alone in a golden field",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Lone_Tree_%2811469025963%29.jpg/1920px-Lone_Tree_%2811469025963%29.jpg",
+        "source_note": "Wikimedia Commons, File:Lone Tree (11469025963).jpg, https://commons.wikimedia.org/wiki/File:Lone_Tree_(11469025963).jpg, Public domain (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            42
+        ],
+        "keep": [
+            27,
+            63.5
+        ],
+        "words": [
+            {
+                "front": "der Baum",
+                "vi": "cái cây",
+                "en": "tree",
+                "x": 50,
+                "y": 43,
+                "label": [
+                    61,
+                    48
+                ],
+                "main": true
+            },
+            {
+                "front": "das Feld",
+                "vi": "cánh đồng",
+                "en": "field",
+                "x": 24,
+                "y": 57
+            },
+            {
+                "front": "der Himmel",
+                "vi": "bầu trời",
+                "en": "sky",
+                "x": 82,
+                "y": 36
+            }
+        ]
+    },
+    {
+        "code": "nui-tim",
+        "title_vi": "Núi tím lúc chạng vạng",
+        "title_en": "Purple mountains at dusk",
+        "place": "Mount Le Conte, USA",
+        "alt_vi": "Những lớp núi tím xanh dưới bầu trời hồng cam",
+        "alt_en": "Layers of blue and purple mountains under a pink-orange sky",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Mountainous_landscape_at_dusk_%28Unsplash%29.jpg/1920px-Mountainous_landscape_at_dusk_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Mountainous landscape at dusk (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Mountainous_landscape_at_dusk_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            33
+        ],
+        "keep": [
+            15,
+            70
+        ],
+        "words": [
+            {
+                "front": "das Tal",
+                "vi": "thung lũng",
+                "en": "valley",
+                "x": 65,
+                "y": 48,
+                "main": true
+            },
+            {
+                "front": "der Himmel",
+                "vi": "bầu trời",
+                "en": "sky",
+                "x": 32,
+                "y": 24
+            },
+            {
+                "front": "der Berg",
+                "vi": "ngọn núi",
+                "en": "mountain",
+                "x": 20,
+                "y": 45
+            }
+        ]
+    },
+    {
+        "code": "rung-chim-trong-suong",
+        "title_vi": "Rừng chìm trong sương",
+        "title_en": "Forest sinking into fog",
+        "alt_vi": "Sương sớm phủ trên cánh rừng, nắng nhạt chiếu trên biển sương",
+        "alt_en": "Early fog lying over the forest, pale sunlight on top of it",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/-conservationlands15_Social_Media_Takeover%2C_Jan_15th%2C_Elkhorn_Mountain_Wilderness_%2816101654539%29.jpg/1920px--conservationlands15_Social_Media_Takeover%2C_Jan_15th%2C_Elkhorn_Mountain_Wilderness_%2816101654539%29.jpg",
+        "source_note": "Wikimedia Commons, File:-conservationlands15 Social Media Takeover, Jan 15th, Elkhorn Mountain Wilderness (16101654539).jpg, https://commons.wikimedia.org/wiki/File:-conservationlands15_Social_Media_Takeover,_Jan_15th,_Elkhorn_Mountain_Wilderness_(16101654539).jpg, Public domain (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            10
+        ],
+        "keep": [
+            7,
+            43
+        ],
+        "words": [
+            {
+                "front": "der Wald",
+                "vi": "khu rừng",
+                "en": "forest",
+                "x": 22,
+                "y": 37,
+                "main": true
+            },
+            {
+                "front": "der Nebel",
+                "vi": "sương mù",
+                "en": "fog",
+                "x": 38,
+                "y": 20
+            },
+            {
+                "front": "der Hügel",
+                "vi": "ngọn đồi",
+                "en": "hill",
+                "x": 76,
+                "y": 12
+            }
+        ]
+    },
+    {
+        "code": "dem-trang",
+        "title_vi": "Đêm trăng trên đồi",
+        "title_en": "Full moon over the hill",
+        "place": "Mount Tamalpais, USA",
+        "alt_vi": "Trăng tròn trên triền đồi, vài người ngồi ngắm in bóng đen",
+        "alt_en": "A full moon over a hill where a few people sit watching in silhouette",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Moon_over_Mount_Tamalpais_%28Unsplash%29.jpg/1920px-Moon_over_Mount_Tamalpais_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Moon over Mount Tamalpais (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Moon_over_Mount_Tamalpais_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            65
+        ],
+        "keep": [
+            40,
+            78
+        ],
+        "words": [
+            {
+                "front": "der Mond",
+                "vi": "mặt trăng",
+                "en": "moon",
+                "x": 15,
+                "y": 47,
+                "label": [
+                    20,
+                    46
+                ],
+                "main": true
+            },
+            {
+                "front": "der Hügel",
+                "vi": "ngọn đồi",
+                "en": "hill",
+                "x": 68,
+                "y": 72
+            },
+            {
+                "front": "der Mensch",
+                "vi": "con người",
+                "en": "person",
+                "x": 41,
+                "y": 58,
+                "label": [
+                    41,
+                    66
+                ]
+            }
+        ]
+    },
+    {
+        "code": "thuyen-buom-hoang-hon",
+        "title_vi": "Thuyền buồm lúc hoàng hôn",
+        "title_en": "Sailing boat at sunset",
+        "alt_vi": "Thuyền buồm nhỏ trôi trên mặt nước đỏ rực lúc mặt trời lặn",
+        "alt_en": "A small sailing boat on blazing red water at sunset",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Sailboat_on_water_at_sunset.jpg/1920px-Sailboat_on_water_at_sunset.jpg",
+        "source_note": "Wikimedia Commons, File:Sailboat on water at sunset.jpg, https://commons.wikimedia.org/wiki/File:Sailboat_on_water_at_sunset.jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            73
+        ],
+        "keep": [
+            42,
+            84
+        ],
+        "words": [
+            {
+                "front": "das Segelboot",
+                "vi": "thuyền buồm",
+                "en": "sailing boat",
+                "x": 75,
+                "y": 67,
+                "label": [
+                    80,
+                    69
+                ],
+                "main": true
+            },
+            {
+                "front": "die Wolke",
+                "vi": "đám mây",
+                "en": "cloud",
+                "x": 28,
+                "y": 50
+            },
+            {
+                "front": "die Sonne",
+                "vi": "mặt trời",
+                "en": "sun",
+                "x": 50,
+                "y": 64,
+                "label": [
+                    44,
+                    64
+                ]
+            }
+        ]
+    },
+    {
+        "code": "dong-hoa-nghe-tay",
+        "title_vi": "Dốc hoa tím dưới núi tuyết",
+        "title_en": "Purple slope below the snow",
+        "alt_vi": "Sườn đồi phủ kín hoa tím dưới chân núi tuyết",
+        "alt_en": "A hillside covered in purple flowers below snowy mountains",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Dawid_Zawi%C5%82a_2017-03-17_%28Unsplash_STYMkcXsE_8%29.jpg/1920px-Dawid_Zawi%C5%82a_2017-03-17_%28Unsplash_STYMkcXsE_8%29.jpg",
+        "source_note": "Wikimedia Commons, File:Dawid Zawiła 2017-03-17 (Unsplash STYMkcXsE 8).jpg, https://commons.wikimedia.org/wiki/File:Dawid_Zawi%C5%82a_2017-03-17_(Unsplash_STYMkcXsE_8).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            14
+        ],
+        "keep": [
+            9,
+            45
+        ],
+        "words": [
+            {
+                "front": "die Blume",
+                "vi": "bông hoa",
+                "en": "flower",
+                "x": 80,
+                "y": 40,
+                "main": true
+            },
+            {
+                "front": "der Berg",
+                "vi": "ngọn núi",
+                "en": "mountain",
+                "x": 50,
+                "y": 19
+            },
+            {
+                "front": "die Tanne",
+                "vi": "cây linh sam",
+                "en": "fir",
+                "x": 38,
+                "y": 35
+            }
+        ]
+    },
+    {
+        "code": "nha-kho-tren-dong-co",
+        "title_vi": "Nhà kho trên đồng cỏ",
+        "title_en": "Barn in the meadow",
+        "place": "Pokljuka, Slowenien",
+        "alt_vi": "Nhà kho gỗ bên bìa rừng, trước mặt là đồng cỏ cao",
+        "alt_en": "A wooden barn at the edge of the forest beyond tall grass",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Pokljuka_2013.jpg/1920px-Pokljuka_2013.jpg",
+        "source_note": "Wikimedia Commons, File:Pokljuka 2013.jpg, https://commons.wikimedia.org/wiki/File:Pokljuka_2013.jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            46
+        ],
+        "keep": [
+            29,
+            65
+        ],
+        "words": [
+            {
+                "front": "die Wiese",
+                "vi": "bãi cỏ",
+                "en": "meadow",
+                "x": 34,
+                "y": 60,
+                "main": true
+            },
+            {
+                "front": "die Scheune",
+                "vi": "nhà kho",
+                "en": "barn",
+                "x": 64,
+                "y": 46,
+                "label": [
+                    64,
+                    54
+                ]
+            },
+            {
+                "front": "der Wald",
+                "vi": "khu rừng",
+                "en": "forest",
+                "x": 24,
+                "y": 45
+            }
+        ]
+    },
+    {
+        "code": "ho-giua-nui-xanh",
+        "title_vi": "Hồ giữa núi xanh",
+        "title_en": "Lake among blue mountains",
+        "alt_vi": "Mặt hồ phẳng giữa những sườn núi xanh thẫm và đỉnh tuyết",
+        "alt_en": "A still lake between dark blue slopes and snowy peaks",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Snow_covered_mountains_with_reflection_%28Unsplash%29.jpg/1920px-Snow_covered_mountains_with_reflection_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Snow covered mountains with reflection (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Snow_covered_mountains_with_reflection_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            63
+        ],
+        "keep": [
+            36,
+            79
+        ],
+        "words": [
+            {
+                "front": "der Hang",
+                "vi": "sườn dốc",
+                "en": "slope",
+                "x": 14,
+                "y": 56,
+                "main": true
+            },
+            {
+                "front": "der Gipfel",
+                "vi": "đỉnh núi",
+                "en": "peak",
+                "x": 64,
+                "y": 50
+            },
+            {
+                "front": "der See",
+                "vi": "cái hồ",
+                "en": "lake",
+                "x": 52,
+                "y": 75
+            }
+        ]
+    },
+    {
+        "code": "trang-moc",
+        "title_vi": "Trăng mọc trên biển",
+        "title_en": "Moonrise over the sea",
+        "alt_vi": "Năm khoảnh khắc của mặt trăng cam nhô lên khỏi mặt biển",
+        "alt_en": "Five moments of an orange moon rising out of the sea",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Moon_passing_through_layers_of_air.jpg/1920px-Moon_passing_through_layers_of_air.jpg",
+        "source_note": "Wikimedia Commons, File:Moon passing through layers of air.jpg, https://commons.wikimedia.org/wiki/File:Moon_passing_through_layers_of_air.jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            50
+        ],
+        "keep": [
+            28.5,
+            68
+        ],
+        "words": [
+            {
+                "front": "das Meer",
+                "vi": "biển",
+                "en": "sea",
+                "x": 78,
+                "y": 65,
+                "main": true
+            },
+            {
+                "front": "der Mond",
+                "vi": "mặt trăng",
+                "en": "moon",
+                "x": 88,
+                "y": 40,
+                "label": [
+                    87,
+                    50
+                ]
+            },
+            {
+                "front": "der Himmel",
+                "vi": "bầu trời",
+                "en": "sky",
+                "x": 22,
+                "y": 36
+            }
+        ]
+    },
+    {
+        "code": "nha-nho-ben-ho-thu",
+        "title_vi": "Nhà nhỏ bên hồ mùa thu",
+        "title_en": "Cabin by an autumn lake",
+        "place": "Laghi di Fusine, Italien",
+        "alt_vi": "Căn nhà nhỏ giữa rừng thu đỏ, soi bóng xuống hồ xanh",
+        "alt_en": "A small cabin in a red autumn forest mirrored in a green lake",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Secret_Spot_in_Slovenia_%28Unsplash%29.jpg/1920px-Secret_Spot_in_Slovenia_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Secret Spot in Slovenia (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Secret_Spot_in_Slovenia_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            58
+        ],
+        "keep": [
+            38,
+            72
+        ],
+        "words": [
+            {
+                "front": "das Haus",
+                "vi": "ngôi nhà",
+                "en": "house",
+                "x": 47,
+                "y": 49,
+                "label": [
+                    47,
+                    54
+                ],
+                "main": true
+            },
+            {
+                "front": "das Laub",
+                "vi": "tán lá",
+                "en": "foliage",
+                "x": 15,
+                "y": 43
+            },
+            {
+                "front": "das Wasser",
+                "vi": "nước",
+                "en": "water",
+                "x": 74,
+                "y": 67
+            }
+        ]
+    },
+    {
+        "code": "nguoi-tren-dinh-nui",
+        "title_vi": "Người trên đỉnh núi",
+        "title_en": "On top of the mountain",
+        "place": "Denali, Alaska",
+        "alt_vi": "Người đi núi đứng trên đỉnh, sau lưng là trời mây xám sáng",
+        "alt_en": "A hiker standing on a summit against bright grey clouds",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Hiker_%285302422150%29.jpg/1920px-Hiker_%285302422150%29.jpg",
+        "source_note": "Wikimedia Commons, File:Hiker (5302422150).jpg, https://commons.wikimedia.org/wiki/File:Hiker_(5302422150).jpg, Public domain (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            53
+        ],
+        "keep": [
+            34,
+            70
+        ],
+        "words": [
+            {
+                "front": "der Wanderer",
+                "vi": "người đi núi",
+                "en": "hiker",
+                "x": 69,
+                "y": 44,
+                "label": [
+                    76,
+                    44
+                ],
+                "main": true
+            },
+            {
+                "front": "die Wolke",
+                "vi": "đám mây",
+                "en": "cloud",
+                "x": 26,
+                "y": 43
+            },
+            {
+                "front": "der Gipfel",
+                "vi": "đỉnh núi",
+                "en": "peak",
+                "x": 66,
+                "y": 58
+            }
+        ]
+    },
+    {
+        "code": "firenze-chieu-tim",
+        "title_vi": "Chiều tím bên sông Arno",
+        "title_en": "Purple evening by the Arno",
+        "place": "Florenz, Italien",
+        "alt_vi": "Mây tím hồng trên sông Arno, cây cầu cổ và ngọn đèn đường",
+        "alt_en": "Pink and purple clouds over the Arno, an old bridge and a street lamp",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Florence_sunset_%28Unsplash%29.jpg/1920px-Florence_sunset_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Florence sunset (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Florence_sunset_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            45
+        ],
+        "keep": [
+            28.5,
+            65
+        ],
+        "words": [
+            {
+                "front": "die Laterne",
+                "vi": "đèn đường",
+                "en": "street lamp",
+                "x": 93,
+                "y": 34,
+                "label": [
+                    89,
+                    36
+                ],
+                "main": true
+            },
+            {
+                "front": "der Himmel",
+                "vi": "bầu trời",
+                "en": "sky",
+                "x": 46,
+                "y": 38
+            },
+            {
+                "front": "die Brücke",
+                "vi": "cây cầu",
+                "en": "bridge",
+                "x": 74,
+                "y": 61
+            }
+        ]
+    },
+    {
+        "code": "rung-phu-tuyet",
+        "title_vi": "Rừng phủ tuyết",
+        "title_en": "Snow-covered forest",
+        "alt_vi": "Sườn núi với hàng nghìn cây phủ tuyết trắng dưới trời xanh",
+        "alt_en": "A mountainside with thousands of snow-covered trees under a blue sky",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Frozen_winter_forest_%28Unsplash%29.jpg/1920px-Frozen_winter_forest_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Frozen winter forest (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Frozen_winter_forest_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            44
+        ],
+        "keep": [
+            28,
+            64
+        ],
+        "words": [
+            {
+                "front": "der Schnee",
+                "vi": "tuyết",
+                "en": "snow",
+                "x": 42,
+                "y": 46,
+                "main": true
+            },
+            {
+                "front": "die Tanne",
+                "vi": "cây linh sam",
+                "en": "fir",
+                "x": 82,
+                "y": 54
+            },
+            {
+                "front": "der Himmel",
+                "vi": "bầu trời",
+                "en": "sky",
+                "x": 22,
+                "y": 33
+            }
+        ]
+    },
+    {
+        "code": "nang-qua-rung-tuyet",
+        "title_vi": "Nắng qua rừng đông",
+        "title_en": "Sunlight in the winter woods",
+        "place": "Yosemite, USA",
+        "alt_vi": "Tia nắng toé ra sau hàng thông, sương mỏng dưới chân núi đá",
+        "alt_en": "Sunbeams bursting from behind the pines, thin mist below the cliffs",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Yosemite_Valley%2C_United_States_%28Unsplash_iIwao1NEnAs%29.jpg/1920px-Yosemite_Valley%2C_United_States_%28Unsplash_iIwao1NEnAs%29.jpg",
+        "source_note": "Wikimedia Commons, File:Yosemite Valley, United States (Unsplash iIwao1NEnAs).jpg, https://commons.wikimedia.org/wiki/File:Yosemite_Valley,_United_States_(Unsplash_iIwao1NEnAs).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            84
+        ],
+        "keep": [
+            53,
+            89
+        ],
+        "words": [
+            {
+                "front": "der Wald",
+                "vi": "khu rừng",
+                "en": "forest",
+                "x": 56,
+                "y": 78,
+                "main": true
+            },
+            {
+                "front": "der Nebel",
+                "vi": "sương mù",
+                "en": "fog",
+                "x": 82,
+                "y": 68
+            },
+            {
+                "front": "der Sonnenstrahl",
+                "vi": "tia nắng",
+                "en": "sunbeam",
+                "x": 28,
+                "y": 61,
+                "label": [
+                    29,
+                    68
+                ]
+            }
+        ]
+    },
+    {
+        "code": "troi-hong-tren-dong",
+        "title_vi": "Trời hồng trên đồng lúa",
+        "title_en": "Pink sky over the field",
+        "alt_vi": "Bầu trời hồng tím rực rỡ trên cánh đồng lúa mì",
+        "alt_en": "A brilliant pink and purple sky over a wheat field",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Purple-crimson_sunset.jpg/1920px-Purple-crimson_sunset.jpg",
+        "source_note": "Wikimedia Commons, File:Purple-crimson sunset.jpg, https://commons.wikimedia.org/wiki/File:Purple-crimson_sunset.jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            80
+        ],
+        "keep": [
+            46,
+            88
+        ],
+        "words": [
+            {
+                "front": "das Feld",
+                "vi": "cánh đồng",
+                "en": "field",
+                "x": 76,
+                "y": 82,
+                "main": true
+            },
+            {
+                "front": "der Himmel",
+                "vi": "bầu trời",
+                "en": "sky",
+                "x": 62,
+                "y": 56
+            },
+            {
+                "front": "der Baum",
+                "vi": "cái cây",
+                "en": "tree",
+                "x": 42,
+                "y": 74,
+                "label": [
+                    42,
+                    77
+                ]
+            }
+        ]
+    },
+    {
+        "code": "khinh-khi-cau-tren-suong",
+        "title_vi": "Khinh khí cầu lúc bình minh",
+        "title_en": "Balloon at daybreak",
+        "place": "Yarra Valley, Australien",
+        "alt_vi": "Khinh khí cầu bay trên thung lũng mờ sương lúc trời vừa sáng",
+        "alt_en": "A balloon floating above a misty valley at first light",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Yarra_Valley%2C_Melbourne%2C_Australia_%28Unsplash%29.jpg/1920px-Yarra_Valley%2C_Melbourne%2C_Australia_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Yarra Valley, Melbourne, Australia (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Yarra_Valley,_Melbourne,_Australia_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            37
+        ],
+        "keep": [
+            23.5,
+            60
+        ],
+        "words": [
+            {
+                "front": "der Horizont",
+                "vi": "chân trời",
+                "en": "horizon",
+                "x": 40,
+                "y": 54,
+                "main": true
+            },
+            {
+                "front": "der Himmel",
+                "vi": "bầu trời",
+                "en": "sky",
+                "x": 30,
+                "y": 38
+            },
+            {
+                "front": "der Heißluftballon",
+                "vi": "khinh khí cầu",
+                "en": "hot-air balloon",
+                "x": 87,
+                "y": 30,
+                "label": [
+                    84,
+                    44
+                ]
+            }
+        ]
+    },
+    {
+        "code": "leu-tren-tuyet",
+        "title_vi": "Lều sáng trên tuyết",
+        "title_en": "Glowing tent in the snow",
+        "alt_vi": "Chiếc lều sáng xanh trên tuyết, thành phố lên đèn dưới thung lũng",
+        "alt_en": "A glowing green tent on the snow above a valley of city lights",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Green_tent_on_a_snow_covered_mountain_%28Unsplash%29.jpg/1920px-Green_tent_on_a_snow_covered_mountain_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Green tent on a snow covered mountain (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Green_tent_on_a_snow_covered_mountain_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            78
+        ],
+        "keep": [
+            49,
+            86
+        ],
+        "words": [
+            {
+                "front": "das Zelt",
+                "vi": "cái lều",
+                "en": "tent",
+                "x": 68,
+                "y": 68,
+                "label": [
+                    83,
+                    66
+                ],
+                "main": true
+            },
+            {
+                "front": "der Schnee",
+                "vi": "tuyết",
+                "en": "snow",
+                "x": 25,
+                "y": 67
+            },
+            {
+                "front": "die Stadt",
+                "vi": "thành phố",
+                "en": "city",
+                "x": 30,
+                "y": 53
+            }
+        ]
+    },
+    {
+        "code": "hoa-dai-hoang-hon",
+        "title_vi": "Hoa dại trong nắng chiều",
+        "title_en": "Wildflowers in the last light",
+        "alt_vi": "Hoa dại hồng nhạt trên sườn đồi khi mặt trời sắp lặn",
+        "alt_en": "Pale pink wildflowers on a hillside as the sun goes down",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Sunrise_meadow_%28Unsplash%29.jpg/1920px-Sunrise_meadow_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Sunrise meadow (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Sunrise_meadow_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            54
+        ],
+        "keep": [
+            35,
+            71
+        ],
+        "words": [
+            {
+                "front": "die Blume",
+                "vi": "bông hoa",
+                "en": "flower",
+                "x": 66,
+                "y": 59,
+                "main": true
+            },
+            {
+                "front": "die Sonne",
+                "vi": "mặt trời",
+                "en": "sun",
+                "x": 39,
+                "y": 51,
+                "label": [
+                    33,
+                    49
+                ]
+            },
+            {
+                "front": "die Wolke",
+                "vi": "đám mây",
+                "en": "cloud",
+                "x": 48,
+                "y": 38
+            }
+        ]
+    },
+    {
+        "code": "nha-ben-ho-dem-dong",
+        "title_vi": "Đêm đông bên hồ",
+        "title_en": "Winter evening by the lake",
+        "place": "Concord, USA",
+        "alt_vi": "Những ngôi nhà cổ sáng đèn bên hồ trong tuyết",
+        "alt_en": "Old houses with glowing windows beside a lake in the snow",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Reflection_Of_School_%28Unsplash%29.jpg/1920px-Reflection_Of_School_%28Unsplash%29.jpg",
+        "source_note": "Wikimedia Commons, File:Reflection Of School (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Reflection_Of_School_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            27
+        ],
+        "keep": [
+            17.5,
+            54
+        ],
+        "words": [
+            {
+                "front": "der Baum",
+                "vi": "cái cây",
+                "en": "tree",
+                "x": 84,
+                "y": 30,
+                "main": true
+            },
+            {
+                "front": "das Haus",
+                "vi": "ngôi nhà",
+                "en": "house",
+                "x": 17,
+                "y": 41
+            },
+            {
+                "front": "das Licht",
+                "vi": "ánh sáng",
+                "en": "light",
+                "x": 43,
+                "y": 41,
+                "label": [
+                    52,
+                    45
+                ]
+            }
+        ]
+    },
+    {
+        "code": "binh-minh-tren-dong",
+        "title_vi": "Bình minh trên đồi",
+        "title_en": "Sunrise over the hills",
+        "alt_vi": "Mặt trời lên trên đồi, sương vàng cam quấn quanh những cái cây",
+        "alt_en": "The sun rising over a hill, orange mist wrapped around the trees",
+        "url": "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?fm=jpg&q=80&w=1920",
+        "source_note": "Unsplash, Dawid Zawiła, https://unsplash.com/photos/-G3rw6Y02D0, Unsplash License (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            51
+        ],
+        "keep": [
+            33,
+            68
+        ],
+        "words": [
+            {
+                "front": "der Nebel",
+                "vi": "sương mù",
+                "en": "fog",
+                "x": 40,
+                "y": 51,
+                "main": true
+            },
+            {
+                "front": "die Sonne",
+                "vi": "mặt trời",
+                "en": "sun",
+                "x": 26,
+                "y": 38,
+                "label": [
+                    20,
+                    38
+                ]
+            },
+            {
+                "front": "der Baum",
+                "vi": "cái cây",
+                "en": "tree",
+                "x": 71,
+                "y": 49,
+                "label": [
+                    79,
+                    52
+                ]
+            }
+        ]
+    },
+    {
+        "code": "suong-ven-rung",
+        "title_vi": "Sương ven rừng",
+        "title_en": "Mist at the forest's edge",
+        "alt_vi": "Lớp sương mỏng nằm trên đồng cỏ, sau lưng là bìa rừng",
+        "alt_en": "A thin layer of mist on a meadow in front of the forest",
+        "url": "https://images.unsplash.com/photo-1696279976107-4d80eb0a7d82?fm=jpg&q=80&w=1920",
+        "source_note": "Unsplash, Yuliya Grechushkina, https://unsplash.com/photos/23Q38zUVb-s, Unsplash License (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            31
+        ],
+        "keep": [
+            20,
+            56
+        ],
+        "words": [
+            {
+                "front": "der Nebel",
+                "vi": "sương mù",
+                "en": "fog",
+                "x": 50,
+                "y": 45,
+                "main": true
+            },
+            {
+                "front": "der Wald",
+                "vi": "khu rừng",
+                "en": "forest",
+                "x": 20,
+                "y": 30
+            },
+            {
+                "front": "die Wiese",
+                "vi": "bãi cỏ",
+                "en": "meadow",
+                "x": 78,
+                "y": 53
+            }
+        ]
+    },
+    {
+        "code": "suong-tren-cao-nguyen",
+        "title_vi": "Sương trên cao nguyên",
+        "title_en": "Morning mist on the plateau",
+        "alt_vi": "Những căn nhà gỗ rải rác trên đồng cỏ xanh trong sương sớm",
+        "alt_en": "Wooden huts scattered over green meadows in the morning mist",
+        "url": "https://images.unsplash.com/photo-1565772838491-cbeb32fac6ca?fm=jpg&q=80&w=1920",
+        "source_note": "Unsplash, Taneli Lahtinen, https://unsplash.com/photos/suSwPNTaQ5Q, Unsplash License (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            71
+        ],
+        "keep": [
+            45,
+            81
+        ],
+        "words": [
+            {
+                "front": "der Nebel",
+                "vi": "sương mù",
+                "en": "fog",
+                "x": 20,
+                "y": 64,
+                "main": true
+            },
+            {
+                "front": "die Hütte",
+                "vi": "nhà gỗ nhỏ",
+                "en": "hut",
+                "x": 75,
+                "y": 69,
+                "label": [
+                    75,
+                    72
+                ]
+            },
+            {
+                "front": "der Wald",
+                "vi": "khu rừng",
+                "en": "forest",
+                "x": 90,
+                "y": 50
+            }
+        ]
+    },
+    {
+        "code": "doi-suong-som",
+        "title_vi": "Đồi sương buổi sớm",
+        "title_en": "Hills in the morning mist",
+        "alt_vi": "Ngôi nhà và hàng cây bách trên đồi, sau lưng là biển sương",
+        "alt_en": "A farmhouse and a row of cypresses on a hill in front of a sea of mist",
+        "url": "https://images.unsplash.com/photo-1559722345-0bef499140fb?fm=jpg&q=80&w=1920",
+        "source_note": "Unsplash, Lennart Hellwig, https://unsplash.com/photos/YQwVE8cpi4g, Unsplash License (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            75
+        ],
+        "keep": [
+            48,
+            83
+        ],
+        "words": [
+            {
+                "front": "der Nebel",
+                "vi": "sương mù",
+                "en": "fog",
+                "x": 86,
+                "y": 54,
+                "main": true
+            },
+            {
+                "front": "die Zypresse",
+                "vi": "cây bách",
+                "en": "cypress",
+                "x": 38,
+                "y": 76
+            },
+            {
+                "front": "das Haus",
+                "vi": "ngôi nhà",
+                "en": "house",
+                "x": 66,
+                "y": 73,
+                "label": [
+                    67,
+                    77
+                ]
+            }
+        ]
+    },
+    {
+        "code": "duong-uon-tren-doi",
+        "title_vi": "Con đường uốn trên đồi",
+        "title_en": "Winding road over the hills",
+        "alt_vi": "Con đường uốn qua đồi cỏ cam, xa xa là những lớp đồi tím",
+        "alt_en": "A road winding over orange grass with layers of purple hills beyond",
+        "url": "https://images.unsplash.com/photo-1469353680598-5dc830efef5c?fm=jpg&q=80&w=1920",
+        "source_note": "Unsplash, Jakub Kriz, https://unsplash.com/photos/q1wd1Q2LYHc, Unsplash License (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            91
+        ],
+        "keep": [
+            57.5,
+            94
+        ],
+        "words": [
+            {
+                "front": "der Hügel",
+                "vi": "ngọn đồi",
+                "en": "hill",
+                "x": 42,
+                "y": 64,
+                "main": true
+            },
+            {
+                "front": "die Straße",
+                "vi": "con đường",
+                "en": "road",
+                "x": 44,
+                "y": 78,
+                "label": [
+                    54,
+                    84
+                ]
+            },
+            {
+                "front": "der Wald",
+                "vi": "khu rừng",
+                "en": "forest",
+                "x": 86,
+                "y": 69
+            }
+        ]
+    },
+    {
+        "code": "hoang-hon-tren-nui",
+        "title_vi": "Hoàng hôn trên núi",
+        "title_en": "Sunset behind the mountain",
+        "alt_vi": "Ngọn núi in bóng trên trời cam, thung lũng xanh thẫm bên dưới",
+        "alt_en": "A mountain silhouetted against an orange sky above a deep blue valley",
+        "url": "https://images.unsplash.com/photo-1497010184051-25b08385ab1d?fm=jpg&q=80&w=1920",
+        "source_note": "Unsplash, Johannes Plenio, https://unsplash.com/photos/RAJONCCrXh8, Unsplash License (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            64
+        ],
+        "keep": [
+            41,
+            77
+        ],
+        "words": [
+            {
+                "front": "das Tal",
+                "vi": "thung lũng",
+                "en": "valley",
+                "x": 62,
+                "y": 69,
+                "main": true
+            },
+            {
+                "front": "der Himmel",
+                "vi": "bầu trời",
+                "en": "sky",
+                "x": 24,
+                "y": 46
+            },
+            {
+                "front": "der Berg",
+                "vi": "ngọn núi",
+                "en": "mountain",
+                "x": 56,
+                "y": 50
+            }
+        ]
+    },
+    {
+        "code": "nang-som-trong-co",
+        "title_vi": "Nắng sớm trong cỏ",
+        "title_en": "Early sun in the grass",
+        "alt_vi": "Nắng sớm vàng ươm xuyên qua đám cỏ dại mờ sương",
+        "alt_en": "Warm early sunlight shining through misty wild grass",
+        "url": "https://images.unsplash.com/photo-1776806399638-3f6693f8dcd4?fm=jpg&q=80&w=1920",
+        "source_note": "Unsplash, Aleksei Agafonov, https://unsplash.com/photos/01k-C0uY_0Y, Unsplash License (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            57
+        ],
+        "keep": [
+            37,
+            72
+        ],
+        "words": [
+            {
+                "front": "das Gras",
+                "vi": "cỏ",
+                "en": "grass",
+                "x": 22,
+                "y": 62,
+                "main": true
+            },
+            {
+                "front": "die Sonne",
+                "vi": "mặt trời",
+                "en": "sun",
+                "x": 40,
+                "y": 53,
+                "label": [
+                    40,
+                    46
+                ]
+            },
+            {
+                "front": "der Strauch",
+                "vi": "bụi cây",
+                "en": "bush",
+                "x": 88,
+                "y": 47
+            }
+        ]
+    },
+    {
+        "code": "dong-co-trong-suong",
+        "title_vi": "Cánh đồng trong sương",
+        "title_en": "Field in the mist",
+        "alt_vi": "Cánh đồng cỏ vàng, dải sương mỏng và hàng cây xa",
+        "alt_en": "A golden field with a thin band of mist and distant trees",
+        "url": "https://images.unsplash.com/photo-1736649236088-9e5abca1c08d?fm=jpg&q=80&w=1920",
+        "source_note": "Unsplash, Michael Bai, https://unsplash.com/photos/XGBugDIOBVM, Unsplash License (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            71
+        ],
+        "keep": [
+            39,
+            83
+        ],
+        "words": [
+            {
+                "front": "das Feld",
+                "vi": "cánh đồng",
+                "en": "field",
+                "x": 35,
+                "y": 72,
+                "main": true
+            },
+            {
+                "front": "der Nebel",
+                "vi": "sương mù",
+                "en": "fog",
+                "x": 72,
+                "y": 57
+            },
+            {
+                "front": "der Himmel",
+                "vi": "bầu trời",
+                "en": "sky",
+                "x": 30,
+                "y": 43
+            }
+        ]
+    },
+    {
+        "code": "dinh-nui-nang-vang",
+        "title_vi": "Đỉnh núi đón nắng",
+        "title_en": "Peak in the golden light",
+        "alt_vi": "Vách núi đá vàng rực trong nắng chiều trên thung lũng xanh",
+        "alt_en": "Rock walls glowing gold in the evening sun above a green valley",
+        "url": "https://images.unsplash.com/photo-1767034553714-3d877cb003d0?fm=jpg&q=80&w=1920",
+        "source_note": "Unsplash, Marek Piwnicki, https://unsplash.com/photos/tFurzPel6Y4, Unsplash License (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            36
+        ],
+        "keep": [
+            20.5,
+            64
+        ],
+        "words": [
+            {
+                "front": "der Himmel",
+                "vi": "bầu trời",
+                "en": "sky",
+                "x": 22,
+                "y": 28,
+                "main": true
+            },
+            {
+                "front": "der Gipfel",
+                "vi": "đỉnh núi",
+                "en": "peak",
+                "x": 61,
+                "y": 26,
+                "label": [
+                    68,
+                    27
+                ]
+            },
+            {
+                "front": "der Wald",
+                "vi": "khu rừng",
+                "en": "forest",
+                "x": 14,
+                "y": 58
+            }
+        ]
+    },
+    {
+        "code": "nui-xanh-mua-he",
+        "title_vi": "Núi xanh mùa hè",
+        "title_en": "Green summer mountain",
+        "alt_vi": "Ngọn núi đá trên những triền cỏ xanh mướt mùa hè",
+        "alt_en": "A rocky mountain above lush green summer slopes",
+        "url": "https://images.unsplash.com/photo-1679597454618-d1ae16573606?fm=jpg&q=80&w=1920",
+        "source_note": "Unsplash, Tino Rischawy, https://unsplash.com/photos/NKDI7qlLsM0, Unsplash License (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            44
+        ],
+        "keep": [
+            28,
+            64
+        ],
+        "words": [
+            {
+                "front": "die Wiese",
+                "vi": "bãi cỏ",
+                "en": "meadow",
+                "x": 64,
+                "y": 58,
+                "main": true
+            },
+            {
+                "front": "der Berg",
+                "vi": "ngọn núi",
+                "en": "mountain",
+                "x": 55,
+                "y": 40
+            },
+            {
+                "front": "die Tanne",
+                "vi": "cây linh sam",
+                "en": "fir",
+                "x": 27,
+                "y": 60
+            }
+        ]
+    },
+    {
+        "code": "nui-tuyet-trong-suong",
+        "title_vi": "Núi tuyết trong sương",
+        "title_en": "Snowy peaks in the haze",
+        "alt_vi": "Những lớp núi tuyết xanh lạnh nối nhau trong sương mỏng",
+        "alt_en": "Row after row of cold blue snowy mountains in thin haze",
+        "url": "https://images.unsplash.com/photo-1520189958970-44b5ac583096?fm=jpg&q=80&w=1920",
+        "source_note": "Unsplash, Thomas Peham, https://unsplash.com/photos/8-qVs88xUqg, Unsplash License (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            78
+        ],
+        "keep": [
+            50,
+            85
+        ],
+        "words": [
+            {
+                "front": "das Tal",
+                "vi": "thung lũng",
+                "en": "valley",
+                "x": 30,
+                "y": 74,
+                "main": true
+            },
+            {
+                "front": "der Gipfel",
+                "vi": "đỉnh núi",
+                "en": "peak",
+                "x": 74,
+                "y": 54,
+                "label": [
+                    81,
+                    54
+                ]
+            },
+            {
+                "front": "der Schnee",
+                "vi": "tuyết",
+                "en": "snow",
+                "x": 12,
+                "y": 61
+            }
+        ]
+    },
+    {
+        "code": "lang-ho-mua-dong",
+        "title_vi": "Hallstatt mùa đông",
+        "title_en": "Hallstatt in winter",
+        "place": "Österreich",
+        "alt_vi": "Ngôi làng sáng đèn bên hồ dưới chân núi tuyết lúc chập tối",
+        "alt_en": "A village lighting up by the lake below snowy mountains at nightfall",
+        "url": "https://images.unsplash.com/photo-1761272407481-f3a4d587e494?fm=jpg&q=80&w=1920",
+        "source_note": "Unsplash, Jeffrey Zhang, https://unsplash.com/photos/N4B4BixqZa8, Unsplash License (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            86
+        ],
+        "keep": [
+            48.5,
+            91.5
+        ],
+        "words": [
+            {
+                "front": "der See",
+                "vi": "cái hồ",
+                "en": "lake",
+                "x": 15,
+                "y": 85,
+                "main": true
+            },
+            {
+                "front": "die Kirche",
+                "vi": "nhà thờ",
+                "en": "church",
+                "x": 54,
+                "y": 64,
+                "label": [
+                    47,
+                    66
+                ]
+            },
+            {
+                "front": "das Dach",
+                "vi": "mái nhà",
+                "en": "roof",
+                "x": 85,
+                "y": 62
+            }
+        ]
+    },
+    {
+        "code": "rung-tuyet",
+        "title_vi": "Rừng tuyết dưới núi",
+        "title_en": "Snowy forest below the peaks",
+        "alt_vi": "Hàng linh sam phủ tuyết trước dãy núi trắng",
+        "alt_en": "Snow-covered firs in front of a white mountain range",
+        "url": "https://images.unsplash.com/photo-1617842051702-a266e2735e3d?fm=jpg&q=80&w=1920",
+        "source_note": "Unsplash, Richard van Hattem, https://unsplash.com/photos/p2JdcH5KEnA, Unsplash License (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            54
+        ],
+        "keep": [
+            32,
+            73
+        ],
+        "words": [
+            {
+                "front": "der Berg",
+                "vi": "ngọn núi",
+                "en": "mountain",
+                "x": 30,
+                "y": 42,
+                "main": true
+            },
+            {
+                "front": "das Tal",
+                "vi": "thung lũng",
+                "en": "valley",
+                "x": 48,
+                "y": 57
+            },
+            {
+                "front": "die Tanne",
+                "vi": "cây linh sam",
+                "en": "fir",
+                "x": 78,
+                "y": 72,
+                "label": [
+                    77,
+                    69
+                ]
+            }
+        ]
+    },
+    {
+        "code": "duong-vao-thung-lung",
+        "title_vi": "Đường vào thung lũng",
+        "title_en": "Road into the valley",
+        "alt_vi": "Con đường đất dẫn vào thung lũng xanh giữa hai cánh rừng",
+        "alt_en": "A dirt road leading into a green valley between two forests",
+        "url": "https://images.unsplash.com/photo-1640806750645-33cd2176ab43?fm=jpg&q=80&w=1920",
+        "source_note": "Unsplash, Arthur Dent, https://unsplash.com/photos/U3nTMi9ABhs, Unsplash License (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            53
+        ],
+        "keep": [
+            34,
+            70
+        ],
+        "words": [
+            {
+                "front": "die Wiese",
+                "vi": "bãi cỏ",
+                "en": "meadow",
+                "x": 22,
+                "y": 64,
+                "main": true
+            },
+            {
+                "front": "der Berg",
+                "vi": "ngọn núi",
+                "en": "mountain",
+                "x": 50,
+                "y": 45
+            },
+            {
+                "front": "der Weg",
+                "vi": "lối đi",
+                "en": "path",
+                "x": 57,
+                "y": 69,
+                "label": [
+                    55,
+                    66
+                ]
+            }
+        ]
+    },
+    {
+        "code": "mat-troi-tren-nuoc",
+        "title_vi": "Mặt trời trên mặt nước",
+        "title_en": "Sun over the water",
+        "alt_vi": "Mặt trời mọc trong sương, vệt nắng dài trên mặt nước",
+        "alt_en": "The sun rising through mist, its light stretching across the water",
+        "url": "https://images.unsplash.com/photo-1514958566123-9ec36678c8c6?fm=jpg&q=80&w=1920",
+        "source_note": "Unsplash, Hide Obara, https://unsplash.com/photos/0udumAdfds0, Unsplash License (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            36
+        ],
+        "keep": [
+            23,
+            59
+        ],
+        "words": [
+            {
+                "front": "die Sonne",
+                "vi": "mặt trời",
+                "en": "sun",
+                "x": 49,
+                "y": 37,
+                "label": [
+                    57,
+                    37
+                ],
+                "main": true
+            },
+            {
+                "front": "das Wasser",
+                "vi": "nước",
+                "en": "water",
+                "x": 78,
+                "y": 54
+            },
+            {
+                "front": "der Nebel",
+                "vi": "sương mù",
+                "en": "fog",
+                "x": 18,
+                "y": 42
+            }
+        ]
+    },
+    {
+        "code": "dao-nho-trong-suong",
+        "title_vi": "Đảo nhỏ trong sương",
+        "title_en": "Small island in the mist",
+        "alt_vi": "Hòn đảo nhỏ với mấy cây linh sam trong sương vàng buổi sớm",
+        "alt_en": "A small island with a few firs in golden morning mist",
+        "url": "https://images.unsplash.com/photo-1528164604878-28ea0fb4f462?fm=jpg&q=80&w=1920",
+        "source_note": "Unsplash, Alexandre Grégoire, https://unsplash.com/photos/w-EAWnIgoM0, Unsplash License (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            44
+        ],
+        "keep": [
+            29.5,
+            62
+        ],
+        "words": [
+            {
+                "front": "der Nebel",
+                "vi": "sương mù",
+                "en": "fog",
+                "x": 16,
+                "y": 48,
+                "main": true
+            },
+            {
+                "front": "die Tanne",
+                "vi": "cây linh sam",
+                "en": "fir",
+                "x": 34,
+                "y": 42,
+                "label": [
+                    30,
+                    37
+                ]
+            },
+            {
+                "front": "die Insel",
+                "vi": "hòn đảo",
+                "en": "island",
+                "x": 38,
+                "y": 56
+            }
+        ]
+    },
+    {
+        "code": "bien-may",
+        "title_vi": "Biển mây lúc hoàng hôn",
+        "title_en": "Sea of clouds at sunset",
+        "alt_vi": "Biển mây tràn qua thung lũng, mặt trời lặn cuối chân trời",
+        "alt_en": "A sea of clouds flowing through the valley as the sun sets on the horizon",
+        "url": "https://images.unsplash.com/photo-1580193769210-b8d1c049a7d9?fm=jpg&q=80&w=1920",
+        "source_note": "Unsplash, NOAA, https://unsplash.com/photos/kcvlb727mn8, Unsplash License (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            56
+        ],
+        "keep": [
+            36,
+            72
+        ],
+        "words": [
+            {
+                "front": "die Wolke",
+                "vi": "đám mây",
+                "en": "cloud",
+                "x": 45,
+                "y": 60,
+                "main": true
+            },
+            {
+                "front": "die Sonne",
+                "vi": "mặt trời",
+                "en": "sun",
+                "x": 80,
+                "y": 41,
+                "label": [
+                    75,
+                    41
+                ]
+            },
+            {
+                "front": "der Wald",
+                "vi": "khu rừng",
+                "en": "forest",
+                "x": 12,
+                "y": 50
+            }
+        ]
+    },
+    {
+        "code": "binh-minh-ben-ho",
+        "title_vi": "Bình minh bên hồ",
+        "title_en": "Dawn by the lake",
+        "alt_vi": "Nắng vàng xuyên qua rừng cây, sương bốc trên mặt hồ",
+        "alt_en": "Golden sun breaking through the trees, mist rising from the lake",
+        "url": "https://images.unsplash.com/photo-1610393307356-ef676733cd2a?fm=jpg&q=80&w=1920",
+        "source_note": "Unsplash, Travis Walser, https://unsplash.com/photos/TvtKqzHlGcg, Unsplash License (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            69
+        ],
+        "keep": [
+            43.5,
+            80
+        ],
+        "words": [
+            {
+                "front": "der See",
+                "vi": "cái hồ",
+                "en": "lake",
+                "x": 60,
+                "y": 73,
+                "main": true
+            },
+            {
+                "front": "die Sonne",
+                "vi": "mặt trời",
+                "en": "sun",
+                "x": 32,
+                "y": 49,
+                "label": [
+                    27,
+                    49
+                ]
+            },
+            {
+                "front": "der Wald",
+                "vi": "khu rừng",
+                "en": "forest",
+                "x": 82,
+                "y": 55
+            }
+        ]
+    },
+    {
+        "code": "dong-co-chieu-tim",
+        "title_vi": "Đồng cỏ chiều tím",
+        "title_en": "Purple evening meadow",
+        "alt_vi": "Trời tím hồng trên đồng cỏ mờ sương và hàng cây dương",
+        "alt_en": "A pink and purple sky over a misty meadow and a row of poplars",
+        "url": "https://images.unsplash.com/photo-1691567742768-2775809328e3?fm=jpg&q=80&w=1920",
+        "source_note": "Unsplash, Abhishek Harikrishnan, https://unsplash.com/photos/3Ak7bElpf5s, Unsplash License (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            4
+        ],
+        "keep": [
+            3,
+            46
+        ],
+        "words": [
+            {
+                "front": "der Himmel",
+                "vi": "bầu trời",
+                "en": "sky",
+                "x": 48,
+                "y": 14,
+                "main": true
+            },
+            {
+                "front": "die Pappel",
+                "vi": "cây dương",
+                "en": "poplar",
+                "x": 13,
+                "y": 17
+            },
+            {
+                "front": "der Nebel",
+                "vi": "sương mù",
+                "en": "fog",
+                "x": 70,
+                "y": 38
+            }
+        ]
+    },
+    {
+        "code": "cay-lieu-ben-song",
+        "title_vi": "Cây liễu bên sông",
+        "title_en": "Willow by the river",
+        "alt_vi": "Cây liễu nghiêng bên dòng sông nhỏ trong nắng sớm",
+        "alt_en": "A leaning willow beside a small river in the morning sun",
+        "url": "https://images.unsplash.com/photo-1528184039930-bd03972bd974?fm=jpg&q=80&w=1920",
+        "source_note": "Unsplash, Simon Wilkes, https://unsplash.com/photos/jlVEj8IDPQc, Unsplash License (kiểm 26/12/2026)",
+        "focus": [
+            50,
+            51
+        ],
+        "keep": [
+            33,
+            69
+        ],
+        "words": [
+            {
+                "front": "das Ufer",
+                "vi": "bờ sông",
+                "en": "river bank",
+                "x": 80,
+                "y": 57,
+                "main": true
+            },
+            {
+                "front": "die Weide",
+                "vi": "cây liễu",
+                "en": "willow",
+                "x": 28,
+                "y": 50
+            },
+            {
+                "front": "der Fluss",
+                "vi": "dòng sông",
+                "en": "river",
+                "x": 58,
+                "y": 66
+            }
+        ]
+    },
+    {
         "code": "suong-som-bayern",
+        "status": "off",
         "title_vi": "Buổi sáng sương mù",
         "title_en": "Foggy morning",
         "place": "Bayern",
@@ -39,6 +4125,7 @@
     },
     {
         "code": "quay-banh-mi",
+        "status": "off",
         "title_vi": "Quầy bánh mì",
         "title_en": "Bakery counter",
         "alt_vi": "Quầy kính đầy bánh mì và bánh ngọt, người bán đứng phía sau",
@@ -76,6 +4163,7 @@
     },
     {
         "code": "bang-gia-banh-mi",
+        "status": "off",
         "title_vi": "Bánh mì có ghi giá",
         "title_en": "Bread with price tags",
         "alt_vi": "Những ổ bánh mì tròn trên kệ kính, phía dưới có bảng giá viết tay",
@@ -106,6 +4194,7 @@
     },
     {
         "code": "o-banh-chua",
+        "status": "off",
         "title_vi": "Ổ bánh mì chua",
         "title_en": "Sourdough loaf",
         "alt_vi": "Ổ bánh mì chua tròn trên bàn, bên cạnh có bình hoa vàng",
@@ -143,6 +4232,7 @@
     },
     {
         "code": "ban-an-sang",
+        "status": "off",
         "title_vi": "Bàn ăn sáng",
         "title_en": "Breakfast table",
         "alt_vi": "Nhìn từ trên xuống một bàn ăn sáng với bình cà phê, cốc ca cao và đĩa bánh",
@@ -180,6 +4270,7 @@
     },
     {
         "code": "banh-sung-bo",
+        "status": "off",
         "title_vi": "Bánh sừng bò",
         "title_en": "Croissant",
         "alt_vi": "Bánh sừng bò rưới sô cô la bên cạnh ly cà phê sữa và vài hạt cà phê",
@@ -217,6 +4308,7 @@
     },
     {
         "code": "doc-sach-buoi-sang",
+        "status": "off",
         "title_vi": "Đọc sách buổi sáng",
         "title_en": "Reading at breakfast",
         "alt_vi": "Bữa sáng với bánh, xoài cắt miếng và một cuốn sách đang mở có cặp kính",
@@ -254,6 +4346,7 @@
     },
     {
         "code": "dia-salad",
+        "status": "off",
         "title_vi": "Đĩa salad",
         "title_en": "Salad plates",
         "alt_vi": "Hai đĩa salad trên bàn trắng, bên cạnh có dao nĩa",
@@ -291,6 +4384,7 @@
     },
     {
         "code": "ban-quan-ca-phe",
+        "status": "off",
         "title_vi": "Bàn trong quán cà phê",
         "title_en": "Café table",
         "alt_vi": "Chiếc bàn gỗ dài trong quán cà phê, trên bàn có một tách cà phê, cửa sổ lớn phía sau",
@@ -328,6 +4422,7 @@
     },
     {
         "code": "tach-ca-phe",
+        "status": "off",
         "title_vi": "Tách cà phê",
         "title_en": "Coffee cup",
         "alt_vi": "Tách cà phê uống dở trên đĩa lót màu đen, có chiếc thìa",
@@ -365,6 +4460,7 @@
     },
     {
         "code": "choi-game",
+        "status": "off",
         "title_vi": "Chơi trò chơi điện tử",
         "title_en": "Playing a video game",
         "alt_vi": "Hai người cầm tay cầm chơi trò bóng đá trên màn hình tivi",
@@ -395,6 +4491,7 @@
     },
     {
         "code": "rau-ngoai-cho",
+        "status": "off",
         "title_vi": "Rau ngoài chợ",
         "title_en": "Vegetables at the market",
         "alt_vi": "Những thùng rau xanh, cà rốt và hành ở một sạp chợ",
@@ -432,6 +4529,7 @@
     },
     {
         "code": "sap-hoa-qua",
+        "status": "off",
         "title_vi": "Sạp hoa quả",
         "title_en": "Fruit stall",
         "alt_vi": "Sạp hoa quả bày dứa, cam và nhiều tấm bảng giá",
@@ -469,6 +4567,7 @@
     },
     {
         "code": "dau-tay",
+        "status": "off",
         "title_vi": "Dâu tây",
         "title_en": "Strawberries",
         "alt_vi": "Một thùng gỗ đầy dâu tây đỏ",
@@ -499,6 +4598,7 @@
     },
     {
         "code": "can-hoa-qua",
+        "status": "off",
         "title_vi": "Cân hoa quả",
         "title_en": "Weighing fruit",
         "alt_vi": "Người bán chanh dùng chiếc cân nhỏ ở sạp chợ",
@@ -529,6 +4629,7 @@
     },
     {
         "code": "quay-rau-cu",
+        "status": "off",
         "title_vi": "Quầy rau củ",
         "title_en": "Vegetable display",
         "alt_vi": "Quầy rau củ đầy màu sắc với ớt chuông, bí ngô và cà chua",
@@ -566,6 +4667,7 @@
     },
     {
         "code": "pho-mat-va-nho",
+        "status": "off",
         "title_vi": "Phô mai và nho",
         "title_en": "Cheese and grapes",
         "alt_vi": "Những bánh phô mai xếp chồng, bên cạnh có chùm nho đen và hoa hồng",
@@ -603,6 +4705,7 @@
     },
     {
         "code": "cua-hang-pho-mat",
+        "status": "off",
         "title_vi": "Cửa hàng phô mai",
         "title_en": "Cheese shop",
         "alt_vi": "Quầy phô mai trong một cửa hàng nhỏ có treo lá cờ",
@@ -633,6 +4736,7 @@
     },
     {
         "code": "banh-mi-nuong",
+        "status": "off",
         "title_vi": "Bánh mì kẹp nướng",
         "title_en": "Toasted sandwich",
         "alt_vi": "Bánh mì kẹp nướng trong chiếc bát gỗ trên nền xanh",
@@ -663,6 +4767,7 @@
     },
     {
         "code": "banh-xoan",
+        "status": "off",
         "title_vi": "Bánh xoắn",
         "title_en": "Pretzels",
         "alt_vi": "Những chiếc bánh xoắn rắc mè treo trên thanh gỗ",
@@ -693,6 +4798,7 @@
     },
     {
         "code": "may-tren-thanh-pho",
+        "status": "off",
         "title_vi": "Mây phủ thành phố",
         "title_en": "Clouds over the city",
         "alt_vi": "Biển mây phủ lên thành phố lên đèn dưới chân núi lúc hoàng hôn",
@@ -723,6 +4829,7 @@
     },
     {
         "code": "banh-quy-socola",
+        "status": "off",
         "title_vi": "Bánh quy sô cô la",
         "title_en": "Chocolate chip cookies",
         "alt_vi": "Những chiếc bánh quy sô cô la bên tách cà phê đen",
@@ -753,6 +4860,7 @@
     },
     {
         "code": "ghe-sofa",
+        "status": "off",
         "title_vi": "Ghế sofa",
         "title_en": "Sofa",
         "alt_vi": "Phòng khách với ghế sofa xám, gối màu vàng và bàn nước có chậu cây",
@@ -790,6 +4898,7 @@
     },
     {
         "code": "mon-an-chay",
+        "status": "off",
         "title_vi": "Món ăn chay",
         "title_en": "Vegetarian dishes",
         "alt_vi": "Nhiều bát salad, đậu và hạt trên bàn gỗ",
@@ -820,6 +4929,7 @@
     },
     {
         "code": "tau-dien-tren-pho",
+        "status": "off",
         "title_vi": "Tàu điện trên phố",
         "title_en": "Tram in the street",
         "alt_vi": "Tàu điện trắng chạy trên phố giữa các toà nhà cao, hàng cây bên đường",
@@ -857,6 +4967,7 @@
     },
     {
         "code": "tau-dien-vang",
+        "status": "off",
         "title_vi": "Tàu điện vàng trắng",
         "title_en": "Yellow and white tram",
         "alt_vi": "Một toa tàu điện màu trắng vàng trên đường ray, dây điện phía trên",
@@ -894,6 +5005,7 @@
     },
     {
         "code": "pho-thanh-pho",
+        "status": "off",
         "title_vi": "Phố thành phố",
         "title_en": "City street",
         "alt_vi": "Con phố dài giữa các toà nhà cao, xe đỗ hai bên đường",
@@ -931,6 +5043,7 @@
     },
     {
         "code": "duong-xe-dap",
+        "status": "off",
         "title_vi": "Đường dành cho xe đạp",
         "title_en": "Bicycle street",
         "alt_vi": "Con đường có biển vẽ xe đạp, vài chiếc xe đạp dựng bên cây",
@@ -968,6 +5081,7 @@
     },
     {
         "code": "duong-qua-rung",
+        "status": "off",
         "title_vi": "Đường qua rừng",
         "title_en": "Path through the woods",
         "alt_vi": "Con đường nhỏ thẳng tắp giữa hai hàng cây bạch dương",
@@ -1005,6 +5119,7 @@
     },
     {
         "code": "phong-cho-san-bay",
+        "status": "off",
         "title_vi": "Phòng chờ sân bay",
         "title_en": "Airport waiting area",
         "alt_vi": "Một chiếc vali đứng giữa phòng chờ rộng của sân bay",
@@ -1042,6 +5157,7 @@
     },
     {
         "code": "canh-dong-tulip",
+        "status": "off",
         "title_vi": "Cánh đồng hoa tulip",
         "title_en": "Tulip field",
         "alt_vi": "Cánh đồng hoa tulip hồng trải dài dưới bầu trời nhiều mây",
@@ -1079,6 +5195,7 @@
     },
     {
         "code": "bo-bien-co-thuyen",
+        "status": "off",
         "title_vi": "Bờ biển có thuyền",
         "title_en": "Coast with boats",
         "alt_vi": "Bãi biển đá, ngoài xa có những chiếc thuyền buồm dưới trời xanh",
@@ -1116,6 +5233,7 @@
     },
     {
         "code": "ca-voi",
+        "status": "off",
         "title_vi": "Cá voi",
         "title_en": "Whale",
         "alt_vi": "Một con cá voi nhảy lên khỏi mặt biển",
@@ -1146,6 +5264,7 @@
     },
     {
         "code": "tau-ven-song",
+        "status": "off",
         "title_vi": "Tàu chạy ven sông",
         "title_en": "Train by the river",
         "alt_vi": "Đoàn tàu chạy ven dòng sông rộng giữa hai bờ rừng",
@@ -1183,6 +5302,7 @@
     },
     {
         "code": "cau-treo",
+        "status": "off",
         "title_vi": "Cầu treo",
         "title_en": "Suspension bridge",
         "alt_vi": "Cây cầu treo dài vắt qua mặt nước, núi tuyết phía xa",
@@ -1220,6 +5340,7 @@
     },
     {
         "code": "pho-co-luc-toi",
+        "status": "off",
         "title_vi": "Phố cổ lúc chiều tối",
         "title_en": "Old town at dusk",
         "alt_vi": "Con phố cổ hẹp với những ngôi nhà nhiều màu lúc chiều tối",
@@ -1257,6 +5378,7 @@
     },
     {
         "code": "quang-truong",
+        "status": "off",
         "title_vi": "Quảng trường",
         "title_en": "Town square",
         "alt_vi": "Quảng trường lát đá đông người, một người ngồi chơi đàn ghi ta",
@@ -1294,6 +5416,7 @@
     },
     {
         "code": "toa-thi-chinh",
+        "status": "off",
         "title_vi": "Toà thị chính",
         "title_en": "Town hall",
         "alt_vi": "Toà nhà gạch hồng có tháp đồng hồ nhỏ, phía trước là cột tưởng niệm giữa quảng trường",
@@ -1331,6 +5454,7 @@
     },
     {
         "code": "nha-go-xanh",
+        "status": "off",
         "title_vi": "Ngôi nhà gỗ xanh",
         "title_en": "Green wooden house",
         "alt_vi": "Ngôi nhà gỗ sơn xanh có cửa đỏ, xe hơi đỗ trước nhà",
@@ -1368,6 +5492,7 @@
     },
     {
         "code": "nha-gach-cu",
+        "status": "off",
         "title_vi": "Ngôi nhà gạch cũ",
         "title_en": "Old brick house",
         "alt_vi": "Ngôi nhà gạch cũ mái ngói đỏ, tường phủ đầy dây leo",
@@ -1405,6 +5530,7 @@
     },
     {
         "code": "lau-dai-neuschwanstein",
+        "status": "off",
         "title_vi": "Lâu đài Neuschwanstein",
         "title_en": "Neuschwanstein Castle",
         "alt_vi": "Lâu đài trắng trên đồi giữa rừng cây, bầu trời nhiều mây",
@@ -1442,6 +5568,7 @@
     },
     {
         "code": "day-nha-pho",
+        "status": "off",
         "title_vi": "Dãy nhà phố",
         "title_en": "Row of houses",
         "alt_vi": "Dãy nhà đá liền nhau dọc con phố, xe đỗ bên đường",
@@ -1479,6 +5606,7 @@
     },
     {
         "code": "lang-nho",
+        "status": "off",
         "title_vi": "Làng nhỏ",
         "title_en": "Small village",
         "alt_vi": "Một ngôi làng nhỏ có bãi cỏ, ngôi nhà mái đỏ và tháp nhà thờ",
@@ -1516,6 +5644,7 @@
     },
     {
         "code": "dan-cuu",
+        "status": "off",
         "title_vi": "Đàn cừu",
         "title_en": "Flock of sheep",
         "alt_vi": "Đàn cừu đứng trên đồng cỏ trước rừng thông",
@@ -1553,6 +5682,7 @@
     },
     {
         "code": "con-cuu",
+        "status": "off",
         "title_vi": "Con cừu",
         "title_en": "Sheep",
         "alt_vi": "Một con cừu lông trắng nhìn sang bên, phía sau là rừng thông",
@@ -1583,6 +5713,7 @@
     },
     {
         "code": "hai-con-ngua",
+        "status": "off",
         "title_vi": "Hai con ngựa",
         "title_en": "Two horses",
         "alt_vi": "Hai con ngựa đứng trên đồng cỏ khô, núi phía xa",
@@ -1613,6 +5744,7 @@
     },
     {
         "code": "ngua-trong-suong",
+        "status": "off",
         "title_vi": "Ngựa trong sương",
         "title_en": "Horse in the mist",
         "alt_vi": "Con ngựa màu kem đứng nhìn thẳng trên đồng cỏ có sương",
@@ -1650,6 +5782,7 @@
     },
     {
         "code": "meo-ngu",
+        "status": "off",
         "title_vi": "Mèo ngủ",
         "title_en": "Sleeping cat",
         "alt_vi": "Con mèo vàng nằm ngủ trên bậu cửa sổ gỗ",
@@ -1680,6 +5813,7 @@
     },
     {
         "code": "meo-va-cua-so",
+        "status": "off",
         "title_vi": "Mèo dưới cửa sổ",
         "title_en": "Cat below the window",
         "alt_vi": "Con mèo đen trắng đứng lên nhìn về phía cửa sổ trên bức tường gạch",
@@ -1717,6 +5851,7 @@
     },
     {
         "code": "duong-mon-trong-rung",
+        "status": "off",
         "title_vi": "Đường mòn trong rừng",
         "title_en": "Forest trail",
         "alt_vi": "Con đường mòn uốn cong giữa rừng thông, mặt đất phủ rêu",
@@ -1754,6 +5889,7 @@
     },
     {
         "code": "ho-giua-nui",
+        "status": "off",
         "title_vi": "Hồ giữa núi",
         "title_en": "Lake among mountains",
         "alt_vi": "Hồ nước xanh ngọc giữa thung lũng núi tuyết và rừng thông",
@@ -1791,6 +5927,7 @@
     },
     {
         "code": "nui-in-bong",
+        "status": "off",
         "title_vi": "Núi in bóng nước",
         "title_en": "Mountain reflection",
         "alt_vi": "Núi đá in bóng xuống mặt hồ xanh, rừng thông ven hồ",
@@ -1828,6 +5965,7 @@
     },
     {
         "code": "dong-co-duoi-nui",
+        "status": "off",
         "title_vi": "Đồng cỏ dưới chân núi",
         "title_en": "Meadow below the mountain",
         "alt_vi": "Những thùng ong trên đồng cỏ, phía sau là các nhà gỗ và ngọn núi",
@@ -1865,6 +6003,7 @@
     },
     {
         "code": "bai-bien-o-du",
+        "status": "off",
         "title_vi": "Bãi biển có ô dù",
         "title_en": "Beach with umbrellas",
         "alt_vi": "Bãi cát có hàng ô dù rơm và chồng ghế nằm, sóng biển phía trước",
@@ -1902,6 +6041,7 @@
     },
     {
         "code": "ben-thuyen",
+        "status": "off",
         "title_vi": "Bến thuyền",
         "title_en": "Harbour",
         "alt_vi": "Những chiếc thuyền đỗ ở bến bên bãi biển, nước trong xanh",
@@ -1939,6 +6079,7 @@
     },
     {
         "code": "bai-cat-vang",
+        "status": "off",
         "title_vi": "Bãi cát vắng",
         "title_en": "Empty beach",
         "alt_vi": "Bãi cát rộng vắng người, có một quả bóng, mỏm núi đá phía xa",
@@ -1969,6 +6110,7 @@
     },
     {
         "code": "hoa-sen",
+        "status": "off",
         "title_vi": "Hoa sen",
         "title_en": "Lotus flower",
         "alt_vi": "Bông sen hồng nở trên nền lá xanh đậm",
@@ -1999,6 +6141,7 @@
     },
     {
         "code": "hang-rao-dong-co",
+        "status": "off",
         "title_vi": "Hàng rào đồng cỏ",
         "title_en": "Fence by the field",
         "alt_vi": "Hàng rào dây thép có biển trên đồng cỏ đầy hoa xanh",
@@ -2036,6 +6179,7 @@
     },
     {
         "code": "canh-dong-cai",
+        "status": "off",
         "title_vi": "Cánh đồng cải",
         "title_en": "Rapeseed field",
         "alt_vi": "Cánh đồng hoa cải vàng dưới mặt trời và bầu trời xanh",
@@ -2073,6 +6217,7 @@
     },
     {
         "code": "hoa-huong-duong",
+        "status": "off",
         "title_vi": "Hoa hướng dương",
         "title_en": "Sunflowers",
         "alt_vi": "Những bông hướng dương lớn dưới bầu trời xanh đậm",
@@ -2103,6 +6248,7 @@
     },
     {
         "code": "bong-huong-duong",
+        "status": "off",
         "title_vi": "Bông hướng dương",
         "title_en": "A sunflower",
         "alt_vi": "Một bông hướng dương lớn và nụ hoa dưới trời xanh",
@@ -2133,6 +6279,7 @@
     },
     {
         "code": "la-roi-mua-thu",
+        "status": "off",
         "title_vi": "Lá rụng mùa thu",
         "title_en": "Fallen autumn leaves",
         "alt_vi": "Lá phong đỏ vàng rụng đầy mặt đất mùa thu",
@@ -2163,6 +6310,7 @@
     },
     {
         "code": "ghe-go-mua-thu",
+        "status": "off",
         "title_vi": "Ghế gỗ mùa thu",
         "title_en": "Bench in autumn",
         "alt_vi": "Chiếc ghế gỗ cũ phủ lá khô mùa thu",
@@ -2193,6 +6341,7 @@
     },
     {
         "code": "nui-tuyet",
+        "status": "off",
         "title_vi": "Núi tuyết",
         "title_en": "Snowy mountains",
         "alt_vi": "Dãy núi phủ tuyết trắng dưới bầu trời xanh đậm",
@@ -2223,6 +6372,7 @@
     },
     {
         "code": "cao-tuyet",
+        "status": "off",
         "title_vi": "Cáo tuyết",
         "title_en": "Arctic fox",
         "alt_vi": "Con cáo trắng đứng trên nền tuyết",
@@ -2253,6 +6403,7 @@
     },
     {
         "code": "vuon-nhat",
+        "status": "off",
         "title_vi": "Vườn kiểu Nhật",
         "title_en": "Japanese garden",
         "alt_vi": "Ngôi nhà gỗ thấp và khu vườn có lối sỏi, đèn đá",
@@ -2290,6 +6441,7 @@
     },
     {
         "code": "xem-bong-da",
+        "status": "off",
         "title_vi": "Xem bóng đá",
         "title_en": "Watching football",
         "alt_vi": "Tay cầm điều khiển trước tivi đang chiếu bóng đá, trên bàn có chai và bát khoai tây chiên",
@@ -2327,6 +6479,7 @@
     },
     {
         "code": "nha-ben-duong",
+        "status": "off",
         "title_vi": "Ngôi nhà bên đường",
         "title_en": "House by the road",
         "alt_vi": "Ngôi nhà nhỏ màu đỏ bên con đường ướt sau cơn mưa",
@@ -2364,6 +6517,7 @@
     },
     {
         "code": "ao-phong",
+        "status": "off",
         "title_vi": "Áo phông",
         "title_en": "T-shirts",
         "alt_vi": "Những chiếc áo phông treo trên giá trong cửa hàng quần áo",
@@ -2401,6 +6555,7 @@
     },
     {
         "code": "giay-da",
+        "status": "off",
         "title_vi": "Đôi giày da",
         "title_en": "Leather shoes",
         "alt_vi": "Đôi giày da đen buộc dây trên sàn gỗ",
@@ -2431,6 +6586,7 @@
     },
     {
         "code": "anh-tren-tuong",
+        "status": "off",
         "title_vi": "Ảnh trên tường",
         "title_en": "Pictures on the wall",
         "alt_vi": "Nhiều khung ảnh cũ treo trên bức tường màu hồng nhạt",
@@ -2468,6 +6624,7 @@
     },
     {
         "code": "phong-khach",
+        "status": "off",
         "title_vi": "Phòng khách",
         "title_en": "Living room",
         "alt_vi": "Phòng khách sáng có ghế sofa trắng, tivi và cây cảnh bên cửa sổ",
@@ -2505,6 +6662,7 @@
     },
     {
         "code": "can-phong-cu",
+        "status": "off",
         "title_vi": "Căn phòng cũ",
         "title_en": "Old-fashioned room",
         "alt_vi": "Căn phòng kiểu cũ có cửa sổ rèm trắng và nhiều khung ảnh",
@@ -2542,6 +6700,7 @@
     },
     {
         "code": "phong-an",
+        "status": "off",
         "title_vi": "Phòng ăn",
         "title_en": "Dining room",
         "alt_vi": "Phòng ăn có bàn tròn trải khăn, ghế gỗ và tủ cao",
@@ -2579,6 +6738,7 @@
     },
     {
         "code": "phong-ngu-co",
+        "status": "off",
         "title_vi": "Phòng ngủ cổ",
         "title_en": "Old bedroom",
         "alt_vi": "Phòng ngủ kiểu cổ có giường trải ga hoa và tủ gỗ",
@@ -2616,6 +6776,7 @@
     },
     {
         "code": "giuong-hong",
+        "status": "off",
         "title_vi": "Chiếc giường hồng",
         "title_en": "Pink bed",
         "alt_vi": "Chiếc giường có đầu giường chạm trổ và ghế bành đỏ bên cạnh",
@@ -2646,6 +6807,7 @@
     },
     {
         "code": "phong-tam",
+        "status": "off",
         "title_vi": "Phòng tắm",
         "title_en": "Bathroom",
         "alt_vi": "Phòng tắm trắng có bồn tắm, bồn rửa và khăn đỏ",
@@ -2683,6 +6845,7 @@
     },
     {
         "code": "cua-so-vom",
+        "status": "off",
         "title_vi": "Cửa sổ vòm",
         "title_en": "Arched window",
         "alt_vi": "Mặt tiền gạch đỏ có cửa sổ vòm và rèm xanh",
@@ -2713,6 +6876,7 @@
     },
     {
         "code": "khung-cua-sang",
+        "status": "off",
         "title_vi": "Khung cửa sáng",
         "title_en": "Bright doorway",
         "alt_vi": "Khung cửa mở ra vườn xương rồng, trên bậu có bình nước và quả bí",
@@ -2750,6 +6914,7 @@
     },
     {
         "code": "nhin-qua-cua-so",
+        "status": "off",
         "title_vi": "Nhìn qua cửa sổ",
         "title_en": "Looking out of the window",
         "alt_vi": "Khung cửa sổ ô kính cũ nhìn ra hàng rào cây xanh",
@@ -2780,13 +6945,13 @@
     },
     {
         "code": "bo-bien-thanh-pho",
+        "status": "off",
         "title_vi": "Bờ biển thành phố",
         "title_en": "City coast",
         "alt_vi": "Toà nhà hình cánh buồm bên bờ biển xanh lặng",
         "alt_en": "A sail-shaped building on the shore of a calm blue sea",
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Burj_Al_Arab_and_the_beach_%28Pexels_823696%29_%28cropped%29.jpg/1920px-Burj_Al_Arab_and_the_beach_%28Pexels_823696%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "source_note": "Wikimedia Commons, File:Burj Al Arab and the beach (Pexels 823696) (cropped).jpg, https://commons.wikimedia.org/wiki/File:Burj_Al_Arab_and_the_beach_(Pexels_823696)_(cropped).jpg, CC0 (kiểm 17/12/2026); 26/12/2026: nguồn trả 404, ảnh ngừng dùng",
-        "status": "off",
         "focus": [
             40,
             55
@@ -2811,6 +6976,7 @@
     },
     {
         "code": "san-tennis",
+        "status": "off",
         "title_vi": "Sân quần vợt",
         "title_en": "Tennis courts",
         "alt_vi": "Những sân quần vợt xanh trên đồi, thành phố ở phía xa",
@@ -2841,6 +7007,7 @@
     },
     {
         "code": "san-quan-vot-xanh",
+        "status": "off",
         "title_vi": "Sân quần vợt xanh",
         "title_en": "Blue tennis court",
         "alt_vi": "Sân quần vợt màu xanh dương có lưới, hàng cây và đèn cao phía sau",
@@ -2878,6 +7045,7 @@
     },
     {
         "code": "di-bo-hoang-hon",
+        "status": "off",
         "title_vi": "Đi bộ lúc hoàng hôn",
         "title_en": "Hiking at dusk",
         "alt_vi": "Bóng người đeo ba lô đứng trên đồi lúc chiều tà",
@@ -2908,6 +7076,7 @@
     },
     {
         "code": "ho-va-rung",
+        "status": "off",
         "title_vi": "Hồ và rừng",
         "title_en": "Lake and forest",
         "alt_vi": "Nhìn từ trên cao xuống hồ rộng có đảo nhỏ và rừng cây xanh",
@@ -2945,6 +7114,7 @@
     },
     {
         "code": "rung-trong-suong",
+        "status": "off",
         "title_vi": "Rừng trong sương",
         "title_en": "Forest in the mist",
         "alt_vi": "Sườn núi rừng thông chìm trong sương mù",
@@ -2975,6 +7145,7 @@
     },
     {
         "code": "leu-cam-trai",
+        "status": "off",
         "title_vi": "Lều cắm trại",
         "title_en": "Camping tent",
         "alt_vi": "Chiếc lều xanh dựng giữa rừng cây",
@@ -3005,6 +7176,7 @@
     },
     {
         "code": "ba-chiec-leu",
+        "status": "off",
         "title_vi": "Ba chiếc lều",
         "title_en": "Three tents",
         "alt_vi": "Ba chiếc lều nhiều màu dựng quanh chỗ đốt lửa giữa rừng thông",
@@ -3035,6 +7207,7 @@
     },
     {
         "code": "leu-tren-doi",
+        "status": "off",
         "title_vi": "Lều trên đồi",
         "title_en": "Tent on the hill",
         "alt_vi": "Chiếc lều xanh lá dựng trên đồi đá phủ rêu",
@@ -3072,6 +7245,7 @@
     },
     {
         "code": "may-pha-ca-phe",
+        "status": "off",
         "title_vi": "Máy pha cà phê",
         "title_en": "Espresso machine",
         "alt_vi": "Cà phê chảy từ máy pha vào hai chiếc cốc",
@@ -3102,6 +7276,7 @@
     },
     {
         "code": "phim-dan",
+        "status": "off",
         "title_vi": "Phím đàn",
         "title_en": "Piano keys",
         "alt_vi": "Cận cảnh phím đàn piano đen trắng",
@@ -3132,6 +7307,7 @@
     },
     {
         "code": "choi-piano",
+        "status": "off",
         "title_vi": "Chơi piano",
         "title_en": "Playing the piano",
         "alt_vi": "Hai bàn tay đặt trên phím đàn piano",
@@ -3169,6 +7345,7 @@
     },
     {
         "code": "thuy-phi-co",
+        "status": "off",
         "title_vi": "Thuỷ phi cơ",
         "title_en": "Flying boat",
         "alt_vi": "Chiếc thuỷ phi cơ cũ đỗ trên bãi dưới trời nhiều mây",
@@ -3206,6 +7383,7 @@
     },
     {
         "code": "chim-co-do",
+        "status": "off",
         "title_vi": "Chim cổ đỏ",
         "title_en": "Robin",
         "alt_vi": "Chú chim cổ đỏ đậu giữa cành thông tối",
@@ -3236,6 +7414,7 @@
     },
     {
         "code": "gio-tao",
+        "status": "off",
         "title_vi": "Giỏ táo",
         "title_en": "Basket of apples",
         "alt_vi": "Chiếc giỏ mây đầy táo xanh trên bàn gỗ",
@@ -3273,6 +7452,7 @@
     },
     {
         "code": "nha-tho-lang",
+        "status": "off",
         "title_vi": "Nhà thờ làng",
         "title_en": "Village church",
         "alt_vi": "Ngôi nhà thờ gạch đỏ có tháp chuông giữa cây xanh",
@@ -3303,6 +7483,7 @@
     },
     {
         "code": "lang-va-vuon-nho",
+        "status": "off",
         "title_vi": "Làng và vườn nho",
         "title_en": "Village and vineyard",
         "alt_vi": "Ngôi làng có tháp nhà thờ nằm giữa đồi rừng, vườn nho phía trước",
@@ -3340,6 +7521,7 @@
     },
     {
         "code": "chum-nho",
+        "status": "off",
         "title_vi": "Chùm nho",
         "title_en": "Bunch of grapes",
         "alt_vi": "Chùm nho xanh dưới nắng giữa lá xanh",
@@ -3370,6 +7552,7 @@
     },
     {
         "code": "may-keo",
+        "status": "off",
         "title_vi": "Máy kéo",
         "title_en": "Tractor",
         "alt_vi": "Chiếc máy kéo xanh làm đất trên cánh đồng, chim trắng bay phía sau",
@@ -3407,6 +7590,7 @@
     },
     {
         "code": "canh-dong-xanh",
+        "status": "off",
         "title_vi": "Cánh đồng xanh",
         "title_en": "Green field",
         "alt_vi": "Cánh đồng cỏ có vết bánh xe, rừng cây ở phía xa",

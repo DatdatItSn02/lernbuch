@@ -28,7 +28,7 @@ jobs:
       - name: Tìm, chấm và vẽ tờ xem
         run: |
           set -o pipefail
-          python3 tools/anh-ngay/tim_dep.py /tmp/anh-dep-tim 384 2>&1 | tee /tmp/tim-dep.log
+          python3 tools/anh-ngay/tim_dep.py /tmp/anh-dep-tim 160 2>&1 | tee /tmp/tim-dep.log
       - name: Ghi kết quả vào nhánh ci-results
         if: always()
         env:

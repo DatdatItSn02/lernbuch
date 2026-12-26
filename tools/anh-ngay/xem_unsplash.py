@@ -48,7 +48,7 @@ def to_xem(ds: list[dict], ra: Path, cot: int = 4, hang: int = 8, o_rong: int = 
             nh = anh.resize((o_rong, round(o_rong * anh.height / anh.width)), Image.LANCZOS)
             h = min(o_cao, nh.height)
             tren, duoi = round(a["cua_so"][0] / 100 * nh.height), round(a["cua_so"][1] / 100 * nh.height)
-            toi = nh.point(lambda v: v * 38 // 100)
+            toi = nh.point(lambda v: v * 88 // 100)
             toi.paste(nh.crop((0, tren, o_rong, duoi)), (0, tren))
             bo = max(0, min(nh.height - h, (tren + duoi) // 2 - h // 2))
             toi = toi.crop((0, bo, o_rong, bo + h))
@@ -74,6 +74,7 @@ def main(ra: Path, tep: Path) -> None:
         else:
             anh = Image.open(io.BytesIO(kq[0])).convert("RGB")
             tren, duoi, giu = cua_so(anh)
+            anh.resize((1000, round(1000 * anh.height / anh.width)), Image.LANCZOS).save(ra / f"{muc['ma']}.jpg", quality=82)
             ds.append({"so": so, **muc, "url": kq[1].split("?")[0], "ti_le": round(anh.width / anh.height, 3),
                        "giu": round(giu, 2), "cua_so": [round(100 * tren), round(100 * duoi)], "_anh": anh})
         time.sleep(1.2)
