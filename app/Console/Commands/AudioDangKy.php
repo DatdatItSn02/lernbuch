@@ -48,9 +48,11 @@ class AudioDangKy extends Command
             ];
         }
 
-        $moi = count($dong) - ($dong === [] ? 0 : DB::table('media_assets')->where('kind', AmThanh::LOAI)->whereIn('hash', array_keys($dong))->count());
+        $moi = count($dong);
 
+        // Một bộ giọng có hơn 40.000 file: hỏi và ghi từng lô, một câu SQL chỉ nhận 65.535 tham số
         foreach (array_chunk(array_values($dong), 500) as $lo) {
+            $moi -= DB::table('media_assets')->where('kind', AmThanh::LOAI)->whereIn('hash', array_column($lo, 'hash'))->count();
             DB::table('media_assets')->upsert($lo, ['kind', 'hash'], ['disk', 'path', 'mime', 'bytes', 'duration_ms', 'voice', 'speed', 'text_content']);
         }
 

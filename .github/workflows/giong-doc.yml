@@ -261,9 +261,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Nạp khoá SSH
         run: |
+          echo "MAY=ssh $SSH_USER@$SSH_HOST" >> "$GITHUB_ENV"
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           printf '%s\n' "${{ secrets.MAY_AO_SSH_KEY || secrets.ALWAYSDATA_SSH_KEY }}" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
           ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+      # Từng việc nằm trong tools/giong/len-web.sh; workflow may-ao-thu chạy đúng script đó trên máy thử
       - name: Chép file lên thư mục audio dùng chung và ghi vào media_assets
         if: env.CHE_DO == 'chep'
         env:
@@ -271,50 +273,22 @@ jobs:
         run: |
           set -eo pipefail
           [[ "$CAC_RUN" =~ ^[0-9]+(\ [0-9]+)*$ ]] || { echo "✘ Chép thì phải ghi mã các lượt tao ở ô cac_run" | tee -a "$LOG"; exit 1; }
-          ssh "$SSH_USER@$SSH_HOST" 'mkdir -p ~/lernbuch/incoming ~/lernbuch/shared/audio && df -h ~ | tail -1' | tee -a "$LOG"
+          i=100   # thư mục con xếp theo thứ tự ghi ở cac_run: chữ có ở hai lượt thì lấy của lượt sau
           for r in $CAC_RUN; do
-            rm -rf /tmp/tai && mkdir -p /tmp/tai /tmp/so/$r
-            gh run download "$r" -p 'manifest-*' -D "/tmp/so/$r"
+            i=$((i + 1)); rm -rf /tmp/tai && mkdir -p /tmp/tai "/tmp/so/$i"
+            echo "Lượt $r" | tee -a "$LOG"
+            gh run download "$r" -p 'manifest-*' -D "/tmp/so/$i"
             gh run download "$r" -p 'giong-*' -D /tmp/tai
-            for t in $(find /tmp/tai -name '*.tar' | sort -V); do
-              ssh "$SSH_USER@$SSH_HOST" 'tar xf - -C ~/lernbuch/shared/audio --no-same-owner --no-same-permissions' < "$t"
-              echo "✔ Lượt $r: đã chép $(basename "$t") ($(tar tf "$t" | grep -c '\.mp3$') file)" | tee -a "$LOG"
-            done
+            tools/giong/len-web.sh chep /tmp/tai 2>&1 | tee -a "$LOG"
           done
-          python3 tools/giong/tong_ket.py /tmp/so --ra /tmp/bao-cao 2>&1 | tee -a "$LOG"
-          jq -c '{hash, path, text, voice, speed, bytes, duration_ms}' /tmp/bao-cao/manifest.jsonl > /tmp/manifest.jsonl
-          scp -q /tmp/manifest.jsonl "$SSH_USER@$SSH_HOST:lernbuch/incoming/giong-manifest.jsonl"
-          # Mọi file trong manifest phải có trên máy chủ, đúng số byte
-          jq -r '"\(.bytes) \(.path)"' /tmp/manifest.jsonl | sort > /tmp/can.txt
-          ssh "$SSH_USER@$SSH_HOST" 'cd ~/lernbuch/shared/audio && find st3-* -name "*.mp3" -printf "%s %p\n"' | sort > /tmp/co.txt
-          thieu=$(comm -23 /tmp/can.txt /tmp/co.txt | wc -l)
-          [ "$thieu" = 0 ] || { echo "✘ Thiếu hay khác cỡ $thieu file so với manifest: chưa ghi vào database" | tee -a "$LOG"; comm -23 /tmp/can.txt /tmp/co.txt | head -5 | tee -a "$LOG"; exit 1; }
-          ssh "$SSH_USER@$SSH_HOST" 'set -e; cd ~/lernbuch
-            php current/artisan app:audio-dang-ky incoming/giong-manifest.jsonl -n
-            rm -f incoming/giong-manifest.jsonl
-            echo "✔ Máy chủ có $(find shared/audio/st3-* -name "*.mp3" | wc -l) file giọng Lernbuch, $(du -sh shared/audio | cut -f1) cả thư mục audio; $(df -h ~ | tail -1)"' 2>&1 | tee -a "$LOG"
+          tools/giong/len-web.sh ghi /tmp/so 2>&1 | tee -a "$LOG"
+          tools/giong/len-web.sh thu 2>&1 | tee -a "$LOG"
       - name: Bật hay tắt giọng Lernbuch trên web
         if: env.CHE_DO == 'bat' || env.CHE_DO == 'tat'
         run: |
           set -eo pipefail
-          if [ "$CHE_DO" = bat ]; then
-            ssh "$SSH_USER@$SSH_HOST" 'set -e; cd ~/lernbuch/shared/audio
-              n=$(find st3-* -name "*.mp3" 2>/dev/null | wc -l); [ "$n" -gt 0 ] || { echo "✘ Chưa có file nào, không bật"; exit 1; }
-              printf "{\"giong\":\"st3\",\"so_file\":%s,\"luc\":%s}\n" "$n" "$(date +%s)" > bo-giong.json.moi && mv bo-giong.json.moi bo-giong.json
-              echo "✔ Đã bật giọng Lernbuch ($n file)"' 2>&1 | tee -a "$LOG"
-          else
-            ssh "$SSH_USER@$SSH_HOST" 'rm -f ~/lernbuch/shared/audio/bo-giong.json; echo "✔ Đã tắt giọng Lernbuch: web đọc bằng giọng có sẵn của máy người học, file vẫn còn"' 2>&1 | tee -a "$LOG"
-          fi
-          co=$(curl -fsS --max-time 30 "$SITE_URL/app/hom-nay" | grep -c 'name="giong-doc"' || true)
-          mong=0; [ "$CHE_DO" = tat ] || mong=1
-          if [ "$co" = "$mong" ]; then echo "✔ Trang app của web thật: thẻ giong-doc $co" | tee -a "$LOG"; else echo "✘ Trang app của web thật có $co thẻ giong-doc, mong $mong" | tee -a "$LOG"; exit 1; fi
-      - name: Gọi thử một file qua web
-        if: env.CHE_DO == 'chep' || env.CHE_DO == 'bat'
-        run: |
-          set -eo pipefail
-          f=$(ssh "$SSH_USER@$SSH_HOST" 'cd ~/lernbuch/shared/audio && find st3-f4 -name "*.mp3" | head -1')
-          ma=$(curl -sS -o /tmp/a.mp3 -w '%{http_code} %{content_type}' --max-time 30 "$SITE_URL/audio/$f")
-          if [ "$ma" = "200 audio/mpeg" ]; then echo "✔ $SITE_URL/audio/$f trả $ma, $(stat -c %s /tmp/a.mp3) byte" | tee -a "$LOG"; else echo "✘ $SITE_URL/audio/$f trả $ma" | tee -a "$LOG"; exit 1; fi
+          tools/giong/len-web.sh "$CHE_DO" 2>&1 | tee -a "$LOG"
+          [ "$CHE_DO" = tat ] || tools/giong/len-web.sh thu 2>&1 | tee -a "$LOG"
       - name: Ghi kết quả vào nhánh ci-results
         if: always()
         env:

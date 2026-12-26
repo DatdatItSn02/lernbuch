@@ -152,6 +152,16 @@ class Chay(unittest.TestCase):
         self.assertFalse(con_dung(cu, {"die EU": "die Europäische Union."}))
         self.assertTrue(con_dung({"text": "das Haus", "hash": "b"}, {}))
 
+    def test_hai_luot_thi_luot_sau_de(self):
+        with tempfile.TemporaryDirectory() as d:
+            goc = Path(d)
+            for luot, byte in (("101", 700), ("102", 900)):
+                (goc / "so" / luot).mkdir(parents=True)
+                (goc / "so" / luot / "manifest-1.jsonl").write_text(json.dumps({"hash": "a" * 40, "text": "eins", "voice": "st3-f4", "bytes": byte, "duration_ms": 1000, "lech": 0}) + "\n", encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(tong_ket(goc / "so", goc / "bc"), 0)
+            self.assertEqual([json.loads(x)["bytes"] for x in (goc / "bc" / "manifest.jsonl").read_text(encoding="utf-8").splitlines()], [900])
+
     def test_tong_ket(self):
         with tempfile.TemporaryDirectory() as d:
             goc = Path(d)
@@ -164,6 +174,11 @@ class Chay(unittest.TestCase):
                 self.assertEqual(tong_ket(goc / "so", goc / "bc", goc / "can.jsonl"), 0)
                 (goc / "can.jsonl").write_text(json.dumps({"ma": "c" * 40}) + "\n", encoding="utf-8")
                 self.assertEqual(tong_ket(goc / "so", goc / "bc", goc / "can.jsonl"), 1)
+                # Chữ lỗi mà đã có file (lượt sau tạo được) thì không tính; chữ lỗi chưa có file thì báo
+                (goc / "so" / "loi-1.jsonl").write_text(json.dumps({"ma": "b" * 40, "giong": "st3-f4", "chu": "zwei", "loi": "x"}) + "\n", encoding="utf-8")
+                self.assertEqual(tong_ket(goc / "so", goc / "bc"), 0)
+                (goc / "so" / "loi-1.jsonl").write_text(json.dumps({"ma": "d" * 40, "giong": "st3-f4", "chu": "drei", "loi": "x"}) + "\n", encoding="utf-8")
+                self.assertEqual(tong_ket(goc / "so", goc / "bc"), 1)
             self.assertIn("2 file", ra.getvalue())
             self.assertIn("thiếu 1 file", ra.getvalue())
             self.assertEqual([json.loads(x)["text"] for x in (goc / "bc" / "nghi.jsonl").read_text(encoding="utf-8").splitlines()], ["zwei"])

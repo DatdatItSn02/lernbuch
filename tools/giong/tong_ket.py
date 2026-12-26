@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gộp manifest của các phần, đếm, và liệt kê chữ mà máy nghe vẫn chép lệch để soát lại (docs/viec-giong-lernbuch.md mục 5).
+"""Gộp manifest của các phần (nhiều lượt thì thư mục con xếp theo tên, lượt sau đè lượt trước), đếm, và liệt kê chữ mà máy nghe vẫn chép lệch để soát lại (docs/viec-giong-lernbuch.md mục 5).
 
   python3 tools/giong/tong_ket.py <thư mục có manifest-*.jsonl, loi-*.jsonl> --ra <thư mục báo cáo> [--can can.jsonl]
 Ghi <ra>/manifest.jsonl (đủ các dòng, mỗi file một dòng) và <ra>/nghi.jsonl (chữ còn lệch, lệch nhiều trước). Thiếu file so với danh sách hay có lỗi thì
@@ -21,7 +21,8 @@ def doc_jsonl(cac: list[Path]) -> list[dict]:
 
 def tong_ket(vao: Path, ra: Path, can: Path | None = None) -> int:
     dong = {x["hash"]: x for x in doc_jsonl(sorted(vao.rglob("manifest-*.jsonl")))}
-    loi = doc_jsonl(sorted(vao.rglob("loi-*.jsonl")))
+    # Chữ lỗi ở lượt trước mà lượt sau đã tạo được thì thôi
+    loi = [x for x in doc_jsonl(sorted(vao.rglob("loi-*.jsonl"))) if x.get("ma") not in dong]
     ra.mkdir(parents=True, exist_ok=True)
     (ra / "manifest.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in dong.values()), encoding="utf-8")
     nghi = sorted((x for x in dong.values() if x.get("lech", 0) > DAT), key=lambda x: (-x["lech"], x["text"]))
