@@ -1,0 +1,11 @@
+workflow: giong-doc  job: web-that  status: success
+commit: 462422c55c807eeefd87c29dcadc222c9e84fd70  ref: main  run: 51955852528
+
+✔ Đã bật giọng Lernbuch: {"giong":"st3","so_file":48724,"luc":1798292481}
+✔ Trang app: đang dùng giọng Lernbuch
+✔ https://35-198-247-83.sslip.io/audio/st3-f4/00/00041138be7ffcceb06fc983435ef8d704026ee8.mp3 trả 200 audio/mpeg, 9218 byte
+
+----- cuối log -----
+✔ Đã bật giọng Lernbuch: {"giong":"st3","so_file":48724,"luc":1798292481}
+✔ Trang app: đang dùng giọng Lernbuch
+✔ https://35-198-247-83.sslip.io/audio/st3-f4/00/00041138be7ffcceb06fc983435ef8d704026ee8.mp3 trả 200 audio/mpeg, 9218 byte
