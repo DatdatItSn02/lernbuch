@@ -128,5 +128,600 @@
   "code": "cay-lieu-ben-song",
   "url": "https://images.unsplash.com/photo-1528184039930-bd03972bd974?fm=jpg&q=80&w=2400",
   "nguon": "Unsplash, Simon Wilkes, https://unsplash.com/photos/jlVEj8IDPQc, Unsplash License (kiểm 26/12/2026)"
+ },
+ {
+  "code": "ho-seealpsee",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Seealpsee%2C_Schwende_District%2C_Switzerland_%28Unsplash%29.jpg/1920px-Seealpsee%2C_Schwende_District%2C_Switzerland_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Seealpsee, Schwende District, Switzerland (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Seealpsee,_Schwende_District,_Switzerland_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Seealpsee, Schwende District, Switzerland",
+  "so": 144
+ },
+ {
+  "code": "ho-oeschinen",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/The_fog_was_rolling_in_%28Unsplash%29.jpg/1920px-The_fog_was_rolling_in_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:The fog was rolling in (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:The_fog_was_rolling_in_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Oeschinen Lake, Kandersteg, Switzerland",
+  "so": 165
+ },
+ {
+  "code": "thung-lung-tuyet",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Mittelberg_Landscape_%28Unsplash%29.jpg/1920px-Mittelberg_Landscape_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Mittelberg Landscape (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Mittelberg_Landscape_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Mittelberg, Austria",
+  "so": 3
+ },
+ {
+  "code": "matterhorn-hoang-hon",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Matterhorn_sunset_2016_%28Unsplash%29.jpg/1920px-Matterhorn_sunset_2016_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Matterhorn sunset 2016 (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Matterhorn_sunset_2016_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "The Matterhorn at sunset in 2016.",
+  "so": 30
+ },
+ {
+  "code": "duong-ve-adelboden",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Beautiful_Switzerland_%28Unsplash%29.jpg/1920px-Beautiful_Switzerland_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Beautiful Switzerland (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Beautiful_Switzerland_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Adelboden, Switzerland",
+  "so": 36
+ },
+ {
+  "code": "dinh-nui-adelboden",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Adelboden_village_landscape_%28Unsplash%29.jpg/1920px-Adelboden_village_landscape_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Adelboden village landscape (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Adelboden_village_landscape_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Adelboden, Switzerland",
+  "so": 78
+ },
+ {
+  "code": "doi-hirzel-nang-vang",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Hirzel%2C_Switzerland_%28Unsplash_t4j5LVOQzmc%29.jpg/1920px-Hirzel%2C_Switzerland_%28Unsplash_t4j5LVOQzmc%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Hirzel, Switzerland (Unsplash t4j5LVOQzmc).jpg, https://commons.wikimedia.org/wiki/File:Hirzel,_Switzerland_(Unsplash_t4j5LVOQzmc).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Hirzel, Switzerland",
+  "so": 58
+ },
+ {
+  "code": "doi-hirzel-mua-dong",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Swiss_winter_046_%28Unsplash%29.jpg/1920px-Swiss_winter_046_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Swiss winter 046 (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Swiss_winter_046_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Hirzel, Switzerland",
+  "so": 237
+ },
+ {
+  "code": "binh-minh-tren-alps",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Swiss_Alps_under_a_blue_sky_%28Unsplash%29.jpg/1920px-Swiss_Alps_under_a_blue_sky_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Swiss Alps under a blue sky (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Swiss_Alps_under_a_blue_sky_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Niesen Kulm, Mülenen, Switzerland",
+  "so": 60
+ },
+ {
+  "code": "ho-xanh-giua-tuyet",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Canton_in_Switzerland_%28Unsplash%29.jpg/1920px-Canton_in_Switzerland_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Canton in Switzerland (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Canton_in_Switzerland_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Grisons, Switzerland",
+  "so": 100
+ },
+ {
+  "code": "duong-qua-vuon-nho",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Sunset_in_Zellertal_Germany_%28Unsplash%29.jpg/1920px-Sunset_in_Zellertal_Germany_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Sunset in Zellertal Germany (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Sunset_in_Zellertal_Germany_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Mölsheim, Germany",
+  "so": 118
+ },
+ {
+  "code": "ngoi-ben-ho",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Admiring_the_lake_from_a_pier_%28Unsplash%29.jpg/1920px-Admiring_the_lake_from_a_pier_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Admiring the lake from a pier (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Admiring_the_lake_from_a_pier_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Morges, Switzerland",
+  "so": 154
+ },
+ {
+  "code": "di-trong-rung-tuyet",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/In_a_forest_on_a_winter%27s_day_%28Unsplash%29.jpg/1920px-In_a_forest_on_a_winter%27s_day_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:In a forest on a winter's day (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:In_a_forest_on_a_winter%27s_day_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Neukirchen am Großvenediger, Austria",
+  "so": 179
+ },
+ {
+  "code": "thong-vang-loetschental",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Switzerland_-_L%C3%B6tschental.jpg/1920px-Switzerland_-_L%C3%B6tschental.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Switzerland - Lötschental.jpg, https://commons.wikimedia.org/wiki/File:Switzerland_-_L%C3%B6tschental.jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Switzerland-Lötschental-Mountain-Valais-Autumn",
+  "so": 197
+ },
+ {
+  "code": "cau-go-luzern",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Buildings_on_a_lakeside_in_Lucerne_%28Unsplash%29.jpg/1920px-Buildings_on_a_lakeside_in_Lucerne_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Buildings on a lakeside in Lucerne (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Buildings_on_a_lakeside_in_Lucerne_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Lucerne, Switzerland",
+  "so": 267
+ },
+ {
+  "code": "song-bang-aletsch",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Sunrise_Bettmerhorn_snowy_mountains_%28Unsplash%29.jpg/1920px-Sunrise_Bettmerhorn_snowy_mountains_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Sunrise Bettmerhorn snowy mountains (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Sunrise_Bettmerhorn_snowy_mountains_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Bettmerhorn, Bettmeralp municipality, Switzerland",
+  "so": 268
+ },
+ {
+  "code": "nui-trong-suong-pontresina",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Misty_mountain_%28Unsplash%29.jpg/1920px-Misty_mountain_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Misty mountain (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Misty_mountain_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Pontresina, Switzerland",
+  "so": 273
+ },
+ {
+  "code": "hoang-hon-wien",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Austria_Center_Vienna_%28IAKW-AG%29%2C_Wien%2C_Austria_%28Unsplash%29.jpg/1920px-Austria_Center_Vienna_%28IAKW-AG%29%2C_Wien%2C_Austria_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Austria Center Vienna (IAKW-AG), Wien, Austria (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Austria_Center_Vienna_(IAKW-AG),_Wien,_Austria_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Austria Center Vienna (IAKW-AG), Wien, Austria",
+  "so": 277
+ },
+ {
+  "code": "frankfurt-ve-dem",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Frankfurt_Skyline_at_night_%28Unsplash%29.jpg/1920px-Frankfurt_Skyline_at_night_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Frankfurt Skyline at night (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Frankfurt_Skyline_at_night_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Deutschherrnbrücke, Frankfurt am Main, Germany",
+  "so": 302
+ },
+ {
+  "code": "ho-guong-kitzbuehel",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Mountain_peak_in_a_lake_%28Unsplash%29.jpg/1920px-Mountain_peak_in_a_lake_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Mountain peak in a lake (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Mountain_peak_in_a_lake_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Kitzbuhel, Austria",
+  "so": 383
+ },
+ {
+  "code": "nui-xanh-noville",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Noville_mountains_in_the_morning_%28Unsplash%29.jpg/1920px-Noville_mountains_in_the_morning_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Noville mountains in the morning (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Noville_mountains_in_the_morning_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Noville, Switzerland",
+  "so": 367
+ },
+ {
+  "code": "cao-nguyen-chieu-tim",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Idyllic_Seiser_Alm_meadow_%28Unsplash%29.jpg/1920px-Idyllic_Seiser_Alm_meadow_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Idyllic Seiser Alm meadow (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Idyllic_Seiser_Alm_meadow_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Seiser Alm, Kastelruth, Italy",
+  "so": 2
+ },
+ {
+  "code": "ho-tren-nui-tirol",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Mountain_lake_dam.jpg/1920px-Mountain_lake_dam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Mountain lake dam.jpg, https://commons.wikimedia.org/wiki/File:Mountain_lake_dam.jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Mountain lake dam in Schlegeisspeicher, Austria",
+  "so": 299
+ },
+ {
+  "code": "cau-rong-da-nang",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Dragon_Bridge_at_night_%28Danang%29_-_DSC02093.JPG/1920px-Dragon_Bridge_at_night_%28Danang%29_-_DSC02093.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Dragon Bridge at night (Danang) - DSC02093.JPG, https://commons.wikimedia.org/wiki/File:Dragon_Bridge_at_night_(Danang)_-_DSC02093.JPG, CC0 (kiểm 26/12/2026)",
+  "ta": "Dragon Bridge at night - Danang, Vietnam.",
+  "so": 41
+ },
+ {
+  "code": "da-nang-ve-dem",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Bright_Da_Nang_skyline_%28Unsplash%29.jpg/1920px-Bright_Da_Nang_skyline_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Bright Da Nang skyline (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Bright_Da_Nang_skyline_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Da Nang, Vietnam",
+  "so": 218
+ },
+ {
+  "code": "sa-pa-trong-suong",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Hazy_mountaintops_at_dusk_%28Unsplash%29.jpg/1920px-Hazy_mountaintops_at_dusk_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Hazy mountaintops at dusk (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Hazy_mountaintops_at_dusk_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Sa Pa, Vietnam",
+  "so": 209
+ },
+ {
+  "code": "nha-go-len-den",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Slough_Creek_cabin_during_blue_hour_%2848689002191%29.jpg/1920px-Slough_Creek_cabin_during_blue_hour_%2848689002191%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Slough Creek cabin during blue hour (48689002191).jpg, https://commons.wikimedia.org/wiki/File:Slough_Creek_cabin_during_blue_hour_(48689002191).jpg, Public domain (kiểm 26/12/2026)",
+  "ta": "NPS / Jacob W. Frank",
+  "so": 1
+ },
+ {
+  "code": "di-bo-tren-bien",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/San_diego_surfer_sunset_%28Unsplash%29.jpg/1920px-San_diego_surfer_sunset_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:San diego surfer sunset (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:San_diego_surfer_sunset_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "San Diego, United States",
+  "so": 12
+ },
+ {
+  "code": "nha-tho-ben-ho-thu",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/The_Little_White_Church_%28Unsplash%29.jpg/1920px-The_Little_White_Church_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:The Little White Church (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:The_Little_White_Church_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Eaton, United States",
+  "so": 16
+ },
+ {
+  "code": "ngam-hoang-hon",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Gunnamatta_Sunset_%28Unsplash%29.jpg/1920px-Gunnamatta_Sunset_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Gunnamatta Sunset (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Gunnamatta_Sunset_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Gunnamatta Ocean Beach, Fingal, Australia",
+  "so": 21
+ },
+ {
+  "code": "cuc-quang",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Polar_lights_over_dark_trees_%28Unsplash%29.jpg/1920px-Polar_lights_over_dark_trees_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Polar lights over dark trees (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Polar_lights_over_dark_trees_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Vincent Guth 2017-01-02",
+  "so": 28
+ },
+ {
+  "code": "nang-qua-vuon-cay",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Sunset_field_%28Unsplash%29.jpg/1920px-Sunset_field_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Sunset field (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Sunset_field_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Philipp Reiner 2013-12-28",
+  "so": 35
+ },
+ {
+  "code": "cau-vong",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Rainbow_and_Lone_Tree_North_of_the_Dunes_%2853206856075%29.jpg/1920px-Rainbow_and_Lone_Tree_North_of_the_Dunes_%2853206856075%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Rainbow and Lone Tree North of the Dunes (53206856075).jpg, https://commons.wikimedia.org/wiki/File:Rainbow_and_Lone_Tree_North_of_the_Dunes_(53206856075).jpg, Public domain (kiểm 26/12/2026)",
+  "ta": "A rainbow shines over a lone tree in the shrublands north of the dunes. In the background are the Sangre de Cristo Mountains. Milwaukee Peak (behind the rainbow",
+  "so": 43
+ },
+ {
+  "code": "paris-chang-vang",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/The_Skyline_in_Paris_at_Sunset_as_Secretary_Kerry_Visits_the_City_%2831534091195%29.jpg/1920px-The_Skyline_in_Paris_at_Sunset_as_Secretary_Kerry_Visits_the_City_%2831534091195%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:The Skyline in Paris at Sunset as Secretary Kerry Visits the City (31534091195).jpg, https://commons.wikimedia.org/wiki/File:The_Skyline_in_Paris_at_Sunset_as_Secretary_Kerry_Visits_the_City_(31534091195).jpg, Public domain (kiểm 26/12/2026)",
+  "ta": "The skyline in Paris, France, at sunset as U.S. Secretary of State John Kerry visits on December 9, 2016, for meetings related to Syria and to receive the Legio",
+  "so": 48
+ },
+ {
+  "code": "thanh-pho-ben-vinh",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Bright_skyline_over_water_%28Unsplash%29.jpg/1920px-Bright_skyline_over_water_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Bright skyline over water (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Bright_skyline_over_water_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Osman Rana 2017-03-02",
+  "so": 51
+ },
+ {
+  "code": "co-trong-nang",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Dapo_Oni_2016_%28Unsplash%29.jpg/1920px-Dapo_Oni_2016_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Dapo Oni 2016 (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Dapo_Oni_2016_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Dapo Oni 2016",
+  "so": 54
+ },
+ {
+  "code": "may-cam-tren-ho",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Sunrise_on_Yellowstone_Lake_%28Flat_Mountain_Arm%29_%2832985162453%29.jpg/1920px-Sunrise_on_Yellowstone_Lake_%28Flat_Mountain_Arm%29_%2832985162453%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Sunrise on Yellowstone Lake (Flat Mountain Arm) (32985162453).jpg, https://commons.wikimedia.org/wiki/File:Sunrise_on_Yellowstone_Lake_(Flat_Mountain_Arm)_(32985162453).jpg, Public domain (kiểm 26/12/2026)",
+  "ta": "NPS / Neal Herbert",
+  "so": 56
+ },
+ {
+  "code": "hang-cay-mua-thu",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Sage_and_aspen_sunrise_%2853250898246%29.jpg/1920px-Sage_and_aspen_sunrise_%2853250898246%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Sage and aspen sunrise (53250898246).jpg, https://commons.wikimedia.org/wiki/File:Sage_and_aspen_sunrise_(53250898246).jpg, Public domain (kiểm 26/12/2026)",
+  "ta": "Sunrise on Utah vast sagebrush plateau, Parker Mountain. PC: USFWS/Clint Wirick",
+  "so": 57
+ },
+ {
+  "code": "ho-suong-som",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Misty_morning-Chugach-SAO-013_%2852502228147%29.jpg/1920px-Misty_morning-Chugach-SAO-013_%2852502228147%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Misty morning-Chugach-SAO-013 (52502228147).jpg, https://commons.wikimedia.org/wiki/File:Misty_morning-Chugach-SAO-013_(52502228147).jpg, Public domain (kiểm 26/12/2026)",
+  "ta": "Calm misty morning at Portage Lake. Glacier Ranger District, Chugach National Forest. USDA Forest Service photo by Sabrina O'Neal.",
+  "so": 62
+ },
+ {
+  "code": "nui-vang-ben-ho",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Snow_and_sunset_at_Isolation_Lake_%28Unsplash%29.jpg/1920px-Snow_and_sunset_at_Isolation_Lake_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Snow and sunset at Isolation Lake (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Snow_and_sunset_at_Isolation_Lake_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Isolation Lake, United States",
+  "so": 69
+ },
+ {
+  "code": "nui-hong-cuoi-ngay",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Golden_hour_on_Cerro_Abrigo._%284c832338-992c-442f-874c-be435f382f30%29.JPG/1920px-Golden_hour_on_Cerro_Abrigo._%284c832338-992c-442f-874c-be435f382f30%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Golden hour on Cerro Abrigo. (4c832338-992c-442f-874c-be435f382f30).JPG, https://commons.wikimedia.org/wiki/File:Golden_hour_on_Cerro_Abrigo._(4c832338-992c-442f-874c-be435f382f30).JPG, Public domain (kiểm 26/12/2026)",
+  "ta": "Early evening light illuminates a distant, rounded peak covered in snow.   Golden hour on Cerro Abrigo.",
+  "so": 71
+ },
+ {
+  "code": "dai-ngan-ha",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Milky_Way_over_the_San_Francisco_Peaks.jpg/1920px-Milky_Way_over_the_San_Francisco_Peaks.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Milky Way over the San Francisco Peaks.jpg, https://commons.wikimedia.org/wiki/File:Milky_Way_over_the_San_Francisco_Peaks.jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "View to the west of the Milky Way galaxy arching across the sky above the San Francisco Peaks.",
+  "so": 11
+ },
+ {
+  "code": "khuc-song-uon",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Dawn-landscape-mountains-nature-3_%2824243399521%29.jpg/1920px-Dawn-landscape-mountains-nature-3_%2824243399521%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Dawn-landscape-mountains-nature-3 (24243399521).jpg, https://commons.wikimedia.org/wiki/File:Dawn-landscape-mountains-nature-3_(24243399521).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "dawn-landscape-mountains-nature-3",
+  "so": 96
+ },
+ {
+  "code": "nha-do-trong-tuyet",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/A_cabin_with_snow_by_the_lake_%28Unsplash%29.jpg/1920px-A_cabin_with_snow_by_the_lake_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:A cabin with snow by the lake (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:A_cabin_with_snow_by_the_lake_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Framnes, Dalvik, Iceland",
+  "so": 103
+ },
+ {
+  "code": "nha-go-giua-dong-hoa",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Hillside-cabin-and-crocus_%28Unsplash%29.jpg/1920px-Hillside-cabin-and-crocus_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Hillside-cabin-and-crocus (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Hillside-cabin-and-crocus_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Wooden hut in the Chochołowska Valley, Tatra Mountains, Poland",
+  "so": 107
+ },
+ {
+  "code": "cau-tau-chieu-ta",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Sunset_by_the_Pier_%28Unsplash%29.jpg/1920px-Sunset_by_the_Pier_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Sunset by the Pier (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Sunset_by_the_Pier_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Strahan, Australia",
+  "so": 117
+ },
+ {
+  "code": "song-seine-chieu-ta",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Sunset_over_the_Seine_River_in_2016.jpg/1920px-Sunset_over_the_Seine_River_in_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Sunset over the Seine River in 2016.jpg, https://commons.wikimedia.org/wiki/File:Sunset_over_the_Seine_River_in_2016.jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Paris, France",
+  "so": 120
+ },
+ {
+  "code": "cheo-kayak",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Chasing_the_horizon.jpg/1920px-Chasing_the_horizon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Chasing the horizon.jpg, https://commons.wikimedia.org/wiki/File:Chasing_the_horizon.jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Lonely man boating towards the horizon",
+  "so": 123
+ },
+ {
+  "code": "luot-song",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Orange_sunset_surfer_%28Unsplash%29.jpg/1920px-Orange_sunset_surfer_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Orange sunset surfer (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Orange_sunset_surfer_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Mexico",
+  "so": 126
+ },
+ {
+  "code": "coi-gio-hoang-hon",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Wind_turbines_at_sunrise_%28Unsplash%29.jpg/1920px-Wind_turbines_at_sunrise_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Wind turbines at sunrise (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Wind_turbines_at_sunrise_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Windpark Kahlenberg bei Biedesheim",
+  "so": 139
+ },
+ {
+  "code": "huou-trong-suong",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Grazing_At_Dawn_%28Unsplash%29.jpg/1920px-Grazing_At_Dawn_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Grazing At Dawn (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Grazing_At_Dawn_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Bushy Park, Hampton, United Kingdom",
+  "so": 143
+ },
+ {
+  "code": "nha-vang-ben-bien",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Cabins_%28Unsplash%29.jpg/1920px-Cabins_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Cabins (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Cabins_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Lofoten, Norway",
+  "so": 149
+ },
+ {
+  "code": "khinh-khi-cau-soi-bong",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Hot_air_balloon_%28Unsplash%29.jpg/1920px-Hot_air_balloon_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Hot air balloon (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Hot_air_balloon_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Napa Valley, United States",
+  "so": 156
+ },
+ {
+  "code": "london-chang-vang",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Westminster_Bridge_seen_from_the_south_2016-unsplash.jpg/1920px-Westminster_Bridge_seen_from_the_south_2016-unsplash.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Westminster Bridge seen from the south 2016-unsplash.jpg, https://commons.wikimedia.org/wiki/File:Westminster_Bridge_seen_from_the_south_2016-unsplash.jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Big Ben and the Westminster Bridge as viewed from the south in September 2016",
+  "so": 164
+ },
+ {
+  "code": "ga-tau-hoang-hon",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/St._Petersburg%2C_Russia_%28Unsplash_Q47eNv_UvfM%29.jpg/1920px-St._Petersburg%2C_Russia_%28Unsplash_Q47eNv_UvfM%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:St. Petersburg, Russia (Unsplash Q47eNv UvfM).jpg, https://commons.wikimedia.org/wiki/File:St._Petersburg,_Russia_(Unsplash_Q47eNv_UvfM).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "St. Petersburg, Russia",
+  "so": 175
+ },
+ {
+  "code": "con-cat-chieu",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Utah_Dunes_Landscape_-_West_Desert_District.jpg/1920px-Utah_Dunes_Landscape_-_West_Desert_District.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Utah Dunes Landscape - West Desert District.jpg, https://commons.wikimedia.org/wiki/File:Utah_Dunes_Landscape_-_West_Desert_District.jpg, Public domain (kiểm 26/12/2026)",
+  "ta": "Little Sahara Recreation Area",
+  "so": 188
+ },
+ {
+  "code": "rung-bang-ben-ho",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Lake_Louise_%28Unsplash_FJQAjFZwz0w%29.jpg/1920px-Lake_Louise_%28Unsplash_FJQAjFZwz0w%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Lake Louise (Unsplash FJQAjFZwz0w).jpg, https://commons.wikimedia.org/wiki/File:Lake_Louise_(Unsplash_FJQAjFZwz0w).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Lake Louise, Canada",
+  "so": 198
+ },
+ {
+  "code": "coi-gio-tren-dong-lua",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Wind_turbine_%2854090822856%29.jpg/1920px-Wind_turbine_%2854090822856%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Wind turbine (54090822856).jpg, https://commons.wikimedia.org/wiki/File:Wind_turbine_(54090822856).jpg, Public domain (kiểm 26/12/2026)",
+  "ta": "Wind turbine in a field in North Dakota. Photo by USFWS.",
+  "so": 202
+ },
+ {
+  "code": "doi-lop-lop",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Late_Fall_Sunrise_%2822683263486%29.jpg/1920px-Late_Fall_Sunrise_%2822683263486%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Late Fall Sunrise (22683263486).jpg, https://commons.wikimedia.org/wiki/File:Late_Fall_Sunrise_(22683263486).jpg, Public domain (kiểm 26/12/2026)",
+  "ta": "NPS | N. Lewis   Buck Hollow Overlook   (K0A9883)",
+  "so": 204
+ },
+ {
+  "code": "may-ngang-nui",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Summits_in_the_sky_%28Unsplash%29.jpg/1920px-Summits_in_the_sky_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Summits in the sky (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Summits_in_the_sky_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Olivier Miche 2016-06-14",
+  "so": 214
+ },
+ {
+  "code": "duong-ham-la-vang",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Pexels-photo-1114896.jpg/1920px-Pexels-photo-1114896.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Pexels-photo-1114896.jpg, https://commons.wikimedia.org/wiki/File:Pexels-photo-1114896.jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "A forest view in the autumn.",
+  "so": 230
+ },
+ {
+  "code": "cay-don-doc",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Lone_Tree_%2811469025963%29.jpg/1920px-Lone_Tree_%2811469025963%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Lone Tree (11469025963).jpg, https://commons.wikimedia.org/wiki/File:Lone_Tree_(11469025963).jpg, Public domain (kiểm 26/12/2026)",
+  "ta": "The United States Congress designated the Lower White River Wilderness in 2009 and it now has a total of 2,806 acres. All of this wilderness is located in Orego",
+  "so": 238
+ },
+ {
+  "code": "nui-tim",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Mountainous_landscape_at_dusk_%28Unsplash%29.jpg/1920px-Mountainous_landscape_at_dusk_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Mountainous landscape at dusk (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Mountainous_landscape_at_dusk_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Mount Le Conte, United States",
+  "so": 239
+ },
+ {
+  "code": "rung-chim-trong-suong",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/-conservationlands15_Social_Media_Takeover%2C_Jan_15th%2C_Elkhorn_Mountain_Wilderness_%2816101654539%29.jpg/1920px--conservationlands15_Social_Media_Takeover%2C_Jan_15th%2C_Elkhorn_Mountain_Wilderness_%2816101654539%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:-conservationlands15 Social Media Takeover, Jan 15th, Elkhorn Mountain Wilderness (16101654539).jpg, https://commons.wikimedia.org/wiki/File:-conservationlands15_Social_Media_Takeover,_Jan_15th,_Elkhorn_Mountain_Wilderness_(16101654539).jpg, Public domain (kiểm 26/12/2026)",
+  "ta": "January's #nationalconservationlands Top 15: National Conservation Lands Milestones   Each #conservationlands15 month will feature a Top 15 list. Today’s Top 15",
+  "so": 252
+ },
+ {
+  "code": "nguoi-danh-ca",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/View_from_U_Bein_Bridge%2C_Myanmar_-_by_Jacob_Ruiz_%28Unsplash%29.jpg/1920px-View_from_U_Bein_Bridge%2C_Myanmar_-_by_Jacob_Ruiz_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:View from U Bein Bridge, Myanmar - by Jacob Ruiz (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:View_from_U_Bein_Bridge,_Myanmar_-_by_Jacob_Ruiz_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "U-bein Bridge, Mandalay, Myanmar (Burma)",
+  "so": 258
+ },
+ {
+  "code": "tau-ra-khoi",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Sunset_on_the_Baltic_Sea_%287632971486%29.jpg/1920px-Sunset_on_the_Baltic_Sea_%287632971486%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Sunset on the Baltic Sea (7632971486).jpg, https://commons.wikimedia.org/wiki/File:Sunset_on_the_Baltic_Sea_(7632971486).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "I took this photo while on the balcony of our cabin on the Costa Fortuna.",
+  "so": 275
+ },
+ {
+  "code": "cay-tren-tuyet",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Long_shadows_and_weasel_tracks_near_a_lone_tree.jpg/1920px-Long_shadows_and_weasel_tracks_near_a_lone_tree.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Long shadows and weasel tracks near a lone tree.jpg, https://commons.wikimedia.org/wiki/File:Long_shadows_and_weasel_tracks_near_a_lone_tree.jpg, Public domain (kiểm 26/12/2026)",
+  "ta": "A conifer grows in an open, flat, snow covered, area and casts a long shadow.   Long shadows and weasel tracks near a lone tree    Keywords: yellowstone nationa",
+  "so": 284
+ },
+ {
+  "code": "cay-va-mat-troi-lan",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Sunset_from_Dresser_Hill%2C_Charlton_MA_2026-05-10.jpg/1920px-Sunset_from_Dresser_Hill%2C_Charlton_MA_2026-05-10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Sunset from Dresser Hill, Charlton MA 2026-05-10.jpg, https://commons.wikimedia.org/wiki/File:Sunset_from_Dresser_Hill,_Charlton_MA_2026-05-10.jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "A sunset as seen from Dresser Hill Road in Charlton, Massachusetts",
+  "so": 288
+ },
+ {
+  "code": "dem-trang",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Moon_over_Mount_Tamalpais_%28Unsplash%29.jpg/1920px-Moon_over_Mount_Tamalpais_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Moon over Mount Tamalpais (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Moon_over_Mount_Tamalpais_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Mount Tamalpais, United States",
+  "so": 298
+ },
+ {
+  "code": "thuyen-buom-hoang-hon",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Sailboat_on_water_at_sunset.jpg/1920px-Sailboat_on_water_at_sunset.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Sailboat on water at sunset.jpg, https://commons.wikimedia.org/wiki/File:Sailboat_on_water_at_sunset.jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "sailboat on water at sunset",
+  "so": 303
+ },
+ {
+  "code": "dong-hoa-nghe-tay",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Dawid_Zawi%C5%82a_2017-03-17_%28Unsplash_STYMkcXsE_8%29.jpg/1920px-Dawid_Zawi%C5%82a_2017-03-17_%28Unsplash_STYMkcXsE_8%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Dawid Zawiła 2017-03-17 (Unsplash STYMkcXsE 8).jpg, https://commons.wikimedia.org/wiki/File:Dawid_Zawi%C5%82a_2017-03-17_(Unsplash_STYMkcXsE_8).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Dawid Zawiła 2017-03-17",
+  "so": 318
+ },
+ {
+  "code": "nha-kho-tren-dong-co",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Pokljuka_2013.jpg/1920px-Pokljuka_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Pokljuka 2013.jpg, https://commons.wikimedia.org/wiki/File:Pokljuka_2013.jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Pokljuka.",
+  "so": 321
+ },
+ {
+  "code": "ho-giua-nui-xanh",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Snow_covered_mountains_with_reflection_%28Unsplash%29.jpg/1920px-Snow_covered_mountains_with_reflection_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Snow covered mountains with reflection (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Snow_covered_mountains_with_reflection_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Jake Hills 2016",
+  "so": 327
+ },
+ {
+  "code": "trang-moc",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Moon_passing_through_layers_of_air.jpg/1920px-Moon_passing_through_layers_of_air.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Moon passing through layers of air.jpg, https://commons.wikimedia.org/wiki/File:Moon_passing_through_layers_of_air.jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Refraction of moon's shape passing through layers of air",
+  "so": 341
+ },
+ {
+  "code": "nha-nho-ben-ho-thu",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Secret_Spot_in_Slovenia_%28Unsplash%29.jpg/1920px-Secret_Spot_in_Slovenia_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Secret Spot in Slovenia (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Secret_Spot_in_Slovenia_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Laghi di Fusine, Italy",
+  "so": 349
+ },
+ {
+  "code": "nguoi-tren-dinh-nui",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Hiker_%285302422150%29.jpg/1920px-Hiker_%285302422150%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Hiker (5302422150).jpg, https://commons.wikimedia.org/wiki/File:Hiker_(5302422150).jpg, Public domain (kiểm 26/12/2026)",
+  "ta": "(NPS Photo/Neil Blake)",
+  "so": 356
+ },
+ {
+  "code": "firenze-chieu-tim",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Florence_sunset_%28Unsplash%29.jpg/1920px-Florence_sunset_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Florence sunset (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Florence_sunset_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Florence, Italy",
+  "so": 358
+ },
+ {
+  "code": "rung-phu-tuyet",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Frozen_winter_forest_%28Unsplash%29.jpg/1920px-Frozen_winter_forest_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Frozen winter forest (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Frozen_winter_forest_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Les Anderson 2016-12-14",
+  "so": 359
+ },
+ {
+  "code": "nang-qua-rung-tuyet",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Yosemite_Valley%2C_United_States_%28Unsplash_iIwao1NEnAs%29.jpg/1920px-Yosemite_Valley%2C_United_States_%28Unsplash_iIwao1NEnAs%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Yosemite Valley, United States (Unsplash iIwao1NEnAs).jpg, https://commons.wikimedia.org/wiki/File:Yosemite_Valley,_United_States_(Unsplash_iIwao1NEnAs).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Yosemite Valley, United States",
+  "so": 370
+ },
+ {
+  "code": "troi-hong-tren-dong",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Purple-crimson_sunset.jpg/1920px-Purple-crimson_sunset.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Purple-crimson sunset.jpg, https://commons.wikimedia.org/wiki/File:Purple-crimson_sunset.jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Purple-crimson sunset",
+  "so": 373
+ },
+ {
+  "code": "khinh-khi-cau-tren-suong",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Yarra_Valley%2C_Melbourne%2C_Australia_%28Unsplash%29.jpg/1920px-Yarra_Valley%2C_Melbourne%2C_Australia_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Yarra Valley, Melbourne, Australia (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Yarra_Valley,_Melbourne,_Australia_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Yarra Valley, Melbourne, Australia",
+  "so": 384
+ },
+ {
+  "code": "hai-dang-chieu-ta",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/The_harbour_at_Blue_Hour_%2850258183931%29.jpg/1920px-The_harbour_at_Blue_Hour_%2850258183931%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:The harbour at Blue Hour (50258183931).jpg, https://commons.wikimedia.org/wiki/File:The_harbour_at_Blue_Hour_(50258183931).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Portpatrick is small harbour with a narrow somewhat tricky entrance. It is set midway along the west coast of Galloway an area beset by strong tidal streams. Be",
+  "so": 9
+ },
+ {
+  "code": "leu-tren-tuyet",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Green_tent_on_a_snow_covered_mountain_%28Unsplash%29.jpg/1920px-Green_tent_on_a_snow_covered_mountain_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Green tent on a snow covered mountain (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Green_tent_on_a_snow_covered_mountain_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Sam X 2016",
+  "so": 5
+ },
+ {
+  "code": "hoa-dai-hoang-hon",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Sunrise_meadow_%28Unsplash%29.jpg/1920px-Sunrise_meadow_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Sunrise meadow (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Sunrise_meadow_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "Quinsey Sablan 2015",
+  "so": 65
+ },
+ {
+  "code": "nha-ben-ho-dem-dong",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Reflection_Of_School_%28Unsplash%29.jpg/1920px-Reflection_Of_School_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "nguon": "Wikimedia Commons, File:Reflection Of School (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Reflection_Of_School_(Unsplash).jpg, CC0 (kiểm 26/12/2026)",
+  "ta": "St. Paul's School, Concord, United States",
+  "so": 82
  }
 ]
