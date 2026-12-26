@@ -1,6 +1,7 @@
 """Tải ảnh bìa đã chọn (tools/anh-ngay/bia-chon.json), thu nhỏ còn 1200 và 600px chiều rộng, chạy trên GitHub (workflow tai-bia).
+Ảnh cần cỡ khác (ảnh phủ hết bề ngang màn hình) thì ghi cac_rong ở mục của nó, ví dụ [1920, 1200, 600]; luôn phải có 1200 và 600.
 
-Ghi vào thư mục ra: <ten>-1200.jpg, <ten>-600.jpg và bia.json (tên, cỡ, điểm nhìn, mô tả, nguồn, giấy phép) để chép vào
+Ghi vào thư mục ra: <ten>-<cỡ>.jpg và bia.json (tên, cỡ, điểm nhìn, mô tả, nguồn, giấy phép) để chép vào
 public/anh/bia/. Dùng: python3 tools/anh-ngay/tai_bia.py <thư mục ra> [file chọn]
 """
 
@@ -37,7 +38,7 @@ def main(ra: Path, file_chon: Path) -> None:
             print(f"✘ {a['ten']}: không tải được")
             loi += 1
             continue
-        for rong in (1200, 600):
+        for rong in a.get("cac_rong", (1200, 600)):
             cao = round(anh.height * rong / anh.width)
             anh.resize((rong, cao), Image.LANCZOS).save(ra / f"{a['ten']}-{rong}.jpg", "JPEG", quality=78, optimize=True, progressive=True)
         ke.append({"ten": a["ten"], "rong": 1200, "cao": round(anh.height * 1200 / anh.width), "focus": a.get("focus", [50, 50]),
