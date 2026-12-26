@@ -1,0 +1,29 @@
+workflow: nhap-lernweb  job: nhap-lernweb  status: success
+commit: a17e32573a19ec3d9856745495159d9bd51906a0  ref: main  run: 51895843337
+
+
+----- cuối log -----
+Chép raw_v7 từ work/raw-lernweb (276ac15, 7763805 byte)
+Có 92 file trong raw_v7
+== app:nhap-lernweb khoa-hoc (ghi, nháp: khong), bản 20261226040422-a17e325
+Gói khoa-hoc: /home/lernbuch/lernbuch/shared/lernweb/lo-trinh/raw_v7
+Đọc được: chuong 72 · cap A1 12 · bai_ngu_phap 216 · sua_cau 130 · sua_bo_bai 16 · phan 577 · khoi goals 216 · khoi vocab 216 · khoi dialog 216 · khoi grammar 216 · khoi exercises 432 · bo 720 · bo_co_ngu_canh 152 · bo_co_loi_thoai 72 · cau mc 6.419 · cau_tu_cham 2.200 · cau fill 4.994 · cau order 574 · cau open 1.487 · khoi reading 72 · khoi listening 72 · khoi script 72 · khoi writing 72 · khoi speaking 72 · cau_an 5 · sua_doan 27 · cap A2 12 · cap B1 12 · khoi text 135 · cap B2 12 · cap C1 12 · cap C2 12 · cau_khong_con_trong_file 0
+Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
+Đã ghi vào database:
+  Khoá học: mới 0, sửa 0, giữ nguyên 1
+  Chương ngữ pháp: mới 0, sửa 0, giữ nguyên 72
+  Chương khoá học: mới 0, sửa 0, giữ nguyên 72
+  Bài ngữ pháp: mới 0, sửa 7, giữ nguyên 209
+  Phần: mới 0, sửa 5, giữ nguyên 572
+  Bộ bài: mới 0, sửa 6, giữ nguyên 714
+  Câu bài tập: mới 0, sửa 595, giữ nguyên 12.879
+  Khối: mới 0, sửa 13, giữ nguyên 1.778
+  Câu ẩn theo file sửa: mới 0, sửa 5, giữ nguyên 0
+== app:soat-cap
+== A1
+  Thẻ từ: tong 1.217 · nghia_vi 0 · nghia_en 1.217 · co_vi_du 1.217 · vi_du_vi 0 · vi_du_en 1.217 · danh_tu 619 · co_meo 0 · co_anh 260 · danh_tu_chua_anh 359
+  Khoá học: chuong 12 · chuong_ten_vi 0 · phan 96 · khoi 276 · bo 120 · cau 1.523 · khoi_bo_trong không · khoi_khong_noi_dung không · mo_cho_free không
+== A2
+  Thẻ từ: tong 1.168 · nghia_vi 0 · nghia_en 1.168 · co_vi_du 1.168 · vi_du_vi 0 · vi_du_en 1.168 · danh_tu 604 · co_meo 0 · co_anh 0 · danh_tu_chua_anh 604
+  Khoá học: chuong 12 · chuong_ten_vi 0 · phan 97 · khoi 276 · bo 120 · cau 1.919 · khoi_bo_trong không · khoi_khong_noi_dung không · mo_cho_free không
+Sau khi chạy: /up của web thật trả 200
