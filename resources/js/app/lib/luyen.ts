@@ -126,6 +126,15 @@ export function dichCau(cau: { translations: Partial<Record<NgonNguNghia, string
 }
 
 /**
+ * Câu ví dụ hiện ở trang thẻ từ: thẻ có câu dịch tiếng Anh và câu dịch tiếng Việt thì chỉ hiện câu có bản dịch ở tiếng đang bật (người học
+ * chỉ bật tiếng Anh không gặp câu Đức trơ trọi); không câu nào có thì hiện hết.
+ */
+export function cauHien<T extends { translations: Partial<Record<NgonNguNghia, string>> }>(cacCau: T[], langs: Record<NgonNguNghia, boolean>): T[] {
+    const co = cacCau.filter((c) => (['vi', 'en', 'zh'] as const).some((l) => langs[l] && c.translations[l]));
+    return co.length > 0 ? co : cacCau;
+}
+
+/**
  * Quiz: nghĩa đúng và 3 nghĩa nhiễu khác nhau (bỏ nghĩa trùng), trộn thứ tự. cua song song với cacDapAn: đáp án nhiễu của ô đó,
  * null là đáp án đúng (chính thẻ đang hỏi).
  * Bốn đáp án cùng một thứ tiếng: thẻ đã có nghĩa tiếng Việt nằm lẫn thẻ chỉ có nghĩa tiếng Anh thì đáp án khác tiếng lộ ngay là sai.

@@ -23,7 +23,7 @@ import { useCoGiongDuc, useCoMau } from '../lib/coMau';
 import { useTuDau } from '../lib/duongVe';
 import { coMicro } from '../lib/ghiAm';
 import { suaHoacCho } from '../lib/ghiSau';
-import { nghiaChinh } from '../lib/luyen';
+import { cauHien, nghiaChinh } from '../lib/luyen';
 import { tachTen, tenLoaiTu, type MaoTu, type SoTay, type TheChiTiet } from '../lib/noiDung';
 import { rung } from '../lib/rung';
 import { quenDaTai, taiTruoc, useApi } from '../lib/useApi';
@@ -496,7 +496,7 @@ function MeaningTab({ word }: { word: TheChiTiet }) {
                 <>
                     <TenPhan>{t('theTu.viDu')}</TenPhan>
                     <ul className="space-y-1.5">
-                        {word.examples.map((ex) => (
+                        {cauHien(word.examples, langs).map((ex) => (
                             <ViDu key={ex.sentence} ex={ex} />
                         ))}
                     </ul>

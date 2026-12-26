@@ -5,6 +5,7 @@ use App\Support\CongKhai\CongKhai;
 use App\Support\Hoc\PhienHoc;
 use App\Support\NoiDung;
 use Database\Seeders\NoiDungThuSeeder;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 // Hoàn thiện A1, A2 chặng 3 (docs/viec-hoan-thien-a1-a2.md): thẻ đã có nghĩa tiếng Việt nằm lẫn thẻ chỉ có nghĩa tiếng Anh.
@@ -22,8 +23,8 @@ function boNghiaViet(array $front): void
     DB::table('card_translations')->whereIn('card_id', array_map(fn ($f) => test()->m->the[$f], $front))->where('lang', 'vi')->delete();
 }
 
-/** @return \Illuminate\Support\Collection<string, array<string, mixed>> thẻ của một phiên theo mặt trước */
-function phienTheoFront(string $cheDo, string $tieng = 'vi', ?string $chuDe = null): Illuminate\Support\Collection
+/** @return Collection<string, array<string, mixed>> thẻ của một phiên theo mặt trước */
+function phienTheoFront(string $cheDo, string $tieng = 'vi', ?string $chuDe = null): Collection
 {
     test()->actingAs(User::factory()->create(['ui_locale' => $tieng]));
 

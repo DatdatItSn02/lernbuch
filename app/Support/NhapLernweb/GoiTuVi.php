@@ -253,7 +253,7 @@ final class GoiTuVi
      *
      * @param  array{de: string, vi: string}  $vd
      * @param  list<stdClass>  $cu  câu đang có, theo sort
-     * @param  list<array<string, mixed>>  $them  dòng cần thêm (gom để ghi một lần)
+     * @param  list<array<string, mixed>>  $them  dòng cần thêm (gom để ghi một lần); chạy thử thì để trống
      * @return 'tao'|'sua'|'giu'|'nguoi_sua'
      */
     private function cau(int $id, array $vd, array $cu, bool $ghi, array &$them): string
@@ -313,8 +313,10 @@ final class GoiTuVi
             $sort++;
         }
 
-        $them[] = ['card_id' => $id, 'sort' => $sort, 'sentence' => $vd['de'], 'translations' => json_encode(['vi' => $vd['vi']], JSON_UNESCAPED_UNICODE),
-            'is_manual' => 0, 'source_id' => $this->nguonId, 'created_at' => $this->bay, 'updated_at' => $this->bay];
+        if ($ghi) {
+            $them[] = ['card_id' => $id, 'sort' => $sort, 'sentence' => $vd['de'], 'translations' => json_encode(['vi' => $vd['vi']], JSON_UNESCAPED_UNICODE),
+                'is_manual' => 0, 'source_id' => $this->nguonId, 'created_at' => $this->bay, 'updated_at' => $this->bay];
+        }
 
         return 'tao';
     }

@@ -3,7 +3,7 @@ import xuChung from '../../../../tests/chung/xu-che-do.json';
 import { theHoc } from '../../test/noiDungGia';
 import { datNgonNgu } from '../i18n';
 import { CAC_CHE_DO, XU, laCheDo, type TheHoc } from './hoc';
-import { chamGo, chiaVong, chonKieu, dapAnQuiz, fold, goiYChu, lev, nghiaChinh, tachCau, tachMaoTu, thuTuTron } from './luyen';
+import { cauHien, chamGo, chiaVong, chonKieu, dapAnQuiz, fold, goiYChu, lev, nghiaChinh, tachCau, tachMaoTu, thuTuTron } from './luyen';
 
 const LANGS = { vi: true, en: true, zh: true };
 /** Số ngẫu nhiên lặp lại được (LCG) để test thứ tự trộn. */
@@ -176,6 +176,24 @@ describe('chế độ học và xu', () => {
         expect(laCheDo('hack')).toBe(false);
         expect(laCheDo('cloze')).toBe(false);
         expect(laCheDo(null)).toBe(false);
+    });
+});
+
+// Hoàn thiện A1, A2 chặng 3: gói tu-vi thêm câu chỉ có bản dịch tiếng Việt cạnh câu chỉ có bản dịch tiếng Anh
+describe('cauHien: câu ví dụ ở trang thẻ từ', () => {
+    const a = { sentence: 'a', translations: { en: 'a' } };
+    const v = { sentence: 'v', translations: { vi: 'v' } };
+    const k = { sentence: 'k', translations: {} };
+
+    it('bỏ câu không có bản dịch ở tiếng đang bật khi thẻ còn câu khác có; giữ thứ tự', () => {
+        expect(cauHien([a, v, k], { vi: false, en: true, zh: false })).toEqual([a]);
+        expect(cauHien([v, a, k], { vi: true, en: true, zh: true })).toEqual([v, a]);
+    });
+
+    it('không câu nào có bản dịch ở tiếng đang bật (hay tắt hết): hiện hết', () => {
+        expect(cauHien([v, k], { vi: false, en: true, zh: false })).toEqual([v, k]);
+        expect(cauHien([a, v], { vi: false, en: false, zh: false })).toEqual([a, v]);
+        expect(cauHien([], { vi: true, en: true, zh: true })).toEqual([]);
     });
 });
 

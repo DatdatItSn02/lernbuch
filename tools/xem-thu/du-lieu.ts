@@ -480,6 +480,31 @@ export const BIEN_THE: Record<string, () => Record<string, Muc>> = {
             meta: { limit: 20, used: 3, remaining: 17, reset_at: 1764262800, mode: 'azure' },
         },
     }),
+    // Nghĩa Việt, câu ví dụ, mẹo giống từ của gói tu-vi (hoàn thiện A1, A2 chặng 3): thẻ thật, đủ các dạng mẹo, có thẻ chỉ có nghĩa Anh
+    'meo-giong': () => {
+        const chuDe = { slug: 'x', name: 'Persönliche Angaben — Personal details' };
+        const the = (id: number, front: string, vi: string | undefined, en: string, forms: string, de: string, dich: string, gender_tip?: Obj, d: Obj = {}) => ({
+            ...tuGia(id, front, vi ?? '', { forms }), meanings: { ...(vi ? { vi } : {}), en }, example: { sentence: de, translations: vi ? { vi: dich } : { en: dich } }, topic: chuDe, due_at: null, ...(gender_tip ? { gender_tip } : {}), ...d,
+        });
+        const cards = [
+            the(1, 'die Hausnummer', 'số nhà', 'house number', 'die Hausnummern', 'Welche Hausnummer hat das Restaurant?', 'Nhà hàng ở số nhà bao nhiêu?', { kind: 'compound', first: 'Haus', last: 'Nummer' }, { ipa: 'ˈhaʊ̯sˌnʊmɐ', image_url: '/anh/bia/k07-600.jpg' }),
+            the(2, 'der Name', 'tên', 'name', 'die Namen', 'Mein Name ist Linh.', 'Tên mình là Linh.', { kind: 'exception', ending: '-e', usual: 'die' }, { ipa: 'ˈnaːmə' }),
+            the(3, 'das Vorstellungsgespräch', 'buổi phỏng vấn', 'job interview', 'die Vorstellungsgespräche', 'Morgen habe ich ein Vorstellungsgespräch.', 'Mai mình có buổi phỏng vấn.', { kind: 'compound', first: 'Vorstellungs', last: 'Gespräch' }),
+            the(4, 'der Montag', 'thứ Hai', 'Monday', 'die Montage', 'Am Montag beginnt der Kurs.', 'Thứ Hai khóa học bắt đầu.', { kind: 'group', group: 'time' }),
+            the(5, 'sprechen', 'nói (tiếng), nói chuyện', 'to speak', 'er spricht · hat gesprochen', 'Ich spreche ein bisschen Deutsch.', 'Mình nói được chút tiếng Đức.'),
+            the(6, 'der Akzent', undefined, 'accent', 'die Akzente', 'Sie spricht mit einem leichten Akzent.', 'She speaks with a slight accent.'),
+        ];
+        const nhieu = [the(11, 'die Straße', 'đường phố', 'street', '', '', ''), the(12, 'die Stadt', 'thành phố', 'city', '', '', ''), the(13, 'die Adresse', 'địa chỉ', 'address', '', '', ''), the(14, 'das Formular', undefined, 'form', '', '', '')];
+        const phien = (u: URL, than: unknown) => {
+            const p = phienGia(u, than);
+            return { data: { ...p.data, new_topic: chuDe, counts: { review: 0, new: 6 }, cards: cards.map((c) => ({ ...c, options: nhieu })) } };
+        };
+        const trang = { ...theGia(1, {}), ...cards[0], examples: [{ id: 21, ...cards[0].example }, { id: 22, sentence: 'Die Hausnummer ist 12.', translations: { en: 'The house number is 12.' } }], extra: { ipa: 'ˈhaʊ̯sˌnʊmɐ', ipa_source: 'wiktionary' }, topic: chuDe };
+        // Bước Từ vựng của trình học: khối từ vựng gắn chủ đề thì dùng thẻ thật (dữ liệu của lay_that.py không gắn)
+        const bai = API['/api/v1/khoa-hoc/K05/S02'] as { data: { blocks: Obj[] } } | undefined;
+        const buoc = bai ? { '/api/v1/khoa-hoc/K05/S02': { ...bai, data: { ...bai.data, blocks: bai.data.blocks.map((k) => (k.kind === 'vocab' ? { ...k, topic: chuDe } : k)) } } } : {};
+        return { '/api/v1/hoc/phien': phien, '/api/v1/the/1': { data: trang }, '/api/v1/khoa-hoc/K05/S02/the': { data: { cards } }, ...buoc };
+    },
     // Lộ trình: người mới chưa chọn trình độ; chương đã học xong
     'nguoi-moi': () => ({ '/api/v1/khoa-hoc': { ...(API['/api/v1/khoa-hoc'] as Obj), meta: { done: {}, next: null, level: null, levels: [1, 2, 3] } } }),
     'chuong-xong': () => {

@@ -83,6 +83,15 @@ describe('Thẻ từ (API)', () => {
         expect(screen.queryByRole('button', { name: /^(VI|EN|中) \(/ })).toBeNull();
     });
 
+    // Hoàn thiện A1, A2 chặng 3
+    it('chỉ bật tiếng Anh: câu ví dụ chỉ có bản dịch tiếng Việt không hiện khi thẻ có câu dịch tiếng Anh', async () => {
+        const s = initialState();
+        s.settings.langs = { vi: false, en: true, zh: false };
+        await mo(1, {}, s);
+        expect(document.querySelectorAll('[data-vi-du]')).toHaveLength(1);
+        expect(screen.getByText('Two bread rolls, please.')).toBeTruthy();
+    });
+
     it('tắt cả ba thứ tiếng thì có câu nhắc kèm đường tới Cài đặt', async () => {
         const s = initialState();
         s.settings.langs = { vi: false, en: false, zh: false };

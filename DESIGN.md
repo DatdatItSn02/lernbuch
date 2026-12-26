@@ -266,6 +266,7 @@ Kèm theo, từ các góp ý trước của người dùng: không hình tròn; 
   - **Chữ không có việc thì bỏ.** Cuối bài đọc không còn dòng "Nguồn: …" của nội dung tự soạn; chỉ còn dòng ghi công khi giấy phép của nguồn đòi và link "bài gốc" của tin.
 
 - Nghĩa của màu, chốt thêm ở đợt 27i: đúng là `success-ink` trên `gp-meo-nen`, sai là `danger-ink` trên `danger-tint`, gần đúng là `gp-chu-y` trên `gp-chu-y-nen`, giống nhau ở mọi chế độ luyện và bài tập, luôn kèm dấu tích hoặc dấu nhân. Bốn nút chấm thẻ: Quên đỏ, Khó cam, Tốt xanh lá nền đặc (nút hay bấm nhất), Dễ xanh dương. Thanh tiến độ luôn là `nhan-strong` trên `line`. Ghi chú riêng của người học nằm trên nền `gp-nho-nen`.
+- Mẹo giống từ (26/12, `components/theTu/MeoGiong.tsx`): một dòng nền `gp-meo-nen` có bóng đèn, chữ mực, `der`, `die`, `das` tô đúng màu giống; nằm giữa nghĩa và câu ví dụ, chỉ hiện sau khi lật thẻ hay trả lời (và ở trang thẻ từ), mỗi thẻ một câu ngắn. Thẻ không có mẹo thì không có dòng, không để chỗ trống. Nghĩa ở mặt sau thẻ: một nghĩa chính chữ lớn, tiếng khác nhỏ hơn bên dưới, giống nhau ở Flashcard, bước Từ vựng của trình học và trang thẻ.
 - Nút chính đổi theo việc kế tiếp: ở Chép chính tả, chưa gõ gì thì nút màu mơ là Nghe, gõ rồi thì là Kiểm tra. Nút AI trong một màn đã có nút chính khác thì nền mực.
 
 ### Trình độ và cảm giác khi chạm (người dùng 23/12/2026, lần 2)

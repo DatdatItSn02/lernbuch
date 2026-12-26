@@ -20,7 +20,7 @@ const CAC_MEO: [Meo, MaoTu, string, string][] = [
     [{ kind: 'ending', ending: '-o', often: true }, 'das', 'Mẹo: Đuôi -o: thường là das.', 'Tip: Ending -o: usually das.'],
     [{ kind: 'ending', ending: '-e' }, 'die', 'Mẹo: Đuôi -e: phần lớn là die.', 'Tip: Ending -e: mostly die.'],
     [{ kind: 'ending', ending: '-in' }, 'die', 'Mẹo: Người nữ, đuôi -in: die.', 'Tip: Female person ending in -in: die.'],
-    [{ kind: 'ending', ending: '-er' }, 'der', 'Mẹo: Người hoặc máy móc, đuôi -er: der.', 'Tip: Person or machine ending in -er: der.'],
+    [{ kind: 'ending', ending: '-er' }, 'der', 'Mẹo: Người hoặc đồ dùng, máy móc có đuôi -er: der.', 'Tip: Person or device ending in -er: der.'],
     [{ kind: 'ending', ending: '-ent' }, 'der', 'Mẹo: Người có đuôi -ent, -ant, -ist: der.', 'Tip: Person ending in -ent, -ant, -ist: der.'],
     [{ kind: 'group', group: 'time' }, 'der', 'Mẹo: Ngày, tháng, mùa, buổi: der.', 'Tip: Days, months, seasons, times of day: der.'],
     [{ kind: 'group', group: 'ge' }, 'das', 'Mẹo: Nhiều từ bắt đầu bằng Ge- là das.', 'Tip: Many words starting with Ge- are das.'],

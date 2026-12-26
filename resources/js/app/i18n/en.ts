@@ -2772,7 +2772,7 @@ export const en: TuDien = {
         duoiThuong: 'Ending {duoi}: usually {giong}.',
         duoiE: 'Ending {duoi}: mostly {giong}.',
         duoiIn: 'Female person ending in {duoi}: {giong}.',
-        duoiEr: 'Person or machine ending in {duoi}: {giong}.',
+        duoiEr: 'Person or device ending in {duoi}: {giong}.',
         duoiEnt: 'Person ending in {duoi}: {giong}.',
         ngoaiLe: 'Exception: the ending {duoi} is usually {thuong}, this word is {giong}.',
         nguoi: 'Male person: {der}, female person: {die}.',

@@ -99,11 +99,11 @@ it('gốc chỉ có raw_v7: doc, viet, noi thiếu, mã 1; --bo-qua-thieu thì m
     mkdir($goc);
     symlink(gocLw().'/raw_v7', "{$goc}/raw_v7");
 
-    test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => $goc])
-        ->expectsOutputToContain('Gói thiếu file hoặc chưa đủ điều kiện: doc, viet, noi')->assertExitCode(1);
-
-    test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => $goc, '--bo-qua-thieu' => true])
-        ->expectsOutputToContain('Gói thiếu file hoặc chưa đủ điều kiện: doc, viet, noi')->assertExitCode(0);
+    // Artisan::call chứ không phải artisan() của test: lệnh con phải in ra output thật thì mới biết gói nào chỉ đang chờ gói khác
+    foreach ([1 => [], 0 => ['--bo-qua-thieu' => true]] as $ma => $them) {
+        expect(Artisan::call('app:nhap-lernweb-tat-ca', ['--goc' => $goc, ...$them]))->toBe($ma)
+            ->and(Artisan::output())->toContain("Gói thiếu file hoặc chưa đủ điều kiện: doc, viet, noi\n");
+    }
 });
 
 it('--chi chỉ chạy một gói; gói lạ mã 2; --ban-nhap ghi bài đọc ở dạng nháp', function () {

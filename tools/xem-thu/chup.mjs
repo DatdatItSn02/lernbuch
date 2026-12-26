@@ -211,6 +211,20 @@ const CANH = [
         { ten: `e${i}f-ghep-${co}`, co, toi, ai: true, d: '/hoc?che-do=match', buoc: async (p) => { await p.getByRole('group').first().getByRole('button').first().click(); await p.waitForTimeout(300); } },
         { ten: `e${i}g-dat-cau-${co}`, co, toi, ai: true, d: '/hoc?che-do=sentence', buoc: async (p) => { await p.getByRole('button', { name: /^Thêm “Das”/ }).click(); await p.waitForTimeout(300); } },
     ]),
+    // mg = nghĩa Việt và mẹo giống từ của gói tu-vi (hoàn thiện A1, A2 chặng 3)
+    ...[['hep'], ['dien-thoai'], ['may-tinh-bang'], ['may-tinh'], ['dien-thoai', true], ['may-tinh', true]].flatMap(([co, toi], i) => {
+        const c = (ten, d, them = {}) => ({ ten: `mg${i}${ten}-${co}`, co, toi, ai: true, bt: 'meo-giong', d, ...them });
+        const lat = async (p) => { await p.keyboard.press('Space'); await p.waitForTimeout(500); };
+        const ke = async (p, n) => { for (let k = 0; k < n; k++) { await p.keyboard.press('Space'); await p.waitForTimeout(150); await p.keyboard.press('3'); await p.waitForTimeout(400); } };
+        const latBuoc = async (p) => { await p.getByRole('button', { pressed: false }).first().click(); await p.waitForTimeout(500); };
+        return [
+            c('a-the', '/hoc', { buoc: lat }), c('b-ngoai-le', '/hoc', { buoc: async (p) => { await ke(p, 1); await lat(p); } }), c('c-tu-dai', '/hoc', { buoc: async (p) => { await ke(p, 2); await lat(p); } }),
+            c('d-dong-tu', '/hoc', { buoc: async (p) => { await ke(p, 4); await lat(p); } }), c('e-chi-anh', '/hoc', { buoc: async (p) => { await ke(p, 5); await lat(p); } }),
+            c('f-go-sai', '/hoc?che-do=typing', { caTrang: true, buoc: async (p) => { await p.getByRole('textbox').fill('das Hausnummer'); await p.getByRole('textbox').press('Enter'); await p.waitForTimeout(500); } }),
+            c('g-quiz', '/hoc?che-do=quiz', { caTrang: true, buoc: async (p) => { await p.getByRole('group', { name: 'Các đáp án' }).getByText('số nhà', { exact: true }).click(); await p.waitForTimeout(500); } }),
+            c('h-tu', '/tu/1', { caTrang: true }), c('i-buoc', '/khoa-hoc/K05/S02/hoc?b=2', { buoc: latBuoc }),
+        ];
+    }),
     { ten: 'qx1-tam-ngung', co: 'dien-thoai', ai: true, d: '/so-tay?loc=tam-ngung' },
     { ten: 'qx2-da-hieu', co: 'dien-thoai', ai: true, d: '/so-tay?loc=cau-sai', buoc: async (p) => { await p.getByRole('button', { name: 'Đã hiểu' }).first().click(); await p.waitForTimeout(500); } },
     { ten: 'qx3-so-tay-trong', co: 'dien-thoai', ai: true, bt: 'trong', d: '/so-tay' },

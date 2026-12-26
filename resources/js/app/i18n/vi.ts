@@ -2771,7 +2771,7 @@ export const vi = {
         duoiThuong: 'Đuôi {duoi}: thường là {giong}.',
         duoiE: 'Đuôi {duoi}: phần lớn là {giong}.',
         duoiIn: 'Người nữ, đuôi {duoi}: {giong}.',
-        duoiEr: 'Người hoặc máy móc, đuôi {duoi}: {giong}.',
+        duoiEr: 'Người hoặc đồ dùng, máy móc có đuôi {duoi}: {giong}.',
         duoiEnt: 'Người có đuôi {duoi}: {giong}.',
         ngoaiLe: 'Ngoại lệ: đuôi {duoi} thường là {thuong}, từ này là {giong}.',
         nguoi: 'Người nam: {der}, người nữ: {die}.',

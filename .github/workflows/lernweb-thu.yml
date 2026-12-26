@@ -75,13 +75,18 @@ jobs:
           set -eo pipefail
           cp .env.example .env && php artisan key:generate --force -n >/dev/null
           { php artisan migrate --force -n | tail -n 3; php artisan db:seed --force -n; } 2>&1 | tee -a /tmp/lernweb-thu.log
-      - name: Gói tu-vi chạy thử trên thẻ từ vừa nhập (như lần đầu trên web thật)
+      - name: Gói tu-vi chạy thử trên thẻ từ vừa nhập (như lần đầu trên web thật), không được ghi gì
         run: |
           set -eo pipefail
           nhap() { php artisan app:nhap-lernweb-tat-ca --goc="$RUNNER_TEMP/lernweb" -n "$@" 2>&1 | tee -a /tmp/lernweb-thu.log; }
+          tong() { mysql -h127.0.0.1 -uroot -proot -N lernbuch -e "CHECKSUM TABLE cards, card_translations, card_examples, topics, word_forms, content_sources, audit_logs"; }
           echo "== Nhập tu-vung rồi chạy thử tu-vi" | tee -a /tmp/lernweb-thu.log
           nhap --chi=tu-vung --ghi --kiem
+          tong > /tmp/truoc.txt
           nhap --chi=tu-vi --kiem
+          tong > /tmp/sau.txt
+          if cmp -s /tmp/truoc.txt /tmp/sau.txt; then echo "✔ Chạy thử không đổi dòng nào trong database" | tee -a /tmp/lernweb-thu.log
+          else { echo "✘ Chạy thử đã ghi vào database:"; diff /tmp/truoc.txt /tmp/sau.txt || true; } | tee -a /tmp/lernweb-thu.log; exit 1; fi
       - name: Nhập đủ các gói, rồi nhập lại (0 tạo, 0 sửa)
         run: |
           set -eo pipefail
