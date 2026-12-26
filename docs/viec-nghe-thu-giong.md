@@ -1,6 +1,6 @@
 # Nghe thử giọng đọc trước khi tạo âm thanh
 
-**Tạm hoãn (người dùng 18/12, 22:40): hiện tại ưu tiên giọng có sẵn (giọng trình duyệt), chưa cần tạo file giọng đọc. Chỉ làm việc này khi người dùng muốn tạo file âm thanh.**
+**Đã xong theo cách khác (26/12): người dùng tự chọn giọng, là giọng của một artifact họ gửi (Supertonic 3, nữ F4, nam M4). Đọc `docs/viec-giong-lernbuch.md`; không làm file này nữa.** Trước đó tạm hoãn (người dùng 18/12, 22:40: hiện tại ưu tiên giọng có sẵn, chưa cần tạo file giọng đọc).
 
 Viết 18/12/2026 cho Opus. **Người dùng yêu cầu 18/12: trước khi tạo bất kỳ âm thanh mới nào, người dùng phải được nghe thử các loại giọng và tự chọn; mục tiêu là một giọng tự nhiên nhất có thể.** Đợt 6 (câu đọc theo) và đợt 7 (bài nghe, hội thoại) không được tạo âm thanh khi người dùng chưa chọn.
 

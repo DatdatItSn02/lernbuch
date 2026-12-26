@@ -1,5 +1,7 @@
 # Tạo audio đọc từ tiếng Đức (Piper)
 
+**Từ 26/12/2026 web có bộ giọng Lernbuch cho mọi từ, câu, lời thoại (`docs/viec-giong-lernbuch.md`, workflow `giong-doc`).** Bộ đó bật thì các file Piper ở đây không còn được dùng; file này chỉ còn đúng khi bộ giọng Lernbuch tắt.
+
 Từ đọc bằng giọng tiếng Đức của trình duyệt trước (ưu tiên giọng nữ), nên từ và câu ví dụ cùng một giọng trên mỗi máy (đổi từ G3 tuần 2). File MP3 tạo sẵn bằng Piper (gói Python `piper-tts`) là dự phòng: dùng khi máy không có giọng tiếng Đức, giọng của trình duyệt báo lỗi, hoặc máy mất mạng mà giọng sẽ dùng là giọng qua mạng. Câu ví dụ luôn đọc bằng giọng của trình duyệt (chỉ có audio cho từ). File nghe chậm phát ở tốc độ 0,65, không có file riêng.
 
 ## Giọng được dùng

@@ -180,7 +180,7 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | FAQ hai tiếng | `TroGiup` (`faq.vi`, `faq.en`, `cuaTieng`), `FaqMau::CAU_EN`, ô "Bản tiếng" ở trang quản trị Trợ giúp | |
 | AI theo tiếng | `HoiAi::hoiKem` thêm `lang`, `SoanLoiNhac::CAU_TIENG`, `AiController::nghiaTheoTieng` | Tiếng Việt: prompt và khoá bộ nhớ y như cũ |
 | Tên tiếng Anh của bài | khoá `lesson_titles_en` trong `goi-2911.json`, phần `bai_ten_anh` của `DienGoi` | Chỉ điền `title_en` còn trống |
-| Đọc từ | `nghe()` ở `lib/amThanh.ts` | Giọng trình duyệt trước, file Piper dự phòng |
+| Đọc tiếng Đức | `nghe()` ở `lib/amThanh.ts`; nhiều câu, nhiều người nói: `mayGiongMay()` ở `lib/mayGiongMay.ts` | File giọng Lernbuch trước, giọng của máy dự phòng (`docs/viec-giong-lernbuch.md`); đừng gọi thẳng `speak()` |
 | Bật, tắt đăng nhập | `app/Support/QuanTri/DangNhapWebsite.php`, trang `TrangDangNhapWebsite` (chỉ Quản trị cao nhất) | Dòng `settings.he_thong.dang_nhap`; chưa có thì theo `XEM_THU` |
 | Tài khoản thử tiếng Anh | `NguoiHocThuSeeder` tài khoản 19 (`ui_locale = en`), `tests/e2e/tieng-anh.spec.ts` | |
 
@@ -733,7 +733,7 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - Pest: `getJson`/`postJson` không gửi cookie trừ khi gọi `withCredentials()` trước; `withUnencryptedCookie` giữ qua các request trong cùng test, xoá bằng `$this->unencryptedCookies = []`.
 - Số nhiều trong `en.ts` (`'một||nhiều'`): chỗ gọi thường truyền `n: so(x)` là chữ; `t()` coi `'1'` là số ít. Tiếng Việt không dùng `||`.
 - Đổi tên một test Pest có trong danh sách của công cụ tự kiểm (`tools/tu-kiem/tu_kiem_g1.py`, `tu_kiem_g2.py`) thì sửa tên ở đó luôn, không thì bước "Test công cụ tự kiểm" của CI hỏng.
-- Đọc từ (`nghe()` trong `amThanh.ts`, từ G3 tuần 2): giọng trình duyệt trước, file Piper sau; `interrupted` (bấm nghe lại) không rơi xuống file. Không có giọng trình duyệt, hoặc mất mạng với giọng qua mạng (`localService: false`), thì phát file ngay. `fakeSpeech()` nhận `localService` cho từng giọng.
+- Đọc từ khi web **chưa bật** bộ giọng Lernbuch (`nghe()` trong `amThanh.ts`, từ G3 tuần 2; đã bật thì xem mục "Giọng Lernbuch" ở cuối file): giọng trình duyệt trước, file Piper sau; `interrupted` (bấm nghe lại) không rơi xuống file. Không có giọng trình duyệt, hoặc mất mạng với giọng qua mạng (`localService: false`), thì phát file ngay. `fakeSpeech()` nhận `localService` cho từng giọng.
 
 - Hàm async có dấu "đang chạy" (`let dangGui: Promise | null`): đừng xoá dấu trong `finally` của chính hàm đó. Khi không có `await` nào, hàm chạy xong đồng bộ, `finally` chạy trước phép gán, dấu kẹt mãi. Gán trước rồi xoá bằng `lan.then(xoa, xoa)` (mẫu ở `ghiSau.ts`).
 - Kho trạng thái ngoài React (biến của module có danh sách người nghe): đọc bằng `useSyncExternalStore`, đừng `useState` + đăng ký trong `useEffect` (lỡ thay đổi tới giữa lúc vẽ và lúc nghe). Test hỏng kiểu này chỉ lộ khi máy bận: thử `taskset -c 0,1 npx vitest run`.
@@ -816,3 +816,12 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - Đưa dữ liệu ảnh lên web thật vẫn hai bước: lên `main` (deploy, có migration) rồi `nap-anh` `chay-thu`, `ghi`; cả hai đều hỏi người dùng (`ghi` hỏi riêng).
 - **Kết quả 26/12** (người dùng 11:25: "đồng ý cả 2"): bản `525c44e` trên web thật, "✔ Web đã chạy bản 20261226051018-525c44e", migration 189 ms, `giam-sat` 4/4; `chay-thu` báo sẽ tạo 91, sẽ tắt 100; `ghi` (run 51901402154, cả lượt hai phút rưỡi) "Tạo mới 91, cập nhật 0, bỏ qua 0", đã tắt 100, kho ảnh 119,2 trên 200 MB. Ảnh hôm nay đổi ngay sang ảnh mới. Xem ở vai khách (chỉ GET): Hôm nay ở 1536px đủ ba nhãn, ở 390px một nhãn, màn Ảnh hôm nay ba nhãn, thẻ lật ở trang giới thiệu phóng đúng vật.
 - Lần đẩy lên `main` đó web job đỏ một lần vì `tests/e2e/de-luyen-chung-chi.spec.ts` soát axe lúc trang còn cuộn mượt tới phần xem lại (`target-size` của nút "Làm lại"), chạy lại thì đạt. Đã sửa: bước soát nào đứng sau "Xem lại bài làm" thì gọi `choThoiCuon(page)` của `tests/e2e/thi.ts` trước.
+
+**Giọng Lernbuch (26/12, `docs/viec-giong-lernbuch.md`)**
+
+- Mọi chữ tiếng Đức lấy từ nội dung có file MP3 tạo sẵn; tên file tính từ chữ nên app không cần máy chủ gửi địa chỉ. Bật bằng file `bo-giong.json` trong thư mục audio; chưa có thì web như trước.
+- Thêm nút nghe mới: gọi `nghe(chữ)`. Chữ đó lấy từ nội dung thì `lib/gomGiong.ts` phải gom được đúng chữ ấy; thêm một ca vào `gomGiong.test.tsx` (dựng màn thật, so chữ nút nghe đọc với chữ gom được). Đổi hàm cắt câu hay bỏ dấu nào mà nút nghe dùng (`tachCauMau`, `chuBaiMau`, `chuKhoiViDu`, `chuCuaViDu`…) thì tên file đổi theo: chạy lại `tao` rồi `chep`.
+- Test cần tiếng: `fakeAudio()` (`resources/js/test/fakeAudio.ts`) cho file, `fakeSpeech()` cho giọng của máy, `datThuMucGiong('/audio')` để bật bộ giọng. Thẻ `<audio>` dùng chung cả app, nên một test chỉ gọi `fakeAudio()` một lần.
+- iPhone chỉ cho phát tiếng trong cú bấm: đừng thêm `await` trước `play()` hay `speak()`; mã file tính bằng `sha1` đồng bộ cũng vì vậy.
+- Đọc sai một từ: `python3 tools/giong/doc_chu.py "<chữ>"` để xem chữ gửi cho máy đọc, sửa `tools/giong/cach-doc.json`, chạy lại `tao`, `chep`.
+- `.htaccess`: file giọng không có thì Apache trả 404 ngay, không gọi Laravel; file có thì trình duyệt giữ 30 ngày. Tạo lại một file cùng chữ thì người đã nghe có thể còn nghe bản cũ tới 30 ngày.

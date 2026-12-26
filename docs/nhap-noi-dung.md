@@ -10,7 +10,7 @@ File nhập theo định dạng `lernbuch-import v1` (`import/lernbuch-import.sc
 2. **Chạy thử.** Không ghi gì vào nội dung. Trang xem cho biết từng mục sẽ **tạo mới**, **sửa** (kèm từng trường cũ → mới) hay **giữ nguyên**, và số mục theo loại.
 3. **Duyệt.** Người duyệt có thể bấm "Chọn mục" để bỏ những thẻ, bài ngữ pháp, câu bài tập, động từ không nhận (chủ đề, chương, bộ bài tập tự đi theo mục dùng chúng), rồi bấm "Duyệt".
 4. **Nhập nháp.** Bấm "Nhập": mục mới vào kho ở trạng thái nháp, người học chưa thấy; mục sửa chưa được áp dụng. Chạy trong nền, xong thì lượt thành "Đã nhập (nháp)". Có thể mở từng thẻ nháp để xem lại.
-5. **Audio.** Dòng "Audio của từ mới" cho biết bao nhiêu từ đã có file và từ nào còn thiếu. Chạy workflow `audio` trên GitHub (Actions → audio → Run workflow) để tạo file cho các từ còn thiếu. Xuất bản khi còn thiếu vẫn được: các từ đó đọc bằng giọng của trình duyệt cho tới khi có file.
+5. **Audio.** Dòng "Audio của từ mới" cho biết bao nhiêu từ đã có file và từ nào còn thiếu. Sau khi xuất bản, chạy workflow `giong-doc` trên GitHub (`tao`, nguồn `may-chu`, rồi `chep` lượt đó; mục 7 của `docs/viec-giong-lernbuch.md`): nó tạo giọng cho mọi chữ mới, cả câu ví dụ, bài ngữ pháp, lời thoại. Chữ chưa có file thì đọc bằng giọng của máy người học.
 6. **Xuất bản.** Bấm "Xuất bản": nháp thành đã xuất bản, mục sửa được áp dụng (bản trước được giữ để hoàn tác), số thẻ của chủ đề được đếm lại.
 
 Bước nào hỏng giữa chừng (ví dụ mất kết nối database) thì cả bước không ghi gì, lượt ở trạng thái "Hỏng": bấm lại đúng bước đó, hoặc Hoàn tác.
@@ -95,7 +95,7 @@ Lệnh `app:xoa-noi-dung` (workflow **xoa-noi-dung**, thêm 14/12/2026) xoá h�
 
 1. Actions → **xoa-noi-dung** → Run workflow, chế độ `dem`: chỉ đếm từng bảng, số người có dữ liệu học (tài khoản thử, nhân viên, khác) và audio. Không xoá gì.
 2. Chế độ `xoa`, ô `xac_nhan` gõ `xoa-het`: sao lưu database ra `storage/app/sao-luu/giu/<ngày giờ>-truoc-xoa-noi-dung.sql.gz` và nén audio bài nghe ra `…-audio-nghe.tar.gz` cùng thư mục (không bị dọn theo lịch giữ 7 bản); bước nào hỏng thì dừng, chưa xoá gì. Rồi xoá các bảng trong một transaction (nhật ký `noi_dung.xoa_het`), xoá audio, đếm lại: còn dòng nào là báo `✘`.
-3. Nhập lại theo thứ tự ở mục trên; chạy workflow `audio` (`tao-het`) để tạo lại audio đọc từ, `dich-may` để dịch lại.
+3. Nhập lại theo thứ tự ở mục trên; chạy workflow `giong-doc` (`tao`, `chep`, `bat`; `docs/viec-giong-lernbuch.md` mục 7) để có lại giọng đọc, `dich-may` để dịch lại. Lệnh xoá bỏ luôn file đánh dấu của bộ giọng, nên trong lúc chờ web đọc bằng giọng của máy.
 
 Xoá hẳn chứ không xoá mềm: bộ nhập so khớp thẻ chưa xoá theo `card_key`, còn khoá `uq_cards_key` tính cả dòng đã xoá mềm, nên thẻ xoá mềm làm lần nhập lại hỏng.
 
@@ -148,7 +148,7 @@ Cách khác (17/12): đẩy file `raw_v7.tar.gz` (nén cả thư mục `raw_v7`)
 - Chạy thử (`chay-thu`) so với database và in "sẽ tạo", "sẽ sửa". Số đúng ngày 26/12: 1.399 thẻ (A1 785, A2 614), 1.394 câu (1.339 câu mới, 55 câu đã có ở thẻ nhận bản dịch), 574 mẹo.
 
 2. Actions → **nhap-lernweb** → Run workflow, chế độ `chay-thu`: đọc báo cáo (số từ theo cấp, chủ đề, cảnh báo, lỗi).
-3. Chạy lại chế độ `ghi`. Rồi workflow **audio** (`tao-het`) để có audio đọc từ.
+3. Chạy lại chế độ `ghi`. Rồi workflow **giong-doc** (`tao` nguồn `may-chu`, rồi `chep`) để chữ mới có giọng Lernbuch.
 
 **Thử với dữ liệu thật trước khi lên `main`:** workflow `lernweb-thu` tự chạy khi đẩy nhánh `work/**` có sửa bộ nhập, `config/lernweb.php` hay `database/data/lernweb-*`: dựng database trống cùng bản MariaDB với máy chủ trên máy của GitHub, lấy `raw_v7` từ nhánh `work/raw-lernweb`, chạy thử (không được đổi dòng nào), ghi, ghi lại (0 tạo, 0 sửa) rồi đếm bằng `app:soat-cap`; khoảng một phút, kết quả ở `ci-results`, file `latest-lernweb-thu-nhap.txt`. Gói `doc`, `viet`, `noi` chỉ có dữ liệu trên máy chủ nên bỏ qua. (Workflow `dien-tap` không dùng được từ khi web chạy trên máy ảo: máy đó không có database diễn tập.)
 
