@@ -175,7 +175,7 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 | Chọn tiếng của request | `app/Support/NgonNgu.php` (`cuaRequest`, `cookie`), middleware `DatNgonNgu`, `POST /ngon-ngu` (`DoiNgonNguController`) | Thứ tự: quản trị → `vi`; người thật → `ui_locale`; cookie `ngon_ngu`; `config('app.ngon_ngu_mac_dinh')` (`en`, test `vi`) |
 | Nút đổi tiếng ở trang máy chủ | `<x-doi-ngon-ngu />` (`welcome`, `layouts/tai-khoan`) | Cookie `ngon_ngu` không mã hoá (`bootstrap/app.php`) |
 | Đổi tiếng trong app | `NgonNguGiaoDien` ở `CaiDat.tsx`; `maTrang`, `ghiCookieNgonNgu`, `trang.taiLai` ở `i18n/index.ts` | Có tài khoản riêng thì `PUT /toi/ho-so {ui_locale}`; xoá `KHO_API`, tải lại |
-| Nghĩa theo tiếng | `nghiaChinh` (`lib/luyen.ts`), `macDinhTheoTieng` (`state/store.tsx`) | Tiếng giao diện trước; máy chưa lưu mà `en` thì chỉ bật nghĩa `en` |
+| Nghĩa theo tiếng | `nghiaChinh`, `cacNghiaHien`, `thuTuTieng` (`lib/luyen.ts`), `macDinhTheoTieng` (`state/store.tsx`) | Tiếng giao diện trước, ở cả chỗ bày nhiều tiếng (đừng viết cứng thứ tự vi, en, zh); máy chưa lưu mà `en` thì chỉ bật nghĩa `en` |
 | Nội dung chỉ có tiếng Việt | `DongChiCoTiengViet`, `GiaiThichViet` (`components/ChiCoTiengViet.tsx`) | Giao diện `vi` thì không hiện gì |
 | FAQ hai tiếng | `TroGiup` (`faq.vi`, `faq.en`, `cuaTieng`), `FaqMau::CAU_EN`, ô "Bản tiếng" ở trang quản trị Trợ giúp | |
 | AI theo tiếng | `HoiAi::hoiKem` thêm `lang`, `SoanLoiNhac::CAU_TIENG`, `AiController::nghiaTheoTieng` | Tiếng Việt: prompt và khoá bộ nhớ y như cũ |
