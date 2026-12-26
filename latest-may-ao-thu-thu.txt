@@ -1,10 +1,10 @@
 workflow: may-ao-thu  job: thu  status: success
-commit: 1fbdfb94e5abbbfeead6cf3f84800acb0a66ede2  ref: work/giong-doc  run: 51922132668
+commit: 5a3a900a6e122ee0a3169176484d30fbab6a2bfe  ref: work/giong-doc  run: 51929182378
 
 ✔ Dựng máy xong
 ✔ File mật khẩu đã bị xoá sau khi dùng
 ✔ /up trả 200
-✔ Trang chủ báo bản 20261226083402-1fbdfb9
+✔ Trang chủ báo bản 20261226093927-5a3a900
 ✔ Khách xem thử đủ tính năng (toi có shared)
 ✔ Khách ghi được vào database qua web (tạo bộ thẻ)
 ✔ File build trả 200
@@ -33,11 +33,11 @@ commit: 1fbdfb94e5abbbfeead6cf3f84800acb0a66ede2  ref: work/giong-doc  run: 5192
 ✔ lernbuch không có sudo
 ✔ .env chỉ lernbuch đọc được
 ✔ Database có đủ bảng
-✔ Sao lưu database chạy được (mariadb-dump): Đã sao lưu: 20261226083418-thu.sql.gz (0.0 MB), đang giữ 1 bản
-✔ Deploy lần hai: web chạy bản 20261226083602-1fbdfb9 sau khoảng 1 giây, 12 lượt gọi sau đó đều đúng bản
+✔ Sao lưu database chạy được (mariadb-dump): Đã sao lưu: 20261226093938-thu.sql.gz (0.0 MB), đang giữ 1 bản
+✔ Deploy lần hai: web chạy bản 20261226094127-5a3a900 sau khoảng 0 giây, 12 lượt gọi sau đó đều đúng bản
 ✔ APP_KEY giữ nguyên qua lần deploy thứ hai (không gỡ xác thực hai bước lần nữa)
 ✔ Bản thứ hai: /up trả 200
-✔ Quay lại bản trước: web chạy bản 20261226083402-1fbdfb9 sau khoảng 0 giây, 12 lượt gọi sau đó đều đúng bản
+✔ Quay lại bản trước: web chạy bản 20261226093927-5a3a900 sau khoảng 2 giây, 12 lượt gọi sau đó đều đúng bản
 ✔ Đã trả lại file php.ini, web chạy bản đầu, /up trả 200
 ✔ Cron ghi nhịp đều
 ✔ Dựng máy xong
@@ -51,7 +51,7 @@ commit: 1fbdfb94e5abbbfeead6cf3f84800acb0a66ede2  ref: work/giong-doc  run: 5192
 ✔ Database còn đủ bảng sau lần nạp hỏng (125)
 
 ----- cuối log -----
-ng libyuv0:amd64 (0.0~git202401110.af6ac82-1) ...
+md64 (0.0~git202401110.af6ac82-1) ...
 Selecting previously unselected package libavif16:amd64.
 Preparing to unpack .../10-libavif16_1.0.4-1ubuntu3_amd64.deb ...
 Unpacking libavif16:amd64 (1.0.4-1ubuntu3) ...
@@ -457,7 +457,7 @@ Executing: /usr/lib/systemd/systemd-sysv-install enable mariadb
 Số bảng đang có: 0
 
 == PHP-FPM: nhóm tiến trình chạy bằng lernbuch
-[26-Dec-2026 08:33:35] NOTICE: configuration file /etc/php/8.4/fpm/php-fpm.conf test is successful
+[26-Dec-2026 09:39:07] NOTICE: configuration file /etc/php/8.4/fpm/php-fpm.conf test is successful
 Synchronizing state of php8.4-fpm.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
 Executing: /usr/lib/systemd/systemd-sysv-install enable php8.4-fpm
 
@@ -506,10 +506,10 @@ public/build/assets/main-BkYxJHsp.js                                          97
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 2.02s[39m
--rw-r--r-- 1 runner runner 35M Dec 26 08:34 /tmp/20261226083402-1fbdfb9.tgz
--rw-r--r-- 1 runner runner 35M Dec 26 08:34 /tmp/20261226083602-1fbdfb9.tgz
-== Giải nén 20261226083402-1fbdfb9
+[32m✓ built in 1.19s[39m
+-rw-r--r-- 1 runner runner 35M Dec 26 09:39 /tmp/20261226093927-5a3a900.tgz
+-rw-r--r-- 1 runner runner 35M Dec 26 09:39 /tmp/20261226094127-5a3a900.tgz
+== Giải nén 20261226093927-5a3a900
 == Cập nhật .env (giữ APP_KEY cũ)
 
    INFO  Application key set successfully.  
@@ -520,62 +520,62 @@ Không có migration mới, không sao lưu
 
    INFO  Preparing database.  
 
-  Creating migration table ...................................... 19.39ms DONE
+  Creating migration table ....................................... 9.53ms DONE
 
    INFO  Running migrations.  
 
-  2026_11_25_000001_create_identity_tables ..................... 279.77ms DONE
-  2026_11_25_000002_create_content_tables ...................... 330.97ms DONE
-  2026_11_25_000003_create_learning_tables ..................... 123.11ms DONE
-  2026_11_25_000004_create_ai_tables ............................ 94.13ms DONE
-  2026_11_25_000005_create_billing_tables ...................... 285.95ms DONE
-  2026_11_25_000006_create_engagement_tables .................... 55.55ms DONE
-  2026_11_25_000007_create_support_config_tables ................ 99.09ms DONE
-  2026_11_25_000008_create_classroom_tables ..................... 81.03ms DONE
-  2026_11_25_000009_create_framework_tables ..................... 59.90ms DONE
-  2026_11_27_000001_add_base_lang_to_grammar_lessons_and_exercise_sets  31.12ms DONE
-  2026_11_27_000002_add_group_name_and_extra_to_exercises ........ 9.38ms DONE
-  2026_11_27_000003_mark_lernbuch_sources_allowed ................ 0.71ms DONE
-  2026_11_27_000004_change_exercises_sig_to_utf8mb4_bin .......... 6.02ms DONE
-  2026_11_27_000005_add_no_coin_reason_to_review_logs ............ 6.26ms DONE
-  2026_11_27_000006_add_exercise_progress_columns ............... 18.96ms DONE
-  2026_11_29_000001_ai_prompt_ban_2 .............................. 1.47ms DONE
-  2026_11_30_000001_trang_tro_giup_mau ........................... 3.20ms DONE
-  2026_12_01_000001_nhap_noi_dung ............................... 54.83ms DONE
-  2026_12_08_000001_g3_ngu_phap_bai_tap ......................... 50.81ms DONE
+  2026_11_25_000001_create_identity_tables ...................... 74.12ms DONE
+  2026_11_25_000002_create_content_tables ...................... 176.12ms DONE
+  2026_11_25_000003_create_learning_tables ...................... 63.96ms DONE
+  2026_11_25_000004_create_ai_tables ............................ 48.87ms DONE
+  2026_11_25_000005_create_billing_tables ...................... 109.94ms DONE
+  2026_11_25_000006_create_engagement_tables .................... 30.54ms DONE
+  2026_11_25_000007_create_support_config_tables ................ 51.73ms DONE
+  2026_11_25_000008_create_classroom_tables ..................... 40.06ms DONE
+  2026_11_25_000009_create_framework_tables ..................... 37.21ms DONE
+  2026_11_27_000001_add_base_lang_to_grammar_lessons_and_exercise_sets  15.99ms DONE
+  2026_11_27_000002_add_group_name_and_extra_to_exercises ........ 3.26ms DONE
+  2026_11_27_000003_mark_lernbuch_sources_allowed ................ 0.46ms DONE
+  2026_11_27_000004_change_exercises_sig_to_utf8mb4_bin .......... 2.79ms DONE
+  2026_11_27_000005_add_no_coin_reason_to_review_logs ............ 3.05ms DONE
+  2026_11_27_000006_add_exercise_progress_columns ................ 8.07ms DONE
+  2026_11_29_000001_ai_prompt_ban_2 .............................. 0.80ms DONE
+  2026_11_30_000001_trang_tro_giup_mau ........................... 1.30ms DONE
+  2026_12_01_000001_nhap_noi_dung ............................... 26.22ms DONE
+  2026_12_08_000001_g3_ngu_phap_bai_tap ......................... 26.50ms DONE
   2026_12_09_000001_quan_tri_cao_nhat_cho_tai_khoan_cu   Quản trị cao nhất: đã gán cho 0 tài khoản nhân viên chưa có vai trò.
-.......... 10.39ms DONE
-  2026_12_15_000001_faq_tieng_anh ................................ 0.68ms DONE
-  2026_12_22_000001_ban_dich_noi_dung ........................... 23.44ms DONE
-  2026_12_29_000001_tam_ngung_va_cau_sai ......................... 5.37ms DONE
-  2027_01_05_000001_nhac_hoc ..................................... 2.72ms DONE
-  2027_01_12_000001_so_loi ...................................... 13.61ms DONE
-  2027_01_19_000001_bai_nghe .................................... 44.15ms DONE
-  2027_02_02_000001_phu_de_video ................................ 17.12ms DONE
-  2027_02_09_000001_prompt_rut_tu ................................ 0.78ms DONE
-  2027_02_16_000001_bai_doc ..................................... 89.19ms DONE
-  2027_02_23_000001_bai_viet .................................... 35.77ms DONE
-  2027_02_23_000002_prompt_cham_viet ............................. 0.64ms DONE
-  2027_03_02_000001_bai_noi ..................................... 38.04ms DONE
-  2027_03_02_000002_prompt_cham_noi .............................. 0.59ms DONE
-  2027_03_09_000001_de_luyen .................................... 69.89ms DONE
-  2027_03_16_000001_lo_trinh .................................... 37.09ms DONE
-  2027_03_23_000001_goi_noi_dung ................................ 16.67ms DONE
-  2027_03_30_000001_nhac_gia_han ................................. 3.42ms DONE
-  2027_04_06_000001_dang_cau_hoi_giai_thich ...................... 7.09ms DONE
-  2027_04_13_000001_anh_moi_ngay ................................ 46.71ms DONE
-  2027_04_20_000001_khoa_hoc_chuong ............................. 79.78ms DONE
-  2027_04_27_000001_tien_do_khoi ................................. 9.28ms DONE
-  2027_05_04_000001_doc_lernweb ................................. 27.09ms DONE
-  2027_05_11_000001_viet_lernweb ................................ 40.94ms DONE
-  2027_05_18_000001_noi_lernweb ................................ 111.80ms DONE
-  2027_05_25_000001_de_luyen_chung_chi .......................... 22.90ms DONE
-  2027_06_01_000001_bai_nghe_khoa_hoc ........................... 26.22ms DONE
-  2027_06_08_000001_bai_nghe_giong_may ........................... 2.37ms DONE
-  2027_06_15_000001_ten_huy_hieu_leo_nui ......................... 3.57ms DONE
-  2027_06_22_000001_chuong_mo_voi_goi_free ....................... 3.61ms DONE
-  2027_06_29_000001_dong_tu_vi_du ................................ 3.09ms DONE
-  2027_07_06_000001_cho_nhan_tu_tren_anh ........................ 10.07ms DONE
+........... 6.50ms DONE
+  2026_12_15_000001_faq_tieng_anh ................................ 0.38ms DONE
+  2026_12_22_000001_ban_dich_noi_dung ........................... 11.65ms DONE
+  2026_12_29_000001_tam_ngung_va_cau_sai ......................... 2.96ms DONE
+  2027_01_05_000001_nhac_hoc ..................................... 1.41ms DONE
+  2027_01_12_000001_so_loi ....................................... 6.62ms DONE
+  2027_01_19_000001_bai_nghe .................................... 21.43ms DONE
+  2027_02_02_000001_phu_de_video ................................. 7.20ms DONE
+  2027_02_09_000001_prompt_rut_tu ................................ 0.36ms DONE
+  2027_02_16_000001_bai_doc ..................................... 24.53ms DONE
+  2027_02_23_000001_bai_viet .................................... 18.78ms DONE
+  2027_02_23_000002_prompt_cham_viet ............................. 0.42ms DONE
+  2027_03_02_000001_bai_noi ..................................... 19.44ms DONE
+  2027_03_02_000002_prompt_cham_noi .............................. 0.39ms DONE
+  2027_03_09_000001_de_luyen .................................... 35.89ms DONE
+  2027_03_16_000001_lo_trinh .................................... 20.47ms DONE
+  2027_03_23_000001_goi_noi_dung ................................. 8.60ms DONE
+  2027_03_30_000001_nhac_gia_han ................................. 1.70ms DONE
+  2027_04_06_000001_dang_cau_hoi_giai_thich ...................... 4.50ms DONE
+  2027_04_13_000001_anh_moi_ngay ................................ 17.62ms DONE
+  2027_04_20_000001_khoa_hoc_chuong ............................. 43.95ms DONE
+  2027_04_27_000001_tien_do_khoi ................................. 5.18ms DONE
+  2027_05_04_000001_doc_lernweb ................................. 14.02ms DONE
+  2027_05_11_000001_viet_lernweb ................................ 23.74ms DONE
+  2027_05_18_000001_noi_lernweb ................................. 60.65ms DONE
+  2027_05_25_000001_de_luyen_chung_chi .......................... 14.95ms DONE
+  2027_06_01_000001_bai_nghe_khoa_hoc ........................... 16.86ms DONE
+  2027_06_08_000001_bai_nghe_giong_may ........................... 1.39ms DONE
+  2027_06_15_000001_ten_huy_hieu_leo_nui ......................... 1.58ms DONE
+  2027_06_22_000001_chuong_mo_voi_goi_free ....................... 2.02ms DONE
+  2027_06_29_000001_dong_tu_vi_du ................................ 1.78ms DONE
+  2027_07_06_000001_cho_nhan_tu_tren_anh ......................... 3.77ms DONE
 
 == Dữ liệu khởi tạo (seed.sql: ngôn ngữ, khoá học, vai trò; chạy lại không nhân đôi, không đè chỗ đã sửa trong admin)
 
@@ -587,14 +587,14 @@ Không có migration mới, không sao lưu
 
    INFO  Caching framework bootstrap, configuration, and metadata.  
 
-  config ........................................................ 29.58ms DONE
-  events ......................................................... 1.28ms DONE
-  routes ........................................................ 44.53ms DONE
-  views ........................................................ 235.68ms DONE
-  blade-icons .................................................... 2.51ms DONE
-  filament ...................................................... 27.30ms DONE
+  config ........................................................ 18.02ms DONE
+  events ......................................................... 0.93ms DONE
+  routes ........................................................ 27.48ms DONE
+  views ........................................................ 156.96ms DONE
+  blade-icons .................................................... 1.56ms DONE
+  filament ....................................................... 2.26ms DONE
 
-== Đổi current sang 20261226083402-1fbdfb9
+== Đổi current sang 20261226093927-5a3a900
 
    INFO  Broadcasting queue restart signal.  
 
@@ -602,12 +602,12 @@ Không có migration mới, không sao lưu
 == Dung lượng (gói Free: 1 GB tính chung file, mail và database)
 Thư mục app: 164M
 Cả thư mục nhà: 984M
-Database: 9.8M (125 bảng)
+Database: 9.7M (125 bảng)
 Nội dung: 0 thẻ, 0 chủ đề nhỏ, 0 bài ngữ pháp, 0 câu bài tập, 0 động từ, 0 file audio
 Sao lưu: 0 bản, 0.0 MB
-Xong: 20261226083402-1fbdfb9
+Xong: 20261226093927-5a3a900
 ✔ /up trả 200
-✔ Trang chủ báo bản 20261226083402-1fbdfb9
+✔ Trang chủ báo bản 20261226093927-5a3a900
 ✔ Khách xem thử đủ tính năng (toi có shared)
 ✔ Khách ghi được vào database qua web (tạo bộ thẻ)
 ✔ File build trả 200
@@ -637,7 +637,7 @@ Xong: 20261226083402-1fbdfb9
       lệch từ 0.1 tới 0.25: 0
       lệch từ 0.02 tới 0.1: 0
    Đã ghi 3 file audio (3 mới), bỏ 0 dòng lỗi.
-   ✔ Máy chủ có 3 file giọng Lernbuch; cả thư mục audio 32K; ổ đĩa: /dev/root       145G   61G   84G  43% /
+   ✔ Máy chủ có 3 file giọng Lernbuch; cả thư mục audio 32K; ổ đĩa: /dev/mapper/cow-root  145G   58G   87G  40% /
 ✔ Ghi file giọng vào database
    ✔ 3 file, 0.0 giờ tiếng, 0 MB; đọc lại 0; máy nghe còn chép lệch 0 (0.0%)
       st3-f4: 3
@@ -646,7 +646,7 @@ Xong: 20261226083402-1fbdfb9
       lệch từ 0.1 tới 0.25: 0
       lệch từ 0.02 tới 0.1: 0
    Đã ghi 3 file audio (0 mới), bỏ 0 dòng lỗi.
-   ✔ Máy chủ có 3 file giọng Lernbuch; cả thư mục audio 32K; ổ đĩa: /dev/root       145G   61G   84G  43% /
+   ✔ Máy chủ có 3 file giọng Lernbuch; cả thư mục audio 32K; ổ đĩa: /dev/mapper/cow-root  145G   58G   87G  40% /
 ✔ Ghi lại không nhân đôi
    ✔ http://127.0.0.1/audio/st3-f4/30/30538905714b6aed0f7dc42e4662c3b4cef2f43b.mp3 trả 200 audio/mpeg, 1000 byte
 ✔ Gọi thử một file giọng qua web
@@ -655,7 +655,7 @@ Xong: 20261226083402-1fbdfb9
 ✔ Chữ không có file giọng đọc trả 404
 ✔ 404 đó của Apache, không qua Laravel, trình duyệt không giữ
 ✔ Chép xong mà chưa bật: trang app như cũ
-   ✔ Đã bật giọng Lernbuch: {"giong":"st3","so_file":3,"luc":1798274057}
+   ✔ Đã bật giọng Lernbuch: {"giong":"st3","so_file":3,"luc":1798277978}
    ✔ Trang app: đang dùng giọng Lernbuch
 ✔ Bật giọng Lernbuch
 ✔ Đã bật: trang app bật bộ giọng
@@ -669,21 +669,21 @@ Xong: 20261226083402-1fbdfb9
 ✔ lernbuch không có sudo
 ✔ .env chỉ lernbuch đọc được
 ✔ Database có đủ bảng
-✔ Sao lưu database chạy được (mariadb-dump): Đã sao lưu: 20261226083418-thu.sql.gz (0.0 MB), đang giữ 1 bản
+✔ Sao lưu database chạy được (mariadb-dump): Đã sao lưu: 20261226093938-thu.sql.gz (0.0 MB), đang giữ 1 bản
    INFO  Seeding database.  
 
 == Cache cấu hình, route, view
 
    INFO  Caching framework bootstrap, configuration, and metadata.  
 
-  config ........................................................ 30.56ms DONE
-  events ......................................................... 1.42ms DONE
-  routes ........................................................ 45.97ms DONE
-  views ........................................................ 258.44ms DONE
-  blade-icons .................................................... 2.57ms DONE
-  filament ....................................................... 3.80ms DONE
+  config ........................................................ 18.31ms DONE
+  events ......................................................... 0.90ms DONE
+  routes ........................................................ 28.20ms DONE
+  views ........................................................ 157.30ms DONE
+  blade-icons .................................................... 1.57ms DONE
+  filament ....................................................... 2.24ms DONE
 
-== Đổi current sang 20261226083602-1fbdfb9
+== Đổi current sang 20261226094127-5a3a900
 
    INFO  Broadcasting queue restart signal.  
 
@@ -691,15 +691,15 @@ Xong: 20261226083402-1fbdfb9
 == Dung lượng (gói Free: 1 GB tính chung file, mail và database)
 Thư mục app: 326M
 Cả thư mục nhà: 1.2G
-Database: 9.8M (125 bảng)
+Database: 9.7M (125 bảng)
 Nội dung: 0 thẻ, 0 chủ đề nhỏ, 0 bài ngữ pháp, 0 câu bài tập, 0 động từ, 3 file audio
 Sao lưu: 1 bản, 0.0 MB
-Xong: 20261226083602-1fbdfb9
-✔ Deploy lần hai: web chạy bản 20261226083602-1fbdfb9 sau khoảng 1 giây, 12 lượt gọi sau đó đều đúng bản
+Xong: 20261226094127-5a3a900
+✔ Deploy lần hai: web chạy bản 20261226094127-5a3a900 sau khoảng 0 giây, 12 lượt gọi sau đó đều đúng bản
 ✔ APP_KEY giữ nguyên qua lần deploy thứ hai (không gỡ xác thực hai bước lần nữa)
 ✔ Bản thứ hai: /up trả 200
-Đã quay lại: 20261226083602-1fbdfb9 -> 20261226083402-1fbdfb9
-✔ Quay lại bản trước: web chạy bản 20261226083402-1fbdfb9 sau khoảng 0 giây, 12 lượt gọi sau đó đều đúng bản
+Đã quay lại: 20261226094127-5a3a900 -> 20261226093927-5a3a900
+✔ Quay lại bản trước: web chạy bản 20261226093927-5a3a900 sau khoảng 2 giây, 12 lượt gọi sau đó đều đúng bản
 Không có file php.ini của Lernbuch: 16 giây sau khi đổi current, 0/10 lượt gọi thấy bản mới (đúng lỗi từng gặp trên alwaysdata; phép thử ở bước trên bắt được)
 ✔ Đã trả lại file php.ini, web chạy bản đầu, /up trả 200
 Nhịp trong 5 phút qua: 4/5 (cần ít nhất 4).
