@@ -170,9 +170,9 @@ final class BaiNghe
             ->flatMap(fn ($c) => [BanDichAnh::khoaCap((string) $c->text, (string) $c->translation), (string) $c->translation]));
 
         return $cau->map(fn ($c) => ['id' => (int) $c->id, 'start_ms' => $c->start_ms !== null ? (int) $c->start_ms : null,
-                'end_ms' => $c->end_ms !== null ? (int) $c->end_ms : null, 'text' => (string) $c->text,
-                ...($c->speaker !== null ? ['speaker' => (string) $c->speaker] : []),
-                ...($c->translation !== null ? ['translation' => (string) $dich->cap((string) $c->text, (string) $c->translation)] : [])])->values()->all();
+            'end_ms' => $c->end_ms !== null ? (int) $c->end_ms : null, 'text' => (string) $c->text,
+            ...($c->speaker !== null ? ['speaker' => (string) $c->speaker] : []),
+            ...($c->translation !== null ? ['translation' => (string) $dich->cap((string) $c->text, (string) $c->translation)] : [])])->values()->all();
     }
 
     /** Xoá mềm bài, xoá câu, tiến độ và file audio. */

@@ -161,7 +161,7 @@ it('tu-chu-de: thẻ theo chủ đề, bỏ trùng, cây ba tầng, nguồn lern
         ->and($t01->name_en)->toBe('Wohnen · Living')->and((int) $t01->parent_id)->toBe((int) $goc->id)->and($t01->slug)->toBe('lw-t01-wohnen')
         ->and((int) DB::table('topics')->where('code', 'lw-t02')->value('sort'))->toBe(2)
         ->and(DB::table('topics')->where('code', 'lw-t03')->exists())->toBeFalse()
-        ->and($haus->name_en)->toBe('Das Haus')->and($haus->slug)->toBe('lw-t01-das-haus')->and($haus->collection)->toBe('vocab')
+        ->and($haus->name_en)->toBe('Das Haus · The house')->and($haus->slug)->toBe('lw-t01-das-haus')->and($haus->collection)->toBe('vocab')
         ->and((int) $haus->depth)->toBe(3)->and((int) $haus->parent_id)->toBe((int) $t01->id)->and((int) $haus->sort)->toBe(1)
         ->and((int) $haus->card_count)->toBe(3)->and((int) $wetter->card_count)->toBe(3)
         // bộ cùng tên với chủ đề vừa: slug thêm mã băm

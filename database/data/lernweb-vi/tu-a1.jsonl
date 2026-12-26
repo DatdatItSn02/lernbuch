@@ -967,7 +967,7 @@
 {"k": "lw-v-00954-1", "de": "das Picknick", "vi": "buổi dã ngoại", "vd": {"de": "Das Picknick im Park war schön.", "en": "The picnic in the park was lovely.", "vi": "Buổi dã ngoại ở công viên vui lắm."}}
 {"k": "lw-v-00955-1", "de": "der Nebel", "vi": "sương mù", "vd": {"de": "Fahr langsam, der Nebel ist dicht.", "en": "Drive slowly, the fog is thick.", "vi": "Lái chậm thôi, sương mù dày lắm."}, "meo": {"kind": "group", "group": "weather"}}
 {"k": "lw-v-00956-1", "de": "blitzen, donnern", "vi": "có chớp, có sấm", "vd": {"de": "Es blitzt. Es donnert.", "vi": "Trời chớp. Trời có sấm."}}
-{"k": "lw-v-00957-1", "de": "mild", "vi": "dịu, ôn hoà; không cay"}
+{"k": "lw-v-00957-1", "de": "mild", "vi": "dịu, ôn hoà; không cay", "cau": [{"de": "Der Winter ist dieses Jahr mild.", "vi": "Mùa đông năm nay ôn hoà."}]}
 {"k": "lw-v-00958-1", "de": "der Regenschirm", "vi": "ô dù che mưa", "vd": {"de": "Nimm den Regenschirm mit, es regnet gleich.", "en": "Take the umbrella with you, it's about to rain.", "vi": "Mang dù theo đi, sắp mưa rồi."}, "meo": {"kind": "compound", "first": "Regen", "last": "Schirm"}}
 {"k": "lw-v-00959-1", "de": "das Blatt", "vi": "lá", "vd": {"de": "Ein Blatt Minze macht das Getränk frisch.", "en": "A mint leaf makes the drink fresh.", "vi": "Một lá bạc hà làm đồ uống thơm mát hơn."}}
 {"k": "lw-v-00960-1", "de": "die Blume", "vi": "hoa", "vd": {"de": "Auf dem Kleid sind kleine Blumen.", "en": "There are little flowers on the dress.", "vi": "Trên váy có những bông hoa nhỏ."}, "meo": {"kind": "ending", "ending": "-e"}}

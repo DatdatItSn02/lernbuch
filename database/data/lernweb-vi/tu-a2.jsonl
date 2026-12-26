@@ -125,7 +125,7 @@
 {"k": "lw-v-01252-1", "de": "die Glühbirne", "vi": "bóng đèn", "vd": {"de": "Die Glühbirne muss ausgewechselt werden.", "vi": "Phải thay bóng đèn này."}, "meo": {"kind": "compound", "first": "Glüh", "last": "Birne"}}
 {"k": "lw-v-01253-1", "de": "die Leiter", "vi": "cái thang", "vd": {"de": "Halt bitte die Leiter für mich fest.", "vi": "Bạn giữ thang giúp mình nhé."}}
 {"k": "lw-v-01254-1", "de": "der Hammer", "vi": "cái búa", "vd": {"de": "Kannst du mir den Hammer geben?", "vi": "Bạn đưa mình cái búa được không?"}}
-{"k": "lw-v-01255-1", "de": "der Nagel", "vi": "cái đinh; móng tay, móng chân"}
+{"k": "lw-v-01255-1", "de": "der Nagel", "vi": "cái đinh; móng tay, móng chân", "cau": [{"de": "Er schlägt einen Nagel in die Wand.", "vi": "Anh ấy đóng một cái đinh vào tường."}, {"de": "Kannst du den Nagel aus der Wand ziehen?", "vi": "Bạn nhổ cái đinh ra khỏi tường được không?"}]}
 {"k": "lw-v-01256-1", "de": "die Schraube", "vi": "ốc vít", "vd": {"de": "Diese Schraube ist zu kurz.", "vi": "Con ốc này ngắn quá."}, "meo": {"kind": "ending", "ending": "-e"}}
 {"k": "lw-v-01257-1", "de": "das Werkzeug", "vi": "dụng cụ", "vd": {"de": "Ohne das richtige Werkzeug geht es nicht.", "en": "It won't work without the right tools.", "vi": "Không có đúng dụng cụ thì không làm được."}, "meo": {"kind": "compound", "first": "Werk", "last": "Zeug"}}
 {"k": "lw-v-01258-1", "de": "das Poster", "vi": "áp phích", "vd": {"de": "Über dem Bett hängt ein Poster von Berlin.", "vi": "Trên đầu giường treo một tấm áp phích Berlin."}}
@@ -440,7 +440,7 @@
 {"k": "lw-v-01567-1", "de": "trainieren", "vi": "tập luyện", "vd": {"de": "Er trainiert dreimal pro Woche.", "en": "He trains three times a week.", "vi": "Anh ấy tập ba buổi một tuần."}}
 {"k": "lw-v-01568-1", "de": "Rad fahren", "vi": "đi xe đạp", "vd": {"de": "Ich fahre jeden Tag mit dem Rad zur Schule.", "vi": "Ngày nào mình cũng đi xe đạp đến trường."}}
 {"k": "lw-v-01569-1", "de": "spazieren", "vi": "đi dạo", "vd": {"de": "Nach dem Essen gehen wir gern am Fluss spazieren.", "vi": "Ăn xong chúng mình thích đi dạo bên bờ sông."}}
-{"k": "lw-v-01570-1", "de": "fühlen (sich)", "vi": "cảm thấy"}
+{"k": "lw-v-01570-1", "de": "fühlen (sich)", "vi": "cảm thấy", "cau": [{"de": "Ich fühle mich heute schon viel besser.", "vi": "Hôm nay tôi thấy khoẻ hơn nhiều rồi."}]}
 {"k": "lw-v-01571-1", "de": "bewegen (sich)", "vi": "vận động", "vd": {"de": "Du musst dich mehr bewegen.", "en": "You need to exercise more.", "vi": "Bạn phải vận động nhiều hơn."}}
 {"k": "lw-v-01572-1", "de": "ausruhen (sich)", "vi": "nghỉ ngơi", "vd": {"de": "Ruh dich ein bisschen aus!", "en": "Get some rest!", "vi": "Nghỉ một chút đi!"}}
 {"k": "lw-v-01573-1", "de": "entspannen (sich)", "vi": "thư giãn", "vd": {"de": "Bei Musik kann ich mich entspannen.", "en": "Music helps me relax.", "vi": "Nghe nhạc mình thấy thư giãn."}}
@@ -622,7 +622,7 @@
 {"k": "lw-v-01749-1", "de": "nützlich", "vi": "hữu ích, có ích", "vd": {"de": "Ein Wörterbuch ist ein nützliches Geschenk.", "vi": "Từ điển là một món quà hữu ích."}}
 {"k": "lw-v-01750-1", "de": "die Hochzeit", "vi": "đám cưới", "vd": {"de": "Im Mai sind wir auf einer Hochzeit.", "en": "We're going to a wedding in May.", "vi": "Tháng Năm chúng mình đi đám cưới."}, "meo": {"kind": "compound", "first": "Hoch", "last": "Zeit"}}
 {"k": "lw-v-01751-1", "de": "das Jubiläum", "vi": "lễ kỷ niệm (tròn năm)", "vd": {"de": "Die Firma feiert dieses Jahr ihr 50-jähriges Jubiläum.", "vi": "Năm nay công ty kỷ niệm 50 năm thành lập."}, "meo": {"kind": "ending", "ending": "-um"}}
-{"k": "lw-v-01752-1", "de": "das Paar", "vi": "cặp đôi; đôi, cặp"}
+{"k": "lw-v-01752-1", "de": "das Paar", "vi": "cặp đôi; đôi, cặp", "cau": [{"de": "Das Paar spaziert im Park.", "vi": "Cặp đôi đi dạo trong công viên."}]}
 {"k": "lw-v-01753-1", "de": "das Ehepaar", "vi": "cặp vợ chồng", "vd": {"de": "Das Ehepaar hat zwei Kinder.", "vi": "Hai vợ chồng có hai con."}, "meo": {"kind": "compound", "first": "Ehe", "last": "Paar"}}
 {"k": "lw-v-01754-1", "de": "die Feier", "vi": "buổi lễ, tiệc", "vd": {"de": "Die Feier beginnt um 18 Uhr.", "en": "The party starts at 6 p.m.", "vi": "Buổi tiệc bắt đầu lúc 18 giờ."}}
 {"k": "lw-v-01755-1", "de": "das Silvester", "vi": "đêm giao thừa dương lịch", "vd": {"de": "An Silvester bleiben wir dieses Jahr zu Hause.", "vi": "Giao thừa năm nay chúng mình ở nhà."}}
@@ -664,7 +664,7 @@
 {"k": "lw-v-01791-1", "de": "die Verlobung", "vi": "lễ đính hôn", "vd": {"de": "Sie haben gestern ihre Verlobung bekannt gegeben.", "vi": "Hôm qua họ báo tin đính hôn."}, "meo": {"kind": "ending", "ending": "-ung"}}
 {"k": "lw-v-01792-1", "de": "vermissen", "vi": "nhớ (người, nơi chốn)", "vd": {"de": "Ich vermisse meine Familie.", "en": "I miss my family.", "vi": "Mình nhớ gia đình."}}
 {"k": "lw-v-01793-1", "de": "schreiben", "vi": "viết", "vd": {"de": "Ich schreibe eine E-Mail.", "en": "I'm writing an e-mail.", "vi": "Mình viết email."}}
-{"k": "lw-v-01794-1", "de": "lieb", "vi": "thân mến (đầu thư); ngoan, hiền, dễ thương"}
+{"k": "lw-v-01794-1", "de": "lieb", "vi": "thân mến (đầu thư); ngoan, hiền, dễ thương", "cau": [{"de": "Liebe Anna, vielen Dank für deine Einladung.", "vi": "Anna thân mến, cảm ơn bạn nhiều vì lời mời."}]}
 {"k": "lw-v-01795-1", "de": "ganz herzlich", "vi": "chân thành (cảm ơn, chúc mừng)", "vd": {"de": "Ich möchte mich ganz herzlich für deine Hilfe bedanken.", "vi": "Mình chân thành cảm ơn bạn đã giúp."}}
 {"k": "lw-v-01796-1", "de": "zum Geburtstag", "vi": "nhân dịp sinh nhật", "vd": {"de": "Was wünschst du dir zum Geburtstag?", "vi": "Sinh nhật bạn muốn được tặng gì?"}}
 {"k": "lw-v-01797-1", "de": "zur Hochzeit", "vi": "nhân dịp đám cưới", "vd": {"de": "Zur Hochzeit haben wir ihnen einen Gutschein geschenkt.", "vi": "Chúng mình tặng họ một phiếu quà mừng đám cưới."}}

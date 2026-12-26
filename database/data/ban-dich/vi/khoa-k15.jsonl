@@ -1,0 +1,154 @@
+{"en": "Food is the fastest way into a new culture. In this chapter Sofia invites friends to dinner, Kofi complains (politely) about a cold schnitzel, and Linh cooks her first Vietnamese-German recipe for the whole WG. You learn to **order and pay in a restaurant**, to **be a good guest and a good host**, and to **read and write a recipe**.", "vi": "Ẩm thực là con đường nhanh nhất để bước vào một nền văn hoá mới. Trong chương này Sofia mời bạn bè đến ăn tối, Kofi phàn nàn (lịch sự) về món Schnitzel nguội, và Linh nấu món Việt–Đức đầu tiên cho cả nhà ở ghép. Bạn học cách **gọi món và tính tiền trong nhà hàng**, **làm khách và làm chủ nhà cho khéo**, và **đọc, viết một công thức nấu ăn**."}
+{"en": "**After this chapter you can** | order food and drinks and ask for a recommendation · say what is too salty or too cold · pay together or separately · name amounts (*ein Stück Kuchen, 500 Gramm Mehl*) · answer with *einer / keiner / welche* · say what people do (*man*) · read a simple recipe", "vi": "**Học xong chương này bạn có thể** | gọi món, gọi đồ uống và nhờ gợi ý món · nói món nào quá mặn hay quá nguội · trả tiền chung hoặc riêng · nói số lượng (*ein Stück Kuchen, 500 Gramm Mehl*) · trả lời bằng *einer / keiner / welche* · nói mọi người thường làm gì (*man*) · đọc một công thức đơn giản"}
+{"en": "**Builds on** | food, amounts and prices (K04) · modal verbs and *man* (K06) · imperative (K08)", "vi": "**Dựa trên** | đồ ăn, số lượng và giá (K04) · động từ khuyết thiếu và *man* (K06) · câu mệnh lệnh (K08)"}
+{"en": "**Grammar** | amounts without a preposition · *ein bisschen, ein paar, genug, zu viel* · *einer – eine – eins – welche* · *jemand / niemand* · *man* · recipe language (infinitive and imperative)", "vi": "**Ngữ pháp** | số lượng không có giới từ · *ein bisschen, ein paar, genug, zu viel* · *einer – eine – eins – welche* · *jemand / niemand* · *man* · ngôn ngữ công thức (nguyên thể và mệnh lệnh)"}
+{"en": "**Chunk alert:** *Ich hätte gern …* is a form of the **Konjunktiv II**. You learn the whole system in **K20**; until then use it as a fixed phrase for polite wishes (like *Könnten Sie …?* in K14).", "vi": "**Cụm cần thuộc:** *Ich hätte gern …* là một dạng **Konjunktiv II**. Cả hệ thống này học ở **K20**; từ giờ đến đó hãy dùng nó như một cụm cố định để nói mong muốn lịch sự (giống *Könnten Sie …?* ở K14)."}
+{"en": "I can order in a restaurant and ask for a recommendation.", "vi": "Tôi biết gọi món trong nhà hàng và nhờ gợi ý món."}
+{"en": "I can politely say that something is wrong with the food.", "vi": "Tôi biết nói lịch sự khi món ăn có vấn đề."}
+{"en": "I can name amounts and pay the bill.", "vi": "Tôi biết nói số lượng và trả tiền."}
+{"en": "nothing is repeated here.", "vi": "ở đây không nhắc lại nữa."}
+{"en": "Sofia, Kofi and Yuki have dinner in a restaurant.", "vi": "Sofia, Kofi và Yuki ăn tối trong nhà hàng."}
+{"de": "Guten Abend! Haben Sie reserviert?", "en": "Good evening! Do you have a reservation?", "vi": "Chào quý khách! Quý khách có đặt bàn trước không ạ?"}
+{"de": "Ja, auf den Namen Rossi, für drei Personen.", "en": "Yes, under the name Rossi, for three people.", "vi": "Có ạ, tên Rossi, ba người."}
+{"de": "Tisch fünf, am Fenster. Hier ist die Speisekarte. Möchten Sie schon etwas trinken?", "en": "Table five, by the window. Here is the menu. Would you like something to drink already?", "vi": "Bàn số năm, cạnh cửa sổ ạ. Thực đơn đây ạ. Quý khách muốn dùng nước gì trước không ạ?"}
+{"de": "Ich nehme eine Flasche Wasser, bitte, mit Kohlensäure.", "en": "I'll take a bottle of water, please, sparkling.", "vi": "Cho tôi một chai nước có ga."}
+{"de": "Ich hätte gern ein Glas Apfelsaft. Und was können Sie empfehlen?", "en": "I'd like a glass of apple juice. And what can you recommend?", "vi": "Cho tôi một ly nước táo ép. Anh gợi ý món nào ngon giúp được không ạ?"}
+{"de": "Das Tagesgericht ist heute Lachs mit Gemüse und Reis. Sehr frisch.", "en": "Today's special is salmon with vegetables and rice. Very fresh.", "vi": "Món trong ngày hôm nay là cá hồi với rau và cơm. Rất tươi ạ."}
+{"de": "Dann nehme ich das. Ist der Fisch gebraten?", "en": "Then I'll have that. Is the fish fried?", "vi": "Vậy tôi lấy món đó. Cá này là cá rán ạ?"}
+{"de": "Ja, aus der Pfanne. Und Sie?", "en": "Yes, from the pan. And you?", "vi": "Vâng, rán chảo ạ. Còn anh chị?"}
+{"de": "Ich möchte die Gemüsesuppe und danach die Nudeln mit Tomatensoße. Sind die Nudeln vegetarisch?", "en": "I'd like the vegetable soup and then the pasta with tomato sauce. Is the pasta vegetarian?", "vi": "Cho tôi súp rau, rồi đến mì sốt cà chua. Mì đó có phải món chay không ạ?"}
+{"de": "Ja, ganz ohne Fleisch.", "en": "Yes, completely without meat.", "vi": "Vâng, hoàn toàn không có thịt."}
+{"de": "Und ich hätte gern das Schnitzel mit Pommes.", "en": "And I'd like the schnitzel with chips.", "vi": "Còn tôi muốn món Schnitzel với khoai tây chiên."}
+{"de": "*(nach zehn Minuten)* Entschuldigung, das Schnitzel ist leider kalt.", "en": "*(after ten minutes)* Excuse me, the schnitzel is cold, I'm afraid.", "vi": "*(mười phút sau)* Xin lỗi, món Schnitzel bị nguội mất rồi ạ."}
+{"de": "Oh, das tut mir leid. Ich bringe sofort ein neues.", "en": "Oh, I'm sorry. I'll bring a new one at once.", "vi": "Ôi, xin lỗi anh. Tôi mang ngay đĩa mới ra ạ."}
+{"de": "Zahlen, bitte!", "en": "The bill, please!", "vi": "Cho chúng tôi tính tiền ạ!"}
+{"de": "Getrennt, bitte. Ich habe die Suppe, die Nudeln und eine Cola.", "en": "Separately, please. I had the soup, the pasta and a cola.", "vi": "Tính riêng giúp chúng tôi. Tôi có súp, mì và một ly cola."}
+{"de": "Das macht 14,50 Euro.", "en": "That makes 14.50 euros.", "vi": "Hết 14,50 euro ạ."}
+{"de": "Hier sind 16 Euro. Stimmt so.", "en": "Here is 16 euros. Keep the change.", "vi": "16 euro đây ạ. Khỏi thối lại."}
+{"de": "Vielen Dank, schönen Abend noch!", "en": "Thank you very much, have a nice evening!", "vi": "Cảm ơn quý khách nhiều, chúc buổi tối vui vẻ!"}
+{"en": "Amounts — no little word in between", "vi": "Số lượng — không có từ nhỏ nào ở giữa"}
+{"en": "In German the measure word is followed **directly** by the thing measured. There is no *of*, no *von*:", "vi": "Trong tiếng Đức, từ đo lường đi **liền ngay** trước thứ được đo, giống như tiếng Việt. Không thêm *von* vào giữa:"}
+{"en": "English | Deutsch", "vi": "Tiếng Việt | Tiếng Đức"}
+{"en": "a glass **of** water | ein Glas Wasser", "vi": "một ly nước | ein Glas Wasser"}
+{"en": "a cup **of** tea | eine Tasse Tee", "vi": "một tách trà | eine Tasse Tee"}
+{"en": "a piece **of** cake | ein Stück Kuchen", "vi": "một miếng bánh | ein Stück Kuchen"}
+{"en": "500 grams **of** flour | 500 Gramm Mehl", "vi": "500 gam bột mì | 500 Gramm Mehl"}
+{"en": "a bunch **of** parsley | ein Bund Petersilie", "vi": "một bó mùi tây | ein Bund Petersilie"}
+{"en": "a pinch **of** salt | eine Prise Salz", "vi": "một nhúm muối | eine Prise Salz"}
+{"en": "**Plural of the measure word:**", "vi": "**Số nhiều của từ đo lường:**"}
+{"en": "**Masculine and neuter** measure words stay **singular after a number** in everyday speech: *zwei Kilo Äpfel, drei Liter Milch, 500 Gramm Käse, vier Stück Kuchen.* (*Glas* and *Becher* may also take the plural: *zwei Gläser Saft*, *zwei Becher Joghurt*.)", "vi": "Từ đo lường **giống đực và giống trung** thường giữ **số ít sau con số** khi nói hằng ngày: *zwei Kilo Äpfel, drei Liter Milch, 500 Gramm Käse, vier Stück Kuchen.* (*Glas* và *Becher* cũng có thể dùng số nhiều: *zwei Gläser Saft*, *zwei Becher Joghurt*.)"}
+{"en": "Money works the same way: *fünf Euro, zwei Euro fünfzig.* Use *Euro* after a number for an amount. When referring to individual coins, *Euros* is also possible. Compare *Das kostet zwei Euro* and *Ich habe noch ein paar Euros in der Tasche*.", "vi": "Tiền cũng vậy: *fünf Euro, zwei Euro fünfzig.* Sau con số chỉ số tiền thì dùng *Euro*. Khi nói về từng đồng xu thì có thể dùng *Euros*. So sánh *Das kostet zwei Euro* và *Ich habe noch ein paar Euros in der Tasche*."}
+{"en": "How much? How many?", "vi": "Bao nhiêu?"}
+{"en": "Question | Use | Example", "vi": "Câu hỏi | Cách dùng | Ví dụ"}
+{"en": "**Wie viel?** | uncountable (singular) | *Wie viel Milch brauchst du? — Einen Liter.*", "vi": "**Wie viel?** | không đếm được (số ít) | *Wie viel Milch brauchst du? — Einen Liter.*"}
+{"en": "**Wie viele?** | countable (plural) | *Wie viele Eier brauchst du? — Sechs.*", "vi": "**Wie viele?** | đếm được (số nhiều) | *Wie viele Eier brauchst du? — Sechs.*"}
+{"en": "**Wie viel kostet …?** | price | *Wie viel kostet die Suppe?*", "vi": "**Wie viel kostet …?** | giá tiền | *Wie viel kostet die Suppe?*"}
+{"en": "Little words of amount", "vi": "Từ nhỏ chỉ lượng"}
+{"en": "ein bisschen / etwas | a little | *Ich nehme ein bisschen Salz.*", "vi": "ein bisschen / etwas | một chút | *Ich nehme ein bisschen Salz.*"}
+{"en": "ein paar | a few (plural) | *Ich brauche ein paar Kartoffeln.*", "vi": "ein paar | một vài (số nhiều) | *Ich brauche ein paar Kartoffeln.*"}
+{"en": "genug | enough | *Wir haben genug Brot.*", "vi": "genug | đủ | *Wir haben genug Brot.*"}
+{"en": "zu viel / zu wenig | too much / too little | *Das ist zu viel Salz!*", "vi": "zu viel / zu wenig | quá nhiều / quá ít | *Das ist zu viel Salz!*"}
+{"en": "zu + adjective | too … | *Die Suppe ist zu salzig. Das Schnitzel ist zu kalt.*", "vi": "zu + tính từ | quá … | *Die Suppe ist zu salzig. Das Schnitzel ist zu kalt.*"}
+{"en": "Ordering and complaining politely", "vi": "Gọi món và phàn nàn lịch sự"}
+{"en": "ordering | *Ich nehme … · Ich möchte … · **Ich hätte gern** …*", "vi": "gọi món | *Ich nehme … · Ich möchte … · **Ich hätte gern** …*"}
+{"en": "asking for advice | *Was können Sie empfehlen? · Was ist das Tagesgericht?*", "vi": "nhờ gợi ý | *Was können Sie empfehlen? · Was ist das Tagesgericht?*"}
+{"en": "special wishes | *Ohne Zwiebeln, bitte. · Mit Kohlensäure. · Ich habe eine Allergie.*", "vi": "yêu cầu riêng | *Ohne Zwiebeln, bitte. · Mit Kohlensäure. · Ich habe eine Allergie.*"}
+{"en": "paying | *Zahlen, bitte! · Zusammen oder getrennt? · **Stimmt so.***", "vi": "trả tiền | *Zahlen, bitte! · Zusammen oder getrennt? · **Stimmt so.***"}
+{"en": "In Germany the **service charge** is already in the price; a **tip (Trinkgeld)** of about 5–10 % is polite. You say the **total amount you want to give**: the bill is 14,50 €; you say *„16, bitte\"* or *„Stimmt so.\"* — you do not leave coins on the table.", "vi": "Ở Đức, **phí phục vụ** đã nằm trong giá; **tiền boa (Trinkgeld)** khoảng 5–10 % là lịch sự. Bạn nói **tổng số tiền muốn đưa**: hoá đơn 14,50 €; bạn nói *„16, bitte\"* hoặc *„Stimmt so.\"* — không để tiền xu lại trên bàn."}
+{"en": "Complete (no preposition!).", "vi": "Điền vào chỗ trống (không có giới từ!)."}
+{"en": "Complete with a word from the box: empfehlen · Rechnung · Tagesgericht · getrennt · bestellen · Stimmt", "vi": "Điền một từ trong khung: empfehlen · Rechnung · Tagesgericht · getrennt · bestellen · Stimmt"}
+{"en": "At the restaurant (aloud)", "vi": "Trong nhà hàng (nói to)"}
+{"en": "I can invite guests and behave politely as a guest.", "vi": "Tôi biết mời khách và cư xử lịch sự khi làm khách."}
+{"en": "I can offer, accept and decline food.", "vi": "Tôi biết mời ăn, nhận lời và từ chối món ăn."}
+{"en": "I can answer with einer / keiner / welche.", "vi": "Tôi biết trả lời bằng einer / keiner / welche."}
+{"en": "Sofia invites Linh, Omar and Kofi to dinner.", "vi": "Sofia mời Linh, Omar và Kofi đến ăn tối."}
+{"de": "Herzlich willkommen! Kommt rein!", "en": "Welcome! Come in!", "vi": "Chào mừng các bạn! Vào nhà đi!"}
+{"de": "Hallo Sofia! Das ist für dich: ein Blumenstrauß.", "en": "Hello Sofia! This is for you: a bunch of flowers.", "vi": "Chào Sofia! Cái này tặng bạn: một bó hoa."}
+{"de": "Vielen Dank, wie schön! Ich stelle ihn gleich in eine Vase. Habt ihr Hunger?", "en": "Thank you, how lovely! I'll put it in a vase right away. Are you hungry?", "vi": "Cảm ơn nhiều, đẹp quá! Mình cắm vào bình ngay đây. Các bạn đói chưa?"}
+{"de": "Und wie! Es riecht so gut. Brauchst du Hilfe?", "en": "And how! It smells so good. Do you need help?", "vi": "Đói lắm rồi! Mùi thơm quá. Bạn cần giúp gì không?"}
+{"de": "Ja, bitte: Decke den Tisch. Die Teller sind im Schrank.", "en": "Yes, please: lay the table. The plates are in the cupboard.", "vi": "Có, bạn dọn bàn giúp mình nhé. Đĩa ở trong tủ."}
+{"de": "Hast du Servietten?", "en": "Do you have napkins?", "vi": "Bạn có khăn giấy ăn không?"}
+{"de": "Ja, ich habe welche in der Schublade. Und Kerzen? Hast du eine, Omar?", "en": "Yes, I have some in the drawer. And candles? Do you have one, Omar?", "vi": "Có, mình có trong ngăn kéo. Còn nến? Bạn có cây nào không, Omar?"}
+{"de": "Nein, ich habe keine.", "en": "No, I don't have any.", "vi": "Không, mình không có."}
+{"de": "Ich habe zwei im Rucksack. Ich hole sie.", "en": "I have two in my backpack. I'll get them.", "vi": "Mình có hai cây trong ba lô. Để mình lấy."}
+{"de": "Guten Appetit zusammen!", "en": "Enjoy your meal, everyone!", "vi": "Chúc cả nhà ngon miệng!"}
+{"de": "Danke, gleichfalls! Prost!", "en": "Thanks, same to you! Cheers!", "vi": "Cảm ơn, bạn cũng vậy nhé! Cạn ly!"}
+{"de": "Greift zu! Möchte jemand noch Salat?", "en": "Help yourselves! Does anyone want more salad?", "vi": "Các bạn ăn đi! Có ai muốn thêm salad không?"}
+{"de": "Ja, gern. Ist noch einer da?", "en": "Yes, please. Is there any left?", "vi": "Có, mình. Còn không vậy?"}
+{"de": "Natürlich. Hier ist ein Teller. Und ihr? Möchtet ihr noch etwas?", "en": "Of course. Here's a plate. And you? Would you like something else?", "vi": "Còn chứ. Đĩa đây. Còn các bạn? Các bạn ăn thêm gì không?"}
+{"de": "Nein danke, ich bin satt. Es war sehr lecker!", "en": "No thanks, I'm full. It was very tasty!", "vi": "Không, cảm ơn, mình no rồi. Ngon lắm!"}
+{"en": "einer, eine, eins, welche and keiner, keine, keins — answering without repeating the noun", "vi": "einer, eine, eins, welche và keiner, keine, keins — trả lời mà không lặp lại danh từ"}
+{"en": "If the noun is **already known**, replace *ein + noun* by a pronoun:", "vi": "Khi **đã biết** đang nói về danh từ nào, hãy thay *ein + danh từ* bằng một đại từ:"}
+{"en": "**Nominative** | **einer** / keiner | **eine** / keine | **eins** / keins | **welche** / keine", "vi": "**Nominativ (cách 1)** | **einer** / keiner | **eine** / keine | **eins** / keins | **welche** / keine"}
+{"en": "**Accusative** | **einen** / keinen | **eine** / keine | **eins** / keins | **welche** / keine", "vi": "**Akkusativ (cách 4)** | **einen** / keinen | **eine** / keine | **eins** / keins | **welche** / keine"}
+{"en": "**Note:** *eins* is the spoken and everyday form (formal: *eines*). The ending **-s** shows the neuter: **ein Messer → eins**, **kein Messer → keins**.", "vi": "**Chú ý:** *eins* là dạng nói hằng ngày (trang trọng: *eines*). Đuôi **-s** cho biết giống trung: **ein Messer → eins**, **kein Messer → keins**."}
+{"en": "| Question | Answer", "vi": "| Câu hỏi | Trả lời"}
+{"en": "Nominative | *Ist **jemand** zu Hause?* | *Nein, **niemand**.*", "vi": "Nominativ | *Ist **jemand** zu Hause?* | *Nein, **niemand**.*"}
+{"en": "Accusative | *Kennst du **jemanden** hier?* | *Nein, ich kenne **niemanden**.*", "vi": "Akkusativ | *Kennst du **jemanden** hier?* | *Nein, ich kenne **niemanden**.*"}
+{"en": "*Jemand / niemand* are always **singular**: *Niemand **ist** da. Jemand **hat** angerufen.* In speech people often say *jemand* and *niemand* in the accusative, too.", "vi": "*Jemand / niemand* luôn là **số ít**: *Niemand **ist** da. Jemand **hat** angerufen.* Khi nói, người ta cũng hay dùng *jemand* và *niemand* ở cách 4."}
+{"en": "man — what people do (rules and customs)", "vi": "man — mọi người thường làm gì (quy định và phong tục)"}
+{"en": "*man* = *one, you, people* in general. The verb is **3rd person singular**:", "vi": "*man* = *người ta, mọi người* nói chung. Động từ chia ở **ngôi thứ ba số ít**:"}
+{"en": "the second verb is an infinitive at the end: *Man **muss** pünktlich **sein**.*", "vi": "động từ thứ hai ở dạng nguyên thể, đứng cuối câu: *Man **muss** pünktlich **sein**.*"}
+{"en": "Taste and opinion", "vi": "Hương vị và ý kiến"}
+{"en": "Sentence | Meaning", "vi": "Câu | Nghĩa"}
+{"en": "*Das schmeckt **mir** gut.* | I like it (dative!).", "vi": "*Das schmeckt **mir** gut.* | Tôi thấy ngon (cách 3!)."}
+{"en": "*Mir schmeckt die Suppe.* | The soup tastes good (to me).", "vi": "*Mir schmeckt die Suppe.* | Tôi thấy món súp ngon."}
+{"en": "*Wie schmeckt es? — Es schmeckt **sehr gut** / **ein bisschen scharf**.* | How does it taste?", "vi": "*Wie schmeckt es? — Es schmeckt **sehr gut** / **ein bisschen scharf**.* | Món này vị thế nào?"}
+{"en": "*Das ist **Geschmackssache**.* | It's a matter of taste.", "vi": "*Das ist **Geschmackssache**.* | Cái đó tuỳ khẩu vị mỗi người."}
+{"en": "Answering an invitation", "vi": "Trả lời một lời mời"}
+{"en": "Accept | Decline", "vi": "Nhận lời | Từ chối"}
+{"en": "Replace the noun.", "vi": "Thay danh từ bằng đại từ."}
+{"en": "Kennst du ____ in Leipzig? (somebody; accusative)", "vi": "Kennst du ____ in Leipzig? (ai đó; cách 4)"}
+{"en": "Make sentences with man.", "vi": "Đặt câu với man."}
+{"en": "I can understand a simple recipe.", "vi": "Tôi hiểu được một công thức đơn giản."}
+{"en": "I can explain how to make a dish.", "vi": "Tôi biết giải thích cách làm một món ăn."}
+{"en": "I can express the order of steps.", "vi": "Tôi biết nói thứ tự các bước."}
+{"en": "Linh and Sofia cook \"Bratnudeln\" (fried noodles) for the WG.", "vi": "Linh và Sofia nấu \"Bratnudeln\" (mì xào) cho cả nhà ở ghép."}
+{"de": "Was kochen wir heute?", "en": "What are we cooking today?", "vi": "Hôm nay mình nấu gì?"}
+{"de": "Bratnudeln mit Gemüse. Das ist einfach und schnell. Zuerst brauchen wir die Zutaten.", "en": "Fried noodles with vegetables. It's easy and quick. First we need the ingredients.", "vi": "Mì xào rau. Món này dễ và nhanh. Trước hết mình cần nguyên liệu."}
+{"de": "Was brauchen wir?", "en": "What do we need?", "vi": "Mình cần những gì?"}
+{"de": "250 Gramm Nudeln, eine Paprika, zwei Karotten, einen Pilz, Knoblauch und etwas Öl.", "en": "250 grams of noodles, a pepper, two carrots, a mushroom, garlic and some oil.", "vi": "250 gam mì, một quả ớt chuông, hai củ cà rốt, một cây nấm, tỏi và một ít dầu."}
+{"de": "Wie macht man das?", "en": "How do you make it?", "vi": "Làm thế nào?"}
+{"de": "Zuerst koche ich die Nudeln, etwa acht Minuten. Danach schneide ich das Gemüse klein.", "en": "First I boil the noodles, about eight minutes. Afterwards I cut the vegetables small.", "vi": "Đầu tiên mình luộc mì, khoảng tám phút. Sau đó mình thái nhỏ rau."}
+{"de": "Und dann?", "en": "And then?", "vi": "Rồi sao nữa?"}
+{"de": "Dann erhitze ich Öl in der Pfanne und brate das Gemüse an. Ich gebe den Knoblauch dazu.", "en": "Then I heat oil in the pan and fry the vegetables. I add the garlic.", "vi": "Rồi mình đun nóng dầu trong chảo và xào sơ rau. Mình cho tỏi vào."}
+{"de": "Und die Nudeln?", "en": "And the noodles?", "vi": "Còn mì?"}
+{"de": "Die Nudeln kommen anschließend in die Pfanne. Zum Schluss würze ich alles mit Salz und Pfeffer.", "en": "The noodles go into the pan afterwards. Finally I season everything with salt and pepper.", "vi": "Sau đó cho mì vào chảo. Cuối cùng mình nêm tất cả với muối và tiêu."}
+{"de": "Das riecht fantastisch! Darf ich probieren?", "en": "That smells fantastic! May I taste?", "vi": "Thơm tuyệt vời! Mình nếm thử được không?"}
+{"de": "Natürlich. Reich mir bitte einen Teller.", "en": "Of course. Please pass me a plate.", "vi": "Được chứ. Đưa giúp mình cái đĩa nhé."}
+{"en": "Recipe language — two ways", "vi": "Ngôn ngữ công thức — hai cách"}
+{"en": "Recipes are written in the **infinitive** (short) or the **imperative** (direct). Both are correct; you will see them both.", "vi": "Công thức viết bằng **nguyên thể** (ngắn gọn) hoặc **câu mệnh lệnh** (trực tiếp). Cả hai đều đúng; bạn sẽ gặp cả hai."}
+{"en": "Style | Example", "vi": "Kiểu | Ví dụ"}
+{"en": "**infinitive** (at the end) | *Die Zwiebeln **schälen** und klein **schneiden**.*", "vi": "**nguyên thể** (ở cuối) | *Die Zwiebeln **schälen** und klein **schneiden**.*"}
+{"en": "Order of steps — time words", "vi": "Thứ tự các bước — từ chỉ thời gian"}
+{"en": "Word | Position | Example", "vi": "Từ | Vị trí | Ví dụ"}
+{"en": "**zuerst** | at the beginning | *Zuerst koche ich die Nudeln.*", "vi": "**zuerst** | ở đầu | *Zuerst koche ich die Nudeln.*"}
+{"en": "**dann · danach · anschließend** | in the middle | *Danach schneide ich das Gemüse.*", "vi": "**dann · danach · anschließend** | ở giữa | *Danach schneide ich das Gemüse.*"}
+{"en": "**zum Schluss · am Ende** | at the end | *Zum Schluss würze ich alles.*", "vi": "**zum Schluss · am Ende** | ở cuối | *Zum Schluss würze ich alles.*"}
+{"en": "The word order after these time words: **time word + verb + subject**: *Dann **erhitze ich** das Öl.* (Verb in position 2.)", "vi": "Trật tự từ sau các từ chỉ thời gian này: **từ chỉ thời gian + động từ + chủ ngữ**: *Dann **erhitze ich** das Öl.* (Động từ ở vị trí 2.)"}
+{"en": "Recipe abbreviations and measures", "vi": "Chữ viết tắt và đơn vị trong công thức"}
+{"en": "Written | Spoken", "vi": "Viết | Đọc"}
+{"en": "**Msp.** | Messerspitze (knife tip)", "vi": "**Msp.** | Messerspitze (lượng bằng đầu mũi dao)"}
+{"en": "*Etwas Öl* = a little oil (uncountable). *Ein paar Pilze* = a few mushrooms (plural). *Eine Prise Salz* = a pinch of salt. Never *eine Prise von Salz*.", "vi": "*Etwas Öl* = một ít dầu (không đếm được). *Ein paar Pilze* = vài cây nấm (số nhiều). *Eine Prise Salz* = một nhúm muối. Đừng bao giờ nói *eine Prise von Salz*."}
+{"en": "Complete with the correct verb (infinitive).", "vi": "Điền động từ đúng (nguyên thể)."}
+{"en": "From infinitive to imperative (Sie).", "vi": "Đổi nguyên thể thành câu mệnh lệnh (Sie)."}
+{"en": "From infinitive to imperative (du).", "vi": "Đổi nguyên thể thành câu mệnh lệnh (du)."}
+{"en": "Write a simple recipe.", "vi": "Viết một công thức đơn giản."}
+{"en": "**Sentence melody (Satzmelodie).** The **melody** of a sentence tells the listener what kind of sentence it is — even before the last word.", "vi": "**Ngữ điệu câu (Satzmelodie).** **Giai điệu** của câu cho người nghe biết đó là loại câu gì — ngay cả trước khi nói đến từ cuối."}
+{"en": "Sentence type | Melody | Example", "vi": "Loại câu | Giai điệu | Ví dụ"}
+{"en": "statement | **falls** at the end ↘ | Ich nehme die Suppe. ↘", "vi": "câu trần thuật | **xuống** ở cuối ↘ | Ich nehme die Suppe. ↘"}
+{"en": "W-question (*wer, was, wo …*) | **falls** ↘ | Was können Sie empfehlen? ↘", "vi": "câu hỏi có từ hỏi (*wer, was, wo …*) | **xuống** ↘ | Was können Sie empfehlen? ↘"}
+{"en": "yes/no question | **rises** ↗ | Haben Sie reserviert? ↗", "vi": "câu hỏi có/không | **lên** ↗ | Haben Sie reserviert? ↗"}
+{"en": "list | rises **on each item**, falls on the last | Suppe ↗, Nudeln ↗ und Salat ↘", "vi": "liệt kê | lên **ở từng món**, xuống ở món cuối | Suppe ↗, Nudeln ↗ und Salat ↘"}
+{"en": "polite request | rises slightly, then falls | Zahlen, bitte? ↗ / Zahlen, bitte. ↘", "vi": "lời nhờ lịch sự | lên nhẹ rồi xuống | Zahlen, bitte? ↗ / Zahlen, bitte. ↘"}
+{"en": "**Tip:** Hum the sentence without words first (*mm-MM-mm-mm-mm*), then add the words. Wrong melody = a question sounds like a command.", "vi": "**Mẹo:** Trước hết hãy ngân nga câu đó không lời (*mm-MM-mm-mm-mm*), rồi thêm từ vào. Sai ngữ điệu = câu hỏi nghe như ra lệnh."}
+{"en": "Does the voice rise or fall?", "vi": "Giọng lên hay xuống?"}
+{"en": "**Table manners and customs.** Germans, Austrians and Swiss eat with **knife and fork**; people often hold the fork in the **left** hand and the knife in the **right**. Before the meal you say **„Guten Appetit!\"** (at lunch also **„Mahlzeit!\"**). With a drink you say **„Prost!\"** (Austria and Switzerland: also **„Zum Wohl!\"**); you look at the person and clink glasses. It is **polite to finish what you are offered** — but you can also say **„Danke, ich bin satt.\"** Do not start eating before the host says it is fine.", "vi": "**Cách ăn uống và phong tục.** Người Đức, Áo và Thuỵ Sĩ ăn bằng **dao và nĩa**; thường nĩa cầm tay **trái**, dao cầm tay **phải**. Trước bữa ăn người ta nói **„Guten Appetit!\"** (buổi trưa còn nói **„Mahlzeit!\"**). Khi nâng ly thì nói **„Prost!\"** (Áo và Thuỵ Sĩ còn nói **„Zum Wohl!\"**); nhìn vào mắt nhau và chạm ly. **Ăn hết phần được mời là lịch sự** — nhưng bạn cũng có thể nói **„Danke, ich bin satt.\"** Đừng bắt đầu ăn trước khi chủ nhà mời."}
+{"en": "**Invitations.** If you are invited to a home, **be on time** (not too early!), bring a small gift (**Blumen, Wein, Schokolade**) and take your shoes off if the host does. If you cannot come, say so **early**.", "vi": "**Lời mời.** Nếu được mời đến nhà, hãy **đến đúng giờ** (đừng đến quá sớm!), mang một món quà nhỏ (**Blumen, Wein, Schokolade**) và cởi giày nếu chủ nhà cũng cởi. Nếu không đến được, hãy báo **sớm**."}
+{"en": "**Restaurants.** A table is often **not just yours**: in simple places you can ask **„Ist hier noch frei?\"** and share the table. The **waiter does not bring the bill by himself** — you ask for it. You usually **pay at the table**, often **separately** („Getrennt, bitte\"). **Tipping**: round up, about 5–10 %. Many places also have a **Mittagstisch** (cheap lunch menu) and a **Tagesgericht**. Vegetarian and vegan dishes are common in cities; many restaurants write allergens (**Allergene**) in a note on the menu.", "vi": "**Nhà hàng.** Bàn không phải lúc nào cũng **của riêng bạn**: ở quán bình dân bạn có thể hỏi **„Ist hier noch frei?\"** và ngồi chung bàn. **Phục vụ không tự mang hoá đơn ra** — bạn phải gọi. Thường trả tiền **tại bàn**, hay trả **riêng từng người** („Getrennt, bitte\"). **Tiền boa**: làm tròn lên, khoảng 5–10 %. Nhiều nơi có **Mittagstisch** (thực đơn trưa giá rẻ) và **Tagesgericht**. Món chay và thuần chay phổ biến ở thành phố; nhiều nhà hàng ghi chất gây dị ứng (**Allergene**) trong chú thích trên thực đơn."}
+{"en": "**Typical dishes** differ a lot between regions: **Schnitzel** and **Knödel** in Austria and Bavaria, **Rösti** and **Fondue** in Switzerland, **Currywurst** in Berlin. *„Wie schmeckt es?\"* is the best question to a host.", "vi": "**Món đặc trưng** mỗi vùng rất khác nhau: **Schnitzel** và **Knödel** ở Áo và Bayern, **Rösti** và **Fondue** ở Thuỵ Sĩ, **Currywurst** ở Berlin. Trong bữa ăn, *„Wie schmeckt es?\"* là câu hỏi quen thuộc nhất."}
+{"en": "*Neue Wörter · New words:* **der Brunch** late breakfast · **das Buffet, -s** buffet · **die Innenstadt** city centre · **der Anfänger, -** beginner · **glutenfrei** gluten-free", "vi": "*Neue Wörter · Từ mới:* **der Brunch** bữa sáng muộn · **das Buffet, -s** tiệc đứng tự chọn · **die Innenstadt** trung tâm thành phố · **der Anfänger, -** người mới bắt đầu · **glutenfrei** không chứa gluten"}
+{"en": "Which ad fits?", "vi": "Tin quảng cáo nào hợp?"}
+{"en": "Listen. What is correct?", "vi": "Hãy nghe. Câu nào đúng?"}
+{"en": "Write an e-mail to your host.", "vi": "Viết email cho chủ nhà đã mời bạn."}
+{"en": "Topic \"Food and drink\".", "vi": "Chủ đề \"Ăn uống\"."}

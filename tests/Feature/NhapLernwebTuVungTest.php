@@ -78,7 +78,7 @@ it('--ghi: hai nguồn mặc định, cây ba tầng, thẻ đã xuất bản v�
         ->and($bai->collection)->toBe('vocab')->and($bai->status)->toBe('published')->and((int) $bai->card_count)->toBe(3)
         ->and((int) $bai->parent_id)->toBe((int) DB::table('topics')->where('code', 'lw-k01')->value('id'))
         ->and(DB::table('topics')->where('code', 'lw-k01')->value('name_en'))->toBe('Hallo! · Hello!')
-        ->and(DB::table('topics')->where('code', 'lw-x-a1-01')->value('name_en'))->toBe('Haus und Stadt');
+        ->and(DB::table('topics')->where('code', 'lw-x-a1-01')->value('name_en'))->toBe('Haus und Stadt · House and town');
 
     $name = theLw('lw-v-00003-1');
     expect($name->front)->toBe('der Name')->and($name->gender)->toBe('m')->and($name->forms)->toBe('-n')->and($name->pos)->toBe('noun')

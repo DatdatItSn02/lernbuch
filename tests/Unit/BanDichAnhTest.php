@@ -94,7 +94,7 @@ it('chu, cum: lời dặn hai tiếng chỉ đổi phần sau gạch cuối; tê
 it('manh: liệt kê đủ các mảnh cần tra, bỏ dòng kẻ, dòng trống và ô chỉ có số', function () {
     expect(BanDichAnh::manh("**1. Sie or du?** Two ways.\n\n|---|---|\n| 12 | twelve |\n- Hallo. — *Hello.*"))
         ->toBe(['Sie or du?', 'Two ways.', '12 | twelve', 'twelve', 'Hallo. — *Hello.*', 'Hello.'])
-        ->and(BanDichAnh::manh("| Kofi | Gut. | Fine. |"))->toBe(['Kofi | Gut. | Fine.', 'Gut. | Fine.', 'Kofi', 'Gut.', 'Fine.']);
+        ->and(BanDichAnh::manh('| Kofi | Gut. | Fine. |'))->toBe(['Kofi | Gut. | Fine.', 'Gut. | Fine.', 'Kofi', 'Gut.', 'Fine.']);
 });
 
 it('đọc file: gộp mọi file của tiếng, câu có de thì khoá theo cặp, dòng trùng cùng bản dịch thì bỏ qua', function () {
