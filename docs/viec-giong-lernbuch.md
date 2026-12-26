@@ -33,11 +33,19 @@ Supertone đã dừng dự án gốc nên mô hình được ghim theo mã sha25
 
 Tên file theo chữ hiện trong app; đọc thế nào do `tools/giong/doc_chu.py` quyết định: số, giờ, ngày, giá tiền, số điện thoại, đơn vị, chữ viết tắt ("z. B.", "jdn."), chữ viết hoa đánh vần ("PR" đọc "Peh-Err"), ký hiệu ngữ pháp ("+ Akk." không đọc), ngoặc, gạch chéo, mũi tên. Xem cách đọc: `python3 tools/giong/doc_chu.py "Der 27. Januar"`.
 
-Luật chung đọc không hay thì ghi vào `tools/giong/cach-doc.json`: mục `tu` cho một từ hay tên riêng (thay ở mọi câu có nó), mục `chu` cho cả một câu. Chạy lại `tao` thì các chữ có cách đọc đổi theo được tạo lại, chữ khác giữ nguyên.
+Từ giọng máy đọc sai thì ghi vào `tools/giong/cach-doc.json`:
 
-## 5. Máy nghe soát từng file
+- `tu`: một từ và cách viết để đọc đúng, thay ở mọi câu có nó. `"Toast-"` là mọi từ bắt đầu bằng Toast, `"-verben"` là mọi từ kết thúc bằng verben. Hai loại hay gặp: từ gốc nước ngoài ("Croissant" bị đọc "Kreusant", viết "Kroassong"; "Verben" bị đọc "Färben", viết "Werben") và từ ghép bị ngắt sai chỗ ("Altersarmut" nghe ra "alte Samut", viết "Alters-Armut"; "Angelrolle" nghe ra "andere Rolle", viết "Angel-Rolle").
+- `chu`: cách đọc của cả một câu.
 
-`tao.py` đọc xong mỗi file thì cho máy nghe thứ nhất (Parakeet v3) chép lại và so với chữ định đọc (`kiem.py`: so từng chữ cái và so mã âm tiếng Đức, vì máy nghe hay viết "der Teich" cho "der Teig"). Lệch thì hỏi máy nghe thứ hai (Canary 180M); vẫn lệch, hoặc dài ngắn bất thường, thì đọc lại, tối đa năm lần, giữ lần tốt nhất. Chữ còn lệch nằm ở `giong-doc/ket-qua/nghi.jsonl` của nhánh `ci-results`, lệch nhiều đứng trước: đọc danh sách này, chỗ nào giọng đọc sai thật thì sửa ở mục 4. Phần lớn là máy nghe không quen tên riêng.
+Thử cách viết mới: `python3 tools/giong/thu_doc.py --mo-hinh <thư mục mô hình> "der Toast" "der Tohst"` in lời hai máy nghe chép được; cách nào ra đúng từ cần đọc ở hầu hết các lần thì dùng. Sửa xong thì tạo lại các chữ có từ đó: `tao` với ô `lam_lai` ghi từ vừa sửa (`Toast|Verben`), rồi `chep`.
+
+## 5. Đọc từng khúc, máy nghe soát từng khúc
+
+- **Chia khúc.** Bản đầu đọc cả đoạn một lần: chữ dài hơn 100 ký tự hay bị lặp từ ("eine eine alte"), chèn vài từ, có lần lặng gần hai giây. Nay mỗi khúc là một hay vài câu liền nhau, không quá 90 ký tự; giữa hai khúc nghỉ khoảng nửa giây.
+- **Soát.** Mỗi khúc cho máy nghe thứ nhất (Parakeet v3) chép lại rồi so với chữ định đọc (`kiem.py`: so từng chữ cái và so mã âm tiếng Đức, vì máy nghe hay viết "der Teich" cho "der Teig"). Lệch thì hỏi máy nghe thứ hai (Canary 180M). Vẫn lệch, dài ngắn bất thường hay lặng lâu giữa chừng thì đọc lại, tối đa năm lần, giữ lần tốt nhất.
+- **Câu nền.** Khúc ngắn được ghép sau câu "Das deutsche Wort heißt:" khi cho máy nghe (chỉ khi nghe, không có trong file). Từ đứng lẻ thì máy nghe hay đoán thành tiếng Anh ("vorn" ra "Fawn", "basteln" ra "Boston"): hơn nửa số chữ bị báo lệch ở bản đầu là do vậy.
+- **Soát sau khi tạo.** `giong-doc/ket-qua/nghi.jsonl` ở nhánh `ci-results` là các chữ còn lệch, lệch nhiều đứng trước. `python3 tools/giong/soat.py manifest.jsonl` xếp theo từ: từ nào hay bị nghe thành từ khác. Phần lớn là máy nghe không quen tên riêng hay viết khác chính tả; từ nào đọc sai thật thì sửa ở mục 4.
 
 ## 6. Những chữ nào có file
 
@@ -54,7 +62,7 @@ Bảy dòng giải thích bằng tiếng Anh trong bài ngữ pháp trước đ�
 | `chep` | Chép file của các lượt ở ô `cac_run` lên `~/lernbuch/shared/audio`, kiểm đủ file đúng cỡ, ghi `media_assets` | **ghi** |
 | `bat`, `tat` | Đặt, bỏ file đánh dấu | **ghi** |
 
-- `nguon=dien-tap` dựng database từ dữ liệu trong kho (thiếu gói `noi`, vì gói đó chỉ có trên máy chủ); `may-chu` đọc nội dung thật và bỏ qua file đã có trên máy chủ. Ô `cac_run` khi `tao`: các lượt đã tạo rồi thì không tạo lại.
+- `nguon=dien-tap` dựng database từ dữ liệu trong kho (thiếu gói `noi`, vì gói đó chỉ có trên máy chủ); `may-chu` đọc nội dung thật và bỏ qua file đã có trên máy chủ. Ô `cac_run` khi `tao`: các lượt đã tạo rồi thì không tạo lại (trừ chữ đã đổi cách đọc). Ô `lam_lai`: chữ khớp mẫu này thì tạo lại dù đã có file.
 - Ba việc ghi nằm trong `tools/giong/len-web.sh`; `may-ao-thu` chạy đúng script đó trên máy thử (chép thiếu thì không ghi database, chạy lại không nhân đôi, bật, tắt).
 - `chep`, `bat`, `tat` chỉ chạy bằng tay và **phải có người dùng đồng ý**.
 - Workflow chưa có trên `main` thì chạy `dem`, `tao` bằng cách sửa `tools/giong/chay.json` rồi đẩy nhánh `work/giong-doc`.

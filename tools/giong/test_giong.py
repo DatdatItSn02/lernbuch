@@ -19,6 +19,7 @@ from da_co import con_dung  # noqa: E402
 from doc_chu import cach_doc, doc_chu, so_dem, so_nam, so_thu_tu  # noqa: E402
 from giong import hash_audio  # noqa: E402
 from kiem import DAT, gon, lech, ma_am, muc_dat  # noqa: E402
+from soat import nghe_khac  # noqa: E402
 from tong_ket import tong_ket  # noqa: E402
 
 try:
@@ -126,6 +127,13 @@ class MayNghe(unittest.TestCase):
     def test_nghe_lech(self):
         for dinh, nghe in [("der Hahn.", "The Han."), ("Ich gehe nach Hause.", "Ich gehe."), ("die Woche.", "die Wolle."), ("Guten Morgen.", ""), ("Er kommt morgen.", "Er kommt kommt morgen.")]:
             self.assertGreater(lech(dinh, nghe), DAT, dinh)
+
+    def test_tim_tu_nghe_thanh_tu_khac(self):
+        self.assertEqual(nghe_khac("Lerne die Werben mit Dativ.", "lerne die Färben mit Dativ ."), [("Werben", "Färben")])
+        self.assertEqual(nghe_khac("Der Hund schläft heute.", "Der Hund heute."), [("schläft", "(không nghe thấy)")])
+        # Viết khác mà đọc như nhau, từ ghép viết rời, số viết bằng chữ số: không phải đọc sai
+        for dinh, nghe in [("Tohst-Brot mit Käse.", "Toastbrot mit Käse."), ("Das macht achtzehn Euro.", "das macht 18 Euro"), ("Herr Maier kommt.", "Herr Meyer kommt.")]:
+            self.assertEqual(nghe_khac(dinh, nghe), [], dinh)
 
     def test_ma_am(self):
         self.assertEqual(ma_am(gon("Müller-Lüdenscheidt")), "65752682")
