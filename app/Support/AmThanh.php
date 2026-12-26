@@ -6,10 +6,12 @@ use Illuminate\Support\Facades\DB;
 use Normalizer;
 
 /**
- * Audio đọc từ tiếng Đức tạo sẵn bằng Piper (workflow audio trên GitHub Actions, công cụ tools/audio).
- * File nằm ở thư mục audio dùng chung (trên alwaysdata: ~/lernbuch/shared/audio, nối vào public/audio khi deploy),
- * tên theo hash sha1(giọng|tốc độ|chữ) như cột media_assets.hash; bảng media_assets ghi file nào đã có.
- * Thẻ chưa có file thì app đọc bằng giọng của trình duyệt.
+ * File đọc tiếng Đức tạo sẵn, nằm ở thư mục audio dùng chung (trên máy chủ: ~/lernbuch/shared/audio, nối vào public/audio khi
+ * deploy), tên theo hash sha1(giọng|tốc độ|chữ) như cột media_assets.hash; bảng media_assets ghi file nào đã có. Hai loại:
+ *  - Bộ giọng Lernbuch (Supertonic 3, workflow giong-doc, docs/viec-giong-lernbuch.md): có file cho mọi chữ tiếng Đức mà app đọc.
+ *    App tự tính địa chỉ từ chữ (resources/js/app/lib/giongDoc.ts); bật bằng file đánh dấu DAU_BO_GIONG trong thư mục audio.
+ *  - File Piper cũ (workflow audio, tools/audio): chỉ có từ, làm dự phòng khi chưa bật bộ giọng Lernbuch.
+ * Chữ chưa có file thì app đọc bằng giọng của máy người học.
  */
 final class AmThanh
 {
@@ -21,12 +23,39 @@ final class AmThanh
     /** Tên ổ trong media_assets: thư mục audio dùng chung của máy chủ. */
     public const O_CHUNG = 'shared';
 
-    public const MAU_GIONG = '/^[a-z]{2}_[A-Z]{2}-[a-z0-9_]+-(x_low|low|medium|high)$/';
+    /** Giọng Piper (de_DE-thorsten-medium) hoặc giọng của bộ Lernbuch (st3-f4). */
+    public const MAU_GIONG = '/^(?:[a-z]{2}_[A-Z]{2}-[a-z0-9_]+-(?:x_low|low|medium|high)|st3-[fm][1-5])$/';
 
-    /** Giọng đang dùng cho audio của từ (đổi bằng AUDIO_GIONG sau khi đã tạo audio bằng giọng mới). */
+    /** Giọng chính của bộ Lernbuch, đọc từ và câu ví dụ (người dùng chọn 26/12/2026). Khớp GIONG_CHINH trong giongDoc.ts. */
+    public const GIONG_CHINH = 'st3-f4';
+
+    /** File đánh dấu ở gốc thư mục audio: có là web dùng bộ giọng Lernbuch. Workflow giong-doc đặt vào sau khi chép xong file. */
+    public const DAU_BO_GIONG = 'bo-giong.json';
+
+    /** Thư mục audio dùng chung trên máy này. */
+    public static function thuMuc(): string
+    {
+        return rtrim((string) config('noi_dung.thu_muc_audio', public_path('audio')), '/');
+    }
+
+    /** Web đã có bộ giọng Lernbuch (AUDIO_BO_GIONG đặt true hay false thì theo đó, không xem file đánh dấu). */
+    public static function coBoGiong(): bool
+    {
+        $dat = config('app.audio.bo_giong');
+
+        return $dat === null || $dat === '' ? is_file(self::thuMuc().'/'.self::DAU_BO_GIONG) : filter_var($dat, FILTER_VALIDATE_BOOL);
+    }
+
+    /** Giọng đang dùng cho audio của từ: giọng chính của bộ Lernbuch, chưa bật bộ đó thì giọng Piper đặt ở AUDIO_GIONG. */
     public static function giong(): string
     {
-        return (string) config('app.audio.giong');
+        return self::coBoGiong() ? self::GIONG_CHINH : (string) config('app.audio.giong');
+    }
+
+    /** Tên workflow tạo file cho giọng đang dùng, để trang quản trị chỉ đúng chỗ. */
+    public static function workflow(): string
+    {
+        return self::coBoGiong() ? 'giong-doc' : 'audio';
     }
 
     /** Chữ đem đi đọc cho một thẻ: mặt trước bỏ phần trong ngoặc ("die Eltern (Pl.)"), "der/die" đọc thành "der, die". */

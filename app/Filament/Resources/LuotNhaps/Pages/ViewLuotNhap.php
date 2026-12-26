@@ -7,6 +7,7 @@ use App\Filament\Resources\Nguons\NguonResource;
 use App\Models\ContentImport;
 use App\Models\ContentImportItem;
 use App\Models\User;
+use App\Support\AmThanh;
 use App\Support\NhapNoiDung\GhiNhap;
 use App\Support\NhapNoiDung\LuotNhap;
 use Filament\Actions\Action;
@@ -131,7 +132,7 @@ class ViewLuotNhap extends ViewRecord
                     $thieu = count(LuotNhap::audio($this->luot())['thieu']);
 
                     return 'Người học sẽ thấy nội dung mới, các mục sửa được áp dụng.'
-                        .($thieu > 0 ? " Còn {$thieu} từ chưa có audio: các từ này đọc bằng giọng của trình duyệt cho tới khi chạy workflow audio." : ' Mọi từ mới đã có audio.');
+                        .($thieu > 0 ? " Còn {$thieu} từ chưa có audio: các từ này đọc bằng giọng có sẵn của máy người học cho tới khi chạy workflow ".AmThanh::workflow().'.' : ' Mọi từ mới đã có audio.');
                 })
                 ->modalSubmitActionLabel('Xuất bản ngay')
                 ->action(fn () => $this->lam(fn () => LuotNhap::xuatBan($this->luot(), $this->nhanVien()), 'Đã xuất bản')),

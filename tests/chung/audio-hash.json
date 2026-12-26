@@ -1,5 +1,5 @@
 {
-  "ghi_chu": "Ca thử chung cho tên file audio: sha1(giọng|normal|chữ đã chuẩn hoá NFC, gộp khoảng trắng). Python (tools/audio) và PHP (máy chủ) cùng đọc. Sinh lại: xem tools/audio/test_audio.py.",
+  "ghi_chu": "Ca thử chung cho tên file audio: sha1(giọng|normal|chữ đã chuẩn hoá NFC, gộp khoảng trắng). Python (tools/audio, tools/giong), PHP (máy chủ) và app (giongDoc.ts) cùng đọc. Sinh lại: xem tools/audio/test_audio.py.",
   "toc_do": "normal",
   "ca": [
     {
@@ -65,6 +65,22 @@
       "chu_chuan": "Ich möchte zwei Brötchen, bitte.",
       "hash": "caee4c5b648fb2ec5b582bd31324e5707bb0b08f",
       "path": "de_DE-thorsten-medium/ca/caee4c5b648fb2ec5b582bd31324e5707bb0b08f.mp3"
+    },
+    {
+      "ten": "giọng chính của bộ Lernbuch",
+      "giong": "st3-f4",
+      "chu": "Der Hund trägt ein rundes Schild am Hals.",
+      "chu_chuan": "Der Hund trägt ein rundes Schild am Hals.",
+      "hash": "cbc868b34e94a50ced1227e98d29a901370e85f1",
+      "path": "st3-f4/cb/cbc868b34e94a50ced1227e98d29a901370e85f1.mp3"
+    },
+    {
+      "ten": "giọng nam của bộ Lernbuch, dấu ngoặc kép và gạch dài",
+      "giong": "st3-m4",
+      "chu": "„Schön“, sagte sie – 20 €!",
+      "chu_chuan": "„Schön“, sagte sie – 20 €!",
+      "hash": "ba32716c49055f23da2864ea546325f6e5d05b7b",
+      "path": "st3-m4/ba/ba32716c49055f23da2864ea546325f6e5d05b7b.mp3"
     }
   ]
 }

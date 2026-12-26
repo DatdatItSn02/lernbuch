@@ -73,6 +73,32 @@ export type Khoi =
     | { k: 'dialogue'; l: string; title?: string; turns: { s: string; t: string }[] }
     | { k: 'group'; l: string; title: string; b: Khoi[] };
 
+/** Chữ tiếng Đức của bài mẫu để đọc thành tiếng: lời nói, câu trả lời; bỏ tên người nói và khối ghi chú. */
+export function chuBaiMau(ds: Khoi[]): string {
+    return ds
+        .filter((k) => !['feedback', 'length_note', 'note'].includes(k.l))
+        .map((k) =>
+            k.k === 'text'
+                ? k.t
+                : k.k === 'dialogue'
+                  ? k.turns.map((x) => x.t).join('\n')
+                  : k.k === 'group'
+                    ? chuBaiMau(k.b)
+                    : k.k === 'qa'
+                      ? k.i.map((x) => `${x.q}\n${x.a}`).join('\n')
+                      : '',
+        )
+        .filter(Boolean)
+        .join('\n');
+}
+
+/** Chia bài mẫu thành câu: đọc từng câu một (đoạn dài bị giọng của một số trình duyệt cắt giữa chừng; mỗi câu một file giọng Lernbuch). */
+export const tachCauMau = (chu: string) =>
+    chu
+        .split(/(?<=[.!?…])\s+|\n+/)
+        .map((x) => x.trim())
+        .filter(Boolean);
+
 export type BoDeTomTat = {
     code: string;
     title: string;

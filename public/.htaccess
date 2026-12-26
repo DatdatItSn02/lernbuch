@@ -5,6 +5,10 @@
 
     RewriteEngine On
 
+    # File giọng đọc không có (thẻ tự viết, lời của AI): trả 404 ngay, không gọi Laravel. App đọc bằng giọng của máy
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^audio/[a-z0-9_-]+/[0-9a-f]{2}/[0-9a-f]{40}\.mp3$ - [R=404,L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
@@ -22,4 +26,12 @@
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
+</IfModule>
+
+# Giọng đọc: tên file theo chữ nên nội dung hầu như không đổi. Giữ trên máy 30 ngày cho đỡ tải lại
+<IfModule mod_setenvif.c>
+    <IfModule mod_headers.c>
+        SetEnvIf Request_URI "^/audio/.+\.mp3$" LB_GIONG_DOC
+        Header set Cache-Control "public, max-age=2592000" env=LB_GIONG_DOC
+    </IfModule>
 </IfModule>

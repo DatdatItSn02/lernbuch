@@ -12,6 +12,9 @@ const CAN_NHO =
     /(„[^“”]{1,80}[“”]|"[^"]{1,80}"|\b(?:Nominativ|Akkusativ|Dativ|Genitiv|Perfekt|Präteritum|Plusquamperfekt|Futur(?: I)?|Konjunktiv (?:II|I)|Passiv|Partizip (?:II|I)|Infinitiv|Imperativ|Satzklammer|Hauptsatz|Nebensatz|Position [0-9])\b|\b[A-ZĐƠƯÀ-Ỹ]{3,}(?:\s[A-ZĐƠƯÀ-Ỹ]{3,})*\b|⚠️?|📌|✅|❌)/g;
 const HET_CAU = /[.!?…]\s+(?=[A-ZĐƠƯÀ-Ỹ„“📌⚠✅❌])/gu;
 
+/** Chữ để đọc thành tiếng của một khối câu ví dụ (nhiều dòng thì đọc liền). */
+export const chuKhoiViDu = (x: string) => x.replace(/\s*\n\s*/g, ' ');
+
 /** Một mảnh chữ: thường hay cần nhớ (vẽ đậm). */
 export type Manh = { chu: string; dam: boolean };
 

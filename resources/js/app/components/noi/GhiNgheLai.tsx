@@ -6,7 +6,7 @@ import { coMicro } from '../../lib/ghiAm';
 import { t } from '../../i18n';
 import { CHU_MICRO, dongHo, gomSong, SO_COT, useGhiNghe, type BaiMau } from './useGhiNghe';
 
-export { gomSong, SO_COT, tachCau } from './useGhiNghe';
+export { gomSong, SO_COT } from './useGhiNghe';
 
 /** Dải sóng: mỗi cột một mức âm (0 đến 1). Cũng dùng ở khối ghi âm của Bài nói (25/12). */
 export function DaiSong({ muc, phan }: { muc: number[]; /** Phần đã nghe (0 đến 1); không có thì mọi cột cùng màu. */ phan?: number }) {

@@ -6,6 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Lernbuch</title>
+    @if (\App\Support\AmThanh::coBoGiong())
+    <meta name="giong-doc" content="{{ rtrim((string) config('app.audio.url'), '/') }}">
+    @endif
     <link rel="manifest" href="/manifest.webmanifest">
     <meta name="theme-color" content="{{ \App\Support\GiaoDien::mauThanh($giaoDien) }}">
     <link rel="apple-touch-icon" href="/icons/icon-192.png">

@@ -30,7 +30,7 @@ export type TheTomTat = {
     image_url?: string;
     image_thumb?: string;
     meanings: Partial<Record<NgonNguNghia, string>>;
-    /** Địa chỉ file audio Piper của từ, dự phòng khi giọng trình duyệt không đọc được (xem nghe() trong amThanh.ts); null là chưa có. */
+    /** Địa chỉ file đọc của từ (xem nghe() trong amThanh.ts); null là chưa có. */
     audio: string | null;
     starred: boolean;
     /** G3 tuần 6, chỉ có khi áp dụng: ba dạng chính của động từ (er, Präteritum, Perfekt) lấy từ bảng động từ. */

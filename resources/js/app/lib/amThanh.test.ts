@@ -1,217 +1,257 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { createElement } from 'react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { fakeAudio } from '../../test/fakeAudio';
 import { fakeSpeech } from '../../test/fakeSpeech';
 import { AudioButton } from '../components/AudioButton';
-import { TOC_DO_CHAM, dungPhat, nghe } from './amThanh';
+import { CHO_FILE_MS, datTocDoFile, dungPhat, nghe, phanDaPhat, taiTruocGiong, TOC_DO_CHAM } from './amThanh';
+import { datThuMucGiong, diaChiGiong } from './giongDoc';
 
-// Mục tự kiểm 11 (G3 tuần 2 đổi thứ tự): từ đọc bằng giọng tiếng Đức của trình duyệt trước, cùng giọng với câu ví dụ;
-// file Piper là dự phòng khi máy không có giọng Đức, giọng lỗi, hoặc mất mạng với giọng qua mạng.
-// Không có giọng và không có file thì báo nhẹ, trang không lỗi.
-
-/** Thẻ <audio> giả: ghi địa chỉ và tốc độ, test tự báo phát xong hay lỗi. */
-class AudioGia {
-    static cacLan: AudioGia[] = [];
-    static play: (a: AudioGia) => Promise<void> = () => Promise.resolve();
-    src: string;
-    playbackRate = 1;
-    preservesPitch = false;
-    preload = '';
-    paused = true;
-    private nghe: Record<string, (() => void)[]> = {};
-    constructor(src: string) {
-        this.src = src;
-        AudioGia.cacLan.push(this);
-    }
-    addEventListener(ten: string, fn: () => void) {
-        (this.nghe[ten] ??= []).push(fn);
-    }
-    play() {
-        this.paused = false;
-        return AudioGia.play(this);
-    }
-    pause() {
-        this.paused = true;
-    }
-    bao(ten: 'ended' | 'error') {
-        this.nghe[ten]?.forEach((f) => f());
-    }
-}
-
-const URL_FILE = '/audio/de_DE-thorsten-medium/2a/2aa53b81696a0f3cca04aca687df1cfa4409c930.mp3';
-const cuoi = () => AudioGia.cacLan[AudioGia.cacLan.length - 1];
+// Giọng đọc tạo sẵn (docs/viec-giong-lernbuch.md): file của giọng Lernbuch trước, giọng tiếng Đức của máy là dự phòng.
+const URL_FILE = '/audio/st3-f4/2a/2aa53b81696a0f3cca04aca687df1cfa4409c930.mp3';
 const nhip = () => new Promise((r) => setTimeout(r, 0));
 
-beforeEach(() => {
-    AudioGia.cacLan = [];
-    AudioGia.play = () => Promise.resolve();
-    vi.stubGlobal('Audio', AudioGia);
-});
+afterEach(() => vi.useRealTimers());
 
-afterEach(() => {
-    dungPhat();
-    vi.unstubAllGlobals();
-});
-
-describe('nghe: giọng trình duyệt trước, file Piper dự phòng', () => {
-    it('1. máy có giọng Đức, thẻ có file: đọc bằng giọng trình duyệt, không tạo Audio; nghe chậm ở 0,6', async () => {
+describe('nghe: file của giọng Lernbuch trước', () => {
+    it('web có bộ giọng: phát file theo địa chỉ tính từ chữ, không dùng giọng của máy', async () => {
         const synth = fakeSpeech();
-        const kq = nghe('das Brötchen', { url: URL_FILE, cham: true });
-        expect(synth.spoken.map((u) => [u.text, u.rate])).toEqual([['das Brötchen', 0.6]]);
-        synth.finish();
-        expect(await kq).toBe('ok');
-        expect(AudioGia.cacLan).toHaveLength(0);
-    });
-
-    it('2. máy có giọng nam và nữ: từ và câu ví dụ cùng một giọng nữ', async () => {
-        const synth = fakeSpeech([
-            { lang: 'de-DE', name: 'Microsoft Stefan - German (Germany)' },
-            { lang: 'de-DE', name: 'Microsoft Katja - German (Germany)' },
-        ]);
-        const tu = nghe('das Brötchen', { url: URL_FILE });
-        synth.finish();
-        expect(await tu).toBe('ok');
-        const cau = nghe('Ich kaufe ein Brötchen.');
-        synth.finish();
-        expect(await cau).toBe('ok');
-        const giong = synth.spoken.map((u) => (u.voice as { name: string }).name);
-        expect(giong).toEqual(['Microsoft Katja - German (Germany)', 'Microsoft Katja - German (Germany)']);
-        expect(AudioGia.cacLan).toHaveLength(0);
-    });
-
-    it('3. máy không có giọng Đức, có file: phát file; nghe chậm 0,65, giữ cao độ', async () => {
-        const synth = fakeSpeech([{ lang: 'en-US', name: 'Sam' }]);
-        const kq = nghe('zählen', { url: URL_FILE, cham: true });
-        await nhip();
-        expect(cuoi().src).toBe(URL_FILE);
-        expect(cuoi().playbackRate).toBe(TOC_DO_CHAM);
-        expect(cuoi().preservesPitch).toBe(true);
-        cuoi().bao('ended');
+        const am = fakeAudio();
+        datThuMucGiong('/audio');
+        const kq = nghe('das Brötchen');
+        // Phát ngay trong lượt bấm (iPhone chặn nếu chờ sang nhịp sau)
+        expect(am.cacLan).toEqual([{ url: diaChiGiong('das Brötchen'), tocDo: 1 }]);
+        am.xong();
         expect(await kq).toBe('ok');
         expect(synth.spoken).toHaveLength(0);
     });
 
-    it('4. trình duyệt không có speechSynthesis, có file: phát file ngay, không ném lỗi', async () => {
-        const kq = nghe('zahlen', { url: URL_FILE });
-        expect(cuoi().src).toBe(URL_FILE);
-        cuoi().bao('ended');
+    it('máy chủ cho sẵn địa chỉ thì dùng địa chỉ đó; nghe chậm ở 0,75, giữ cao độ', async () => {
+        const am = fakeAudio();
+        datThuMucGiong('/audio');
+        const kq = nghe('das Brötchen', { url: URL_FILE, cham: true });
+        expect(am.cacLan).toEqual([{ url: URL_FILE, tocDo: TOC_DO_CHAM }]);
+        expect(am.the?.playbackRate).toBe(TOC_DO_CHAM);
+        expect(am.the?.preservesPitch).toBe(true);
+        am.xong();
         expect(await kq).toBe('ok');
     });
 
-    it('5. giọng trình duyệt lỗi thật, có file: phát file', async () => {
+    it('máy chủ không có file (thẻ tự viết): đọc bằng giọng của máy; lần sau không hỏi lại', async () => {
         const synth = fakeSpeech();
-        const kq = nghe('die Zahl', { url: URL_FILE });
-        synth.fail('synthesis-failed');
-        await nhip();
-        expect(cuoi().src).toBe(URL_FILE);
-        cuoi().bao('ended');
-        expect(await kq).toBe('ok');
-    });
-
-    it('6. bấm nghe lần nữa khi đang đọc: lần trước interrupted, không rơi xuống file', async () => {
-        const synth = fakeSpeech();
-        const dau = nghe('das Brot', { url: URL_FILE });
-        const sau = nghe('das Brot', { url: URL_FILE });
-        expect(await dau).toBe('interrupted');
-        synth.finish();
-        expect(await sau).toBe('ok');
-        expect(AudioGia.cacLan).toHaveLength(0);
+        const am = fakeAudio({ thieu: () => true });
+        datThuMucGiong('/audio');
+        for (const lan of [1, 2]) {
+            const kq = nghe('der Quatschkram');
+            await nhip();
+            synth.finish();
+            expect(await kq, `lần ${lan}`).toBe('ok');
+        }
         expect(synth.spoken).toHaveLength(2);
+        expect(am.cacLan).toHaveLength(1);
     });
 
-    it('7. không giọng Đức, file 404: trả no-voice (lời nhắc của giọng trình duyệt), không ném lỗi', async () => {
-        fakeSpeech([{ lang: 'en-US', name: 'Sam' }]);
-        const kq = nghe('die Zahl', { url: URL_FILE });
-        await nhip();
-        cuoi().bao('error');
-        expect(await kq).toBe('no-voice');
-    });
-
-    it('8. không giọng Đức, không file: no-voice; trình duyệt chặn phát file cũng vậy', async () => {
-        fakeSpeech([{ lang: 'en-US', name: 'Sam' }]);
-        expect(await nghe('die Zahl')).toBe('no-voice');
-        expect(AudioGia.cacLan).toHaveLength(0);
-        AudioGia.play = () => Promise.reject(new DOMException('chặn tự phát', 'NotAllowedError'));
-        expect(await nghe('die Zahl', { url: URL_FILE })).toBe('no-voice');
-    });
-
-    it('9. mất mạng với giọng qua mạng: phát file ngay; giọng cài trên máy thì vẫn đọc bằng giọng trình duyệt', async () => {
-        vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
-        const mang = fakeSpeech([{ lang: 'de-DE', name: 'Google Deutsch', localService: false }]);
-        const kq = nghe('das Brot', { url: URL_FILE });
-        expect(mang.spoken).toHaveLength(0);
-        expect(cuoi().src).toBe(URL_FILE);
-        cuoi().bao('ended');
-        expect(await kq).toBe('ok');
-
-        const may = fakeSpeech([{ lang: 'de-DE', name: 'Anna', localService: true }]);
-        const kq2 = nghe('das Brot', { url: URL_FILE });
-        expect(may.spoken.map((u) => u.text)).toEqual(['das Brot']);
-        may.finish();
-        expect(await kq2).toBe('ok');
-        expect(AudioGia.cacLan).toHaveLength(1);
-    });
-
-    it('9b. mất mạng, giọng qua mạng mà thẻ không có file: vẫn thử giọng trình duyệt', async () => {
-        vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+    it('mất mạng: đọc bằng giọng của máy, có mạng lại thì vẫn thử file', async () => {
+        const mang = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
         const synth = fakeSpeech([{ lang: 'de-DE', name: 'Google Deutsch', localService: false }]);
+        let co = false;
+        const am = fakeAudio({ thieu: () => !co });
+        datThuMucGiong('/audio');
         const kq = nghe('das Brot');
+        await nhip();
         expect(synth.spoken).toHaveLength(1);
         synth.finish();
         expect(await kq).toBe('ok');
+        co = true;
+        mang.mockReturnValue(true);
+        const kq2 = nghe('das Brot');
+        am.xong();
+        expect(await kq2).toBe('ok');
+        expect(synth.spoken).toHaveLength(1);
     });
 
-    it('10. file dự phòng đang phát rồi bấm nghe lại: file dừng, lần trước interrupted', async () => {
-        fakeSpeech([{ lang: 'en-US', name: 'Sam' }]);
-        const dau = nghe('das Brot', { url: URL_FILE });
+    it('trình duyệt chặn phát: đọc bằng giọng của máy, lần sau vẫn thử file', async () => {
+        const synth = fakeSpeech();
+        const am = fakeAudio();
+        datThuMucGiong('/audio');
+        am.chanPhat();
+        const kq = nghe('das Brot');
         await nhip();
-        const truoc = cuoi();
-        const sau = nghe('das Brot', { url: URL_FILE });
-        expect(truoc.paused).toBe(true);
+        synth.finish();
+        expect(await kq).toBe('ok');
+        am.chanPhat(false);
+        const kq2 = nghe('das Brot');
+        am.xong();
+        expect(await kq2).toBe('ok');
+        expect(synth.spoken).toHaveLength(1);
+    });
+
+    it('mạng yếu, 5 giây chưa có tiếng: dừng file, đọc bằng giọng của máy; đã có tiếng thì không cắt', async () => {
+        vi.useFakeTimers();
+        const synth = fakeSpeech();
+        const am = fakeAudio();
+        datThuMucGiong('/audio');
+        const kq = nghe('das Brot');
+        await vi.advanceTimersByTimeAsync(CHO_FILE_MS);
+        expect(am.the?.paused).toBe(true);
+        expect(synth.spoken).toHaveLength(1);
+        synth.finish();
+        expect(await kq).toBe('ok');
+
+        const kq2 = nghe('Ein langer Satz.');
+        am.coTieng();
+        await vi.advanceTimersByTimeAsync(CHO_FILE_MS * 3);
+        expect(synth.spoken).toHaveLength(1);
+        am.xong();
+        expect(await kq2).toBe('ok');
+    });
+
+    it('bấm nghe lần nữa khi đang phát: lần trước interrupted, không rơi xuống giọng của máy; vẫn một thẻ audio', async () => {
+        const synth = fakeSpeech();
+        const am = fakeAudio();
+        datThuMucGiong('/audio');
+        const dau = nghe('das Brot');
+        const sau = nghe('das Brot');
         expect(await dau).toBe('interrupted');
-        await nhip();
-        cuoi().bao('ended');
+        am.xong();
         expect(await sau).toBe('ok');
-        expect(AudioGia.cacLan).toHaveLength(2);
+        expect(am.cacLan).toHaveLength(2);
+        expect(am.so.the).toBe(1);
+        expect(synth.spoken).toHaveLength(0);
+    });
+
+    it('file không có, máy không có giọng Đức: no-voice; trình duyệt cũ không có cả hai: unsupported', async () => {
+        fakeSpeech([{ lang: 'en-US', name: 'Sam' }]);
+        fakeAudio({ thieu: () => true });
+        datThuMucGiong('/audio');
+        expect(await nghe('die Zahl')).toBe('no-voice');
+        vi.unstubAllGlobals();
+        vi.stubGlobal('Audio', undefined);
+        expect(await nghe('die Zahl')).toBe('unsupported');
     });
 });
 
-describe('nút nghe với file audio', () => {
-    it('file lỗi, máy không có giọng Đức: nút báo nhẹ cách thêm giọng, trang vẫn dùng được', async () => {
+// Web chưa bật bộ giọng (chưa có thẻ meta giong-doc): như trước 26/12/2026, giọng của máy trước, file Piper của thẻ là dự phòng.
+describe('nghe: web chưa bật bộ giọng', () => {
+    const PIPER = '/audio/de_DE-kerstin-low/2a/2aa53b81696a0f3cca04aca687df1cfa4409c930.mp3';
+
+    it('đọc bằng giọng của máy dù thẻ có file, gọi ngay trong lượt bấm; nghe chậm 0,6', async () => {
+        const synth = fakeSpeech();
+        const am = fakeAudio();
+        for (const url of [PIPER, null]) {
+            const kq = nghe('das Brötchen', { url, cham: true });
+            expect(synth.spoken.at(-1)?.rate).toBe(0.6);
+            synth.finish();
+            expect(await kq).toBe('ok');
+        }
+        expect(synth.spoken.map((u) => u.text)).toEqual(['das Brötchen', 'das Brötchen']);
+        expect(am.cacLan).toHaveLength(0);
+    });
+
+    it('máy không có giọng Đức hay giọng lỗi: phát file; file cũng không có thì no-voice', async () => {
+        const synth = fakeSpeech([{ lang: 'en-US', name: 'Sam' }]);
+        let co = true;
+        const am = fakeAudio({ thieu: () => !co });
+        const kq = nghe('zählen', { url: PIPER, cham: true });
+        await nhip();
+        expect(am.cacLan).toEqual([{ url: PIPER, tocDo: TOC_DO_CHAM }]);
+        am.xong();
+        expect(await kq).toBe('ok');
+        expect(synth.spoken).toHaveLength(0);
+
+        co = false;
+        expect(await nghe('die Zahl', { url: PIPER })).toBe('no-voice');
+        expect(await nghe('die Zahl')).toBe('no-voice');
+    });
+
+    it('trình duyệt không có giọng đọc, hoặc mất mạng mà giọng của máy là giọng qua mạng: phát file ngay', async () => {
+        const am = fakeAudio();
+        const kq = nghe('zahlen', { url: PIPER });
+        expect(am.cacLan).toHaveLength(1);
+        am.xong();
+        expect(await kq).toBe('ok');
+
+        vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+        const synth = fakeSpeech([{ lang: 'de-DE', name: 'Google Deutsch', localService: false }]);
+        const kq2 = nghe('das Brot', { url: PIPER });
+        expect(am.cacLan).toHaveLength(2);
+        am.xong();
+        expect(await kq2).toBe('ok');
+        expect(synth.spoken).toHaveLength(0);
+    });
+
+    it('bấm nghe lần nữa khi đang đọc: lần trước interrupted, không rơi xuống file; không đọc được gì: unsupported', async () => {
+        const synth = fakeSpeech();
+        const am = fakeAudio();
+        const dau = nghe('das Brot', { url: PIPER });
+        const sau = nghe('das Brot', { url: PIPER });
+        expect(await dau).toBe('interrupted');
+        synth.finish();
+        expect(await sau).toBe('ok');
+        expect(am.cacLan).toHaveLength(0);
+        vi.unstubAllGlobals();
+        vi.stubGlobal('Audio', undefined);
+        expect(await nghe('das Brot', { url: PIPER })).toBe('unsupported');
+    });
+});
+
+describe('đổi tốc độ, vị trí, tải trước', () => {
+    it('đổi tốc độ file đang phát không phát lại; vị trí theo độ dài file, chưa biết độ dài thì 0, đã dừng thì null', async () => {
+        const am = fakeAudio();
+        datThuMucGiong('/audio');
+        expect(phanDaPhat()).toBeNull();
+        void nghe('Guten Tag!');
+        expect(phanDaPhat()).toBe(0);
+        Object.assign(am.the!, { duration: 2, currentTime: 0.5 });
+        expect(phanDaPhat()).toBe(0.25);
+        datTocDoFile(1.5);
+        expect(am.the?.playbackRate).toBe(1.5);
+        expect(am.cacLan).toHaveLength(1);
+        dungPhat();
+        expect(am.the?.paused).toBe(true);
+        expect(phanDaPhat()).toBeNull();
+    });
+
+    it('tải trước: 404 thì nhớ là không có; mạng lỗi thì thôi', async () => {
+        datThuMucGiong('/audio');
+        const url = diaChiGiong('der Quatschkram')!;
+        vi.stubGlobal('fetch', vi.fn(async () => ({ status: 404 })));
+        taiTruocGiong(url);
+        await nhip();
+        expect(diaChiGiong('der Quatschkram')).toBeNull();
+        vi.stubGlobal('fetch', vi.fn(async () => Promise.reject(new TypeError('mạng'))));
+        const kia = diaChiGiong('das Brot');
+        taiTruocGiong(kia);
+        taiTruocGiong(null);
+        await nhip();
+        expect(diaChiGiong('das Brot')).toBe(kia);
+    });
+});
+
+describe('nút nghe', () => {
+    it('có file: bấm thì phát file, đang phát thì nút báo bận, xong thì thôi', async () => {
+        const am = fakeAudio();
+        datThuMucGiong('/audio');
+        render(createElement(AudioButton, { text: 'das Brötchen' }));
+        const nut = screen.getByRole('button', { name: 'Nghe' });
+        fireEvent.click(nut);
+        expect(nut.getAttribute('aria-busy')).toBe('true');
+        await act(async () => am.xong());
+        expect(nut.getAttribute('aria-busy')).toBe('false');
+        expect(screen.queryByRole('status')).toBeNull();
+    });
+
+    it('không có file, máy không có giọng Đức: nút báo nhẹ cách thêm giọng, trang vẫn dùng được', async () => {
         fakeSpeech([]);
-        render(createElement(AudioButton, { text: 'das Brötchen', url: URL_FILE }));
+        fakeAudio({ thieu: () => true });
+        datThuMucGiong('/audio');
+        render(createElement(AudioButton, { text: 'das Brötchen' }));
         const nut = screen.getByRole('button', { name: 'Nghe' });
         await act(async () => {
             fireEvent.click(nut);
             await new Promise((r) => setTimeout(r, 1600));
-            cuoi().bao('error');
-            await nhip();
         });
         expect(screen.getByRole('status').textContent).toContain('chưa có giọng đọc tiếng Đức');
         expect(nut.getAttribute('aria-busy')).toBe('false');
-    });
-
-    it('có file và có giọng Đức: bấm nghe chậm thì đọc bằng giọng trình duyệt ở 0,6, không phát file', async () => {
-        const synth = fakeSpeech();
-        render(createElement(AudioButton, { text: 'das Brötchen', url: URL_FILE, slow: true }));
-        await act(async () => {
-            fireEvent.click(screen.getByRole('button', { name: 'Nghe chậm' }));
-        });
-        expect(synth.spoken.map((u) => [u.text, u.rate])).toEqual([['das Brötchen', 0.6]]);
-        await act(async () => synth.finish());
-        expect(AudioGia.cacLan).toHaveLength(0);
-        expect(screen.queryByRole('status')).toBeNull();
-    });
-
-    it('có file, máy không có giọng Đức: nút phát file, không báo gì', async () => {
-        fakeSpeech([{ lang: 'en-US', name: 'Sam' }]);
-        render(createElement(AudioButton, { text: 'das Brötchen', url: URL_FILE }));
-        await act(async () => {
-            fireEvent.click(screen.getByRole('button', { name: 'Nghe' }));
-            await nhip();
-        });
-        expect(cuoi().src).toBe(URL_FILE);
-        await act(async () => cuoi().bao('ended'));
-        expect(screen.queryByRole('status')).toBeNull();
     });
 });

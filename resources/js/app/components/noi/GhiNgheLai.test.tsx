@@ -3,7 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeSpeech } from '../../../test/fakeSpeech';
 import { renderWith } from '../../../test/render';
 import { batDauGhi, coMicro, LoiGhiAm } from '../../lib/ghiAm';
-import { GhiNgheLai, gomSong, SO_COT, tachCau } from './GhiNgheLai';
+import { tachCauMau } from '../../lib/noi';
+import { GhiNgheLai, gomSong, SO_COT } from './GhiNgheLai';
 
 // Giao diện L, đợt 18e: ghi âm rồi nghe lại, bài mẫu bằng giọng máy; từ chối micro; gỡ màn thì tắt micro và thu hồi blob.
 
@@ -131,9 +132,9 @@ describe('GhiNgheLai', () => {
     });
 });
 
-it('gomSong gom về đúng số cột; tachCau chia câu và dòng', () => {
+it('gomSong gom về đúng số cột; tachCauMau chia câu và dòng', () => {
     expect(gomSong([], 3)).toEqual([0, 0, 0]);
     expect(gomSong([0.1, 0.9, 0.2, 0.3], 2)).toEqual([0.9, 0.3]);
     expect(gomSong([0.5], 3)).toEqual([0.5, 0.5, 0.5]);
-    expect(tachCau('Hallo! Wie geht es?\nGut.')).toEqual(['Hallo!', 'Wie geht es?', 'Gut.']);
+    expect(tachCauMau('Hallo! Wie geht es?\nGut.')).toEqual(['Hallo!', 'Wie geht es?', 'Gut.']);
 });

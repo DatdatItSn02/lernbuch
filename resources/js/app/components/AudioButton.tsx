@@ -6,7 +6,7 @@ import { t } from '../i18n';
 
 type Props = {
     text: string;
-    /** File audio Piper của thẻ; không có (hoặc phát lỗi) thì đọc bằng giọng của trình duyệt. */
+    /** Địa chỉ file máy chủ cho sẵn (thẻ từ); không có thì nghe() tự tính từ chữ. */
     url?: string | null;
     slow?: boolean;
     label?: string;
@@ -15,7 +15,7 @@ type Props = {
     onResult?: (r: SpeakResult) => void;
 };
 
-/** Nút nghe: giọng đọc tiếng Đức của trình duyệt (cùng giọng với câu ví dụ), dự phòng là file audio của thẻ; báo rõ khi máy không có giọng tiếng Đức. Bấm lại khi đang đọc thì đọc lại từ đầu. */
+/** Nút nghe (lib/amThanh.ts: file của giọng Lernbuch, rồi giọng của máy); báo rõ khi cả hai đều không đọc được. Bấm lại khi đang đọc thì đọc lại từ đầu. */
 export function AudioButton({ text, url = null, slow = false, label, shortcut, iconOnly = false, onResult }: Props) {
     const [state, setState] = useState<'idle' | 'busy' | keyof typeof SPEAK_MESSAGES>('idle');
     const lanBam = useRef(0);

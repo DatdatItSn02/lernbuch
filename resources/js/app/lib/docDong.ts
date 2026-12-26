@@ -1,5 +1,6 @@
 // Giao diện L, đợt 18b (docs/viec-giao-dien-l-dot-18.md mục 4, 12.5): biết đang đọc tới câu nào, chữ nào của lời thoại.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
+import { phanDaPhat } from './amThanh';
 import { mayGiongMay, MOC_AO, type CauDoc } from './mayGiongMay';
 import { cauDangPhat } from './nghe';
 import type { TocDo } from './tocDo';
@@ -15,8 +16,9 @@ export const MS_MOI_KY_TU = 65;
 const NHIP_MS = 100;
 
 /**
- * Vị trí đang đọc. Giọng máy: gọi onDoc(i, null) lúc bắt đầu câu, onDoc(i, k) khi trình duyệt báo tới ký tự k (Chrome máy tính,
- * Safari); không báo thì ước tính theo độ dài. File, YouTube: chia đều khoảng thời gian của câu.
+ * Vị trí đang đọc. Đọc theo câu: gọi onDoc(i, null) lúc bắt đầu câu; câu phát từ file giọng Lernbuch thì chia đều độ dài thật của file;
+ * giọng của máy thì gọi onDoc(i, k) khi trình duyệt báo tới ký tự k (Chrome máy tính, Safari), không báo thì ước tính theo độ dài.
+ * File cả bài, YouTube: chia đều khoảng thời gian của câu.
  */
 export function useDoc({ cau, may, dangPhat, tocDo }: { cau: readonly CauCoMoc[]; may: RefObject<MayPhat | null>; dangPhat: boolean; tocDo: TocDo }) {
     const [nay, setNay] = useState<ViTriDoc>({ i: 0, kyTu: 0 });
@@ -33,7 +35,9 @@ export function useDoc({ cau, may, dangPhat, tocDo }: { cau: readonly CauCoMoc[]
         const h = setInterval(() => {
             const m = moc.current;
             if (m) {
-                if (!m.coChu) setNay({ i: m.i, kyTu: Math.min(cau[m.i]?.text.length ?? 0, Math.floor(((Date.now() - m.luc) * tocDo) / MS_MOI_KY_TU)) });
+                const phan = phanDaPhat();
+                if (phan !== null) setNay({ i: m.i, kyTu: Math.floor(phan * (cau[m.i]?.text.length ?? 0)) });
+                else if (!m.coChu) setNay({ i: m.i, kyTu: Math.min(cau[m.i]?.text.length ?? 0, Math.floor(((Date.now() - m.luc) * tocDo) / MS_MOI_KY_TU)) });
                 return;
             }
             const ms = may.current?.viTriMs();
@@ -57,7 +61,7 @@ export function useMocVaoMay(may: RefObject<MayPhat | null>, trangThai: TrangTha
     }, [may, trangThai, tocDo]);
 }
 
-/** Máy đọc lời thoại bằng giọng có sẵn của máy, điều khiển theo câu: hội thoại khoá học, nghe hiểu của bài giọng máy. */
+/** Máy đọc lời thoại theo câu (mayGiongMay.ts): hội thoại khoá học, nghe hiểu của bài không có file cả bài. */
 export function useGiongMay(lines: readonly CauDoc[], tocDo: TocDo = 1) {
     const may = useRef<MayPhat | null>(null);
     const [trangThai, setTrangThai] = useState<TrangThaiPhat>('san-sang');

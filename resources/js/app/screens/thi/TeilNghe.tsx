@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type RefObject } from 'react';
 import { SPEAK_MESSAGES } from '../../lib/speech';
 import { tenDoan } from '../../lib/thi/cauLenh';
 import { cauCuaDoan, type PhanNghe } from '../../lib/thi/deThi';
-import { nguonGiongMay, phatTeil, type NguonDoc } from '../../lib/thi/mayNgheThi';
+import { nguonGiong, phatTeil, type NguonDoc } from '../../lib/thi/mayNgheThi';
 import type { NgheTT } from '../../lib/thi/trangThai';
 import { t } from '../../i18n';
 import { CauThi } from './CauThi';
@@ -28,7 +28,7 @@ export function TeilNghe({
     onChon,
     onTienDo,
     tieuDe,
-    taoNguon = nguonGiongMay,
+    taoNguon = nguonGiong,
 }: {
     p: PhanNghe;
     tl: Record<string, string>;

@@ -181,7 +181,7 @@ function KhungNgang({ anh, bam }: { anh: AnhNgay; bam: Bam }) {
     );
 }
 
-/** Nút nghe một từ: file Piper của thẻ nếu có, không thì giọng của trình duyệt. */
+/** Nút nghe một từ (giọng Lernbuch, không có file thì giọng của máy). */
 export function NutNghe({ tu }: { tu: TuAnh }) {
     return (
         <button

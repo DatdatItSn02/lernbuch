@@ -11,7 +11,9 @@ import { Phieu } from '../../components/Phieu';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { LoiApi } from '../../lib/api';
 import { apiDe, type DeChiTiet, type LuotDaLam } from '../../lib/deLuyen';
-import { canSpeak, germanVoices, speak } from '../../lib/speech';
+import { nghe } from '../../lib/amThanh';
+import { coBoGiong } from '../../lib/giongDoc';
+import { canSpeak, germanVoices } from '../../lib/speech';
 import { CAU_THU_LOA, TEN_PHAN_THI } from '../../lib/thi/cauLenh';
 import { kyNangTuDo, loaiTuDo, phutVe, tachTenDe, type DeThi } from '../../lib/thi/deThi';
 import { taiDeThi } from '../../lib/thi/taiDe';
@@ -54,8 +56,9 @@ function TaiDe({ id }: { id: number }) {
     return <Bia key={`${de.doing?.id ?? 0}/${de.attempts.length}`} de={de} taiLai={taiLai} />;
 }
 
-/** Máy có giọng đọc tiếng Đức không (Chrome nạp danh sách giọng sau một nhịp: chờ tối đa 1,5 giây). */
+/** Đọc được tiếng Đức không: web có bộ giọng sẵn, hay máy có giọng tiếng Đức (Chrome nạp danh sách sau một nhịp: chờ tối đa 1,5 giây). */
 function coGiongDuc(): Promise<boolean> {
+    if (coBoGiong()) return Promise.resolve(true);
     if (!canSpeak()) return Promise.resolve(false);
     if (window.speechSynthesis.getVoices().length > 0) return Promise.resolve(germanVoices().length > 0);
     return new Promise((tra) => {
@@ -183,7 +186,7 @@ function Bia({ de, taiLai }: { de: DeChiTiet; taiLai: () => void }) {
 
     const thuLoa = async () => {
         setLoa('dang');
-        const kq = await speak(CAU_THU_LOA);
+        const kq = await nghe(CAU_THU_LOA);
         setLoa(kq === 'ok' || kq === 'interrupted' ? 'tot' : kq === 'error' ? 'loi' : 'khong');
         if (kq === 'no-voice' || kq === 'unsupported') setPhieu('giong');
     };

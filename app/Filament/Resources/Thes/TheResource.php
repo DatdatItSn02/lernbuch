@@ -30,8 +30,8 @@ use UnitEnum;
 
 /**
  * Thẻ học của hệ thống (thẻ riêng của người học không hiện ở đây): sửa mặt trước, dạng, cấp, nghĩa 3 thứ tiếng, câu ví dụ,
- * câu Điền câu, nguồn. Trạng thái cần quyền xuất bản. Đổi mặt trước thì audio cũ không khớp nữa: app đọc bằng giọng trình duyệt
- * tới khi chạy lại workflow audio (chỉ tạo phần thiếu).
+ * câu Điền câu, nguồn. Trạng thái cần quyền xuất bản. Đổi mặt trước thì audio cũ không khớp nữa: app đọc bằng giọng có sẵn
+ * của máy người học tới khi chạy lại workflow giong-doc (chỉ tạo phần thiếu).
  */
 class TheResource extends Resource
 {

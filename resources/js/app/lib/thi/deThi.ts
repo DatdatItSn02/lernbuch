@@ -1,5 +1,6 @@
 // Chế độ thi (đề thi thử đợt 26): dựng tờ đề từ dữ liệu của các API sẵn có (đề, bài đọc, bài nghe, đề viết, đề nói). Hàm thuần.
 import type { DeChiTiet, KyNang, PhanDe } from '../deLuyen';
+import { giongTungCau, type Giong } from '../giongDoc';
 import type { BaiDocChiTiet, CauHoiDoc } from '../doc';
 import type { BaiNgheChiTiet, CauNghe } from '../nghe';
 import type { CheDoNoi, DeNoiChiTiet } from '../noi';
@@ -14,9 +15,10 @@ export type KhoiDoc = { dau: string | null; chu: string[]; muc: boolean };
 
 /**
  * Một đoạn nghe: so lấy từ dòng người nói Ansage ("Nummer 3."), loi là các câu của đoạn theo thứ tự; nguoi là số thứ tự của
- * người nói trong cả Teil (mỗi người một giọng của máy), dòng Ansage là người 0.
+ * người nói trong cả Teil, dòng Ansage là người 0; giong là giọng Lernbuch của người đó (giongDoc.ts).
  */
-export type DoanNghe = { so: number | null; ansage: string | null; loi: { chu: string; nguoi: number }[] };
+export type CauThoai = { chu: string; nguoi: number; giong?: Giong };
+export type DoanNghe = { so: number | null; ansage: CauThoai | null; loi: CauThoai[] };
 
 type Chung = { id: number; contentId: number; diem: number; teil: string | null; ten: string; tieuDe: string };
 
@@ -126,13 +128,14 @@ export function tachKhoi(doan: string[]): KhoiDoc[] {
 export function tachDoan(cau: Pick<CauNghe, 'text' | 'speaker'>[]): DoanNghe[] {
     const ra: DoanNghe[] = [];
     const thuTu = new Map<string, number>([['Ansage', 0]]);
-    for (const c of cau) {
+    const giong = giongTungCau(cau);
+    for (const [k, c] of cau.entries()) {
         const ten = c.speaker ?? '';
         if (!thuTu.has(ten)) thuTu.set(ten, thuTu.size);
-        const dong = { chu: c.text, nguoi: thuTu.get(ten) ?? 0 };
+        const dong: CauThoai = { chu: c.text, nguoi: thuTu.get(ten) ?? 0, giong: giong[k] };
         if (ten === 'Ansage') {
             const so = /(\d{1,3})/.exec(c.text);
-            ra.push({ so: so ? Number(so[1]) : null, ansage: c.text, loi: [] });
+            ra.push({ so: so ? Number(so[1]) : null, ansage: dong, loi: [] });
         } else if (ra.length === 0) ra.push({ so: null, ansage: null, loi: [dong] });
         else ra[ra.length - 1].loi.push(dong);
     }

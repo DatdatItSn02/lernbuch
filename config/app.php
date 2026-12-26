@@ -115,10 +115,12 @@ return [
     // Xem App\Http\Middleware\KhachXemThu::hanChe.
     'khach_day_du' => (bool) env('KHACH_DAY_DU', true),
 
-    // Audio đọc từ tiếng Đức tạo sẵn bằng Piper (workflow audio, tools/audio): giọng đang dùng và địa chỉ thư mục audio.
-    // Trên alwaysdata thư mục audio dùng chung nối vào public/audio khi deploy; chuyển sang kho file khác (R2) chỉ cần
-    // chép file và đổi AUDIO_URL.
+    // File đọc tiếng Đức tạo sẵn (App\Support\AmThanh). bo_giong: bộ giọng Lernbuch (Supertonic 3, workflow giong-doc) đọc mọi chữ
+    // trong app; để trống thì tự bật khi thư mục audio có file bo-giong.json. giong: giọng Piper cũ, chỉ đọc từ, dùng khi chưa có bộ
+    // giọng Lernbuch. Thư mục audio dùng chung nối vào public/audio khi deploy; chuyển sang kho file khác (R2) thì chép file, đổi
+    // AUDIO_URL và đặt AUDIO_BO_GIONG=true.
     'audio' => [
+        'bo_giong' => env('AUDIO_BO_GIONG'),
         'giong' => env('AUDIO_GIONG', 'de_DE-thorsten-medium'),
         'url' => env('AUDIO_URL', '/audio'),
     ],

@@ -5,6 +5,7 @@ namespace App\Support\NhapNoiDung;
 use App\Models\ContentImport;
 use App\Models\ContentImportItem;
 use App\Models\Topic;
+use App\Support\AmThanh;
 use App\Support\NoiDung;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -310,7 +311,7 @@ final class GhiNhap
 
         $g->demLai($chuDe, $bo);
         $meta = $luot->meta ?? [];
-        $meta['thieu_audio'] = array_map(fn ($chu) => ['text' => $chu, 'ly_do' => 'chưa chạy workflow audio'], LuotNhap::audio($luot)['thieu']);
+        $meta['thieu_audio'] = array_map(fn ($chu) => ['text' => $chu, 'ly_do' => 'chưa chạy workflow '.AmThanh::workflow()], LuotNhap::audio($luot)['thieu']);
         $luot->update(['status' => 'published', 'published_by' => $nguoi, 'published_at' => $g->bay, 'meta' => $meta, 'finished_at' => $g->bay]);
     }
 

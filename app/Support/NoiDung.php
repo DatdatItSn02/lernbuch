@@ -283,7 +283,7 @@ final class NoiDung
                 // Giao diện L, đợt 14: ảnh chụp thật (mã p-…, docs/ke-hoach-anh-tu-vung.md): ảnh thẻ 4:3 và ảnh nhỏ vuông; chỉ có khi thẻ có ảnh
                 ...(($anh = KhoAnhTu::url((string) $t->image)) !== null ? ['image_url' => $anh, 'image_thumb' => KhoAnhTu::url((string) $t->image, true)] : []),
                 'meanings' => (object) ($nghia[$id] ?? []),
-                // Audio Piper tạo sẵn; null thì app đọc bằng giọng của trình duyệt
+                // File đọc tạo sẵn (AmThanh); null thì app tự tính địa chỉ hoặc đọc bằng giọng của máy
                 'audio' => $audio[$id] ?? null,
                 'starred' => isset($sao[$id]),
                 // G3 tuần 6: chỉ có khi áp dụng, để danh sách cũ không đổi

@@ -1,5 +1,5 @@
 import { t } from '../i18n';
-// Đọc tiếng Đức bằng giọng của trình duyệt (bản G0; G1 dùng audio Piper tạo sẵn, giọng trình duyệt làm dự phòng).
+// Đọc tiếng Đức bằng giọng có sẵn của máy. Chữ nào có file của giọng Lernbuch thì phát file (amThanh.ts gọi file này khi không có).
 
 // interrupted: câu đang đọc bị huỷ vì người dùng bấm đọc lại hoặc bấm nút nghe khác; không phải lỗi.
 export type SpeakResult = 'ok' | 'interrupted' | 'no-voice' | 'unsupported' | 'error';

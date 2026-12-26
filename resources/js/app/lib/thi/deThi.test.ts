@@ -66,13 +66,15 @@ describe('tachDoan, cauCuaDoan', () => {
     it('mỗi dòng Ansage mở một đoạn, số lấy từ dòng đó; mỗi người nói một số thứ tự, Ansage là 0', () => {
         const d = tachDoan([loi('Ansage', 'Nummer 1.'), loi('Frau', 'Guten Tag.'), loi('Mann', 'Hallo.'), loi('Ansage', 'Nummer 2.'), loi('Mann', 'Tschüs.')]);
         expect(d).toEqual([
-            { so: 1, ansage: 'Nummer 1.', loi: [{ chu: 'Guten Tag.', nguoi: 1 }, { chu: 'Hallo.', nguoi: 2 }] },
-            { so: 2, ansage: 'Nummer 2.', loi: [{ chu: 'Tschüs.', nguoi: 2 }] },
+            { so: 1, ansage: { chu: 'Nummer 1.', nguoi: 0, giong: 'st3-f1' }, loi: [{ chu: 'Guten Tag.', nguoi: 1, giong: 'st3-f4' }, { chu: 'Hallo.', nguoi: 2, giong: 'st3-m4' }] },
+            { so: 2, ansage: { chu: 'Nummer 2.', nguoi: 0, giong: 'st3-f1' }, loi: [{ chu: 'Tschüs.', nguoi: 2, giong: 'st3-m4' }] },
         ]);
     });
 
     it('không có dòng Ansage nào: cả bài là một đoạn; đoạn Ansage không có lời thì bỏ', () => {
-        expect(tachDoan([loi('Sprecher', 'Achtung!'), loi(undefined, 'Der Zug fährt ab.')])).toEqual([{ so: null, ansage: null, loi: [{ chu: 'Achtung!', nguoi: 1 }, { chu: 'Der Zug fährt ab.', nguoi: 2 }] }]);
+        expect(tachDoan([loi('Sprecher', 'Achtung!'), loi(undefined, 'Der Zug fährt ab.')])).toEqual([
+            { so: null, ansage: null, loi: [{ chu: 'Achtung!', nguoi: 1, giong: 'st3-m4' }, { chu: 'Der Zug fährt ab.', nguoi: 2, giong: 'st3-f4' }] },
+        ]);
         expect(tachDoan([loi('Ansage', 'Nummer 1.'), loi('Ansage', 'Nummer 2.'), loi('Frau', 'Ja.')])).toHaveLength(1);
         expect(tachDoan([])).toEqual([]);
     });

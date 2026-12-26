@@ -1,4 +1,6 @@
-import { canSpeak, germanVoices, speakWith } from "./speech";
+import { datTocDoFile, dungPhat, phatGiong, taiTruocGiong } from "./amThanh";
+import { diaChiGiong, giongTungCau } from "./giongDoc";
+import { canSpeak, germanVoices, speakWith, type SpeakResult } from "./speech";
 import type { TocDo } from "./tocDo";
 import type { MayPhat, TrangThaiPhat } from "./youtube";
 
@@ -21,14 +23,15 @@ const TOC_DO: Record<TocDo, number> = {
 };
 
 /**
- * Máy phát bài nghe giọng máy (Đức–Anh đợt 7b): đọc lần lượt từng câu bằng giọng tiếng Đức có sẵn của máy người học.
- * Câu i có mốc ảo [i * MOC_AO, i * MOC_AO + MOC_AO - 1] (API trả sẵn), nên các màn Nghe dùng như bài file có mốc.
- * Người nói thứ k (theo lần đầu xuất hiện trong bài) dùng giọng thứ k của máy, quay vòng khi hết giọng.
+ * Máy phát lời thoại theo câu (Đức–Anh đợt 7b): mỗi câu một file giọng Lernbuch, mỗi người nói một giọng (giongDoc.ts); câu không có
+ * file thì đọc bằng giọng tiếng Đức có sẵn của máy người học. Câu i có mốc ảo [i * MOC_AO, i * MOC_AO + MOC_AO - 1] (API trả sẵn),
+ * nên các màn Nghe dùng như bài file có mốc. Với giọng của máy, người nói thứ k (theo lần đầu xuất hiện trong bài) dùng giọng thứ k,
+ * quay vòng khi hết giọng.
  */
 export function mayGiongMay(
     cau: CauDoc[],
     bao: (s: TrangThaiPhat) => void,
-    /** Đợt 18b: bắt đầu câu i (null), tới ký tự k của câu i khi trình duyệt báo từng chữ. */
+    /** Đợt 18b: bắt đầu câu i (null), tới ký tự k của câu i khi trình duyệt báo từng chữ (chỉ giọng của máy). */
     onDoc?: (i: number, kyTu: number | null) => void,
 ): MayPhat {
     const cuoi = cau.length - 1;
@@ -38,12 +41,15 @@ export function mayGiongMay(
         const ten = c.speaker ?? "";
         if (!thuTuNguoi.has(ten)) thuTuNguoi.set(ten, thuTuNguoi.size);
     }
+    const giongCua = giongTungCau(cau);
+    const tep = (i: number) => (i <= cuoi ? diaChiGiong(cau[i].text, giongCua[i]) : null);
 
     let luot = 0;
     let dang: number | null = null;
     let denNay = cuoi;
     let dungTai = 0;
-    let tocDo = TOC_DO[1];
+    let tocDo: TocDo = 1;
+    let bangFile = false;
     let daHuy = false;
 
     const chiSo = (ms: number) => {
@@ -58,33 +64,51 @@ export function mayGiongMay(
         return ds[(thuTuNguoi.get(cau[i].speaker ?? "") ?? 0) % ds.length];
     };
 
+    /** Đọc câu i: file trước, không có file thì giọng của máy; null là máy không có giọng tiếng Đức. */
+    const docCau = async (i: number, conNay: () => boolean): Promise<SpeakResult | null> => {
+        const url = tep(i);
+        if (url) {
+            bangFile = true;
+            taiTruocGiong(tep(i + 1));
+            // Tốc độ của file đúng bằng mốc người học chọn: file đã đọc thong thả sẵn
+            const kq = await phatGiong(url, tocDo);
+            if (kq || !conNay()) return kq ?? "interrupted";
+        }
+        bangFile = false;
+        const v = canSpeak() ? giong(i) : undefined;
+        if (!v) return null;
+        return speakWith(cau[i].text, {
+            voice: v,
+            rate: TOC_DO[tocDo],
+            onChu: (k) => {
+                if (conNay()) onDoc?.(i, k);
+            },
+        });
+    };
+
     const chay = async (tu: number, den: number) => {
         const ma = ++luot;
+        const conNay = () => ma === luot && !daHuy;
         denNay = den;
-        if (!canSpeak() || cuoi < 0) {
+        if (cuoi < 0) {
             bao("loi");
             return;
         }
         bao("dang-phat");
         for (let i = tu; i <= den; i++) {
-            if (ma !== luot || daHuy) return;
+            if (!conNay()) return;
             dang = i;
-            const v = giong(i);
-            if (!v) {
+            onDoc?.(i, null);
+            const kq = await docCau(i, conNay);
+            // Bị huỷ vì người học bấm câu khác, dừng, hay rời màn: lượt mới tự lo trạng thái
+            if (!conNay()) return;
+            // Bị ngắt từ ngoài (bấm nghe một từ ở chỗ khác, khoá màn hình): dừng ở câu này, nghe tiếp thì đọc lại từ đầu câu
+            if (kq === "interrupted") {
+                dungTai = i;
                 dang = null;
-                bao("loi");
+                bao("dung");
                 return;
             }
-            onDoc?.(i, null);
-            const kq = await speakWith(cau[i].text, {
-                voice: v,
-                rate: tocDo,
-                onChu: (k) => {
-                    if (ma === luot && !daHuy) onDoc?.(i, k);
-                },
-            });
-            // Bị huỷ vì người học bấm câu khác, dừng, hay rời màn: lượt mới tự lo trạng thái
-            if (ma !== luot || daHuy || kq === "interrupted") return;
             if (kq !== "ok") {
                 dang = null;
                 bao("loi");
@@ -98,6 +122,7 @@ export function mayGiongMay(
 
     const huyDoc = () => {
         luot++;
+        dungPhat();
         if (canSpeak()) window.speechSynthesis.cancel();
     };
 
@@ -113,10 +138,12 @@ export function mayGiongMay(
             bao("dung");
         },
         datTocDo(t) {
-            if (TOC_DO[t] === tocDo) return;
-            tocDo = TOC_DO[t];
-            // Giọng máy không đổi tốc độ giữa câu: đọc lại câu đang đọc ở mốc mới, để bấm mốc nào nghe ngay mốc đó
-            if (dang !== null) void chay(dang, denNay);
+            if (t === tocDo) return;
+            tocDo = t;
+            if (dang === null) return;
+            // File đổi tốc độ ngay giữa câu; giọng của máy thì không, nên đọc lại câu đang đọc ở mốc mới
+            if (bangFile) datTocDoFile(t);
+            else void chay(dang, denNay);
         },
         viTriMs() {
             return dang === null ? null : batDau(dang) + 1;

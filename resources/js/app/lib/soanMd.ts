@@ -6,6 +6,12 @@ import { manhMd, tachMd, type KhoiMd, type ManhMd } from './md';
 
 /** Câu ví dụ: các mảnh chữ tiếng Đức, lời giải thích hay nghĩa đi sau (Markdown). */
 export type ViDu = { de: ManhMd[]; nghia: string | null };
+/** Chữ để đọc thành tiếng của một câu ví dụ. */
+export const chuCuaViDu = (c: ViDu) =>
+    c.de
+        .map((m) => m.chu)
+        .join('')
+        .trim();
 export type ThuatNgu = { mao: Giong | null; tu: string; duoi: string | null; nghia: string | null };
 
 export type KhoiVe =

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { dungPhat, nghe as ngheChu } from '../../lib/amThanh';
 import { useGiongMay } from '../../lib/docDong';
 import { batDauGhi, LoiGhiAm, type LoiMicro, type PhienGhi } from '../../lib/ghiAm';
+import { tachCauMau } from '../../lib/noi';
 import type { Khoa } from '../../i18n';
 
 export const SO_COT = 44;
@@ -23,13 +24,6 @@ export function gomSong(muc: number[], cot = SO_COT): number[] {
     });
 }
 
-/** Chia bài mẫu thành câu: giọng của máy đọc từng câu (đoạn dài bị một số trình duyệt cắt giữa chừng). */
-export const tachCau = (chu: string) =>
-    chu
-        .split(/(?<=[.!?…])\s+|\n+/)
-        .map((x) => x.trim())
-        .filter(Boolean);
-
 export function useGhiNghe({ toiDaGiay, mau = null, onGhiXong }: { toiDaGiay: number; mau?: BaiMau; onGhiXong?: () => void }) {
     const [tt, setTt] = useState<TrangThaiGhi>({ o: 'san' });
     const [muc, setMuc] = useState<number[]>([]);
@@ -42,7 +36,7 @@ export function useGhiNghe({ toiDaGiay, mau = null, onGhiXong }: { toiDaGiay: nu
     const url = useRef<string | null>(null);
     const audio = useRef<HTMLAudioElement>(null);
     const mauChu = mau?.chu ?? '';
-    const cauMau = useMemo(() => tachCau(mauChu).map((text) => ({ text })), [mauChu]);
+    const cauMau = useMemo(() => tachCauMau(mauChu).map((text) => ({ text })), [mauChu]);
     const may = useGiongMay(cauMau);
 
     const boUrl = () => {

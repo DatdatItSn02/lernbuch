@@ -1,19 +1,24 @@
 // Chế độ thi (đề thi thử đợt 26): máy nghe của phần Hören. Bài nghe tự phát từng đoạn đúng số lần của kỳ thi, không dừng, không
-// tua, không nghe lại, tốc độ cố định. Đọc bằng giọng tiếng Đức có sẵn của máy (người dùng 18/12: chưa tạo file giọng đọc).
+// tua, không nghe lại, tốc độ cố định. Đọc bằng giọng Lernbuch, mỗi người nói một giọng (giongDoc.ts); câu chưa có file thì đọc bằng
+// giọng tiếng Đức có sẵn của máy.
+import { dungPhat, phatGiong, taiTruocGiong } from '../amThanh';
+import { diaChiGiong } from '../giongDoc';
 import { canSpeak, germanVoices, speakWith, type SpeakResult } from '../speech';
-import type { DoanNghe } from './deThi';
+import type { CauThoai, DoanNghe } from './deThi';
 import type { NgheTT } from './trangThai';
 
 /** Nghỉ giữa hai lần phát của một đoạn, và trước khi sang đoạn sau (ms). */
 export const NGHI_GIUA_LAN = 1500;
 export const NGHI_GIUA_DOAN = 4000;
-/** Tốc độ đọc của giọng máy trong đề: như mốc 1× của các màn nghe, không theo mốc người học đã lưu. */
+/** Tốc độ của giọng máy trong đề: như mốc 1× của các màn nghe, không theo mốc người học đã lưu. */
 const TOC_DO_THI = 0.95;
 
-/** Nơi đọc: giọng của máy ở app thật, bản giả trong test. */
+/** Nơi đọc: file giọng Lernbuch rồi giọng của máy ở app thật, bản giả trong test. */
 export type NguonDoc = {
-    /** Đọc một câu bằng giọng của người nói thứ k. */
-    doc(chu: string, nguoi: number): Promise<SpeakResult>;
+    /** Đọc một câu bằng giọng của người nói câu đó. */
+    doc(cau: CauThoai): Promise<SpeakResult>;
+    /** Tải trước các câu sắp đọc, để giữa hai câu không phải chờ mạng. */
+    taiTruoc?(cau: readonly CauThoai[]): void;
     /** Chờ ms mili giây; trả false nếu bị huỷ giữa chừng. */
     nghi(ms: number): Promise<boolean>;
     huy(): void;
@@ -38,18 +43,29 @@ function choGiong(): Promise<void> {
     });
 }
 
-/** Giọng của máy: người nói thứ k dùng giọng thứ k, quay vòng khi hết giọng (như máy phát bài nghe giọng máy). */
-export function nguonGiongMay(): NguonDoc {
+const tep = (c: CauThoai) => diaChiGiong(c.chu, c.giong);
+
+/**
+ * File giọng Lernbuch; câu không có file thì giọng của máy: người nói thứ k dùng giọng thứ k, quay vòng khi hết giọng (như máy phát lời
+ * thoại theo câu, mayGiongMay.ts).
+ */
+export function nguonGiong(): NguonDoc {
     const hen = new Set<{ id: number; xong: (v: boolean) => void }>();
     let daHuy = false;
     return {
-        async doc(chu, nguoi) {
+        async doc(c) {
+            const url = tep(c);
+            const f = url ? await phatGiong(url) : null;
+            if (f || daHuy) return f ?? 'interrupted';
             if (!canSpeak()) return 'unsupported';
             await choGiong();
             if (daHuy) return 'interrupted';
             const ds = germanVoices();
             if (ds.length === 0) return 'no-voice';
-            return speakWith(chu, { voice: ds[nguoi % ds.length], rate: TOC_DO_THI });
+            return speakWith(c.chu, { voice: ds[c.nguoi % ds.length], rate: TOC_DO_THI });
+        },
+        taiTruoc(cau) {
+            for (const c of cau) taiTruocGiong(tep(c));
         },
         nghi(ms) {
             return new Promise((xong) => {
@@ -68,6 +84,7 @@ export function nguonGiongMay(): NguonDoc {
                 o.xong(false);
             }
             hen.clear();
+            dungPhat();
             if (canSpeak()) window.speechSynthesis.cancel();
         },
     };
@@ -82,12 +99,16 @@ export function phatTeil(doan: DoanNghe[], lan: number, tu: Pick<NgheTT, 'i' | '
     let dung = false;
     const chay = async () => {
         for (let i = Math.max(0, tu.i); i < doan.length; i++) {
-            for (let l = i === tu.i ? Math.min(Math.max(1, tu.l), lan) : 1; l <= lan; l++) {
+            const lDau = i === tu.i ? Math.min(Math.max(1, tu.l), lan) : 1;
+            for (let l = lDau; l <= lan; l++) {
                 if (dung) return;
                 bao({ tt: 'dang', i, l, nghi: false });
-                const cau = [...(l === 1 && doan[i].ansage ? [{ chu: doan[i].ansage as string, nguoi: 0 }] : []), ...doan[i].loi];
+                const mo = l === 1 ? doan[i].ansage : null;
+                const cau = mo ? [mo, ...doan[i].loi] : doan[i].loi;
+                const sau = doan[i + 1];
+                if (l === lDau) nguon.taiTruoc?.([...cau.slice(1), ...(sau ? [sau.ansage ?? sau.loi[0]] : [])]);
                 for (const c of cau) {
-                    const kq = await nguon.doc(c.chu, c.nguoi);
+                    const kq = await nguon.doc(c);
                     if (dung) return;
                     if (kq !== 'ok') return bao({ tt: 'cho', i, l, nghi: false, loi: kq === 'interrupted' ? 'ngat' : kq });
                 }

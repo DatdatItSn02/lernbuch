@@ -3,7 +3,7 @@ import { useRef, useState, type ReactNode } from 'react';
 import { ChuMd, Manh } from './ChuMau';
 import { nghe } from '../../lib/amThanh';
 import { SPEAK_MESSAGES } from '../../lib/speech';
-import { butTrongCau, type ViDu } from '../../lib/soanMd';
+import { butTrongCau, chuCuaViDu, type ViDu } from '../../lib/soanMd';
 import { t } from '../../i18n';
 
 /** Khung các dòng ví dụ (đợt 27): một khối nền chìm, mỗi câu một dòng, ngăn bằng kẻ mảnh. */
@@ -59,10 +59,7 @@ export function CacViDu({ cau }: { cau: ViDu[] }) {
             {cau.map((c, i) => (
                 <DongViDu
                     key={i}
-                    chu={c.de
-                        .map((m) => m.chu)
-                        .join('')
-                        .trim()}
+                    chu={chuCuaViDu(c)}
                     phu={c.nghia ? <ChuMd chu={c.nghia} but="cau" /> : undefined}
                 >
                     {/* Câu đứng riêng trong ô ví dụ thì không cần in nghiêng nữa */}

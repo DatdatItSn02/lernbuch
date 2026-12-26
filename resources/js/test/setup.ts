@@ -1,5 +1,7 @@
 import { cleanup, configure } from '@testing-library/react';
 import { afterEach, beforeEach, vi } from 'vitest';
+import { boTheChoTest } from '../app/lib/amThanh';
+import { datThuMucGiong } from '../app/lib/giongDoc';
 import { datLaiMangChoTest } from '../app/lib/mang';
 import { quenDaTai } from '../app/lib/useApi';
 
@@ -11,15 +13,24 @@ const coTrinhDuyet = typeof window !== 'undefined';
 
 // jsdom chưa có cuộn trang: thay bằng hàm rỗng để khỏi báo "Not implemented"
 if (coTrinhDuyet) Object.defineProperty(window, 'scrollTo', { value: () => {}, writable: true });
+// jsdom chưa phát được âm thanh: coi như máy chủ không có file nào. Test cần file thì gọi fakeAudio()
+if (coTrinhDuyet) {
+    window.HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException('không có file', 'NotSupportedError'));
+    window.HTMLMediaElement.prototype.pause = () => {};
+    window.HTMLMediaElement.prototype.load = () => {};
+}
 
 beforeEach(() => {
     // Bản nhớ dữ liệu đã tải của useApi nằm ở cấp module: xoá để test này không thấy dữ liệu của test trước
     quenDaTai();
     datLaiMangChoTest();
     if (coTrinhDuyet) window.localStorage.clear();
+    // Trang của test chưa có bộ giọng: mọi chữ đọc bằng giọng của máy, trừ khi test đặt thư mục
+    datThuMucGiong(null);
 });
 
 afterEach(() => {
+    boTheChoTest();
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
     vi.useRealTimers();

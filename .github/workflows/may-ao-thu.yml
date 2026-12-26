@@ -3,17 +3,18 @@ name: may-ao-thu
 # Thử script dựng máy ảo (deploy/may-ao/dung-may.sh) trên chính máy của GitHub, cùng hệ điều hành Ubuntu 24.04 với máy ảo
 # thật: dọn sạch PHP, MySQL, Apache có sẵn, dựng máy, đóng gói như job deploy, chạy remote-deploy.sh bằng người dùng lernbuch,
 # rồi gọi web qua Apache và chờ cron ghi nhịp. Không đụng máy chủ nào. Chứng chỉ HTTPS không thử ở đây (máy này không có tên).
-# Chạy khi sửa các file liên quan trên nhánh work/may-ao, hoặc bấm Run workflow. Báo cáo: nhánh ci-results, latest-may-ao-thu-thu.txt.
+# Chạy khi sửa các file liên quan trên nhánh work/may-ao, work/giong-doc, hoặc bấm Run workflow. Báo cáo: nhánh ci-results, latest-may-ao-thu-thu.txt.
 on:
   workflow_dispatch:
   push:
-    branches: ['work/may-ao']
+    branches: ['work/may-ao', 'work/giong-doc']
     paths:
       - 'deploy/may-ao/**'
       - 'deploy/remote-*.sh'
       - '.github/workflows/may-ao-thu.yml'
       - '.github/scripts/env-production.py'
       - '.env.production.example'
+      - 'public/.htaccess'
 
 permissions:
   contents: write   # chỉ để ghi kết quả vào nhánh ci-results
@@ -107,6 +108,19 @@ jobs:
           echo ok | sudo -u lernbuch tee "$APP/shared/anh-ngay/thu.txt" >/dev/null
           kiem "Thư mục dùng chung nối qua symlink đọc được (/anh-ngay)" "$(ma http://127.0.0.1/anh-ngay/thu.txt)" 200
           sudo -u lernbuch rm -f "$APP/shared/anh-ngay/thu.txt"
+          # Giọng đọc (docs/viec-giong-lernbuch.md): có file thì trình duyệt giữ 30 ngày; không có thì Apache trả 404 ngay, không gọi Laravel;
+          # trang app chỉ bật bộ giọng khi thư mục audio có file đánh dấu
+          m=0123456789abcdef0123456789abcdef01234567
+          sudo -u lernbuch mkdir -p "$APP/shared/audio/st3-f4/01"
+          echo mp3 | sudo -u lernbuch tee "$APP/shared/audio/st3-f4/01/$m.mp3" >/dev/null
+          kiem "File giọng đọc trả 200" "$(ma "http://127.0.0.1/audio/st3-f4/01/$m.mp3")" 200
+          kiem "File giọng đọc được giữ 30 ngày ở trình duyệt" "$(goi -I "http://127.0.0.1/audio/st3-f4/01/$m.mp3" | grep -ci 'cache-control: public, max-age=2592000' || true)" 1
+          kiem "Chữ không có file giọng đọc trả 404" "$(ma "http://127.0.0.1/audio/st3-f4/02/$m.mp3")" 404
+          kiem "404 đó của Apache, không qua Laravel, trình duyệt không giữ" "$(goi -i "http://127.0.0.1/audio/st3-f4/02/$m.mp3" | grep -ciE 'set-cookie|csrf-token|max-age=2592000' || true)" 0
+          kiem "Chưa có file đánh dấu: trang app chưa bật bộ giọng" "$(goi http://127.0.0.1/app/hom-nay | grep -c 'name="giong-doc"' || true)" 0
+          echo '{}' | sudo -u lernbuch tee "$APP/shared/audio/bo-giong.json" >/dev/null
+          kiem "Có file đánh dấu: trang app bật bộ giọng" "$(goi http://127.0.0.1/app/hom-nay | grep -c '<meta name="giong-doc" content="/audio">' || true)" 1
+          sudo -u lernbuch rm -rf "$APP/shared/audio/st3-f4" "$APP/shared/audio/bo-giong.json"
           kiem "/.env không lộ ra web" "$(ma http://127.0.0.1/.env)" 404
           kiem "Đường lạ trả 404 của app" "$(ma http://127.0.0.1/khong-co-trang-nay)" 404
           kiem "PHP chạy bằng người dùng lernbuch" "$(ps -eo user:20,comm | awk '$2 ~ /^php-fpm/ && $1 == "lernbuch"' | head -1 | wc -l)" 1

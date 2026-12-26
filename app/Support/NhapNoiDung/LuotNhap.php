@@ -14,7 +14,7 @@ use InvalidArgumentException;
 
 /**
  * Sáu bước của một lượt nhập file lernbuch-import: tải lên (kiểm tra và chạy thử ngay), chọn mục, duyệt, nhập (nháp),
- * audio (workflow audio đọc từ mới), xuất bản; hoàn tác cả lượt. Kiểm quyền và trạng thái ở đây; việc ghi nằm trong job
+ * audio (workflow giong-doc đọc từ mới), xuất bản; hoàn tác cả lượt. Kiểm quyền và trạng thái ở đây; việc ghi nằm trong job
  * ChayLuotNhap (GhiNhap). Mỗi bước ghi nhật ký thao tác, chỉ ghi trạng thái và số mục, không ghi nội dung.
  */
 final class LuotNhap

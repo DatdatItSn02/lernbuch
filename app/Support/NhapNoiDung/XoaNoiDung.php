@@ -45,7 +45,7 @@ final class XoaNoiDung
         'speaking_attempts', 'exam_attempts', 'study_sessions', 'user_ai_lessons', 'content_reports',
     ];
 
-    /** Thư mục con của thư mục audio dùng chung có thể xoá: giọng Piper (audio đọc từ) và bài nghe. */
+    /** Thư mục con của thư mục audio dùng chung có thể xoá: các giọng đọc (AmThanh::MAU_GIONG) và bài nghe. */
     public const THU_MUC_NGHE = 'nghe';
 
     /** @return array<string, int> số dòng của mọi bảng sẽ xoá, và user_courses.current_topic_id còn giá trị */
@@ -125,18 +125,23 @@ final class XoaNoiDung
         ];
     }
 
-    /** Thư mục audio dùng chung (trên alwaysdata: public/audio nối tới shared/audio). */
+    /** Thư mục audio dùng chung (trên máy chủ: public/audio nối tới shared/audio). */
     public static function thuMucAudio(): string
     {
-        return rtrim((string) config('noi_dung.thu_muc_audio', public_path('audio')), '/');
+        return AmThanh::thuMuc();
     }
 
-    /** Thư mục con được xoá: tên giọng Piper hoặc "nghe"; không phải link. */
+    /** Mục được xoá: thư mục tên giọng đọc hoặc "nghe" (không phải link), và file đánh dấu của bộ giọng Lernbuch (hết file thì tắt luôn). */
     public static function duocXoa(string $duong): bool
     {
         $ten = basename($duong);
 
-        return is_dir($duong) && ! is_link($duong) && ($ten === self::THU_MUC_NGHE || preg_match(AmThanh::MAU_GIONG, $ten) === 1);
+        if (is_link($duong)) {
+            return false;
+        }
+
+        return is_dir($duong) ? $ten === self::THU_MUC_NGHE || preg_match(AmThanh::MAU_GIONG, $ten) === 1
+            : $ten === AmThanh::DAU_BO_GIONG && is_file($duong);
     }
 
     /**
@@ -217,9 +222,13 @@ final class XoaNoiDung
                 continue;
             }
 
-            if (File::deleteDirectory(self::thuMucAudio().'/'.$ten)) {
+            $duong = self::thuMucAudio().'/'.$ten;
+
+            if (is_dir($duong) && File::deleteDirectory($duong)) {
                 $da['thu_muc']++;
                 $da['tep'] += $muc['tep'];
+            } elseif (is_file($duong) && File::delete($duong)) {
+                $da['tep']++;
             }
         }
 

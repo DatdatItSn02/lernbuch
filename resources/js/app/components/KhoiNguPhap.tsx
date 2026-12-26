@@ -7,7 +7,7 @@ import { TieuDeSo } from './nguPhap/TieuDeSo';
 import type { Khoi, Nghia } from '../lib/baiTap';
 import { thuTuTieng } from '../lib/luyen';
 import { chuanBang, giongTheoDay } from '../lib/mauNguPhap';
-import { cacDong, canNho, maPhan, tachNhan, tachTieng, tieuDeNho, tieuDePhan } from '../lib/nguPhap';
+import { cacDong, canNho, chuKhoiViDu, maPhan, tachNhan, tachTieng, tieuDeNho, tieuDePhan } from '../lib/nguPhap';
 import type { NgonNguNghia } from '../lib/noiDung';
 import { dauDong, mauCua, soanMd, THU_TU_MAU, type MauBai } from '../lib/soanMd';
 import { VanBanMd } from './VanBanMd';
@@ -314,7 +314,7 @@ function Nhom({ loai, nhom, langs }: { loai: 'li' | 'kv' | 'ex'; nhom: Khoi[]; l
                     <CacTieng o={tr} langs={langs} />
                 ) : null;
                 return (
-                    <DongViDu key={n} chu={k.x.replace(/\s*\n\s*/g, ' ')} phu={dich}>
+                    <DongViDu key={n} chu={chuKhoiViDu(k.x)} phu={dich}>
                         {k.x.split('\n').map((d, m) => (
                             <span key={m} className="block">
                                 {m === 0 && k.who && <NhanViDu chu={k.who} />}

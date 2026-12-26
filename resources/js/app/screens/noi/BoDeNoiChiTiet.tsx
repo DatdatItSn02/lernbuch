@@ -6,7 +6,7 @@ import { NutVe } from "../../components/NutVe";
 import { Sheet } from "../../components/Shell";
 import { DangTai, LoiTai } from "../../components/TaiNoiDung";
 import { coMicro } from "../../lib/ghiAm";
-import { apiNoi, type BangThiNoi, type BoDeChiTiet, type KetQuaTuCham, type Khoi, type PhanBoDe, type TongTuCham } from "../../lib/noi";
+import { apiNoi, chuBaiMau, type BangThiNoi, type BoDeChiTiet, type KetQuaTuCham, type PhanBoDe, type TongTuCham } from "../../lib/noi";
 import { useApi } from "../../lib/useApi";
 import { useTitle } from "../../lib/useTitle";
 import { so, t, type Khoa } from "../../i18n";
@@ -178,7 +178,7 @@ function Phan({
                     <div className="mt-3">
                         <GhiNgheLai
                             toiDaGiay={Math.min(300, Math.max(60, (p.target_minutes ?? 2) * 60))}
-                            mau={moMau && chuMau(p.sample) ? { chu: chuMau(p.sample) } : null}
+                            mau={moMau && chuBaiMau(p.sample) ? { chu: chuBaiMau(p.sample) } : null}
                             onGhiXong={() => {
                                 setDaGhi(true);
                                 setMoMau(true);
@@ -273,25 +273,6 @@ function BuocNoi({ nay, tuCham }: { nay: number; tuCham: boolean }) {
             ))}
         </ol>
     );
-}
-
-/** Chữ tiếng Đức của bài mẫu để giọng máy đọc: lời nói, câu trả lời; bỏ tên người nói và khối ghi chú. */
-function chuMau(ds: Khoi[]): string {
-    return ds
-        .filter((k) => !["feedback", "length_note", "note"].includes(k.l))
-        .map((k) =>
-            k.k === "text"
-                ? k.t
-                : k.k === "dialogue"
-                  ? k.turns.map((x) => x.t).join("\n")
-                  : k.k === "group"
-                    ? chuMau(k.b)
-                    : k.k === "qa"
-                      ? k.i.map((x) => `${x.q}\n${x.a}`).join("\n")
-                      : "",
-        )
-        .filter(Boolean)
-        .join("\n");
 }
 
 function KetQuaTuChamBo({

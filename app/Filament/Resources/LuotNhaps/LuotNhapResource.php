@@ -8,6 +8,7 @@ use App\Filament\Resources\LuotNhaps\Pages\ViewLuotNhap;
 use App\Filament\Resources\NhatKyAis\NhatKyAiResource;
 use App\Models\ContentImport;
 use App\Models\ContentImportItem;
+use App\Support\AmThanh;
 use App\Support\NhapNoiDung\ChayThu;
 use App\Support\NhapNoiDung\LuotNhap;
 use BackedEnum;
@@ -152,7 +153,7 @@ class LuotNhapResource extends Resource
         $tong = $a['co'] + count($a['thieu']);
         $thieu = array_slice($a['thieu'], 0, 20);
 
-        return "Đã có file: {$a['co']}/{$tong} từ mới".($thieu !== [] ? '. Còn thiếu: '.implode(', ', $thieu).(count($a['thieu']) > 20 ? '…' : '').'. Chạy workflow audio để tạo.' : '.');
+        return "Đã có file: {$a['co']}/{$tong} từ mới".($thieu !== [] ? '. Còn thiếu: '.implode(', ', $thieu).(count($a['thieu']) > 20 ? '…' : '').'. Chạy workflow '.AmThanh::workflow().' để tạo.' : '.');
     }
 
     public static function bangSoLieu(ContentImport $l): HtmlString

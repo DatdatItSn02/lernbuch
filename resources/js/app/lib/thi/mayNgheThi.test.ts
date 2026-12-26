@@ -1,12 +1,15 @@
 // Đề thi thử đợt 26: máy nghe của phần Hören. Phát từng đoạn đúng số lần, nghỉ giữa các lần, dừng đúng chỗ khi giọng lỗi.
 import { describe, expect, it, vi } from 'vitest';
+import { fakeAudio } from '../../../test/fakeAudio';
+import { fakeSpeech } from '../../../test/fakeSpeech';
+import { datThuMucGiong, diaChiGiong } from '../giongDoc';
 import type { SpeakResult } from '../speech';
-import type { DoanNghe } from './deThi';
-import { NGHI_GIUA_DOAN, NGHI_GIUA_LAN, phatTeil, type BaoNghe, type NguonDoc } from './mayNgheThi';
+import type { CauThoai, DoanNghe } from './deThi';
+import { NGHI_GIUA_DOAN, NGHI_GIUA_LAN, nguonGiong, phatTeil, type BaoNghe, type NguonDoc } from './mayNgheThi';
 
 const DOAN: DoanNghe[] = [
-    { so: 1, ansage: 'Nummer 1.', loi: [{ chu: 'Guten Tag.', nguoi: 1 }, { chu: 'Hallo.', nguoi: 2 }] },
-    { so: 2, ansage: 'Nummer 2.', loi: [{ chu: 'Tschüs.', nguoi: 2 }] },
+    { so: 1, ansage: { chu: 'Nummer 1.', nguoi: 0 }, loi: [{ chu: 'Guten Tag.', nguoi: 1 }, { chu: 'Hallo.', nguoi: 2 }] },
+    { so: 2, ansage: { chu: 'Nummer 2.', nguoi: 0 }, loi: [{ chu: 'Tschüs.', nguoi: 2 }] },
 ];
 
 /** Nguồn đọc giả: ghi lại mọi việc theo thứ tự; kq: kết quả của lần đọc thứ k (mặc định ok). */
@@ -14,8 +17,8 @@ function nguonGia(kq: Record<number, SpeakResult> = {}) {
     const viec: string[] = [];
     let lan = 0;
     const nguon: NguonDoc = {
-        doc: vi.fn(async (chu: string, nguoi: number) => {
-            viec.push(`${nguoi}:${chu}`);
+        doc: vi.fn(async (c: CauThoai) => {
+            viec.push(`${c.nguoi}:${c.chu}`);
             return kq[lan++] ?? 'ok';
         }),
         nghi: vi.fn(async (ms: number) => {
@@ -89,8 +92,8 @@ describe('phatTeil', () => {
         const viec: string[] = [];
         let tha: (v: SpeakResult) => void = () => undefined;
         const nguon: NguonDoc = {
-            doc: vi.fn((chu: string) => {
-                viec.push(chu);
+            doc: vi.fn((c: CauThoai) => {
+                viec.push(c.chu);
                 return new Promise<SpeakResult>((r) => (tha = r));
             }),
             nghi: vi.fn(async () => true),
@@ -109,12 +112,68 @@ describe('phatTeil', () => {
 
     it('quãng nghỉ bị huỷ thì thôi, không báo xong', async () => {
         const viec: string[] = [];
-        const nguon: NguonDoc = { doc: vi.fn(async (chu: string) => (viec.push(chu), 'ok' as const)), nghi: vi.fn(async () => false), huy: vi.fn() };
+        const nguon: NguonDoc = { doc: vi.fn(async (c: CauThoai) => (viec.push(c.chu), 'ok' as const)), nghi: vi.fn(async () => false), huy: vi.fn() };
         const bao = vi.fn();
         phatTeil(DOAN, 2, { i: 0, l: 1 }, nguon, bao);
         await vi.waitFor(() => expect(nguon.nghi).toHaveBeenCalledTimes(1));
         await new Promise((r) => setTimeout(r, 20));
         expect(viec).toEqual(['Nummer 1.', 'Guten Tag.', 'Hallo.']);
         expect(bao.mock.calls.map((c) => c[0].tt)).toEqual(['dang', 'dang']);
+    });
+
+    it('tải trước các câu còn lại của đoạn và câu mở đầu đoạn sau, mỗi đoạn một lần', async () => {
+        const { nguon } = nguonGia();
+        const taiTruoc = vi.fn();
+        await chay(DOAN, 2, { i: 0, l: 1 }, { ...nguon, taiTruoc });
+        expect(taiTruoc.mock.calls.map(([ds]) => (ds as CauThoai[]).map((c) => c.chu))).toEqual([['Guten Tag.', 'Hallo.', 'Nummer 2.'], ['Tschüs.']]);
+    });
+});
+
+describe('nguonGiong: file giọng Lernbuch rồi giọng của máy', () => {
+    const cau: CauThoai = { chu: 'Guten Tag.', nguoi: 1, giong: 'st3-m4' };
+    const nhip = () => new Promise((r) => setTimeout(r, 0));
+
+    it('có file: phát đúng giọng của người nói, không cần máy có giọng tiếng Đức', async () => {
+        const synth = fakeSpeech([]);
+        const am = fakeAudio();
+        datThuMucGiong('/audio');
+        const kq = nguonGiong().doc(cau);
+        expect(am.cacLan).toEqual([{ url: diaChiGiong('Guten Tag.', 'st3-m4'), tocDo: 1 }]);
+        am.xong();
+        expect(await kq).toBe('ok');
+        expect(synth.spoken).toHaveLength(0);
+    });
+
+    it('không có file: người nói thứ k dùng giọng thứ k của máy; máy không có giọng thì no-voice', async () => {
+        const synth = fakeSpeech([{ lang: 'de-DE', name: 'Anna' }, { lang: 'de-DE', name: 'Markus' }]);
+        fakeAudio({ thieu: () => true });
+        datThuMucGiong('/audio');
+        const kq = nguonGiong().doc(cau);
+        await nhip();
+        expect(synth.spoken.map((u) => [u.text, (u.voice as { name: string }).name, u.rate])).toEqual([['Guten Tag.', 'Markus', 0.95]]);
+        synth.finish();
+        expect(await kq).toBe('ok');
+        fakeSpeech([{ lang: 'en-US', name: 'Sam' }]);
+        expect(await nguonGiong().doc(cau)).toBe('no-voice');
+    });
+
+    it('huỷ khi đang phát: im ngay, không đọc tiếp bằng giọng của máy', async () => {
+        const synth = fakeSpeech();
+        const am = fakeAudio();
+        datThuMucGiong('/audio');
+        const nguon = nguonGiong();
+        const kq = nguon.doc(cau);
+        nguon.huy();
+        expect(await kq).toBe('interrupted');
+        expect(am.the?.paused).toBe(true);
+        expect(synth.spoken).toHaveLength(0);
+    });
+
+    it('tải trước: hỏi file của từng câu theo giọng của người nói', () => {
+        datThuMucGiong('/audio');
+        const goi = vi.fn(async () => ({ status: 200 }));
+        vi.stubGlobal('fetch', goi);
+        nguonGiong().taiTruoc?.([cau, { chu: 'Hallo.', nguoi: 0 }]);
+        expect(goi.mock.calls.map((c) => (c as unknown[])[0])).toEqual([diaChiGiong('Guten Tag.', 'st3-m4'), diaChiGiong('Hallo.')]);
     });
 });

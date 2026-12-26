@@ -8,15 +8,15 @@ use Illuminate\Support\Facades\DB;
 use JsonException;
 
 /**
- * Ghi file audio vừa tạo vào bảng media_assets (workflow audio chạy sau khi chép file lên thư mục audio dùng chung).
- * Đọc manifest.jsonl của tools/audio/tao_audio.py; chạy lại không nhân đôi (khoá kind + hash). Dòng sai thì bỏ, báo số dòng,
+ * Ghi file audio vừa tạo vào bảng media_assets (workflow giong-doc, audio chạy sau khi chép file lên thư mục audio dùng chung).
+ * Đọc manifest.jsonl của tools/giong/tao.py hay tools/audio/tao_audio.py; chạy lại không nhân đôi (khoá kind + hash). Dòng sai thì bỏ, báo số dòng,
  * và trả mã lỗi để workflow thấy; các dòng đúng vẫn được ghi.
  */
 class AudioDangKy extends Command
 {
     protected $signature = 'app:audio-dang-ky {manifest : Đường dẫn manifest.jsonl}';
 
-    protected $description = 'Ghi các file audio Piper đã tạo (manifest.jsonl) vào media_assets';
+    protected $description = 'Ghi các file đọc tiếng Đức đã tạo (manifest.jsonl) vào media_assets';
 
     public function handle(): int
     {

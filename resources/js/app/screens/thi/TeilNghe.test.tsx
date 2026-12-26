@@ -17,7 +17,7 @@ function nguonTay() {
     const doc: { chu: string; xong: (kq: SpeakResult) => void }[] = [];
     const nghi: { ms: number; xong: (v: boolean) => void }[] = [];
     const nguon: NguonDoc = {
-        doc: (chu) => new Promise((xong) => doc.push({ chu, xong })),
+        doc: (c) => new Promise((xong) => doc.push({ chu: c.chu, xong })),
         nghi: (ms) => new Promise((xong) => nghi.push({ ms, xong })),
         huy: vi.fn(),
     };
