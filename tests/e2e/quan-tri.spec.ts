@@ -89,6 +89,8 @@ async function suaNguon(page: Page) {
     await page.locator('tbody a[href$="/edit"]').first().click();
     const ghiChu = page.getByLabel('Ghi chú');
     await expect(ghiChu).toBeVisible();
+    // Filament nạp script của ô nhiều dòng (x-load) sau khi trang đã hiện: lưu ngay là rời trang giữa lúc nạp, Alpine báo "textareaFormComponent is not defined"
+    await page.waitForLoadState('networkidle');
     const cu = await ghiChu.inputValue();
     const duoi = ' (đã soát)';
     await ghiChu.fill(cu.endsWith(duoi) ? cu.slice(0, -duoi.length) : `${cu}${duoi}`);
