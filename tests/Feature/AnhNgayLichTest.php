@@ -121,7 +121,7 @@ it('goi: đủ khoá; tiếng en thiếu cột _en thì lấy _vi; không từ c
         ->and($g['alt'])->toBe('Mô tả ảnh thử')
         ->and(array_keys($g['src']))->toBe([480, 960, 1920])
         ->and($g['focus'])->toBe(['x' => 62, 'y' => 40])
-        ->and($g['words'][0])->toBe(['front' => 'das Wort0', 'meaning' => 'từ 0', 'x' => 10, 'y' => 20, 'main' => true])
+        ->and($g['words'][0])->toBe(['front' => 'das Wort0', 'meaning' => 'từ 0', 'x' => 10, 'y' => 20, 'label' => null, 'main' => true])
         ->and($g['words'][1]['main'])->toBeFalse();
 
     DailyPhotoWord::query()->where('photo_id', $anh->id)->where('sort', 1)->update(['is_main' => 1, 'meaning_en' => 'word 1']);

@@ -32,7 +32,8 @@ class NapAnhNgay extends Command
     public function handle(): int
     {
         $duong = (string) $this->argument('file');
-        $duong = str_starts_with($duong, '/') ? $duong : base_path($duong);
+        // Đường dẫn đầy đủ: "/…", hoặc "D:\…" trên máy Windows
+        $duong = preg_match('#^(/|[a-z]:[\\\\/])#i', $duong) === 1 ? $duong : base_path($duong);
         $ds = is_file($duong) ? json_decode((string) file_get_contents($duong), true) : null;
 
         if (! is_array($ds) || ! array_is_list($ds)) {
