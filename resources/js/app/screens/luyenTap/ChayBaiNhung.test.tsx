@@ -38,6 +38,17 @@ const ve = (ui: React.ReactNode) =>
         </StoreProvider>,
     );
 
+describe('ChayBai, lựa chọn có bản dịch', () => {
+    it('hiện bản dịch, chấm và gửi chữ gốc, đáp án hiện bản dịch', () => {
+        const mc: CauChay = { ...cau('m', 'under the table'), kind: 'mc', options: ['on the table', 'under the table'], options_text: ['trên bàn', 'dưới gầm bàn'] };
+        ve(<ChayBai cau={[mc]} ve="/bai-tap" onXong={gui} onLamLai={() => {}} />);
+        expect(screen.queryByText('under the table')).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: /trên bàn/ }));
+        expect(screen.getAllByText('dưới gầm bàn')).toHaveLength(2);
+        expect(screen.queryByText('under the table')).toBeNull();
+    });
+});
+
 describe('ChayBai, đợt 12', () => {
     it('đúng hết: tổng kết bản lớn (64 mẩu giấy), ba ô, nút Đóng tới trang về, không thanh trên', async () => {
         ve(<ChayBai cau={DS} ve="/bai-tap" onXong={gui} onLamLai={() => {}} />);

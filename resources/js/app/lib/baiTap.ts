@@ -101,6 +101,8 @@ export type CauBaiTap = {
     prompt: string;
     answers: string[];
     options: string[] | null;
+    /** Chữ để hiện của từng lựa chọn khi có bản dịch ở tiếng giao diện (cùng thứ tự với options); câu trả lời gửi đi vẫn là chữ ở options. */
+    options_text?: string[];
     hint: string | null;
     explanation: string | null;
     label: string | null;
@@ -178,6 +180,9 @@ export const strip = (s: string) =>
         .replace(/\s+/g, ' ')
         .trim()
         .replace(/[.!?,;:]+$/, '');
+
+/** Chữ hiện ra của một lựa chọn (hay của đáp án là một lựa chọn). */
+export const chuLuaChon = (c: { options: string[] | null; options_text?: string[] }, chu: string) => c.options_text?.[c.options?.indexOf(chu) ?? -1] ?? chu;
 
 export const laTracNghiem = (c: Pick<CauBaiTap, 'kind' | 'options'>) => c.kind === 'mc' && (c.options?.length ?? 0) > 1;
 

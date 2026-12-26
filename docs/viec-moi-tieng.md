@@ -11,8 +11,8 @@ Hiểu là: web mặc định tiếng Anh, người học tự đổi tiếng; �
 | 1 | Tiếng của nghĩa mặc định đi theo tiếng giao diện (trước đó: bật cả ba tiếng) | xong trên nhánh 27/12 |
 | 2 | Tiếng Anh cho 1.339 câu ví dụ thêm hôm 26/12 (đang chỉ có bản tiếng Việt); vừa dịch vừa soát lại nghĩa tiếng Anh của 1.399 từ đó | xong trên nhánh 27/12 |
 | 3 | Tiếng Việt cho 953 từ và 33 mẫu giới từ còn thiếu của A1, A2 (nghĩa và một câu ví dụ); vừa dịch vừa soát nghĩa tiếng Anh | xong trên nhánh 27/12 |
-| 4 | Tên chương, tên phần, tên chủ đề tiếng Việt | |
-| 5 | Tiếng Việt cho bài học và bài tập A1, A2 (chặng 4 của `docs/viec-hoan-thien-a1-a2.md`) | |
+| 4 | Tên chương, tên phần, tên chủ đề tiếng Việt | xong trên nhánh 27/12 |
+| 5 | Tiếng Việt cho bài học và bài tập A1, A2 (chặng 4 của `docs/viec-hoan-thien-a1-a2.md`) | xong trên nhánh 27/12 |
 
 Lên `main`, chạy `ghi` trên web thật: hỏi người dùng.
 
@@ -26,4 +26,28 @@ Lên `main`, chạy `ghi` trên web thật: hỏi người dùng.
 - `database/data/lernweb-vi/tu-a1.jsonl`, `tu-a2.jsonl` nay đủ 2.385 thẻ của A1, A2 (2.352 từ, 33 mẫu giới từ). `vd` nhận thêm `en`; khoá mới `cau` gắn bản tiếng Việt vào câu đang có ở thẻ. Tiếng Anh viết theo chính tả Anh (Anh), như phần còn lại của dữ liệu.
 - Soát nghĩa tiếng Anh của cả 2.352 từ trong lúc dịch: 77 từ sửa ở `database/data/lernweb-tu-sua.json` (nghĩa thiếu, như "eng": tight; narrow; dạng chia nằm lẫn trong nghĩa, như "to work out (hat geklappt)": dạng chia đã có ở bảng động từ; số chỉ ghi "1", nay "one (1)"; nữ giới ghi "(f.)"), kèm 4 câu ví dụ không khớp từ (vd "die Elektrikerin" có câu về "einen Elektriker") và 4 bản tiếng Anh chưa tự nhiên. 3 thẻ mẫu giới từ có ghi chú tiếng Việt lẫn trong dữ liệu tiếng Anh: viết lại bằng tiếng Anh.
 - Quét cả dữ liệu gốc: mọi câu ví dụ của mọi cấp có bản tiếng Anh; ngoài ba ghi chú trên không còn chuỗi tiếng Việt nào hiện ra ở giao diện tiếng Anh.
-- Chạy trên web thật (sau khi lên `main`): `tu-vung`, `cum-tu`, `tu-vi`, mỗi gói `chay-thu` rồi `ghi`.
+
+## Bước 4 và 5: tên và nội dung khoá học
+
+**Cách làm.** Nội dung khoá học viết bằng tiếng Anh, giữ nguyên trong database. Bản dịch tiếng Việt nằm ở bảng `content_translations` có sẵn (`lang = 'vi'`), khoá là băm của **chữ gốc tiếng Anh**, dịch theo từng mảnh, nên một câu lặp lại ở nhiều bài chỉ dịch một lần. `App\Support\BanDichAnh` tách và ghép: một dòng markdown (bỏ dấu đầu dòng, đầu mục), tên của điểm ngữ pháp `**1. Tên.**` tách riêng với phần sau, cả hàng của bảng (`a | b | c`) hoặc từng ô, còn "tiếng Đức — tiếng Anh" thì dịch phần sau gạch cuối. Giao diện tiếng Anh nhận nguyên văn, không tra gì.
+
+**Dữ liệu** ở `database/data/ban-dich/vi/*.jsonl` (6.910 mảnh; luật viết ở `docs/nhap-noi-dung.md`, gói `ban-dich`):
+
+| File | Nội dung |
+| --- | --- |
+| `ten.jsonl` | 595 tên chương, bài, chủ đề, bộ từ (tên bộ từ chỉ có tiếng Đức cũng được thêm tên tiếng Anh, `bo` ở `lernweb-tu-sua.json`) |
+| `khoa-k01…k24.jsonl` | bài học, hội thoại, ngữ pháp, bài tập của 24 chương A1, A2 |
+| `bang-tu.jsonl`, `the.jsonl` | hàng của bảng từ vựng; ghi chú cách dùng của thẻ |
+| `khoa-them*.jsonl`, `goi-y.jsonl`, `lua-chon.jsonl` | phần soát lại lần hai: dòng còn sót, gợi ý ở chỗ trống, lựa chọn trắc nghiệm viết bằng tiếng Anh |
+
+**Bài tập vẫn chấm trên chữ gốc.** Đáp án, lựa chọn, mảnh câu không đổi. Câu trắc nghiệm có lựa chọn viết bằng tiếng Anh ("under the table") thì API thêm `options_text` cùng thứ tự với `options`: app hiện chữ ở `options_text` (`chuLuaChon` ở `lib/baiTap.ts`), gửi và chấm bằng `options`.
+
+**Bẫy.** Dòng "… — tiếng Anh" không có bản dịch của cả dòng thì chỉ phần sau gạch cuối được dịch: dòng tiếng Anh có hai gạch sẽ thành nửa Anh nửa Việt. Dịch một dòng thì gắn khoá là cả dòng. Đầu cột của bảng từ phải giữ "Deutsch", bảng hội thoại giữ "Wer" (app nhận ra bảng bằng hai chữ đó); nhãn giống viết đủ "giống đực", "giống cái", "giống trung" thì mới có màu.
+
+**Đã kiểm.** `lernweb-thu` nhập toàn bộ dữ liệu thật hai lần (lần hai 0 tạo, 0 sửa). Quét 24 chương sau khi áp bản dịch: chữ còn lại đều là tiếng Đức, trừ một câu hỏi phát âm cố ý giữ từ tiếng Anh "church". Xem màn bài học, ngữ pháp, từ vựng ở điện thoại và máy tính.
+
+**Chưa có tiếng Việt** (giao diện tiếng Việt hiện bản tiếng Anh): bài học B1 đến C2, nghĩa của 935 động từ ở trang Động từ, câu luyện nói, bảng từ của bài đọc.
+
+## Chạy trên web thật (sau khi lên `main`, hỏi người dùng)
+
+`nhap-lernweb` lần lượt `tu-vung`, `tu-chu-de`, `cum-tu`, `tu-vi`, `khoa-hoc`, `ban-dich`, mỗi gói `chay-thu` rồi `ghi`.

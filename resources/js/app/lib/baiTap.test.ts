@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import bang from '../../../../tests/chung/cham-bai-tap.json';
 import { giaApi } from '../../test/fakeApi';
-import { CHO_KET_QUA, chamCau, deTron, docCachCham, ghiCachCham, guiKetQua, guiLaiKetQua, soKetQuaCho, strip, tachDe, type CauBaiTap, type KetQuaGui } from './baiTap';
+import { CHO_KET_QUA, chamCau, chuLuaChon, deTron, docCachCham, ghiCachCham, guiKetQua, guiLaiKetQua, soKetQuaCho, strip, tachDe, type CauBaiTap, type KetQuaGui } from './baiTap';
 
 type Ca = { ten: string; cau: Pick<CauBaiTap, 'kind' | 'prompt' | 'answers' | 'options' | 'case_sensitive' | 'frag'>; tra_loi: string; diem: number };
 
@@ -13,6 +13,16 @@ describe('chấm câu bài tập (bảng ca thử chung với máy chủ)', () =
     it('bỏ khoảng trắng thừa và dấu câu cuối, giữ hoa thường', () => {
         expect(strip('  Hallo   Welt!! ')).toBe('Hallo Welt');
         expect(strip('Hallo .')).toBe('Hallo ');
+    });
+});
+
+describe('chữ của lựa chọn', () => {
+    it('có bản dịch thì hiện bản dịch cùng vị trí; không có, hay chữ lạ, thì giữ chữ gốc', () => {
+        const c = { options: ['under the table', 'auf dem Tisch'], options_text: ['dưới gầm bàn', 'auf dem Tisch'] };
+        expect(c.options.map((o) => chuLuaChon(c, o))).toEqual(['dưới gầm bàn', 'auf dem Tisch']);
+        expect(chuLuaChon(c, 'on the sofa')).toBe('on the sofa');
+        expect(chuLuaChon({ options: ['a'] }, 'a')).toBe('a');
+        expect(chuLuaChon({ options: null }, 'a')).toBe('a');
     });
 });
 

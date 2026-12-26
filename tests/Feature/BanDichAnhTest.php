@@ -127,6 +127,20 @@ it('bài tập: lời dặn, đề, tình huống theo tiếng giao diện; lự
         ->toEqual($en->map(fn ($c) => [$c['id'], $c['answers'], collect($c['options'])->sort()->values()->all()])->all());
 });
 
+it('bài tập: lựa chọn viết bằng tiếng Anh có chữ để hiện ở tiếng giao diện, chữ gửi đi vẫn là chữ gốc', function () {
+    nhapBanDich();
+    $id = (int) DB::table('exercises')->where('sig', 'like', '%K01.S01.B04.Ü1.01')->value('id');
+    DB::table('exercises')->where('id', $id)->update(['choices' => json_encode(['Hello!', 'Gute Nacht!']), 'answers' => json_encode(['Hello!'])]);
+    $cau = fn (string $tieng) => collect(layTieng($tieng, '/api/v1/bai-tap/tai/lw-k01-s01-b04'))->firstWhere('id', $id);
+    $vi = $cau('vi');
+
+    expect($vi['options'])->toEqualCanonicalizing(['Hello!', 'Gute Nacht!'])->and($vi['answers'])->toBe(['Hello!'])
+        ->and(array_combine($vi['options'], $vi['options_text']))->toEqual(['Hello!' => 'Xin chào!', 'Gute Nacht!' => 'Gute Nacht!'])
+        // giao diện tiếng Anh, hay câu không có lựa chọn nào có bản dịch: không có trường này
+        ->and($cau('en'))->not->toHaveKey('options_text')
+        ->and(collect(layTieng('vi', '/api/v1/bai-tap/tai/lw-k01-s01-b04'))->where('id', '!=', $id)->filter(fn ($c) => array_key_exists('options_text', $c))->all())->toBe([]);
+});
+
 it('bài nghe: bản dịch của câu theo tiếng giao diện; ghi chú của thẻ từ dịch từng phần', function () {
     nhapBanDich();
     $id = DB::table('listening_clips')->where('code', 'K01.S01.B02')->value('id');

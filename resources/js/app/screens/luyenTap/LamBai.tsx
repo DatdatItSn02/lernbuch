@@ -91,6 +91,7 @@ export const tuCau = (c: CauBaiTap): CauChay => ({
     prompt: c.prompt,
     answers: c.answers,
     options: c.options,
+    options_text: c.options_text,
     hint: c.hint,
     explanation: c.explanation,
     label: c.label,

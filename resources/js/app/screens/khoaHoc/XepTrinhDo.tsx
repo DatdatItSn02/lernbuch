@@ -6,7 +6,7 @@ import { Link, useNavigate } from 'react-router';
 import { DauKhoa } from '../../components/Goi';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { api, LoiApi } from '../../lib/api';
-import { chamCau, tachDe, type CauBaiTap } from '../../lib/baiTap';
+import { chamCau, chuLuaChon, tachDe, type CauBaiTap } from '../../lib/baiTap';
 import { datTrinhDo, type CauXepTrinhDo } from '../../lib/khoaHoc';
 import { TEN_CAP } from '../../lib/noiDung';
 import { useTitle } from '../../lib/useTitle';
@@ -219,8 +219,8 @@ export function XepTrinhDo() {
                                             onChange={() => datChon(o)}
                                             className="size-5 shrink-0"
                                         />
-                                        <span lang="de" className="min-w-0 break-words">
-                                            {o}
+                                        <span lang={c.options_text ? undefined : 'de'} className="min-w-0 break-words">
+                                            {chuLuaChon(c, o)}
                                         </span>
                                     </label>
                                 ))}

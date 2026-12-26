@@ -615,6 +615,7 @@ final class BaiTap
             if (($e->set_base_lang ?? null) === self::TIENG_ANH) {
                 $x = self::extra($e);
                 array_push($chuoi, $e->prompt, $e->hint, $e->explanation, $x['label'] ?? null, $x['instr'] ?? null, $x['ctx'] ?? null, $e->set_context ?? null, $e->set_script ?? null);
+                array_push($chuoi, ...($e->kind === 'mc' ? self::cauCham($e)['options'] ?? [] : []));
             }
         }
 
@@ -623,6 +624,7 @@ final class BaiTap
 
     /**
      * Lời dặn, đề, gợi ý, ngữ cảnh của một câu theo tiếng giao diện. Đáp án, lựa chọn, mảnh câu không đổi: máy chủ chấm theo chữ gốc.
+     * Câu trắc nghiệm có lựa chọn viết bằng tiếng Anh ("under the table") thì thêm options_text: chữ để hiện, cùng thứ tự với options.
      *
      * @param  array<string, mixed>  $cau
      * @return array<string, mixed>
@@ -630,6 +632,18 @@ final class BaiTap
     private static function dichCauAnh(array $cau, BanDichAnh $dich): array
     {
         foreach (self::TRUONG_DICH as $truong) {
+            if (is_string($cau[$truong] ?? null)) {
+                $cau[$truong] = $dich->chu($cau[$truong]);
+            }
+        }
+
+        if ($cau['kind'] === 'mc' && is_array($cau['options'] ?? null)) {
+            $hien = array_map(fn (string $o) => (string) $dich->chu($o), $cau['options']);
+            $cau += $hien !== $cau['options'] ? ['options_text' => $hien] : [];
+        }
+
+        // Danh sách câu hay sai: đáp án và câu đã chọn chỉ để đọc
+        foreach ($cau['kind'] === 'mc' ? ['answer', 'last_answer'] : [] as $truong) {
             if (is_string($cau[$truong] ?? null)) {
                 $cau[$truong] = $dich->chu($cau[$truong]);
             }

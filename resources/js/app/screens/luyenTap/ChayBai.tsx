@@ -13,7 +13,7 @@ import { AudioButton } from '../../components/AudioButton';
 import { DocLoiThoai } from '../../components/nghe/DocLoiThoai';
 import { NgheFile } from '../../components/nghe/NgheFile';
 import { Kbd } from '../../components/Kbd';
-import { chamCau, deTron, laTracNghiem, tachDe, type Diem, type LoaiCau } from '../../lib/baiTap';
+import { chamCau, chuLuaChon, deTron, laTracNghiem, tachDe, type Diem, type LoaiCau } from '../../lib/baiTap';
 import { tron } from '../../lib/luyen';
 import { rung } from '../../lib/rung';
 import { tiengDich } from '../../lib/soanMd';
@@ -38,6 +38,7 @@ export type CauChay = {
     prompt: string;
     answers: string[];
     options: string[] | null;
+    options_text?: string[];
     hint: string | null;
     explanation: string | null;
     label: string | null;
@@ -169,6 +170,13 @@ function DaySo({ c, ds, daGo, manh }: { c: CauChay; ds: string[]; daGo: number; 
     );
 }
 
+/** Đáp án của một câu; đáp án là lựa chọn có bản dịch thì hiện bản dịch. */
+function DapAn({ c }: { c: CauChay }) {
+    const goc = c.answers[0] ?? '';
+    const hien = chuLuaChon(c, goc);
+    return <span lang={hien === goc ? 'de' : tiengDich(hien)}>{hien}</span>;
+}
+
 /** Sau khi trả lời: đáp án (khi sai hoặc có lời giải), lời giải, phần thêm. */
 function SauTraLoi({ c, diem, traLoi }: { c: CauChay; diem: Diem; traLoi: string }) {
     const { toi } = useTaiKhoan();
@@ -185,7 +193,7 @@ function SauTraLoi({ c, diem, traLoi }: { c: CauChay; diem: Diem; traLoi: string
             {(diem < 2 || c.explanation) && (
                 <p className="mt-2">
                     <span className="font-semibold">{`${t('lamBai.dapAn')} `}</span>
-                    <span lang="de">{c.answers[0]}</span>
+                    <DapAn c={c} />
                 </p>
             )}
             {c.explanation && (
@@ -527,7 +535,7 @@ function MotCau({
                                             } disabled:cursor-default`}
                                         >
                                             <Kbd>{String(i + 1)}</Kbd>
-                                            <span className="min-w-0 flex-1 break-words">{chu}</span>
+                                            <span className="min-w-0 flex-1 break-words">{chuLuaChon(c, chu)}</span>
                                             {laDung && <Check size={22} strokeWidth={2.75} aria-hidden="true" className="shrink-0 text-success-ink" />}
                                             {laSai && <X size={22} strokeWidth={2.75} aria-hidden="true" className="shrink-0 text-danger-ink" />}
                                         </button>
@@ -665,8 +673,8 @@ function DanhSachSai({ ds }: { ds: CauChay[] }) {
                                 <De chu={c.prompt} />
                             </p>
                         )}
-                        <p lang="de" className="font-bold">
-                            {c.answers[0]}
+                        <p className="font-bold">
+                            <DapAn c={c} />
                         </p>
                         {c.explanation && (
                             <GiaiThichViet viet={c.vi?.includes('explanation') ?? false} className="text-label text-ink-2">
@@ -941,7 +949,7 @@ function DongPhieu({
                                         dungO ? 'border-success-ink bg-gp-meo-nen' : saiO ? 'border-danger bg-danger-tint' : on ? 'border-ink bg-tim-tint' : 'border-line hover:border-line-strong'
                                     }`}
                                 >
-                                    {chu}
+                                    {chuLuaChon(c, chu)}
                                 </button>
                             );
                         })}
@@ -986,7 +994,7 @@ function DongPhieu({
                         {(diem < 2 || c.explanation) && (
                             <p className="mt-1">
                                 <span className="font-semibold">{`${t('lamBai.dapAn')} `}</span>
-                                <span lang="de">{c.answers[0]}</span>
+                                <DapAn c={c} />
                             </p>
                         )}
                         {c.explanation && (
