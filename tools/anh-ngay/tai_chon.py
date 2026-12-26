@@ -46,8 +46,8 @@ def main(ra: Path) -> None:
             print(f"✘ {a['code']}: {anh}", flush=True)
             continue
         kich_co[a["code"]] = [anh.width, anh.height]
-        rong = min(1600, anh.width)
-        anh.resize((rong, round(rong * anh.height / anh.width)), Image.LANCZOS).save(ra / f"{a['code']}.jpg", quality=80)
+        rong = min(2600, anh.width)
+        anh.resize((rong, round(rong * anh.height / anh.width)), Image.LANCZOS).save(ra / f"{a['code']}.jpg", quality=90)
         time.sleep(1)
     (ra / "kich-co.json").write_text(json.dumps(kich_co, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"KẾT QUẢ: {len(kich_co)} ảnh, {loi} lỗi")
