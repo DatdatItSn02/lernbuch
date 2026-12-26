@@ -58,7 +58,16 @@ final class AmThanh
         return self::coBoGiong() ? 'giong-doc' : 'audio';
     }
 
-    /** Chữ đem đi đọc cho một thẻ: mặt trước bỏ phần trong ngoặc ("die Eltern (Pl.)"), "der/die" đọc thành "der, die". */
+    /**
+     * Chữ để tính file của một thẻ theo giọng đang dùng. Bộ giọng Lernbuch: đúng mặt trước như app tính (đọc phần trong ngoặc thế nào
+     * là việc của tools/giong/doc_chu.py). Giọng Piper cũ: chữ đã bỏ ngoặc.
+     */
+    public static function chuCuaThe(string $front): string
+    {
+        return self::coBoGiong() ? self::chuanHoa($front) : self::chuCanDoc($front);
+    }
+
+    /** Mặt trước để đọc thành tiếng: bỏ phần trong ngoặc ("die Eltern (Pl.)"), "der/die" đọc thành "der, die". */
     public static function chuCanDoc(string $front): string
     {
         $chu = (string) preg_replace('/\([^)]*\)/u', ' ', $front);
@@ -96,7 +105,7 @@ final class AmThanh
             ->orderBy('id')->select(['id', 'front']);
 
         foreach ($q->lazyById(2000) as $t) {
-            $chu = self::chuCanDoc((string) $t->front);
+            $chu = self::chuCuaThe((string) $t->front);
             $ma = self::hash($giong, $chu);
 
             if ($chu === '' || isset($da[$ma]) || isset($daCo[$ma])) {
@@ -133,7 +142,7 @@ final class AmThanh
     public static function diaChi(array $matTruoc): array
     {
         $giong = self::giong();
-        $hashCua = array_map(fn (string $f) => self::hash($giong, self::chuCanDoc($f)), $matTruoc);
+        $hashCua = array_map(fn (string $f) => self::hash($giong, self::chuCuaThe($f)), $matTruoc);
         $co = $hashCua === [] ? collect() : DB::table('media_assets')->where('kind', self::LOAI)->whereIn('hash', array_values(array_unique($hashCua)))
             ->pluck('path', 'hash');
 

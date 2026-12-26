@@ -1,0 +1,27 @@
+{
+  "ghi_chu": "Bản cố định của giọng máy và hai máy nghe dùng để tạo và soát file giọng Lernbuch (docs/viec-giong-lernbuch.md mục 2). sha256 sai thì workflow dừng.",
+  "giong": {
+    "ten": "Supertonic 3 (bản int8 của sherpa-onnx)",
+    "thu_muc": "sherpa-onnx-supertonic-3-tts-int8-2026-05-11",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2",
+    "sha256": "82fa96f91c4ef8abaae3a14a3f4153facf88bed821d1f7331cec2700f432c427",
+    "giay_phep": "Trọng số: BigScience Open RAIL-M (được dùng để bán; phải nói rõ âm thanh do máy tạo). Mã nguồn: MIT."
+  },
+  "nghe_1": {
+    "ten": "Parakeet TDT 0.6b v3 (int8)",
+    "thu_muc": "sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2",
+    "sha256": "45894326b0394a80b928be7f80dad937e94275acd0ebbd8de356c95f4d539f9d",
+    "giay_phep": "CC BY 4.0 (chỉ dùng để soát, không nằm trong web)"
+  },
+  "nghe_2": {
+    "ten": "Canary 180m flash (int8)",
+    "thu_muc": "sherpa-onnx-nemo-canary-180m-flash-en-es-de-fr-int8",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-canary-180m-flash-en-es-de-fr-int8.tar.bz2",
+    "sha256": "7a38ed8b13f014ad632b09ff8d22e0c6f1359dd046af9235d281dfae841b9ab9",
+    "giay_phep": "CC BY 4.0 (chỉ dùng để soát, không nằm trong web)"
+  },
+  "so_giong": { "st3-f1": 0, "st3-f2": 1, "st3-f3": 2, "st3-f4": 3, "st3-f5": 4, "st3-m1": 5, "st3-m2": 6, "st3-m3": 7, "st3-m4": 8, "st3-m5": 9 },
+  "so_buoc": 8,
+  "toc_do": 0.85
+}

@@ -56,6 +56,10 @@ describe('chia dòng thành lời giảng và câu ví dụ', () => {
             '*Es ist …* answers *Wie spät ist es?* in the official style.',
             '*Kofi* → **sein** Sohn · *Linh* → **ihr** Bruder.',
             'Everything: *Only the masculine changes.*',
+            // Lời giảng tiếng Anh có kèm vài từ tiếng Đức cũng không phải câu để nghe
+            '*Only the masculine changes in the Akkusativ (den, einen, meinen, keinen).*',
+            '*(At A1 you must produce the forms for ich, du, er, sie, es, wir; it is enough to recognise euch, ihnen and Ihnen.)*',
+            '*Question: Is something happening now (werden) or is it finished (sein)?*',
             'The word can be dropped. **Not:** *Ich habe 24 Jahre.*',
             '✗ *Ich verlasse mich, dass du kommst.*',
             '*Es hat 25 Grad.* = *Es sind 25 Grad.*',

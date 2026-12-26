@@ -35,25 +35,14 @@ final class NoiDungDoc
         return ['k' => 'cau', 't' => $chu];
     }
 
-    /**
-     * Mặt trước của thẻ hệ thống: nguyên văn (app tự tính địa chỉ) và chữ máy chủ dùng cho khoá audio của thẻ (bỏ phần trong ngoặc);
-     * câu mẫu của mẫu giới từ.
-     *
-     * @return Generator<int, array<string, mixed>>
-     */
+    /** Mặt trước của thẻ hệ thống và câu mẫu của mẫu giới từ. @return Generator<int, array<string, mixed>> */
     private static function the(): Generator
     {
         $q = DB::table('cards')->where('lang', NoiDung::LANG)->where('status', 'published')->whereNull('deleted_at')->whereNull('owner_user_id')
             ->select(['id', 'front', 'extra']);
 
         foreach ($q->lazyById(2000) as $t) {
-            $chu = AmThanh::chuanHoa((string) $t->front);
-            $doc = AmThanh::chuCanDoc((string) $t->front);
-            yield self::cau($chu);
-
-            if ($doc !== '' && $doc !== $chu) {
-                yield self::cau($doc);
-            }
+            yield self::cau((string) $t->front);
 
             foreach (self::mang($t->extra)['patterns'] ?? [] as $m) {
                 if (is_array($m) && is_string($m['example'] ?? null)) {

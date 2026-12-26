@@ -47,7 +47,17 @@ export function tiengCua(chu: string): 'de' | 'en' {
     const dem = (re: RegExp) => chu.match(new RegExp(re.source, `${re.flags.replace('g', '')}g`))?.length ?? 0;
     return dem(TIENG_ANH) > dem(TIENG_DUC) ? 'en' : 'de';
 }
-const laTiengAnh = (s: string) => TIENG_ANH.test(s.replace(/^\p{Lu}(?=\p{Ll})/u, (c) => c.toLowerCase())) && !TIENG_DUC.test(s);
+/** Chữ hoa đầu câu về chữ thường, để "The", "Is" đầu câu cũng khớp TIENG_ANH (chữ hoa giữa câu là danh từ tiếng Đức: "der See"). */
+const thuongDauCau = (s: string) => s.replace(/(^|[.!?:…]\s+|\()\p{Lu}(?=\p{Ll})/gu, (c) => c.toLowerCase());
+/** Cả câu là tiếng Anh, hay là lời giảng tiếng Anh có kèm vài từ tiếng Đức ("Only the masculine changes (den, einen)."): không có gì để nghe. */
+function laTiengAnh(chu: string): boolean {
+    const s = thuongDauCau(chu);
+    if (TIENG_ANH.test(s) && !TIENG_DUC.test(s)) return true;
+    const ngoai = s.replace(/\([^()]*\)/g, ' ');
+    const t = /\p{L}/u.test(ngoai) ? ngoai : s;
+    const dem = (re: RegExp) => t.match(new RegExp(re.source, `${re.flags.replace('g', '')}g`))?.length ?? 0;
+    return dem(TIENG_ANH) >= 2 && dem(TIENG_ANH) >= dem(TIENG_DUC);
+}
 
 /** Một câu tiếng Đức trọn vẹn: bắt đầu bằng chữ hoa (hay ngoặc kép, …), từ hai chữ, có dấu hết câu. */
 function laCau(manh: ManhMd[]): boolean {

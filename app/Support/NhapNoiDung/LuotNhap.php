@@ -246,7 +246,7 @@ final class LuotNhap
         $chu = [];
 
         foreach (DB::table('cards')->whereIn('id', $ids)->orderBy('id')->pluck('front') as $front) {
-            $c = AmThanh::chuCanDoc((string) $front);
+            $c = AmThanh::chuCuaThe((string) $front);
 
             if ($c !== '') {
                 $chu[AmThanh::hash($giong, $c)] = $c;

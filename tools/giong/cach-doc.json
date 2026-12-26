@@ -1,0 +1,16 @@
+{
+  "ghi_chu": "Cách đọc ghi tay cho giọng Lernbuch: chữ hiện trong app (đúng từng ký tự, đã gộp khoảng trắng) → chữ để giọng máy đọc. Chỉ dùng khi luật chung của doc_chu.py đọc không hay. Sửa ở đây thì phải tạo lại file của chữ đó (tao.py --lam-lai).",
+  "chu": {
+    "2-Zi.-Whg., 48 qm, 2. OG, Balkon, Kü., KM 520 €, NK 120 €, frei ab 01.03., Besichtigung Sa 10 Uhr.": "Zweizimmerwohnung, achtundvierzig Quadratmeter, zweites Obergeschoss, Balkon, Küche, Kaltmiete fünfhundertzwanzig Euro, Nebenkosten hundertzwanzig Euro, frei ab ersten März, Besichtigung Samstag, zehn Uhr.",
+    "250 g Nudeln · 1 Paprika · 2 Karotten · 1 TL Salz · 2 EL Öl · Pfeffer.": "Zweihundertfünfzig Gramm Nudeln, eine Paprika, zwei Karotten, ein Teelöffel Salz, zwei Esslöffel Öl, Pfeffer.",
+    "Ja, die Nummer ist 52 107. Sowohl das Kabel als auch die Steckdose sind in Ordnung. Ich habe es getestet.": "Ja, die Nummer ist fünf, zwei, eins, null, sieben. Sowohl das Kabel als auch die Steckdose sind in Ordnung. Ich habe es getestet.",
+    "Der Polizist hilft dem Mann. (n-noun: den / dem Polizisten)": "Der Polizist hilft dem Mann.",
+    "Der Polizist hilft dem Mann. (n-noun: *den / dem Polizisten*)": "Der Polizist hilft dem Mann.",
+    "Es handelt sich um … (It is a matter of …) · Das versteht sich von selbst.": "Es handelt sich um. Das versteht sich von selbst.",
+    "Beim Mitschreiben benutzt man Kürzel wie „+“ für Vorteil und „–“ für Nachteil.": "Beim Mitschreiben benutzt man Kürzel wie plus für Vorteil und minus für Nachteil.",
+    "bzw. (beziehungsweise)": "beziehungsweise.",
+    "Nordmazedonien (ehem. jugoslawische Republik Mazedonien)": "Nordmazedonien.",
+    "ein- / auschecken": "einchecken, auschecken.",
+    "ein-, auschecken": "einchecken, auschecken."
+  }
+}

@@ -50,7 +50,7 @@ it('chưa có file đánh dấu: giọng Piper như cũ, trang app không có th
     expect(AmThanh::coBoGiong())->toBeTrue();
 });
 
-it('đã bật: thẻ trả địa chỉ file của giọng chính (chữ bỏ phần trong ngoặc), chưa có file thì null', function () {
+it('đã bật: thẻ trả địa chỉ file của giọng chính theo đúng mặt trước như app tính, chưa có file thì null', function () {
     $m = (new NoiDungThuSeeder)->tao();
     $m->themThe('t-banh.v', 'die Eltern (Pl.)', 'noun', null, 1, 1, 1, ['vi' => 'bố mẹ']);
     file_put_contents($this->audio.'/'.AmThanh::DAU_BO_GIONG, '{}');
@@ -59,13 +59,14 @@ it('đã bật: thẻ trả địa chỉ file của giọng chính (chữ bỏ p
         $h = AmThanh::hash($c[0], $c[1]);
 
         return json_encode(['hash' => $h, 'path' => AmThanh::duongDan($c[0], $h), 'text' => $c[1], 'voice' => $c[0], 'speed' => 'normal', 'bytes' => 9000, 'duration_ms' => 1800], JSON_UNESCAPED_UNICODE);
-    }, [['st3-f4', 'die Eltern'], ['st3-m4', 'Guten Tag.']]);
+    }, [['st3-f4', 'die Eltern (Pl.)'], ['st3-m4', 'Guten Tag.']]);
     file_put_contents($manifest, implode("\n", $dong));
     $this->artisan('app:audio-dang-ky', ['manifest' => $manifest])->expectsOutputToContain('Đã ghi 2 file audio (2 mới), bỏ 0 dòng lỗi.')->assertSuccessful();
 
     $this->actingAs(User::factory()->create());
-    expect($this->getJson('/api/v1/the/'.$m->the['die Eltern (Pl.)'])->assertOk()->json('data.audio'))->toBe('/audio/'.AmThanh::duongDan('st3-f4', AmThanh::hash('st3-f4', 'die Eltern')))
-        ->and($this->getJson('/api/v1/the/'.$m->the['das Brot'])->json('data.audio'))->toBeNull();
+    expect($this->getJson('/api/v1/the/'.$m->the['die Eltern (Pl.)'])->assertOk()->json('data.audio'))->toBe('/audio/'.AmThanh::duongDan('st3-f4', AmThanh::hash('st3-f4', 'die Eltern (Pl.)')))
+        ->and($this->getJson('/api/v1/the/'.$m->the['das Brot'])->json('data.audio'))->toBeNull()
+        ->and(iterator_to_array(AmThanh::chuThieu(AmThanh::giong(), false), false))->toContain('das Brot')->not->toContain('die Eltern (Pl.)');
 });
 
 it('giọng lạ thì không nhận: manifest st4, st3-f6, có dấu / bị bỏ', function (string $giong) {
@@ -87,14 +88,14 @@ it('xoá sạch nội dung: xoá thư mục giọng và file đánh dấu, file 
         ->and(is_file($this->audio.'/ghi-chu.txt'))->toBeTrue();
 });
 
-it('xuất thẻ: mặt trước nguyên văn và chữ bỏ ngoặc, câu ví dụ, câu mẫu giới từ; bỏ thẻ nháp, thẻ riêng', function () {
+it('xuất thẻ: mặt trước nguyên văn, câu ví dụ, câu mẫu giới từ; bỏ thẻ nháp, thẻ riêng', function () {
     $m = (new NoiDungThuSeeder)->tao();
     $m->themThe('t-banh.v', 'warten (auf + Akk.)', 'verb', null, 1, 1, 1, ['vi' => 'đợi'], viDu: [['Ich warte <b> auf dich.', ['vi' => 'x']]],
         extra: ['patterns' => [['pattern' => 'warten auf', 'example' => 'Wir warten auf den Bus.'], ['pattern' => 'hỏng', 'example' => 5], 'hỏng']]);
     $m->themThe('t-banh.v', 'der Geheimsatz', 'noun', null, 1, 1, 1, ['vi' => 'x'], viDu: [['Das ist privat.', []]], chu: User::factory()->create()->id);
     $chu = giongChu(giongXuat());
 
-    expect($chu)->toContain('das Brötchen')->toContain('warten (auf + Akk.)')->toContain('warten')->toContain('Ich warte <b> auf dich.')->toContain('Wir warten auf den Bus.')
+    expect($chu)->toContain('das Brötchen')->toContain('warten (auf + Akk.)')->toContain('Ich warte <b> auf dich.')->toContain('Wir warten auf den Bus.')
         ->not->toContain('der Teig')->not->toContain('der Geheimsatz')->not->toContain('Das ist privat.');
 });
 

@@ -1,38 +1,56 @@
 name: giong-doc
 
-# Tạo file đọc tiếng Đức bằng giọng Lernbuch (Supertonic 3) cho mọi chữ mà app cho nghe (docs/viec-giong-lernbuch.md).
-#   dem: gom danh sách chữ, đếm; danh sách ở nhánh ci-results, thư mục giong-doc/.
-# nguon: dien-tap là database dựng tại chỗ từ dữ liệu trong kho (không đụng web thật); may-chu là đọc nội dung đang có trên web thật
-# (php artisan app:giong-xuat, chỉ đọc).
-# Khi chưa có trên main thì chạy bằng cách sửa tools/giong/chay.json rồi đẩy nhánh work/giong-doc (hay work/giong-doc-chay).
+# File đọc tiếng Đức bằng giọng Lernbuch (Supertonic 3) cho mọi chữ mà app cho nghe (docs/viec-giong-lernbuch.md).
+#   dem:  gom danh sách chữ, đếm; danh sách ở nhánh ci-results, thư mục giong-doc/. Không tạo gì.
+#   tao:  gom rồi tạo phần còn thiếu trên nhiều máy của GitHub, máy nghe soát từng file. File nằm trong artifact của lượt chạy (giong-1, giong-2…,
+#         giữ 90 ngày), chưa đụng web thật. Báo cáo và danh sách chữ cần soát lại ở ci-results, thư mục giong-doc/.
+#   chep: chép file của các lượt tao (ô cac_run) lên thư mục audio dùng chung của web thật, ghi vào media_assets.
+#   bat / tat: đặt hay bỏ file đánh dấu bo-giong.json: web dùng giọng Lernbuch, hay về giọng có sẵn của máy người học. Không xoá file nào.
+# nguon: dien-tap là database dựng tại chỗ từ dữ liệu trong kho (không đụng web thật); may-chu là nội dung đang có trên web thật
+# (php artisan app:giong-xuat, chỉ đọc; bỏ qua file web thật đã có).
+# Khi workflow chưa có trên main thì chạy dem, tao bằng cách sửa tools/giong/chay.json rồi đẩy nhánh work/giong-doc (hay work/giong-doc-chay);
+# chep, bat, tat chỉ chạy bằng tay.
 on:
   workflow_dispatch:
     inputs:
       che_do:
-        description: 'dem: chỉ gom và đếm chữ'
+        description: 'dem: chỉ đếm; tao: tạo file còn thiếu; chep: đưa file lên web thật; bat, tat: dùng hay thôi dùng giọng Lernbuch'
         type: choice
-        options: [dem]
+        options: [dem, tao, chep, bat, tat]
         default: dem
       nguon:
-        description: 'dien-tap: dữ liệu trong kho; may-chu: nội dung đang có trên web thật (chỉ đọc)'
+        description: 'dem, tao: lấy nội dung ở đâu'
         type: choice
-        options: [dien-tap, may-chu]
+        options: [may-chu, dien-tap]
         default: may-chu
+      cac_run:
+        description: 'chep: mã các lượt tao cần chép, cách nhau bằng dấu cách; tao: các lượt đã tạo rồi thì không tạo lại'
+        default: ''
   push:
     branches: ['work/giong-doc', 'work/giong-doc-chay']
     paths: ['tools/giong/chay.json']
 
 permissions:
   contents: write   # chỉ để ghi kết quả vào nhánh ci-results
+  actions: read     # đọc artifact của các lượt trước
 
 concurrency:
   group: giong-doc
   cancel-in-progress: false
 
+env:
+  SSH_HOST: ${{ vars.SSH_HOST || '35.198.247.83' }}
+  SSH_USER: lernbuch
+  LOG: /tmp/giong-doc.log
+
 jobs:
   gom:
+    if: github.event_name == 'push' || inputs.che_do == 'dem' || inputs.che_do == 'tao'
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    outputs:
+      phan: ${{ steps.chia.outputs.phan }}
+      so_phan: ${{ steps.chia.outputs.so_phan }}
     services:
       db:
         image: mariadb:10.11
@@ -52,16 +70,21 @@ jobs:
       DB_PASSWORD: root
       CACHE_STORE: file
       QUEUE_CONNECTION: sync
-      LOG: /tmp/giong-doc.log
     steps:
       - uses: actions/checkout@v4
       - name: Đọc việc cần làm
+        env:
+          VAO_CHE_DO: ${{ inputs.che_do }}
+          VAO_NGUON: ${{ inputs.nguon }}
+          VAO_RUN: ${{ inputs.cac_run }}
         run: |
-          CHE_DO="${{ inputs.che_do }}"; NGUON="${{ inputs.nguon }}"
-          [ -n "$CHE_DO" ] || CHE_DO=$(jq -r .che_do tools/giong/chay.json)
-          [ -n "$NGUON" ] || NGUON=$(jq -r .nguon tools/giong/chay.json)
-          echo "CHE_DO=$CHE_DO" >> "$GITHUB_ENV"; echo "NGUON=$NGUON" >> "$GITHUB_ENV"
-          echo "Việc: $CHE_DO, nguồn: $NGUON" | tee -a "$LOG"
+          che_do=${VAO_CHE_DO:-$(jq -r .che_do tools/giong/chay.json)}
+          nguon=${VAO_NGUON:-$(jq -r .nguon tools/giong/chay.json)}
+          cac_run=${VAO_RUN:-$(jq -r '.cac_run // ""' tools/giong/chay.json)}
+          gioi_han=0; [ -n "$VAO_CHE_DO" ] || gioi_han=$(jq -r '.gioi_han // 0' tools/giong/chay.json)
+          [[ "$che_do" =~ ^(dem|tao)$ && "$nguon" =~ ^(may-chu|dien-tap)$ && "$cac_run" =~ ^[0-9\ ]*$ && "$gioi_han" =~ ^[0-9]+$ ]] || { echo "✘ Việc không hợp lệ: $che_do $nguon $cac_run $gioi_han"; exit 1; }
+          { echo "CHE_DO=$che_do"; echo "NGUON=$nguon"; echo "CAC_RUN=$cac_run"; echo "GIOI_HAN=$gioi_han"; } >> "$GITHUB_ENV"
+          echo "Việc: $che_do, nguồn: $nguon, lượt đã tạo: ${cac_run:-không}, giới hạn: $gioi_han" | tee -a "$LOG"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -80,7 +103,7 @@ jobs:
           path: ~/.cache/composer
           key: composer-${{ hashFiles('composer.lock') }}
           restore-keys: composer-
-      - name: Dựng database từ dữ liệu trong kho
+      - name: Dựng database từ dữ liệu trong kho, xuất nội dung có chữ cần đọc
         if: env.NGUON == 'dien-tap'
         run: |
           set -eo pipefail
@@ -93,23 +116,207 @@ jobs:
             php artisan app:nhap-lernweb-tat-ca --goc="$RUNNER_TEMP/lernweb" --bo-qua-thieu --ghi -n | tail -n 25
             php artisan app:nhap-de-thi --ghi --xuat-ban -n | tail -n 5
           } 2>&1 | tee -a "$LOG"
-      - name: Xuất nội dung có chữ cần đọc
-        run: |
-          set -eo pipefail
-          php artisan app:giong-xuat -n > /tmp/noi-dung.jsonl 2> /tmp/xuat.err || { cat /tmp/xuat.err | tee -a "$LOG"; exit 1; }
-          cat /tmp/xuat.err | tee -a "$LOG"
+          php artisan app:giong-xuat -n > /tmp/noi-dung.jsonl 2> /tmp/xuat.err || { tee -a "$LOG" < /tmp/xuat.err; exit 1; }
+          tee -a "$LOG" < /tmp/xuat.err
           # Từ trên ảnh mỗi ngày: bản dựng tại chỗ không nạp ảnh, lấy thẳng từ gói dữ liệu
           jq -c '.[] | select(.status != "off") | .words[] | {k: "cau", t: .front}' database/data/anh-ngay.json >> /tmp/noi-dung.jsonl
-      - name: Gom danh sách chữ bằng các hàm của app
+          : > /tmp/da-co.txt
+      - name: Đọc nội dung đang có trên web thật và danh sách file đã có (chỉ đọc)
+        if: env.NGUON == 'may-chu'
         run: |
           set -eo pipefail
-          node tools/giong/gom.mjs /tmp/noi-dung.jsonl > /tmp/can.jsonl 2> /tmp/gom.err || { cat /tmp/gom.err | tee -a "$LOG"; exit 1; }
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.MAY_AO_SSH_KEY || secrets.ALWAYSDATA_SSH_KEY }}" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh "$SSH_USER@$SSH_HOST" 'php ~/lernbuch/current/artisan app:giong-xuat -n' > /tmp/noi-dung.jsonl 2> /tmp/xuat.err || { tee -a "$LOG" < /tmp/xuat.err; exit 1; }
+          tee -a "$LOG" < /tmp/xuat.err
+          ssh "$SSH_USER@$SSH_HOST" 'find ~/lernbuch/shared/audio -path "*/st3-*" -name "*.mp3" -printf "%f\n" 2>/dev/null' > /tmp/da-co.txt
+          rm -f ~/.ssh/id_ed25519
+          echo "Web thật đã có $(wc -l < /tmp/da-co.txt) file" | tee -a "$LOG"
+      - name: Gom danh sách chữ bằng các hàm của app, bỏ phần đã có
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eo pipefail
+          # File các lượt trước đã tạo thì không tạo lại, trừ chữ đã đổi cách đọc (lượt sau đè lượt trước, xếp theo thứ tự ghi ở cac_run)
+          tep=(); for r in $CAC_RUN; do mkdir -p "/tmp/truoc/$r" && gh run download "$r" -p 'manifest-*' -D "/tmp/truoc/$r"; tep+=("/tmp/truoc/$r"/*/manifest-*.jsonl); done
+          [ "${#tep[@]}" = 0 ] || python3 tools/giong/da_co.py "${tep[@]}" 2> /tmp/da-co.err >> /tmp/da-co.txt
+          [ ! -s /tmp/da-co.err ] || tee -a "$LOG" < /tmp/da-co.err
+          node tools/giong/gom.mjs /tmp/noi-dung.jsonl --da-co=/tmp/da-co.txt > /tmp/can.jsonl 2> /tmp/gom.err || { tee -a "$LOG" < /tmp/gom.err; exit 1; }
           sed 's/^Nội dung/✔ Nội dung/' /tmp/gom.err | tee -a "$LOG"
+          if [ "$GIOI_HAN" -gt 0 ]; then shuf -n "$GIOI_HAN" --random-source=<(yes) /tmp/can.jsonl > /tmp/bot.jsonl && mv /tmp/bot.jsonl /tmp/can.jsonl; echo "Chỉ lấy thử $(wc -l < /tmp/can.jsonl) chữ" | tee -a "$LOG"; fi
           mkdir -p /tmp/giong-doc && gzip -9 -c /tmp/can.jsonl > /tmp/giong-doc/can.jsonl.gz
+      - name: Chia phần
+        id: chia
+        run: |
+          # Khoảng 2.400 chữ mỗi máy, nhiều nhất 18 máy một lúc
+          n=$(wc -l < /tmp/can.jsonl); k=$(( (n + 2399) / 2400 )); [ "$k" -le 18 ] || k=18
+          [ "$CHE_DO" = tao ] || k=0
+          echo "so_phan=$k" >> "$GITHUB_OUTPUT"
+          echo "phan=$([ "$k" -gt 0 ] && seq "$k" | jq -cs . || echo '[]')" >> "$GITHUB_OUTPUT"
+          echo "$n chữ, chia $k phần" | tee -a "$LOG"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: danh-sach
+          path: /tmp/giong-doc/can.jsonl.gz
+          retention-days: 90
       - name: Ghi kết quả vào nhánh ci-results
         if: always()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPORT_FILES: /tmp/giong-doc
-          REPORT_FILES_TO: giong-doc
+          REPORT_FILES_TO: giong-doc/danh-sach
         run: bash .github/scripts/report.sh gom "${{ job.status }}" "$LOG"
+
+  tao:
+    needs: gom
+    if: needs.gom.outputs.so_phan != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        phan: ${{ fromJSON(needs.gom.outputs.phan) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: danh-sach
+          path: /tmp/danh-sach
+      - name: Cài đặt, tải giọng máy và máy nghe
+        run: |
+          set -eo pipefail
+          pip install --quiet sherpa-onnx==2.0.4 'numpy>=2,<3' 'scipy>=1.14,<2'
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          python3 tools/giong/tai_mo_hinh.py "$RUNNER_TEMP/mo-hinh"
+          nproc
+      - name: Tạo file
+        run: |
+          set -o pipefail
+          python3 tools/giong/tao.py --vao /tmp/danh-sach/can.jsonl.gz --ra /tmp/ra --mo-hinh "$RUNNER_TEMP/mo-hinh" \
+            --phan "${{ matrix.phan }}/${{ needs.gom.outputs.so_phan }}" --tien-trinh "$(nproc)" --het-phut 170 2>&1 | tee "$LOG"
+      - name: Gói file
+        if: always()
+        run: |
+          mkdir -p /tmp/goi /tmp/so && cp /tmp/ra/manifest-*.jsonl /tmp/ra/loi-*.jsonl /tmp/so/ 2>/dev/null || true
+          cd /tmp/ra && ls -d st3-* >/dev/null 2>&1 && tar cf "/tmp/goi/giong-${{ matrix.phan }}.tar" st3-* && ls -lh /tmp/goi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: giong-${{ matrix.phan }}
+          path: /tmp/goi
+          compression-level: 0
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: manifest-${{ matrix.phan }}
+          path: /tmp/so
+          retention-days: 90
+
+  ghep:
+    needs: [gom, tao]
+    if: always() && needs.gom.outputs.so_phan != '0' && needs.gom.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: manifest-*
+          path: /tmp/so
+      - uses: actions/download-artifact@v4
+        with:
+          name: danh-sach
+          path: /tmp/danh-sach
+      - name: Gộp, đếm, liệt kê chữ cần soát lại
+        run: |
+          set -o pipefail
+          gunzip -kf /tmp/danh-sach/can.jsonl.gz
+          echo "Lượt chạy: ${{ github.run_id }}" | tee "$LOG"
+          python3 tools/giong/tong_ket.py /tmp/so --ra /tmp/bao-cao --can /tmp/danh-sach/can.jsonl 2>&1 | tee -a "$LOG"; ma=$?
+          gzip -9 /tmp/bao-cao/manifest.jsonl
+          exit $ma
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_FILES: /tmp/bao-cao
+          REPORT_FILES_TO: giong-doc/ket-qua
+        run: bash .github/scripts/report.sh tao "${{ job.status }}" "$LOG"
+
+  web-that:
+    # Phần duy nhất đụng web thật; chỉ chạy khi bấm tay (người dùng đồng ý trước)
+    if: github.event_name == 'workflow_dispatch' && (inputs.che_do == 'chep' || inputs.che_do == 'bat' || inputs.che_do == 'tat')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      CHE_DO: ${{ inputs.che_do }}
+      CAC_RUN: ${{ inputs.cac_run }}
+      SITE_URL: ${{ vars.SITE_URL || 'https://35-198-247-83.sslip.io' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nạp khoá SSH
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.MAY_AO_SSH_KEY || secrets.ALWAYSDATA_SSH_KEY }}" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+      - name: Chép file lên thư mục audio dùng chung và ghi vào media_assets
+        if: env.CHE_DO == 'chep'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eo pipefail
+          [[ "$CAC_RUN" =~ ^[0-9]+(\ [0-9]+)*$ ]] || { echo "✘ Chép thì phải ghi mã các lượt tao ở ô cac_run" | tee -a "$LOG"; exit 1; }
+          ssh "$SSH_USER@$SSH_HOST" 'mkdir -p ~/lernbuch/incoming ~/lernbuch/shared/audio && df -h ~ | tail -1' | tee -a "$LOG"
+          for r in $CAC_RUN; do
+            rm -rf /tmp/tai && mkdir -p /tmp/tai /tmp/so/$r
+            gh run download "$r" -p 'manifest-*' -D "/tmp/so/$r"
+            gh run download "$r" -p 'giong-*' -D /tmp/tai
+            for t in $(find /tmp/tai -name '*.tar' | sort -V); do
+              ssh "$SSH_USER@$SSH_HOST" 'tar xf - -C ~/lernbuch/shared/audio --no-same-owner --no-same-permissions' < "$t"
+              echo "✔ Lượt $r: đã chép $(basename "$t") ($(tar tf "$t" | grep -c '\.mp3$') file)" | tee -a "$LOG"
+            done
+          done
+          python3 tools/giong/tong_ket.py /tmp/so --ra /tmp/bao-cao 2>&1 | tee -a "$LOG"
+          jq -c '{hash, path, text, voice, speed, bytes, duration_ms}' /tmp/bao-cao/manifest.jsonl > /tmp/manifest.jsonl
+          scp -q /tmp/manifest.jsonl "$SSH_USER@$SSH_HOST:lernbuch/incoming/giong-manifest.jsonl"
+          # Mọi file trong manifest phải có trên máy chủ, đúng số byte
+          jq -r '"\(.bytes) \(.path)"' /tmp/manifest.jsonl | sort > /tmp/can.txt
+          ssh "$SSH_USER@$SSH_HOST" 'cd ~/lernbuch/shared/audio && find st3-* -name "*.mp3" -printf "%s %p\n"' | sort > /tmp/co.txt
+          thieu=$(comm -23 /tmp/can.txt /tmp/co.txt | wc -l)
+          [ "$thieu" = 0 ] || { echo "✘ Thiếu hay khác cỡ $thieu file so với manifest: chưa ghi vào database" | tee -a "$LOG"; comm -23 /tmp/can.txt /tmp/co.txt | head -5 | tee -a "$LOG"; exit 1; }
+          ssh "$SSH_USER@$SSH_HOST" 'set -e; cd ~/lernbuch
+            php current/artisan app:audio-dang-ky incoming/giong-manifest.jsonl -n
+            rm -f incoming/giong-manifest.jsonl
+            echo "✔ Máy chủ có $(find shared/audio/st3-* -name "*.mp3" | wc -l) file giọng Lernbuch, $(du -sh shared/audio | cut -f1) cả thư mục audio; $(df -h ~ | tail -1)"' 2>&1 | tee -a "$LOG"
+      - name: Bật hay tắt giọng Lernbuch trên web
+        if: env.CHE_DO == 'bat' || env.CHE_DO == 'tat'
+        run: |
+          set -eo pipefail
+          if [ "$CHE_DO" = bat ]; then
+            ssh "$SSH_USER@$SSH_HOST" 'set -e; cd ~/lernbuch/shared/audio
+              n=$(find st3-* -name "*.mp3" 2>/dev/null | wc -l); [ "$n" -gt 0 ] || { echo "✘ Chưa có file nào, không bật"; exit 1; }
+              printf "{\"giong\":\"st3\",\"so_file\":%s,\"luc\":%s}\n" "$n" "$(date +%s)" > bo-giong.json.moi && mv bo-giong.json.moi bo-giong.json
+              echo "✔ Đã bật giọng Lernbuch ($n file)"' 2>&1 | tee -a "$LOG"
+          else
+            ssh "$SSH_USER@$SSH_HOST" 'rm -f ~/lernbuch/shared/audio/bo-giong.json; echo "✔ Đã tắt giọng Lernbuch: web đọc bằng giọng có sẵn của máy người học, file vẫn còn"' 2>&1 | tee -a "$LOG"
+          fi
+          co=$(curl -fsS --max-time 30 "$SITE_URL/app/hom-nay" | grep -c 'name="giong-doc"' || true)
+          mong=0; [ "$CHE_DO" = tat ] || mong=1
+          if [ "$co" = "$mong" ]; then echo "✔ Trang app của web thật: thẻ giong-doc $co" | tee -a "$LOG"; else echo "✘ Trang app của web thật có $co thẻ giong-doc, mong $mong" | tee -a "$LOG"; exit 1; fi
+      - name: Gọi thử một file qua web
+        if: env.CHE_DO == 'chep' || env.CHE_DO == 'bat'
+        run: |
+          set -eo pipefail
+          f=$(ssh "$SSH_USER@$SSH_HOST" 'cd ~/lernbuch/shared/audio && find st3-f4 -name "*.mp3" | head -1')
+          ma=$(curl -sS -o /tmp/a.mp3 -w '%{http_code} %{content_type}' --max-time 30 "$SITE_URL/audio/$f")
+          if [ "$ma" = "200 audio/mpeg" ]; then echo "✔ $SITE_URL/audio/$f trả $ma, $(stat -c %s /tmp/a.mp3) byte" | tee -a "$LOG"; else echo "✘ $SITE_URL/audio/$f trả $ma" | tee -a "$LOG"; exit 1; fi
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/report.sh "web-that" "${{ job.status }}" "$LOG"
