@@ -1363,13 +1363,13 @@ dat	pest	-	tests/Feature/GiaoDienTest.php	dòng giao diện cũ trong settings (
 dat	pest	-	tests/Feature/GiaoDienTest.php	cookie xem thử cũ "cu" không còn tác dụng; đường xem thử và trang quản trị giao diện đã bỏ
 dat	pest	-	tests/Feature/GiaoDienTest.php	trang đăng nhập quản trị không có data-skin
 dat	pest	-	tests/Feature/GiongLernbuchTest.php	chưa có file đánh dấu: giọng Piper như cũ, trang app không có thẻ meta; có rồi thì bật; AUDIO_BO_GIONG ép bật hay tắt
-dat	pest	-	tests/Feature/GiongLernbuchTest.php	đã bật: thẻ trả địa chỉ file của giọng chính (chữ bỏ phần trong ngoặc), chưa có file thì null
+dat	pest	-	tests/Feature/GiongLernbuchTest.php	đã bật: thẻ trả địa chỉ file của giọng chính theo đúng mặt trước như app tính, chưa có file thì null
 dat	pest	-	tests/Feature/GiongLernbuchTest.php	giọng lạ thì không nhận: manifest st4, st3-f6, có dấu / bị bỏ with data set "('st4-f4')"
 dat	pest	-	tests/Feature/GiongLernbuchTest.php	giọng lạ thì không nhận: manifest st4, st3-f6, có dấu / bị bỏ with data set "('st3-f6')"
 dat	pest	-	tests/Feature/GiongLernbuchTest.php	giọng lạ thì không nhận: manifest st4, st3-f6, có dấu / bị bỏ with data set "('st3-f4/../x')"
 dat	pest	-	tests/Feature/GiongLernbuchTest.php	giọng lạ thì không nhận: manifest st4, st3-f6, có dấu / bị bỏ with data set "('F4')"
 dat	pest	-	tests/Feature/GiongLernbuchTest.php	xoá sạch nội dung: xoá thư mục giọng và file đánh dấu, file khác giữ
-dat	pest	-	tests/Feature/GiongLernbuchTest.php	xuất thẻ: mặt trước nguyên văn và chữ bỏ ngoặc, câu ví dụ, câu mẫu giới từ; bỏ thẻ nháp, thẻ riêng
+dat	pest	-	tests/Feature/GiongLernbuchTest.php	xuất thẻ: mặt trước nguyên văn, câu ví dụ, câu mẫu giới từ; bỏ thẻ nháp, thẻ riêng
 dat	pest	-	tests/Feature/GiongLernbuchTest.php	xuất ngữ pháp, động từ, ảnh mỗi ngày: chỉ nội dung đang hiện
 dat	pest	-	tests/Feature/GiongLernbuchTest.php	xuất khoá học, lời thoại, câu đọc theo, bài mẫu nói; bài riêng, bài không phải giọng máy, bộ nháp thì không
 dat	pest	-	tests/Feature/GoiApiTest.php	GET goi: đủ khoá, so sánh đúng số trong database, sửa số thì đổi theo; chưa gói nào đang bán thì offers rỗng
