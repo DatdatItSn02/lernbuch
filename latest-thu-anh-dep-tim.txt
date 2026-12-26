@@ -1,0 +1,129 @@
+workflow: thu-anh-dep  job: tim  status: success
+commit: 3510fb7c91b596fbde64aaca67bb1bc37da56e55  ref: thu/anh-nghe-thuat  run: 51873257278
+
+KẾT QUẢ: 1734 ảnh tìm được, 1734 ảnh tải được, chọn 384 ảnh điểm cao nhất, 12 tờ
+
+----- cuối log -----
+1/112 fog: 0 ảnh
+2/112 misty forest: 21 ảnh
+3/112 foggy mountains: 21 ảnh
+4/112 morning fog valley: 21 ảnh
+5/112 sunrise mountains: 53 ảnh
+6/112 sunrise field: 53 ảnh
+7/112 sunset hills: 68 ảnh
+8/112 dusk: 110 ảnh
+9/112 dawn: 110 ảnh
+10/112 golden hour: 168 ảnh
+11/112 blue hour: 210 ảnh
+12/112 silhouette: 210 ảnh
+13/112 reflection lake: 251 ảnh
+14/112 mountain lake: 251 ảnh
+15/112 alps: 251 ảnh
+16/112 mountain range: 263 ảnh
+17/112 snow mountains: 321 ảnh
+18/112 summit clouds: 354 ảnh
+19/112 valley: 394 ảnh
+20/112 rolling hills: 405 ảnh
+21/112 meadow: 497 ảnh
+22/112 field sunset: 559 ảnh
+23/112 wheat field: 561 ảnh
+24/112 lavender: 577 ảnh
+25/112 poppy field: 577 ảnh
+26/112 lone tree: 595 ảnh
+27/112 tree silhouette: 595 ảnh
+28/112 sun rays forest: 601 ảnh
+29/112 autumn forest: 626 ảnh
+30/112 autumn road: 626 ảnh
+31/112 winter forest: 650 ảnh
+32/112 snow trees: 650 ảnh
+33/112 frost: 650 ảnh
+34/112 frozen lake: 650 ảnh
+35/112 glacier: 650 ảnh
+36/112 waterfall: 650 ảnh
+37/112 river valley: 659 ảnh
+38/112 canyon: 659 ảnh
+39/112 dunes: 659 ảnh
+40/112 ocean waves: 669 ảnh
+41/112 sea horizon: 688 ảnh
+42/112 long exposure sea: 688 ảnh
+43/112 beach sunset: 688 ảnh
+44/112 pier: 688 ảnh
+45/112 lighthouse: 719 ảnh
+46/112 sailboat: 737 ảnh
+47/112 boat lake: 762 ảnh
+48/112 island: 765 ảnh
+49/112 cliffs coast: 793 ảnh
+50/112 night sky stars: 793 ảnh
+51/112 milky way: 843 ảnh
+52/112 aurora: 843 ảnh
+53/112 moon: 895 ảnh
+54/112 clouds: 909 ảnh
+55/112 above the clouds: 909 ảnh
+56/112 storm: 909 ảnh
+57/112 rain: 932 ảnh
+58/112 rainbow: 934 ảnh
+59/112 city skyline: 958 ảnh
+60/112 city night: 991 ảnh
+61/112 night lights: 1036 ảnh
+62/112 bridge night: 1110 ảnh
+63/112 bridge fog: 1133 ảnh
+64/112 street night: 1159 ảnh
+65/112 light trails: 1159 ảnh
+66/112 old town: 1159 ảnh
+67/112 harbor night: 1159 ảnh
+68/112 ferris wheel: 1159 ảnh
+69/112 railway: 1201 ảnh
+70/112 train landscape: 1203 ảnh
+71/112 rooftops: 1203 ảnh
+72/112 castle: 1219 ảnh
+73/112 cathedral: 1219 ảnh
+74/112 aerial view: 1219 ảnh
+75/112 hot air balloon: 1219 ảnh
+76/112 birds flock: 1220 ảnh
+77/112 swan lake: 1220 ảnh
+78/112 horses field: 1220 ảnh
+79/112 deer: 1267 ảnh
+80/112 hiker: 1297 ảnh
+81/112 camping night: 1304 ảnh
+82/112 cabin: 1345 ảnh
+83/112 wind turbines: 1400 ảnh
+84/112 vineyard: 1416 ảnh
+85/112 winding road: 1417 ảnh
+86/112 mountain road: 1417 ảnh
+87/112 tunnel light: 1421 ảnh
+88/112 windmill: 1421 ảnh
+89/112 bokeh lights: 1433 ảnh
+90/112 panorama: 1439 ảnh
+91/112 landscape: 1504 ảnh
+92/112 wilderness: 1524 ảnh
+93/112 Germany landscape: 1524 ảnh
+94/112 Bavaria: 1562 ảnh
+95/112 Black Forest: 1599 ảnh
+96/112 Saxon Switzerland: 1599 ảnh
+97/112 Berlin: 1599 ảnh
+98/112 Hamburg: 1599 ảnh
+99/112 Cologne: 1599 ảnh
+100/112 Dresden: 1599 ảnh
+101/112 Königssee: 1599 ảnh
+102/112 Hallstatt: 1599 ảnh
+103/112 Austria mountains: 1599 ảnh
+104/112 Switzerland mountains: 1647 ảnh
+105/112 Matterhorn: 1647 ảnh
+106/112 Zurich: 1647 ảnh
+107/112 Lucerne: 1650 ảnh
+108/112 Vienna: 1666 ảnh
+109/112 Salzburg: 1666 ảnh
+110/112 Rhine: 1669 ảnh
+111/112 Baltic Sea: 1706 ảnh
+112/112 North Sea: 1734 ảnh
+đã tải 1734 ảnh nhỏ, 267 giây
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  CLIP 0/1734
+  CLIP 240/1734
+  CLIP 480/1734
+  CLIP 720/1734
+  CLIP 960/1734
+  CLIP 1200/1734
+  CLIP 1440/1734
+  CLIP 1680/1734
+KẾT QUẢ: 1734 ảnh tìm được, 1734 ảnh tải được, chọn 384 ảnh điểm cao nhất, 12 tờ
