@@ -1,0 +1,7 @@
+workflow: soat-anh  job: soat  status: success
+commit: b84226bafad1d59658e7b93b83205637c4da6ffa  ref: work/may-ao  run: 51869631725
+
+KẾT QUẢ: 99/99 ảnh, 9 tờ
+
+----- cuối log -----
+KẾT QUẢ: 99/99 ảnh, 9 tờ

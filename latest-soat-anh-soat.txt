@@ -1,9 +1,7 @@
-workflow: soat-anh  job: soat  status: failure
-commit: 9ae6151aea47821b02491c96c4d2c5e529846942  ref: work/may-ao  run: 51834971013
+workflow: soat-anh  job: soat  status: success
+commit: b84226bafad1d59658e7b93b83205637c4da6ffa  ref: work/may-ao  run: 51869631725
 
-✘ không tải được bo-bien-thanh-pho: HTTP 404 (bản 960px), HTTP 404 (bản gốc)
-KẾT QUẢ: 99/100 ảnh, 9 tờ
+KẾT QUẢ: 99/99 ảnh, 9 tờ
 
 ----- cuối log -----
-✘ không tải được bo-bien-thanh-pho: HTTP 404 (bản 960px), HTTP 404 (bản gốc)
-KẾT QUẢ: 99/100 ảnh, 9 tờ
+KẾT QUẢ: 99/99 ảnh, 9 tờ
