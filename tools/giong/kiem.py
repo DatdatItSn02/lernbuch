@@ -84,3 +84,8 @@ def lech(dinh_doc: str, nghe_duoc: str) -> float:
 
 # Câu dài máy nghe sai một hai chữ cái là thường: lệch dưới mức này coi như đúng
 DAT = 0.02
+
+
+def muc_dat(dinh_doc: str) -> float:
+    """Mức lệch còn coi là đúng của một khúc: khúc dài thì chặt hơn, để một từ ngắn bị lặp hay chèn thêm vẫn bị bắt."""
+    return min(DAT, 1.6 / max(1, len(gon(dinh_doc))))

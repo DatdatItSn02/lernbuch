@@ -8,6 +8,7 @@ import json
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 GOC = Path(__file__).resolve().parent
@@ -17,7 +18,7 @@ import tao  # noqa: E402
 from da_co import con_dung  # noqa: E402
 from doc_chu import cach_doc, doc_chu, so_dem, so_nam, so_thu_tu  # noqa: E402
 from giong import hash_audio  # noqa: E402
-from kiem import DAT, gon, lech, ma_am  # noqa: E402
+from kiem import DAT, gon, lech, ma_am, muc_dat  # noqa: E402
 from tong_ket import tong_ket  # noqa: E402
 
 try:
@@ -102,7 +103,13 @@ class CachDoc(unittest.TestCase):
 
     def test_ten_rieng_goc_nuoc_ngoai_thay_o_moi_cau(self):
         self.cap({"Phở ist eine Spezialität.": "Fö ist eine Spezialität.", "Herr Nguyen, bitte!": "Herr Nujen, bitte!", "Côte d’Ivoire": "Kot Diwoar.", "Ayşe Aydın": "Ayşe Aydin."})
-        self.assertEqual(doc_chu("Nguyens Haus", {}), "Nguyens Haus.")  # chỉ thay cả từ
+        self.assertEqual(doc_chu("Nguyens Haus", {}), "Nguyens Haus.")  # khoá không có gạch: chỉ thay cả từ
+
+    def test_khoa_co_gach_thay_dau_tu_hay_cuoi_tu(self):
+        self.cap({
+            "Der Toaster und das Toastbrot": "Der Tohster und das Tohstbrot.", "die Modalverben und die Verben": "die Modalwerben und die Werben.",
+            "das Verb": "das Verb.", "Der Raum muss gereinigt werden.": "Der Raum muss ge-reinigt werden.", "die Regierungschefin": "die Regierungsscheffin.",
+        })
 
     def test_ghi_tay_thang_luat_chung(self):
         self.assertEqual(doc_chu("bzw.  (beziehungsweise)"), "beziehungsweise.")
@@ -125,7 +132,28 @@ class MayNghe(unittest.TestCase):
         self.assertEqual(ma_am(gon("Wikipedia")), "3412")
 
 
+    def test_khuc_dai_thi_chat_hon(self):
+        dai = "Das Problem war klar und die Stadt hatte lange keinen Plan, eine alte Idee kam dann aus dem Rathaus zu uns zurück nach vorn."
+        self.assertEqual(muc_dat("das Haus."), DAT)
+        self.assertLess(muc_dat(dai), DAT)
+        # Một từ ngắn bị lặp trong câu dài vẫn là lệch
+        self.assertGreater(lech(dai, dai.replace("eine alte", "eine eine alte")), muc_dat(dai))
+        self.assertLessEqual(lech(dai, dai.lower()), muc_dat(dai))
+
+
 class Chay(unittest.TestCase):
+    def test_tach_khuc(self):
+        self.assertEqual(tao.tach_khuc("Guten Tag! Was darf es sein?"), ["Guten Tag! Was darf es sein?"])
+        a, b, c = "Ja, gern.", "Der erste Satz ist schon recht lang, aber er passt noch gut hinein.", "Dann kommt noch ein zweiter Satz, der auch nicht kurz ist, und endet hier."
+        self.assertEqual(tao.tach_khuc(f"{a} {b} {c}"), [f"{a} {b}", c])
+        cau = "Ein Satz " + "mit sehr vielen Wörtern " * 6 + "endet hier."
+        self.assertEqual(tao.tach_khuc(f"{cau} Ende."), [cau, "Ende."])  # câu dài hơn một khúc thì đứng một mình, không cắt giữa câu
+
+    def test_bo_cau_nen(self):
+        for nghe in ("Das deutsche Wort heißt der Zorn.", "das deutsche Wort heisst: der Zorn.", " Das deutsche Wort heißt, der Zorn."):
+            self.assertEqual(tao.bo_nen(nghe), "der Zorn.")
+        self.assertEqual(tao.bo_nen("Der Zorn."), "Der Zorn.")
+
     def test_chia_phan_du_va_khong_trung(self):
         ds = [{"giong": "st3-f4", "chu": "x" * (i % 17 + 1), "ma": f"{i:040x}"} for i in range(103)]
         phan = [tao.chia_phan(ds, f"{i}/5") for i in range(1, 6)]
@@ -185,7 +213,63 @@ class Chay(unittest.TestCase):
 
 
 @unittest.skipIf(np is None, "không có numpy, scipy")
+class DocLai(unittest.TestCase):
+    """Giọng máy và máy nghe giả: xem khi nào đọc lại, giữ lần nào, file nhiều khúc nối thế nào."""
+
+    def chay(self, chep, chu="Guten Morgen.", lan=4):
+        tieng = 0.1 * np.sin(2 * np.pi * 220 * np.arange(tao.TAN_SO) / tao.TAN_SO).astype(np.float32)
+        da_doc = []
+
+        def doc(c, giong):
+            da_doc.append(c)
+            return tieng, tao.TAN_SO
+
+        with mock.patch.object(tao, "doc", doc), mock.patch.object(tao, "chep", chep), mock.patch.dict(tao._may, {"tay": {}}, clear=True):
+            return tao.doc_khuc(chu, "st3-f4", lan), [c for c in da_doc if c != tao.NEN]
+
+    def test_nghe_dung_ngay_thi_doc_mot_lan(self):
+        (d, _, loi, lan), da_doc = self.chay(lambda may, y: "Das deutsche Wort heißt, guten Morgen.")
+        self.assertEqual((d, loi, lan, da_doc), (0.0, "guten Morgen.", 1, ["Guten Morgen."]))
+
+    def test_nghe_lech_thi_doc_lai_roi_giu_lan_tot_nhat(self):
+        loi = iter(["Guten Tag."] * 4 + ["Guten Morgan."] + ["Hallo."] * 3 + ["Guten Tag."] * 40)
+        (d, _, nghe, lan), da_doc = self.chay(lambda may, y: next(loi))
+        # Lần hai máy nghe chép "Morgan": khác một chữ cái, cùng âm, coi là đúng nên dừng
+        self.assertEqual((d, nghe, lan, len(da_doc)), (0.0, "Guten Morgan.", 2, 2))
+        (d, _, _, lan), da_doc = self.chay(lambda may, y: "Hallo.", lan=3)
+        self.assertGreater(d, tao.DAT)
+        self.assertEqual((lan, len(da_doc)), (3, 3))
+
+    def test_chu_dai_noi_nhieu_khuc_va_bao_khuc_lech(self):
+        cau = ["Der erste Satz ist schon recht lang und er steht hier ganz allein am Anfang vom Text.", "Der zweite Satz ist auch nicht kurz und er kommt gleich nach dem ersten Satz im Text."]
+        tieng = 0.1 * np.sin(2 * np.pi * 220 * np.arange(tao.TAN_SO * 4) / tao.TAN_SO).astype(np.float32)
+        dang = []
+        chu = " ".join(cau)
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(tao, "ghi_mp3", lambda y, duong: 1234), mock.patch.dict(tao._may, {"tay": {}}, clear=True), \
+                mock.patch.object(tao, "doc", lambda c, g: (dang.append(c), (tieng, tao.TAN_SO))[1]):
+            muc = {"giong": "st3-f4", "chu": chu, "ma": hash_audio("st3-f4", chu)}
+            with mock.patch.object(tao, "chep", lambda may, y: dang[-1]):
+                r = tao.mot(muc, d, 3)
+            self.assertEqual((dang, r["lech"], r["chep"]), (cau, 0.0, chu))
+            self.assertAlmostEqual(r["duration_ms"], 8000 + tao.NGHI * 1000, delta=60)
+            # Khúc thứ hai lặp một từ: cả file là còn lệch, và chỉ khúc đó đọc lại
+            dang.clear()
+            with mock.patch.object(tao, "chep", lambda may, y: dang[-1].replace("nicht kurz", "nicht nicht kurz")):
+                r = tao.mot(muc, d, 3)
+            self.assertGreater(r["lech"], tao.DAT)
+            self.assertEqual(dang, [cau[0], *[cau[1]] * 3])
+
+
+@unittest.skipIf(np is None, "không có numpy, scipy")
 class AmThanh(unittest.TestCase):
+    def test_lang_lau_giua_cau_la_la(self):
+        t = 0.1 * np.sin(2 * np.pi * 220 * np.arange(tao.TAN_SO) / tao.TAN_SO)
+        lang = lambda s: np.zeros(int(tao.TAN_SO * s))  # noqa: E731
+        self.assertAlmostEqual(tao.lang_dai_nhat(np.concatenate([t, lang(0.5), t])), 0.5, delta=0.03)
+        chu = "Das ist ein Satz mit einer Pause darin."
+        self.assertFalse(tao.nhip_la(np.concatenate([t, lang(0.5), t]), chu))
+        self.assertTrue(tao.nhip_la(np.concatenate([t, lang(1.4), t]), chu))
+
     def test_cat_lang_va_do_to(self):
         sr = 44100
         t = np.arange(sr) / sr

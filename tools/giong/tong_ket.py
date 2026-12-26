@@ -26,7 +26,7 @@ def tong_ket(vao: Path, ra: Path, can: Path | None = None) -> int:
     ra.mkdir(parents=True, exist_ok=True)
     (ra / "manifest.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in dong.values()), encoding="utf-8")
     nghi = sorted((x for x in dong.values() if x.get("lech", 0) > DAT), key=lambda x: (-x["lech"], x["text"]))
-    (ra / "nghi.jsonl").write_text("".join(json.dumps({k: x[k] for k in ("lech", "voice", "text", "doc", "nghe", "hash") if k in x}, ensure_ascii=False) + "\n" for x in nghi), encoding="utf-8")
+    (ra / "nghi.jsonl").write_text("".join(json.dumps({k: x[k] for k in ("lech", "voice", "text", "doc", "chep", "hash") if k in x}, ensure_ascii=False) + "\n" for x in nghi), encoding="utf-8")
 
     giong = Counter(x["voice"] for x in dong.values())
     gio = sum(x["duration_ms"] for x in dong.values()) / 3.6e6

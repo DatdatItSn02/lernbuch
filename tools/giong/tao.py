@@ -3,10 +3,12 @@
 
   python3 tools/giong/tao.py --vao can.jsonl --ra ra --mo-hinh ~/mo-hinh [--phan 3/20] [--tien-trinh 4] [--gioi-han 100]
 
-Vào: danh sách của gom.mjs, mỗi dòng {"giong", "chu", "ma"}. Mỗi chữ: đổi thành chữ để đọc (doc_chu.py), đọc, cho máy nghe chép lại rồi so
-(kiem.py). Lệch thì hỏi máy nghe thứ hai; vẫn lệch thì đọc lại (mỗi lần đọc một khác), tối đa --lan lần, giữ lần tốt nhất.
+Vào: danh sách của gom.mjs, mỗi dòng {"giong", "chu", "ma"}. Mỗi chữ: đổi thành chữ để đọc (doc_chu.py); chữ dài chia khúc theo câu (đọc cả
+đoạn một lần thì giọng máy hay lặp từ, chèn từ); đọc từng khúc, cho máy nghe chép lại rồi so (kiem.py). Khúc ngắn thì nghe kèm một câu nền
+tiếng Đức, vì từ đứng lẻ hay bị máy nghe đoán thành tiếng Anh. Lệch thì hỏi máy nghe thứ hai; vẫn lệch thì đọc lại (mỗi lần đọc một
+khác), tối đa --lan lần, giữ lần tốt nhất.
 Ra: <ra>/<giọng>/<2 ký tự>/<mã>.mp3 (24 kHz, một kênh, 48 kbps) và <ra>/manifest-<phần>.jsonl để máy chủ ghi vào media_assets, mỗi dòng có thêm
-"lech" (0 là nghe đúng) và lời máy nghe chép được nếu còn lệch, để soát lại bằng tay.
+"lech" (của khúc lệch nhất, 0 là nghe đúng) và "chep" (lời máy nghe chép được) để soát lại.
 Cần: sherpa-onnx, numpy, scipy, ffmpeg; mô hình tải bằng tai_mo_hinh.py.
 """
 from __future__ import annotations
@@ -14,6 +16,7 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import re
 import subprocess
 import sys
 import time
@@ -25,12 +28,17 @@ GOC = Path(__file__).resolve().parent
 sys.path[:0] = [str(GOC), str(GOC.parent / "audio")]
 from doc_chu import cach_doc, doc_chu  # noqa: E402
 from giong import duong_dan, hash_audio  # noqa: E402
-from kiem import DAT, lech  # noqa: E402
+from kiem import DAT, lech, muc_dat  # noqa: E402
 
 TAN_SO = 24000
 KBPS = 48
 DO_TO = -19.0  # LUFS đo trên phần có tiếng
 DINH = 0.89  # -1 dBFS
+KHUC = 90  # số ký tự nhiều nhất của một khúc gồm nhiều câu; một câu dài hơn thì vẫn là một khúc
+NGHI = 0.34  # giây lặng thêm giữa hai khúc; cộng phần chừa ở hai đầu khúc thành khoảng nửa giây
+LANG_LA = 0.9  # trong một khúc mà lặng quá chừng này giây là lạ
+NEN = "Das deutsche Wort heißt:"  # câu nền cho khúc ngắn
+NGAN = 40  # khúc từ chừng này ký tự trở xuống thì nghe kèm câu nền
 CHU_THICH = "KI-Stimme (Supertonic 3), lernbuch"
 
 _may: dict = {}
@@ -157,11 +165,79 @@ def chep(may: int, y) -> str:
     return s.result.text.strip()
 
 
+def bo_nen(s: str) -> str:
+    """Bỏ câu nền khỏi lời chép; máy nghe chép câu nền không ra thì giữ nguyên (khi đó coi như lệch)."""
+    return re.sub(r"^\W*(?:das |the )?\s*deutsche[ns]? wort hei(?:ß|ss)t\W*", "", s, flags=re.IGNORECASE)
+
+
+def lang_dai_nhat(y) -> float:
+    """Khoảng lặng dài nhất giữa khúc, tính bằng giây."""
+    import numpy as np
+
+    y = np.asarray(y, dtype=np.float32)
+    n = TAN_SO // 100
+    k = len(y) // n
+    if k < 3:
+        return 0.0
+    muc = np.sqrt((y[: k * n].reshape(k, n) ** 2).mean(axis=1) + 1e-12)
+    co = np.flatnonzero(muc > muc.max() * 10 ** (-40 / 20))
+    return float(np.diff(co).max() - 1) / 100 if len(co) > 1 else 0.0
+
+
 def nhip_la(y, chu: str) -> bool:
-    """Dài ngắn bất thường so với số chữ cái: giọng máy kéo dài, nuốt chữ hay lặng giữa chừng."""
+    """Dài ngắn bất thường so với số chữ cái, hay lặng lâu giữa chừng: giọng máy kéo dài, nuốt chữ, ngừng lạ."""
     n = sum(c.isalpha() for c in chu)
     giay = len(y) / TAN_SO
-    return giay > 1.6 + n / 7 or giay < 0.12 + n / 30
+    return giay > 1.6 + n / 7 or giay < 0.12 + n / 30 or lang_dai_nhat(y) > LANG_LA
+
+
+def tach_khuc(chu: str) -> list[str]:
+    """Chia chữ để đọc thành các khúc: mỗi khúc một hay vài câu liền nhau, không quá KHUC ký tự (câu dài hơn thì đứng một mình)."""
+    khuc: list[str] = []
+    for cau in re.split(r"(?<=[.!?])\s+", chu.strip()):
+        if khuc and len(khuc[-1]) + 1 + len(cau) <= KHUC:
+            khuc[-1] += " " + cau
+        else:
+            khuc.append(cau)
+    return khuc
+
+
+def nghe_lai(y, chu: str, giong: str) -> tuple[float, str]:
+    """Cho máy nghe chép lại một khúc: (lệch, lời chép được) của lần nghe gần đúng nhất, dừng ngay khi đã đúng."""
+    import numpy as np
+
+    cach = [(may, y) for may in (0, 1)]
+    if len(chu) <= NGAN:
+        nen = _may.setdefault("nen", {})
+        if giong not in nen:
+            nen[giong] = np.concatenate([xu_ly(*doc(NEN, giong)), np.zeros(int(TAN_SO * 0.22), np.float32)])
+        co_nen = np.concatenate([nen[giong], y])
+        cach = [(0, co_nen), (1, co_nen), *cach]
+    tot = (9.0, "")
+    for may, z in cach:
+        loi = chep(may, z)
+        loi = bo_nen(loi) if z is not y else loi
+        d = lech(chu, loi)
+        if d < tot[0]:
+            tot = (d, loi)
+        if d <= muc_dat(chu):
+            break
+    return tot
+
+
+def doc_khuc(chu: str, giong: str, so_lan: int):
+    """Đọc một khúc tới khi máy nghe chép đúng, tối đa so_lan lần: (lệch, sóng âm, lời chép được, số lần đọc)."""
+    tot = None
+    for lan in range(1, so_lan + 1):
+        y = xu_ly(*doc(chu, giong))
+        d, loi = nghe_lai(y, chu, giong)
+        if nhip_la(y, chu):
+            d += 0.5
+        if tot is None or d < tot[0]:
+            tot = (d, y, loi, lan)
+        if d <= muc_dat(chu):
+            break
+    return (*tot[:3], lan)
 
 
 def mot(muc: dict, ra: str, so_lan: int) -> dict:
@@ -172,25 +248,19 @@ def mot(muc: dict, ra: str, so_lan: int) -> dict:
     dinh_doc = doc_chu(chu, _may["tay"])
     if dinh_doc == "":
         return {**muc, "loi": "không có gì để đọc"}
-    tot = None
-    for lan in range(1, so_lan + 1):
-        y = xu_ly(*doc(dinh_doc, giong))
-        nghe = [chep(0, y)]
-        d = lech(dinh_doc, nghe[0])
-        if d > DAT:
-            nghe.append(chep(1, y))
-            d = min(d, lech(dinh_doc, nghe[1]))
-        if nhip_la(y, dinh_doc):
-            d += 0.5
-        if tot is None or d < tot[0]:
-            tot = (d, y, nghe, lan)
-        if d <= DAT:
-            break
-    d, y, nghe, lan_tot = tot
+    import numpy as np
+
+    khuc = [(k, *doc_khuc(k, giong, so_lan)) for k in tach_khuc(dinh_doc)]
+    nghi = np.zeros(int(TAN_SO * NGHI), np.float32)
+    song = [x for _, _, y, _, _ in khuc for x in (nghi, y)][1:]
+    y = np.concatenate(song)
+    # Khúc nào lệch quá mức của khúc đó thì cả file là còn lệch
+    con_lech = [d for k, d, _, _, _ in khuc if d > muc_dat(k)]
     dd = duong_dan(giong, ma)
     byte = ghi_mp3(y, Path(ra) / dd)
     return {"hash": ma, "path": dd, "text": chu, "voice": giong, "speed": "normal", "bytes": byte, "duration_ms": round(len(y) / TAN_SO * 1000),
-            "lech": round(d, 4), "lan": lan, **({"doc": dinh_doc} if dinh_doc.rstrip(".") != chu.rstrip(".") else {}), **({"nghe": nghe} if d > DAT else {})}
+            "lech": round(max(max(con_lech), DAT * 1.01) if con_lech else 0.0, 4), "lan": max(k[4] for k in khuc),
+            **({"doc": dinh_doc} if dinh_doc.rstrip(".") != chu.rstrip(".") else {}), "chep": " ".join(k[3] for k in khuc)}
 
 
 # ---------------------------------------------------------------- chạy

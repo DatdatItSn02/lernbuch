@@ -199,9 +199,12 @@ def _viet_hoa(s: str) -> str:
 
 @lru_cache(maxsize=1)
 def tu_rieng() -> tuple[tuple[re.Pattern[str], str], ...]:
-    """Từ, tên riêng gốc nước ngoài giọng máy đọc sai (mục "tu" của cach-doc.json): thay ở mọi câu có nó."""
+    """
+    Từ giọng máy đọc sai (mục "tu" của cach-doc.json), thay ở mọi câu có nó. Khoá "Toast-" là mọi từ bắt đầu bằng Toast (Toaster, Toastbrot),
+    "-verben" là mọi từ kết thúc bằng verben (Modalverben), không có gạch là đúng cả từ.
+    """
     tu = json.loads(FILE_CACH_DOC.read_text(encoding="utf-8")).get("tu", {}) if FILE_CACH_DOC.is_file() else {}
-    return tuple((re.compile(rf"(?<!\w){re.escape(k)}(?!\w)"), v) for k, v in tu.items())
+    return tuple((re.compile((r"(?<=\w)" if k.startswith("-") else r"(?<!\w)") + re.escape(k.strip("-")) + ("" if k.endswith("-") else r"(?!\w)")), v) for k, v in tu.items())
 
 
 def _doc(chu: str) -> str:
