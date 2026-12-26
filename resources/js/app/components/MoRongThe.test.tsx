@@ -35,30 +35,29 @@ afterEach(async () => {
 });
 
 describe('docMoRong', () => {
-    it('bỏ dấu / [] ở IPA, bỏ mục rỗng hay lạ, tối đa 6; nguồn Wiktionary', () => {
+    it('bỏ dấu / [] ở IPA, bỏ mục rỗng hay lạ, tối đa 6', () => {
         const m = docMoRong(EXTRA);
         expect(m.ipa).toBe('ˈbʁøːtçən');
-        expect(m.ipaWiktionary).toBe(true);
         expect(m.cumTu).toEqual(['frische Brötchen', 'Brötchen holen']);
         expect(m.mau).toEqual([{ pattern: 'mit + Dat.', question: 'Womit?', meaning: 'with', example: 'Ein Brötchen mit Käse, bitte.' }]);
         expect(docMoRong({ collocations: Array.from({ length: 9 }, (_, i) => `c${i}`) }).cumTu).toHaveLength(6);
-        expect(docMoRong({ ipa: '[tɪʃ]', ipa_source: 'editorial' })).toMatchObject({ ipa: 'tɪʃ', ipaWiktionary: false });
+        expect(docMoRong({ ipa: '[tɪʃ]' }).ipa).toBe('tɪʃ');
     });
 
     it('extra null, rỗng hay sai kiểu thì không có gì', () => {
         for (const x of [null, undefined, {}, { ipa: 3, collocations: 'a', patterns: {} }, { ipa: ' // ' }]) {
-            expect(docMoRong(x as Record<string, unknown> | null)).toEqual({ ipa: null, ipaWiktionary: false, cumTu: [], mau: [] });
+            expect(docMoRong(x as Record<string, unknown> | null)).toEqual({ ipa: null, cumTu: [], mau: [] });
         }
     });
 });
 
 describe('Thẻ từ: phát âm, cụm từ, mẫu giới từ', () => {
-    it('có đủ: IPA dưới từ (lang de-fonipa, nhãn đọc), dòng ghi công dẫn tới trang nguồn, hai khối ở tab Nghĩa', async () => {
+    it('có đủ: IPA dưới từ (lang de-fonipa, nhãn đọc), hai khối ở tab Nghĩa; không có dòng nguồn (ghi công ở trang Nguồn và giấy phép)', async () => {
         await moThe({ extra: EXTRA });
         const ipa = screen.getByLabelText('Phiên âm: ˈbʁøːtçən');
         expect(ipa.textContent).toBe('/ˈbʁøːtçən/');
         expect(ipa.getAttribute('lang')).toBe('de-fonipa');
-        expect(screen.getByRole('link', { name: 'Phiên âm: Wiktionary, CC BY-SA 4.0' }).getAttribute('href')).toBe('/vi/quellen');
+        expect(screen.queryByText(/Wiktionary/)).toBeNull();
         const panel = screen.getByRole('tabpanel');
         expect(within(panel).getByRole('heading', { name: 'Cụm từ thường gặp' })).toBeTruthy();
         expect(within(panel).getByText('Brötchen holen').getAttribute('lang')).toBe('de');
@@ -66,12 +65,6 @@ describe('Thẻ từ: phát âm, cụm từ, mẫu giới từ', () => {
         expect(within(panel).getByText('mit + Dat.').className).toContain('font-bold');
         expect(within(panel).getByText('with').getAttribute('lang')).toBe('en');
         expect(within(panel).getAllByRole('button', { name: 'Nghe câu ví dụ' }).length).toBeGreaterThanOrEqual(3);
-    });
-
-    it('IPA không từ Wiktionary thì không có dòng ghi công', async () => {
-        await moThe({ extra: { ipa: 'ˈbʁøːtçən', ipa_source: 'editorial' } });
-        expect(screen.getByLabelText('Phiên âm: ˈbʁøːtçən')).toBeTruthy();
-        expect(screen.queryByRole('link', { name: /Wiktionary/ })).toBeNull();
     });
 
     it('thẻ không có extra thì không có khối nào', async () => {

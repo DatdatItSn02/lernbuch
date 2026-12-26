@@ -7,7 +7,7 @@ import { KhoiGiaiThichAi } from '../components/ai/GiaiThichAi';
 import { GiaiThich } from '../components/GiaiThich';
 import { HinhSao } from '../components/HinhSao';
 import { KhungXuong, Xuong } from '../components/KhungXuong';
-import { docMoRong, KhoiMoRong, NguonPhienAm } from '../components/MoRongThe';
+import { docMoRong, KhoiMoRong } from '../components/MoRongThe';
 import { HopGhiChu } from '../components/nguPhap/HopGhiChu';
 import { NutVe } from '../components/NutVe';
 import { Phieu } from '../components/Phieu';
@@ -510,7 +510,6 @@ function MeaningTab({ word, onGiaiThich }: { word: TheChiTiet; onGiaiThich: (d: 
             )}
             {word.mt && <p className="mt-3 text-label text-ink-2">{t('chung.dichMay')}</p>}
             <KhoiGiaiThichAi the={word} onCo={onGiaiThich} />
-            <NguonPhienAm m={moRong} className={word.ai_explain && !word.ai_explain.reviewed ? 'mt-1' : 'mt-4'} />
         </>
     );
 }

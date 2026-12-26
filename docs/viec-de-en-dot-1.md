@@ -196,6 +196,8 @@ scp -i "$env:USERPROFILE\.ssh\lernbuch_deploy" -r "<…>\DU LIEU WEB\lo trinh ho
 
 IPA lấy từ Wiktionary (CC BY-SA 4.0): phải ghi công ở chỗ người học thấy.
 
+**Sửa 26/12/2026** (người dùng: "bỏ phần nguồn ở cuối"): Thẻ từ không còn dòng "Phiên âm: Wiktionary, CC BY-SA 4.0"; ghi công ở trang dưới đây, link ở Cài đặt, Trợ giúp và ở Điều khoản.
+
 - Trang công khai `/{tieng}/quellen` (route `cong-khai.nguon`): liệt kê mọi dòng `content_sources` chưa xoá có ô `attribution` khác trống. Mỗi dòng: tên, giấy phép, lời ghi công, link. Không có dòng nào thì trang vẫn 200 với một câu. Hai tiếng. Luôn 200 như bảng giá, không theo công tắc trang công khai.
 - Link tới trang: một câu trong `phap-ly/{vi,en}/dieu-khoan.blade.php` (không đổi phiên bản điều khoản), và dòng dưới khối IPA ở Thẻ từ (B2).
 - Không sửa `layouts/*.blade.php` (phiên Giao diện L giữ).

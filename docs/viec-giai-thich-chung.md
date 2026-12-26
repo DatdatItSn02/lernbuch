@@ -1,6 +1,6 @@
 # Lời giải thích AI lưu chung cho mọi người
 
-Viết và làm 26/12/2026, nhánh `work/giai-thich-chung`. **Chưa lên `main`: chờ người dùng xem ảnh và đồng ý** (có đổi màn hình, có một migration).
+Viết và làm 26/12/2026, nhánh `work/giai-thich-chung`. Người dùng xem ảnh rồi trả lời 26/12 23:59: "bỏ phần nguồn ở cuối sau đó đẩy lên main" (có đổi màn hình, có một migration).
 
 ## 1. Người dùng yêu cầu gì
 
@@ -38,6 +38,7 @@ Sửa chữ ở trang quản trị thì tính là đã duyệt. Bản đã duy�
 - **Chưa có bản nào**: một dòng "Giải thích từ này" ở cuối tab Nghĩa, sau nghĩa, mẹo, câu ví dụ và ghi chú. Chỉ hiện với tài khoản dùng được AI. Còn từ 5 lượt trở xuống thì dòng phụ nói còn mấy lượt.
 - **Bấm**: khung chờ hiện đúng chỗ đó, chữ về thì mờ dần vào. Chưa khai ngày sinh hay chưa đồng ý thì hai bước đó mở trong phiếu, xong là AI viết luôn, không phải bấm lại.
 - **Đã có bản**: hiện sẵn khi mở thẻ. Đoạn nghĩa và cách dùng, ô cam "Lỗi hay gặp", "Thêm ví dụ" (cùng kiểu ô câu của thẻ, có nút nghe, bấm từng chữ để tra; câu nào trùng câu của thẻ thì bỏ), cuối cùng là "AI viết, có thể sai." và nút Báo lỗi.
+- **Dòng nguồn ở cuối tab đã bỏ** ("Phiên âm: Wiktionary, CC BY-SA 4.0"; người dùng 26/12 23:59). Giấy phép CC BY-SA vẫn đòi ghi công, nên phần ghi công nằm ở trang Nguồn và giấy phép (`/{tieng}/quellen`), link ở Cài đặt, Trợ giúp (nay luôn có, trước chỉ có khi web bật giọng Lernbuch) và ở Điều khoản. Đừng bỏ link đó.
 - **Máy tính** (từ `56rem`): cột trái (từ, ảnh, nút nghe) đứng yên khi cuộn, vì cột phải nay dài hơn.
 - **Trong phiên học**: nút phụ "Giải thích từ này" sau khi lật thẻ hay trả lời; thẻ đã có bản lưu thì ai cũng thấy nút, bấm là có ngay.
 

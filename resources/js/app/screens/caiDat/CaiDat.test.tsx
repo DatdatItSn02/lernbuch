@@ -590,6 +590,8 @@ describe('Cài đặt: danh sách nhóm', () => {
             expect(await screen.findByRole('button', { name: 'Đăng xuất' })).toBeTruthy();
             expect(screen.getByRole('link', { name: 'Câu hỏi thường gặp' }).getAttribute('href')).toBe('/tro-giup');
             expect(screen.queryByText(/do máy tạo/)).toBeNull();
+            // Chỗ ghi công duy nhất trong app (phiên âm từ Wiktionary): có cả khi chưa bật giọng Lernbuch
+            expect(screen.getByRole('link', { name: 'Nguồn và giấy phép' }).getAttribute('href')).toBe('/vi/quellen');
         });
 
         it('web đã bật giọng Lernbuch: Trợ giúp nói rõ giọng đọc do máy tạo, dẫn tới trang nguồn', async () => {
