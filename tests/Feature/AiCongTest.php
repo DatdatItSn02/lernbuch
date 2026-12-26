@@ -41,6 +41,8 @@ it('tắt công tắc giữa hai lượt thì lượt sau bị chặn ở mọi 
     $d = duongAi($ten, $user);
     $this->actingAs($user)->postJson($d['url'], $d['than'])->assertOk();
 
+    // Lời giải thích từ đã lưu thì xem được cả khi AI tắt (GiaiThichChungTest); ở đây cần lượt sau tới cổng
+    DB::table('card_ai_explanations')->delete();
     CaiDatAi::luu(['enabled' => false], null);
     $d = duongAi($ten, $user);
     $this->postJson($d['url'], $d['than'])->assertStatus(503)->assertJsonPath('code', 'ai_tam_tat');

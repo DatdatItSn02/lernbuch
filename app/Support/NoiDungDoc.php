@@ -71,7 +71,9 @@ final class NoiDungDoc
             ->where('cards.status', 'published')->whereNull('cards.deleted_at')->select(['card_ai_explanations.id', 'card_ai_explanations.content']);
 
         foreach ($q->lazyById(1000, 'card_ai_explanations.id', 'id') as $d) {
-            foreach (self::mang($d->content)['examples'] ?? [] as $v) {
+            $cau = self::mang($d->content)['examples'] ?? null;
+
+            foreach (is_array($cau) ? $cau : [] as $v) {
                 if (is_array($v) && is_string($v['de'] ?? null)) {
                     yield self::cau($v['de']);
                 }

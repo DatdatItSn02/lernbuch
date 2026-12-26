@@ -22,7 +22,10 @@ it('thân hợp lệ: trả đúng khuôn của loại, meta, nhật ký đúng 
 
     $r = $this->postJson($d['url'], $d['than'])->assertOk()->assertJsonStructure(['data', 'meta' => ['cached', 'limit', 'used', 'remaining', 'reset_at']]);
 
-    expect(array_keys($r->json('data')))->toBe(array_keys(KhuonAi::KHUON[$d['loai']]))
+    // Giải thích từ trả bản đã lưu cho mọi người: thêm mã và dấu đã duyệt (GiaiThichTu)
+    $khoa = array_keys(KhuonAi::KHUON[$d['loai']]);
+
+    expect(array_keys($r->json('data')))->toBe($d['loai'] === 'word' ? ['id', ...$khoa, 'reviewed'] : $khoa)
         ->and(aiGia()->daNhan)->toHaveCount(1)
         ->and(aiGia()->daNhan[0]->loai)->toBe($d['loai'])
         ->and(DB::table('ai_requests')->where('status', 'ok')->value('kind'))->toBe($d['loai'])

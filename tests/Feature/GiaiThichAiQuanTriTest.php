@@ -69,7 +69,8 @@ it('sửa: đổi chữ thì lưu cả bốn phần, thành đã duyệt, có nh
     Livewire::test(EditGiaiThichAi::class, ['record' => $this->brot->id])->fillForm([
         'meaning' => '  Bánh mì nói chung.  ', 'usage' => '',
         'examples' => [['de' => 'Das Brot ist frisch.', 'vi' => 'Bánh mì còn mới.'], ['de' => 'Ich kaufe Brot.', 'vi' => 'Tôi mua bánh mì.']],
-        'common_mistakes' => ['Nói "ein Brot" khi muốn nói một lát bánh.'],
+        // Ô lặp một cột: trong form mỗi dòng là một mảng có khoá là tên ô
+        'common_mistakes' => [['chu' => ' Nói "ein Brot" khi muốn nói một lát bánh. ']],
     ])->call('save')->assertHasNoFormErrors();
     $d = $this->brot->fresh();
     expect($d->content)->toEqual([
