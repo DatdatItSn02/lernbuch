@@ -194,7 +194,7 @@ export function KhoiGiaiThichAi({ the, onCo }: { the: TheChiTiet; onCo: (d: Giai
                         <div className="mt-2 flex min-h-11 items-center justify-between gap-3 text-label text-ink-2">
                             <p>{t('ai.aiVietCoTheSai')}</p>
                             {toi && !toi.guest && (
-                                <button ref={nutBao} type="button" onClick={() => setMoBao(true)} aria-haspopup="dialog" className="-mr-2.5 inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md px-2.5 font-semibold hover:bg-sunken hover:text-ink">
+                                <button ref={nutBao} type="button" onClick={() => setMoBao(true)} aria-haspopup="dialog" aria-label={t('ai.baoLoiGiaiThich')} className="-mr-2.5 inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md px-2.5 font-semibold hover:bg-sunken hover:text-ink">
                                     <Flag size={16} aria-hidden="true" />
                                     {t('hoTro.baoLoi')}
                                 </button>

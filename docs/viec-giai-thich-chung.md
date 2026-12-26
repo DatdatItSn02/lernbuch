@@ -48,7 +48,7 @@ Code: `components/ai/GiaiThichAi.tsx` (`KhoiGiaiThichAi`, `GiaiThichTrongPhien`)
 - Pest: `GiaiThichChungTest` (người đầu tốn lượt, người sau không; người không dùng AI, khách; khoá khi bấm cùng lúc; đổi nghĩa thì viết lại; bản đã duyệt giữ; hỏng khuôn; phiên học), `GiaiThichAiQuanTriTest`, `AiGiaiThichTuApiTest`, `BaoLoiQuanTriTest`.
 - Vitest: `components/ai/GiaiThichAi.test.tsx`, `lib/ai.test.ts`.
 - Trình duyệt: `ai.spec.ts` (ba ca), `ban-phim-g2.spec.ts`, `hoi-ai.spec.ts`, `quan-tri.spec.ts`. Lời giải thích lưu chung nên **mỗi ca và mỗi cỡ màn hình dùng một từ riêng**; "dreißig" có sẵn một bản từ `NoiDungThuSeeder::giaiThichAiMau`.
-- Test nào cần AI thật sự được gọi lại cho cùng một thẻ thì xoá dòng `card_ai_explanations` giữa hai lần, hoặc dùng chức năng khác (`traAi()` trong `AiCacheTest`).
+- Test nào cần AI thật sự được gọi lại cho cùng một thẻ thì xoá dòng `card_ai_explanations` giữa hai lần, hoặc dùng chức năng khác (`hoiTraTuAi()` trong `AiCacheTest`).
 
 ## 6. Khi đưa lên `main`
 

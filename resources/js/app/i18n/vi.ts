@@ -1731,6 +1731,7 @@ export const vi = {
         dangViet: 'AI đang viết lời giải thích…',
         themViDu: 'Thêm ví dụ',
         aiVietCoTheSai: 'AI viết, có thể sai.',
+        baoLoiGiaiThich: 'Báo lỗi lời giải thích',
         hetLuotHomNay: 'Bạn đã dùng hết lượt AI hôm nay.',
         dangTraLoi: 'AI đang trả lời…',
         nghia: 'Nghĩa',

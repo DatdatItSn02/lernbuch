@@ -141,6 +141,10 @@ final class GiaiThichTu
     }
 
     /**
+     * Gọi hai lần có thể ra hai kết quả: trong lúc chờ khoá, người khác vừa lưu một bản.
+     *
+     * @phpstan-impure
+     *
      * @param  array<string, string>  $nghia
      * @return array{data: array<string, mixed>, meta: array{cached: bool, limit: int, used: int, remaining: int, reset_at: int}}|null
      */

@@ -236,12 +236,14 @@ describe('Trang thẻ: từ đã có lời giải thích', () => {
         await mo(tuyenThe(1, { ai_explain: { ...KET_QUA, reviewed: true } }));
         expect(within(khoi()).getByRole('heading', { level: 2 }).textContent).toBe('Giải thích thêm');
         expect(screen.queryByText('AI viết, có thể sai.')).toBeNull();
-        expect(within(khoi()).queryByRole('button', { name: 'Báo lỗi' })).toBeNull();
+        expect(within(khoi()).queryByRole('button', { name: /^Báo lỗi/ })).toBeNull();
     });
 
     it('Báo lỗi ở cuối khối: gửi đúng lời giải thích, cảm ơn, đóng thì tiêu điểm về nút', async () => {
         const goi = await mo({ ...tuyenThe(1, { ai_explain: KET_QUA }), 'POST /api/v1/bao-loi': () => ({ status: 201, json: { data: { id: 5 } } }) });
-        const bao = within(khoi()).getByRole('button', { name: 'Báo lỗi' });
+        // Tên đọc nói rõ báo lỗi cái gì, để không trùng với Báo lỗi trong phiếu ba chấm
+        const bao = within(khoi()).getByRole('button', { name: 'Báo lỗi lời giải thích' });
+        expect(bao.textContent).toBe('Báo lỗi');
         bao.focus();
         fireEvent.click(bao);
         const phieu = screen.getByRole('dialog', { name: 'Báo lỗi' });
@@ -260,7 +262,7 @@ describe('Trang thẻ: từ đã có lời giải thích', () => {
     it('khách xem thử thấy lời giải thích nhưng không có nút Báo lỗi', async () => {
         await mo(tuyenThe(1, { ai_explain: KET_QUA }), { state: 'hidden' }, { guest: true });
         expect(screen.getByText('AI viết, có thể sai.')).toBeTruthy();
-        expect(within(khoi()).queryByRole('button', { name: 'Báo lỗi' })).toBeNull();
+        expect(within(khoi()).queryByRole('button', { name: /^Báo lỗi/ })).toBeNull();
     });
 
     it('phiếu ba chấm: Báo lỗi có thêm lựa chọn Lời giải thích của AI', async () => {

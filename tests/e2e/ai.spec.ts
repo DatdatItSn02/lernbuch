@@ -146,7 +146,7 @@ test('từ đã có lời giải thích: người không dùng AI cũng thấy n
         await expect(page.getByRole('button', { name: 'Nghe', exact: true })).toBeInViewport();
     }
 
-    await khoi(page).getByRole('button', { name: 'Báo lỗi' }).click();
+    await khoi(page).getByRole('button', { name: 'Báo lỗi lời giải thích' }).click();
     const phieu = page.getByRole('dialog', { name: 'Báo lỗi' });
     await phieu.getByRole('radio', { name: 'Sai nghĩa' }).check();
     await phieu.getByRole('button', { name: 'Gửi báo lỗi' }).click();

@@ -287,6 +287,15 @@ const CANH = [
             c('f-cuon', { bt: 'da-giai-thich', buoc: async (p) => { await p.evaluate(() => window.scrollTo(0, 1e6)); await p.waitForTimeout(300); } }),
         ];
     }),
+    // gc = thẻ die Eltern của ảnh người dùng gửi 26/12, giao diện tiếng Anh: a chưa bấm, b vừa bấm xong, c đã có sẵn (cả trang), d đã có sẵn, cuộn xuống cuối
+    ...[['dien-thoai'], ['may-tinh'], ['dien-thoai', true], ['may-tinh', true]].flatMap(([co, toi], i) => {
+        const bam = async (p) => { await p.getByRole('button', { name: /^Explain this word/ }).click(); await p.waitForTimeout(900); };
+        const cuoi = async (p) => { await p.evaluate(() => window.scrollTo(0, 1e6)); await p.waitForTimeout(300); };
+        const c = (ten, them = {}) => ({ ten: `gc${i}${ten}-${co}${toi ? '-toi' : ''}`, co, toi, ai: true, tieng: 'en', bt: 'eltern', d: '/tu/1', ...them });
+        return [
+            c('a-moi', { buoc: cuoi }), c('b-xong', { buoc: bam }), c('c-san', { bt: 'eltern-co', caTrang: true }), c('d-cuon', { bt: 'eltern-co', buoc: cuoi }),
+        ];
+    }),
     // gb = các trạng thái khác của lời giải thích: sắp hết lượt, hết lượt (bấm thì báo), cổng AI trong phiếu, báo lỗi, bản đã duyệt, ít nội dung, phiên học
     ...[['dien-thoai'], ['may-tinh'], ['hep', true]].flatMap(([co, toi], i) => {
         const bam = async (p) => { await p.getByRole('button', { name: /^Giải thích từ này/ }).click(); await p.waitForTimeout(700); };

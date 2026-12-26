@@ -456,6 +456,21 @@ Object.assign(API, {
 // Đợt 26: đề 30 (A1 đủ bốn phần thi), đề 31 (B1 Sprechen, bài nói dài) cho chế độ thi
 Object.assign(API, API_THI);
 
+const ELTERN = {
+    front: 'die Eltern', article: 'die', word: 'Eltern', gender: null, level: 'A1', meanings: { vi: 'bố mẹ', en: 'parents' }, image_url: '/anh/bia/k02-600.jpg',
+    topic: { slug: 'x', name: 'Meine Familie — My family' }, extra: { ipa: 'ˈɛltɐn', ipa_source: 'wiktionary', collocations: ['bei den Eltern wohnen'] },
+    examples: [
+        { id: 31, sentence: 'Meine Eltern leben in Vietnam.', translations: { en: 'My parents live in Vietnam.' } }, { id: 32, sentence: 'Meine Eltern wohnen nicht weit weg.', translations: { en: "My parents don't live far away." } },
+        { id: 33, sentence: 'Meine Eltern kommen am Sonntag zum Essen.', translations: { vi: 'Chủ nhật bố mẹ mình đến ăn cơm.' } },
+    ],
+    nav: { index: 2, total: 27, prev: { id: 6, front: 'die Familie' }, next: { id: 2, front: 'der Vater' } },
+};
+const ELTERN_AI = {
+    id: 72, reviewed: false, meaning: 'The parents (father and mother).', usage: "It is a plural noun in German, always used with the article 'die'. It does not have a singular form.",
+    examples: [{ de: 'Meine Eltern wohnen in Berlin.', vi: 'My parents live in Berlin.' }, { de: 'Ich liebe meine Eltern.', vi: 'I love my parents.' }],
+    common_mistakes: ["Using it as a singular noun (e.g., 'Mein Eltern' is wrong, it must be 'Meine Eltern').", "Trying to find a singular form like 'der Elternteil' (which means 'parent' as a single person, but is rarely used in daily conversation)."],
+};
+
 export const BIEN_THE: Record<string, () => Record<string, Muc>> = {
     // Bài nghe của khoá học: tên có mã và loại, ảnh là bìa chương
     'nghe-k03': () => thay('/api/v1/nghe/5', { title: 'K03A · Was ist das? · Dialog', questions: undefined }),
@@ -479,6 +494,9 @@ export const BIEN_THE: Record<string, () => Record<string, Muc>> = {
     // Thẻ đã có lời giải thích AI lưu sẵn; bản đã duyệt; sắp hết lượt; hết lượt; đang viết (không trả lời); lỗi
     'da-giai-thich': () => ({ ...toiAi({}), ...Object.fromEntries([1, 2, 3, 5].map((i) => Object.entries(thay(`/api/v1/the/${i}`, { ai_explain: LOI_GIAI }))[0])) }),
     'da-duyet': () => thay('/api/v1/the/1', { ai_explain: { ...LOI_GIAI, reviewed: true } }),
+    // Thẻ die Eltern trong ảnh người dùng gửi 26/12 (giao diện tiếng Anh): chưa bấm, và đã có lời giải thích (chữ AI đã viết trên web thật)
+    'eltern': () => ({ ...toiAi({}), '/api/v1/the/1': { data: theGia(1, ELTERN) }, '/api/v1/ai/giai-thich-tu': () => ({ data: ELTERN_AI, meta: { cached: false, limit: 50, used: 4, remaining: 46, reset_at: 1764262800 } }) }),
+    'eltern-co': () => ({ '/api/v1/the/1': { data: theGia(1, { ...ELTERN, ai_explain: ELTERN_AI }) } }),
     'sap-het': () => toiAi({ limit: 5, used: 2 }),
     'het-luot-ai': () => toiAi({ limit: 5, used: 5 }),
     'moi-giai-thich': () => toiAi({}),
