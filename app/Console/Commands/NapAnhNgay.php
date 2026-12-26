@@ -14,6 +14,7 @@ use Throwable;
 /**
  * Nạp ảnh mỗi ngày kèm từ vựng từ một file JSON (giao diện L, đợt 3). Theo `code`: chưa có thì tạo, có rồi thì cập nhật chữ
  * và thay hết các từ (không tải lại ảnh, không đổi trạng thái, trừ --tai-lai). Một ảnh hỏng thì bỏ qua ảnh đó, làm tiếp.
+ * Mục có `"status": "off"` là ảnh ngừng dùng (nguồn đã mất, không soát lại được): đã có trong kho thì tắt, chưa có thì không tạo.
  * Dạng file: docs/viec-giao-dien-l-dot-3.md mục 1.6; mẫu: tests/fixtures/anh-ngay/manifest-thu.json.
  */
 class NapAnhNgay extends Command
@@ -52,6 +53,12 @@ class NapAnhNgay extends Command
                 continue;
             }
 
+            if (($muc['status'] ?? null) === 'off') {
+                $bang[] = [$ma, $this->tat($ma), 'ảnh ngừng dùng'];
+
+                continue;
+            }
+
             if ($this->option('thu')) {
                 $bang[] = [$ma, DailyPhoto::withTrashed()->where('code', $ma)->exists() ? 'sẽ cập nhật' : 'sẽ tạo', count($muc['words'] ?? []).' từ'];
 
@@ -73,6 +80,24 @@ class NapAnhNgay extends Command
         $this->info(sprintf('Tạo mới %d, cập nhật %d, bỏ qua %d. Kho ảnh dùng %.1f trên %d MB.', $dem['moi'], $dem['sua'], $dem['bo'], KhoAnhNgay::daDung() / 1048576, (int) config('anh_ngay.tran_mb')));
 
         return self::SUCCESS;
+    }
+
+    /** Ảnh ngừng dùng: đang bật hay còn là nháp thì tắt (lịch các ngày tới tự bốc ảnh khác); chữ, từ và file giữ nguyên. Trả kết quả để in. */
+    private function tat(string $ma): string
+    {
+        $anh = DailyPhoto::query()->where('code', $ma)->first();
+
+        if ($anh === null || $anh->status === 'off') {
+            return 'không đổi';
+        }
+
+        if ($this->option('thu')) {
+            return 'sẽ tắt';
+        }
+
+        $anh->update(['status' => 'off']);
+
+        return 'đã tắt';
     }
 
     /** Lý do bỏ qua một mục, null khi đủ trường. */

@@ -113,6 +113,34 @@ it('file không có hay không phải mảng: mã thoát 1; --thu không ghi gì
     expect(DailyPhoto::query()->count())->toBe(0)->and(Storage::disk(KhoAnhNgay::O)->allFiles())->toBe([]);
 });
 
+it('mục có status off (ảnh ngừng dùng): ảnh đã có thì tắt, chữ và từ giữ nguyên, không tải; chưa có thì không tạo; --thu chỉ báo', function () {
+    $this->artisan('app:nap-anh-ngay', ['file' => fileNap([mucNap()]), '--bat' => true])->assertSuccessful();
+    $anh = DailyPhoto::query()->where('code', 'thu-mot')->first();
+    expect($anh->status)->toBe('active');
+
+    // url không còn tải được: mục ngừng dùng không được đụng tới mạng
+    $tep = fileNap([
+        mucNap(['status' => 'off', 'title_vi' => 'Tên khác', 'url' => 'https://anh.test/da-mat.jpg', 'words' => [['front' => 'das Meer', 'vi' => 'biển']]]),
+        mucNap(['code' => 'thu-hai', 'status' => 'off', 'url' => 'https://anh.test/da-mat.jpg']),
+    ]);
+
+    $this->artisan('app:nap-anh-ngay', ['file' => $tep, '--thu' => true])->assertSuccessful()->expectsOutputToContain('sẽ tắt');
+    expect($anh->fresh()->status)->toBe('active');
+
+    $this->artisan('app:nap-anh-ngay', ['file' => $tep, '--bat' => true])->assertSuccessful()
+        ->expectsOutputToContain('đã tắt')->expectsOutputToContain('Tạo mới 0, cập nhật 0, bỏ qua 0');
+    $sau = $anh->fresh();
+    expect($sau->status)->toBe('off')
+        ->and($sau->title_vi)->toBe('Ảnh một')
+        ->and($sau->tu()->pluck('front')->all())->toBe(['der Baum'])
+        ->and(filled($sau->file))->toBeTrue()
+        ->and(DailyPhoto::query()->where('code', 'thu-hai')->exists())->toBeFalse();
+
+    // Chạy lại: không còn gì để tắt
+    $this->artisan('app:nap-anh-ngay', ['file' => $tep, '--bat' => true])->assertSuccessful()->expectsOutputToContain('không đổi');
+    expect($anh->fresh()->status)->toBe('off');
+});
+
 it('file mặc định database/data/anh-ngay.json: 100 ảnh, mã không trùng, mỗi ảnh 1 đến 3 từ, một từ chính, chạy thử không lỗi', function () {
     $ds = json_decode((string) file_get_contents(base_path('database/data/anh-ngay.json')), true);
 

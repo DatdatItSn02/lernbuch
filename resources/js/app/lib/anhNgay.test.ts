@@ -47,18 +47,34 @@ describe('chonChoCat: cắt ảnh theo các vật có nhãn (người dùng 25/1
         expect(y({ x: 50, y: 55 }, ds[2])).toBeLessThan(304);
     });
 
-    it('vật không chứa nổi: đẩy hẳn ra ngoài khung khi còn chỗ; không còn chỗ thì thôi, nhóm vật đã chọn vẫn giữ đủ lề', () => {
-        // Từ chính 50, vật kia 80: cách nhau 196px, khung 304 trừ hai lề (72 và 48) chỉ còn 184 nên không chứa nổi cả hai. Từ chính
-        // còn dời được nên vật kia bị đẩy ra ngoài, cách mép dưới đúng 72px
+    it('lề đầy đủ không chứa nổi mọi vật: co lề, không dưới 36px, để hiện đủ các từ; lấy lề lớn nhất còn vừa (người dùng 26/12)', () => {
+        // Từ chính 50, vật kia 80: cách nhau 196px. Lề 72 và 48 thì cần 316px mà khung chỉ 304: co còn 63 và 45
         const ds = [tu(50, 50, true), tu(50, 80)];
         const vt = chonChoCat(k, 1.5, { x: 50, y: 50 }, ds);
-        expect([y(vt, ds[0]), y(vt, ds[1])]).toEqual([180, 304 + 72]);
+        expect([y(vt, ds[0]), y(vt, ds[1])]).toEqual([63, 304 - 45]);
+        // Ba vật trải 222px: hai vật ngoài cùng co lề từ 48 còn 41, từ chính ở giữa không bị ép
+        const ba = [tu(50, 50, true), tu(30, 33), tu(70, 67)];
+        const vt2 = chonChoCat(k, 1.5, { x: 50, y: 50 }, ba);
+        expect(ba.map((d) => y(vt2, d))).toEqual([152, 41, 304 - 41]);
+        // Trải 248px: co hết cỡ (36 và 36) vẫn không nổi. Chịu bỏ một vật, vật còn lại giữ lề đầy đủ 48px
+        const rong = [tu(50, 50, true), tu(30, 31), tu(70, 69)];
+        const vt3 = chonChoCat(k, 1.5, { x: 50, y: 50 }, rong);
+        expect(rong.map((d) => y(vt3, d))).toEqual([172, 48, 296]);
+    });
+
+    it('vật không chứa nổi dù đã co lề: đẩy hẳn ra ngoài khung khi còn chỗ; không còn chỗ thì thôi, nhóm vật đã chọn vẫn giữ đủ lề', () => {
+        // Từ chính 40, vật kia 80: cách nhau 261px, khung 304 trừ hai lề nhỏ nhất (36 và 36) chỉ còn 232 nên không chứa nổi cả hai.
+        // Từ chính còn dời được nên vật kia bị đẩy ra ngoài, cách mép dưới đúng 72px
+        const ds = [tu(50, 40, true), tu(50, 80)];
+        const vt = chonChoCat(k, 1.5, { x: 50, y: 50 }, ds);
+        expect([y(vt, ds[0]), y(vt, ds[1])]).toEqual([115, 304 + 72]);
         // Vật kia ở 68: cách từ chính 118px, chứa được cả hai, không đẩy ai; vật kia cách mép dưới đúng lề 48px
         const gan = [tu(50, 50, true), tu(50, 68)];
         const vt2 = chonChoCat(k, 1.5, { x: 50, y: 50 }, gan);
         expect(y(vt2, gan[0])).toBeGreaterThanOrEqual(72);
         expect(y(vt2, gan[1])).toBe(304 - 48);
-        // Hai vật kẹp hai bên từ chính, mỗi bên cách 150px: khung chứa được từ chính với một trong hai, vật còn lại bị đẩy ra ngoài
+        // Hai vật kẹp hai bên từ chính, mỗi bên cách 150px: co lề hết cỡ vẫn không chứa nổi cả ba. Khung chứa từ chính với một trong
+        // hai, vật còn lại bị đẩy ra ngoài
         const kep = [tu(50, 50, true), tu(50, 27), tu(50, 73)];
         const vt3 = chonChoCat(k, 1.5, { x: 50, y: 50 }, kep);
         expect(kep.map((d) => y(vt3, d))).toEqual([226, 75, 304 + 72]);
@@ -76,21 +92,22 @@ describe('chonChoCat: cắt ảnh theo các vật có nhãn (người dùng 25/1
     });
 
     it('ảnh hiện to hơn (khung 1280 × 397): vật bị loại được đẩy xa hơn, tới 11% chiều cao ảnh, để phần trên của nó không ló ở mép khung', () => {
-        // Ảnh sương sớm của người dùng: ảnh cao 853, 11% là 94px. Với 72px lưng ghế vẫn ló chừng 8px ở mép dưới
+        // Ảnh sương sớm với vị trí từ của ngày 25/12 (ghế ở 80, khung không chứa nổi cả ba): ảnh cao 853, 11% là 94px. Với 72px
+        // lưng ghế vẫn ló chừng 8px ở mép dưới
         const k2 = { rong: 1280, cao: 397 };
         const y2 = (vt: { x: number; y: number }, d: { x: number; y: number }) => Math.round(diemTrongKhung(k2, 1.5, vt, d).y);
         const ds = [tu(22, 47, true), tu(73, 38), tu(70, 80)];
         const vt = chonChoCat(k2, 1.5, { x: 50, y: 55 }, ds);
         expect(ds.map((d) => y2(vt, d))).toEqual([209, 132, 397 + 94]);
-        // Không đủ chỗ cho 11% (từ chính sát mép trên của ảnh): đẩy xa hết mức còn dời được, ở đây 81px
-        const chat = [tu(50, 20, true), tu(50, 56)];
+        // Không đủ chỗ cho 11% (từ chính sát mép trên của ảnh): đẩy xa hết mức còn dời được, ở đây 89px
+        const chat = [tu(50, 18, true), tu(50, 57)];
         const vt2 = chonChoCat(k2, 1.5, { x: 50, y: 50 }, chat);
         expect(vt2.y).toBe(0);
-        expect(chat.map((d) => y2(vt2, d))).toEqual([171, 397 + 81]);
-        // Dời hết mức vẫn chưa được một lề rưỡi (72px): để yên, vật kia ở lại trong khung
-        const sat = [tu(50, 20, true), tu(50, 54)];
+        expect(chat.map((d) => y2(vt2, d))).toEqual([154, 397 + 89]);
+        // Dời hết mức vẫn chưa được một lề rưỡi (72px): để yên, vật kia nằm ngay dưới mép khung
+        const sat = [tu(50, 12, true), tu(50, 54)];
         const vt3 = chonChoCat(k2, 1.5, { x: 50, y: 50 }, sat);
-        expect(sat.map((d) => y2(vt3, d))).toEqual([72, 362]);
+        expect(sat.map((d) => y2(vt3, d))).toEqual([72, 430]);
     });
 
     it('màn rất rộng (khung 1920 × 420, ảnh cao 1280): khoảng đẩy không quá một phần tư khung, để bố cục không lệch xa điểm giữ', () => {
@@ -172,10 +189,29 @@ describe('xepNhan', () => {
     it('đợt 27i: chồng ít theo bề ngang thì nhích ngang vài px, không đẩy lên xuống', () => {
         expect(xepNhan(k, [n(200, 100), n(300, 110)])).toEqual([{ x: 200, y: 100 }, { x: 306, y: 110 }]);
     });
-    it('đợt 27i: chỗ trống xa vật quá 72px thì ẩn, không đặt nhãn cạnh vật khác', () => {
-        // Hai nhãn đã xếp chồng dọc, nhãn thứ ba ở giữa: lên hay xuống đều phải đi 92px
+    it('đợt 27i: nhãn sau nhích tới chỗ trống gần nhất, không quá 72px', () => {
+        // Hai nhãn đã xếp chồng dọc, nhãn thứ ba ở giữa: lên trên nhãn đầu là đi 69px
         const cao = { rong: 130, cao: 400 };
         expect(xepNhan(cao, [n(65, 177), n(65, 223), n(65, 200)])).toEqual([{ x: 65, y: 177 }, { x: 65, y: 223 }, { x: 65, y: 131 }]);
-        expect(xepNhan(cao, [n(65, 154), n(65, 200), n(65, 246), n(65, 200)])).toEqual([{ x: 65, y: 154 }, { x: 65, y: 200 }, { x: 65, y: 246 }, null]);
+    });
+    it('26/12: nhãn không còn chỗ trong 72px thì dàn mọi nhãn theo chiều dọc, mỗi nhãn nhích một ít, thay vì ẩn một nhãn', () => {
+        // Ba nhãn đã xếp chồng dọc, nhãn thứ tư trùng nhãn thứ hai: đặt lần lượt thì nó phải đi 92px (ẩn). Dàn ra thì cả bốn có chỗ
+        const cao = { rong: 130, cao: 400 };
+        const ds = [n(65, 154), n(65, 200), n(65, 246), n(65, 200)];
+        const kq = xepNhan(cao, ds);
+        expect(kq.every((c) => c !== null)).toBe(true);
+        const ys = kq.map((c) => c?.y ?? 0);
+        // Thứ tự trên dưới theo vật (hai nhãn cùng vật: nhãn đứng trước ở trên), hai nhãn kề nhau cách đúng 46px (cao 40, hở 6)
+        expect([ys[0] < ys[1], ys[1] < ys[3], ys[3] < ys[2]]).toEqual([true, true, true]);
+        expect([ys[1] - ys[0], ys[3] - ys[1], ys[2] - ys[3]].every((d) => d >= 45.5)).toBe(true);
+        expect(ys.every((yy, i) => Math.abs(yy - ds[i].y) <= 72)).toBe(true);
+        // Ảnh nhỏ trên điện thoại (350 × 233): ba nhãn rộng chen nhau quanh giữa ảnh đều có chỗ
+        const nho = { rong: 350, cao: 233 };
+        const ba = [n(122, 158, 141, 44), n(210, 126, 157, 44), n(224, 184, 157, 44)];
+        const kq2 = xepNhan(nho, ba);
+        expect(kq2.every((c) => c !== null)).toBe(true);
+        expect(kq2.every((c, i) => c !== null && Math.hypot(c.x - Math.min(Math.max(ba[i].x, ba[i].w / 2 + 10), 350 - ba[i].w / 2 - 10), c.y - ba[i].y) <= 72)).toBe(true);
+        // Khung quá thấp cho hai nhãn chồng dọc: dàn cũng không được, nhãn sau ẩn như trước
+        expect(xepNhan({ rong: 400, cao: 70 }, [n(200, 35), n(210, 35)])).toEqual([{ x: 200, y: 35 }, null]);
     });
 });

@@ -33,6 +33,15 @@ export const tuChinh = (a: AnhNgay): TuAnh | undefined => a.words.find((w) => w.
 export type KhungAnh = { rong: number; cao: number };
 type Diem = { x: number; y: number };
 
+/**
+ * Khung của dải ảnh ở đầu màn Hôm nay, dùng chung cho ảnh và khung xương lúc đang tải (khỏi nhảy trang). Điện thoại: tỉ lệ 16:10.
+ * Từ md: cao 31% bề ngang, ít nhất 280px, nhiều nhất 420px; từ 1920px trở lên cao theo bề ngang (21,875vw là 420px ở 1920px), vì màn
+ * càng rộng mà khung không cao thêm thì dải ảnh nhìn thấy càng mỏng, không còn chứa nổi mọi từ của ảnh. Đổi công thức này thì đổi cả
+ * `caoDai` của tests/js/anhNgayDuTu.test.ts (test đó kiểm mọi từ của mọi ảnh đều hiện được trong khung này).
+ */
+export const LOP_KHUNG_NGANG =
+    'relative left-1/2 aspect-[16/10] w-screen -translate-x-1/2 md:aspect-auto md:h-[clamp(17.5rem,31vw,max(26.25rem,21.875vw))]';
+
 /** Cỡ của ảnh khi phủ kín khung (object-fit: cover): một chiều vừa khít khung, chiều kia dài hơn và bị cắt. */
 const coPhu = (k: KhungAnh, tiLe: number) => ({ w: Math.max(k.rong, k.cao * tiLe), h: Math.max(k.cao, k.rong / tiLe) });
 
@@ -54,6 +63,12 @@ const kepGiua = (v: number, nho: number, lon: number) => Math.min(lon, Math.max(
 const LE_VAT = 48;
 
 /**
+ * Lề nhỏ nhất quanh một vật có nhãn (px), dùng khi lề đầy đủ không chứa nổi mọi vật của ảnh: nửa nhãn (22), khoảng hở với mép
+ * khung (10) và chút dư để `biMepCat` (32px) không coi vật là bị mép khung cắt.
+ */
+const LE_NHO = 36;
+
+/**
  * Vật có nhãn mà khung không chứa nổi: tâm của nó được đẩy ra ngoài khung, cách mép tới chừng này của chiều dài ảnh (theo chiều bị
  * cắt). Khoảng cố định 72px đủ ở khung 980px, nhưng ở 1280px ảnh hiện to hơn nên lưng ghế của ảnh sương sớm vẫn ló ở mép dưới
  * (26/12). Soát trên 99 ảnh thật: vật bị loại mà tâm còn gần mép hơn mức này giảm từ 29 xuống 9 ở khung 1280, số nhãn hiện không đổi.
@@ -72,15 +87,37 @@ function catMotChieu(dai: number, khung: number, tam: number, diem: number[], le
     const muon = (du * tam) / 100;
     const m = Math.min(le, khung * 0.3);
     // Vật của từ chính là nhân vật của ảnh, thường to: lề gấp rưỡi, để mép khung không cắt mất nửa nó chỉ vì muốn chứa thêm một vật phụ
-    const lePx = px.map((_, i) => (i === 0 ? Math.min(1.5 * le, khung * 0.3) : m));
-    let tot: { n: number; lech: number; nhom: number; thap: number; cao: number } | null = null;
-    // Mọi nhóm vật (ảnh có nhiều nhất vài từ): nhóm chứa được trong khung kèm lề, có từ chính, đông nhất; hoà thì gần điểm giữ nhất
-    for (let nhom = 1; nhom < 1 << px.length; nhom += 2) {
+    const leDay = px.map((_, i) => (i === 0 ? Math.min(1.5 * le, khung * 0.3) : m));
+    // Khoảng của s để một nhóm vật nằm trọn trong khung kèm lề; null khi khung không chứa nổi nhóm đó
+    const khoangCua = (nhom: number, lePx: number[]): [number, number] | null => {
         const trong = px.map((v, i) => ({ v, le: lePx[i] })).filter((_, i) => nhom & (1 << i));
         const thap = kepGiua(Math.max(...trong.map((x) => x.v + x.le)) - khung, 0, du);
         const cao = kepGiua(Math.min(...trong.map((x) => x.v - x.le)), 0, du);
-        if (thap > cao + 0.5) continue;
-        const ung = { n: trong.length, lech: Math.abs(kepGiua(muon, thap, cao) - muon), nhom, thap, cao };
+        return thap > cao + 0.5 ? null : [thap, cao];
+    };
+    // Việc đầu tiên là hiện đủ mọi từ của ảnh (người dùng 26/12): lề đầy đủ không chứa nổi mọi vật thì co lề về phía LE_NHO, lấy lề
+    // lớn nhất còn chứa được cả. Co hết cỡ vẫn không nổi mới chịu bỏ bớt vật, khi đó các vật còn lại giữ lề đầy đủ
+    const tatCa = (1 << px.length) - 1;
+    const leNho = leDay.map((d) => Math.min(d, LE_NHO));
+    const leO = (t: number) => leDay.map((d, i) => leNho[i] + t * (d - leNho[i]));
+    let lePx = leDay;
+    if (khoangCua(tatCa, leDay) === null && khoangCua(tatCa, leNho) !== null) {
+        let [a, b] = [0, 1];
+        for (let i = 0; i < 12; i++) {
+            const t = (a + b) / 2;
+            if (khoangCua(tatCa, leO(t)) === null) b = t;
+            else a = t;
+        }
+        lePx = leO(a);
+    }
+    let tot: { n: number; lech: number; nhom: number; thap: number; cao: number } | null = null;
+    // Mọi nhóm vật (ảnh có nhiều nhất vài từ): nhóm chứa được trong khung kèm lề, có từ chính, đông nhất; hoà thì gần điểm giữ nhất
+    for (let nhom = 1; nhom < 1 << px.length; nhom += 2) {
+        const kh = khoangCua(nhom, lePx);
+        if (kh === null) continue;
+        const [thap, cao] = kh;
+        const n = px.filter((_, i) => nhom & (1 << i)).length;
+        const ung = { n, lech: Math.abs(kepGiua(muon, thap, cao) - muon), nhom, thap, cao };
         if (tot === null || ung.n > tot.n || (ung.n === tot.n && ung.lech < tot.lech - 0.01)) tot = ung;
     }
     // Khung thấp hơn hai lần lề: không nhóm nào vừa, đưa từ chính vào giữa khung
@@ -104,10 +141,11 @@ function catMotChieu(dai: number, khung: number, tam: number, diem: number[], le
 
 /**
  * Chỗ đặt ảnh trong khung (object-position, phần trăm) khi ảnh phủ kín khung và bị cắt bớt một chiều. Điểm giữ (`focus`) của ảnh
- * chỉ là gợi ý: phần nhìn thấy dời ít nhất khỏi chỗ điểm giữ muốn, sao cho vật của từ chính và nhiều vật khác nhất nằm trọn trong
- * khung, cách mép khung ít nhất `le` px (vật của từ chính: gấp rưỡi); vật nào không chứa nổi thì, nếu được, nằm hẳn ngoài khung.
- * Nhờ vậy vật có nhãn không bị mép khung cắt ngang và nhãn không bị đẩy lệch khỏi vật (người dùng 25/12: ảnh ở Hôm nay bị lệch
- * trên máy tính, nơi khung dẹt chỉ thấy chừng nửa chiều cao ảnh). Ảnh không có từ: theo điểm giữ.
+ * chỉ là gợi ý: phần nhìn thấy dời ít nhất khỏi chỗ điểm giữ muốn, sao cho mọi vật có nhãn nằm trọn trong khung, cách mép khung
+ * `le` px (vật của từ chính: gấp rưỡi), chật thì co lề về LE_NHO (người dùng 26/12: ảnh phải hiện đủ các từ). Khung vẫn không chứa
+ * nổi mọi vật (dữ liệu đặt các từ quá xa nhau) thì giữ vật của từ chính cùng nhiều vật khác nhất, vật còn lại nằm hẳn ngoài khung
+ * nếu được: vật có nhãn không bị mép khung cắt ngang và nhãn không bị đẩy lệch khỏi vật (người dùng 25/12: ảnh ở Hôm nay bị lệch
+ * trên máy tính, nơi khung dẹt chỉ thấy một phần ba tới một nửa chiều cao ảnh). Ảnh không có từ: theo điểm giữ.
  */
 export function chonChoCat(k: KhungAnh, tiLe: number, focus: Diem, tu: (Diem & { main?: boolean })[], le = LE_VAT): Diem {
     const { w, h } = coPhu(k, tiLe);
@@ -136,33 +174,99 @@ export function biMepCat(k: KhungAnh, tiLe: number, viTri: Diem, p: Diem, mep = 
 /** Nhãn xa vật của nó hơn chừng này (px) thì người học tưởng là của vật khác: ẩn thay vì đặt xa. */
 const XA_NHAT = 72;
 
-/**
- * Chỗ đặt từng nhãn (tâm nhãn, px). Vật nằm ngoài khung thì ẩn nhãn (null); vật sát mép thì đẩy nhãn vào cho đủ chữ; hai nhãn chồng
- * nhau thì nhãn sau nhích sang chỗ trống gần nhất (lên, xuống, trái, phải), xa quá thì ẩn. Nhãn đứng trước trong danh sách được ưu
- * tiên. Nhãn rộng 0 là nhãn không hiện.
- */
-export function xepNhan(k: KhungAnh, ds: (Diem & { w: number; h: number })[], le = 10, ho = 6): (Diem | null)[] {
-    const daDat: (Diem & { w: number; h: number })[] = [];
+type Nhan = Diem & { w: number; h: number };
+
+/** Nhãn có thể có chỗ: có bề rộng, vật của nó nằm trong khung và khung đủ chỗ cho nó. */
+const datDuoc = (k: KhungAnh, n: Nhan, le: number) =>
+    !(n.w === 0 || n.x < 0 || n.x > k.rong || n.y < 0 || n.y > k.cao) && n.h + 2 * le <= k.cao && n.w + 2 * le <= k.rong + 0.5;
+
+/** Chỗ nhãn muốn đứng: ngay trên vật, đẩy vào trong khung cho đủ chữ. */
+function choMuon(k: KhungAnh, n: Nhan, le: number): Diem {
+    const trai = n.w / 2 + le;
+    return { x: kepGiua(n.x, trai, Math.max(trai, k.rong - n.w / 2 - le)), y: kepGiua(n.y, n.h / 2 + le, k.cao - n.h / 2 - le) };
+}
+
+const chongNhau = (a: Diem & { w: number; h: number }, b: Diem & { w: number; h: number }, ho: number) =>
+    Math.abs(a.x - b.x) < (a.w + b.w) / 2 + ho - 0.5 && Math.abs(a.y - b.y) < (a.h + b.h) / 2 + ho - 0.5;
+
+/** Đặt lần lượt: nhãn đứng trước giữ chỗ nó muốn, nhãn sau chồng lên thì nhích sang chỗ trống gần nhất, xa quá thì ẩn. */
+function xepLanLuot(k: KhungAnh, ds: Nhan[], le: number, ho: number): (Diem | null)[] {
+    const daDat: Nhan[] = [];
     return ds.map((n) => {
-        if (n.w === 0 || n.x < 0 || n.x > k.rong || n.y < 0 || n.y > k.cao) return null;
+        if (!datDuoc(k, n, le)) return null;
         const tren = n.h / 2 + le;
         const duoi = k.cao - n.h / 2 - le;
-        if (tren > duoi || n.w + 2 * le > k.rong + 0.5) return null;
         const trai = n.w / 2 + le;
         const phai = Math.max(trai, k.rong - n.w / 2 - le);
-        const x0 = kepGiua(n.x, trai, phai);
-        const y0 = kepGiua(n.y, tren, duoi);
-        const chong = (x: number, y: number) => daDat.some((o) => Math.abs(o.x - x) < (o.w + n.w) / 2 + ho - 0.5 && Math.abs(o.y - y) < (o.h + n.h) / 2 + ho - 0.5);
+        const { x: x0, y: y0 } = choMuon(k, n, le);
         const xs = [x0, ...daDat.flatMap((o) => [o.x - (o.w + n.w) / 2 - ho, o.x + (o.w + n.w) / 2 + ho])].filter((x) => x >= trai && x <= phai);
         const ys = [y0, ...daDat.flatMap((o) => [o.y - (o.h + n.h) / 2 - ho, o.y + (o.h + n.h) / 2 + ho])].filter((y) => y >= tren && y <= duoi);
         const cho = xs
             .flatMap((x) => ys.map((y) => ({ x, y, xa: Math.hypot(x - x0, y - y0) })))
-            .filter((c) => c.xa <= XA_NHAT && !chong(c.x, c.y))
+            .filter((c) => c.xa <= XA_NHAT && !daDat.some((o) => chongNhau(o, { x: c.x, y: c.y, w: n.w, h: n.h }, ho)))
             .sort((a, b) => a.xa - b.xa)[0];
         if (!cho) return null;
         daDat.push({ x: cho.x, y: cho.y, w: n.w, h: n.h });
         return { x: cho.x, y: cho.y };
     });
+}
+
+/**
+ * Dàn các nhãn theo chiều dọc cho hết chồng nhau: cặp nào chồng thì nhích ra hai phía, nhãn đứng trước (ưu tiên hơn) nhích một phần
+ * ba, nhãn sau hai phần ba; đụng mép khung thì nhãn kia nhích nốt. Trả null khi không dàn được hoặc có nhãn phải rời vật quá XA_NHAT.
+ */
+function xepDanDoc(k: KhungAnh, ds: Nhan[], le: number, ho: number): (Diem | null)[] | null {
+    const muon = ds.map((n) => (datDuoc(k, n, le) ? choMuon(k, n, le) : null));
+    const cho = muon.map((m) => (m ? { ...m } : null));
+    const gioiHan = (i: number, y: number) => kepGiua(y, ds[i].h / 2 + le, k.cao - ds[i].h / 2 - le);
+    // Thứ tự trên dưới cố định theo chỗ nhãn muốn đứng (bằng nhau thì theo vật của nó), để các lần nhích không đổi chiều qua lại
+    const oTren = (i: number, j: number) => {
+        const [a, b] = [muon[i]?.y ?? 0, muon[j]?.y ?? 0];
+        return a !== b ? a < b : ds[i].y !== ds[j].y ? ds[i].y < ds[j].y : i < j;
+    };
+    for (let vong = 0; vong < 80; vong++) {
+        let conChong = false;
+        for (let i = 0; i < ds.length; i++) {
+            for (let j = i + 1; j < ds.length; j++) {
+                const a = cho[i];
+                const b = cho[j];
+                if (!a || !b || !chongNhau({ ...a, w: ds[i].w, h: ds[i].h }, { ...b, w: ds[j].w, h: ds[j].h }, ho)) continue;
+                conChong = true;
+                const cach = (ds[i].h + ds[j].h) / 2 + ho;
+                const d = oTren(i, j) ? -1 : 1; // chiều nhích của nhãn i; nhãn j nhích ngược lại
+                // Khoảng cách tính theo thứ tự đã định (nhãn dưới trừ nhãn trên): hai nhãn lỡ vượt nhau vẫn tách về đúng phía
+                const dangCach = () => d * (a.y - b.y);
+                const can = cach - dangCach();
+                a.y = gioiHan(i, a.y + (d * can) / 3);
+                b.y = gioiHan(j, b.y - (d * can * 2) / 3);
+                // Mép khung chặn một nhãn: nhãn kia nhích nốt phần còn thiếu
+                let thieu = cach - dangCach();
+                if (thieu > 0.01) b.y = gioiHan(j, b.y - d * thieu);
+                thieu = cach - dangCach();
+                if (thieu > 0.01) a.y = gioiHan(i, a.y + d * thieu);
+            }
+        }
+        if (!conChong) {
+            const xaQua = cho.some((c, i) => {
+                const m = muon[i];
+                return c !== null && m !== null && Math.hypot(c.x - m.x, c.y - m.y) > XA_NHAT;
+            });
+            return xaQua ? null : cho;
+        }
+    }
+    return null;
+}
+
+/**
+ * Chỗ đặt từng nhãn (tâm nhãn, px). Vật nằm ngoài khung thì ẩn nhãn (null); vật sát mép thì đẩy nhãn vào cho đủ chữ; hai nhãn chồng
+ * nhau thì nhãn sau nhích sang chỗ trống gần nhất (lên, xuống, trái, phải). Nhãn đứng trước trong danh sách được ưu tiên. Cách đó
+ * mà còn nhãn không có chỗ (ba nhãn chen nhau trên ảnh nhỏ) thì dàn cả ba theo chiều dọc, mỗi nhãn nhích một ít; vẫn không được
+ * thì nhãn nào phải rời vật quá XA_NHAT sẽ ẩn. Nhãn rộng 0 là nhãn không hiện.
+ */
+export function xepNhan(k: KhungAnh, ds: Nhan[], le = 10, ho = 6): (Diem | null)[] {
+    const lanLuot = xepLanLuot(k, ds, le, ho);
+    if (lanLuot.every((c, i) => c !== null || !datDuoc(k, ds[i], le))) return lanLuot;
+    return xepDanDoc(k, ds, le, ho) ?? lanLuot;
 }
 
 /** srcset ba cỡ của ảnh. */

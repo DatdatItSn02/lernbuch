@@ -4,13 +4,13 @@
         "title_vi": "Buổi sáng sương mù",
         "title_en": "Foggy morning",
         "place": "Bayern",
-        "alt_vi": "Một chiếc ghế dài bằng gỗ màu xanh trên bãi cỏ cạnh một cái cây, trong sương sớm",
-        "alt_en": "A blue wooden bench on grass near a tree on a foggy morning",
+        "alt_vi": "Mặt trời lên trong sương sớm sau một cái cây, trên bãi cỏ có chiếc ghế dài màu xanh",
+        "alt_en": "The sun rising through morning fog behind a tree, with a blue bench on the grass",
         "url": "https://images.unsplash.com/photo-1510731998552-80a59c730173?fm=jpg&q=80&w=2400",
         "source_note": "Unsplash, Dominik Inmann, https://unsplash.com/photos/1bg7tYzg6BA, Unsplash License (kiểm 12/12/2026)",
         "focus": [
             50,
-            55
+            35
         ],
         "words": [
             {
@@ -22,18 +22,18 @@
                 "main": true
             },
             {
+                "front": "die Sonne",
+                "vi": "mặt trời",
+                "en": "sun",
+                "x": 53,
+                "y": 53
+            },
+            {
                 "front": "der Baum",
                 "vi": "cái cây",
                 "en": "tree",
                 "x": 73,
                 "y": 38
-            },
-            {
-                "front": "die Bank",
-                "vi": "ghế dài",
-                "en": "bench",
-                "x": 70,
-                "y": 80
             }
         ]
     },
@@ -47,30 +47,30 @@
         "source_note": "Wikimedia Commons, File:Bread at a Bakery (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Bread_at_a_Bakery_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            60
+            72
         ],
         "words": [
             {
                 "front": "das Brot",
                 "vi": "bánh mì",
                 "en": "bread",
-                "x": 30,
-                "y": 72,
+                "x": 28,
+                "y": 73,
                 "main": true
             },
             {
-                "front": "die Lampe",
-                "vi": "cái đèn",
-                "en": "lamp",
-                "x": 22,
-                "y": 9
+                "front": "der Kuchen",
+                "vi": "bánh ngọt",
+                "en": "cake",
+                "x": 42,
+                "y": 63
             },
             {
                 "front": "die Theke",
                 "vi": "quầy hàng",
                 "en": "counter",
-                "x": 70,
-                "y": 88
+                "x": 86,
+                "y": 80
             }
         ]
     },
@@ -84,23 +84,23 @@
         "source_note": "Wikimedia Commons, File:Fresh Bread (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Fresh_Bread_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            45
+            64
         ],
         "words": [
             {
                 "front": "das Brot",
                 "vi": "bánh mì",
                 "en": "bread",
-                "x": 55,
-                "y": 33,
+                "x": 25,
+                "y": 52,
                 "main": true
             },
             {
                 "front": "das Schild",
                 "vi": "tấm biển",
                 "en": "sign",
-                "x": 15,
-                "y": 75
+                "x": 48,
+                "y": 77
             }
         ]
     },
@@ -114,7 +114,7 @@
         "source_note": "Wikimedia Commons, File:Bread (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Bread_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             55,
-            50
+            48
         ],
         "words": [
             {
@@ -122,7 +122,7 @@
                 "vi": "bánh mì",
                 "en": "bread",
                 "x": 55,
-                "y": 42,
+                "y": 45,
                 "main": true
             },
             {
@@ -130,14 +130,14 @@
                 "vi": "bông hoa",
                 "en": "flower",
                 "x": 33,
-                "y": 33
+                "y": 36
             },
             {
                 "front": "das Messer",
                 "vi": "con dao",
                 "en": "knife",
-                "x": 93,
-                "y": 70
+                "x": 89,
+                "y": 60
             }
         ]
     },
@@ -151,7 +151,7 @@
         "source_note": "Wikimedia Commons, File:Breakfast table with pancakes (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Breakfast_table_with_pancakes_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            50
+            48
         ],
         "words": [
             {
@@ -166,15 +166,15 @@
                 "front": "die Kanne",
                 "vi": "cái bình",
                 "en": "pot",
-                "x": 40,
-                "y": 14
+                "x": 47,
+                "y": 37
             },
             {
                 "front": "der Teller",
                 "vi": "cái đĩa",
                 "en": "plate",
-                "x": 30,
-                "y": 75
+                "x": 22,
+                "y": 57
             }
         ]
     },
@@ -188,15 +188,15 @@
         "source_note": "Wikimedia Commons, File:Breakfast (Unsplash c07dv6i8P4Q).jpg, https://commons.wikimedia.org/wiki/File:Breakfast_(Unsplash_c07dv6i8P4Q).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             55,
-            55
+            66
         ],
         "words": [
             {
                 "front": "das Croissant",
                 "vi": "bánh sừng bò",
                 "en": "croissant",
-                "x": 37,
-                "y": 70,
+                "x": 35,
+                "y": 68,
                 "main": true
             },
             {
@@ -204,14 +204,14 @@
                 "vi": "cà phê sữa",
                 "en": "milky coffee",
                 "x": 60,
-                "y": 30
+                "y": 54
             },
             {
                 "front": "die Kaffeebohne",
                 "vi": "hạt cà phê",
                 "en": "coffee bean",
-                "x": 63,
-                "y": 81
+                "x": 64,
+                "y": 79
             }
         ]
     },
@@ -225,30 +225,30 @@
         "source_note": "Wikimedia Commons, File:David Lezcano 2017-02-21 (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:David_Lezcano_2017-02-21_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             45,
-            50
+            33
         ],
         "words": [
             {
                 "front": "das Buch",
                 "vi": "cuốn sách",
                 "en": "book",
-                "x": 72,
-                "y": 22,
+                "x": 76,
+                "y": 28,
                 "main": true
-            },
-            {
-                "front": "die Mango",
-                "vi": "quả xoài",
-                "en": "mango",
-                "x": 28,
-                "y": 85
             },
             {
                 "front": "die Brille",
                 "vi": "cái kính",
                 "en": "glasses",
-                "x": 66,
-                "y": 33
+                "x": 65,
+                "y": 42
+            },
+            {
+                "front": "das Ei",
+                "vi": "quả trứng",
+                "en": "egg",
+                "x": 40,
+                "y": 24
             }
         ]
     },
@@ -262,30 +262,30 @@
         "source_note": "Wikimedia Commons, File:Bagel Heaven (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Bagel_Heaven_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             55,
-            50
+            70
         ],
         "words": [
             {
                 "front": "der Salat",
                 "vi": "món salad",
                 "en": "salad",
-                "x": 68,
-                "y": 28,
+                "x": 45,
+                "y": 63,
                 "main": true
             },
             {
                 "front": "der Teller",
                 "vi": "cái đĩa",
                 "en": "plate",
-                "x": 45,
-                "y": 80
+                "x": 20,
+                "y": 77
             },
             {
                 "front": "das Besteck",
                 "vi": "dao nĩa",
                 "en": "cutlery",
-                "x": 88,
-                "y": 72
+                "x": 86,
+                "y": 74
             }
         ]
     },
@@ -299,30 +299,30 @@
         "source_note": "Wikimedia Commons, File:Coffee in Montreal (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Coffee_in_Montreal_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             60,
-            60
+            76
         ],
         "words": [
             {
                 "front": "der Tisch",
                 "vi": "cái bàn",
                 "en": "table",
-                "x": 40,
-                "y": 75,
+                "x": 22,
+                "y": 66,
                 "main": true
             },
             {
                 "front": "die Tasse",
                 "vi": "cái tách",
                 "en": "cup",
-                "x": 64,
-                "y": 70
+                "x": 65,
+                "y": 69
             },
             {
-                "front": "das Fenster",
-                "vi": "cửa sổ",
-                "en": "window",
-                "x": 72,
-                "y": 20
+                "front": "das Handy",
+                "vi": "điện thoại di động",
+                "en": "mobile phone",
+                "x": 40,
+                "y": 85
             }
         ]
     },
@@ -336,30 +336,30 @@
         "source_note": "Wikimedia Commons, File:Bandit Coffee Co., Saint Petersburg, United States (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Bandit_Coffee_Co.,_Saint_Petersburg,_United_States_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            50
+            42
         ],
         "words": [
             {
                 "front": "die Tasse",
                 "vi": "cái tách",
                 "en": "cup",
-                "x": 50,
-                "y": 45,
+                "x": 52,
+                "y": 42,
                 "main": true
             },
             {
                 "front": "der Löffel",
                 "vi": "cái thìa",
                 "en": "spoon",
-                "x": 35,
-                "y": 14
+                "x": 43,
+                "y": 30
             },
             {
                 "front": "die Untertasse",
                 "vi": "đĩa lót tách",
                 "en": "saucer",
-                "x": 38,
-                "y": 82
+                "x": 72,
+                "y": 53
             }
         ]
     },
@@ -373,7 +373,7 @@
         "source_note": "Wikimedia Commons, File:Blur-close-up-device-display-442576.jpg, https://commons.wikimedia.org/wiki/File:Blur-close-up-device-display-442576.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            45
+            50
         ],
         "words": [
             {
@@ -381,15 +381,15 @@
                 "vi": "cái tivi",
                 "en": "television",
                 "x": 50,
-                "y": 28,
+                "y": 38,
                 "main": true
             },
             {
                 "front": "der Controller",
                 "vi": "tay cầm chơi game",
                 "en": "controller",
-                "x": 22,
-                "y": 75
+                "x": 24,
+                "y": 62
             }
         ]
     },
@@ -403,30 +403,30 @@
         "source_note": "Wikimedia Commons, File:Vegetables on a market stall in Lannion.jpg, https://commons.wikimedia.org/wiki/File:Vegetables_on_a_market_stall_in_Lannion.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            50
+            45
         ],
         "words": [
             {
                 "front": "die Karotte",
                 "vi": "cà rốt",
                 "en": "carrot",
-                "x": 47,
-                "y": 30,
+                "x": 46,
+                "y": 36,
                 "main": true
-            },
-            {
-                "front": "der Salat",
-                "vi": "rau xà lách",
-                "en": "lettuce",
-                "x": 85,
-                "y": 85
             },
             {
                 "front": "die Kiste",
                 "vi": "cái thùng",
                 "en": "crate",
-                "x": 30,
-                "y": 75
+                "x": 14,
+                "y": 49
+            },
+            {
+                "front": "das Schild",
+                "vi": "tấm biển",
+                "en": "sign",
+                "x": 80,
+                "y": 54
             }
         ]
     },
@@ -477,23 +477,23 @@
         "source_note": "Wikimedia Commons, File:Farmer's Market Fruit (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Farmer%27s_Market_Fruit_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            45
+            62
         ],
         "words": [
             {
                 "front": "die Erdbeere",
                 "vi": "quả dâu tây",
                 "en": "strawberry",
-                "x": 55,
-                "y": 30,
+                "x": 52,
+                "y": 48,
                 "main": true
             },
             {
                 "front": "die Kiste",
                 "vi": "cái thùng",
                 "en": "crate",
-                "x": 30,
-                "y": 78
+                "x": 66,
+                "y": 75
             }
         ]
     },
@@ -537,7 +537,7 @@
         "source_note": "Wikimedia Commons, File:Green shop (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Green_shop_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            50
+            35
         ],
         "words": [
             {
@@ -545,7 +545,7 @@
                 "vi": "ớt chuông",
                 "en": "bell pepper",
                 "x": 40,
-                "y": 35,
+                "y": 36,
                 "main": true
             },
             {
@@ -553,14 +553,14 @@
                 "vi": "quả bí ngô",
                 "en": "pumpkin",
                 "x": 76,
-                "y": 16
+                "y": 23
             },
             {
                 "front": "die Tomate",
                 "vi": "quả cà chua",
                 "en": "tomato",
                 "x": 12,
-                "y": 50
+                "y": 47
             }
         ]
     },
@@ -574,30 +574,30 @@
         "source_note": "Wikimedia Commons, File:Grapes and cheese (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Grapes_and_cheese_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            50
+            54
         ],
         "words": [
             {
                 "front": "der Käse",
                 "vi": "phô mai",
                 "en": "cheese",
-                "x": 25,
-                "y": 60,
+                "x": 20,
+                "y": 62,
                 "main": true
             },
             {
                 "front": "die Traube",
                 "vi": "quả nho",
                 "en": "grape",
-                "x": 55,
-                "y": 30
+                "x": 50,
+                "y": 46
             },
             {
                 "front": "die Rose",
                 "vi": "hoa hồng",
                 "en": "rose",
-                "x": 85,
-                "y": 72
+                "x": 68,
+                "y": 60
             }
         ]
     },
@@ -611,7 +611,7 @@
         "source_note": "Wikimedia Commons, File:French cheese stall (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:French_cheese_stall_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             55,
-            55
+            45
         ],
         "words": [
             {
@@ -619,15 +619,15 @@
                 "vi": "phô mai",
                 "en": "cheese",
                 "x": 45,
-                "y": 65,
+                "y": 56,
                 "main": true
             },
             {
                 "front": "die Fahne",
                 "vi": "lá cờ",
                 "en": "flag",
-                "x": 38,
-                "y": 24
+                "x": 37,
+                "y": 34
             }
         ]
     },
@@ -641,14 +641,14 @@
         "source_note": "Wikimedia Commons, File:A Kollam grilled cheese (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:A_Kollam_grilled_cheese_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            50
+            51
         ],
         "words": [
             {
                 "front": "das Sandwich",
                 "vi": "bánh mì kẹp",
                 "en": "sandwich",
-                "x": 50,
+                "x": 53,
                 "y": 42,
                 "main": true
             },
@@ -656,8 +656,8 @@
                 "front": "die Schüssel",
                 "vi": "cái bát",
                 "en": "bowl",
-                "x": 33,
-                "y": 80
+                "x": 30,
+                "y": 60
             }
         ]
     },
@@ -671,23 +671,23 @@
         "source_note": "Wikimedia Commons, File:Pretzel pole (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Pretzel_pole_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             40,
-            50
+            30
         ],
         "words": [
             {
                 "front": "die Brezel",
                 "vi": "bánh xoắn",
                 "en": "pretzel",
-                "x": 45,
-                "y": 60,
+                "x": 52,
+                "y": 40,
                 "main": true
             },
             {
                 "front": "der Stock",
                 "vi": "cây gậy",
                 "en": "stick",
-                "x": 50,
-                "y": 12
+                "x": 66,
+                "y": 19
             }
         ]
     },
@@ -701,7 +701,7 @@
         "source_note": "Wikimedia Commons, File:Cape Town in clouds (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Cape_Town_in_clouds_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            45
+            35
         ],
         "words": [
             {
@@ -709,15 +709,15 @@
                 "vi": "đám mây",
                 "en": "cloud",
                 "x": 30,
-                "y": 55,
+                "y": 48,
                 "main": true
             },
             {
                 "front": "der Berg",
                 "vi": "ngọn núi",
                 "en": "mountain",
-                "x": 50,
-                "y": 10
+                "x": 62,
+                "y": 22
             }
         ]
     },
@@ -731,23 +731,23 @@
         "source_note": "Wikimedia Commons, File:Café e bolachas.jpg, https://commons.wikimedia.org/wiki/File:Caf%C3%A9_e_bolachas.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             45,
-            55
+            40
         ],
         "words": [
             {
                 "front": "der Keks",
                 "vi": "bánh quy",
                 "en": "cookie",
-                "x": 40,
-                "y": 60,
+                "x": 50,
+                "y": 50,
                 "main": true
             },
             {
                 "front": "die Tasse",
                 "vi": "cái tách",
                 "en": "cup",
-                "x": 40,
-                "y": 15
+                "x": 24,
+                "y": 31
             }
         ]
     },
@@ -761,30 +761,30 @@
         "source_note": "Wikimedia Commons, File:Home decor accessories.jpg, https://commons.wikimedia.org/wiki/File:Home_decor_accessories.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            50
+            46
         ],
         "words": [
             {
                 "front": "das Sofa",
                 "vi": "ghế sofa",
                 "en": "sofa",
-                "x": 25,
-                "y": 60,
+                "x": 20,
+                "y": 58,
                 "main": true
             },
             {
                 "front": "das Kissen",
                 "vi": "cái gối",
                 "en": "cushion",
-                "x": 62,
-                "y": 32
+                "x": 65,
+                "y": 46
             },
             {
                 "front": "die Pflanze",
                 "vi": "cái cây",
                 "en": "plant",
-                "x": 83,
-                "y": 20
+                "x": 87,
+                "y": 34
             }
         ]
     },
@@ -828,7 +828,7 @@
         "source_note": "Wikimedia Commons, File:Tram Salt Lake City (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Tram_Salt_Lake_City_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             45,
-            55
+            25
         ],
         "words": [
             {
@@ -836,7 +836,7 @@
                 "vi": "tàu điện",
                 "en": "tram",
                 "x": 25,
-                "y": 50,
+                "y": 36,
                 "main": true
             },
             {
@@ -844,14 +844,14 @@
                 "vi": "đèn giao thông",
                 "en": "traffic light",
                 "x": 77,
-                "y": 27
+                "y": 29
             },
             {
                 "front": "der Baum",
                 "vi": "cái cây",
                 "en": "tree",
                 "x": 90,
-                "y": 12
+                "y": 14
             }
         ]
     },
@@ -865,15 +865,15 @@
         "source_note": "Wikimedia Commons, File:Hakodate-City-Tram Type7000-7001.jpg, https://commons.wikimedia.org/wiki/File:Hakodate-City-Tram_Type7000-7001.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             45,
-            55
+            38
         ],
         "words": [
             {
                 "front": "die Straßenbahn",
                 "vi": "tàu điện",
                 "en": "tram",
-                "x": 40,
-                "y": 55,
+                "x": 62,
+                "y": 45,
                 "main": true
             },
             {
@@ -881,14 +881,14 @@
                 "vi": "cửa",
                 "en": "door",
                 "x": 34,
-                "y": 72
+                "y": 50
             },
             {
                 "front": "der Himmel",
                 "vi": "bầu trời",
                 "en": "sky",
-                "x": 60,
-                "y": 10
+                "x": 84,
+                "y": 26
             }
         ]
     },
@@ -902,30 +902,30 @@
         "source_note": "Wikimedia Commons, File:Broadway, New York, United States (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Broadway,_New_York,_United_States_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            55
+            72
         ],
         "words": [
             {
                 "front": "die Straße",
                 "vi": "con đường",
                 "en": "street",
-                "x": 50,
-                "y": 85,
+                "x": 55,
+                "y": 83,
                 "main": true
             },
             {
                 "front": "das Hochhaus",
                 "vi": "nhà cao tầng",
                 "en": "high-rise",
-                "x": 80,
-                "y": 35
+                "x": 85,
+                "y": 60
             },
             {
                 "front": "das Auto",
                 "vi": "xe hơi",
                 "en": "car",
-                "x": 25,
-                "y": 72
+                "x": 24,
+                "y": 76
             }
         ]
     },
@@ -939,30 +939,30 @@
         "source_note": "Wikimedia Commons, File:Holsteiner Ufer in Berlin on 2026-05-13.jpg, https://commons.wikimedia.org/wiki/File:Holsteiner_Ufer_in_Berlin_on_2026-05-13.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            60
+            52
         ],
         "words": [
             {
                 "front": "das Fahrrad",
                 "vi": "xe đạp",
                 "en": "bicycle",
-                "x": 90,
-                "y": 60,
+                "x": 88,
+                "y": 62,
                 "main": true
             },
             {
                 "front": "die Straße",
                 "vi": "con đường",
                 "en": "street",
-                "x": 50,
-                "y": 92
+                "x": 42,
+                "y": 60
             },
             {
                 "front": "der Baum",
                 "vi": "cái cây",
                 "en": "tree",
-                "x": 20,
-                "y": 25
+                "x": 28,
+                "y": 42
             }
         ]
     },
@@ -976,30 +976,30 @@
         "source_note": "Wikimedia Commons, File:Cyclestreet in Fehrbellin 2020-05-15 08.jpg, https://commons.wikimedia.org/wiki/File:Cyclestreet_in_Fehrbellin_2020-05-15_08.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            50
+            77
         ],
         "words": [
             {
                 "front": "der Weg",
                 "vi": "lối đi",
                 "en": "path",
-                "x": 55,
-                "y": 90,
+                "x": 54,
+                "y": 88,
                 "main": true
             },
             {
                 "front": "der Baum",
                 "vi": "cái cây",
                 "en": "tree",
-                "x": 30,
-                "y": 30
+                "x": 20,
+                "y": 72
             },
             {
                 "front": "der Wald",
                 "vi": "khu rừng",
                 "en": "forest",
-                "x": 70,
-                "y": 20
+                "x": 82,
+                "y": 66
             }
         ]
     },
@@ -1013,7 +1013,7 @@
         "source_note": "Wikimedia Commons, File:At the Gdansk airport (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:At_the_Gdansk_airport_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             60,
-            60
+            57
         ],
         "words": [
             {
@@ -1021,22 +1021,22 @@
                 "vi": "cái vali",
                 "en": "suitcase",
                 "x": 78,
-                "y": 75,
+                "y": 62,
                 "main": true
             },
             {
                 "front": "der Stuhl",
                 "vi": "cái ghế",
                 "en": "chair",
-                "x": 25,
-                "y": 45
+                "x": 22,
+                "y": 46
             },
             {
                 "front": "der Boden",
                 "vi": "sàn nhà",
                 "en": "floor",
-                "x": 40,
-                "y": 85
+                "x": 45,
+                "y": 68
             }
         ]
     },
@@ -1050,30 +1050,30 @@
         "source_note": "Wikimedia Commons, File:Lelystad Airport flowerfield.jpg, https://commons.wikimedia.org/wiki/File:Lelystad_Airport_flowerfield.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            60
+            64
         ],
         "words": [
             {
                 "front": "die Tulpe",
                 "vi": "hoa tulip",
                 "en": "tulip",
-                "x": 50,
-                "y": 80,
+                "x": 52,
+                "y": 75,
                 "main": true
             },
             {
                 "front": "die Wolke",
                 "vi": "đám mây",
                 "en": "cloud",
-                "x": 50,
-                "y": 20
+                "x": 72,
+                "y": 53
             },
             {
                 "front": "das Feld",
                 "vi": "cánh đồng",
                 "en": "field",
-                "x": 20,
-                "y": 75
+                "x": 18,
+                "y": 72
             }
         ]
     },
@@ -1087,7 +1087,7 @@
         "source_note": "Wikimedia Commons, File:Tilted boat near harbor (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Tilted_boat_near_harbor_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            55
+            69
         ],
         "words": [
             {
@@ -1102,14 +1102,14 @@
                 "front": "der Strand",
                 "vi": "bãi biển",
                 "en": "beach",
-                "x": 30,
-                "y": 85
+                "x": 18,
+                "y": 78
             },
             {
                 "front": "das Meer",
                 "vi": "biển",
                 "en": "sea",
-                "x": 40,
+                "x": 38,
                 "y": 60
             }
         ]
@@ -1154,7 +1154,7 @@
         "source_note": "Wikimedia Commons, File:Passenger train crosses the river bridge (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Passenger_train_crosses_the_river_bridge_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            70
+            73
         ],
         "words": [
             {
@@ -1162,22 +1162,22 @@
                 "vi": "tàu hoả",
                 "en": "train",
                 "x": 30,
-                "y": 85,
+                "y": 84,
                 "main": true
             },
             {
                 "front": "der Fluss",
                 "vi": "dòng sông",
                 "en": "river",
-                "x": 50,
-                "y": 45
+                "x": 62,
+                "y": 66
             },
             {
                 "front": "der Wald",
                 "vi": "khu rừng",
                 "en": "forest",
-                "x": 82,
-                "y": 20
+                "x": 10,
+                "y": 62
             }
         ]
     },
@@ -1228,23 +1228,23 @@
         "source_note": "Wikimedia Commons, File:Herzog-Friedrich-Straße in Innsbruck's Historic Old Town, Austria.jpg, https://commons.wikimedia.org/wiki/File:Herzog-Friedrich-Stra%C3%9Fe_in_Innsbruck%27s_Historic_Old_Town,_Austria.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            55
+            69
         ],
         "words": [
             {
                 "front": "die Altstadt",
                 "vi": "phố cổ",
                 "en": "old town",
-                "x": 50,
-                "y": 75,
+                "x": 48,
+                "y": 80,
                 "main": true
             },
             {
                 "front": "das Haus",
                 "vi": "ngôi nhà",
                 "en": "house",
-                "x": 15,
-                "y": 35
+                "x": 17,
+                "y": 58
             },
             {
                 "front": "die Laterne",
@@ -1265,15 +1265,15 @@
         "source_note": "Wikimedia Commons, File:Street performer Old Town Market Square Kraków POLAND October 2012.jpg, https://commons.wikimedia.org/wiki/File:Street_performer_Old_Town_Market_Square_Krak%C3%B3w_POLAND_October_2012.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             55,
-            55
+            64
         ],
         "words": [
             {
                 "front": "der Platz",
                 "vi": "quảng trường",
                 "en": "square",
-                "x": 20,
-                "y": 66,
+                "x": 84,
+                "y": 72,
                 "main": true
             },
             {
@@ -1284,11 +1284,11 @@
                 "y": 54
             },
             {
-                "front": "das Rathaus",
-                "vi": "toà thị chính",
-                "en": "town hall",
-                "x": 88,
-                "y": 15
+                "front": "die Tasche",
+                "vi": "cái túi",
+                "en": "bag",
+                "x": 31,
+                "y": 74
             }
         ]
     },
@@ -1302,7 +1302,7 @@
         "source_note": "Wikimedia Commons, File:Carlisle Tourist Information Centre, Old Town Hall, Market Street, Carlisle.jpg, https://commons.wikimedia.org/wiki/File:Carlisle_Tourist_Information_Centre,_Old_Town_Hall,_Market_Street,_Carlisle.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            55
+            48
         ],
         "words": [
             {
@@ -1324,8 +1324,8 @@
                 "front": "die Säule",
                 "vi": "cột đá",
                 "en": "column",
-                "x": 50,
-                "y": 45
+                "x": 51,
+                "y": 58
             }
         ]
     },
@@ -1339,7 +1339,7 @@
         "source_note": "Wikimedia Commons, File:126 & 130 Prince Street, Old Town Alexandria Virginia USA 2017.10.27.122116.jpg, https://commons.wikimedia.org/wiki/File:126_%26_130_Prince_Street,_Old_Town_Alexandria_Virginia_USA_2017.10.27.122116.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             55,
-            55
+            65
         ],
         "words": [
             {
@@ -1347,22 +1347,22 @@
                 "vi": "cửa",
                 "en": "door",
                 "x": 36,
-                "y": 65,
+                "y": 62,
                 "main": true
             },
             {
                 "front": "das Fenster",
                 "vi": "cửa sổ",
                 "en": "window",
-                "x": 64,
-                "y": 50
+                "x": 70,
+                "y": 53
             },
             {
                 "front": "das Auto",
                 "vi": "xe hơi",
                 "en": "car",
-                "x": 70,
-                "y": 82
+                "x": 62,
+                "y": 77
             }
         ]
     },
@@ -1376,7 +1376,7 @@
         "source_note": "Wikimedia Commons, File:Barn, St. Peter's Refectory, Church Street, Old Town, Bexhill.jpg, https://commons.wikimedia.org/wiki/File:Barn,_St._Peter%27s_Refectory,_Church_Street,_Old_Town,_Bexhill.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            45
+            42
         ],
         "words": [
             {
@@ -1384,22 +1384,22 @@
                 "vi": "mái nhà",
                 "en": "roof",
                 "x": 40,
-                "y": 15,
+                "y": 28,
                 "main": true
             },
             {
                 "front": "die Wand",
                 "vi": "bức tường",
                 "en": "wall",
-                "x": 35,
-                "y": 55
+                "x": 28,
+                "y": 43
             },
             {
                 "front": "die Tür",
                 "vi": "cửa",
                 "en": "door",
                 "x": 54,
-                "y": 60
+                "y": 56
             }
         ]
     },
@@ -1413,30 +1413,30 @@
         "source_note": "Wikimedia Commons, File:Castle unsplash.jpg, https://commons.wikimedia.org/wiki/File:Castle_unsplash.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             55,
-            55
+            61
         ],
         "words": [
             {
                 "front": "das Schloss",
                 "vi": "lâu đài",
                 "en": "castle",
-                "x": 55,
-                "y": 55,
+                "x": 53,
+                "y": 60,
                 "main": true
             },
             {
                 "front": "der Wald",
                 "vi": "khu rừng",
                 "en": "forest",
-                "x": 25,
-                "y": 80
+                "x": 24,
+                "y": 72
             },
             {
                 "front": "die Wolke",
                 "vi": "đám mây",
                 "en": "cloud",
-                "x": 50,
-                "y": 15
+                "x": 82,
+                "y": 50
             }
         ]
     },
@@ -1450,29 +1450,29 @@
         "source_note": "Wikimedia Commons, File:Abbey Village, main street.jpg, https://commons.wikimedia.org/wiki/File:Abbey_Village,_main_street.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            60
+            70
         ],
         "words": [
             {
                 "front": "das Haus",
                 "vi": "ngôi nhà",
                 "en": "house",
-                "x": 75,
-                "y": 35,
+                "x": 86,
+                "y": 60,
                 "main": true
             },
             {
                 "front": "die Straße",
                 "vi": "con đường",
                 "en": "street",
-                "x": 35,
-                "y": 85
+                "x": 30,
+                "y": 80
             },
             {
                 "front": "das Auto",
                 "vi": "xe hơi",
                 "en": "car",
-                "x": 65,
+                "x": 67,
                 "y": 78
             }
         ]
@@ -1487,14 +1487,14 @@
         "source_note": "Wikimedia Commons, File:2024 Švábovce village green.jpg, https://commons.wikimedia.org/wiki/File:2024_%C5%A0v%C3%A1bovce_village_green.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             55,
-            55
+            56
         ],
         "words": [
             {
                 "front": "das Dorf",
                 "vi": "ngôi làng",
                 "en": "village",
-                "x": 75,
+                "x": 78,
                 "y": 50,
                 "main": true
             },
@@ -1502,15 +1502,15 @@
                 "front": "der Kirchturm",
                 "vi": "tháp nhà thờ",
                 "en": "church tower",
-                "x": 42,
-                "y": 30
+                "x": 41,
+                "y": 45
             },
             {
                 "front": "die Wiese",
                 "vi": "bãi cỏ",
                 "en": "meadow",
-                "x": 40,
-                "y": 85
+                "x": 38,
+                "y": 66
             }
         ]
     },
@@ -1524,7 +1524,7 @@
         "source_note": "Wikimedia Commons, File:SheepLooking(byJonasNilssonLee).jpeg, https://commons.wikimedia.org/wiki/File:SheepLooking(byJonasNilssonLee).jpeg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            65
+            46
         ],
         "words": [
             {
@@ -1539,15 +1539,15 @@
                 "front": "die Wiese",
                 "vi": "bãi cỏ",
                 "en": "meadow",
-                "x": 25,
-                "y": 85
+                "x": 14,
+                "y": 58
             },
             {
                 "front": "der Wald",
                 "vi": "khu rừng",
                 "en": "forest",
-                "x": 70,
-                "y": 25
+                "x": 72,
+                "y": 34
             }
         ]
     },
@@ -1621,7 +1621,7 @@
         "source_note": "Wikimedia Commons, File:Horse (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Horse_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            50
+            48
         ],
         "words": [
             {
@@ -1629,22 +1629,22 @@
                 "vi": "con ngựa",
                 "en": "horse",
                 "x": 52,
-                "y": 50,
+                "y": 48,
                 "main": true
-            },
-            {
-                "front": "der Eimer",
-                "vi": "cái xô",
-                "en": "bucket",
-                "x": 15,
-                "y": 88
             },
             {
                 "front": "der Nebel",
                 "vi": "sương mù",
                 "en": "fog",
-                "x": 75,
-                "y": 35
+                "x": 78,
+                "y": 37
+            },
+            {
+                "front": "der Zaun",
+                "vi": "hàng rào",
+                "en": "fence",
+                "x": 87,
+                "y": 58
             }
         ]
     },
@@ -1688,30 +1688,30 @@
         "source_note": "Wikimedia Commons, File:Hungry stray cat (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Hungry_stray_cat_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            90
+            80
         ],
         "words": [
             {
                 "front": "die Katze",
                 "vi": "con mèo",
                 "en": "cat",
-                "x": 33,
-                "y": 76,
+                "x": 35,
+                "y": 58,
                 "main": true
             },
             {
                 "front": "das Fenster",
                 "vi": "cửa sổ",
                 "en": "window",
-                "x": 55,
-                "y": 20
+                "x": 58,
+                "y": 44
             },
             {
                 "front": "der Schatten",
                 "vi": "cái bóng",
                 "en": "shadow",
                 "x": 20,
-                "y": 60
+                "y": 69
             }
         ]
     },
@@ -1725,14 +1725,14 @@
         "source_note": "Wikimedia Commons, File:Woodland path (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Woodland_path_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             40,
-            60
+            73
         ],
         "words": [
             {
                 "front": "der Weg",
                 "vi": "lối đi",
                 "en": "path",
-                "x": 30,
+                "x": 28,
                 "y": 80,
                 "main": true
             },
@@ -1740,15 +1740,15 @@
                 "front": "das Moos",
                 "vi": "rêu",
                 "en": "moss",
-                "x": 75,
-                "y": 85
+                "x": 70,
+                "y": 84
             },
             {
                 "front": "der Baum",
                 "vi": "cái cây",
                 "en": "tree",
-                "x": 60,
-                "y": 30
+                "x": 83,
+                "y": 62
             }
         ]
     },
@@ -1762,30 +1762,30 @@
         "source_note": "Wikimedia Commons, File:Adventure-Clouds-Conifers-Daylight-350418.jpg, https://commons.wikimedia.org/wiki/File:Adventure-Clouds-Conifers-Daylight-350418.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            60
+            72
         ],
         "words": [
             {
                 "front": "der See",
                 "vi": "cái hồ",
                 "en": "lake",
-                "x": 25,
-                "y": 88,
+                "x": 32,
+                "y": 83,
                 "main": true
             },
             {
                 "front": "der Berg",
                 "vi": "ngọn núi",
                 "en": "mountain",
-                "x": 15,
-                "y": 35
+                "x": 12,
+                "y": 60
             },
             {
                 "front": "das Tal",
                 "vi": "thung lũng",
                 "en": "valley",
-                "x": 55,
-                "y": 55
+                "x": 58,
+                "y": 60
             }
         ]
     },
@@ -1799,30 +1799,30 @@
         "source_note": "Wikimedia Commons, File:Pexels-eberhard-grossgasteiger-443446.jpg, https://commons.wikimedia.org/wiki/File:Pexels-eberhard-grossgasteiger-443446.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            55
+            47
         ],
         "words": [
             {
                 "front": "der Berg",
                 "vi": "ngọn núi",
                 "en": "mountain",
-                "x": 50,
-                "y": 25,
+                "x": 48,
+                "y": 36,
                 "main": true
             },
             {
                 "front": "der See",
                 "vi": "cái hồ",
                 "en": "lake",
-                "x": 50,
-                "y": 80
+                "x": 62,
+                "y": 58
             },
             {
                 "front": "die Tanne",
                 "vi": "cây linh sam",
                 "en": "fir",
-                "x": 10,
-                "y": 30
+                "x": 11,
+                "y": 44
             }
         ]
     },
@@ -1836,30 +1836,30 @@
         "source_note": "Wikimedia Commons, File:Alpine meadows and mountains 02.jpg, https://commons.wikimedia.org/wiki/File:Alpine_meadows_and_mountains_02.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            55
+            47
         ],
         "words": [
             {
                 "front": "der Bienenstock",
                 "vi": "tổ ong",
                 "en": "beehive",
-                "x": 70,
-                "y": 55,
+                "x": 72,
+                "y": 53,
                 "main": true
             },
             {
                 "front": "der Felsen",
                 "vi": "tảng đá",
                 "en": "rock",
-                "x": 25,
-                "y": 75
+                "x": 26,
+                "y": 58
             },
             {
                 "front": "der Berg",
                 "vi": "ngọn núi",
                 "en": "mountain",
-                "x": 55,
-                "y": 15
+                "x": 50,
+                "y": 36
             }
         ]
     },
@@ -1873,7 +1873,7 @@
         "source_note": "Wikimedia Commons, File:Parasols, Evening, Beach, Rincon de la Victoria, Andalusia, Spain.jpg, https://commons.wikimedia.org/wiki/File:Parasols,_Evening,_Beach,_Rincon_de_la_Victoria,_Andalusia,_Spain.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            55
+            35
         ],
         "words": [
             {
@@ -1888,15 +1888,15 @@
                 "front": "der Sand",
                 "vi": "cát",
                 "en": "sand",
-                "x": 25,
-                "y": 85
+                "x": 22,
+                "y": 36
             },
             {
                 "front": "die Welle",
                 "vi": "con sóng",
                 "en": "wave",
-                "x": 50,
-                "y": 15
+                "x": 72,
+                "y": 25
             }
         ]
     },
@@ -1947,7 +1947,7 @@
         "source_note": "Wikimedia Commons, File:Sea garbage on Crystal Beach 13.jpg, https://commons.wikimedia.org/wiki/File:Sea_garbage_on_Crystal_Beach_13.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            55
+            72
         ],
         "words": [
             {
@@ -1955,22 +1955,15 @@
                 "vi": "quả bóng",
                 "en": "ball",
                 "x": 31,
-                "y": 78,
+                "y": 77,
                 "main": true
             },
             {
                 "front": "der Strand",
                 "vi": "bãi biển",
                 "en": "beach",
-                "x": 70,
-                "y": 65
-            },
-            {
-                "front": "der Felsen",
-                "vi": "tảng đá",
-                "en": "rock",
-                "x": 15,
-                "y": 20
+                "x": 68,
+                "y": 66
             }
         ]
     },
@@ -1984,7 +1977,7 @@
         "source_note": "Wikimedia Commons, File:Lotus flower (978659).jpg, https://commons.wikimedia.org/wiki/File:Lotus_flower_(978659).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            50
+            38
         ],
         "words": [
             {
@@ -1992,15 +1985,15 @@
                 "vi": "hoa sen",
                 "en": "lotus flower",
                 "x": 50,
-                "y": 50,
+                "y": 48,
                 "main": true
             },
             {
                 "front": "das Blatt",
                 "vi": "chiếc lá",
                 "en": "leaf",
-                "x": 15,
-                "y": 20
+                "x": 16,
+                "y": 28
             }
         ]
     },
@@ -2014,15 +2007,15 @@
         "source_note": "Wikimedia Commons, File:Wild flowers at field - Williamson County - TX.jpg, https://commons.wikimedia.org/wiki/File:Wild_flowers_at_field_-_Williamson_County_-_TX.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             55,
-            55
+            42
         ],
         "words": [
             {
                 "front": "der Zaun",
                 "vi": "hàng rào",
                 "en": "fence",
-                "x": 77,
-                "y": 55,
+                "x": 78,
+                "y": 51,
                 "main": true
             },
             {
@@ -2030,14 +2023,14 @@
                 "vi": "tấm biển",
                 "en": "sign",
                 "x": 68,
-                "y": 38
+                "y": 39
             },
             {
                 "front": "der Himmel",
                 "vi": "bầu trời",
                 "en": "sky",
                 "x": 30,
-                "y": 15
+                "y": 32
             }
         ]
     },
@@ -2051,30 +2044,30 @@
         "source_note": "Wikimedia Commons, File:Field-flowers-yellow-agriculture (24299836676).jpg, https://commons.wikimedia.org/wiki/File:Field-flowers-yellow-agriculture_(24299836676).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             60,
-            55
+            54
         ],
         "words": [
             {
                 "front": "das Feld",
                 "vi": "cánh đồng",
                 "en": "field",
-                "x": 40,
-                "y": 80,
+                "x": 38,
+                "y": 66,
                 "main": true
             },
             {
                 "front": "die Sonne",
                 "vi": "mặt trời",
                 "en": "sun",
-                "x": 62,
-                "y": 45
+                "x": 61,
+                "y": 48
             },
             {
                 "front": "der Himmel",
                 "vi": "bầu trời",
                 "en": "sky",
-                "x": 30,
-                "y": 15
+                "x": 28,
+                "y": 42
             }
         ]
     },
@@ -2088,23 +2081,23 @@
         "source_note": "Wikimedia Commons, File:Ayçiçekleri - Karaözü.jpg, https://commons.wikimedia.org/wiki/File:Ay%C3%A7i%C3%A7ekleri_-_Kara%C3%B6z%C3%BC.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            55
+            52
         ],
         "words": [
             {
                 "front": "die Sonnenblume",
                 "vi": "hoa hướng dương",
                 "en": "sunflower",
-                "x": 45,
-                "y": 65,
+                "x": 42,
+                "y": 58,
                 "main": true
             },
             {
                 "front": "der Himmel",
                 "vi": "bầu trời",
                 "en": "sky",
-                "x": 85,
-                "y": 15
+                "x": 86,
+                "y": 45
             }
         ]
     },
@@ -2118,23 +2111,23 @@
         "source_note": "Wikimedia Commons, File:Sončnica - Sunflower - Helianthus annuus (2).JPG, https://commons.wikimedia.org/wiki/File:Son%C4%8Dnica_-_Sunflower_-_Helianthus_annuus_(2).JPG, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            40
+            58
         ],
         "words": [
             {
                 "front": "die Sonnenblume",
                 "vi": "hoa hướng dương",
                 "en": "sunflower",
-                "x": 50,
-                "y": 25,
+                "x": 47,
+                "y": 47,
                 "main": true
             },
             {
                 "front": "die Knospe",
                 "vi": "nụ hoa",
                 "en": "bud",
-                "x": 69,
-                "y": 72
+                "x": 68,
+                "y": 68
             }
         ]
     },
@@ -2208,15 +2201,15 @@
         "source_note": "Wikimedia Commons, File:Cold-snow-winter-mountain (24243607271).jpg, https://commons.wikimedia.org/wiki/File:Cold-snow-winter-mountain_(24243607271).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            50
+            30
         ],
         "words": [
             {
                 "front": "der Schnee",
                 "vi": "tuyết",
                 "en": "snow",
-                "x": 60,
-                "y": 85,
+                "x": 33,
+                "y": 42,
                 "main": true
             },
             {
@@ -2224,7 +2217,7 @@
                 "vi": "đỉnh núi",
                 "en": "peak",
                 "x": 22,
-                "y": 15
+                "y": 18
             }
         ]
     },
@@ -2268,30 +2261,30 @@
         "source_note": "Wikimedia Commons, File:Zen Garden (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Zen_Garden_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             55,
-            55
+            62
         ],
         "words": [
             {
                 "front": "der Garten",
                 "vi": "khu vườn",
                 "en": "garden",
-                "x": 40,
-                "y": 80,
+                "x": 48,
+                "y": 74,
                 "main": true
             },
             {
                 "front": "das Haus",
                 "vi": "ngôi nhà",
                 "en": "house",
-                "x": 70,
-                "y": 30
+                "x": 75,
+                "y": 50
             },
             {
                 "front": "der Stein",
                 "vi": "hòn đá",
                 "en": "stone",
                 "x": 12,
-                "y": 65
+                "y": 62
             }
         ]
     },
@@ -2342,15 +2335,15 @@
         "source_note": "Wikimedia Commons, File:Reconnected Recycled Clothes shop, 14 Feb 2026.jpg, https://commons.wikimedia.org/wiki/File:Reconnected_Recycled_Clothes_shop,_14_Feb_2026.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             45,
-            50
+            56
         ],
         "words": [
             {
                 "front": "die Straße",
                 "vi": "con đường",
                 "en": "street",
-                "x": 75,
-                "y": 70,
+                "x": 78,
+                "y": 65,
                 "main": true
             },
             {
@@ -2358,14 +2351,14 @@
                 "vi": "bãi cỏ",
                 "en": "lawn",
                 "x": 25,
-                "y": 75
+                "y": 68
             },
             {
                 "front": "der Strommast",
                 "vi": "cột điện",
                 "en": "power pole",
                 "x": 70,
-                "y": 25
+                "y": 44
             }
         ]
     },
@@ -2379,15 +2372,15 @@
         "source_note": "Wikimedia Commons, File:Clothing store downtown Boston.jpg, https://commons.wikimedia.org/wiki/File:Clothing_store_downtown_Boston.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             55,
-            50
+            30
         ],
         "words": [
             {
                 "front": "das T-Shirt",
                 "vi": "áo phông",
                 "en": "T-shirt",
-                "x": 75,
-                "y": 35,
+                "x": 76,
+                "y": 37,
                 "main": true
             },
             {
@@ -2395,14 +2388,14 @@
                 "vi": "móc áo",
                 "en": "hanger",
                 "x": 52,
-                "y": 18
+                "y": 19
             },
             {
                 "front": "das Regal",
                 "vi": "cái kệ",
                 "en": "shelf",
-                "x": 18,
-                "y": 55
+                "x": 30,
+                "y": 40
             }
         ]
     },
@@ -2416,7 +2409,7 @@
         "source_note": "Wikimedia Commons, File:Photostockeditor 2015 (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Photostockeditor_2015_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            55
+            47
         ],
         "words": [
             {
@@ -2424,15 +2417,15 @@
                 "vi": "chiếc giày",
                 "en": "shoe",
                 "x": 55,
-                "y": 60,
+                "y": 58,
                 "main": true
             },
             {
                 "front": "der Schnürsenkel",
                 "vi": "dây giày",
                 "en": "shoelace",
-                "x": 28,
-                "y": 30
+                "x": 27,
+                "y": 36
             }
         ]
     },
@@ -2446,7 +2439,7 @@
         "source_note": "Wikimedia Commons, File:Living room of a typical rural house in northeast Brazil.jpg, https://commons.wikimedia.org/wiki/File:Living_room_of_a_typical_rural_house_in_northeast_Brazil.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             55,
-            50
+            37
         ],
         "words": [
             {
@@ -2454,22 +2447,22 @@
                 "vi": "bức ảnh",
                 "en": "picture",
                 "x": 65,
-                "y": 30,
+                "y": 31,
                 "main": true
             },
             {
                 "front": "die Wand",
                 "vi": "bức tường",
                 "en": "wall",
-                "x": 32,
-                "y": 18
+                "x": 30,
+                "y": 26
             },
             {
                 "front": "der Rahmen",
                 "vi": "khung ảnh",
                 "en": "frame",
                 "x": 86,
-                "y": 49
+                "y": 48
             }
         ]
     },
@@ -2483,15 +2476,15 @@
         "source_note": "Wikimedia Commons, File:Living room in apartment of Condomínio do Edifício Zaher, Le Blond, Rio de Janeiro, Brazil.jpg, https://commons.wikimedia.org/wiki/File:Living_room_in_apartment_of_Condom%C3%ADnio_do_Edif%C3%ADcio_Zaher,_Le_Blond,_Rio_de_Janeiro,_Brazil.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            60
+            54
         ],
         "words": [
             {
                 "front": "das Sofa",
                 "vi": "ghế sofa",
                 "en": "sofa",
-                "x": 30,
-                "y": 75,
+                "x": 32,
+                "y": 68,
                 "main": true
             },
             {
@@ -2506,7 +2499,7 @@
                 "vi": "cái cây",
                 "en": "plant",
                 "x": 80,
-                "y": 30
+                "y": 44
             }
         ]
     },
@@ -2520,30 +2513,30 @@
         "source_note": "Wikimedia Commons, File:Living room in Beit HaRishonim (Herzliya) 7888.jpg, https://commons.wikimedia.org/wiki/File:Living_room_in_Beit_HaRishonim_(Herzliya)_7888.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             55,
-            50
+            59
         ],
         "words": [
             {
                 "front": "der Vorhang",
                 "vi": "rèm cửa",
                 "en": "curtain",
-                "x": 73,
-                "y": 30,
+                "x": 76,
+                "y": 52,
                 "main": true
             },
             {
                 "front": "das Bild",
                 "vi": "bức ảnh",
                 "en": "picture",
-                "x": 30,
-                "y": 30
+                "x": 25,
+                "y": 48
             },
             {
                 "front": "der Sessel",
                 "vi": "ghế bành",
                 "en": "armchair",
                 "x": 70,
-                "y": 75
+                "y": 70
             }
         ]
     },
@@ -2557,7 +2550,7 @@
         "source_note": "Wikimedia Commons, File:Living room in Beit HaRishonim (Herzliya) 7887.jpg, https://commons.wikimedia.org/wiki/File:Living_room_in_Beit_HaRishonim_(Herzliya)_7887.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            55
+            58
         ],
         "words": [
             {
@@ -2573,14 +2566,14 @@
                 "vi": "cái tủ",
                 "en": "cupboard",
                 "x": 85,
-                "y": 40
+                "y": 48
             },
             {
                 "front": "der Teppich",
                 "vi": "tấm thảm",
                 "en": "rug",
-                "x": 30,
-                "y": 70
+                "x": 62,
+                "y": 68
             }
         ]
     },
@@ -2594,30 +2587,30 @@
         "source_note": "Wikimedia Commons, File:Bedroom in Standen House 2024-10-08.jpg, https://commons.wikimedia.org/wiki/File:Bedroom_in_Standen_House_2024-10-08.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             40,
-            55
+            45
         ],
         "words": [
             {
                 "front": "das Bett",
                 "vi": "cái giường",
                 "en": "bed",
-                "x": 45,
-                "y": 65,
+                "x": 48,
+                "y": 56,
                 "main": true
             },
             {
                 "front": "der Schrank",
                 "vi": "cái tủ",
                 "en": "cupboard",
-                "x": 30,
-                "y": 40
+                "x": 28,
+                "y": 45
             },
             {
-                "front": "die Lampe",
-                "vi": "cái đèn",
-                "en": "lamp",
-                "x": 45,
-                "y": 19
+                "front": "der Vorhang",
+                "vi": "rèm cửa",
+                "en": "curtain",
+                "x": 52,
+                "y": 34
             }
         ]
     },
@@ -2698,7 +2691,7 @@
         "source_note": "Wikimedia Commons, File:Window Foss Bridge House York Sep24.jpg, https://commons.wikimedia.org/wiki/File:Window_Foss_Bridge_House_York_Sep24.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            50
+            68
         ],
         "words": [
             {
@@ -2713,7 +2706,7 @@
                 "front": "der Ziegel",
                 "vi": "viên gạch",
                 "en": "brick",
-                "x": 8,
+                "x": 13,
                 "y": 75
             }
         ]
@@ -2728,15 +2721,15 @@
         "source_note": "Wikimedia Commons, File:Window in Colonial House of Brazil.jpg, https://commons.wikimedia.org/wiki/File:Window_in_Colonial_House_of_Brazil.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             55,
-            55
+            74
         ],
         "words": [
             {
-                "front": "der Kaktus",
-                "vi": "cây xương rồng",
-                "en": "cactus",
-                "x": 45,
-                "y": 45,
+                "front": "der Kürbis",
+                "vi": "quả bí ngô",
+                "en": "pumpkin",
+                "x": 37,
+                "y": 73,
                 "main": true
             },
             {
@@ -2744,14 +2737,14 @@
                 "vi": "cái bình",
                 "en": "jug",
                 "x": 15,
-                "y": 85
+                "y": 86
             },
             {
-                "front": "der Kürbis",
-                "vi": "quả bí ngô",
-                "en": "pumpkin",
-                "x": 37,
-                "y": 80
+                "front": "das Fenster",
+                "vi": "cửa sổ",
+                "en": "window",
+                "x": 50,
+                "y": 62
             }
         ]
     },
@@ -2792,7 +2785,8 @@
         "alt_vi": "Toà nhà hình cánh buồm bên bờ biển xanh lặng",
         "alt_en": "A sail-shaped building on the shore of a calm blue sea",
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Burj_Al_Arab_and_the_beach_%28Pexels_823696%29_%28cropped%29.jpg/1920px-Burj_Al_Arab_and_the_beach_%28Pexels_823696%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "source_note": "Wikimedia Commons, File:Burj Al Arab and the beach (Pexels 823696) (cropped).jpg, https://commons.wikimedia.org/wiki/File:Burj_Al_Arab_and_the_beach_(Pexels_823696)_(cropped).jpg, CC0 (kiểm 17/12/2026)",
+        "source_note": "Wikimedia Commons, File:Burj Al Arab and the beach (Pexels 823696) (cropped).jpg, https://commons.wikimedia.org/wiki/File:Burj_Al_Arab_and_the_beach_(Pexels_823696)_(cropped).jpg, CC0 (kiểm 17/12/2026); 26/12/2026: nguồn trả 404, ảnh ngừng dùng",
+        "status": "off",
         "focus": [
             40,
             55
@@ -2825,23 +2819,23 @@
         "source_note": "Wikimedia Commons, File:Tennis court of Cheyenne Mountain High School.jpg, https://commons.wikimedia.org/wiki/File:Tennis_court_of_Cheyenne_Mountain_High_School.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            60
+            68
         ],
         "words": [
             {
                 "front": "der Tennisplatz",
                 "vi": "sân quần vợt",
                 "en": "tennis court",
-                "x": 55,
-                "y": 65,
+                "x": 30,
+                "y": 74,
                 "main": true
             },
             {
                 "front": "das Netz",
                 "vi": "cái lưới",
                 "en": "net",
-                "x": 70,
-                "y": 65
+                "x": 60,
+                "y": 62
             }
         ]
     },
@@ -2855,7 +2849,7 @@
         "source_note": "Wikimedia Commons, File:Harry B. Anderson Tennis Center - Tennis Courts 1-3.jpg, https://commons.wikimedia.org/wiki/File:Harry_B._Anderson_Tennis_Center_-_Tennis_Courts_1-3.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            55
+            52
         ],
         "words": [
             {
@@ -2863,7 +2857,7 @@
                 "vi": "cái lưới",
                 "en": "net",
                 "x": 50,
-                "y": 60,
+                "y": 58,
                 "main": true
             },
             {
@@ -2871,14 +2865,14 @@
                 "vi": "đường kẻ",
                 "en": "line",
                 "x": 25,
-                "y": 75
+                "y": 61
             },
             {
                 "front": "der Baum",
                 "vi": "cái cây",
                 "en": "tree",
-                "x": 80,
-                "y": 30
+                "x": 82,
+                "y": 42
             }
         ]
     },
@@ -2922,14 +2916,14 @@
         "source_note": "Wikimedia Commons, File:Hiking by the river bend (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Hiking_by_the_river_bend_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            50
+            37
         ],
         "words": [
             {
                 "front": "der See",
                 "vi": "cái hồ",
                 "en": "lake",
-                "x": 60,
+                "x": 62,
                 "y": 27,
                 "main": true
             },
@@ -2938,14 +2932,14 @@
                 "vi": "hòn đảo",
                 "en": "island",
                 "x": 37,
-                "y": 28
+                "y": 29
             },
             {
                 "front": "der Wald",
                 "vi": "khu rừng",
                 "en": "forest",
                 "x": 35,
-                "y": 70
+                "y": 47
             }
         ]
     },
@@ -2959,7 +2953,7 @@
         "source_note": "Wikimedia Commons, File:Hikers on a misty slope (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Hikers_on_a_misty_slope_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            50
+            48
         ],
         "words": [
             {
@@ -2967,15 +2961,15 @@
                 "vi": "sương mù",
                 "en": "fog",
                 "x": 25,
-                "y": 35,
+                "y": 40,
                 "main": true
             },
             {
                 "front": "der Hang",
                 "vi": "sườn dốc",
                 "en": "slope",
-                "x": 70,
-                "y": 70
+                "x": 78,
+                "y": 55
             }
         ]
     },
@@ -2989,7 +2983,7 @@
         "source_note": "Wikimedia Commons, File:Camping tent on tarp.jpg, https://commons.wikimedia.org/wiki/File:Camping_tent_on_tarp.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             40,
-            55
+            45
         ],
         "words": [
             {
@@ -2997,15 +2991,15 @@
                 "vi": "cái lều",
                 "en": "tent",
                 "x": 40,
-                "y": 55,
+                "y": 54,
                 "main": true
             },
             {
                 "front": "der Wald",
                 "vi": "khu rừng",
                 "en": "forest",
-                "x": 75,
-                "y": 20
+                "x": 78,
+                "y": 36
             }
         ]
     },
@@ -3019,15 +3013,15 @@
         "source_note": "Wikimedia Commons, File:Camping lasy.jpg, https://commons.wikimedia.org/wiki/File:Camping_lasy.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            60
+            58
         ],
         "words": [
             {
                 "front": "das Zelt",
                 "vi": "cái lều",
                 "en": "tent",
-                "x": 45,
-                "y": 42,
+                "x": 42,
+                "y": 48,
                 "main": true
             },
             {
@@ -3035,7 +3029,7 @@
                 "vi": "chỗ đốt lửa",
                 "en": "fire pit",
                 "x": 50,
-                "y": 68
+                "y": 67
             }
         ]
     },
@@ -3049,30 +3043,30 @@
         "source_note": "Wikimedia Commons, File:Hiking and camping between Esja and Thingvellir.jpg, https://commons.wikimedia.org/wiki/File:Hiking_and_camping_between_Esja_and_Thingvellir.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            55
+            26
         ],
         "words": [
             {
                 "front": "das Zelt",
                 "vi": "cái lều",
                 "en": "tent",
-                "x": 45,
-                "y": 55,
+                "x": 56,
+                "y": 36,
                 "main": true
-            },
-            {
-                "front": "das Moos",
-                "vi": "rêu",
-                "en": "moss",
-                "x": 70,
-                "y": 88
             },
             {
                 "front": "der Himmel",
                 "vi": "bầu trời",
                 "en": "sky",
                 "x": 30,
-                "y": 10
+                "y": 16
+            },
+            {
+                "front": "der Berg",
+                "vi": "ngọn núi",
+                "en": "mountain",
+                "x": 11,
+                "y": 28
             }
         ]
     },
@@ -3116,15 +3110,15 @@
         "source_note": "Wikimedia Commons, File:Truxa piano (2014-12-01 16.02.38 @pxhere 1295064).jpg, https://commons.wikimedia.org/wiki/File:Truxa_piano_(2014-12-01_16.02.38_@pxhere_1295064).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            60
+            50
         ],
         "words": [
             {
                 "front": "das Klavier",
                 "vi": "đàn piano",
                 "en": "piano",
-                "x": 50,
-                "y": 35,
+                "x": 55,
+                "y": 40,
                 "main": true
             },
             {
@@ -3132,7 +3126,7 @@
                 "vi": "phím đàn",
                 "en": "key",
                 "x": 30,
-                "y": 80
+                "y": 61
             }
         ]
     },
@@ -3146,7 +3140,7 @@
         "source_note": "Wikimedia Commons, File:Hupfeld piano played (2018-10-04 @pxhere 1546039).jpg, https://commons.wikimedia.org/wiki/File:Hupfeld_piano_played_(2018-10-04_@pxhere_1546039).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             40,
-            50
+            38
         ],
         "words": [
             {
@@ -3161,15 +3155,15 @@
                 "front": "das Klavier",
                 "vi": "đàn piano",
                 "en": "piano",
-                "x": 75,
+                "x": 76,
                 "y": 30
             },
             {
                 "front": "die Taste",
                 "vi": "phím đàn",
                 "en": "key",
-                "x": 55,
-                "y": 80
+                "x": 52,
+                "y": 48
             }
         ]
     },
@@ -3183,15 +3177,15 @@
         "source_note": "Wikimedia Commons, File:Short S-45 G-AKNP-808148.jpeg, https://commons.wikimedia.org/wiki/File:Short_S-45_G-AKNP-808148.jpeg, CC0 (kiểm 17/12/2026)",
         "focus": [
             55,
-            55
+            38
         ],
         "words": [
             {
                 "front": "das Flugzeug",
                 "vi": "máy bay",
                 "en": "plane",
-                "x": 55,
-                "y": 55,
+                "x": 62,
+                "y": 50,
                 "main": true
             },
             {
@@ -3199,14 +3193,14 @@
                 "vi": "cánh quạt",
                 "en": "propeller",
                 "x": 40,
-                "y": 25
+                "y": 26
             },
             {
                 "front": "der Flügel",
                 "vi": "cánh máy bay",
                 "en": "wing",
-                "x": 15,
-                "y": 33
+                "x": 14,
+                "y": 36
             }
         ]
     },
@@ -3220,7 +3214,7 @@
         "source_note": "Wikimedia Commons, File:Robin on pine tree and snow (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Robin_on_pine_tree_and_snow_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             60,
-            45
+            38
         ],
         "words": [
             {
@@ -3228,15 +3222,15 @@
                 "vi": "con chim",
                 "en": "bird",
                 "x": 52,
-                "y": 50,
+                "y": 49,
                 "main": true
             },
             {
                 "front": "der Zweig",
                 "vi": "cành nhỏ",
                 "en": "twig",
-                "x": 30,
-                "y": 20
+                "x": 36,
+                "y": 27
             }
         ]
     },
@@ -3250,30 +3244,30 @@
         "source_note": "Wikimedia Commons, File:Annie Spratt 2016-08-15 (Unsplash).jpg, https://commons.wikimedia.org/wiki/File:Annie_Spratt_2016-08-15_(Unsplash).jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             35,
-            50
+            55
         ],
         "words": [
             {
                 "front": "der Apfel",
                 "vi": "quả táo",
                 "en": "apple",
-                "x": 33,
-                "y": 38,
+                "x": 36,
+                "y": 44,
                 "main": true
             },
             {
                 "front": "der Korb",
                 "vi": "cái giỏ",
                 "en": "basket",
-                "x": 30,
-                "y": 75
+                "x": 20,
+                "y": 62
             },
             {
                 "front": "der Tisch",
                 "vi": "cái bàn",
                 "en": "table",
-                "x": 62,
-                "y": 80
+                "x": 72,
+                "y": 66
             }
         ]
     },
@@ -3287,7 +3281,7 @@
         "source_note": "Wikimedia Commons, File:Nikolauskapelle between the vineyards, Klingenmünster, 2025.jpg, https://commons.wikimedia.org/wiki/File:Nikolauskapelle_between_the_vineyards,_Klingenm%C3%BCnster,_2025.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            50
+            40
         ],
         "words": [
             {
@@ -3302,8 +3296,8 @@
                 "front": "der Turm",
                 "vi": "toà tháp",
                 "en": "tower",
-                "x": 37,
-                "y": 15
+                "x": 36,
+                "y": 30
             }
         ]
     },
@@ -3317,30 +3311,30 @@
         "source_note": "Wikimedia Commons, File:View of Göcklingen from the south east through the vineyards, 2025.jpg, https://commons.wikimedia.org/wiki/File:View_of_G%C3%B6cklingen_from_the_south_east_through_the_vineyards,_2025.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            55
+            66
         ],
         "words": [
             {
                 "front": "der Weinberg",
                 "vi": "vườn nho",
                 "en": "vineyard",
-                "x": 50,
-                "y": 88,
+                "x": 14,
+                "y": 78,
                 "main": true
             },
             {
                 "front": "die Kirche",
                 "vi": "nhà thờ",
                 "en": "church",
-                "x": 50,
-                "y": 30
+                "x": 52,
+                "y": 55
             },
             {
                 "front": "das Dach",
                 "vi": "mái nhà",
                 "en": "roof",
-                "x": 30,
-                "y": 65
+                "x": 32,
+                "y": 66
             }
         ]
     },
@@ -3384,7 +3378,7 @@
         "source_note": "Wikimedia Commons, File:Tractor fertilizing a field in Brittany.jpg, https://commons.wikimedia.org/wiki/File:Tractor_fertilizing_a_field_in_Brittany.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             55,
-            60
+            66
         ],
         "words": [
             {
@@ -3392,15 +3386,15 @@
                 "vi": "máy kéo",
                 "en": "tractor",
                 "x": 60,
-                "y": 55,
+                "y": 56,
                 "main": true
             },
             {
                 "front": "das Feld",
                 "vi": "cánh đồng",
                 "en": "field",
-                "x": 30,
-                "y": 85
+                "x": 84,
+                "y": 75
             },
             {
                 "front": "die Möwe",
@@ -3421,30 +3415,30 @@
         "source_note": "Wikimedia Commons, File:Tractor tracks in a field in Gåseberg.jpg, https://commons.wikimedia.org/wiki/File:Tractor_tracks_in_a_field_in_G%C3%A5seberg.jpg, CC0 (kiểm 17/12/2026)",
         "focus": [
             50,
-            60
+            44
         ],
         "words": [
             {
                 "front": "das Feld",
                 "vi": "cánh đồng",
                 "en": "field",
-                "x": 30,
-                "y": 60,
+                "x": 26,
+                "y": 56,
                 "main": true
             },
             {
                 "front": "die Spur",
                 "vi": "vết bánh xe",
                 "en": "track",
-                "x": 65,
-                "y": 70
+                "x": 63,
+                "y": 50
             },
             {
                 "front": "der Wald",
                 "vi": "khu rừng",
                 "en": "forest",
                 "x": 50,
-                "y": 26
+                "y": 32
             }
         ]
     }
