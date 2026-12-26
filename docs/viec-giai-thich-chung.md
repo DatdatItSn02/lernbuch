@@ -48,6 +48,7 @@ Code: `components/ai/GiaiThichAi.tsx` (`KhoiGiaiThichAi`, `GiaiThichTrongPhien`)
 - Pest: `GiaiThichChungTest` (người đầu tốn lượt, người sau không; người không dùng AI, khách; khoá khi bấm cùng lúc; đổi nghĩa thì viết lại; bản đã duyệt giữ; hỏng khuôn; phiên học), `GiaiThichAiQuanTriTest`, `AiGiaiThichTuApiTest`, `BaoLoiQuanTriTest`.
 - Vitest: `components/ai/GiaiThichAi.test.tsx`, `lib/ai.test.ts`.
 - Trình duyệt: `ai.spec.ts` (ba ca), `ban-phim-g2.spec.ts`, `hoi-ai.spec.ts`, `quan-tri.spec.ts`. Lời giải thích lưu chung nên **mỗi ca và mỗi cỡ màn hình dùng một từ riêng**; "dreißig" có sẵn một bản từ `NoiDungThuSeeder::giaiThichAiMau`.
+- CI trên nhánh 26/12 23:51 (run 51975319464): PHP 23/23 bước (2.733 test), web 11/11 (Vitest 2.092, Playwright 438). Sau đó cập nhật theo `main` (bản `7df9309`), Vitest 2.093 đạt.
 - Test nào cần AI thật sự được gọi lại cho cùng một thẻ thì xoá dòng `card_ai_explanations` giữa hai lần, hoặc dùng chức năng khác (`hoiTraTuAi()` trong `AiCacheTest`).
 
 ## 6. Khi đưa lên `main`
