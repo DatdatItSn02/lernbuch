@@ -1,0 +1,2 @@
+# composer audit báo GHSA-5cvh-686p-h46c, GHSA-3hfg-7jjg-93f8 (26/12/2026): Carbon dưới 3.17.0 tốn CPU khi đọc chuỗi ngày rất dài
+update nesbot/carbon
