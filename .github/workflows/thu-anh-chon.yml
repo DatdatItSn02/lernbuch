@@ -1,0 +1,34 @@
+name: thu-anh-chon
+
+# Tải bản rộng 1600px của các ảnh đã chọn (tools/anh-ngay/chon-dep.json) để đặt vào khung thật ở bản xem thử. Kết quả ghi vào nhánh
+# ci-results, thư mục anh-chon/. Chỉ chạy trên nhánh thử thu/anh-nghe-thuat.
+on:
+  push:
+    branches: ['thu/anh-nghe-thuat']
+    paths: ['tools/anh-ngay/tai_chon.py', 'tools/anh-ngay/chon-dep.json', '.github/workflows/thu-anh-chon.yml']
+
+concurrency:
+  group: thu-anh-chon
+  cancel-in-progress: true
+
+permissions:
+  contents: write   # chỉ để ghi kết quả vào nhánh ci-results
+
+jobs:
+  tai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tải ảnh
+        run: |
+          set -o pipefail
+          python3 -m pip install -q pillow
+          python3 tools/anh-ngay/tai_chon.py /tmp/anh-chon 2>&1 | tee /tmp/tai-chon.log
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_FILES: /tmp/anh-chon
+          REPORT_FILES_TO: anh-chon
+        run: bash .github/scripts/report.sh tai "${{ job.status }}" /tmp/tai-chon.log
