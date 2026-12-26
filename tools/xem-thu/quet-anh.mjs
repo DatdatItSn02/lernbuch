@@ -1,7 +1,7 @@
 // Quét ảnh mỗi ngày bằng trình duyệt thật: mở trang Hôm nay (hoặc màn Ảnh hôm nay) của bản xem thử với từng ảnh của
 // database/data/anh-ngay.json, ở từng bề ngang, rồi đọc DOM xem mọi từ của ảnh có nhãn hiện ra, nhãn ở ngay vật của nó, không che nhân
 // vật của ảnh (từ có `label`), không chồng nhau, không sát mép khung. Test tests/js/anhNgayDuTu.test.ts kiểm cùng điều đó bằng bề rộng
-// nhãn ước lượng; script này kiểm lại bằng nhãn thật (dùng khi đổi phông, đổi kiểu nhãn, đổi cách đặt ảnh). Một lượt chừng 1,5 giây.
+// nhãn ước lượng; script này kiểm lại bằng nhãn thật (dùng khi đổi phông, đổi kiểu nhãn, đổi cách đặt ảnh). Cả bộ 91 ảnh ở chín bề ngang mất chừng sáu phút.
 //
 //   node tools/xem-thu/quet-anh.mjs [rộng,rộng,…] [tiếng] [mã,mã,…] [trang]
 //   mặc định: 768,980,1280,1536,1920,2560  en  (mọi ảnh)  hom-nay
@@ -32,24 +32,26 @@ if (thieuAnh.length > 0) {
 }
 
 const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome' });
+const beNgang = rong.split(',').map(Number);
 let loi = 0;
 let dem = 0;
-for (const r of rong.split(',')) {
-    const w = Number(r);
-    const ctx = await b.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
-    ctx.on('weberror', (e) => console.log('LỖI TRANG', e.error().message));
-    await ctx.route(/wikimedia\.org|unsplash\.com/, (rt) => {
-        const a = ds.find((x) => x.url === rt.request().url());
-        return a ? rt.fulfill({ path: `${ANH}/${a.code}.jpg`, contentType: 'image/jpeg' }) : rt.abort();
-    });
-    let p = null;
-    for (const [so, a] of ds.entries()) {
-        // Một tab xem liền cả trăm ảnh thì phình quá 1,5 GB và bị hệ điều hành tắt (26/12): thay tab mới sau mỗi 15 ảnh
-        if (so % 15 === 0) {
-            await p?.close();
-            p = await ctx.newPage();
-        }
-        await p.goto(`http://127.0.0.1:5199/tools/xem-thu/index.html?d=${encodeURIComponent(duong)}&ai=1&anh=${a.code}${tieng ? `&tieng=${tieng}` : ''}`);
+const ctx = await b.newContext({ viewport: { width: beNgang[0], height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+ctx.on('weberror', (e) => console.log('LỖI TRANG', e.error().message));
+await ctx.route(/wikimedia\.org|unsplash\.com/, (rt) => {
+    const a = ds.find((x) => x.url === rt.request().url());
+    return a ? rt.fulfill({ path: `${ANH}/${a.code}.jpg`, contentType: 'image/jpeg' }) : rt.abort();
+});
+let p = null;
+for (const [so, a] of ds.entries()) {
+    // Một tab xem liền cả trăm ảnh thì phình quá 1,5 GB và bị hệ điều hành tắt (26/12): thay tab mới sau mỗi 15 ảnh
+    if (so % 15 === 0) {
+        await p?.close();
+        p = await ctx.newPage();
+    }
+    await p.goto(`http://127.0.0.1:5199/tools/xem-thu/index.html?d=${encodeURIComponent(duong)}&ai=1&anh=${a.code}${tieng ? `&tieng=${tieng}` : ''}`);
+    // Mở một lần rồi đổi bề ngang cửa sổ: app tự đo lại khung, như người học xoay máy hay kéo cửa sổ
+    for (const w of beNgang) {
+        await p.setViewportSize({ width: w, height: 900 });
         try {
             // Ảnh đã tải và ít nhất một nhãn đã hiện: khung đã đo xong
             await p.waitForFunction(
@@ -119,8 +121,7 @@ for (const r of rong.split(',')) {
             console.log(`✘ ${a.code} ở ${w}px (khung ${Math.round(fw)}x${Math.round(fh)}, ảnh ở ${kq.vt.join('% ')}%): ${sai.join('; ')}`);
         }
     }
-    console.log(`— ${w}px xong`);
-    await ctx.close();
+    if ((so + 1) % 15 === 0 || so + 1 === ds.length) console.log(`— ${so + 1}/${ds.length} ảnh`);
 }
 await b.close();
 console.log(`KẾT QUẢ: ${dem} lượt xem, ${loi} lượt có lỗi`);

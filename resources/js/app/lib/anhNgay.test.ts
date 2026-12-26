@@ -229,6 +229,12 @@ describe('xepNhan với nhân vật của ảnh (vat)', () => {
         // Trên cũng hết chỗ: xuống dưới
         expect(xepNhan(k, [v(420, 40, 350, 40)])).toEqual([{ x: 340, y: 80 }]);
     });
+    it('vật rộng mà hết chỗ bên phải: sang bên trái, vì `cach` đo theo bề ngang, lên trên đúng chừng đó thì nhãn lơ lửng xa vật', () => {
+        const to = { rong: 400, cao: 260 };
+        expect(xepNhan(to, [v(360, 130, 250, 130, 60)])).toEqual([{ x: 140, y: 130 }]);
+        // Vật nhỏ ở cùng chỗ: lên trên vẫn sát vật nên gần hơn sang trái
+        expect(xepNhan(to, [v(380, 130, 310, 130, 20)])).toEqual([{ x: 340, y: 90 }]);
+    });
     it('nhãn của từ khác nhường nhân vật: chọn cách mà các nhãn nhích ít nhất, nhãn cạnh nhân vật trượt dọc theo cạnh vật cho nhãn kia có chỗ', () => {
         // Ô không được che là 26px quanh tâm nhân vật (100, 100). Nhãn thứ hai muốn đứng ở (110, 110): xuống 135 là vừa qua ô đó; nhãn
         // của nhân vật nhích lên 20px, vẫn ngay bên phải vật
@@ -291,6 +297,15 @@ describe('datNhan: chỗ cắt ảnh và chỗ của mọi nhãn', () => {
         // Điểm giữ ở phía trên ảnh: khung dời xuống vừa đủ để tâm nhãn cách mép dưới một lề rưỡi (72px)
         expect(tam?.y).toBeCloseTo(300 - 72, 5);
         expect(kq.cho[1]).toBeNull();
+    });
+    it('nhãn cạnh nhân vật chọn chỗ trước, từ chính đứng trên vật nhích vài px cho nó (ảnh nhà gỗ giữa đồng hoa, màn 1024px)', () => {
+        const tu = [{ x: 66, y: 68, main: true }, { x: 26, y: 64, label: { x: 40, y: 61 } }, { x: 44, y: 46 }];
+        const kq = datNhan({ rong: 1024, cao: 317 }, 1.5, { x: 50, y: 65 }, tu, co(205, 181, 167), true);
+        // Nhà gỗ rộng: nhãn của nó ở nguyên bên phải nhà, không bay lên trời; nhãn hoa nhích chưa tới 5px
+        expect(kq.cho[1]?.x).toBeCloseTo(1024 * 0.4 + 181 / 2, 5);
+        expect(Math.abs((kq.cho[0]?.x ?? 0) - 1024 * 0.66)).toBeLessThan(5);
+        expect((kq.cho[0]?.y ?? 0) - (kq.cho[1]?.y ?? 0)).toBeCloseTo(50, 5);
+        expect(kq.cho[2]).not.toBeNull();
     });
     it('không từ nào đánh dấu chính thì từ đầu tiên được đặt trước; kết quả theo đúng thứ tự của các từ', () => {
         const kq = datNhan(k, 1.5, giua, [{ x: 50, y: 50 }, { x: 51, y: 52, main: true }], co(100, 100), false);

@@ -521,8 +521,8 @@
                 "x": 78,
                 "y": 38,
                 "label": [
-                    84,
-                    44
+                    75,
+                    36
                 ]
             }
         ]
@@ -967,11 +967,11 @@
                 "front": "die Hütte",
                 "vi": "nhà gỗ nhỏ",
                 "en": "hut",
-                "x": 33,
+                "x": 36,
                 "y": 66,
                 "label": [
-                    19,
-                    66
+                    44,
+                    56
                 ],
                 "main": true
             },
@@ -979,7 +979,7 @@
                 "front": "der Himmel",
                 "vi": "bầu trời",
                 "en": "sky",
-                "x": 78,
+                "x": 82,
                 "y": 51
             },
             {
@@ -1744,23 +1744,23 @@
         ],
         "words": [
             {
-                "front": "der Krokus",
-                "vi": "hoa nghệ tây",
-                "en": "crocus",
-                "x": 66,
-                "y": 68,
-                "main": true
-            },
-            {
                 "front": "die Hütte",
                 "vi": "nhà gỗ nhỏ",
                 "en": "hut",
                 "x": 26,
-                "y": 62,
+                "y": 64,
                 "label": [
-                    18,
-                    59
-                ]
+                    40,
+                    61
+                ],
+                "main": true
+            },
+            {
+                "front": "der Krokus",
+                "vi": "hoa nghệ tây",
+                "en": "crocus",
+                "x": 66,
+                "y": 68
             },
             {
                 "front": "der Berg",
@@ -1983,8 +1983,8 @@
                 "x": 43,
                 "y": 52,
                 "label": [
-                    30,
-                    51
+                    48,
+                    57
                 ],
                 "main": true
             },
@@ -1992,15 +1992,15 @@
                 "front": "der Nebel",
                 "vi": "sương mù",
                 "en": "fog",
-                "x": 78,
-                "y": 58
+                "x": 88,
+                "y": 45
             },
             {
                 "front": "das Gras",
                 "vi": "cỏ",
                 "en": "grass",
-                "x": 58,
-                "y": 69
+                "x": 24,
+                "y": 68
             }
         ]
     },
@@ -2716,7 +2716,7 @@
         "source_note": "Wikimedia Commons, File:Moon passing through layers of air.jpg, https://commons.wikimedia.org/wiki/File:Moon_passing_through_layers_of_air.jpg, CC0 (kiểm 26/12/2026)",
         "focus": [
             50,
-            48
+            50
         ],
         "keep": [
             28.5,
@@ -2727,8 +2727,8 @@
                 "front": "das Meer",
                 "vi": "biển",
                 "en": "sea",
-                "x": 72,
-                "y": 64,
+                "x": 78,
+                "y": 65,
                 "main": true
             },
             {

@@ -56,7 +56,8 @@ B. TỪ VỰNG TRÊN ẢNH
    tính (điện thoại: rộng 45%, cao 17%; bên đó hết chỗ thì web tự đưa nhãn sang phía khác của vật).
    - Vật nhỏ hay là nhân vật của ảnh (mặt trời, mặt trăng, ngôi nhà nhỏ, một người, cái cây đứng một mình, đỉnh núi, ngọn tháp):
      phải có "label", ở phía có nền trống (trời, tuyết, nước), ngay ngoài mép vật chừng 1 tới 2:
-     bên phải hay bên trái vật thì y gần bằng y của vật; bên trên hay bên dưới thì x gần bằng x của vật.
+     bên phải hay bên trái vật thì y gần bằng y của vật; bên trên hay bên dưới thì x gần bằng x của vật. Ưu tiên bên phải hay bên
+     trái, về phía GIỮA ẢNH (vật ở nửa trái thì nhãn bên phải và ngược lại): màn nhỏ mới đủ chỗ cho nhãn.
      Khoảng từ tâm vật tới "label" không quá 20. Vật cao mà hẹp (người, tháp): "x", "y" lấy ở phần trên của vật (đầu, vai).
    - Mảng rộng (bầu trời, mặt hồ, khu rừng, cánh đồng, sương): không cần "label", x, y chọn một chỗ trống giữa mảng đó.
    Cả cái nhãn (tính bề rộng, bề cao ở trên) phải:
@@ -143,18 +144,18 @@ rau-ngoai-cho, rung-bang-ben-ho, rung-chim-trong-suong, rung-phu-tuyet, rung-tro
 san-quan-vot-xanh, san-tennis, sap-hoa-qua, song-bang-aletsch, suong-som-bayern, suong-tren-cao-nguyen, suong-ven-rung, tach-ca-phe,
 tau-dien-tren-pho, tau-dien-vang, tau-ven-song, thung-lung-tuyet, thuy-phi-co, thuyen-buom-hoang-hon, toa-thi-chinh, trang-moc,
 troi-hong-tren-dong, vuon-nhat, xem-bong-da
-Từ chính (117):
+Từ chính (116):
 die Alpen, die Altstadt, der Apfel, die Badewanne, der Ball, die Bank, der Baum, der Berg, das Bett, der Bienenstock, das Bild, die
 Blume, das Boot, die Brezel, das Brot, die Brücke, das Buch, das Croissant, das Dach, das Dorf, die Düne, die Erdbeere, das Fahrrad,
 das Feld, der Felsen, das Fenster, die Fernbedienung, der Fernseher, das Flugzeug, der Fluss, der Fuchs, der Garten, das Gebirge,
 der Gipfel, das Gras, der Hafen, die Hand, der Hang, das Haus, der Himmel, der Hirsch, der Horizont, das Hotel, der Hügel, die
-Hütte, die Kaffeemaschine, die Karotte, die Katze, der Keks, die Kirche, das Klavier, der Koffer, der Krokus, der Käse, der Kürbis,
-die Laterne, das Laub, das Licht, die Lotusblume, das Meer, der Mond, der Nebel, das Netz, das Nordlicht, die Orange, die Paprika,
-das Pferd, der Platz, das Rathaus, der Rucksack, der Salat, das Sandwich, das Schaf, die Scheune, das Schloss, der Schnee, der
-Schuh, die Schüssel, der See, das Segelboot, das Sofa, die Sonne, die Sonnenblume, der Sonnenschirm, die Stadt, der Stern, der
-Strand, die Straße, die Straßenbahn, das T-Shirt, das Tal, die Tanne, die Tasse, der Tennisplatz, der Tisch, der Traktor, die
-Traube, die Tulpe, der Turm, die Tür, das Ufer, der Vogel, der Vorhang, die Waage, der Wal, der Wald, der Wanderer, das Wasser, der
-Weg, der Weinberg, die Welle, die Wiese, das Windrad, die Wolke, der Zaun, das Zelt, der Zug
+Hütte, die Kaffeemaschine, die Karotte, die Katze, der Keks, die Kirche, das Klavier, der Koffer, der Käse, der Kürbis, die Laterne,
+das Laub, das Licht, die Lotusblume, das Meer, der Mond, der Nebel, das Netz, das Nordlicht, die Orange, die Paprika, das Pferd, der
+Platz, das Rathaus, der Rucksack, der Salat, das Sandwich, das Schaf, die Scheune, das Schloss, der Schnee, der Schuh, die Schüssel,
+der See, das Segelboot, das Sofa, die Sonne, die Sonnenblume, der Sonnenschirm, die Stadt, der Stern, der Strand, die Straße, die
+Straßenbahn, das T-Shirt, das Tal, die Tanne, die Tasse, der Tennisplatz, der Tisch, der Traktor, die Traube, die Tulpe, der Turm,
+die Tür, das Ufer, der Vogel, der Vorhang, die Waage, der Wal, der Wald, der Wanderer, das Wasser, der Weg, der Weinberg, die Welle,
+die Wiese, das Windrad, die Wolke, der Zaun, das Zelt, der Zug
 ```
 
 ## Nạp vào hệ thống

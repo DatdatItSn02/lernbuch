@@ -262,35 +262,47 @@ function xepLanLuot(k: KhungAnh, ds: Nhan[], le: number, ho: number): (Diem | nu
     });
 }
 
+/** Nhãn đứng bên phải, bên trái vật (true) hay bên trên, bên dưới (false). */
+const benCanh = (n: Nhan, v: Vat, c: Diem) => Math.abs(c.x - v.x) - n.w / 2 >= Math.abs(c.y - v.y) - n.h / 2;
+
+/**
+ * Giá của một chỗ đứng: quãng nhích (px) khỏi chỗ nhãn muốn đứng. Nhãn cạnh nhân vật đứng phía nào cũng vẫn là nhãn của nhân vật nên
+ * chỉ tính một phần tư; đổi từ bên cạnh sang trên dưới (hay ngược lại) thì tính thêm nửa `cach`, vì `cach` đo theo chiều kia: ngôi
+ * nhà rộng mà thấp, nhãn lên trên đúng `cach` là lơ lửng giữa trời. Nhãn đứng trên vật mà bị đẩy hẳn khỏi vật thì người học tưởng là
+ * của vật khác: phần rời khỏi vật tính thêm ba lần.
+ */
+function giaCho(k: KhungAnh, n: Nhan, c: Diem & { xa: number }, le: number): number {
+    if (n.vat) return c.xa / 4 + (benCanh(n, n.vat, c) === benCanh(n, n.vat, n) ? 0 : n.vat.cach / 2);
+    const m = choMuon(k, n, le);
+    return c.xa + 3 * Math.max(0, Math.abs(c.x - m.x) - n.w / 2, Math.abs(c.y - m.y) - n.h / 2);
+}
+
 /**
  * Đặt mọi nhãn mà không nhãn nào che nhân vật của ảnh; nhãn của chính nhân vật đứng ở phía còn trống gần chỗ nó muốn nhất. Thử các
- * cách (ảnh có nhiều nhất vài từ), lấy cách rẻ nhất. Giá của một nhãn là quãng nhích (px): nhãn cạnh nhân vật đứng phía nào cũng vẫn
- * là nhãn của nhân vật nên chỉ tính một phần tư; nhãn đứng trên vật mà bị đẩy hẳn khỏi vật thì người học tưởng là của vật khác, phần
- * rời khỏi vật tính thêm ba lần. Từ chính (đứng đầu) tính gấp đôi. Null: không có cách nào.
+ * cách (ảnh có nhiều nhất vài từ), lấy cách rẻ nhất (`giaCho`; từ chính, đứng đầu `ds`, tính gấp đôi). Nhãn cạnh nhân vật chọn chỗ
+ * trước vì chỉ đứng được quanh vật của nó, nhãn đứng trên vật nhích theo cho vừa. Null: không có cách nào.
  */
 function xepNeVat(k: KhungAnh, ds: Nhan[], le: number, ho: number): (Diem | null)[] | null {
     const vat: OChan[] = ds.flatMap((n) => (n.vat ? [{ ...oVat(n.vat), ho: 2 }] : []));
-    const gia = (n: Nhan, c: Diem & { xa: number }) => {
-        if (n.vat) return c.xa / 4;
-        const m = choMuon(k, n, le);
-        return c.xa + 3 * Math.max(0, Math.abs(c.x - m.x) - n.w / 2, Math.abs(c.y - m.y) - n.h / 2);
-    };
+    const thuTu = ds.map((_, i) => i).sort((a, b) => Number(Boolean(ds[b].vat)) - Number(Boolean(ds[a].vat)));
     let tot: { tong: number; cho: (Diem | null)[] } | null = null;
     let luot = 0;
-    const thu = (i: number, cho: (Diem | null)[], chan: OChan[], tong: number) => {
+    const thu = (buoc: number, cho: (Diem | null)[], chan: OChan[], tong: number) => {
         if (tot !== null && tong >= tot.tong) return;
-        if (i === ds.length) {
+        if (buoc === thuTu.length) {
             tot = { tong, cho };
             return;
         }
+        const i = thuTu[buoc];
         const n = ds[i];
-        if (!datDuoc(k, n, le)) return thu(i + 1, [...cho, null], chan, tong);
+        if (!datDuoc(k, n, le)) return thu(buoc + 1, cho, chan, tong);
         for (const c of cacCho(k, n, chan, le, n.vat ? quanhVat(k, n, n.vat, le) : null, [-26, 26, -52, 52])) {
             if (++luot > 4000) return;
-            thu(i + 1, [...cho, { x: c.x, y: c.y }], [...chan, { x: c.x, y: c.y, w: n.w, h: n.h, ho }], tong + gia(n, c) * (i === 0 ? 2 : 1));
+            const dat = { x: c.x, y: c.y };
+            thu(buoc + 1, cho.map((cu, j) => (j === i ? dat : cu)), [...chan, { ...dat, w: n.w, h: n.h, ho }], tong + giaCho(k, n, c, le) * (i === 0 ? 2 : 1));
         }
     };
-    thu(0, [], vat, 0);
+    thu(0, ds.map(() => null), vat, 0);
     return (tot as { cho: (Diem | null)[] } | null)?.cho ?? null;
 }
 
