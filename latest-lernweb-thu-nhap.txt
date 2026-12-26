@@ -1,5 +1,5 @@
-workflow: lernweb-thu  job: nhap  status: failure
-commit: 0b206aac94377e8c5d74922540da86189651c982  ref: work/moi-tieng  run: 51998121960
+workflow: lernweb-thu  job: nhap  status: success
+commit: 721507d29482ef1deac40bfe31d51f62755270ae  ref: work/moi-tieng  run: 52025998890
 
 ✔ Đạt với các gói đã chạy
 ✔ Đạt với các gói đã chạy
@@ -11,8 +11,8 @@ commit: 0b206aac94377e8c5d74922540da86189651c982  ref: work/moi-tieng  run: 5199
 
 ----- cuối log -----
 raw_v7 từ work/raw-lernweb 276ac15: 92 file
-  2027_07_06_000001_cho_nhan_tu_tren_anh ......................... 6.90ms DONE
-  2027_07_13_000001_loi_giai_thich_ai ........................... 20.94ms DONE
+  2027_07_06_000001_cho_nhan_tu_tren_anh ......................... 3.78ms DONE
+  2027_07_13_000001_loi_giai_thich_ai ........................... 11.79ms DONE
 
 
    INFO  Seeding database.  
@@ -92,7 +92,7 @@ Thư mục gốc: /home/runner/work/_temp/lernweb
 
 == tu-vi ==
 Gói tu-vi: /home/runner/work/lernbuch/lernbuch/database/data/lernweb-vi (trong mã nguồn; không đọc /home/runner/work/_temp/lernweb)
-Đọc được: dong 2.385 · cau 2.347 · cau_co_san 66 · meo 733 · the_khop 2.385 · nghia_vi sẽ tạo 2.385 · nghia_vi sẽ sửa 0 · vi_du_vi sẽ tạo 1.339 · vi_du_vi sẽ sửa 1.008 · meo_giong sẽ tạo 733 · meo_giong sẽ sửa 0 · vi_du_co_san sẽ tạo 0 · vi_du_co_san sẽ sửa 66
+Đọc được: dong 2.385 · cau 2.347 · cau_co_san 72 · meo 733 · the_khop 2.385 · nghia_vi sẽ tạo 2.385 · nghia_vi sẽ sửa 0 · vi_du_vi sẽ tạo 1.339 · vi_du_vi sẽ sửa 1.008 · meo_giong sẽ tạo 733 · meo_giong sẽ sửa 0 · vi_du_co_san sẽ tạo 0 · vi_du_co_san sẽ sửa 72
 Nguồn: lernbuch-tu-vi (sẽ tạo, quyền dùng allowed)
 Chạy thử xong, chưa ghi gì. Thêm --ghi để ghi vào database.
 
@@ -152,13 +152,13 @@ Nguồn: Dữ liệu: phrase 2.2.1
 
 == tu-vi ==
 Gói tu-vi: /home/runner/work/lernbuch/lernbuch/database/data/lernweb-vi (trong mã nguồn; không đọc /home/runner/work/_temp/lernweb)
-Đọc được: dong 2.385 · cau 2.347 · cau_co_san 66 · meo 733 · the_khop 2.385
+Đọc được: dong 2.385 · cau 2.347 · cau_co_san 72 · meo 733 · the_khop 2.385
 Nguồn: lernbuch-tu-vi (vừa tạo, quyền dùng allowed)
 Đã ghi vào database:
   Nghĩa tiếng Việt: mới 2.385, sửa 0, giữ nguyên 0
   Câu ví dụ có bản dịch tiếng Việt: mới 1.339, sửa 1.008, giữ nguyên 0
   Mẹo giống từ: mới 733, sửa 0, giữ nguyên 0
-  Câu đang có nhận bản tiếng Việt: mới 0, sửa 66, giữ nguyên 0
+  Câu đang có nhận bản tiếng Việt: mới 0, sửa 72, giữ nguyên 0
 
 == khoa-hoc ==
 Gói khoa-hoc: /home/runner/work/_temp/lernweb/lo-trinh/raw_v7
@@ -197,9 +197,9 @@ Cảnh báo: Bài nghe đọc bằng giọng có sẵn của máy người học
 
 == ban-dich ==
 Gói ban-dich: /home/runner/work/lernbuch/lernbuch/database/data/ban-dich (trong mã nguồn; không đọc /home/runner/work/_temp/lernweb)
-Đọc được: manh_vi 2.454
+Đọc được: manh_vi 3.036
 Đã ghi vào database:
-  Bản dịch tiếng Việt của nội dung tiếng Anh: mới 2.454, sửa 0, giữ nguyên 0
+  Bản dịch tiếng Việt của nội dung tiếng Anh: mới 3.036, sửa 0, giữ nguyên 0
 
 == Tóm tắt ==
 +-----------+---------+-----+----------+-------+------+------+------+
@@ -208,13 +208,13 @@ Gói ban-dich: /home/runner/work/lernbuch/lernbuch/database/data/ban-dich (trong
 | tu-vung   | xong    | 0   | 0        | 0     | 0    | 8843 |      |
 | tu-chu-de | xong    | 0   | 0        | 0     | 0    | 6708 |      |
 | cum-tu    | xong    | 0   | 0        | 0     | 0    | 2196 |      |
-| tu-vi     | xong    | 0   | 0        | 4457  | 1074 | 0    |      |
+| tu-vi     | xong    | 0   | 0        | 4457  | 1080 | 0    |      |
 | khoa-hoc  | xong    | 0   | 0        | 16923 | 0    | 5    |      |
 | doc       | thiếu   | 0   | 0        | 0     | 0    | 0    |      |
 | viet      | thiếu   | 0   | 0        | 0     | 0    | 0    |      |
 | noi       | thiếu   | 0   | 0        | 0     | 0    | 0    |      |
 | nghe      | xong    | 0   | 1        | 3617  | 360  | 0    |      |
-| ban-dich  | xong    | 0   | 0        | 2454  | 0    | 0    |      |
+| ban-dich  | xong    | 0   | 0        | 3036  | 0    | 0    |      |
 +-----------+---------+-----+----------+-------+------+------+------+
 Gói thiếu file hoặc chưa đủ điều kiện: doc, viet, noi
 ✔ Đạt với các gói đã chạy
@@ -266,13 +266,13 @@ Nguồn: Dữ liệu: phrase 2.2.1
 
 == tu-vi ==
 Gói tu-vi: /home/runner/work/lernbuch/lernbuch/database/data/lernweb-vi (trong mã nguồn; không đọc /home/runner/work/_temp/lernweb)
-Đọc được: dong 2.385 · cau 2.347 · cau_co_san 66 · meo 733 · the_khop 2.385
+Đọc được: dong 2.385 · cau 2.347 · cau_co_san 72 · meo 733 · the_khop 2.385
 Nguồn: lernbuch-tu-vi (đã có, quyền dùng allowed)
 Đã ghi vào database:
   Nghĩa tiếng Việt: mới 0, sửa 0, giữ nguyên 2.385
   Câu ví dụ có bản dịch tiếng Việt: mới 0, sửa 0, giữ nguyên 2.347
   Mẹo giống từ: mới 0, sửa 0, giữ nguyên 733
-  Câu đang có nhận bản tiếng Việt: mới 0, sửa 0, giữ nguyên 66
+  Câu đang có nhận bản tiếng Việt: mới 0, sửa 0, giữ nguyên 72
 
 == khoa-hoc ==
 Gói khoa-hoc: /home/runner/work/_temp/lernweb/lo-trinh/raw_v7
@@ -311,9 +311,9 @@ Cảnh báo: Bài nghe đọc bằng giọng có sẵn của máy người học
 
 == ban-dich ==
 Gói ban-dich: /home/runner/work/lernbuch/lernbuch/database/data/ban-dich (trong mã nguồn; không đọc /home/runner/work/_temp/lernweb)
-Đọc được: manh_vi 2.454
+Đọc được: manh_vi 3.036
 Đã ghi vào database:
-  Bản dịch tiếng Việt của nội dung tiếng Anh: mới 0, sửa 0, giữ nguyên 2.454
+  Bản dịch tiếng Việt của nội dung tiếng Anh: mới 0, sửa 0, giữ nguyên 3.036
 
 == Tóm tắt ==
 +-----------+---------+-----+----------+-----+-----+-------+------+
@@ -322,20 +322,20 @@ Gói ban-dich: /home/runner/work/lernbuch/lernbuch/database/data/ban-dich (trong
 | tu-vung   | xong    | 0   | 0        | 0   | 0   | 8843  |      |
 | tu-chu-de | xong    | 0   | 0        | 0   | 0   | 6708  |      |
 | cum-tu    | xong    | 0   | 0        | 0   | 0   | 2196  |      |
-| tu-vi     | xong    | 0   | 0        | 0   | 0   | 5531  |      |
+| tu-vi     | xong    | 0   | 0        | 0   | 0   | 5537  |      |
 | khoa-hoc  | xong    | 0   | 0        | 0   | 0   | 16928 |      |
 | doc       | thiếu   | 0   | 0        | 0   | 0   | 0     |      |
 | viet      | thiếu   | 0   | 0        | 0   | 0   | 0     |      |
 | noi       | thiếu   | 0   | 0        | 0   | 0   | 0     |      |
 | nghe      | xong    | 0   | 1        | 0   | 0   | 3977  |      |
-| ban-dich  | xong    | 0   | 0        | 0   | 0   | 2454  |      |
+| ban-dich  | xong    | 0   | 0        | 0   | 0   | 3036  |      |
 +-----------+---------+-----+----------+-----+-----+-------+------+
 Gói thiếu file hoặc chưa đủ điều kiện: doc, viet, noi
 ✔ Đạt với các gói đã chạy
 == A1
-  Thẻ từ: tong 1.217 · nghia_vi 1.217 · nghia_en 1.217 · co_vi_du 1.217 · vi_du_vi 1.216 · vi_du_en 1.217 · cau_thieu_vi 948 · cau_thieu_en 0 · danh_tu 619 · co_meo 345 · co_anh 0 · danh_tu_chua_anh 619
+  Thẻ từ: tong 1.217 · nghia_vi 1.217 · nghia_en 1.217 · co_vi_du 1.217 · vi_du_vi 1.217 · vi_du_en 1.217 · cau_thieu_vi 947 · cau_thieu_en 0 · danh_tu 619 · co_meo 345 · co_anh 0 · danh_tu_chua_anh 619
   Khoá học: chuong 12 · chuong_ten_vi 12 · phan 96 · khoi 276 · bo 120 · cau 1.523 · khoi_bo_trong không · khoi_khong_noi_dung không · mo_cho_free không
 == A2
-  Thẻ từ: tong 1.168 · nghia_vi 1.168 · nghia_en 1.168 · co_vi_du 1.168 · vi_du_vi 1.164 · vi_du_en 1.168 · cau_thieu_vi 727 · cau_thieu_en 0 · danh_tu 604 · co_meo 388 · co_anh 0 · danh_tu_chua_anh 604
+  Thẻ từ: tong 1.168 · nghia_vi 1.168 · nghia_en 1.168 · co_vi_du 1.168 · vi_du_vi 1.168 · vi_du_en 1.168 · cau_thieu_vi 722 · cau_thieu_en 0 · danh_tu 604 · co_meo 388 · co_anh 0 · danh_tu_chua_anh 604
   Khoá học: chuong 12 · chuong_ten_vi 12 · phan 97 · khoi 276 · bo 120 · cau 1.919 · khoi_bo_trong không · khoi_khong_noi_dung không · mo_cho_free không
-Câu ví dụ thiếu tiếng Anh (mọi cấp): 0; thẻ A1, A2 thiếu nghĩa Việt: 0; thiếu câu có bản tiếng Việt: 5
+Câu ví dụ thiếu tiếng Anh (mọi cấp): 0; thẻ A1, A2 thiếu nghĩa Việt: 0; thiếu câu có bản tiếng Việt: 0
