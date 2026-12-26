@@ -105,7 +105,7 @@ it('sửa: đổi thứ tự và toạ độ từ được lưu; hai từ chính
         ->and($tu->where('is_main', true)->pluck('front')->all())->toBe(['der Nebel']);
 });
 
-it('chỗ đặt nhãn riêng: lưu đủ hai số và hiện ở xem trước; chỉ điền một số thì báo lỗi, không lưu; xoá cả hai thì nhãn về ngay trên vật', function () {
+it('nhãn đứng cạnh vật: lưu đủ hai số và hiện ở xem trước, mép gần vật ở đúng chỗ đó; chỉ điền một số thì báo lỗi, không lưu; xoá cả hai thì nhãn về ngay trên vật', function () {
     Livewire::test(CreateAnhNgay::class)->fillForm(formAnh())->call('create')->assertHasNoFormErrors();
     $anh = DailyPhoto::query()->sole();
     $mo = fn () => Livewire::test(EditAnhNgay::class, ['record' => $anh->id]);
@@ -113,8 +113,11 @@ it('chỗ đặt nhãn riêng: lưu đủ hai số và hiện ở xem trước; 
 
     $mo()->assertDontSeeHtml('left: 62%; top: 41%')->fillForm($tu(62, 41))->call('save')->assertHasNoFormErrors();
     expect($anh->tu()->sole()->only(['x', 'y', 'label_x', 'label_y']))->toBe(['x' => 50, 'y' => 40, 'label_x' => 62, 'label_y' => 41]);
-    // Mở lại: form nhận đủ hai số, bản xem trước vẽ ô chữ ở chỗ nhãn
-    $mo()->assertSeeHtml('left: 62%; top: 41%')->assertSeeHtml('left: 50%; top: 40%');
+    // Mở lại: form nhận đủ hai số, bản xem trước vẽ ô chữ bên phải vật, mép trái của ô ở 62%
+    $mo()->assertSeeHtml('left: 62%; top: 41%; transform: translate(0, -50%)')->assertSeeHtml('left: 50%; top: 40%');
+    // Bên trái và phía trên vật: ô chữ toả ra xa vật
+    $mo()->fillForm($tu(38, 41))->assertSeeHtml('left: 38%; top: 41%; transform: translate(-100%, -50%)');
+    $mo()->fillForm($tu(50, 20))->assertSeeHtml('left: 50%; top: 20%; transform: translate(-50%, -100%)');
 
     $mo()->fillForm($tu(70, null))->call('save')->assertHasFormErrors();
     expect($anh->tu()->sole()->label_x)->toBe(62);

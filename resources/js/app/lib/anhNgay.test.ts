@@ -1,15 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { biMepCat, choNhan, chonChoCat, diemTrongKhung, xepNhan } from './anhNgay';
+import { biMepCat, chonChoCat, datNhan, diemTrongKhung, xepNhan } from './anhNgay';
 
 // Đợt 27 (docs/viec-giao-dien-l-dot-27.md mục 2.2): nhãn từ nằm đúng vật khi ảnh bị cắt để phủ hết bề ngang.
-describe('choNhan: chỗ đặt nhãn của một từ', () => {
-    it('có label thì theo label, không có (null, hay dữ liệu cũ không có khoá) thì ngay trên vật', () => {
-        expect(choNhan({ x: 50, y: 40, label: { x: 62, y: 41 } })).toEqual({ x: 62, y: 41 });
-        expect(choNhan({ x: 50, y: 40, label: null })).toEqual({ x: 50, y: 40 });
-        expect(choNhan({ x: 50, y: 40 })).toEqual({ x: 50, y: 40 });
-    });
-});
-
 describe('diemTrongKhung', () => {
     const giua = { x: 50, y: 50 };
     it('khung cùng tỉ lệ ảnh: đúng phần trăm', () => {
@@ -221,5 +213,91 @@ describe('xepNhan', () => {
         expect(kq2.every((c, i) => c !== null && Math.hypot(c.x - Math.min(Math.max(ba[i].x, ba[i].w / 2 + 10), 350 - ba[i].w / 2 - 10), c.y - ba[i].y) <= 72)).toBe(true);
         // Khung quá thấp cho hai nhãn chồng dọc: dàn cũng không được, nhãn sau ẩn như trước
         expect(xepNhan({ rong: 400, cao: 70 }, [n(200, 35), n(210, 35)])).toEqual([{ x: 200, y: 35 }, null]);
+    });
+});
+
+// 26/12: `x`, `y` của từ là tâm vật, `label` là chỗ đứng của mép nhãn gần vật. Vật có `label` là nhân vật của ảnh, không nhãn nào che nó.
+describe('xepNhan với nhân vật của ảnh (vat)', () => {
+    const k = { rong: 400, cao: 200 };
+    /** Nhãn 100 × 40 muốn đứng ở (x, y), cạnh nhân vật ở (vx, vy), mép nhãn cách tâm nhân vật `cach`. */
+    const v = (x: number, y: number, vx: number, vy: number, cach = 20) => ({ x, y, w: 100, h: 40, vat: { x: vx, y: vy, cach } });
+
+    it('đủ chỗ thì đứng đúng chỗ muốn; hết chỗ bên đó thì sang phía gần nhất còn trống quanh vật, không đè lên vật', () => {
+        expect(xepNhan(k, [v(170, 100, 100, 100)])).toEqual([{ x: 170, y: 100 }]);
+        // Vật ở 350, nhãn muốn đứng bên phải (420) nhưng khung chỉ tới 400: đẩy vào thì che vật, nên lên trên vật, sát mép phải
+        expect(xepNhan(k, [v(420, 100, 350, 100)])).toEqual([{ x: 340, y: 60 }]);
+        // Trên cũng hết chỗ: xuống dưới
+        expect(xepNhan(k, [v(420, 40, 350, 40)])).toEqual([{ x: 340, y: 80 }]);
+    });
+    it('nhãn của từ khác nhường nhân vật: chọn cách mà các nhãn nhích ít nhất, nhãn cạnh nhân vật trượt dọc theo cạnh vật cho nhãn kia có chỗ', () => {
+        // Ô không được che là 26px quanh tâm nhân vật (100, 100). Nhãn thứ hai muốn đứng ở (110, 110): xuống 135 là vừa qua ô đó; nhãn
+        // của nhân vật nhích lên 20px, vẫn ngay bên phải vật
+        expect(xepNhan(k, [v(170, 100, 100, 100), { x: 110, y: 110, w: 100, h: 40 }])).toEqual([{ x: 170, y: 80 }, { x: 110, y: 135 }]);
+    });
+    it('nhãn đứng trên vật không bị đẩy khỏi vật của nó khi nhãn của nhân vật còn phía khác để đứng', () => {
+        // Nhân vật ở (330, 60), nhãn muốn đứng bên phải nhưng hết khung. Xuống dưới thì đẩy nhãn kia (330, 110) rời vật; bên trái trống
+        const kq = xepNhan(k, [v(400, 60, 330, 60), { x: 330, y: 110, w: 100, h: 40 }]);
+        expect(kq).toEqual([{ x: 260, y: 60 }, { x: 330, y: 110 }]);
+    });
+    it('nhân vật ở ngoài mép khung nhưng còn ló vào: vẫn có nhãn; ra hẳn ngoài khung thì ẩn', () => {
+        expect(xepNhan(k, [v(200, 160, 200, 215, 35)])).toEqual([{ x: 200, y: 160 }]);
+        expect(xepNhan(k, [v(200, 160, 200, 240, 35)])).toEqual([null]);
+    });
+    it('nhãn đang ẩn (rộng 0) không chiếm chỗ, nhưng nhân vật của nó vẫn không bị nhãn khác che', () => {
+        const an = { ...v(170, 100, 100, 100), w: 0 };
+        const kq = xepNhan(k, [{ x: 100, y: 100, w: 100, h: 40 }, an]);
+        expect(kq[1]).toBeNull();
+        expect(kq[0]).toEqual({ x: 100, y: 65 });
+    });
+    it('khung chật tới mức không cách nào tránh được: vẫn hiện nhãn, chấp nhận che một phần', () => {
+        expect(xepNhan({ rong: 130, cao: 62 }, [v(65, 31, 65, 31)])).toEqual([{ x: 65, y: 31 }]);
+    });
+});
+
+describe('datNhan: chỗ cắt ảnh và chỗ của mọi nhãn', () => {
+    const giua = { x: 50, y: 50 };
+    const co = (...rong: number[]) => rong.map((w) => ({ w, h: 44 }));
+    const k = { rong: 600, cao: 400 }; // ảnh 3:2 nguyên khung
+
+    it('từ không có label (null, hay dữ liệu cũ không có khoá này): nhãn đứng ngay trên vật', () => {
+        const kq = datNhan(k, 1.5, giua, [{ x: 50, y: 40, label: null, main: true }, { x: 20, y: 70 }], co(120, 100), false);
+        expect(kq).toEqual({ anh: giua, cho: [{ x: 300, y: 160 }, { x: 120, y: 280 }] });
+    });
+    it('có label: mép gần vật của nhãn ở đúng label, nhãn dài hay ngắn đều toả ra phía xa vật; bốn phía như nhau', () => {
+        const dat = (label: { x: number; y: number }, w: number) => datNhan(k, 1.5, giua, [{ x: 50, y: 40, label, main: true }], co(w), false).cho[0];
+        // Vật ở (300, 160). Bên phải: mép trái của nhãn ở 56% (336px)
+        expect(dat({ x: 56, y: 40 }, 120)).toEqual({ x: 336 + 60, y: 160 });
+        expect(dat({ x: 56, y: 40 }, 200)).toEqual({ x: 336 + 100, y: 160 });
+        expect(dat({ x: 44, y: 42 }, 120)).toEqual({ x: 264 - 60, y: 168 });
+        // Lệch theo chiều dọc nhiều hơn: nhãn ở trên, ở dưới vật
+        expect(dat({ x: 50, y: 30 }, 120)).toEqual({ x: 300, y: 120 - 22 });
+        expect(dat({ x: 52, y: 50 }, 120)).toEqual({ x: 312, y: 200 + 22 });
+    });
+    it('cùng một label: ảnh nhỏ trên điện thoại hết chỗ bên phải thì nhãn lên trên vật, không đè lên vật', () => {
+        const tu = [{ x: 78, y: 38, label: { x: 84, y: 38 }, main: true }];
+        const to = datNhan({ rong: 620, cao: 620 / 1.5 }, 1.5, giua, tu, co(80), false).cho[0];
+        expect([Math.round(to?.x ?? 0), Math.round(to?.y ?? 0)]).toEqual([Math.round(620 * 0.84 + 40), Math.round((620 / 1.5) * 0.38)]);
+        const nho = datNhan({ rong: 350, cao: 350 / 1.5 }, 1.5, giua, tu, co(96), false).cho[0];
+        // Vật ở (273, 88,7), mép nhãn cách tâm vật 21px như bên phải
+        expect(nho?.x).toBe(292);
+        expect(nho?.y).toBeCloseTo(88.667 - 21 - 22, 2);
+    });
+    it('cat: ảnh phủ khung dẹt thì cắt sao cho cả nhãn nằm trọn trong khung; vật ngoài khung thì ẩn nhãn', () => {
+        // Khung 1200 × 300, ảnh cao 800. Mặt trời ở 60%, nhãn đứng dưới nó: mép trên của nhãn ở 68% (544px), tâm nhãn 566px
+        const dai = { rong: 1200, cao: 300 };
+        const kq = datNhan(dai, 1.5, { x: 50, y: 20 }, [{ x: 50, y: 60, label: { x: 50, y: 68 }, main: true }, { x: 20, y: 5 }], co(120, 100), true);
+        const tam = kq.cho[0];
+        expect(kq.anh.x).toBe(50);
+        // Điểm giữ ở phía trên ảnh: khung dời xuống vừa đủ để tâm nhãn cách mép dưới một lề rưỡi (72px)
+        expect(tam?.y).toBeCloseTo(300 - 72, 5);
+        expect(kq.cho[1]).toBeNull();
+    });
+    it('không từ nào đánh dấu chính thì từ đầu tiên được đặt trước; kết quả theo đúng thứ tự của các từ', () => {
+        const kq = datNhan(k, 1.5, giua, [{ x: 50, y: 50 }, { x: 51, y: 52, main: true }], co(100, 100), false);
+        expect(kq.cho[1]).toEqual({ x: 306, y: 208 });
+        expect(kq.cho[0]?.y).toBe(208 - 50);
+        const kq2 = datNhan(k, 1.5, giua, [{ x: 50, y: 50 }, { x: 51, y: 52 }], co(100, 100), false);
+        expect(kq2.cho[0]).toEqual({ x: 300, y: 200 });
+        expect(kq2.cho[1]?.y).toBe(200 + 50);
     });
 });

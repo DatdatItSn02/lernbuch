@@ -33,7 +33,7 @@ it('có ảnh: đủ khoá, mỗi từ có card (thẻ trùng chữ) hoặc null
         ->and($data['words'][1]['card'])->toBeNull();
 });
 
-it('từ có chỗ đặt nhãn riêng thì trả label, tâm vật giữ nguyên; không có (hay chỉ có một số) thì label null', function () {
+it('từ có nhãn đứng cạnh vật thì trả label (mép nhãn gần vật), tâm vật giữ nguyên; không có (hay chỉ có một số) thì label null', function () {
     $anh = taoAnhNgay([], 0);
     $tu = fn (int $thu, array $doi) => DailyPhotoWord::query()->create(['photo_id' => $anh->id, 'sort' => $thu, 'front' => "das Wort{$thu}", 'meaning_vi' => 'từ', 'x' => 50, 'y' => 40, ...$doi]);
     $tu(0, ['label_x' => 62, 'label_y' => 41]);

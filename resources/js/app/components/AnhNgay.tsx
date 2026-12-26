@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent,
 import { Link } from 'react-router';
 import { nghe } from '../lib/amThanh';
 import { api } from '../lib/api';
-import { LOP_KHUNG_NGANG, biMepCat, choNhan, chonChoCat, diemTrongKhung, srcSetAnh, tuChinh, xepNhan, type AnhNgay, type TuAnh } from '../lib/anhNgay';
+import { LOP_KHUNG_NGANG, datNhan, srcSetAnh, tuChinh, type AnhNgay, type TuAnh } from '../lib/anhNgay';
 import type { SoTay } from '../lib/noiDung';
 import { rung } from '../lib/rung';
 import { quenDaTai } from '../lib/useApi';
@@ -69,12 +69,11 @@ function NhanTu({ w, bam, className, style, gon = false }: { w: TuAnh; bam: Retu
 type Diem = { x: number; y: number };
 
 /**
- * Đo khung rồi đặt từng nhãn đúng chỗ của nó trên ảnh (`choNhan`: ngay trên vật, hoặc cạnh vật khi đứng trên thì che mất vật), không
- * cắt chữ, không chồng nhau (lib/anhNgay.ts). cat: khung cắt bớt ảnh (ảnh phủ ngang): chọn luôn chỗ đặt ảnh theo các nhãn, và không
- * hiện nhãn mà chỗ của nó bị mép khung cắt ngang.
+ * Đo khung rồi đặt từng nhãn đúng vật của nó (ngay trên vật, hoặc cạnh vật khi vật là nhân vật của ảnh), không cắt chữ, không chồng
+ * nhau (`datNhan` của lib/anhNgay.ts). cat: khung cắt bớt ảnh (ảnh phủ ngang): chọn luôn chỗ đặt ảnh theo các nhãn, và không hiện nhãn
+ * mà chỗ của nó bị mép khung cắt ngang.
  */
 function useDatNhan(khung: RefObject<HTMLDivElement | null>, anh: AnhNgay, cat = false): { viTri: (w: TuAnh, i: number) => CSSProperties; anhO: Diem | null; doDuoc: boolean } {
-    const chinh = tuChinh(anh);
     const [dat, setDat] = useState<{ cho: (Diem | null)[]; anh: Diem } | null>(null);
     const doDuoc = typeof ResizeObserver !== 'undefined';
 
@@ -87,33 +86,21 @@ function useDatNhan(khung: RefObject<HTMLDivElement | null>, anh: AnhNgay, cat =
         const tinh = () => {
             const k = { rong: el.clientWidth, cao: el.clientHeight };
             if (k.rong === 0 || k.cao === 0) return;
-            const cho = anh.words.map((w) => ({ ...choNhan(w), main: w.main }));
-            const o = cat ? chonChoCat(k, tiLe, anh.focus, cho) : anh.focus;
-            // Từ chính được đặt trước, các từ khác tránh nó
-            const thuTu = anh.words.map((_, i) => i).sort((a, b) => Number(anh.words[b] === chinh) - Number(anh.words[a] === chinh));
-            const xep = xepNhan(
-                k,
-                thuTu.map((i) => {
-                    const p = diemTrongKhung(k, tiLe, o, cho[i]);
-                    return { ...p, w: cat && biMepCat(k, tiLe, o, p) ? 0 : (nhan[i]?.offsetWidth ?? 0), h: nhan[i]?.offsetHeight ?? 0 };
-                }),
-            );
-            const moi = { cho: anh.words.map((_, i) => xep[thuTu.indexOf(i)]), anh: o };
+            const moi = datNhan(k, tiLe, anh.focus, anh.words, anh.words.map((_, i) => ({ w: nhan[i]?.offsetWidth ?? 0, h: nhan[i]?.offsetHeight ?? 0 })), cat);
             setDat((cu) => (JSON.stringify(cu) === JSON.stringify(moi) ? cu : moi));
         };
         const xem = new ResizeObserver(tinh);
         xem.observe(el);
         for (const x of nhan) xem.observe(x);
         return () => xem.disconnect();
-    }, [khung, anh, chinh, cat]);
+    }, [khung, anh, cat]);
 
     return {
         // Chưa đo xong thì nhãn chưa hiện (trình duyệt cũ không đo được: đặt theo phần trăm)
         viTri: (w, i) => {
             const p = dat?.cho[i];
             if (p) return { left: p.x, top: p.y };
-            const n = choNhan(w);
-            return { left: `${kep(n.x)}%`, top: `${kep(n.y)}%`, visibility: dat !== null || doDuoc ? 'hidden' : undefined };
+            return { left: `${kep(w.x)}%`, top: `${kep(w.y)}%`, visibility: dat !== null || doDuoc ? 'hidden' : undefined };
         },
         anhO: dat?.anh ?? null,
         doDuoc,

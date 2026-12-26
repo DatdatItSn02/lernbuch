@@ -124,9 +124,9 @@ class AnhNgayResource extends Resource
                         TextInput::make('x')->label('Tâm của vật, ngang (%)')->integer()->minValue(0)->maxValue(100)->default(50)->required()->live(onBlur: true),
                         TextInput::make('y')->label('Tâm của vật, dọc (%)')->integer()->minValue(0)->maxValue(100)->default(50)->required()->live(onBlur: true),
                         Toggle::make('is_main')->label('Từ chính'),
-                        TextInput::make('label_x')->label('Chỗ đặt nhãn, ngang (%)')->integer()->minValue(0)->maxValue(100)->requiredWith('label_y')->live(onBlur: true)
-                            ->helperText('Để trống: nhãn đứng ngay trên vật. Điền khi nhãn che mất vật.'),
-                        TextInput::make('label_y')->label('Chỗ đặt nhãn, dọc (%)')->integer()->minValue(0)->maxValue(100)->requiredWith('label_x')->live(onBlur: true),
+                        TextInput::make('label_x')->label('Mép nhãn cạnh vật, ngang (%)')->integer()->minValue(0)->maxValue(100)->requiredWith('label_y')->live(onBlur: true)
+                            ->helperText('Để trống: nhãn đứng ngay trên vật. Điền khi nhãn che mất vật: chỗ bắt đầu của nhãn, bên phải, trái, trên hay dưới vật.'),
+                        TextInput::make('label_y')->label('Mép nhãn cạnh vật, dọc (%)')->integer()->minValue(0)->maxValue(100)->requiredWith('label_x')->live(onBlur: true),
                     ])
                     ->columns(3)
                     ->maxItems((int) config('anh_ngay.tu_toi_da'))

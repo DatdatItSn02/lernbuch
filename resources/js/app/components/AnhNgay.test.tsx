@@ -94,11 +94,11 @@ describe('Ảnh của ngày: nhãn và phiếu từ', () => {
         expect(nhan('der Ofen').querySelector('[lang="de"]')?.textContent).toBe('der Ofen');
         cleanup();
 
-        // Từ có chỗ đặt nhãn riêng: nhãn đứng ở đó, không đứng trên vật
+        // Trình duyệt cũ không đo được khung thì chưa biết nhãn dài bao nhiêu: từ có label cũng đứng tạm ngay trên vật, vẫn đủ nhãn
         const goc = anhMau();
-        anhVe = { ...goc, words: goc.words.map((w) => (w.front === 'der Ofen' ? { ...w, label: { x: 62, y: 31 } } : w)) };
+        anhVe = { ...goc, words: goc.words.map((w) => (w.front === 'der Ofen' ? { ...w, label: { x: 72, y: 20 } } : w)) };
         await mo();
-        expect([nhan('der Ofen').style.left, nhan('der Ofen').style.top]).toEqual(['62%', '31%']);
+        expect([nhan('der Ofen').style.left, nhan('der Ofen').style.top, nhan('der Ofen').style.visibility]).toEqual(['80%', '20%', '']);
         expect(nhan('das Brot').style.left).toBe('60%');
     });
 
@@ -202,7 +202,7 @@ describe('Ảnh phủ ngang: đặt nhãn theo khung đã đo', () => {
         expect(thoi).toHaveBeenCalled();
         vi.restoreAllMocks();
 
-        // Từ có chỗ đặt nhãn riêng (label): nhãn đứng ở đó thay vì trên vật, và chỗ cắt ảnh tính theo chỗ nhãn
+        // Từ có label (nhân vật của ảnh): nhãn đứng cạnh vật, mép gần vật ở đúng label, và chỗ cắt ảnh tính theo chỗ nhãn
         kt('clientWidth', 1200);
         kt('clientHeight', 400);
         kt('offsetWidth', 160);
@@ -211,10 +211,11 @@ describe('Ảnh phủ ngang: đặt nhãn theo khung đã đo', () => {
         anhVe = { ...goc, words: goc.words.map((w) => (w.front === 'das Brot' ? { ...w, label: { x: 75, y: 45 } } : w.front === 'der Ofen' ? { ...w, label: null } : w)) };
         await mo();
         act(() => goi());
-        // Từ chính nay ở 75/45 (y 360 trên ảnh cao 800): chỉ cần cắt 112 ở trên vẫn vừa cả ba; das Brot 900px, 360 - 112 = 248px
+        // Nhãn của từ chính nay có mép trái ở 75% (900px), tâm ở 980px, cao 45% (y 360 trên ảnh cao 800): cắt 112 ở trên vẫn vừa cả ba,
+        // nên nhãn ở 360 - 112 = 248px
         expect(o()).toEqual([
             ['360px', '208px', ''],
-            ['900px', '248px', ''],
+            ['980px', '248px', ''],
             ['960px', '48px', ''],
         ]);
         cleanup();

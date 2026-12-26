@@ -2,14 +2,15 @@
 
 Đọc database/data/anh-ngay.json, tải từng ảnh (bỏ ảnh ngừng dùng, "status": "off") bằng đúng link mà lệnh nạp sẽ dùng, kiểm ảnh có
 lọt giới hạn của lệnh nạp không (JPEG, dưới 3 MB, rộng từ 1600px) rồi ghi vào thư mục ra:
-  to-NN.jpg       tờ 3 x 4 ảnh đúng tỉ lệ, có lưới 10%, chấm đánh số ở tâm của vật mà từ gọi tên (từ chính viền đôi), ô vuông cùng số
-                  ở chỗ đặt nhãn khi nhãn đứng cạnh vật (`label`), hai vạch xanh là dải phần chính không được cắt (`keep`), dấu cộng
-                  ở điểm giữ; dưới mỗi ảnh ghi số thứ tự, mã ảnh và từ ứng với từng chấm (toạ độ xem trong file json)
+  to-NN.jpg       tờ 3 x 4 ảnh đúng tỉ lệ, có lưới 10%, chấm đánh số ở tâm của vật mà từ gọi tên (từ chính viền đôi); từ có `label` thì
+                  thêm khối nhãn cùng số đứng cạnh vật, đúng cỡ và chỗ như trên màn 1536px, vẽ mờ để thấy nó che gì; hai vạch xanh
+                  là dải phần chính không được cắt (`keep`), dấu cộng ở điểm giữ; dưới mỗi ảnh ghi số thứ tự, mã ảnh và từ ứng với
+                  từng chấm (toạ độ xem trong file json)
   anh/<mã>.jpg    ảnh sạch rộng 640px (để dựng thử khung cắt ở bản xem thử)
   kich-co.json    cỡ thật của từng ảnh theo mã; thêm ảnh mới thì chép cỡ của nó vào database/data/anh-ngay-kich-co.json
                   (test tests/js/anhNgayDuTu.test.ts cần cỡ thật để kiểm mọi từ đều hiện được)
-Chấm phải nằm giữa vật mà từ gọi tên (trang giới thiệu phóng cận ảnh tại đó); nhãn trên web đứng ở ô vuông, không có ô vuông thì
-đứng ngay trên chấm. Dùng: python3 tools/anh-ngay/soat.py <thư mục ra> [file json]
+Chấm phải nằm giữa vật mà từ gọi tên (trang giới thiệu phóng cận ảnh tại đó); khối nhãn không được che vật. Từ không có khối nhãn
+thì nhãn đứng ngay trên chấm. Dùng: python3 tools/anh-ngay/soat.py <thư mục ra> [file json]
 """
 
 import io
@@ -30,6 +31,18 @@ TOI_DA_KB, RONG_TOI_THIEU = 3072, 1600
 
 
 LOI: dict[str, str] = {}
+
+
+def khoi_nhan(w: dict, rong: float, cao: float) -> tuple[float, float, float, float]:
+    """Khối nhãn (trái, trên, phải, dưới; px) của từ có `label` trên ảnh rộng x cao, như màn 1536px: mép gần vật ở đúng `label`, phần
+    còn lại toả ra xa vật (hàm datNhan của resources/js/app/lib/anhNgay.ts; bề rộng ước lượng như tests/js/anhNgayDuTu.test.ts)."""
+    ti = rong / 1536
+    nr, nc = (46 + 8.2 * len(w["front"]) + 7 * len(w.get("vi") or "")) * ti, 44 * ti
+    x, y = rong * w["label"][0] / 100, cao * w["label"][1] / 100
+    dx, dy = x - rong * w["x"] / 100, y - cao * w["y"] / 100
+    if abs(dx) >= abs(dy):
+        return (x, y - nc / 2, x + nr, y + nc / 2) if dx >= 0 else (x - nr, y - nc / 2, x, y + nc / 2)
+    return (x - nr / 2, y, x + nr / 2, y + nc) if dy >= 0 else (x - nr / 2, y - nc, x + nr / 2, y)
 
 
 def kiem_ban_nap(noi_dung: bytes, dang: str | None, rong: int) -> str | None:
@@ -82,10 +95,9 @@ def o_anh(anh: Image.Image, so: int, a: dict, font: ImageFont.ImageFont, font_nh
     for i, w in enumerate(a.get("words") or [], 1):
         x, y = O_RONG * w["x"] / 100, cao * w["y"] / 100
         if w.get("label"):
-            nx, ny = O_RONG * w["label"][0] / 100, cao * w["label"][1] / 100
-            d.line([(x, y), (nx, ny)], fill=(255, 255, 255, 220), width=2)
-            d.rectangle([nx - 12, ny - 12, nx + 12, ny + 12], fill=(20, 24, 40, 255), outline=(255, 255, 255, 255), width=2)
-            d.text((nx, ny), str(i), fill=(255, 255, 255, 255), font=font, anchor="mm")
+            t, tr, p, du = khoi_nhan(w, O_RONG, cao)
+            d.rectangle([t, tr, p, du], fill=(20, 24, 40, 165), outline=(255, 255, 255, 255), width=1)
+            d.text(((t + p) / 2, (tr + du) / 2), str(i), fill=(255, 255, 255, 255), font=font, anchor="mm")
         if w.get("main"):
             d.ellipse([x - 17, y - 17, x + 17, y + 17], outline=(255, 255, 255, 255), width=2)
         d.ellipse([x - 13, y - 13, x + 13, y + 13], fill=(220, 30, 30, 255), outline=(255, 255, 255, 255), width=2)

@@ -16,7 +16,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $meaning_en
  * @property int $x tâm của vật, phần trăm của ảnh
  * @property int $y
- * @property int|null $label_x chỗ đặt nhãn; null = ngay trên vật
+ * @property int|null $label_x mép nhãn gần vật (nhãn đứng cạnh vật); null = nhãn đứng ngay trên vật
  * @property int|null $label_y
  * @property bool $is_main
  */

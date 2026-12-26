@@ -115,7 +115,7 @@ it('file không có hay không phải mảng: mã thoát 1; --thu không ghi gì
     expect(DailyPhoto::query()->count())->toBe(0)->and(Storage::disk(KhoAnhNgay::O)->allFiles())->toBe([]);
 });
 
-it('chỗ đặt nhãn riêng (label): lưu kèm tâm vật; không có thì để trống; nạp lại không có label thì xoá; label sai dạng thì bỏ qua cả ảnh', function () {
+it('nhãn đứng cạnh vật (label): lưu kèm tâm vật; không có thì để trống; nạp lại không có label thì xoá; label sai dạng thì bỏ qua cả ảnh', function () {
     $tu = fn (array $doi) => ['words' => [['front' => 'die Sonne', 'vi' => 'mặt trời', 'x' => 50, 'y' => 40, ...$doi], ['front' => 'das Meer', 'vi' => 'biển', 'x' => 80, 'y' => 60]]];
     $this->artisan('app:nap-anh-ngay', ['file' => fileNap([mucNap($tu(['label' => [62, 41]]))])])->assertSuccessful();
     $lay = fn () => DailyPhoto::query()->where('code', 'thu-mot')->first()->tu()->get()->map->only(['x', 'y', 'label_x', 'label_y'])->all();

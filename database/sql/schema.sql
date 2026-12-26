@@ -2276,7 +2276,7 @@ CREATE TABLE daily_photo_words (
   meaning_en  VARCHAR(160) NULL,
   x           TINYINT UNSIGNED NOT NULL DEFAULT 50 COMMENT 'tâm của vật, phần trăm của ảnh',
   y           TINYINT UNSIGNED NOT NULL DEFAULT 50,
-  label_x     TINYINT UNSIGNED NULL COMMENT 'chỗ đặt nhãn, phần trăm của ảnh; NULL = ngay trên vật',
+  label_x     TINYINT UNSIGNED NULL COMMENT 'mép nhãn gần vật, phần trăm của ảnh; NULL = nhãn đứng ngay trên vật',
   label_y     TINYINT UNSIGNED NULL,
   is_main     TINYINT(1) NOT NULL DEFAULT 0,
   created_at  INT UNSIGNED NULL,

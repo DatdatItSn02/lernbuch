@@ -51,15 +51,20 @@ B. TỪ VỰNG TRÊN ẢNH
 3. "vi": nghĩa tiếng Việt ngắn gọn, viết thường. "en": nghĩa tiếng Anh, viết thường.
 4. "x", "y": vị trí TÂM CỦA VẬT, tính bằng PHẦN TRĂM từ mép trái (x) và mép trên (y) của ảnh gốc, số nguyên 0 đến 100.
    ĐO TRÊN ẢNH THẬT: mở ảnh, tưởng tượng lưới 10 × 10 phủ lên ảnh rồi đọc toạ độ tâm của đúng vật đó. Không ước lượng từ lời tả.
-5. "label": [x, y], chỗ đặt nhãn, CHỈ GHI KHI nhãn đứng ngay trên vật thì che mất vật. Nhãn là một khối tối rộng chừng 12% bề ngang ảnh,
-   cao chừng 4% chiều cao ảnh trên máy tính (điện thoại: rộng 45%, cao 17%).
+5. "label": [x, y], CHỈ GHI KHI nhãn đứng ngay trên vật thì che mất vật. Khi đó nhãn đứng cạnh vật, và "label" là chỗ của MÉP NHÃN GẦN
+   VẬT: từ điểm đó nhãn toả ra phía xa vật. Nhãn là một khối tối rộng chừng 12% bề ngang ảnh, cao chừng 4% chiều cao ảnh trên máy
+   tính (điện thoại: rộng 45%, cao 17%; bên đó hết chỗ thì web tự đưa nhãn sang phía khác của vật).
    - Vật nhỏ hay là nhân vật của ảnh (mặt trời, mặt trăng, ngôi nhà nhỏ, một người, cái cây đứng một mình, đỉnh núi, ngọn tháp):
-     phải có "label", đặt ngay cạnh vật, trên nền trống (trời, tuyết, nước), cách tâm vật không quá 20 mỗi chiều.
+     phải có "label", ở phía có nền trống (trời, tuyết, nước), ngay ngoài mép vật chừng 1 tới 2:
+     bên phải hay bên trái vật thì y gần bằng y của vật; bên trên hay bên dưới thì x gần bằng x của vật.
+     Khoảng từ tâm vật tới "label" không quá 20. Vật cao mà hẹp (người, tháp): "x", "y" lấy ở phần trên của vật (đầu, vai).
    - Mảng rộng (bầu trời, mặt hồ, khu rừng, cánh đồng, sương): không cần "label", x, y chọn một chỗ trống giữa mảng đó.
-   Chỗ nhãn (label, hoặc x, y khi không có label):
-   - cách mọi mép ảnh ít nhất 10, và cách mép trên, mép dưới của dải "keep" ít nhất 3,5 (từ chính: 6,5);
-   - hai nhãn cách nhau ít nhất 25 theo x, hoặc ít nhất 11 theo y. Đẹp nhất là ba nhãn so le: trái, giữa, phải.
-6. Đúng một từ có "main": true. Điện thoại chỉ hiện nhãn của từ này, nên chọn từ mà nhãn của nó KHÔNG che nhân vật của ảnh.
+   Cả cái nhãn (tính bề rộng, bề cao ở trên) phải:
+   - nằm trong ảnh, cách mép trái, mép phải ít nhất 4; tâm nhãn cách mép trên, mép dưới của dải "keep" ít nhất 3,5 (từ chính: 6,5);
+   - không đè lên vật có "label" của từ khác. Tâm hai nhãn cách nhau ít nhất 25 theo x, hoặc ít nhất 11 theo y. Đẹp nhất là ba nhãn
+     so le: trái, giữa, phải.
+6. Đúng một từ có "main": true. Điện thoại chỉ hiện nhãn của từ này, rộng gần nửa ảnh: chọn nhân vật của ảnh khi cạnh nó còn chỗ
+   trống, không thì chọn một mảng rộng, miễn nhãn không che mất cảnh đẹp.
 
 C. CÁC TRƯỜNG KHÁC
 - "code": mã riêng của ảnh, chỉ gồm chữ thường không dấu, số và gạch nối, 3 đến 40 ký tự, tả nội dung. Ví dụ: "ho-suong-som".
@@ -93,8 +98,8 @@ MẪU MỘT ẢNH
     "focus": [50, 90],
     "keep": [59, 91],
     "words": [
-      { "front": "der Wald", "vi": "khu rừng", "en": "forest", "x": 22, "y": 70, "main": true },
-      { "front": "die Hütte", "vi": "nhà gỗ nhỏ", "en": "hut", "x": 70, "y": 80, "label": [70, 86] },
+      { "front": "die Hütte", "vi": "nhà gỗ nhỏ", "en": "hut", "x": 70, "y": 80, "label": [70, 84], "main": true },
+      { "front": "der Wald", "vi": "khu rừng", "en": "forest", "x": 22, "y": 70 },
       { "front": "der Schnee", "vi": "tuyết", "en": "snow", "x": 40, "y": 86 }
     ]
   }
@@ -107,7 +112,7 @@ TỰ KIỂM TRƯỚC KHI TRẢ (từng ảnh)
 [ ] Che ảnh chỉ chừa dải "keep": vẫn đẹp, không có gì cụt đầu hay cụt chân; dải không rộng quá mức ở mục C
 [ ] 2 hoặc 3 từ, đúng giống, đúng chính tả, đúng một từ "main"
 [ ] x, y đo trên ảnh thật, đúng tâm của đúng vật đó, và nằm trong dải "keep"
-[ ] Không nhãn nào che nhân vật của ảnh (vật nhỏ thì có "label" ở ngay cạnh); các nhãn không đè nhau
+[ ] Không nhãn nào che nhân vật của ảnh (vật nhỏ thì có "label" ở ngay ngoài mép vật); các nhãn không đè nhau
 [ ] "code" đúng dạng, không trùng danh sách đã có
 [ ] Không có mặt người cận cảnh, trẻ em, logo, biển hiệu, biển số, rượu bia
 
@@ -138,22 +143,23 @@ rau-ngoai-cho, rung-bang-ben-ho, rung-chim-trong-suong, rung-phu-tuyet, rung-tro
 san-quan-vot-xanh, san-tennis, sap-hoa-qua, song-bang-aletsch, suong-som-bayern, suong-tren-cao-nguyen, suong-ven-rung, tach-ca-phe,
 tau-dien-tren-pho, tau-dien-vang, tau-ven-song, thung-lung-tuyet, thuy-phi-co, thuyen-buom-hoang-hon, toa-thi-chinh, trang-moc,
 troi-hong-tren-dong, vuon-nhat, xem-bong-da
-Từ chính (108):
+Từ chính (117):
 die Alpen, die Altstadt, der Apfel, die Badewanne, der Ball, die Bank, der Baum, der Berg, das Bett, der Bienenstock, das Bild, die
 Blume, das Boot, die Brezel, das Brot, die Brücke, das Buch, das Croissant, das Dach, das Dorf, die Düne, die Erdbeere, das Fahrrad,
 das Feld, der Felsen, das Fenster, die Fernbedienung, der Fernseher, das Flugzeug, der Fluss, der Fuchs, der Garten, das Gebirge,
-der Gipfel, das Gras, der Hafen, die Hand, der Hang, das Haus, der Himmel, der Horizont, das Hotel, der Hügel, die Kaffeemaschine,
-die Karotte, die Katze, der Keks, die Kirche, das Klavier, der Koffer, der Krokus, der Käse, der Kürbis, das Laub, das Licht, die
-Lotusblume, das Meer, der Nebel, das Netz, das Nordlicht, die Orange, die Paprika, das Pferd, der Platz, das Rathaus, der Rucksack,
-der Salat, das Sandwich, das Schaf, der Schatten, das Schloss, der Schnee, der Schuh, die Schüssel, der See, das Sofa, die
-Sonnenblume, der Sonnenschirm, die Stadt, der Stern, der Strand, die Straße, die Straßenbahn, das T-Shirt, das Tal, die Tanne, die
-Tasse, der Tennisplatz, der Tisch, der Traktor, die Traube, die Tulpe, die Tür, das Ufer, der Vogel, der Vorhang, die Waage, der
-Wal, der Wald, das Wasser, der Weg, der Weinberg, die Welle, die Wiese, die Wolke, der Zaun, das Zelt, der Zug
+der Gipfel, das Gras, der Hafen, die Hand, der Hang, das Haus, der Himmel, der Hirsch, der Horizont, das Hotel, der Hügel, die
+Hütte, die Kaffeemaschine, die Karotte, die Katze, der Keks, die Kirche, das Klavier, der Koffer, der Krokus, der Käse, der Kürbis,
+die Laterne, das Laub, das Licht, die Lotusblume, das Meer, der Mond, der Nebel, das Netz, das Nordlicht, die Orange, die Paprika,
+das Pferd, der Platz, das Rathaus, der Rucksack, der Salat, das Sandwich, das Schaf, die Scheune, das Schloss, der Schnee, der
+Schuh, die Schüssel, der See, das Segelboot, das Sofa, die Sonne, die Sonnenblume, der Sonnenschirm, die Stadt, der Stern, der
+Strand, die Straße, die Straßenbahn, das T-Shirt, das Tal, die Tanne, die Tasse, der Tennisplatz, der Tisch, der Traktor, die
+Traube, die Tulpe, der Turm, die Tür, das Ufer, der Vogel, der Vorhang, die Waage, der Wal, der Wald, der Wanderer, das Wasser, der
+Weg, der Weinberg, die Welle, die Wiese, das Windrad, die Wolke, der Zaun, das Zelt, der Zug
 ```
 
 ## Nạp vào hệ thống
 
-1. Gửi khối JSON cho Claude trong dự án Lernbuch và nói "nạp các ảnh này". Claude kiểm trùng mã, soát giống và chính tả của từ, rồi thêm vào mảng trong `database/data/anh-ngay.json` (ảnh đang dùng đứng trước, ảnh ngừng dùng đứng sau). Đẩy nhánh `work/**` có sửa file này thì workflow `soat-anh` tải từng ảnh bằng đúng link sẽ nạp, kiểm giới hạn (JPEG, dưới 3 MB, rộng từ 1600px) và vẽ tờ soát (lưới 10%, chấm số ở tâm vật, ô vuông ở chỗ đặt nhãn, hai vạch xanh của dải `keep`, dấu cộng ở điểm giữ) vào nhánh `ci-results`, thư mục `anh-ngay-soat/`: Claude xem tờ soát và sửa chỗ lệch trước khi nạp. Cùng lúc chép cỡ thật của ảnh mới từ `anh-ngay-soat/kich-co.json` vào `database/data/anh-ngay-kich-co.json`: test `tests/js/anhNgayDuTu.test.ts` dùng cỡ đó để kiểm **phần chính của ảnh không bao giờ bị cắt** và **mọi từ đều có nhãn** ở mọi bề ngang; ảnh nào hỏng thì test đỏ kèm tên ảnh, bề ngang và chỗ bị cắt. Phần chính cao hơn khung thì đổi ảnh, không nới số. Ảnh ngừng dùng thì không xoá khỏi file mà thêm `"status": "off"`: lệnh nạp sẽ tắt ảnh đó trên web.
+1. Gửi khối JSON cho Claude trong dự án Lernbuch và nói "nạp các ảnh này". Claude kiểm trùng mã, soát giống và chính tả của từ, rồi thêm vào mảng trong `database/data/anh-ngay.json` (ảnh đang dùng đứng trước, ảnh ngừng dùng đứng sau). Đẩy nhánh `work/**` có sửa file này thì workflow `soat-anh` tải từng ảnh bằng đúng link sẽ nạp, kiểm giới hạn (JPEG, dưới 3 MB, rộng từ 1600px) và vẽ tờ soát (lưới 10%, chấm số ở tâm vật, khối nhãn cạnh vật, hai vạch xanh của dải `keep`, dấu cộng ở điểm giữ) vào nhánh `ci-results`, thư mục `anh-ngay-soat/`: Claude xem tờ soát và sửa chỗ lệch trước khi nạp. Cùng lúc chép cỡ thật của ảnh mới từ `anh-ngay-soat/kich-co.json` vào `database/data/anh-ngay-kich-co.json`: test `tests/js/anhNgayDuTu.test.ts` dùng cỡ đó để kiểm **phần chính của ảnh không bao giờ bị cắt**, **mọi từ đều có nhãn** và **không nhãn nào che nhân vật của ảnh** ở mọi bề ngang; ảnh nào hỏng thì test đỏ kèm tên ảnh, bề ngang và chỗ hỏng. Phần chính cao hơn khung thì đổi ảnh, không nới số. Ảnh ngừng dùng thì không xoá khỏi file mà thêm `"status": "off"`: lệnh nạp sẽ tắt ảnh đó trên web.
 2. Kiểm trên máy chủ thử: `php artisan app:nap-anh-ngay --thu` chỉ in bảng "sẽ tạo", "bỏ qua" kèm lý do, không ghi gì.
 3. Sau khi file lên `main`: vào GitHub, Actions, `nap-anh`, Run workflow, chọn `chay-thu` để xem trước rồi `ghi` để nạp thật. Chạy lại không tạo trùng và không tải lại ảnh đã có.
 4. Ảnh đủ điều kiện (rộng từ 1600px, có `alt_vi`, có ít nhất một từ) được bật ngay; ảnh hẹp hơn nằm ở trạng thái nháp. Lịch tự xếp 14 ngày tới và không lặp một ảnh trong 30 ngày.
