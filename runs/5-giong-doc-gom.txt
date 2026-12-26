@@ -1,0 +1,57 @@
+workflow: giong-doc  job: gom  status: success
+commit: 6d16b443d9a46be050b42d96966fea76e2a5ef01  ref: work/giong-doc  run: 51936738661
+
+✔ Đạt với các gói đã chạy
+✔ Nội dung 38899 dòng; 39902 chữ cần file, đã có 37852, còn phải tạo 2050
+
+----- cuối log -----
+Việc: tao, nguồn: dien-tap, lượt đã tạo: 51929182372, giới hạn: 0
+
+120 packages you are using are looking for funding.
+Use the `composer fund` command to find out more!
+
+
+Đọc được: bai_nghe 288 · bai_nghe dialog 216 · bai_nghe A1 48 · luot_loi 3.317 · luot_tach 12 · cau_nghe 3.329 · bai_nghe script 72 · bai_nghe A2 48 · bai_nghe B1 48 · bai_nghe B2 48 · bai_nghe C1 48 · bai_nghe C2 48 · nguoi_noi 161 · bo_noi_bai_nghe 72 · khoi_noi_bai_nghe 288
+Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
+Cảnh báo: Bài nghe đọc bằng giọng có sẵn của máy người học cho tới khi có file âm thanh.
+Đã ghi vào database:
+  Bài nghe (nháp tới khi có âm thanh): mới 288, sửa 0, giữ nguyên 0
+  Câu bài nghe: mới 3.329, sửa 0, giữ nguyên 0
+  Khối nối bài nghe: mới 0, sửa 288, giữ nguyên 0
+  Bộ câu hỏi nối bài nghe: mới 0, sửa 72, giữ nguyên 0
+
+== Tóm tắt ==
++-----------+---------+-----+----------+-------+-----+-----+------+
+| Gói       | Kết quả | Lỗi | Cảnh báo | Tạo   | Sửa | Giữ | Nháp |
++-----------+---------+-----+----------+-------+-----+-----+------+
+| tu-vung   | xong    | 0   | 0        | 8843  | 0   | 0   |      |
+| tu-chu-de | xong    | 0   | 0        | 6708  | 0   | 0   |      |
+| cum-tu    | xong    | 0   | 0        | 2075  | 121 | 0   |      |
+| tu-vi     | xong    | 0   | 0        | 3312  | 55  | 0   |      |
+| khoa-hoc  | xong    | 0   | 0        | 16923 | 0   | 5   |      |
+| doc       | thiếu   | 0   | 0        | 0     | 0   | 0   |      |
+| viet      | thiếu   | 0   | 0        | 0     | 0   | 0   |      |
+| noi       | thiếu   | 0   | 0        | 0     | 0   | 0   |      |
+| nghe      | xong    | 0   | 1        | 3617  | 360 | 0   |      |
++-----------+---------+-----+----------+-------+-----+-----+------+
+Gói thiếu file hoặc chưa đủ điều kiện: doc, viet, noi
+✔ Đạt với các gói đã chạy
+  cau_hoi_doc: mới 325, sửa 0, giữ nguyên 0
+  de_viet: mới 35, sửa 0, giữ nguyên 0
+  de_noi: mới 45, sửa 0, giữ nguyên 0
+  de_luyen: mới 30, sửa 0, giữ nguyên 0
+  phan_de_luyen: mới 195, sửa 0, giữ nguyên 0
+Đã xuất: cau 36799, khoi 1223, loi 343, mau 45, np 216.
+Lượt trước có 39902 file, 2050 file phải tạo lại vì cách đọc đã đổi hay còn từ nghe sai
+✔ Nội dung 38899 dòng; 39902 chữ cần file, đã có 37852, còn phải tạo 2050
+  st3-f4: 37384 chữ, 1275809 ký tự
+  st3-m4: 1057 chữ, 96999 ký tự
+  st3-f1: 605 chữ, 72606 ký tự
+  st3-m1: 291 chữ, 27013 ký tự
+  st3-f3: 210 chữ, 20006 ký tự
+  st3-m3: 138 chữ, 14407 ký tự
+  st3-f5: 129 chữ, 10994 ký tự
+  st3-f2: 51 chữ, 4141 ký tự
+  st3-m5: 28 chữ, 2438 ký tự
+  st3-m2: 9 chữ, 578 ký tự
+2050 chữ, chia 7 phần
