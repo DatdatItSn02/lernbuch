@@ -1941,7 +1941,7 @@ dat	vitest	-	resources/js/app/screens/viet/BaiVietLernweb.test.tsx	Đề theo b�
 dat	vitest	-	resources/js/app/screens/viet/BaiVietLernweb.test.tsx	Đề theo bảng tiêu chí › bài bị luật 0 điểm
 dat	vitest	-	resources/js/app/screens/viet/BaiVietLernweb.test.tsx	Đề theo bảng tiêu chí › đợt 8: có thang mức thì hiện mức theo điểm; không có thang thì không hiện
 dat	vitest	-	resources/js/app/screens/viet/BaiVietLernweb.test.tsx	Đề theo bảng tiêu chí › đợt 8: điểm ngoài mọi mức của thang thì không hiện dòng mức
-hong	vitest	-	resources/js/app/screens/viet/BaiVietLernweb.test.tsx	Đề biểu mẫu › chưa đủ ô thì báo, không gọi API; nộp đủ: đúng sai từng ô, đáp án ô sai, không dùng lượt AI; làm lại
+dat	vitest	-	resources/js/app/screens/viet/BaiVietLernweb.test.tsx	Đề biểu mẫu › chưa đủ ô thì báo, không gọi API; nộp đủ: đúng sai từng ô, đáp án ô sai, không dùng lượt AI; làm lại
 dat	vitest	-	resources/js/app/screens/viet/BaiVietLernweb.test.tsx	Đề biểu mẫu › máy chủ trả 422 thì hiện lỗi của ô
 dat	vitest	-	resources/js/app/screens/viet/BaiVietLernweb.test.tsx	Đề viết lại câu › viết đủ mới xem mẫu; tự kiểm rồi lưu; kết quả điểm từng câu, báo thiếu từ bắt buộc
 dat	vitest	-	resources/js/app/screens/viet/BaiVietLernweb.test.tsx	Đề viết lại câu › lỗi mạng khi lưu thì báo và giữ bài
