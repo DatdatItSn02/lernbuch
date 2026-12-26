@@ -1,6 +1,6 @@
 # Giọng Lernbuch: một giọng đọc tạo sẵn cho cả web
 
-Viết và làm 26/12/2026, nhánh `work/giong-doc`. Thay quyết định 18/12 "ưu tiên giọng có sẵn, chưa tạo file" (`docs/viec-nghe-thu-giong.md`). File `docs/viec-giong-doc.md` là việc khác của G3 (giọng trình duyệt), đừng nhầm.
+Viết và làm 26/12/2026, nhánh `work/giong-doc`. **Đã lên `main` và web thật, đã chép đủ file và bật cùng ngày lúc 20:41** (người dùng đồng ý 19:11; bản `462422c`). Thay quyết định 18/12 "ưu tiên giọng có sẵn, chưa tạo file" (`docs/viec-nghe-thu-giong.md`). File `docs/viec-giong-doc.md` là việc khác của G3 (giọng trình duyệt), đừng nhầm.
 
 ## 1. Người dùng yêu cầu gì, kiểm ra gì
 
@@ -13,7 +13,7 @@ Viết và làm 26/12/2026, nhánh `work/giong-doc`. Thay quyết định 18/12 
 | | |
 | --- | --- |
 | Mô hình | Supertonic 3 (`Supertone/supertonic-3`), chạy bằng `sherpa-onnx` 2.0.4 trên CPU; địa chỉ tải và mã kiểm ở `tools/giong/mo-hinh.json` |
-| Giấy phép | Mã nguồn MIT; mô hình BigScience Open RAIL-M: dùng cho sản phẩm bán được, phải nói rõ giọng do máy tạo. Đã ghi ở Trợ giúp trong app, trang `/nguon`, và trong từng file MP3 |
+| Giấy phép | Mã nguồn MIT; mô hình BigScience Open RAIL-M: dùng cho sản phẩm bán được, phải nói rõ giọng do máy tạo. Đã ghi ở Trợ giúp trong app, trang Nguồn (`/vi/quellen`), và trong từng file MP3 |
 | Giọng | Mã `st3-` cộng tên giọng. Nữ theo thứ tự F4 (giọng chính), F1, F3, F5, F2; nam M4, M1, M3, M5, M2 |
 | File | MP3 24 kHz, một kênh, 48 kbps, độ to −19 LUFS, cắt lặng hai đầu; khoảng 20 KB mỗi câu |
 
@@ -83,21 +83,22 @@ gh workflow run giong-doc.yml --ref main -f che_do=chep -f cac_run="<mã lượt
 
 ## 8. Số liệu
 
-Bộ đang có (26/12/2026, nội dung trong kho, `nguon=dien-tap`): **39.902 chữ, 26,5 giờ tiếng, 599 MB**. Giọng nữ chính F4 đọc 37.384 chữ, giọng nam chính M4 1.057, tám giọng còn lại 1.461 (hội thoại nhiều người).
+Trên máy chủ từ 26/12/2026: **48.724 chữ, 39,6 giờ tiếng, 888 MB** (thư mục audio 1.005 MB kể cả file cũ, ổ đĩa còn 22 GB). Giọng nữ chính F4 đọc 46.206 chữ, giọng nam chính M4 1.057, tám giọng còn lại 1.461 (hội thoại nhiều người). Trong đó 39.902 chữ là nội dung trong kho (`nguon=dien-tap`), 8.822 chữ chỉ có trên máy chủ (phần lớn là 7.000 câu đọc theo của gói Nói).
 
 | Lượt `tao` | Làm gì | Số file | Mất |
 | --- | --- | ---: | ---: |
 | `51929182372` | Tạo đủ bộ | 39.902 | 48 phút |
 | `51936738661` | Tạo lại chữ có từ nghe thành từ khác (soát từng từ, tự tách từ ghép) | 2.050 | 15 phút |
 | `51940508096` | Tạo lại sau khi thêm cách đọc cho 170 từ | 1.243 | 14 phút |
+| `51950753212` | Phần chỉ có trên máy chủ (`nguon=may-chu`, artifact khoá) | 8.822 | 43 phút |
 
-- `chep` phải ghi **đủ ba mã theo đúng thứ tự trên** (lượt sau đè lượt trước): `cac_run="51929182372 51936738661 51940508096"`. Artifact giữ tới 26/03/2027.
+- Chép lại từ đầu (đổi máy chủ, xoá nhầm): `chep` với **đủ bốn mã theo đúng thứ tự trên** (lượt sau đè lượt trước): `cac_run="51929182372 51936738661 51940508096 51950753212"`. Artifact giữ tới 26/03/2027; sau đó thì chép từ máy chủ cũ sang, hoặc tạo lại (khoảng 90 phút). Lượt cuối khoá bằng secret `MAY_AO_SSH_KEY`: đổi secret đó thì không mở được nữa, phải tạo lại phần này.
 - Lời máy nghe chép so với chữ định đọc: 46 chữ (0,1%) còn lệch cả khúc, 605 chữ (1,5%) còn một từ nghe thành từ khác. Đọc qua danh sách 605 chữ đó: phần lớn là máy nghe viết khác ("Frisör" ra "Friseur", "Pils" ra "Pilz", "leihe" ra "leih") hay không quen tên riêng (60 chữ, "Linh", "Minh"); vài chục chữ đọc chưa gọn thật, mỗi chữ một lần. Người học báo chữ nào thì sửa chữ đó (mục 4).
 - Bản đầu (đọc cả đoạn một lần) có hơn 2.000 chữ có từ nghe sai và nhiều chỗ lặp từ, lặng dài; file của các lượt trước `51929182372` bỏ, đừng dùng.
 
 ## 9. Còn lại
 
-- **Chờ người dùng đồng ý**: đưa `work/giong-doc` lên `main`; `chep` ba lượt trên lên máy chủ (khoảng 600 MB, máy chủ còn 23 GB) và ghi `media_assets`; `tao` với `nguon=may-chu` rồi `chep` cho phần chỉ có trên máy chủ (gói Nói, khoảng 3.000 chữ); `bat`.
-- Sau khi bật: xem `kiem` của `may-ao` (dung lượng), mở web ở vai khách (chỉ GET), nghe thử một thẻ, một hội thoại, một bài nghe.
+- Sau khi bật đã kiểm ở vai khách trên web thật (chỉ GET): nút nghe ở trang chủ đề phát file F4; bài nghe "Guten Tag!" ba người ba giọng (F4, F1, M4), câu sau tải trước nên nối nhau ngay; 100 trên 100 câu của một nhóm đọc theo có file; Trợ giúp và trang Nguồn có dòng giọng do máy tạo.
+- Người học báo chữ đọc sai: thử cách viết (`thu_doc.py`), ghi vào `cach-doc.json`, `tao` với `lam_lai`, rồi `chep` (hỏi người dùng trước).
 - Ngoài phạm vi: file giọng chậm (nút chậm đang phát file thường ở tốc độ 0,75, giữ cao độ); đọc lời của AI và thẻ tự viết bằng giọng này (cần máy chủ tạo tiếng ngay lúc đó).
-- Đường ống cũ `audio.yml` (Piper) vẫn để đó, không dùng; bỏ thì hỏi người dùng.
+- Đường ống cũ `audio.yml` (Piper) và 8.466 file Piper trên máy chủ vẫn để đó, không dùng khi giọng Lernbuch đang bật; bỏ thì hỏi người dùng.
