@@ -4,7 +4,7 @@ import { AnhCuaNgay } from '../components/AnhNgay';
 import { DaiBaoMoBan, DaiDieuKhoan } from '../components/HomNayChung';
 import { KhungXuong, Xuong } from '../components/KhungXuong';
 import { LoiTai } from '../components/TaiNoiDung';
-import { useAnhHomNay } from '../lib/anhNgay';
+import { LOP_KHUNG_NGANG, useAnhHomNay } from '../lib/anhNgay';
 import { gioO, loiChao } from '../lib/gioHoc';
 import { khiNhanLo } from '../lib/hangCho';
 import { soOnHomNay, type HomNayData } from '../lib/hoc';
@@ -52,7 +52,7 @@ export function HomNayL() {
         document.getElementById(ID_TIEN_DO)?.scrollIntoView?.({ block: 'start' });
     }, [hash, key, coDuLieu]);
 
-    const khungAnh = 'relative left-1/2 aspect-[16/10] w-screen -translate-x-1/2 rounded-none md:aspect-auto md:h-[clamp(17.5rem,31vw,26.25rem)]';
+    const khungAnh = `${LOP_KHUNG_NGANG} rounded-none`;
 
     if (!d) {
         return (

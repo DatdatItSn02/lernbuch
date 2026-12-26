@@ -1,10 +1,11 @@
 """Soát vị trí từ trên ảnh mỗi ngày, chạy trên GitHub (workflow soat-anh).
 
-Đọc database/data/anh-ngay.json, tải bản nhỏ của từng ảnh rồi ghi vào thư mục ra:
+Đọc database/data/anh-ngay.json, tải bản nhỏ của từng ảnh (bỏ ảnh ngừng dùng, "status": "off") rồi ghi vào thư mục ra:
   to-NN.jpg       tờ 3 x 4 ảnh đúng tỉ lệ, có lưới 10%, chấm đánh số ở toạ độ của từng từ (từ chính viền đôi), dấu cộng ở điểm giữ;
                   dưới mỗi ảnh ghi số thứ tự, mã ảnh và từ ứng với từng chấm (toạ độ xem trong file json)
   anh/<mã>.jpg    ảnh sạch rộng 640px (để dựng thử khung cắt ở bản xem thử)
-  kich-co.json    cỡ thật của từng ảnh theo mã
+  kich-co.json    cỡ thật của từng ảnh theo mã; thêm ảnh mới thì chép cỡ của nó vào database/data/anh-ngay-kich-co.json
+                  (test tests/js/anhNgayDuTu.test.ts cần cỡ thật để kiểm mọi từ đều hiện được)
 Nhãn trên web đặt đúng tâm chấm, nên chấm phải nằm giữa vật mà từ gọi tên. Dùng: python3 tools/anh-ngay/soat.py <thư mục ra> [file json]
 """
 
@@ -93,7 +94,7 @@ def phong(co: int) -> ImageFont.ImageFont:
 
 
 def main(ra: Path, file_json: Path) -> None:
-    ds = json.loads(file_json.read_text(encoding="utf-8"))
+    ds = [a for a in json.loads(file_json.read_text(encoding="utf-8")) if a.get("status") != "off"]
     (ra / "anh").mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(3) as pool:
         cac_anh = list(pool.map(tai_anh, ds))

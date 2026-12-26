@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent,
 import { Link } from 'react-router';
 import { nghe } from '../lib/amThanh';
 import { api } from '../lib/api';
-import { biMepCat, chonChoCat, diemTrongKhung, srcSetAnh, tuChinh, xepNhan, type AnhNgay, type TuAnh } from '../lib/anhNgay';
+import { LOP_KHUNG_NGANG, biMepCat, chonChoCat, diemTrongKhung, srcSetAnh, tuChinh, xepNhan, type AnhNgay, type TuAnh } from '../lib/anhNgay';
 import type { SoTay } from '../lib/noiDung';
 import { rung } from '../lib/rung';
 import { quenDaTai } from '../lib/useApi';
@@ -25,8 +25,9 @@ const NHAN = 'absolute max-w-[calc(100%-1.25rem)] -translate-x-1/2 -translate-y-
 /**
  * Ảnh của ngày kèm nhãn từ; bấm nhãn mở phiếu của từ. kieu 'lon' (màn Ảnh hôm nay): ảnh không cắt, nhãn của mọi từ; điện thoại chỉ
  * ghi chữ Đức cho đỡ che ảnh (nghĩa nằm ở danh sách ngay dưới).
- * kieu 'ngang' (đầu màn Hôm nay, đợt 27): ảnh phủ hết bề ngang màn hình, cắt sao cho vật của từ chính và nhiều vật có nhãn nhất
- * nằm trọn trong khung (chonChoCat); điện thoại chỉ hiện nhãn của từ chính, máy tính hiện nhãn của mọi vật không bị mép khung cắt.
+ * kieu 'ngang' (đầu màn Hôm nay, đợt 27): ảnh phủ hết bề ngang màn hình, cắt sao cho mọi vật có nhãn nằm trọn trong khung
+ * (chonChoCat; dữ liệu ảnh phải đặt các từ gọn trong một dải ngang, test `tests/js/anhNgayDuTu.test.ts` giữ điều đó); điện thoại
+ * chỉ hiện nhãn của từ chính, máy tính hiện nhãn của mọi từ.
  */
 export function AnhCuaNgay({ anh, kieu }: { anh: AnhNgay; kieu: 'ngang' | 'lon' }) {
     const [mo, setMo] = useState<number | null>(null);
@@ -151,7 +152,7 @@ function KhungNgang({ anh, bam }: { anh: AnhNgay; bam: Bam }) {
 
     return (
         <>
-            <div ref={khung} data-khung-ngang className="relative left-1/2 aspect-[16/10] w-screen -translate-x-1/2 overflow-hidden bg-sunken md:aspect-auto md:h-[clamp(17.5rem,31vw,26.25rem)]">
+            <div ref={khung} data-khung-ngang className={`${LOP_KHUNG_NGANG} overflow-hidden bg-sunken`}>
                 <img
                     src={anh.src['960']}
                     srcSet={srcSetAnh(anh)}
