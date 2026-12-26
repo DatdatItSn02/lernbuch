@@ -3,6 +3,7 @@ import { expect, test, type Page, type TestInfo } from "@playwright/test";
 import { chupDu, dangNhap, emailHoc } from "./phien";
 import {
     batDauPhanThi,
+    choThoiCuon,
     goXong,
     nopPhanThi,
     sangTeil,
@@ -39,6 +40,8 @@ async function kiem(page: Page, info: TestInfo, ten: string) {
         content:
             "*, *::before, *::after { transition: none !important; animation: none !important; }",
     });
+    // Xem lại bài làm cuộn mượt: chờ dừng hẳn rồi mới soát (target-size hỏng ngẫu nhiên trên main 26/12)
+    await choThoiCuon(page);
     for (const theme of ["light", "dark"] as const) {
         await page.evaluate(
             (t) => (document.documentElement.dataset.theme = t),

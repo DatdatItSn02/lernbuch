@@ -22,7 +22,7 @@ export function ghiLoi(page: Page): string[] {
  * Chờ trang đứng yên. "Xem lại bài làm" cuộn mượt tới phần xem lại: soát giữa lúc cuộn thì nút "Làm lại" đang trôi dưới thanh trên,
  * chỉ còn hở vài điểm ảnh, và axe báo target-size (26/12: hỏng hai lần liền trên CI, chạy lại thì đạt).
  */
-async function choThoiCuon(page: Page) {
+export async function choThoiCuon(page: Page) {
     await expect
         .poll(async () => {
             const y = await page.evaluate(() => window.scrollY);
