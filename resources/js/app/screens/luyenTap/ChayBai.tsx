@@ -815,7 +815,7 @@ export function ChayBai({
                 <main className="mx-auto w-full max-w-[640px] flex-1 pb-6">
                     {/* Đợt 12: màn tổng kết có ảnh ăn mừng (design/mau/xong-phien.html); đúng hết thì bản lớn */}
                     <MungXong
-                        bia={bia('xong')}
+                        bia={bia('dinh-nui')}
                         tua={
                             tinh.length === 0
                                 ? t('lamBai.daXong')

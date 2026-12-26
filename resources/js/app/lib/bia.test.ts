@@ -11,8 +11,21 @@ describe('ảnh bìa', () => {
         for (const b of CAC_BIA) expect(b.mau).toMatch(/^#[0-9a-f]{6}$/);
     });
 
-    it('mỗi ảnh có đủ hai cỡ trong public/', () => {
+    it('mỗi ảnh có đủ hai cỡ trong public/; dinh-nui thêm bản 1920 cho khối cuối trang giới thiệu', () => {
         for (const b of CAC_BIA) for (const r of [600, 1200]) expect(CAC_FILE).toContain(`${b.ten}-${r}.jpg`);
+        expect(CAC_FILE).toContain('dinh-nui-1920.jpg');
+        // Không còn file ảnh nào ngoài danh sách (ảnh đã thay thì xoá hẳn)
+        const ten = new Set(CAC_BIA.map((b) => b.ten));
+        expect(CAC_FILE.filter((f) => !ten.has((f ?? '').replace(/-\d+\.jpg$/, '')))).toEqual([]);
+    });
+
+    it('tên ảnh viết thẳng trong code đều có thật (bia() trả null khi sai tên, màn hình mất ảnh mà không báo lỗi)', () => {
+        const code = import.meta.glob('../**/*.{ts,tsx}', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+        const dung = Object.entries(code)
+            .filter(([tep]) => !tep.includes('.test.'))
+            .flatMap(([tep, chu]) => [...chu.matchAll(/\bbia\(\s*['"]([^'"]+)['"]\s*\)/g)].map((m) => [tep, m[1]]));
+        expect(dung.length).toBeGreaterThan(5);
+        expect(dung.filter(([, ten]) => bia(ten) === null)).toEqual([]);
     });
 
     it('bia theo tên; chủ đề vừa theo slug', () => {
@@ -45,6 +58,6 @@ describe('ảnh bìa', () => {
         expect(biaTheoChuDe('lw-k40a-abc')).toBeNull();
         expect(biaChuong('K01')?.ten).toBe('k01');
         expect(biaChuong('K13')).toBeNull();
-        expect(bia('xong')?.ten).toBe('xong');
+        expect(bia('dinh-nui')?.ten).toBe('dinh-nui');
     });
 });

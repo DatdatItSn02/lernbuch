@@ -1,7 +1,8 @@
 /**
- * Giao diện L, đợt 11: ảnh bìa (CC0, Wikimedia Commons) ở public/anh/bia/<ten>-600.jpg và -1200.jpg. Danh sách chép từ
+ * Giao diện L, đợt 11: ảnh bìa (CC0 ở Wikimedia Commons, hay Unsplash License) ở public/anh/bia/<ten>-600.jpg và -1200.jpg. Danh sách chép từ
  * public/anh/bia/bia.json (test so hai bên). lt-* là ô của trang Luyện tập, kNN là bìa chủ đề vừa (chương KNN).
  * Đổi ảnh: sửa tools/anh-ngay/bia-chon.json, chạy workflow tai-bia, chép từ ci-results:anh-bia/ (xem docs/viec-giao-dien-l-dot-11.md).
+ * Ảnh mới thì đặt tên mới: giữ tên cũ thì máy đã mở web còn hiện ảnh cũ đã lưu. dinh-nui: màn học xong, màn Gói, bảng giá, cuối trang giới thiệu.
  */
 /** Ảnh chỉ để trang trí (alt="", tên ô đã nói đủ) nên không giữ mô tả ảnh; mô tả và nguồn ở bia.json. */
 /** mau: màu trung bình của ảnh (tools/anh-ngay/mau_bia.py), làm nền khung lúc ảnh chưa tải xong. */
@@ -27,7 +28,7 @@ export const CAC_BIA: Bia[] = [
     { ten: 'k10', focus: [50, 45], mau: '#9fa9b0' },
     { ten: 'k11', focus: [45, 55], mau: '#99a5a1' },
     { ten: 'k12', focus: [55, 45], mau: '#746f6d' },
-    { ten: 'xong', focus: [52, 55], mau: '#a6a296' },
+    { ten: 'dinh-nui', focus: [36, 20], mau: '#645f54' },
 ];
 
 const THEO_TEN = new Map(CAC_BIA.map((b) => [b.ten, b]));
@@ -46,7 +47,7 @@ export function biaChuDeVua(slug: string): Bia | null {
  */
 const MUON: Record<string, string> = {
     t01: 'lt-noi', t02: 'k01', t03: 'k02', t05: 'k05', t06: 'k07', t07: 'k04', t09: 'k09', t11: 'k11', t12: 'k08', t13: 'lt-bai-tap',
-    t14: 'k03', t16: 'k06', t17: 'k10', t19: 'lt-nghe', t20: 'k12', t21: 'xong', t27: 'lt-doc',
+    t14: 'k03', t16: 'k06', t17: 'k10', t19: 'lt-nghe', t20: 'k12', t21: 'dinh-nui', t27: 'lt-doc',
     p1: 'k01', p2: 'lt-noi', p3: 'lt-viet',
     'g-verben': 'lt-ngu-phap', 'g-adjektive': 'lt-doc', 'g-nomen': 'lt-bai-tap',
 };

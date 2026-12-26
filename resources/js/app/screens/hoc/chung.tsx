@@ -276,7 +276,7 @@ export function Summary(props: {
     return (
         <main className="mx-auto w-full max-w-[640px] flex-1 pb-6">
             <MungXong
-                bia={biaTheoChuDe(chuDe) ?? bia('xong')}
+                bia={biaTheoChuDe(chuDe) ?? bia('dinh-nui')}
                 tua={xongChuDe ? t('xongL.xongChuDe') : t('hoc.xongPhien')}
                 phu={tenChuDe ? (xongChuDe ? `${tenNgan} · ${t('xongL.soTu', { x: so(n), n: so(n) })}` : tenNgan) : undefined}
                 langPhu={langTen}

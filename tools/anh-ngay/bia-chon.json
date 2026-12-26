@@ -1,5 +1,5 @@
 {
- "ghi_chu": "Ảnh bìa đã chọn (giao diện L, đợt 11): lt-* là ô kỹ năng ở Luyện tập, kNN là bìa chủ đề vừa (chương K01..K72). Fable xem và chọn 19/12 từ ci-results:anh-bia-tim/. Workflow tai-bia tải, thu nhỏ (1200 và 600px) và ghi vào ci-results:anh-bia/. 21/12 thêm xong (ảnh đỉnh núi cho màn Xong phiên, đợt 12).",
+ "ghi_chu": "Ảnh bìa đã chọn (giao diện L, đợt 11): lt-* là ô kỹ năng ở Luyện tập, kNN là bìa chủ đề vừa (chương K01..K72). Fable xem và chọn 19/12 từ ci-results:anh-bia-tim/. Workflow tai-bia tải, thu nhỏ (1200 và 600px) và ghi vào ci-results:anh-bia/. 21/12 thêm xong (ảnh đỉnh núi cho màn Xong phiên, đợt 12). 26/12 thay xong (người đứng trên đỉnh núi) bằng dinh-nui theo ý người dùng; tên file mới để trình duyệt không hiện lại ảnh cũ đã lưu; thêm bản 1920px cho khối cuối trang giới thiệu, rộng hết màn hình.",
  "anh": [
   {
    "ten": "lt-nghe",
@@ -249,17 +249,22 @@
    "alt_en": "A person working at a computer"
   },
   {
-   "ten": "xong",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Watching_a_Silver_Rock_Sunrise_%28Unsplash%29.jpg/1920px-Watching_a_Silver_Rock_Sunrise_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "trang": "https://commons.wikimedia.org/wiki/File:Watching_a_Silver_Rock_Sunrise_(Unsplash).jpg",
-   "tieu_de": "File:Watching a Silver Rock Sunrise (Unsplash).jpg",
-   "giay_phep": "CC0",
+   "ten": "dinh-nui",
+   "url": "https://images.unsplash.com/photo-1759816671674-b0d233903533?fm=jpg&q=85&w=2600",
+   "trang": "https://unsplash.com/photos/_yoyrunJZho",
+   "tieu_de": "Mountain ridge emerging from clouds at sunrise (Pascal Debrunner)",
+   "giay_phep": "Unsplash License",
    "focus": [
-    52,
-    55
+    36,
+    20
    ],
-   "alt_vi": "Một người đứng trên đỉnh núi lúc bình minh",
-   "alt_en": "A person standing on a summit at sunrise"
+   "cac_rong": [
+    1920,
+    1200,
+    600
+   ],
+   "alt_vi": "Đỉnh núi nhô lên khỏi biển mây trong nắng vàng",
+   "alt_en": "A mountain peak above a sea of clouds in golden light"
   }
  ]
 }

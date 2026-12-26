@@ -1,6 +1,7 @@
 // API giả cho trang xem thử: đường dẫn → JSON (hoặc hàm). Sửa theo màn đang làm.
 import { anhMau } from '../../resources/js/test/anhNgayGia';
-import { toiBeta } from '../../resources/js/test/goiGia';
+import { donCho, donXong, MA_DON } from '../../resources/js/test/donGia';
+import { bangGoi, toiBeta } from '../../resources/js/test/goiGia';
 import { homNayMau } from '../../resources/js/test/noiDungGia';
 import { API_THI } from './de-thi';
 
@@ -301,6 +302,9 @@ Object.assign(API, {
         return { data: { collection: { code: cau ? 'comm' : 'vocab', name: '' }, topic_count: 0, card_count: 0, levels: [], pos: [], groups, current: cau ? null : { group: 'lw-a1', parent: 'lw-k03-im-buero' } } };
     },
 });
+
+// Màn Gói (/goi), đơn chờ tiền (/don/01JF0000000000000000000ABC), đơn đã trả (/don/01JF0000000000000000000ABD)
+Object.assign(API, { '/api/v1/goi': { data: bangGoi() }, [`/api/v1/don/${MA_DON}`]: { data: donCho() }, '/api/v1/don/01JF0000000000000000000ABD': { data: donXong() } });
 
 // Trang một chủ đề (đợt 27g): từ vựng có đủ mức thuộc và ảnh; Giao tiếp là câu; lọc bằng ?tien_do=, ?tim=
 const tuGia = (id: number, front: string, vi: string, d: object = {}) => {

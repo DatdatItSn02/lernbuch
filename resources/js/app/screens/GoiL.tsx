@@ -62,7 +62,7 @@ export function GoiManL() {
 /** Đầu trang ảnh: nhãn trạng thái, h1, câu phụ; người đang Premium thấy hạn dùng và thanh ngày còn lại. */
 function DauGoi({ d }: { d: BangGoi }) {
     const { toi } = useTaiKhoan();
-    const b = bia('xong');
+    const b = bia('dinh-nui');
     const [loiAnh, setLoiAnh] = useState(false);
     const beta = d.plan.open_access;
     const prem = !beta && d.plan.tier >= 2;

@@ -49,7 +49,7 @@ describe('MungXong', () => {
         document.documentElement.dataset.motion = 'reduce';
         const rung = vi.fn();
         vi.stubGlobal('navigator', { ...navigator, vibrate: rung });
-        ve(<MungXong bia={bia('xong')} tua="Xong phiên" dong={{ onClick: () => {} }} tenDong="Đóng" />);
+        ve(<MungXong bia={bia('dinh-nui')} tua="Xong phiên" dong={{ onClick: () => {} }} tenDong="Đóng" />);
         expect(document.querySelector('[data-giay]')).toBeNull();
         expect(rung).not.toHaveBeenCalled();
     });

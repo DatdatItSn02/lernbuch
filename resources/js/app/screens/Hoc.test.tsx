@@ -525,7 +525,7 @@ describe('Xong phiên (đợt 12)', () => {
         await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
         for (let i = 0; i < 4; i++) cham('3');
         await screen.findByRole('link', { name: /^Học thêm/ });
-        expect(document.querySelector('[data-mung] img')?.getAttribute('src')).toBe('/anh/bia/xong-600.jpg');
+        expect(document.querySelector('[data-mung] img')?.getAttribute('src')).toBe('/anh/bia/dinh-nui-600.jpg');
         expect(document.querySelector('[data-tien-do-xong]')).toBeNull();
         expect(document.querySelector('[data-tuan-hoc]')).toBeNull();
     });

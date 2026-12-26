@@ -31,7 +31,7 @@ export function CanGoi({ kind, className = '' }: { kind: string; className?: str
     const loai = (LOAI_KHOA as readonly string[]).includes(kind) ? kind : 'khac';
     const { duLieu } = useApi<{ data: BangGoi }>('/goi');
     const gia = duLieu ? giaThangThapNhat(duLieu.data.offers ?? []) : null;
-    const b = bia('xong');
+    const b = bia('dinh-nui');
     return (
         <div role="status" data-can-goi className={`py-8 ${className}`}>
             {b && (

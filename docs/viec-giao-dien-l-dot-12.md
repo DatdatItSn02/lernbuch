@@ -16,7 +16,7 @@ Viết 21/12/2026 (Fable), `main` ở `97bb548` (đợt 11 đã lên). Nhánh `w
 - **Ngữ pháp**: ba nút đầu trang (Bảng động từ, Số nhiều, Làm bài tập) rớt thành hai hàng lệch nhau; tên chương hai thứ tiếng ("K02 · Ich und meine Familie · Me and my family") xuống ba dòng, bên phải còn chữ "3 bài · Đã đọc 0/3".
 - **Nghe**: mỗi bài có một hàng nút "Lời thoại" (và "Hiểu") riêng dưới tên nên danh sách cao gấp đôi; tên bài có mã ("K01A · Guten Tag! · Dialog").
 - Nút thoát của phiên học (`Header` ở `hoc/chung.tsx`) còn `rounded-pill` (hình tròn).
-- **Ảnh mới đã có trong kho**: `public/anh/bia/xong-600.jpg`, `xong-1200.jpg` (người đứng trên đỉnh núi lúc bình minh, CC0), đã có trong `bia.json` và `lib/bia.ts` (`bia('xong')`).
+- **Ảnh mới đã có trong kho**: `public/anh/bia/xong-600.jpg`, `xong-1200.jpg` (người đứng trên đỉnh núi lúc bình minh, CC0), đã có trong `bia.json` và `lib/bia.ts` (`bia('xong')`). **26/12: ảnh này đã bỏ, thay bằng `bia('dinh-nui')`** (núi trên biển mây, không có người) ở mọi chỗ; dưới đây ghi `bia('xong')` thì hiểu là `bia('dinh-nui')`.
 - `GET /hom-nay` trả `streak`, `days` (14 ngày, `kind`), `reviewed_today`, `goal`, `badges_today` (`lib/hoc.ts` dòng 56 đến 89). `GET /chu-de/<slug>` trả `topic.card_count`, `progress.levels` (`lib/noiDung.ts`). `giamChuyenDong()` ở `state/store.tsx`. Tên thứ ngắn: khoá `ngay.t2Ngan`… (`THU_NGAN` trong `components/HomNayChung.tsx`). `tenHuyHieu(ma)` ở `lib/thanhTich.ts`.
 - Hai yêu cầu 20/12 của phiên Nội dung và luyện tập (mục "Yêu cầu" của `docs/phoi-hop.md`): hiện `example`, `note`, `patterns` ở bảng Động từ (mục 3.5); nhúng `ChayBai` vào trình học (mục 2.5 để sẵn tham số).
 

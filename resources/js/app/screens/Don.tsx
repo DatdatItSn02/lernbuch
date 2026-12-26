@@ -324,7 +324,7 @@ function DonXong({ don, vuaTra }: { don: DonApi; vuaTra: boolean }) {
         <div data-bien-nhan>
             <div className="print:hidden">
                 <MungXong
-                    bia={bia('xong')}
+                    bia={bia('dinh-nui')}
                     tua={t('don.daMo', { ten: don.plan.name })}
                     phu={phu}
                     kieu={vuaTra ? 'lon' : 'thuong'}

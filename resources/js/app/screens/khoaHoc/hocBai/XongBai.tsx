@@ -71,7 +71,7 @@ export function XongBai({
     return (
         <div>
             <MungXong
-                bia={biaChuong(chuong) ?? bia("xong")}
+                bia={biaChuong(chuong) ?? bia("dinh-nui")}
                 tua={t("hocBai.xongBai")}
                 phu={p.title_de}
                 langPhu="de"

@@ -2,6 +2,7 @@
 
 use App\Models\User;
 use App\Support\Goi\Goi;
+use App\Support\TrangChu;
 use Illuminate\Support\Facades\DB;
 
 // Cổng mở bán (docs/viec-cong-mo-ban.md 1.3), mục tự kiểm 3: trang bảng giá công khai.
@@ -53,6 +54,14 @@ it('ô giá có tiết kiệm và giá mỗi tháng; năm điều; bảng nằm 
     expect($html)->toContain('Tiết kiệm 24%')->toContain('75.000 đ mỗi tháng')->toContain('data-nam-dieu')
         ->toContain('Trả bằng chuyển khoản, quét mã QR.')->toContain('Hoàn tiền trong 7 ngày.')
         ->and(preg_match('/<details[^>]*>.*<th scope="row"/s', $html))->toBe(1);
+});
+
+it('ảnh đầu trang: có file thật, giữ đúng điểm nhìn của bia.json', function () {
+    $bia = TrangChu::bia('dinh-nui');
+    expect($bia)->not->toBeNull()
+        ->and((string) $this->get('/vi/preise')->getContent())->toContain('src="'.asset('anh/bia/dinh-nui-1200.jpg').'"')
+        ->toContain('object-position: '.$bia['focus'][0].'% '.$bia['focus'][1].'%')
+        ->and(is_file(public_path('anh/bia/dinh-nui-1200.jpg')))->toBeTrue();
 });
 
 it('lỗi: chưa bán thì không có nút vào app hay tạo tài khoản, vẫn có ô tin cậy', function () {

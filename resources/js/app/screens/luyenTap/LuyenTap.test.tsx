@@ -653,7 +653,7 @@ describe('Điền câu và Chia động từ', () => {
         expect(await screen.findByRole('heading', { level: 1, name: 'Đúng ngay lần đầu 1/2 câu.' })).toBeTruthy();
         // Đợt 12: tổng kết có ảnh ăn mừng (bản thường vì còn câu sai), ba ô số liệu, nút Đóng tới trang về; không thanh trên
         expect((document.querySelector('[data-mung]') as HTMLElement).dataset.mung).toBe('thuong');
-        expect(document.querySelector('[data-mung] img')?.getAttribute('src')).toBe('/anh/bia/xong-600.jpg');
+        expect(document.querySelector('[data-mung] img')?.getAttribute('src')).toBe('/anh/bia/dinh-nui-600.jpg');
         expect(screen.getByText('1 câu đúng')).toBeTruthy();
         expect(screen.getByText('1 câu cần ôn')).toBeTruthy();
         expect(screen.getByText('2 câu đã làm')).toBeTruthy();

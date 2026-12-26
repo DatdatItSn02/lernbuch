@@ -280,9 +280,10 @@
         </div>
 
         {{-- 6. Kết --}}
-        @php($xong = TrangChu::bia('xong'))
-        <section class="lb-tc-ket" aria-labelledby="h-ket" @if ($xong) style="background-color: {{ $xong['mau'] }}" @endif>
-            <img src="{{ $bia('xong', 1200) }}" srcset="{{ $bia('xong', 600) }} 600w, {{ $bia('xong', 1200) }} 1200w" sizes="100vw" alt="" loading="lazy" decoding="async" style="object-position: 52% 55%">
+        {{-- Ảnh cao tới 38rem mà tỉ lệ 3:2, nên màn hẹp cũng cần bản rộng cỡ 57rem mới nét --}}
+        @php($anhKet = TrangChu::bia('dinh-nui'))
+        <section class="lb-tc-ket" aria-labelledby="h-ket" @if ($anhKet) style="background-color: {{ $anhKet['mau'] }}" @endif>
+            <img src="{{ $bia('dinh-nui', 1200) }}" srcset="{{ $bia('dinh-nui', 600) }} 600w, {{ $bia('dinh-nui', 1200) }} 1200w, {{ $bia('dinh-nui', 1920) }} 1920w" sizes="max(100vw, 57rem)" alt="" loading="lazy" decoding="async" style="object-position: {{ $anhKet['focus'][0] ?? 50 }}% {{ $anhKet['focus'][1] ?? 50 }}%">
             <div class="lb-tc-khung" data-hien>
                 <h2 id="h-ket">
                     @if ($dau !== null)

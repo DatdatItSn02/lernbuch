@@ -825,3 +825,10 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - iPhone chỉ cho phát tiếng trong cú bấm: đừng thêm `await` trước `play()` hay `speak()`; mã file tính bằng `sha1` đồng bộ cũng vì vậy.
 - Đọc sai một từ: `python3 tools/giong/doc_chu.py "<chữ>"` để xem chữ gửi cho máy đọc, sửa `tools/giong/cach-doc.json`, chạy lại `tao`, `chep`.
 - `.htaccess`: file giọng không có thì Apache trả 404 ngay, không gọi Laravel; file có thì trình duyệt giữ 30 ngày. Tạo lại một file cùng chữ thì người đã nghe có thể còn nghe bản cũ tới 30 ngày.
+
+**Đổi ảnh bìa đỉnh núi (người dùng 26/12 22:01: "Tôi không thích tấm hình người đàn ông này lắm")**
+
+- Ảnh `xong` (người đứng trên đỉnh núi) đã bỏ hẳn, thay bằng `dinh-nui` (núi trên biển mây trong nắng vàng; Pascal Debrunner, Unsplash License, nguồn ở `public/anh/bia/bia.json`). Có mặt ở: khối cuối trang giới thiệu, đầu trang bảng giá, đầu màn Gói, khối mời mở khoá (`CanGoi`), màn đơn đã trả, các màn học xong không có bìa riêng, chủ đề "Natur und Umwelt" (`t21`).
+- **Thay một ảnh bìa thì đặt tên mới**, đừng ghi đè tên cũ: Apache không gửi `Cache-Control` cho `/anh/bia`, máy đã mở web có thể còn hiện ảnh cũ. Đổi tên thì sửa hết chỗ gọi: `lib/bia.test.ts` đọc mọi `bia('…')` trong code và báo tên không có thật (`bia()` trả null thì màn mất ảnh mà không báo lỗi), đồng thời báo file ảnh thừa trong `public/anh/bia/`.
+- Ảnh phủ hết bề ngang màn hình cần bản 1920px: ghi `cac_rong` ở mục của ảnh trong `tools/anh-ngay/bia-chon.json`. Khung cao mà hẹp (khối cuối trang giới thiệu trên điện thoại) thì `sizes` phải tính theo chiều cao: `max(100vw, 57rem)` là 38rem cao nhân tỉ lệ 3:2.
+- Chọn ảnh cho khối này: phần chính nằm ở nửa trên, nửa dưới bên trái tối và ít chi tiết vì chữ đứng ở đó; soi cỡ lớn xem có chữ, nhãn hiệu trên vật không (tấm khinh khí cầu đẹp nhất bị loại vì thân có tên một công ty).

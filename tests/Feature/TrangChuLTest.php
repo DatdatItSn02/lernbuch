@@ -234,6 +234,23 @@ it('lộ trình: chỉ có chương A1 thì một chặng, câu không ghi cấp
         ->toContain('<h2 id="h-ket">')->toContain('Bắt đầu từ hôm nay');
 });
 
+it('khối kết: ảnh đỉnh núi đủ ba cỡ, điểm giữ lấy từ bia.json; mọi ảnh bìa của trang đều có file', function () {
+    $html = moTrangL($this, '/');
+    $bia = TrangChu::bia('dinh-nui');
+    preg_match('/<section class="lb-tc-ket"[^>]*>\s*<img ([^>]+)>/', $html, $m);
+    expect($bia)->not->toBeNull()
+        ->and($m[0] ?? '')->toContain('background-color: '.$bia['mau'])
+        ->toContain('object-position: '.$bia['focus'][0].'% '.$bia['focus'][1].'%')
+        ->toContain(asset('anh/bia/dinh-nui-1920.jpg').' 1920w')->toContain('loading="lazy"');
+
+    preg_match_all('/anh\/bia\/[a-z0-9-]+\.jpg/', $html, $anh);
+    $anh = array_values(array_unique($anh[0]));
+    expect($anh)->toContain('anh/bia/dinh-nui-600.jpg', 'anh/bia/dinh-nui-1200.jpg', 'anh/bia/dinh-nui-1920.jpg')
+        ->and(array_values(array_filter($anh, fn (string $t) => ! is_file(public_path($t)))))->toBe([])
+        // Tên ảnh sai: không có thông tin, trang tự bỏ màu nền
+        ->and(TrangChu::bia('khong-co'))->toBeNull();
+});
+
 it('kỹ năng: chỉ ô có nội dung, mỗi ô chỉ có tên (đợt 27); dưới ba ô thì ẩn cả khối', function () {
     foreach (['listening_clips', 'reading_texts', 'writing_tasks', 'speaking_sentences', 'grammar_lessons', 'exercises'] as $bang) {
         DB::table($bang)->update(['status' => 'draft']);

@@ -53,7 +53,7 @@
         'gioiHan' => [__('gia.dieuGioiHan'), __('gia.dieuGioiHanFree', ['a' => $x['free'][0], 'b' => $x['free'][1], 'c' => $x['free'][2]])],
         default => [$x['prem'] < 0 ? __('gia.dieuAiKhongGioiHan') : __('gia.dieuAi', ['n' => $x['prem']]), __('gia.dieuAiFree', ['n' => $x['free']])],
     };
-    $anh = TrangChu::bia('xong');
+    $anh = TrangChu::bia('dinh-nui');
     $nguoi = auth()->user();
     $daVao = $nguoi !== null && ! KhachXemThu::la($nguoi);
     $nutVao = [];
@@ -80,7 +80,7 @@
     {{-- Ảnh đầu trang: câu chính của màn Gói --}}
     <div class="relative isolate mt-6 flex min-h-[200px] flex-col justify-end overflow-hidden rounded-lg p-5" style="background-color: {{ $anh['mau'] ?? '#22262f' }}">
         @if ($anh)
-            <img src="{{ asset('anh/bia/xong-1200.jpg') }}" alt="" width="{{ $anh['rong'] }}" height="{{ $anh['cao'] }}" loading="lazy"
+            <img src="{{ asset('anh/bia/dinh-nui-1200.jpg') }}" alt="" width="{{ $anh['rong'] }}" height="{{ $anh['cao'] }}" loading="lazy"
                  class="absolute inset-0 -z-20 size-full object-cover" style="object-position: {{ $anh['focus'][0] }}% {{ $anh['focus'][1] }}%">
         @endif
         <span aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-t from-[rgb(15_18_28/0.9)] via-[rgb(15_18_28/0.45)] to-transparent"></span>
