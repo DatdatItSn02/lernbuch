@@ -226,7 +226,8 @@ export function KhoiGiaiThichAi({ the, onCo }: { the: TheChiTiet; onCo: (d: Giai
                 </>
             )}
             {moCong && (
-                <Phieu tieuDe={t('ai.giaiThich')} onDong={() => setMoCong(false)} nut={nutMoi}>
+                // Lời đồng ý dài: máy tính cho hộp rộng và cao hơn các phiếu khác, để cả lời lẫn nút Tôi đồng ý vừa một màn
+                <Phieu tieuDe={t('ai.giaiThich')} onDong={() => setMoCong(false)} nut={nutMoi} className="md:max-h-[calc(100dvh-3rem)]! md:max-w-[34rem]!">
                     <CongAi>
                         <QuaCong lamTiep={() => void chay()} />
                     </CongAi>

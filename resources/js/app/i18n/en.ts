@@ -1726,7 +1726,7 @@ export const en: TuDien = {
             yChung: 'You are browsing with a shared guest account: other guests can also see the texts and chats you send here.',
         },
         giaiThich: 'Explain this word',
-        giaiThichMoTa: 'Usage, common mistakes, examples',
+        giaiThichMoTa: 'Usage, mistakes, more examples',
         aiGiaiThich: 'AI explanation',
         giaiThichThem: 'More about this word',
         dangViet: 'The AI is writing an explanation…',

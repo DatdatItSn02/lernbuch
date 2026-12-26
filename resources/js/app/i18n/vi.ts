@@ -1724,7 +1724,7 @@ export const vi = {
             yChung: 'Bạn đang xem thử bằng tài khoản dùng chung: bài viết và đoạn trò chuyện bạn gửi ở đây người xem thử khác cũng thấy.',
         },
         giaiThich: 'Giải thích từ này',
-        giaiThichMoTa: 'Cách dùng, lỗi hay gặp, thêm ví dụ',
+        giaiThichMoTa: 'Cách dùng, lỗi hay gặp, ví dụ',
         aiGiaiThich: 'AI giải thích',
         giaiThichThem: 'Giải thích thêm',
         dangViet: 'AI đang viết lời giải thích…',

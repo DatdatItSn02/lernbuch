@@ -54,7 +54,7 @@ describe('Trang thẻ: từ chưa có lời giải thích', () => {
         expect(screen.getAllByRole('tab').map((x) => x.textContent)).toEqual(['Nghĩa và ví dụ', 'Ngữ pháp', 'Ghi chú']);
         const panel = screen.getByRole('tabpanel');
         const moi = within(panel).getByRole('button', { name: /^Giải thích từ này/ });
-        expect(moi.textContent).toBe('Giải thích từ nàyCách dùng, lỗi hay gặp, thêm ví dụ');
+        expect(moi.textContent).toBe('Giải thích từ nàyCách dùng, lỗi hay gặp, ví dụ');
         const viDu = panel.querySelector('[data-vi-du]') as HTMLElement;
         expect(viDu.compareDocumentPosition(moi) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
@@ -130,7 +130,7 @@ describe('Trang thẻ: từ chưa có lời giải thích', () => {
     });
 
     it('còn ít lượt thì dòng mời nói số lượt; hết thì nói đã hết; không giới hạn hay còn nhiều thì nói sẽ có gì', async () => {
-        for (const [limit, used, chu] of [[5, 2, 'Còn 3 lượt AI hôm nay.'], [5, 5, 'Bạn đã dùng hết lượt AI hôm nay.'], [50, 3, 'Cách dùng, lỗi hay gặp, thêm ví dụ'], [-1, 90, 'Cách dùng, lỗi hay gặp, thêm ví dụ']] as const) {
+        for (const [limit, used, chu] of [[5, 2, 'Còn 3 lượt AI hôm nay.'], [5, 5, 'Bạn đã dùng hết lượt AI hôm nay.'], [50, 3, 'Cách dùng, lỗi hay gặp, ví dụ'], [-1, 90, 'Cách dùng, lỗi hay gặp, ví dụ']] as const) {
             await mo({}, { ...SAN_SANG, limit, used } as TrangThaiAi);
             expect(nut()?.textContent).toBe(`Giải thích từ này${chu}`);
             cleanup();
