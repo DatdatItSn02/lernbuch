@@ -1,4 +1,5 @@
 import { Volume2 } from 'lucide-react';
+import { tiengDich } from '../lib/soanMd';
 import { useNghe } from '../lib/useNghe';
 import { t } from '../i18n';
 
@@ -85,7 +86,7 @@ function MotMau({ x }: { x: MauGioiTu }) {
                     {x.question && <span className="font-normal text-ink-2"> · {x.question}</span>}
                 </p>
                 {x.meaning && (
-                    <p lang="en" className="text-label text-ink-2 break-words">
+                    <p lang={tiengDich(x.meaning)} className="text-label text-ink-2 break-words">
                         {x.meaning}
                     </p>
                 )}

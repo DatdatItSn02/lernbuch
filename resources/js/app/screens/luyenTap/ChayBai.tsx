@@ -16,6 +16,7 @@ import { Kbd } from '../../components/Kbd';
 import { chamCau, deTron, laTracNghiem, tachDe, type Diem, type LoaiCau } from '../../lib/baiTap';
 import { tron } from '../../lib/luyen';
 import { rung } from '../../lib/rung';
+import { tiengDich } from '../../lib/soanMd';
 import { GiaiThichViet } from '../../components/ChiCoTiengViet';
 import { so, t } from '../../i18n';
 import { DaiKetQua, NutDay, laGo, laNut, phimNghe, useTieuDiemTiep } from '../hoc/chung';
@@ -84,7 +85,7 @@ export type DaGui = { xu: number | null; quaNhanh: boolean; chuaGui: boolean; lo
 const nhanCua = (c: CauChay) =>
     (c.vi?.includes('label') ? null : c.label) ?? (c.kind === 'open' ? t(c.mo?.cach === 'say' ? 'lamBai.cauNoi' : 'lamBai.cauViet') : laTracNghiem(c) ? t('lamBai.chonDapAn') : c.kind === 'order' ? t('lamBai.sapXep') : c.kind === 'fix' ? t('lamBai.suaLoi') : t('lamBai.dienChoTrong'));
 
-/** Lời dặn của sách có hai tiếng: "Ergänzen Sie. — Complete." là câu tiếng Đức rồi câu tiếng Anh. */
+/** Lời dặn của sách có hai tiếng: "Ergänzen Sie. — Complete." là câu tiếng Đức rồi câu tiếng Anh (hay bản dịch của câu đó). */
 export function tachLoiDan(chu: string): [string, string | null] {
     const i = chu.indexOf(' — ');
     return i > 0 ? [chu.slice(0, i).trim(), chu.slice(i + 3).trim() || null] : [chu, null];
@@ -456,7 +457,7 @@ function MotCau({
                             <ChuMd chu={lenh[0]} />
                         </span>
                         {lenh[1] && (
-                            <span lang="en" className="font-normal text-on-box/80">
+                            <span lang={tiengDich(lenh[1])} className="font-normal text-on-box/80">
                                 {' '}
                                 <ChuMd chu={lenh[1]} />
                             </span>

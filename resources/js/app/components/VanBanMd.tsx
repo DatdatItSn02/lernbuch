@@ -4,7 +4,7 @@ import { CacViDu } from './nguPhap/DongViDu';
 import { HopGhiChu } from './nguPhap/HopGhiChu';
 import { OSo, TieuDeSo } from './nguPhap/TieuDeSo';
 import { ThuatNguMd } from './nguPhap/ThuatNguMd';
-import { soanMd, tiengCua, type KhoiVe } from '../lib/soanMd';
+import { soanMd, tiengCua, tiengDich, type KhoiVe } from '../lib/soanMd';
 
 export { ChuMd };
 
@@ -41,7 +41,7 @@ function Khoi({ k, nguPhap, cap }: Kieu & { k: KhoiVe }) {
                             <div className="min-w-0 flex-1 break-words">
                                 {m.cau ? <CacViDu cau={m.cau} /> : m.phu ? <strong className="font-semibold"><ChuMd chu={m.chu} /></strong> : <ChuMd chu={m.chu} but={but} />}
                                 {m.phu && (
-                                    <span lang="en" className="block text-label text-ink-2">
+                                    <span lang={tiengDich(m.phu)} className="block text-label text-ink-2">
                                         {m.phu}
                                     </span>
                                 )}

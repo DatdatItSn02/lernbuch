@@ -35,6 +35,8 @@ final class GoiTuVung
 
     private GhiThe $ghi;
 
+    private SuaTu $sua;
+
     /** @var array<string, array{level: string, title_de: string, title_en: string, bai: array<string, string>}> mã chương → thông tin */
     private array $chuong = [];
 
@@ -66,10 +68,11 @@ final class GoiTuVung
         }
 
         $this->napChuong();
+        $this->sua = SuaTu::doc(config('lernweb.sua_tu'));
         $v6 = NhapLernweb::thuMucWortschatz($this->raw);
         $this->bc->nguon[] = $v6 !== null ? 'Dữ liệu: wortschatz V6 '.NhapLernweb::phienBanWortschatz($v6) : 'Dữ liệu: vocabulary_forms.json';
         [$the, $chuDe] = $v6 !== null ? $this->docTheV6($v6) : $this->docThe();
-        $the = SuaTu::doc(config('lernweb.sua_tu'))->apDung($the, $this->bc);
+        $the = $this->sua->apDung($the, $this->bc);
 
         if ($this->bc->coLoi() || ! $ghi) {
             return $this->bc;
@@ -200,7 +203,7 @@ final class GoiTuVung
 
                 $so = sprintf('%02d', $thuTuThem[$capChu][$tenChuDe]);
                 $maChuDe = "lw-x-{$capChu}-{$so}";
-                $chuDe[$maChuDe] ??= ['ten' => $tenChuDe, 'cha' => "lw-x-{$capChu}", 'cap' => (string) $r['level'], 'sort' => (int) $so,
+                $chuDe[$maChuDe] ??= ['ten' => $this->sua->tenBo($tenChuDe), 'cha' => "lw-x-{$capChu}", 'cap' => (string) $r['level'], 'sort' => (int) $so,
                     'slug' => "lw-x-{$capChu}-".(Str::slug($tenChuDe) ?: $so)];
                 $baiMa = null;
             } else {

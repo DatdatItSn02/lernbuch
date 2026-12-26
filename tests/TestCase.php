@@ -12,5 +12,8 @@ abstract class TestCase extends BaseTestCase
 
         // Test không cần file build của Vite.
         $this->withoutVite();
+
+        // Bản dịch thật của khoá học không lẫn vào mẫu thử; test nào cần thì tự đặt thư mục
+        config(['lernweb.ban_dich' => null]);
     }
 }

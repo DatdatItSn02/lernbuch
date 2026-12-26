@@ -12,7 +12,7 @@ use RuntimeException;
 class NhapLernweb extends Command
 {
     protected $signature = 'app:nhap-lernweb
-        {goi : gói dữ liệu: tu-vung, tu-chu-de (từ theo chủ đề, cần raw_v7/wortschatz/), cum-tu (câu giao tiếp, động từ, mẫu giới từ: raw_v7/phrase/), tu-vi (nghĩa Việt, câu ví dụ, mẹo giống từ: file trong mã nguồn, thư mục không dùng), khoa-hoc, doc, viet, noi, nghe (nghe đọc khối khoá học trong database, thư mục không dùng)}
+        {goi : gói dữ liệu: tu-vung, tu-chu-de (từ theo chủ đề, cần raw_v7/wortschatz/), cum-tu (câu giao tiếp, động từ, mẫu giới từ: raw_v7/phrase/), tu-vi (nghĩa Việt, câu ví dụ, mẹo giống từ: file trong mã nguồn, thư mục không dùng), khoa-hoc, doc, viet, noi, nghe (nghe đọc khối khoá học trong database, thư mục không dùng), ban-dich (bản dịch của nội dung tiếng Anh: file trong mã nguồn, thư mục không dùng)}
         {nguon : thư mục gói Lộ trình (có raw_v7/) hoặc chính raw_v7/}
         {--ghi : ghi vào database (không có thì chỉ chạy thử, in báo cáo)}
         {--ban-nhap : ghi nháp thay vì xuất bản}
@@ -41,7 +41,9 @@ class NhapLernweb extends Command
         'the_mau' => 'Thẻ mẫu giới từ', 'chu_de_tang_1_mau' => 'Chủ đề mẫu: nhóm', 'chu_de_tang_2_mau' => 'Chủ đề mẫu: loại từ', 'chu_de_tang_3_mau' => 'Chủ đề mẫu: cấp',
         'dong_tu' => 'Động từ', 'the_co_mau' => 'Thẻ từ nhận mẫu giới từ',
         // Gói tu-vi (hoàn thiện A1, A2 chặng 3)
-        'nghia_vi' => 'Nghĩa tiếng Việt', 'vi_du_vi' => 'Câu ví dụ có bản dịch tiếng Việt', 'meo_giong' => 'Mẹo giống từ',
+        'nghia_vi' => 'Nghĩa tiếng Việt', 'vi_du_vi' => 'Câu ví dụ có bản dịch tiếng Việt', 'vi_du_co_san' => 'Câu đang có nhận bản tiếng Việt', 'meo_giong' => 'Mẹo giống từ',
+        // Gói ban-dich (docs/viec-moi-tieng.md)
+        'ban_dich_vi' => 'Bản dịch tiếng Việt của nội dung tiếng Anh',
         'bo_de_noi' => 'Bộ đề nói', 'phan_noi' => 'Phần của bộ đề nói', 'de_noi_dai' => 'Đề nói dài', 'cau_doc_theo' => 'Câu đọc theo',
     ];
 

@@ -11,6 +11,7 @@ import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { useAnDieuHuong } from '../../lib/banPhim';
 import { useDoc, useMocVaoMay } from '../../lib/docDong';
 import { cauDangPhat, type BaiNgheChiTiet } from '../../lib/nghe';
+import { tiengDich } from '../../lib/soanMd';
 import { tenBaiNghe } from '../../lib/theoChuong';
 import { useTocDo, type TocDo } from '../../lib/tocDo';
 import { useApi } from '../../lib/useApi';
@@ -203,7 +204,7 @@ function Xem({ bai }: { bai: BaiNgheChiTiet }) {
                                     {c.speaker && <strong className="text-label text-on-box-2">{c.speaker}: </strong>}
                                     {c.text}
                                     {c.translation && (
-                                        <span lang="en" className="block font-sans text-body font-normal text-on-box-2 italic">
+                                        <span lang={tiengDich(c.translation)} className="block font-sans text-body font-normal text-on-box-2 italic">
                                             {c.translation}
                                         </span>
                                     )}

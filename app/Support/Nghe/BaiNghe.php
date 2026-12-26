@@ -5,6 +5,7 @@ namespace App\Support\Nghe;
 use App\Http\Middleware\KhachXemThu;
 use App\Models\User;
 use App\Support\Ai\TuChoiAi;
+use App\Support\BanDichAnh;
 use App\Support\De\DeThi;
 use App\Support\Doc\BaiDoc;
 use App\Support\NoiDung;
@@ -163,11 +164,15 @@ final class BaiNghe
      */
     public static function cacCau(int $clipId): array
     {
-        return DB::table('listening_segments')->where('clip_id', $clipId)->orderBy('sort')->get(['id', 'start_ms', 'end_ms', 'text', 'speaker', 'translation'])
-            ->map(fn ($c) => ['id' => (int) $c->id, 'start_ms' => $c->start_ms !== null ? (int) $c->start_ms : null,
+        $cau = DB::table('listening_segments')->where('clip_id', $clipId)->orderBy('sort')->get(['id', 'start_ms', 'end_ms', 'text', 'speaker', 'translation']);
+        // Bản dịch trong database là tiếng Anh; giao diện tiếng khác thì hiện bản dịch của câu đó nếu có (docs/viec-moi-tieng.md bước 5)
+        $dich = BanDichAnh::nap($cau->filter(fn ($c) => $c->translation !== null)
+            ->flatMap(fn ($c) => [BanDichAnh::khoaCap((string) $c->text, (string) $c->translation), (string) $c->translation]));
+
+        return $cau->map(fn ($c) => ['id' => (int) $c->id, 'start_ms' => $c->start_ms !== null ? (int) $c->start_ms : null,
                 'end_ms' => $c->end_ms !== null ? (int) $c->end_ms : null, 'text' => (string) $c->text,
                 ...($c->speaker !== null ? ['speaker' => (string) $c->speaker] : []),
-                ...($c->translation !== null ? ['translation' => (string) $c->translation] : [])])->values()->all();
+                ...($c->translation !== null ? ['translation' => (string) $dich->cap((string) $c->text, (string) $c->translation)] : [])])->values()->all();
     }
 
     /** Xoá mềm bài, xoá câu, tiến độ và file audio. */

@@ -6,6 +6,7 @@ import { ChuMd, VanBanMd } from '../../../components/VanBanMd';
 import { kemVe } from '../../../lib/duongVe';
 import { chuDoc, maoTu, type TuCuaBai } from '../../../lib/hocBai';
 import type { TheCuaBai } from '../../../lib/khoaHoc';
+import { tiengDich } from '../../../lib/soanMd';
 import { useApi } from '../../../lib/useApi';
 import { so, t } from '../../../i18n';
 import { LOP_NUT_PHU } from '../../luyenTap/chung';
@@ -68,7 +69,7 @@ function TheTuBang({ tu, body, topic, ve }: Chung & { tu: TuCuaBai[] }) {
             matTruoc={(x) => <TuBang de={x.de} />}
             matSau={(x) => (
                 <>
-                    <span lang="en" className="block text-title font-bold">
+                    <span lang={tiengDich(x.nghia)} className="block text-title font-bold">
                         <ChuMd chu={x.nghia} />
                     </span>
                     {x.ghiChu && (

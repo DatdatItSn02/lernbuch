@@ -181,6 +181,17 @@ describe('xếp lại bảng', () => {
     });
 });
 
+describe('bản dịch tiếng Việt của bài (docs/viec-moi-tieng.md)', () => {
+    it('tiêu đề cột tiếng Việt giữ màu như bản tiếng Anh', () => {
+        const en = chuanBang({ dau: ['Position 1', 'Position 2 (verb)', 'End'], hang: [['Ich', '**kann**', 'schwimmen'], ['Heute', '**muss** ich', 'arbeiten']] });
+        const vi = chuanBang({ dau: ['Vị trí 1', 'Vị trí 2 (động từ)', 'Cuối câu'], hang: [['Ich', '**kann**', 'schwimmen'], ['Heute', '**muss** ich', 'arbeiten']] });
+        expect(vi.cot).toEqual(en.cot);
+        expect(vi.damLaVerb).toBe(en.damLaVerb);
+        const giong = (dau: string[]) => chuanBang({ dau, hang: [['Nominativ', 'der', 'die', 'das', 'die'], ['Akkusativ', 'den', 'die', 'das', 'die']] }).cot;
+        expect(giong(['', 'giống đực', 'giống cái', 'giống trung', 'số nhiều'])).toEqual(giong(['', 'masculine', 'feminine', 'neuter', 'plural']));
+    });
+});
+
 describe('khối ghi chú', () => {
     it('nhãn ở nhiều dạng: bỏ nhãn, viết hoa lại đầu câu, giữ chữ nghiêng tiếng Đức', () => {
         expect(tachNhanGhiChu('**Tipp:** When you are not sure')).toEqual({ loai: 'meo', con: 'When you are not sure' });
@@ -195,6 +206,8 @@ describe('khối ghi chú', () => {
     it('nhãn còn mang nội dung thì đổi loại nhưng giữ chữ; không có nhãn thì để nguyên', () => {
         expect(tachNhanGhiChu('**Do not confuse:** *der* ≠ *dass*')).toEqual({ loai: 'chu-y', con: '**Do not confuse:** *der* ≠ *dass*' });
         expect(tachNhanGhiChu('**Learn two rules:** x')).toEqual({ loai: 'nho', con: '**Learn two rules:** x' });
+        expect(tachNhanGhiChu('**Đừng nhầm:** *der* ≠ *dass*')).toEqual({ loai: 'chu-y', con: '**Đừng nhầm:** *der* ≠ *dass*' });
+        expect(tachNhanGhiChu('**Quy tắc dễ nhớ:** x')).toEqual({ loai: 'nho', con: '**Quy tắc dễ nhớ:** x' });
         for (const d of ['Contractions: **vom** (von dem).', '*seit* + dative', '**Betreff:** Bewerbung', 'Tippfehler sind normal.', 'Noted that.', '']) {
             expect(tachNhanGhiChu(d)).toEqual({ loai: null, con: d });
         }

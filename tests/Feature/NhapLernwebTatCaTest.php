@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 
 beforeEach(function () {
     $this->seed();
-    config(['lernweb.vi' => base_path('tests/fixtures/lernweb-vi')]);
+    config(['lernweb.vi' => base_path('tests/fixtures/lernweb-vi'), 'lernweb.ban_dich' => base_path('tests/fixtures/ban-dich')]);
 });
 
 /** Gốc mẫu: raw_v7 bản V6 (có wortschatz/, Đức–Anh đợt 10) và ba thư mục lesen, schreiben, sprechen của mẫu cũ. */

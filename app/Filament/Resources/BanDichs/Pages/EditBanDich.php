@@ -17,7 +17,7 @@ class EditBanDich extends EditRecord
         return [
             DeleteAction::make()
                 ->modalHeading('Xoá bản dịch này?')
-                ->modalDescription('Chuỗi này sẽ hiện lại tiếng Việt cho tới lần dịch sau.'),
+                ->modalDescription('Chuỗi này sẽ hiện lại chữ gốc cho tới lần dịch sau.'),
         ];
     }
 

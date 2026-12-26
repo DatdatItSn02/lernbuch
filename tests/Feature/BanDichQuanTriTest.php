@@ -53,6 +53,18 @@ it('lọc theo trạng thái, theo loại; tìm theo chuỗi gốc và bản d�
     Livewire::test(ListBanDichs::class)->searchTable('mạo từ')->assertCanSeeTableRecords([$this->a])->assertCountTableRecords(1);
 });
 
+it('chiều dịch: mặc định chỉ hiện Việt sang Anh; lọc Anh sang Việt thì thấy bản dịch của khoá học', function () {
+    $this->actingAs($this->bienTap);
+    $id = DB::table('content_translations')->insertGetId(['lang' => 'vi', 'src_hash' => KhoBanDich::khoa('Hello!'), 'src_text' => 'Hello!', 'text' => 'Xin chào!',
+        'kind' => 'lernweb', 'ref' => 'khoa-k01', 'origin' => 'machine', 'created_at' => time(), 'updated_at' => time()]);
+    $vi = BanDich::query()->findOrFail($id);
+
+    Livewire::test(ListBanDichs::class)->assertCanSeeTableRecords([$this->a, $this->b, $this->c])->assertCanNotSeeTableRecords([$vi]);
+    Livewire::test(ListBanDichs::class)->filterTable('lang', 'vi')->assertCanSeeTableRecords([$vi])->assertCountTableRecords(1)
+        ->assertSee('Anh sang Việt')->assertSee('Khoá học Đức–Anh, ghi chú thẻ từ');
+    Livewire::test(EditBanDich::class, ['record' => $id])->assertSee('Chuỗi gốc (tiếng Anh)')->assertSee('Bản dịch (tiếng Việt)');
+});
+
 it('sửa: đổi chữ thì thành người sửa và đã duyệt, ghi nhật ký; không đổi chữ thì giữ nguyên; chuỗi gốc không sửa được', function () {
     $this->actingAs($this->bienTap);
 

@@ -6,8 +6,9 @@ use App\Support\GhiNhatKy;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Bản dịch của một chuỗi nội dung chỉ có tiếng Việt (content_translations). Khoá là (lang, src_hash): xem
- * App\Support\DichMay\KhoBanDich. reviewed_at NULL là chưa duyệt (app hiện nhãn "bản dịch máy, chưa duyệt").
+ * Bản dịch của một chuỗi nội dung (content_translations). Khoá là (lang, src_hash): xem App\Support\DichMay\KhoBanDich. lang = en: nội dung
+ * Lernbuch cũ viết tiếng Việt, reviewed_at NULL là chưa duyệt (app hiện nhãn "bản dịch máy, chưa duyệt"). lang = vi: nội dung khoá học
+ * Đức–Anh viết tiếng Anh (App\Support\BanDichAnh), không gắn nhãn.
  *
  * @property int $id
  * @property string $lang

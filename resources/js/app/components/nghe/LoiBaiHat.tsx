@@ -2,6 +2,7 @@
 // chữ đang đọc có nền mơ; bản dịch mở ngay dưới câu đó. Bấm một câu là nghe từ câu đó.
 import { useEffect, useRef, type ReactNode } from 'react';
 import { chuTheoViTri } from '../../lib/docDong';
+import { tiengDich } from '../../lib/soanMd';
 import { so, t } from '../../i18n';
 import { giamChuyenDong } from '../../state/store';
 
@@ -99,7 +100,7 @@ export function LoiBaiHat({
                             {la && dang ? <ChuDangDoc chu={d.chu} kyTu={kyTu} /> : la && cauNay ? <div className="pointer-events-none relative [&_[data-o]]:pointer-events-auto [&_[data-o][aria-expanded=false]:hover]:bg-on-box/15! [&_[role=region]]:pointer-events-auto">{cauNay(d, i)}</div> : (d.hien ?? d.chu)}
                         </div>
                         {la && d.dich && (
-                            <p lang="en" className="pointer-events-none mt-1 text-on-box-2 italic">
+                            <p lang={tiengDich(d.dich)} className="pointer-events-none mt-1 text-on-box-2 italic">
                                 {d.dich}
                             </p>
                         )}

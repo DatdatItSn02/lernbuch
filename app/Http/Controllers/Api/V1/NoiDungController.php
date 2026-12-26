@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Support\Ai\GiaiThichTu;
+use App\Support\BanDichAnh;
 use App\Support\DichMay\KhoBanDich;
 use App\Support\Goi\Goi;
 use App\Support\Goi\KhoaNoiDung;
@@ -200,6 +201,19 @@ class NoiDungController extends Controller
                     if ($loai === 'vi') {
                         $co['vi'][] = $truong;
                     }
+                }
+            }
+        }
+
+        // Ghi chú dùng từ, nghĩa của mẫu giới từ viết bằng tiếng Anh: giao diện tiếng khác hiện bản dịch nếu có (docs/viec-moi-tieng.md bước 5)
+        if (BanDichAnh::bat()) {
+            $mau = is_array($extra) && is_array($extra['patterns'] ?? null) ? $extra['patterns'] : [];
+            $anh = BanDichAnh::nap([...BanDichAnh::phan($chu['note']), ...array_column($mau, 'meaning')]);
+            $chu['note'] = $anh->cum($chu['note']);
+
+            foreach ($mau as $i => $m) {
+                if (is_array($m) && is_string($m['meaning'] ?? null)) {
+                    $extra['patterns'][$i]['meaning'] = $anh->chu($m['meaning']);
                 }
             }
         }

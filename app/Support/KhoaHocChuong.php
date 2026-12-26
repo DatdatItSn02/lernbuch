@@ -258,12 +258,14 @@ final class KhoaHocChuong
         $cacPhan = self::cacPhan((int) $c->id)->get(['id', 'code', 'title_de'])->values();
         $i = $cacPhan->search(fn ($x) => (int) $x->id === (int) $p->id);
         $ganPhan = fn ($x) => $x === null ? null : ['section' => self::maCuoi((string) $x->code), 'title_de' => (string) $x->title_de];
+        // Giao diện không phải tiếng Anh: phần tiếng Anh của bài hiện bản dịch (docs/viec-moi-tieng.md bước 5)
+        $dich = BanDichAnh::nap([$p->intro, ...$khoi->pluck('body')->all()]);
 
         return [
             'chapter' => ['code' => (string) $c->code, 'level' => (int) $c->level, 'title_de' => (string) $c->title_de, 'title_en' => $c->title_en],
             ...self::dauPhan($p),
-            'intro' => $p->intro,
-            'blocks' => $khoi->map(function ($k) use ($bai, $bo, $chuDe, $nghe) {
+            'intro' => $dich->md($p->intro),
+            'blocks' => $khoi->map(function ($k) use ($bai, $bo, $chuDe, $nghe, $dich) {
                 $b = $k->grammar_lesson_id !== null ? $bai->get($k->grammar_lesson_id) : null;
                 $s = $k->exercise_set_id !== null ? $bo->get($k->exercise_set_id) : null;
                 $t = $k->topic_id !== null ? $chuDe->get($k->topic_id) : null;
@@ -271,7 +273,7 @@ final class KhoaHocChuong
 
                 return [
                     'code' => (string) $k->code, 'kind' => (string) $k->kind, 'title_de' => (string) $k->title_de, 'title_en' => $k->title_en,
-                    'body' => $k->body,
+                    'body' => $dich->md($k->body),
                     ...($k->visibility === 'after_submit' ? ['hidden' => true] : []),
                     ...($b !== null ? ['lesson' => ['slug' => (string) $b->slug, 'title' => (string) $b->title]] : []),
                     ...($s !== null ? ['set' => ['slug' => (string) $s->slug, 'items' => (int) $s->item_count]] : []),

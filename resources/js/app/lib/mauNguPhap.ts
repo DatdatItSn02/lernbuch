@@ -55,7 +55,7 @@ const COT_CUOI_CAU = /^(?:end|ende|cuối câu|infinitiv\p{L}*)(?!\p{L})/iu;
 const KHONG_CHIA =
     /beispiel|example|ví dụ|bedeutung|meaning|nghĩa|satz|sentence|ending|endung|đuôi|pronom|pronoun|possess|reflexiv|akkusativ|accusative|dativ|genitiv|^\+/i;
 const BANG_DAI_TU = /nominativ|akkusativ|accusative|dativ|genitiv|kasus|(?:^| )case(?: |$)|pronom|pronoun/i;
-const BANG_VI_TRI = /^(?:(?:position|pos\.|vị trí) ?[12]|vorfeld|main clause|hauptsatz)(?!\p{L})/iu;
+const BANG_VI_TRI = /^(?:(?:position|pos\.|vị trí) ?[12]|vorfeld|main clause|hauptsatz|mệnh đề chính)(?!\p{L})/iu;
 
 const dai = (hang: string[][], j: number) => Math.max(0, ...hang.map((h) => chuTron(h[j] ?? '').length));
 
@@ -242,9 +242,9 @@ const NHAN_BO: [LoaiGhiChu, RegExp][] = [
 ];
 /** Nhãn còn mang nội dung: đổi màu khối nhưng giữ chữ. */
 const NHAN_GIU: [LoaiGhiChu, RegExp][] = [
-    ['meo', /^(?:a simple test|test|reading tip)$/i],
-    ['chu-y', /^(?:do not |nicht verwechseln|not the same)/i],
-    ['nho', /^(?:simple rule|memory rule|rule of |learn |learn$|pattern)/i],
+    ['meo', /^(?:a simple test|test|reading tip|cách thử.*|mẹo đọc)$/i],
+    ['chu-y', /^(?:do not |nicht verwechseln|not the same|đừng |không giống nhau)/i],
+    ['nho', /^(?:simple rule|memory rule|rule of |learn |learn$|pattern|quy tắc|học thuộc)/i],
 ];
 
 /** Viết hoa chữ cái đầu khi câu mất nhãn ở trước ("the scale differs"); chữ nghiêng (thường là tiếng Đức) để nguyên. */

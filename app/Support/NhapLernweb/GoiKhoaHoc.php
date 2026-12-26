@@ -40,6 +40,8 @@ final class GoiKhoaHoc
 
     private SuaKhoaHoc $sua;
 
+    private ?TenTiengViet $tenViet = null;
+
     /** @var list<string> sig các câu ẩn theo file sửa */
     private array $cauAn = [];
 
@@ -462,16 +464,20 @@ final class GoiKhoaHoc
         $chuDe = fn (?string $ma) => $ma !== null ? ($this->chuDe[$ma] ?? null) : null;
         $json = fn (mixed $v) => $v !== null ? json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : null;
         $tenChuong = "{$ch['code']} · {$ch['title_de']}".($ch['title_en'] !== null ? " · {$ch['title_en']}" : '');
+        $viet = $this->tenViet ??= TenTiengViet::doc();
+        // Tên tiếng Việt chỉ ghi khi có bản dịch: không có thì app hiện tên tiếng Anh
+        $tenVi = fn (string $goc, string $moi, int $dai) => $moi === $goc ? null : mb_substr($moi, 0, $dai);
 
         $gc = $this->ghiBang('grammar_chapters', ['lang', 'code'], [[
             'lang' => NoiDung::LANG, 'code' => array_search($ch['level'], self::CAP, true).'-'.$ch['code'],
-            'name_vi' => mb_substr($tenChuong, 0, 120), 'name_en' => mb_substr($tenChuong, 0, 120), 'sort' => 1000 + $ch['so'],
+            'name_vi' => mb_substr($viet->ten($tenChuong), 0, 120), 'name_en' => mb_substr($tenChuong, 0, 120), 'sort' => 1000 + $ch['so'],
         ]], [], 'chuong_ngu_phap', $xuatBan);
         $gcId = (int) reset($gc);
 
         $cc = $this->ghiBang('course_chapters', ['course_id', 'code'], [[
             'course_id' => $khoaId, 'code' => $ch['code'], 'level' => $ch['level'], 'sublevel' => $ch['sublevel'],
-            'title_de' => $ch['title_de'], 'title_en' => $ch['title_en'], 'title_vi' => null, 'hours' => $ch['hours'],
+            'title_de' => $ch['title_de'], 'title_en' => $ch['title_en'],
+            'title_vi' => $ch['title_en'] !== null ? $tenVi($ch['title_en'], $viet->ten($ch['title_en']), 200) : null, 'hours' => $ch['hours'],
             'topic_id' => $chuDe('lw-'.strtolower($ch['code'])), 'grammar_chapter_id' => $gcId, 'meta' => $json($ch['meta']),
             'access_tier' => 2, 'status' => 'draft', 'source_id' => $nguonId, 'sort' => $ch['so'],
         ]], ['meta'], 'chuong', $xuatBan, trangThai: true);
@@ -484,7 +490,7 @@ final class GoiKhoaHoc
                 'lang' => NoiDung::LANG, 'base_lang' => 'en', 'slug' => $b['slug'], 'chapter_id' => $gcId, 'level' => $ch['level'],
                 'title' => $b['title'], 'summary' => $b['summary'], 'blocks' => $json($b['blocks']), 'access_tier' => 2, 'is_public' => 0,
                 'status' => 'draft', 'source_id' => $nguonId, 'sort' => $b['sort'], 'role' => 'core', 'subgroup' => null,
-                'title_de' => null, 'title_vi' => null, 'title_en' => $b['title'],
+                'title_de' => null, 'title_vi' => $tenVi($b['title'], $viet->cum($b['title']), 200), 'title_en' => $b['title'],
             ];
         }
 

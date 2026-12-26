@@ -121,6 +121,8 @@ final class GoiTuChuDe
             $daCo[self::khoaTrung($r['display_de'] ?? null, $r['english'] ?? null)] = true;
         }
 
+        // Bộ mà dữ liệu gốc chỉ đặt tên tiếng Đức thì hiện thêm tên tiếng Anh
+        $sua = SuaTu::doc(config('lernweb.sua_tu'));
         $the = [];
         $vua = [];
         $nho = [];
@@ -212,7 +214,7 @@ final class GoiTuChuDe
                 }
 
                 $slug[$sl] = true;
-                $nho[$maNho] = ['ten' => $bst, 'cha' => $maVua, 'sort' => $thuTu[$chuDe], 'slug' => $sl, 'khoa' => "{$chuDe}|{$bst}"];
+                $nho[$maNho] = ['ten' => $sua->tenBo($bst), 'cha' => $maVua, 'sort' => $thuTu[$chuDe], 'slug' => $sl, 'khoa' => "{$chuDe}|{$bst}"];
             } elseif ($nho[$maNho]['khoa'] !== "{$chuDe}|{$bst}") {
                 $loi("bộ \"{$bst}\" ra mã trùng với bộ khác ({$maNho}).");
 

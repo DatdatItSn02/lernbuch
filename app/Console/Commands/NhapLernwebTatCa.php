@@ -24,8 +24,8 @@ class NhapLernwebTatCa extends Command
 
     protected $description = 'Nhập đủ các gói Lernweb Đức–Anh theo thứ tự, tự kiểm số lượng';
 
-    /** Thứ tự cố định và thư mục con của từng gói (gói tu-vi đọc file trong mã nguồn, gói nghe đọc database: nhận thư mục gốc). */
-    public const GOI = ['tu-vung' => 'lo-trinh', 'tu-chu-de' => 'lo-trinh', 'cum-tu' => 'lo-trinh', 'tu-vi' => null, 'khoa-hoc' => 'lo-trinh', 'doc' => 'lesen', 'viet' => 'schreiben', 'noi' => 'sprechen', 'nghe' => null];
+    /** Thứ tự cố định và thư mục con của từng gói (gói tu-vi, ban-dich đọc file trong mã nguồn, gói nghe đọc database: nhận thư mục gốc). */
+    public const GOI = ['tu-vung' => 'lo-trinh', 'tu-chu-de' => 'lo-trinh', 'cum-tu' => 'lo-trinh', 'tu-vi' => null, 'khoa-hoc' => 'lo-trinh', 'doc' => 'lesen', 'viet' => 'schreiben', 'noi' => 'sprechen', 'nghe' => null, 'ban-dich' => null];
 
     public function handle(): int
     {

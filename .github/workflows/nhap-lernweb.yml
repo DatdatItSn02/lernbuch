@@ -5,7 +5,8 @@ name: nhap-lernweb
 # chay-thu (mặc định): đọc, kiểm, in báo cáo, không ghi gì. ghi: ghi và xuất bản (ban_nhap = co thì ghi nháp).
 # Gói doc: ~/lernbuch/shared/lernweb/lesen/lesen.json; gói viet: ~/lernbuch/shared/lernweb/schreiben/Lernweb_Schreiben*.json;
 # gói noi: bảy file speaking_*.json ở ~/lernbuch/shared/lernweb/sprechen/. Ba gói này người dùng tải lên bằng scp (không qua nhánh công khai).
-# Gói tu-vi (nghĩa Việt, câu ví dụ, mẹo giống từ của thẻ từ) đọc file trong mã nguồn đã deploy: database/data/lernweb-vi/.
+# Gói tu-vi (nghĩa Việt, câu ví dụ, mẹo giống từ của thẻ từ) đọc file trong mã nguồn đã deploy: database/data/lernweb-vi/; gói ban-dich
+# (bản dịch của nội dung soạn bằng tiếng Anh) cũng vậy: database/data/ban-dich/.
 # tat-ca: các gói theo thứ tự bằng app:nhap-lernweb-tat-ca --kiem (docs/viec-de-en-dot-9.md); kiem-lai (chỉ với tat-ca): ghi lại,
 # mọi mục phải 0 tạo, 0 sửa (--ghi --khong-doi). Cuối cùng in số đếm A1, A2 (app:soat-cap, chỉ đọc).
 # Báo cáo ghi vào nhánh ci-results (latest-nhap-lernweb-nhap-lernweb.txt).
@@ -15,7 +16,7 @@ on:
       goi:
         description: 'Gói dữ liệu'
         type: choice
-        options: [tu-vung, tu-chu-de, cum-tu, tu-vi, khoa-hoc, doc, viet, noi, nghe, tat-ca]
+        options: [tu-vung, tu-chu-de, cum-tu, tu-vi, khoa-hoc, doc, viet, noi, nghe, ban-dich, tat-ca]
         default: tu-vung
       che_do:
         description: 'chay-thu: chỉ kiểm; ghi: ghi vào database của web thật; kiem-lai (chỉ tat-ca): ghi lại, phải 0 tạo 0 sửa'
@@ -54,7 +55,7 @@ jobs:
           ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
           printf 'Host %s\n  ConnectTimeout 20\n  ServerAliveInterval 15\n  ServerAliveCountMax 8\n' "$SSH_HOST" >> ~/.ssh/config && chmod 600 ~/.ssh/config
       - name: Chép dữ liệu từ nhánh work/raw-lernweb (nếu có)
-        if: inputs.goi != 'tu-vi' && inputs.goi != 'doc' && inputs.goi != 'viet' && inputs.goi != 'noi' && inputs.goi != 'nghe'
+        if: inputs.goi != 'tu-vi' && inputs.goi != 'ban-dich' && inputs.goi != 'doc' && inputs.goi != 'viet' && inputs.goi != 'noi' && inputs.goi != 'nghe'
         run: |
           # Nhánh chỉ chứa raw_v7.tar.gz; chép lên và giải nén đè, giữ bản cũ ở raw_v7.cu
           if git fetch -q --depth 1 origin work/raw-lernweb 2>/dev/null; then
@@ -67,7 +68,7 @@ jobs:
             echo "Không có nhánh work/raw-lernweb: dùng raw_v7 đã có trên máy chủ" | tee -a /tmp/nhap-lernweb.log
           fi
       - name: Kiểm dữ liệu đã tải lên
-        if: inputs.goi != 'tu-vi' && inputs.goi != 'doc' && inputs.goi != 'viet' && inputs.goi != 'noi' && inputs.goi != 'nghe'
+        if: inputs.goi != 'tu-vi' && inputs.goi != 'ban-dich' && inputs.goi != 'doc' && inputs.goi != 'viet' && inputs.goi != 'noi' && inputs.goi != 'nghe'
         run: |
           if ! ssh "$SSH_USER@$SSH_HOST" 'test -f ~/lernbuch/shared/lernweb/lo-trinh/raw_v7/vocabulary_forms.json'; then
             { echo "✘ Chưa có ~/lernbuch/shared/lernweb/lo-trinh/raw_v7 trên máy chủ."

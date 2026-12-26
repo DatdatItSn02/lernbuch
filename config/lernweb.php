@@ -16,6 +16,10 @@ return [
     // Nghĩa tiếng Việt, câu ví dụ, mẹo giống từ của thẻ từ khoá học (cùng file việc, chặng 3): thư mục các file tu-*.jsonl của gói tu-vi
     'vi' => dirname(__DIR__).'/database/data/lernweb-vi',
 
+    // Bản dịch của nội dung soạn bằng tiếng Anh (docs/viec-moi-tieng.md bước 4 và 5): thư mục có một thư mục con cho mỗi tiếng (vi). Gói ban-dich
+    // ghi vào database; tên chủ đề, chương, bài ngữ pháp bằng tiếng Việt lấy từ đây lúc nhập
+    'ban_dich' => dirname(__DIR__).'/database/data/ban-dich',
+
     // Lộ trình học đợt 3: phần trăm câu đúng (lần trả lời gần nhất của từng câu) để bài tự kiểm cuối chương đạt
     'diem_dat' => 70,
 
@@ -49,5 +53,7 @@ return [
             'bai_nghe' => 288, 'luot_loi' => 3317, 'luot_tach' => 12, 'cau_nghe' => 3329, 'nguoi_noi' => 161, 'bo_noi_bai_nghe' => 72,
             'khoi_noi_bai_nghe' => 288,
         ],
+        // docs/viec-moi-tieng.md bước 4, 5: số mảnh có bản dịch
+        'ban-dich' => ['manh_vi' => 2181],
     ],
 ];

@@ -38,19 +38,34 @@ export function tachDiem(dong: string): { so: number; ten: string; con: string }
 // ---------------------------------------------------------------- câu ví dụ
 
 const chuCua = (m: ManhMd[]) => m.map((x) => x.chu).join('');
+/**
+ * Chữ riêng của tiếng Việt. Không kể à á è é ì í ò ó ù ú ý: tiếng Đức cũng dùng ở từ mượn (Café, à la carte). Có chữ này là bản dịch của lời
+ * giảng viết bằng tiếng Anh (docs/viec-moi-tieng.md), không phải câu tiếng Đức.
+ */
+const CHU_VIET = /[ăâđêôơưạảãấầẩẫậắằẳẵặẹẻẽếềểễệỉĩịọỏõốồổỗộớờởỡợụủũứừửữựỳỵỷỹ]/i;
 const TIENG_ANH =
     /\b(?:I|the|is|are|of|you|your|my|this|that|and|with|not|it|they|we|he|she|learn|only|see|same|than|has|have|does|goes|didn't|don't|like|would|could|should|for|there|here|what|when|where|how|why|who|which|please|yes)\b/;
 const TIENG_DUC =
     /[äöüß„]|\b(?:ich|du|er|sie|es|wir|ihr|mein\w*|dein\w*|sein\w*|der|die|das|den|dem|des|ein|eine[mnrs]?|kein\w*|und|oder|ist|sind|hat|haben|habe|wird|werden|wurde|nicht|mit|auf|zu|zum|zur|im|ins|am|an|von|vom|bei|beim|wie|was|wo|wer|wann|wem|wen|bitte|guten|gute|kann|muss|soll|darf|will)\b/i;
-/** Tiếng chính của một đoạn chữ của bài (lời giảng tiếng Anh ở A1 đến B1, tiếng Đức từ B2; câu ví dụ tiếng Đức), để gắn lang. */
-export function tiengCua(chu: string): 'de' | 'en' {
+/** Tiếng của bản dịch đi kèm câu tiếng Đức: tiếng Việt khi giao diện tiếng Việt có bản dịch, còn lại là tiếng Anh của dữ liệu gốc. */
+export const tiengDich = (chu: string): 'en' | 'vi' => (CHU_VIET.test(chu) ? 'vi' : 'en');
+/**
+ * Tiếng chính của một đoạn chữ của bài (lời giảng tiếng Anh ở A1 đến B1, tiếng Đức từ B2, bản dịch tiếng Việt; câu ví dụ tiếng Đức), để gắn
+ * lang.
+ */
+export function tiengCua(chu: string): 'de' | 'en' | 'vi' {
+    if (CHU_VIET.test(chu)) return 'vi';
     const dem = (re: RegExp) => chu.match(new RegExp(re.source, `${re.flags.replace('g', '')}g`))?.length ?? 0;
     return dem(TIENG_ANH) > dem(TIENG_DUC) ? 'en' : 'de';
 }
 /** Chữ hoa đầu câu về chữ thường, để "The", "Is" đầu câu cũng khớp TIENG_ANH (chữ hoa giữa câu là danh từ tiếng Đức: "der See"). */
 const thuongDauCau = (s: string) => s.replace(/(^|[.!?:…]\s+|\()\p{Lu}(?=\p{Ll})/gu, (c) => c.toLowerCase());
-/** Cả câu là tiếng Anh, hay là lời giảng tiếng Anh có kèm vài từ tiếng Đức ("Only the masculine changes (den, einen)."): không có gì để nghe. */
-function laTiengAnh(chu: string): boolean {
+/**
+ * Cả câu là tiếng Anh hay tiếng Việt, hay là lời giảng có kèm vài từ tiếng Đức ("Only the masculine changes (den, einen)."): không có gì để
+ * nghe.
+ */
+function laLoiGiang(chu: string): boolean {
+    if (CHU_VIET.test(chu)) return true;
     const s = thuongDauCau(chu);
     if (TIENG_ANH.test(s) && !TIENG_DUC.test(s)) return true;
     const ngoai = s.replace(/\([^()]*\)/g, ' ');
@@ -62,7 +77,7 @@ function laTiengAnh(chu: string): boolean {
 /** Một câu tiếng Đức trọn vẹn: bắt đầu bằng chữ hoa (hay ngoặc kép, …), từ hai chữ, có dấu hết câu. */
 function laCau(manh: ManhMd[]): boolean {
     const s = chuCua(manh).trim();
-    return /^[„"“…(]*[\p{Lu}\d]|^…/u.test(s) && /[.!?…]["“”»)]*$/.test(s) && s.split(/\s+/).length >= 2 && !laTiengAnh(s);
+    return /^[„"“…(]*[\p{Lu}\d]|^…/u.test(s) && /[.!?…]["“”»)]*$/.test(s) && s.split(/\s+/).length >= 2 && !laLoiGiang(s);
 }
 
 /** Cắt các mảnh tại những khoảng [tu, den) của chuỗi ghép lại (bỏ phần trong khoảng). */
@@ -190,11 +205,11 @@ export function chiaDong(dong: string): Doan[] {
     for (const [a, b] of cacCumNghieng(dong)) {
         const manh = manhMd(dong.slice(a, b));
         if (!manh.every((m) => m.nghieng)) continue;
-        // "Câu tiếng Đức. — Câu tiếng Anh." trong cùng một cụm: câu tiếng Anh là nghĩa của câu trước nó
+        // "Câu tiếng Đức. — Câu tiếng Anh." trong cùng một cụm: câu tiếng Anh (hay bản dịch) là nghĩa của câu trước nó
         const cau: ViDu[] = [];
         for (const p of tachCau(manh)) {
             const cuoi = cau[cau.length - 1];
-            if (cuoi && cuoi.nghia === null && laTiengAnh(chuCua(p))) cuoi.nghia = chuCua(p).trim();
+            if (cuoi && cuoi.nghia === null && laLoiGiang(chuCua(p))) cuoi.nghia = chuCua(p).trim();
             else cau.push({ de: p, nghia: null });
         }
         if (!cau.every((c) => laCau(c.de))) continue;

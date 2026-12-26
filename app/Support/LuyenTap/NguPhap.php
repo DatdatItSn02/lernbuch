@@ -2,6 +2,7 @@
 
 namespace App\Support\LuyenTap;
 
+use App\Support\BanDichAnh;
 use App\Support\DichMay\KhoBanDich;
 use App\Support\DichMay\NguonDich;
 use App\Support\KhoaHocChuong;
@@ -164,6 +165,11 @@ final class NguPhap
             }
         }
 
+        // Bài viết bằng tiếng Anh, giao diện tiếng khác: lời giảng hiện bản dịch (docs/viec-moi-tieng.md bước 5)
+        if (! $banGoc && (string) $b->base_lang === BaiTap::TIENG_ANH && BanDichAnh::bat()) {
+            $khoi = self::dichKhoiAnh($khoi);
+        }
+
         $tenBo = fn ($s) => filled($s->title_en) && App::getLocale() === 'en' ? (string) $s->title_en
             : (KhoBanDich::bat() ? KhoBanDich::dich((string) $s->title, $banBo)[0] : (string) $s->title);
 
@@ -183,6 +189,19 @@ final class NguPhap
             'topics' => self::chuDeCuaBai((int) $b->id),
             'course' => KhoaHocChuong::cuaBaiNguPhap((int) $b->id),
         ];
+    }
+
+    /**
+     * Khối của bài viết bằng tiếng Anh theo bản dịch ở tiếng giao diện; chữ chưa có bản dịch giữ nguyên.
+     *
+     * @param  list<mixed>  $khoi
+     * @return list<mixed>
+     */
+    private static function dichKhoiAnh(array $khoi): array
+    {
+        $dich = BanDichAnh::nap(array_map(fn ($k) => is_array($k) ? ($k['x'] ?? null) : null, $khoi));
+
+        return array_map(fn ($k) => is_array($k) && is_string($k['x'] ?? null) ? [...$k, 'x' => $dich->md($k['x'])] : $k, $khoi);
     }
 
     /**

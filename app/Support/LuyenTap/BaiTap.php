@@ -5,6 +5,7 @@ namespace App\Support\LuyenTap;
 use App\Http\Middleware\KhachXemThu;
 use App\Models\User;
 use App\Support\Ai\TuChoiAi;
+use App\Support\BanDichAnh;
 use App\Support\DichMay\KhoBanDich;
 use App\Support\DichMay\NguonDich;
 use App\Support\Goi\KhoaNoiDung;
@@ -31,6 +32,9 @@ final class BaiTap
 
     /** Tiếng giải thích người học thấy được (Đức–Anh đợt 1): nội dung tiếng Việt cũ và nội dung Đức–Anh, hiện nguyên văn. */
     public const TIENG_GOC = ['vi', 'en'];
+
+    /** Tiếng gốc của nội dung khoá học Đức–Anh. */
+    public const TIENG_ANH = 'en';
 
     /** Xu cho mỗi câu đúng (Lernbuch EX_COINS): câu bài tập 5, câu chia động từ 10. */
     public const XU_CAU = 5;
@@ -335,6 +339,7 @@ final class BaiTap
         $ds = [];
         $dich = KhoBanDich::bat();
         $ban = $dich ? self::banDichPhien($dong) : [];
+        $anh = self::banDichAnh($dong);
         $amThanh = self::amThanhBo($dong);
 
         foreach ($dong as $e) {
@@ -373,7 +378,12 @@ final class BaiTap
                     ...(isset($amThanh[(int) ($e->set_clip_id ?? 0)]) ? ['audio' => $amThanh[(int) $e->set_clip_id]] : []),
                 ],
             ];
-            // Đức–Anh đợt 1: câu của bộ soạn bằng tiếng Anh giữ nguyên văn, không qua kho bản dịch
+
+            if (($e->set_base_lang ?? null) === self::TIENG_ANH) {
+                $motCau = self::dichCauAnh($motCau, $anh);
+            }
+
+            // Đức–Anh đợt 1: câu của bộ soạn bằng tiếng Anh giữ nguyên văn, không qua kho bản dịch của nội dung tiếng Việt
             $ds[] = $dich ? (($e->set_base_lang ?? self::BASE_LANG) === self::BASE_LANG ? self::dichCau($motCau, $ban) : $motCau + ['mt' => false, 'vi' => []]) : $motCau;
         }
 
@@ -479,6 +489,7 @@ final class BaiTap
             ->get(['id', 'slug', 'title', ...NguPhap::COT_TEN])->keyBy('id');
         $dich = KhoBanDich::bat();
         $ban = $dich ? self::banDichPhien($dong->all()) : [];
+        $anh = self::banDichAnh($dong->all());
         $ds = [];
 
         foreach ($dong as $e) {
@@ -498,7 +509,12 @@ final class BaiTap
                 'set' => ['slug' => (string) $e->set_slug, 'title' => $ten['title']],
                 'lesson' => $b !== null ? ['slug' => (string) $b->slug, 'title' => NguPhap::tenTheoTieng($b) ?? (string) $b->title] : null,
             ];
-            // Đức–Anh đợt 1: câu của bộ soạn bằng tiếng Anh giữ nguyên văn, không qua kho bản dịch
+
+            if (($e->set_base_lang ?? null) === self::TIENG_ANH) {
+                $motCau = self::dichCauAnh($motCau, $anh);
+            }
+
+            // Đức–Anh đợt 1: câu của bộ soạn bằng tiếng Anh giữ nguyên văn, không qua kho bản dịch của nội dung tiếng Việt
             $ds[] = $dich ? (($e->set_base_lang ?? self::BASE_LANG) === self::BASE_LANG ? self::dichCau($motCau, $ban) : $motCau + ['mt' => false, 'vi' => []]) : $motCau;
         }
 
@@ -584,6 +600,52 @@ final class BaiTap
         }
 
         return KhoBanDich::tra(self::chuoiViet($chuoi));
+    }
+
+    /**
+     * Bản dịch của các câu soạn bằng tiếng Anh (khoá học Đức–Anh) ở tiếng giao diện; giao diện tiếng Anh hay lô không có câu nào thì rỗng.
+     *
+     * @param  list<object>  $dong
+     */
+    private static function banDichAnh(array $dong): BanDichAnh
+    {
+        $chuoi = [];
+
+        foreach (BanDichAnh::bat() ? $dong : [] as $e) {
+            if (($e->set_base_lang ?? null) === self::TIENG_ANH) {
+                $x = self::extra($e);
+                array_push($chuoi, $e->prompt, $e->hint, $e->explanation, $x['label'] ?? null, $x['instr'] ?? null, $x['ctx'] ?? null, $e->set_context ?? null, $e->set_script ?? null);
+            }
+        }
+
+        return BanDichAnh::nap($chuoi);
+    }
+
+    /**
+     * Lời dặn, đề, gợi ý, ngữ cảnh của một câu theo tiếng giao diện. Đáp án, lựa chọn, mảnh câu không đổi: máy chủ chấm theo chữ gốc.
+     *
+     * @param  array<string, mixed>  $cau
+     * @return array<string, mixed>
+     */
+    private static function dichCauAnh(array $cau, BanDichAnh $dich): array
+    {
+        foreach (self::TRUONG_DICH as $truong) {
+            if (is_string($cau[$truong] ?? null)) {
+                $cau[$truong] = $dich->chu($cau[$truong]);
+            }
+        }
+
+        if (is_string($cau['ctx'] ?? null)) {
+            $cau['ctx'] = $dich->md($cau['ctx']);
+        }
+
+        foreach (['context', 'script'] as $truong) {
+            if (is_string($cau['set'][$truong] ?? null)) {
+                $cau['set'][$truong] = $dich->md($cau['set'][$truong]);
+            }
+        }
+
+        return $cau;
     }
 
     /**

@@ -11,14 +11,18 @@ use RuntimeException;
  *   en    nghĩa tiếng Anh mới (tuỳ chọn)
  *   note  ghi chú dùng từ mới (tuỳ chọn)
  *   vd    [{cu, de?, en}]: câu ví dụ cu (chữ Đức trong dữ liệu gốc) đổi thành de (bỏ trống: giữ câu Đức), bản tiếng Anh en
+ * Mục bo (tuỳ chọn): tên bộ từ trong dữ liệu gốc → tên hiện ("Die Familie" → "Die Familie · Family"), cho các bộ dữ liệu gốc chỉ đặt tên tiếng Đức.
  * Số dòng áp dụng được vào báo cáo (sua_tu); lệnh tat-ca so với config lernweb.mong_doi nên dữ liệu gốc đổi thì biết.
  *
  * @phpstan-type DongSua array{de: string, en?: string, note?: string, vd?: list<array{cu: string, de?: string, en: string}>}
  */
 final class SuaTu
 {
-    /** @param  array<string, DongSua>  $tu */
-    private function __construct(private readonly array $tu) {}
+    /**
+     * @param  array<string, DongSua>  $tu
+     * @param  array<string, string>  $bo
+     */
+    private function __construct(private readonly array $tu, private readonly array $bo = []) {}
 
     /** Không có đường dẫn thì không sửa gì; có mà file thiếu hay hỏng thì dừng. */
     public static function doc(?string $tep): self
@@ -39,7 +43,19 @@ final class SuaTu
             }
         }
 
-        return new self($d['tu']);
+        $bo = $d['bo'] ?? [];
+
+        if (! is_array($bo) || array_filter($bo, fn (mixed $v) => ! is_string($v) || trim($v) === '' || mb_strlen($v) > 160) !== []) {
+            throw new RuntimeException('File sửa thẻ từ '.basename($tep).', mục bo: phải là tên gốc → tên mới, tối đa 160 ký tự.');
+        }
+
+        return new self($d['tu'], $bo);
+    }
+
+    /** Tên hiện của một bộ từ; không có trong file thì giữ tên gốc. */
+    public function tenBo(string $ten): string
+    {
+        return $this->bo[$ten] ?? $ten;
     }
 
     /**

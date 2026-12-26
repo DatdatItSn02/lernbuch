@@ -41,6 +41,8 @@ final class GhiThe
     /** Số câu ví dụ tự nhập tối đa mỗi thẻ. */
     public const VI_DU = 5;
 
+    private ?TenTiengViet $tenViet = null;
+
     public function __construct(
         private readonly BaoCao $bc,
         private readonly int $bay,
@@ -64,16 +66,18 @@ final class GhiThe
             ->get(['code', 'parent_id', 'slug', 'name_vi', 'name_en', 'sort', 'status', 'deleted_at'])->keyBy('code');
         $hang = [];
         $tao = $sua = $giu = 0;
+        $viet = $this->tenViet ??= TenTiengViet::doc();
 
         foreach ($ds as $ma => $c) {
             $ten = Str::limit((string) $c['ten'], 160, '');
+            $tenVi = Str::limit($viet->ten((string) $c['ten']), 160, '');
             $d = $cu[$ma] ?? null;
             $trangThai = $xuatBan || ($d !== null && $d->status === 'published') ? 'published' : 'draft';
-            $moi = ['parent_id' => $cha($c), 'slug' => Str::limit((string) $c['slug'], 160, ''), 'name_vi' => $ten, 'name_en' => $ten,
+            $moi = ['parent_id' => $cha($c), 'slug' => Str::limit((string) $c['slug'], 160, ''), 'name_vi' => $tenVi, 'name_en' => $ten,
                 'sort' => (int) $c['sort'], 'status' => $trangThai];
 
             if ($d !== null && $d->deleted_at === null && (int) $d->parent_id === (int) $moi['parent_id'] && $d->slug === $moi['slug']
-                && $d->name_vi === $ten && $d->name_en === $ten && (int) $d->sort === $moi['sort'] && $d->status === $trangThai) {
+                && $d->name_vi === $tenVi && $d->name_en === $ten && (int) $d->sort === $moi['sort'] && $d->status === $trangThai) {
                 $giu++;
 
                 continue;

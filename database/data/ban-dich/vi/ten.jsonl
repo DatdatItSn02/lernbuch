@@ -1,0 +1,595 @@
+{"en": "Hello!", "vi": "Xin chào!"}
+{"en": "Me and my family", "vi": "Tôi và gia đình"}
+{"en": "Things around us", "vi": "Đồ vật quanh ta"}
+{"en": "Food and drink", "vi": "Đồ ăn thức uống"}
+{"en": "Time and daily routine", "vi": "Thời gian và sinh hoạt hằng ngày"}
+{"en": "Free time and making plans", "vi": "Thời gian rảnh và hẹn hò"}
+{"en": "Living and housing", "vi": "Nhà ở"}
+{"en": "Getting around town", "vi": "Đi lại trong thành phố"}
+{"en": "Clothes and shopping", "vi": "Quần áo và mua sắm"}
+{"en": "Health and the body", "vi": "Sức khoẻ và cơ thể"}
+{"en": "Weather, holidays and experiences", "vi": "Thời tiết, kỳ nghỉ và trải nghiệm"}
+{"en": "Work, learning and what comes next", "vi": "Công việc, học tập và chặng tiếp theo"}
+{"en": "New in the neighbourhood", "vi": "Hàng xóm mới"}
+{"en": "My home", "vi": "Nhà của tôi"}
+{"en": "Food, guests, parties", "vi": "Ăn uống, khách khứa, tiệc tùng"}
+{"en": "Work and rights", "vi": "Công việc và quyền lợi"}
+{"en": "Health and exercise", "vi": "Sức khoẻ và vận động"}
+{"en": "School, training, childhood", "vi": "Trường học, học nghề, tuổi thơ"}
+{"en": "Giving presents and celebrating", "vi": "Tặng quà và ăn mừng"}
+{"en": "Wishes and weekends", "vi": "Ước muốn và cuối tuần"}
+{"en": "My things", "vi": "Đồ dùng của tôi"}
+{"en": "On the way and travelling", "vi": "Trên đường và du lịch"}
+{"en": "Bank, post office and authorities", "vi": "Ngân hàng, bưu điện, cơ quan"}
+{"en": "Life paths", "vi": "Đường đời"}
+{"en": "Memories and experiences", "vi": "Ký ức và trải nghiệm"}
+{"en": "Living and neighbourhood", "vi": "Nhà ở và hàng xóm"}
+{"en": "Media and opinions", "vi": "Truyền thông và ý kiến"}
+{"en": "Applying and working", "vi": "Xin việc và làm việc"}
+{"en": "Environment and responsibility", "vi": "Môi trường và trách nhiệm"}
+{"en": "Leisure, clubs and volunteering", "vi": "Giải trí, câu lạc bộ, tình nguyện"}
+{"en": "Health and lifestyle", "vi": "Sức khoẻ và lối sống"}
+{"en": "Consumers and consumer rights", "vi": "Người tiêu dùng và quyền lợi"}
+{"en": "Travel and cultures", "vi": "Du lịch và các nền văn hoá"}
+{"en": "Technology and the future", "vi": "Công nghệ và tương lai"}
+{"en": "History and society", "vi": "Lịch sử và xã hội"}
+{"en": "Exam and next steps", "vi": "Kỳ thi và bước tiếp theo"}
+{"en": "Learning and languages", "vi": "Học tập và ngôn ngữ"}
+{"en": "Work and career", "vi": "Công việc và sự nghiệp"}
+{"en": "Media and information", "vi": "Truyền thông và thông tin"}
+{"en": "Environment and sustainability", "vi": "Môi trường và phát triển bền vững"}
+{"en": "Health, ageing and society", "vi": "Sức khoẻ, tuổi già và xã hội"}
+{"en": "City, housing and mobility", "vi": "Đô thị, nhà ở và đi lại"}
+{"en": "Economy, consumption and money", "vi": "Kinh tế, tiêu dùng và tiền bạc"}
+{"en": "Culture, literature and art", "vi": "Văn hoá, văn học và nghệ thuật"}
+{"en": "Politics, migration and society", "vi": "Chính trị, di cư và xã hội"}
+{"en": "Science, technology and digitalisation", "vi": "Khoa học, công nghệ và số hoá"}
+{"en": "Relationships, family and communication", "vi": "Quan hệ, gia đình và giao tiếp"}
+{"en": "The exam and next steps", "vi": "Kỳ thi và những bước tiếp theo"}
+{"en": "Time, memory and remembering", "vi": "Thời gian, trí nhớ và hồi ức"}
+{"en": "Personality, psychology and feelings", "vi": "Tính cách, tâm lý và cảm xúc"}
+{"en": "Law, state and justice", "vi": "Pháp luật, nhà nước và công lý"}
+{"en": "Career, work and negotiation", "vi": "Sự nghiệp, công việc và đàm phán"}
+{"en": "Economy, money and globalisation", "vi": "Kinh tế, tiền tệ và toàn cầu hoá"}
+{"en": "Research, ethics and artificial intelligence", "vi": "Nghiên cứu, đạo đức và trí tuệ nhân tạo"}
+{"en": "Studying and academic language", "vi": "Học đại học và ngôn ngữ học thuật"}
+{"en": "Society, demography and the future", "vi": "Xã hội, dân số và tương lai"}
+{"en": "Media, language and communication", "vi": "Truyền thông, ngôn ngữ và giao tiếp"}
+{"en": "Interpreting art, literature and film", "vi": "Cảm nhận nghệ thuật, văn học và phim"}
+{"en": "History, politics and Europe", "vi": "Lịch sử, chính trị và châu Âu"}
+{"en": "The C1 exam and next steps", "vi": "Kỳ thi C1 và bước tiếp theo"}
+{"en": "Language, multilingualism and identity", "vi": "Ngôn ngữ, đa ngữ và bản sắc"}
+{"en": "Art, cultural heritage and looted art", "vi": "Nghệ thuật, di sản và tác phẩm bị cướp đoạt"}
+{"en": "Tourism, travel and cultural identity", "vi": "Du lịch, đi lại và bản sắc văn hoá"}
+{"en": "Working life, performance and brain drain", "vi": "Đời sống công việc, hiệu suất và chảy máu chất xám"}
+{"en": "Education, intelligence and inclusion", "vi": "Giáo dục, trí tuệ và hoà nhập"}
+{"en": "Water, agriculture and climate change", "vi": "Nước, nông nghiệp và biến đổi khí hậu"}
+{"en": "Wealth, poverty and mobility in the 21st century", "vi": "Giàu nghèo và đi lại ở thế kỷ 21"}
+{"en": "Digitalisation, gaming and money", "vi": "Số hoá, trò chơi điện tử và tiền bạc"}
+{"en": "Research, innovation and the consequences of technology", "vi": "Nghiên cứu, đổi mới và hệ quả của công nghệ"}
+{"en": "Idioms, humour and word creation", "vi": "Thành ngữ, hài hước và tạo từ"}
+{"en": "Literature, reviews and style", "vi": "Văn học, bình sách và văn phong"}
+{"en": "The C2 exam and next steps", "vi": "Kỳ thi C2 và bước tiếp theo"}
+{"en": "Greeting and introducing yourself", "vi": "Chào hỏi và giới thiệu bản thân"}
+{"en": "Where are you from?", "vi": "Bạn đến từ đâu?"}
+{"en": "Spelling and numbers", "vi": "Đánh vần và số đếm"}
+{"en": "Age, status, address", "vi": "Tuổi, tình trạng hôn nhân, địa chỉ"}
+{"en": "My family", "vi": "Gia đình tôi"}
+{"en": "Jobs and hobbies", "vi": "Nghề nghiệp và sở thích"}
+{"en": "Objects and genders", "vi": "Đồ vật và giống của danh từ"}
+{"en": "Plural and negation", "vi": "Số nhiều và phủ định"}
+{"en": "Colours and descriptions", "vi": "Màu sắc và miêu tả"}
+{"en": "Shopping for food", "vi": "Mua đồ ăn"}
+{"en": "Likes and meals", "vi": "Món yêu thích và bữa ăn"}
+{"en": "Ordering and paying", "vi": "Gọi món và tính tiền"}
+{"en": "Telling the time", "vi": "Nói giờ"}
+{"en": "Daily routine", "vi": "Một ngày của tôi"}
+{"en": "Dates and appointments", "vi": "Ngày tháng và lịch hẹn"}
+{"en": "Hobbies and abilities", "vi": "Sở thích và khả năng"}
+{"en": "Suggestions and plans", "vi": "Rủ rê và lên kế hoạch"}
+{"en": "Rules and polite requests", "vi": "Quy định và lời nhờ lịch sự"}
+{"en": "Rooms and furniture", "vi": "Phòng ốc và đồ đạc"}
+{"en": "Where is it?", "vi": "Nó ở đâu?"}
+{"en": "Finding a flat", "vi": "Tìm nhà thuê"}
+{"en": "Places in town", "vi": "Các nơi trong thành phố"}
+{"en": "Asking for and giving directions", "vi": "Hỏi đường và chỉ đường"}
+{"en": "Public transport", "vi": "Phương tiện công cộng"}
+{"en": "Clothes and adjectives", "vi": "Quần áo và tính từ"}
+{"en": "Opinions and comparisons", "vi": "Ý kiến và so sánh"}
+{"en": "At the shop", "vi": "Trong cửa hàng"}
+{"en": "Body parts and pain", "vi": "Bộ phận cơ thể và đau ốm"}
+{"en": "At the doctor's", "vi": "Ở phòng khám"}
+{"en": "Pharmacy, emergency, healthy living", "vi": "Hiệu thuốc, cấp cứu, sống khoẻ"}
+{"en": "Weather and seasons", "vi": "Thời tiết và mùa"}
+{"en": "The Perfekt", "vi": "Thì Perfekt"}
+{"en": "Hotel, postcard and \"How was it?\"", "vi": "Khách sạn, bưu thiếp và \"Thế nào?\""}
+{"en": "Work and colleagues", "vi": "Công việc và đồng nghiệp"}
+{"en": "The A1 round-up", "vi": "Tổng kết A1"}
+{"en": "Moving and neighbours", "vi": "Chuyển nhà và hàng xóm"}
+{"en": "House rules and everyday life", "vi": "Nội quy nhà và sinh hoạt hằng ngày"}
+{"en": "Telling what happened", "vi": "Kể chuyện đã xảy ra"}
+{"en": "Furnishing the flat", "vi": "Sắm đồ cho căn hộ"}
+{"en": "Where does it go?", "vi": "Để vào đâu?"}
+{"en": "Requests and complaints", "vi": "Nhờ vả và phàn nàn"}
+{"en": "In the restaurant", "vi": "Trong nhà hàng"}
+{"en": "As a guest", "vi": "Đi làm khách"}
+{"en": "Cooking and recipes", "vi": "Nấu ăn và công thức"}
+{"en": "Job ads and applications", "vi": "Tin tuyển dụng và hồ sơ xin việc"}
+{"en": "At work", "vi": "Ở chỗ làm"}
+{"en": "Tips and advice", "vi": "Mẹo và lời khuyên"}
+{"en": "Staying fit", "vi": "Giữ sức khoẻ"}
+{"en": "Verbs with prepositions", "vi": "Động từ đi với giới từ"}
+{"en": "School and report card", "vi": "Trường học và học bạ"}
+{"en": "When I was a child", "vi": "Hồi tôi còn nhỏ"}
+{"en": "Review: where do I stand?", "vi": "Nhìn lại: tôi đang ở đâu?"}
+{"en": "Presents", "vi": "Quà tặng"}
+{"en": "Parties and invitations", "vi": "Tiệc và lời mời"}
+{"en": "Wishes and cards", "vi": "Lời chúc và thiệp"}
+{"en": "Wishes and dreams", "vi": "Ước muốn và ước mơ"}
+{"en": "Suggestions and requests", "vi": "Đề nghị và nhờ vả"}
+{"en": "Contrasts", "vi": "Sự tương phản"}
+{"en": "Describing things", "vi": "Miêu tả đồ vật"}
+{"en": "Comparing and choosing", "vi": "So sánh và lựa chọn"}
+{"en": "Flea market, internet, media", "vi": "Chợ trời, internet, truyền thông"}
+{"en": "Explaining the way", "vi": "Chỉ đường"}
+{"en": "Planning a trip", "vi": "Lên kế hoạch chuyến đi"}
+{"en": "By train and by car", "vi": "Đi tàu và đi xe hơi"}
+{"en": "At the bank", "vi": "Ở ngân hàng"}
+{"en": "At the post office", "vi": "Ở bưu điện"}
+{"en": "At the office", "vi": "Ở cơ quan hành chính"}
+{"en": "People and relationships", "vi": "Con người và các mối quan hệ"}
+{"en": "Goals and the future", "vi": "Mục tiêu và tương lai"}
+{"en": "A2 round-up and a look at B1", "vi": "Tổng kết A2 và nhìn sang B1"}
+{"en": "Telling about childhood", "vi": "Kể về tuổi thơ"}
+{"en": "A special day", "vi": "Một ngày đặc biệt"}
+{"en": "Time and order", "vi": "Thời gian và thứ tự"}
+{"en": "Looking for a flat", "vi": "Tìm căn hộ"}
+{"en": "Rental contract and house rules", "vi": "Hợp đồng thuê và nội quy nhà"}
+{"en": "Conflict and solution", "vi": "Mâu thuẫn và cách giải quyết"}
+{"en": "News and media", "vi": "Tin tức và truyền thông"}
+{"en": "Social media", "vi": "Mạng xã hội"}
+{"en": "Giving your opinion", "vi": "Nêu ý kiến"}
+{"en": "Job ad and application", "vi": "Tin tuyển dụng và hồ sơ"}
+{"en": "The job interview", "vi": "Buổi phỏng vấn"}
+{"en": "Everyday work", "vi": "Công việc hằng ngày"}
+{"en": "Waste and energy", "vi": "Rác thải và năng lượng"}
+{"en": "Traffic and climate", "vi": "Giao thông và khí hậu"}
+{"en": "What if?", "vi": "Nếu như?"}
+{"en": "Hobbies and the club", "vi": "Sở thích và câu lạc bộ"}
+{"en": "Volunteering", "vi": "Hoạt động tình nguyện"}
+{"en": "Plans and invitations", "vi": "Kế hoạch và lời mời"}
+{"en": "At the doctor", "vi": "Đi khám bác sĩ"}
+{"en": "Stress and food", "vi": "Căng thẳng và ăn uống"}
+{"en": "Sport and balance", "vi": "Thể thao và cân bằng"}
+{"en": "Shopping online", "vi": "Mua hàng trên mạng"}
+{"en": "Complaints", "vi": "Khiếu nại"}
+{"en": "Contracts and rights", "vi": "Hợp đồng và quyền lợi"}
+{"en": "On the way: problems", "vi": "Sự cố trên đường"}
+{"en": "Foreign cultures", "vi": "Các nền văn hoá khác"}
+{"en": "Digital life", "vi": "Cuộc sống số"}
+{"en": "The world of work in the future", "vi": "Thế giới việc làm trong tương lai"}
+{"en": "Predictions", "vi": "Dự đoán"}
+{"en": "Leipzig 1989", "vi": "Leipzig năm 1989"}
+{"en": "Democracy and elections", "vi": "Dân chủ và bầu cử"}
+{"en": "Society today", "vi": "Xã hội ngày nay"}
+{"en": "Strategies for reading and listening", "vi": "Chiến lược đọc và nghe"}
+{"en": "Strategies for writing and speaking", "vi": "Chiến lược viết và nói"}
+{"en": "Trial test and ways after B1", "vi": "Thi thử và con đường sau B1"}
+{"en": "Learning languages: paths and hurdles", "vi": "Học ngôn ngữ: con đường và trở ngại"}
+{"en": "Learning strategies and memory", "vi": "Chiến lược học và trí nhớ"}
+{"en": "Language in change", "vi": "Ngôn ngữ đang thay đổi"}
+{"en": "The changing world of work", "vi": "Thế giới việc làm đang thay đổi"}
+{"en": "Pay, conflicts and dismissal", "vi": "Lương, xung đột và thôi việc"}
+{"en": "Writing formally at work", "vi": "Viết trang trọng trong công việc"}
+{"en": "News and sources", "vi": "Tin tức và nguồn tin"}
+{"en": "Social media and fake news", "vi": "Mạng xã hội và tin giả"}
+{"en": "Data protection and summarising", "vi": "Bảo vệ dữ liệu và tóm tắt"}
+{"en": "Climate and responsibility", "vi": "Khí hậu và trách nhiệm"}
+{"en": "Consumption, waste and resources", "vi": "Tiêu dùng, rác thải và tài nguyên"}
+{"en": "Causes, consequences and solutions", "vi": "Nguyên nhân, hậu quả và giải pháp"}
+{"en": "Health and prevention", "vi": "Sức khoẻ và phòng bệnh"}
+{"en": "Old age and care", "vi": "Tuổi già và chăm sóc"}
+{"en": "Living together across generations", "vi": "Các thế hệ chung sống"}
+{"en": "Living in the city", "vi": "Sống ở thành phố"}
+{"en": "Traffic and mobility", "vi": "Giao thông và đi lại"}
+{"en": "Shaping the city", "vi": "Kiến tạo thành phố"}
+{"en": "Consumption and consumer rights", "vi": "Tiêu dùng và quyền người tiêu dùng"}
+{"en": "Prices, work and the economy", "vi": "Giá cả, việc làm và kinh tế"}
+{"en": "Numbers and statistics", "vi": "Con số và thống kê"}
+{"en": "Books, reading and modal particles", "vi": "Sách, việc đọc và tiểu từ tình thái"}
+{"en": "Theatre, film, music and art", "vi": "Sân khấu, phim, âm nhạc và nghệ thuật"}
+{"en": "Review, summarising and register", "vi": "Bài bình luận, tóm lược và văn phong"}
+{"en": "Democracy, elections and the word “es”", "vi": "Dân chủ, bầu cử và từ “es”"}
+{"en": "Migration, naturalisation and infinitive constructions", "vi": "Di cư, nhập tịch và cấu trúc nguyên thể"}
+{"en": "Justice, cohesion and nouns with dass and zu", "vi": "Công bằng, đoàn kết và danh từ đi với dass, zu"}
+{"en": "Research, study and the language of science", "vi": "Nghiên cứu, học đại học và ngôn ngữ khoa học"}
+{"en": "Technology, AI and security", "vi": "Công nghệ, AI và an ninh"}
+{"en": "Data, charts and concessions", "vi": "Dữ liệu, biểu đồ và nhượng bộ"}
+{"en": "Relationships, conflicts and polite criticism", "vi": "Quan hệ, mâu thuẫn và góp ý lịch sự"}
+{"en": "Family, upbringing and generations", "vi": "Gia đình, nuôi dạy con và các thế hệ"}
+{"en": "Communication, body language and leading a conversation", "vi": "Giao tiếp, ngôn ngữ cơ thể và dẫn dắt câu chuyện"}
+{"en": "Reading and listening in the exam", "vi": "Đọc và nghe trong kỳ thi"}
+{"en": "Writing and speaking in the exam", "vi": "Viết và nói trong kỳ thi"}
+{"en": "Mock test and paths after B2", "vi": "Thi thử và con đường sau B2"}
+{"en": "Sense of time, pace and deadline pressure", "vi": "Cảm nhận thời gian, nhịp sống và áp lực thời hạn"}
+{"en": "Memory, learning and forgetting", "vi": "Trí nhớ, học và quên"}
+{"en": "Memories and life stories", "vi": "Ký ức và chuyện đời"}
+{"en": "Personality and character", "vi": "Tính cách và cá tính"}
+{"en": "Naming and describing feelings", "vi": "Gọi tên và miêu tả cảm xúc"}
+{"en": "Psyche, stress and resilience", "vi": "Tâm lý, căng thẳng và sức bật tinh thần"}
+{"en": "Rule of law, basic rights and justice", "vi": "Nhà nước pháp quyền, quyền cơ bản và công lý"}
+{"en": "Court, procedure and administration", "vi": "Toà án, thủ tục và hành chính"}
+{"en": "Civil rights, complaint and civil courage", "vi": "Quyền công dân, khiếu nại và lòng dũng cảm công dân"}
+{"en": "Career path, change and prospects", "vi": "Con đường sự nghiệp, chuyển hướng và triển vọng"}
+{"en": "Salary, contract and negotiation", "vi": "Lương, hợp đồng và đàm phán"}
+{"en": "Meetings, conflicts and minutes", "vi": "Họp, xung đột và biên bản"}
+{"en": "Globalisation and world trade", "vi": "Toàn cầu hoá và thương mại thế giới"}
+{"en": "Money, central bank and public finances", "vi": "Tiền tệ, ngân hàng trung ương và tài chính công"}
+{"en": "Market economy, inequality and graphs", "vi": "Kinh tế thị trường, bất bình đẳng và biểu đồ"}
+{"en": "Research: questions, evidence, methods", "vi": "Nghiên cứu: câu hỏi, bằng chứng, phương pháp"}
+{"en": "Ethics and responsibility in science", "vi": "Đạo đức và trách nhiệm trong khoa học"}
+{"en": "Artificial intelligence in everyday life and society", "vi": "Trí tuệ nhân tạo trong đời sống và xã hội"}
+{"en": "Student life, text types and definitions", "vi": "Đời sinh viên, loại văn bản và định nghĩa"}
+{"en": "Sources, evidence and citing", "vi": "Nguồn, bằng chứng và trích dẫn"}
+{"en": "Academic writing: cohesion and abstract", "vi": "Viết học thuật: mạch lạc và tóm tắt"}
+{"en": "Demographic change: figures and forecasts", "vi": "Biến đổi dân số: con số và dự báo"}
+{"en": "Scenarios: What if …?", "vi": "Kịch bản: Nếu như …?"}
+{"en": "Shaping the future: demands, solutions, responsibility", "vi": "Kiến tạo tương lai: yêu cầu, giải pháp, trách nhiệm"}
+{"en": "News and sources: whom can you believe?", "vi": "Tin tức và nguồn tin: tin ai được?"}
+{"en": "Language has an effect: stylistic devices and rhetoric", "vi": "Ngôn từ có sức mạnh: biện pháp tu từ và hùng biện"}
+{"en": "Conversation and language change", "vi": "Trò chuyện và biến đổi ngôn ngữ"}
+{"en": "Literature: summary and interpretation", "vi": "Văn học: tóm tắt và phân tích"}
+{"en": "Film and theatre: describing and interpreting", "vi": "Phim và sân khấu: miêu tả và cảm nhận"}
+{"en": "Visual art and arts funding", "vi": "Mỹ thuật và tài trợ văn hoá"}
+{"en": "Telling and checking history", "vi": "Kể và kiểm chứng lịch sử"}
+{"en": "The language of politics: offices, titles and long sentences", "vi": "Ngôn ngữ chính trị: chức vụ, danh xưng và câu dài"}
+{"en": "Europe: responsibility, accession and compromise", "vi": "Châu Âu: thẩm quyền, gia nhập và thoả hiệp"}
+{"en": "Mock test and ways forward after C1", "vi": "Thi thử và con đường sau C1"}
+{"en": "Multilingualism and rewriting: from verb to noun", "vi": "Đa ngữ và viết lại: từ động từ sang danh từ"}
+{"en": "Dialect, standard language and register: function-verb constructions", "vi": "Phương ngữ, ngôn ngữ chuẩn và văn phong: cụm động từ chức năng"}
+{"en": "Language criticism and commentary: adjectives, adverbs and stance", "vi": "Phê bình ngôn ngữ và bình luận: tính từ, trạng từ và thái độ"}
+{"en": "Provenance research and the gerundive", "vi": "Nghiên cứu nguồn gốc tác phẩm và Gerundiv"}
+{"en": "Preserving heritage: necessity and possibility", "vi": "Gìn giữ di sản: cần thiết và khả thi"}
+{"en": "Art in dispute and summarising texts", "vi": "Nghệ thuật gây tranh cãi và tóm tắt văn bản"}
+{"en": "Overtourism and time expressions", "vi": "Quá tải du lịch và cách nói thời gian"}
+{"en": "Home, foreignness and culture shock", "vi": "Quê nhà, đất khách và sốc văn hoá"}
+{"en": "Entry rules, travel law and the letter to the editor", "vi": "Quy định nhập cảnh, luật du lịch và thư bạn đọc"}
+{"en": "Performance, pressure and working time", "vi": "Hiệu suất, áp lực và giờ làm"}
+{"en": "Skills shortage and brain drain", "vi": "Thiếu lao động lành nghề và chảy máu chất xám"}
+{"en": "The labour market of tomorrow: doubt and forecasts", "vi": "Thị trường lao động ngày mai: nghi ngờ và dự báo"}
+{"en": "Educational fairness and the school system", "vi": "Công bằng giáo dục và hệ thống trường học"}
+{"en": "Intelligence, learning and talent", "vi": "Trí tuệ, học tập và năng khiếu"}
+{"en": "Inclusion and participation", "vi": "Hoà nhập và tham gia"}
+{"en": "Water and drought", "vi": "Nước và hạn hán"}
+{"en": "Agriculture and food", "vi": "Nông nghiệp và lương thực"}
+{"en": "Climate protection and adaptation", "vi": "Bảo vệ khí hậu và thích ứng"}
+{"en": "Wealth and poverty", "vi": "Giàu và nghèo"}
+{"en": "Work, income and social security", "vi": "Việc làm, thu nhập và an sinh xã hội"}
+{"en": "Mobility and the city: describing graphs", "vi": "Đi lại và đô thị: miêu tả biểu đồ"}
+{"en": "Gaming and the games industry", "vi": "Trò chơi điện tử và ngành công nghiệp game"}
+{"en": "Money and payments", "vi": "Tiền bạc và thanh toán"}
+{"en": "Research and science", "vi": "Nghiên cứu và khoa học"}
+{"en": "Innovation, patents and start-ups", "vi": "Đổi mới, bằng sáng chế và khởi nghiệp"}
+{"en": "Artificial intelligence and the consequences of technology", "vi": "Trí tuệ nhân tạo và hệ quả của công nghệ"}
+{"en": "Idioms, proverbs and connotation", "vi": "Thành ngữ, tục ngữ và sắc thái nghĩa"}
+{"en": "Irony, humour and word play", "vi": "Mỉa mai, hài hước và chơi chữ"}
+{"en": "Word formation, colloquial language and varieties", "vi": "Cấu tạo từ, khẩu ngữ và các biến thể"}
+{"en": "Literature and the book review", "vi": "Văn học và bài bình sách"}
+{"en": "Gloss, commentary and stylistic devices", "vi": "Tiểu phẩm, bình luận và biện pháp tu từ"}
+{"en": "Levels of style, sentence structure and comma rules", "vi": "Các tầng văn phong, cấu trúc câu và quy tắc dấu phẩy"}
+{"en": "Writing, speaking and the rewriting compendium", "vi": "Viết, nói và sổ tay viết lại câu"}
+{"en": "Mock test, result and next steps", "vi": "Thi thử, kết quả và bước tiếp theo"}
+{"en": "Vocabulary by topic", "vi": "Từ vựng theo chủ đề"}
+{"en": "Communication", "vi": "Giao tiếp"}
+{"en": "Personal information", "vi": "Thông tin cá nhân"}
+{"en": "Family and relationships", "vi": "Gia đình và các mối quan hệ"}
+{"en": "Emotions and personality", "vi": "Cảm xúc và tính cách"}
+{"en": "Daily life and time", "vi": "Đời sống hằng ngày và thời gian"}
+{"en": "Housing and household", "vi": "Nhà cửa và việc nhà"}
+{"en": "Shopping and consumption", "vi": "Mua sắm và tiêu dùng"}
+{"en": "Clothing and fashion", "vi": "Quần áo và thời trang"}
+{"en": "Body and health", "vi": "Cơ thể và sức khoẻ"}
+{"en": "Travel and tourism", "vi": "Du lịch"}
+{"en": "Transport and mobility", "vi": "Giao thông và đi lại"}
+{"en": "School and education", "vi": "Trường học và giáo dục"}
+{"en": "Work and occupations", "vi": "Công việc và nghề nghiệp"}
+{"en": "Money and finance", "vi": "Tiền bạc và tài chính"}
+{"en": "Leisure and hobbies", "vi": "Giải trí và sở thích"}
+{"en": "Sport and fitness", "vi": "Thể thao và thể hình"}
+{"en": "Culture and art", "vi": "Văn hoá và nghệ thuật"}
+{"en": "Technology and digitalisation", "vi": "Công nghệ và số hoá"}
+{"en": "Nature and environment", "vi": "Thiên nhiên và môi trường"}
+{"en": "Science and research", "vi": "Khoa học và nghiên cứu"}
+{"en": "State and society", "vi": "Nhà nước và xã hội"}
+{"en": "Politics and history", "vi": "Chính trị và lịch sử"}
+{"en": "Law and administration", "vi": "Pháp luật và hành chính"}
+{"en": "Economics and trade", "vi": "Kinh tế và thương mại"}
+{"en": "Language and literature", "vi": "Ngôn ngữ và văn học"}
+{"en": "Examinations and language proficiency", "vi": "Thi cử và trình độ ngôn ngữ"}
+{"en": "Numbers and measurements", "vi": "Con số và đo lường"}
+{"en": "Public services", "vi": "Dịch vụ công"}
+{"en": "Phrases", "vi": "Mẫu câu"}
+{"en": "Everyday topics", "vi": "Chủ đề hằng ngày"}
+{"en": "Fixed expressions", "vi": "Cụm từ cố định"}
+{"en": "Discussion and writing", "vi": "Thảo luận và viết"}
+{"en": "More", "vi": "Thêm"}
+{"en": "Words with prepositions", "vi": "Từ đi với giới từ"}
+{"en": "Verbs", "vi": "Động từ"}
+{"en": "Adjectives", "vi": "Tính từ"}
+{"en": "Nouns", "vi": "Danh từ"}
+{"en": "Extra vocabulary A1", "vi": "Từ vựng thêm A1"}
+{"en": "Extra vocabulary A2", "vi": "Từ vựng thêm A2"}
+{"en": "Extra vocabulary B1", "vi": "Từ vựng thêm B1"}
+{"en": "Extra vocabulary B2", "vi": "Từ vựng thêm B2"}
+{"en": "Extra vocabulary C1", "vi": "Từ vựng thêm C1"}
+{"en": "Extra vocabulary C2", "vi": "Từ vựng thêm C2"}
+{"en": "Greetings", "vi": "Chào hỏi"}
+{"en": "People & Family", "vi": "Con người và gia đình"}
+{"en": "Time & Numbers", "vi": "Thời gian và con số"}
+{"en": "Shopping & Money", "vi": "Mua sắm và tiền bạc"}
+{"en": "Weather & Nature", "vi": "Thời tiết và thiên nhiên"}
+{"en": "Animals", "vi": "Động vật"}
+{"en": "Food & Drink", "vi": "Đồ ăn và thức uống"}
+{"en": "Clothes & Colours", "vi": "Quần áo và màu sắc"}
+{"en": "Home & Furniture", "vi": "Nhà cửa và đồ đạc"}
+{"en": "City & Places", "vi": "Thành phố và địa điểm"}
+{"en": "Transport & Travel", "vi": "Đi lại và du lịch"}
+{"en": "Jobs & Work", "vi": "Nghề nghiệp và công việc"}
+{"en": "School & Learning", "vi": "Trường học và học tập"}
+{"en": "Body & Health", "vi": "Cơ thể và sức khoẻ"}
+{"en": "Hobbies & Sports", "vi": "Sở thích và thể thao"}
+{"en": "Media & Technology", "vi": "Truyền thông và công nghệ"}
+{"en": "Feelings & Character", "vi": "Cảm xúc và tính cách"}
+{"en": "Geography & World", "vi": "Địa lý và thế giới"}
+{"en": "Cars & Repairs", "vi": "Xe hơi và sửa chữa"}
+{"en": "Inventions & Industry", "vi": "Phát minh và công nghiệp"}
+{"en": "Festivals & Events", "vi": "Lễ hội và sự kiện"}
+{"en": "Post & Communication", "vi": "Thư tín và liên lạc"}
+{"en": "Daily Life", "vi": "Đời sống hằng ngày"}
+{"en": "Common Verbs", "vi": "Động từ thông dụng"}
+{"en": "Common Adjectives", "vi": "Tính từ thông dụng"}
+{"en": "Adverbs & Useful Words", "vi": "Trạng từ và từ hữu ích"}
+{"en": "General Nouns", "vi": "Danh từ thông dụng"}
+{"en": "Greetings & letters", "vi": "Lời chào và thư từ"}
+{"en": "Noun / adjective phrases", "vi": "Cụm danh từ, cụm tính từ"}
+{"en": "Verb phrases", "vi": "Cụm động từ"}
+{"en": "Set sentences", "vi": "Câu nói sẵn"}
+{"en": "Advice & suggestions", "vi": "Lời khuyên và gợi ý"}
+{"en": "Arguing & mediating", "vi": "Tranh luận và hoà giải"}
+{"en": "Asking & clarifying", "vi": "Hỏi và làm rõ"}
+{"en": "Opinions & agreeing", "vi": "Ý kiến và đồng tình"}
+{"en": "Feelings & reactions", "vi": "Cảm xúc và phản ứng"}
+{"en": "Summarising & texts", "vi": "Tóm tắt và văn bản"}
+{"en": "Formal messages & letters", "vi": "Tin nhắn và thư trang trọng"}
+{"en": "Presentations & charts", "vi": "Thuyết trình và biểu đồ"}
+{"en": "Media, Arts & Culture", "vi": "Truyền thông, nghệ thuật và văn hoá"}
+{"en": "The Essentials", "vi": "Những điều cần thiết"}
+{"en": "About You", "vi": "Về bạn"}
+{"en": "Family and Friends", "vi": "Gia đình và bạn bè"}
+{"en": "General Health and Wellbeing", "vi": "Sức khoẻ nói chung"}
+{"en": "Work", "vi": "Công việc"}
+{"en": "Time", "vi": "Thời gian"}
+{"en": "Days, Months, and Seasons", "vi": "Ngày, tháng và mùa"}
+{"en": "Weather", "vi": "Thời tiết"}
+{"en": "Numbers", "vi": "Số đếm"}
+{"en": "Transport", "vi": "Phương tiện đi lại"}
+{"en": "Car", "vi": "Xe hơi"}
+{"en": "Driving", "vi": "Lái xe"}
+{"en": "Car Trouble", "vi": "Xe gặp sự cố"}
+{"en": "Bus", "vi": "Xe buýt"}
+{"en": "Bicycle", "vi": "Xe đạp"}
+{"en": "Motorbike", "vi": "Xe máy"}
+{"en": "Rail Travel", "vi": "Đi tàu hoả"}
+{"en": "Air Travel", "vi": "Đi máy bay"}
+{"en": "Ferry and Boat Travel", "vi": "Đi phà và thuyền"}
+{"en": "In the Home", "vi": "Trong nhà"}
+{"en": "Types of Building", "vi": "Các loại nhà"}
+{"en": "The House", "vi": "Ngôi nhà"}
+{"en": "The Entrance", "vi": "Lối vào"}
+{"en": "The Lounge", "vi": "Phòng khách"}
+{"en": "The Kitchen", "vi": "Nhà bếp"}
+{"en": "The Dining Room", "vi": "Phòng ăn"}
+{"en": "The Bedroom", "vi": "Phòng ngủ"}
+{"en": "The Bathroom", "vi": "Phòng tắm"}
+{"en": "The Garden", "vi": "Khu vườn"}
+{"en": "Housework", "vi": "Việc nhà"}
+{"en": "At the Shops", "vi": "Đi mua sắm"}
+{"en": "Supermarket", "vi": "Siêu thị"}
+{"en": "Market", "vi": "Chợ"}
+{"en": "Fruit and Vegetables", "vi": "Rau và trái cây"}
+{"en": "Fishmonger’s", "vi": "Hàng cá"}
+{"en": "Butcher’s", "vi": "Hàng thịt"}
+{"en": "Bakery and Patisserie", "vi": "Tiệm bánh"}
+{"en": "Dairy Products", "vi": "Sản phẩm từ sữa"}
+{"en": "Cheese", "vi": "Phô mai"}
+{"en": "Pharmacy", "vi": "Hiệu thuốc"}
+{"en": "Baby Goods", "vi": "Đồ cho em bé"}
+{"en": "Newsagent", "vi": "Sạp báo"}
+{"en": "Department Store", "vi": "Trung tâm thương mại"}
+{"en": "Clothing and Footwear", "vi": "Quần áo và giày dép"}
+{"en": "DIY store", "vi": "Cửa hàng dụng cụ gia đình"}
+{"en": "Other Shops", "vi": "Các cửa hàng khác"}
+{"en": "Day-to-Day", "vi": "Hằng ngày"}
+{"en": "Breakfast", "vi": "Bữa sáng"}
+{"en": "Main Meals", "vi": "Bữa chính"}
+{"en": "Eating Out", "vi": "Ăn ngoài"}
+{"en": "Fast Food", "vi": "Đồ ăn nhanh"}
+{"en": "Communication and IT", "vi": "Liên lạc và công nghệ thông tin"}
+{"en": "Education", "vi": "Giáo dục"}
+{"en": "The Office", "vi": "Văn phòng"}
+{"en": "The Bank", "vi": "Ngân hàng"}
+{"en": "The Post Office", "vi": "Bưu điện"}
+{"en": "In Town", "vi": "Trong thành phố"}
+{"en": "Leisure", "vi": "Giải trí"}
+{"en": "Sightseeing", "vi": "Tham quan"}
+{"en": "Evenings Out", "vi": "Đi chơi buổi tối"}
+{"en": "Hotel", "vi": "Khách sạn"}
+{"en": "Camping", "vi": "Cắm trại"}
+{"en": "The Beach", "vi": "Bãi biển"}
+{"en": "Music", "vi": "Âm nhạc"}
+{"en": "Photography", "vi": "Nhiếp ảnh"}
+{"en": "Games", "vi": "Trò chơi"}
+{"en": "Arts and Crafts", "vi": "Mỹ thuật và thủ công"}
+{"en": "Sport", "vi": "Thể thao"}
+{"en": "Wellbeing", "vi": "Chăm sóc bản thân"}
+{"en": "Football", "vi": "Bóng đá"}
+{"en": "Ice Hockey", "vi": "Khúc côn cầu trên băng"}
+{"en": "Basketball", "vi": "Bóng rổ"}
+{"en": "Racket Sports", "vi": "Các môn dùng vợt"}
+{"en": "Water Sports", "vi": "Thể thao dưới nước"}
+{"en": "Winter Sports", "vi": "Thể thao mùa đông"}
+{"en": "Combat Sports", "vi": "Các môn đối kháng"}
+{"en": "Athletics", "vi": "Điền kinh"}
+{"en": "Golf", "vi": "Đánh gôn"}
+{"en": "Other Sports", "vi": "Các môn thể thao khác"}
+{"en": "Health", "vi": "Sức khoẻ"}
+{"en": "The Body", "vi": "Cơ thể"}
+{"en": "The Skeleton", "vi": "Bộ xương"}
+{"en": "Injury", "vi": "Chấn thương"}
+{"en": "Illness", "vi": "Bệnh tật"}
+{"en": "The Doctor’s Surgery", "vi": "Phòng khám bác sĩ"}
+{"en": "The Dentist’s Surgery", "vi": "Phòng khám nha khoa"}
+{"en": "The Optician’s", "vi": "Cửa hàng kính mắt"}
+{"en": "The Hospital", "vi": "Bệnh viện"}
+{"en": "Pregnancy", "vi": "Thai kỳ"}
+{"en": "Alternative Therapies", "vi": "Các liệu pháp thay thế"}
+{"en": "The Vet", "vi": "Bác sĩ thú y"}
+{"en": "Planet Earth", "vi": "Trái Đất"}
+{"en": "Domestic Animals and Birds", "vi": "Vật nuôi và gia cầm"}
+{"en": "Amphibians and Reptiles", "vi": "Lưỡng cư và bò sát"}
+{"en": "Mammals", "vi": "Động vật có vú"}
+{"en": "Birds", "vi": "Các loài chim"}
+{"en": "Minibeasts", "vi": "Côn trùng và động vật nhỏ"}
+{"en": "Marine Creatures", "vi": "Sinh vật biển"}
+{"en": "Flowers, Plants, and Trees", "vi": "Hoa, cây cỏ và cây thân gỗ"}
+{"en": "Land, Sea, and Sky", "vi": "Đất, biển và trời"}
+{"en": "Celebrations and Festivals", "vi": "Lễ kỷ niệm và lễ hội"}
+{"en": "High Days and Holidays", "vi": "Ngày lễ lớn"}
+{"en": "Christmas and New Year", "vi": "Giáng sinh và năm mới"}
+{"en": "Carnival", "vi": "Lễ hội hoá trang"}
+{"en": "Family", "vi": "Gia đình"}
+{"en": "Relationships", "vi": "Các mối quan hệ"}
+{"en": "Life events", "vi": "Sự kiện trong đời"}
+{"en": "Describing people", "vi": "Miêu tả người"}
+{"en": "Clothing", "vi": "Quần áo"}
+{"en": "Personal care", "vi": "Chăm sóc cá nhân"}
+{"en": "Make-up", "vi": "Đồ trang điểm"}
+{"en": "The flat", "vi": "Căn hộ"}
+{"en": "The house", "vi": "Ngôi nhà"}
+{"en": "The garden", "vi": "Khu vườn"}
+{"en": "Animal products", "vi": "Thực phẩm từ động vật"}
+{"en": "Vegetables", "vi": "Rau củ"}
+{"en": "Fruit", "vi": "Trái cây"}
+{"en": "Herbs and spices", "vi": "Rau thơm và gia vị"}
+{"en": "Cereals and flour", "vi": "Ngũ cốc và bột"}
+{"en": "Drinks", "vi": "Đồ uống"}
+{"en": "Cooking", "vi": "Nấu ăn"}
+{"en": "Dishes and meals", "vi": "Món ăn và bữa ăn"}
+{"en": "Nutrition", "vi": "Dinh dưỡng"}
+{"en": "Roads and traffic", "vi": "Đường sá và giao thông"}
+{"en": "The car", "vi": "Xe hơi"}
+{"en": "The bus", "vi": "Xe buýt"}
+{"en": "The motorbike", "vi": "Xe máy"}
+{"en": "The bicycle", "vi": "Xe đạp"}
+{"en": "The lorry", "vi": "Xe tải"}
+{"en": "Other vehicles", "vi": "Các loại xe khác"}
+{"en": "The train", "vi": "Tàu hoả"}
+{"en": "The plane", "vi": "Máy bay"}
+{"en": "The ship", "vi": "Tàu thuyền"}
+{"en": "The town centre", "vi": "Trung tâm thành phố"}
+{"en": "Shopping", "vi": "Mua sắm"}
+{"en": "Cafés and bars", "vi": "Quán cà phê và quán bar"}
+{"en": "Sights", "vi": "Danh lam thắng cảnh"}
+{"en": "Architecture", "vi": "Kiến trúc"}
+{"en": "Park and playground", "vi": "Công viên và sân chơi"}
+{"en": "School", "vi": "Trường học"}
+{"en": "University", "vi": "Đại học"}
+{"en": "The world of work", "vi": "Thế giới việc làm"}
+{"en": "The office", "vi": "Văn phòng"}
+{"en": "The computer", "vi": "Máy tính"}
+{"en": "The telephone", "vi": "Điện thoại"}
+{"en": "The media", "vi": "Truyền thông"}
+{"en": "The post", "vi": "Thư tín"}
+{"en": "Ball sports", "vi": "Các môn bóng"}
+{"en": "Other ball sports", "vi": "Các môn bóng khác"}
+{"en": "Racket and bat sports", "vi": "Các môn bóng dùng vợt, gậy"}
+{"en": "Water sports", "vi": "Thể thao dưới nước"}
+{"en": "Combat sports", "vi": "Các môn đối kháng"}
+{"en": "Fishing", "vi": "Câu cá"}
+{"en": "Horse riding", "vi": "Cưỡi ngựa"}
+{"en": "Winter sports", "vi": "Thể thao mùa đông"}
+{"en": "Other sports", "vi": "Các môn thể thao khác"}
+{"en": "Fitness", "vi": "Thể hình"}
+{"en": "The theatre", "vi": "Nhà hát"}
+{"en": "Hobbies", "vi": "Sở thích"}
+{"en": "Holidays", "vi": "Kỳ nghỉ"}
+{"en": "The body", "vi": "Cơ thể"}
+{"en": "Pregnancy and birth", "vi": "Thai kỳ và sinh nở"}
+{"en": "Visiting the doctor", "vi": "Đi khám bác sĩ"}
+{"en": "Symptoms and illnesses", "vi": "Triệu chứng và bệnh tật"}
+{"en": "Disabilities", "vi": "Khuyết tật"}
+{"en": "Injuries", "vi": "Chấn thương"}
+{"en": "At the dentist's", "vi": "Ở phòng khám nha khoa"}
+{"en": "At the optician's", "vi": "Ở cửa hàng kính mắt"}
+{"en": "In hospital", "vi": "Trong bệnh viện"}
+{"en": "The pharmacy", "vi": "Hiệu thuốc"}
+{"en": "Alternative medicine", "vi": "Y học thay thế"}
+{"en": "Wellness", "vi": "Thư giãn, chăm sóc sức khoẻ"}
+{"en": "First aid", "vi": "Sơ cứu"}
+{"en": "The police", "vi": "Cảnh sát"}
+{"en": "The fire brigade", "vi": "Đội cứu hoả"}
+{"en": "In the mountains", "vi": "Trên núi"}
+{"en": "The sea", "vi": "Biển"}
+{"en": "Other emergencies", "vi": "Tình huống khẩn cấp khác"}
+{"en": "Space", "vi": "Vũ trụ"}
+{"en": "The Earth", "vi": "Trái Đất"}
+{"en": "The world map", "vi": "Bản đồ thế giới"}
+{"en": "UN member states", "vi": "Các nước thành viên Liên Hợp Quốc"}
+{"en": "The weather", "vi": "Thời tiết"}
+{"en": "Landscape", "vi": "Phong cảnh"}
+{"en": "Rocks and minerals", "vi": "Đá và khoáng vật"}
+{"en": "Plants", "vi": "Thực vật"}
+{"en": "Measurements", "vi": "Đo lường"}
+{"en": "Weight", "vi": "Trọng lượng"}
+{"en": "Currency", "vi": "Tiền tệ"}
+{"en": "Media and news", "vi": "Truyền thông và tin tức"}
+{"en": "Work, school and office", "vi": "Công việc, trường học và văn phòng"}
+{"en": "Work, business and studies", "vi": "Công việc, kinh tế và đại học"}
+{"en": "Jobs and companies", "vi": "Nghề nghiệp và doanh nghiệp"}
+{"en": "Thinking and arguing", "vi": "Suy nghĩ và lập luận"}
+{"en": "Remembering and telling", "vi": "Hồi tưởng và kể chuyện"}
+{"en": "Research and technology", "vi": "Nghiên cứu và công nghệ"}
+{"en": "Society and media", "vi": "Xã hội và truyền thông"}
+{"en": "Society and the world", "vi": "Xã hội và thế giới"}
+{"en": "Society, law and the economy", "vi": "Xã hội, pháp luật và kinh tế"}
+{"en": "Society, environment and protection", "vi": "Xã hội, môi trường và bảo vệ"}
+{"en": "Health and life in old age", "vi": "Sức khoẻ và cuộc sống tuổi già"}
+{"en": "House and town", "vi": "Nhà cửa và thành phố"}
+{"en": "Little words", "vi": "Từ nhỏ hay dùng"}
+{"en": "Little words and adjectives", "vi": "Từ nhỏ hay dùng và tính từ"}
+{"en": "Communication and relationships", "vi": "Giao tiếp và các mối quan hệ"}
+{"en": "Culture and mind", "vi": "Văn hoá và tinh thần"}
+{"en": "Culture and media", "vi": "Văn hoá và truyền thông"}
+{"en": "Kitchen and food", "vi": "Bếp núc và đồ ăn"}
+{"en": "Media and data", "vi": "Truyền thông và dữ liệu"}
+{"en": "Media, culture and opinion", "vi": "Truyền thông, văn hoá và ý kiến"}
+{"en": "Politics and action", "vi": "Chính trị và hành động"}
+{"en": "Exam and everyday life", "vi": "Kỳ thi và đời sống hằng ngày"}
+{"en": "Exam and studies", "vi": "Kỳ thi và đại học"}
+{"en": "Psychology and behaviour", "vi": "Tâm lý và hành vi"}
+{"en": "Travel and leisure", "vi": "Du lịch và giải trí"}
+{"en": "Language and texts", "vi": "Ngôn ngữ và văn bản"}
+{"en": "Language, culture and media", "vi": "Ngôn ngữ, văn hoá và truyền thông"}
+{"en": "Speaking and media", "vi": "Nói và truyền thông"}
+{"en": "Town and housing", "vi": "Thành phố và nhà ở"}
+{"en": "Studies and texts", "vi": "Đại học và văn bản"}
+{"en": "Environment and technology in everyday life", "vi": "Môi trường và công nghệ trong đời sống"}
+{"en": "Other common words", "vi": "Các từ thông dụng khác"}
+{"en": "Other common words for judging and acting", "vi": "Các từ thông dụng khác về đánh giá và hành động"}
+{"en": "Economy and industry", "vi": "Kinh tế và công nghiệp"}
+{"en": "Economy and consumption", "vi": "Kinh tế và tiêu dùng"}
+{"en": "Science and nature", "vi": "Khoa học và thiên nhiên"}
+{"en": "Science and technology", "vi": "Khoa học và công nghệ"}
+{"en": "Housing and everyday life", "vi": "Nhà ở và sinh hoạt hằng ngày"}
+{"en": "Housing, town and country", "vi": "Nhà ở, thành thị và nông thôn"}
+{"en": "Time and memory", "vi": "Thời gian và ký ức"}

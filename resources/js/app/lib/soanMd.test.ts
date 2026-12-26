@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chiaDong, mauCua, soanMd, tachDiem, tachThuatNgu, tachViDu, tiengCua, type ViDu } from './soanMd';
+import { chiaDong, mauCua, soanMd, tachDiem, tachThuatNgu, tachViDu, tiengCua, type ViDu, tiengDich } from './soanMd';
 
 // Giao diện L đợt 27 (docs/viec-giao-dien-l-dot-27.md mục 4): Markdown của bài ngữ pháp thành các khối để vẽ, không mất chữ nào.
 const cau = (v: ViDu) => v.de.map((m) => (m.dam ? `[${m.chu}]` : m.chu)).join('') + (v.nghia !== null ? ` => ${v.nghia}` : '');
@@ -140,5 +140,17 @@ describe('màu có trong bài và tiếng của đoạn', () => {
         expect(tiengCua('After *sein* the adjective has no ending')).toBe('en');
         expect(tiengCua('Das Verb steht am Ende.')).toBe('de');
         expect(tiengCua('**bin**')).toBe('de');
+    });
+
+    it('bản dịch tiếng Việt: đoạn có chữ Việt là lời giảng, câu tiếng Đức trong đó vẫn thành dòng ví dụ', () => {
+        expect(tiengCua('Sau *sein* tính từ không có đuôi')).toBe('vi');
+        expect([tiengDich('Rất vui được gặp bạn.'), tiengDich('Nice to meet you.')]).toEqual(['vi', 'en']);
+        expect(soanMd('Động từ đứng ở vị trí 2. *Heute komme ich nicht.*', true)).toMatchObject([
+            { kieu: 'doan', dong: ['Động từ đứng ở vị trí 2.'] },
+            { kieu: 'vi-du', cau: [{ nghia: null }] },
+        ]);
+        // Câu tiếng Việt in nghiêng sau câu Đức là nghĩa của câu đó, không phải một câu để nghe
+        expect(soanMd('*Freut mich. — Rất vui được gặp bạn.*', true)).toMatchObject([{ kieu: 'vi-du', cau: [{ nghia: 'Rất vui được gặp bạn.' }] }]);
+        expect(soanMd('*Tóm tắt: es có thể là đại từ.*', true)).toEqual([{ kieu: 'ghi-chu', loai: 'tom-tat', con: [{ kieu: 'doan', dong: ['es có thể là đại từ.'] }] }]);
     });
 });
