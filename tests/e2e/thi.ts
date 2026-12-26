@@ -19,11 +19,26 @@ export function ghiLoi(page: Page): string[] {
 }
 
 /**
+ * Chờ trang đứng yên. "Xem lại bài làm" cuộn mượt tới phần xem lại: soát giữa lúc cuộn thì nút "Làm lại" đang trôi dưới thanh trên,
+ * chỉ còn hở vài điểm ảnh, và axe báo target-size (26/12: hỏng hai lần liền trên CI, chạy lại thì đạt).
+ */
+async function choThoiCuon(page: Page) {
+    await expect
+        .poll(async () => {
+            const y = await page.evaluate(() => window.scrollY);
+            await page.waitForTimeout(200);
+            return (await page.evaluate(() => window.scrollY)) - y;
+        })
+        .toBe(0);
+}
+
+/**
  * Một màn của chế độ thi: WCAG 2.2 AA ở hai nền; không tràn ngang và không nút nào của phòng thi bị cắt ở mép, ở cỡ đang dùng và ở
  * 320px. Gọi lúc màn đứng yên (bài nghe không đang phát, không đang ghi âm).
  */
 export async function kiemMan(page: Page, info: TestInfo, ten: string) {
     await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' });
+    await choThoiCuon(page);
     const co = page.viewportSize();
     for (const theme of ['light', 'dark'] as const) {
         await page.evaluate((t) => (document.documentElement.dataset.theme = t), theme);
