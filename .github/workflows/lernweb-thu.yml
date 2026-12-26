@@ -81,8 +81,9 @@ jobs:
           set -eo pipefail
           nhap() { php artisan app:nhap-lernweb-tat-ca --goc="$RUNNER_TEMP/lernweb" -n "$@" 2>&1 | tee -a /tmp/lernweb-thu.log; }
           tong() { mysql -h127.0.0.1 -uroot -proot -N lernbuch -e "CHECKSUM TABLE cards, card_translations, card_examples, topics, word_forms, content_sources, audit_logs"; }
-          echo "== Nhập tu-vung rồi chạy thử tu-vi" | tee -a /tmp/lernweb-thu.log
-          nhap --chi=tu-vung --ghi --kiem
+          # Gói tu-vi cần cả thẻ từ (tu-vung) lẫn thẻ mẫu giới từ (cum-tu, gói này nối với thẻ của tu-vung và tu-chu-de)
+          echo "== Nhập tu-vung, tu-chu-de, cum-tu rồi chạy thử tu-vi" | tee -a /tmp/lernweb-thu.log
+          for g in tu-vung tu-chu-de cum-tu; do nhap --chi=$g --ghi --kiem; done
           tong > /tmp/truoc.txt
           nhap --chi=tu-vi --kiem
           tong > /tmp/sau.txt
