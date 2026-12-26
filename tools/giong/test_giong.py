@@ -176,12 +176,6 @@ class Chay(unittest.TestCase):
         self.assertIn("không khớp", tao.mot({"giong": "st3-f4", "chu": "Hallo", "ma": "0" * 40}, "/tmp", 1)["loi"])
         self.assertIn("không có gì", tao.mot({"giong": "st3-f4", "chu": "…", "ma": hash_audio("st3-f4", "…")}, "/tmp", 1)["loi"])
 
-    def test_nhip_la(self):
-        giay = lambda s: [0] * int(s * tao.TAN_SO)  # noqa: E731
-        self.assertFalse(tao.nhip_la(giay(1.0), "das Haus."))
-        self.assertTrue(tao.nhip_la(giay(6.0), "das Haus."))
-        self.assertTrue(tao.nhip_la(giay(0.6), "Das ist ein ganz langer Satz mit vielen Wörtern."))
-
     def test_doi_cach_doc_thi_tao_lai(self):
         cu = {"text": "die EU", "doc": "die E-U.", "hash": "a"}
         self.assertTrue(con_dung(cu, {}))
@@ -270,6 +264,12 @@ class DocLai(unittest.TestCase):
 
 @unittest.skipIf(np is None, "không có numpy, scipy")
 class AmThanh(unittest.TestCase):
+    def test_nhip_la(self):
+        giay = lambda s: [0] * int(s * tao.TAN_SO)  # noqa: E731
+        self.assertFalse(tao.nhip_la(giay(1.0), "das Haus."))
+        self.assertTrue(tao.nhip_la(giay(6.0), "das Haus."))
+        self.assertTrue(tao.nhip_la(giay(0.6), "Das ist ein ganz langer Satz mit vielen Wörtern."))
+
     def test_lang_lau_giua_cau_la_la(self):
         t = 0.1 * np.sin(2 * np.pi * 220 * np.arange(tao.TAN_SO) / tao.TAN_SO)
         lang = lambda s: np.zeros(int(tao.TAN_SO * s))  # noqa: E731
