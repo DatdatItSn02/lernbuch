@@ -3,8 +3,8 @@
 namespace App\Support\Goi;
 
 /**
- * Giao diện L, đợt 17a: giá mỗi tháng, "Tiết kiệm n%" và các điều Premium thêm so với Free cho trang giá công khai.
- * Cùng cách tính với resources/js/app/lib/giaGoi.ts (màn Gói của app).
+ * Trang giá công khai: giá mỗi tháng, "Tiết kiệm n%", kỳ chọn sẵn và các điều ghi trên thẻ của mỗi gói. Ba phép tính đầu cùng cách
+ * với resources/js/app/lib/giaGoi.ts (màn Gói của app).
  */
 final class GiaGoi
 {
@@ -55,35 +55,40 @@ final class GiaGoi
     }
 
     /**
-     * Tối đa năm điều Premium hơn Free (mục hai gói bằng nhau thì bỏ): loại và số cần để ghi chữ.
+     * Kỳ chọn sẵn trên trang giá, cùng luật với kyMacDinh của giaGoi.ts: ba kỳ trở lên thì kỳ có giá mỗi tháng thấp thứ hai, hai kỳ thì
+     * kỳ rẻ hơn mỗi tháng, một kỳ (hay chỉ có trọn đời) thì kỳ đầu; null khi chưa bán.
      *
-     * @param  array<string, mixed>  $free
-     * @param  array<string, mixed>  $prem
-     * @return list<array<string, mixed>>
+     * @param  list<array{code: string, price: int, period_unit: string, period_count: int}>  $ds
      */
-    public static function namDieu(array $free, array $prem): array
+    public static function kyMacDinh(array $ds): ?string
     {
-        $so = fn (array $q, string $k): int => is_numeric($q[$k] ?? null) ? (int) $q[$k] : 0;
-        $cap = fn (array $q): int => is_array($q['levels'] ?? null) && $q['levels'] !== [] ? (int) max($q['levels']) : 0;
-        $cheDo = fn (array $q): int => is_array($q['modes'] ?? null) ? count($q['modes']) : 0;
-        $ds = [];
+        $xep = array_values(array_filter($ds, fn (array $g) => (self::soThang($g) ?? 0) > 0));
+        usort($xep, fn (array $a, array $b) => $a['price'] / self::soThang($a) <=> $b['price'] / self::soThang($b));
 
-        if ($cap($prem) > $cap($free)) {
-            $ds[] = ['loai' => 'noiDung', 'cap' => $cap($prem)];
+        return $xep === [] ? ($ds[0]['code'] ?? null) : $xep[count($xep) >= 3 ? 1 : 0]['code'];
+    }
+
+    /**
+     * Các điều hiện trên thẻ của một gói ở trang giá, hai gói cùng thứ tự: nội dung, hỏi AI, đề thi thử, bộ thẻ tự tạo, học khi mất
+     * mạng. Mỗi điều là [mã, số]; số âm là không giới hạn; mục gói không có (0) thì bỏ.
+     *
+     * @param  array<string, mixed>  $quyen
+     * @return list<array{0: string, 1: int}>
+     */
+    public static function cacDieu(array $quyen, bool $premium): array
+    {
+        $so = fn (string $k): int => is_numeric($quyen[$k] ?? null) ? (int) $quyen[$k] : 0;
+        $cap = is_array($quyen['levels'] ?? null) && $quyen['levels'] !== [] ? (int) max($quyen['levels']) : 0;
+        $ds = [$premium ? ['noiDung', $cap ?: 6] : ['noiDungFree', 0]];
+
+        foreach (['ai' => 'ai_daily', 'de' => 'exam_prep', 'boThe' => 'custom_decks'] as $ma => $khoa) {
+            if ($so($khoa) !== 0) {
+                $ds[] = [$ma, $so($khoa)];
+            }
         }
-        if ($cheDo($prem) > $cheDo($free)) {
-            $ds[] = ['loai' => 'modes', 'prem' => $cheDo($prem), 'free' => $cheDo($free)];
-        }
-        if (($prem['offline'] ?? false) === true && ($free['offline'] ?? false) !== true) {
-            $ds[] = ['loai' => 'offline'];
-        }
-        $ba = ['custom_decks', 'dictation_links', 'exam_prep'];
-        if (array_filter($ba, fn ($k) => $so($prem, $k) >= 0) === [] && array_filter($ba, fn ($k) => $so($free, $k) >= 0) !== []) {
-            $ds[] = ['loai' => 'gioiHan', 'free' => array_map(fn ($k) => $so($free, $k), $ba)];
-        }
-        $ai = $so($prem, 'ai_daily');
-        if ($ai !== $so($free, 'ai_daily') && ($ai < 0 || $ai > $so($free, 'ai_daily'))) {
-            $ds[] = ['loai' => 'ai', 'prem' => $ai, 'free' => $so($free, 'ai_daily')];
+
+        if (($quyen['offline'] ?? false) === true) {
+            $ds[] = ['offline', 0];
         }
 
         return $ds;

@@ -244,6 +244,13 @@ function TheoCap({ d, capChon, cham }: { d: DanhSachBaiTap; capChon: string; cha
     );
 }
 
+/**
+ * Số cột của hàng Luyện nhanh theo số ô: bốn ô nằm trọn một hàng, cả ở điện thoại (người dùng 27/12/2026); máy rất hẹp thì cột rộng
+ * theo tên. Có thêm Số nhiều là năm ô thì một hàng khi đủ chỗ. Câu sai không tính ở đây: nó là một dòng riêng bên dưới.
+ */
+const COT_NHANH: Record<number, string> = { 2: 'grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-4 max-[359px]:grid-cols-[repeat(4,auto)]', 5: 'grid-cols-3 sm:grid-cols-5' };
+const O_NHANH = 'flex h-full items-center justify-center rounded-md text-center text-label leading-tight font-semibold transition-colors duration-200 hover:bg-tim-tint';
+
 type OCuaKyNang = { skill: KyNang; to: string; anh: string; duc: string; khoa: Khoa };
 
 /**
@@ -276,13 +283,12 @@ export function BaiTap() {
               ] satisfies OCuaKyNang[])
             : []),
     ];
-    const nhanh: { to: string; Icon: LucideIcon; ten: string; nhan?: string }[] = [
+    const nhanh: { to: string; Icon: LucideIcon; ten: string }[] = [
         ...(coBo ? [{ to: `/bai-tap/lam${truyVan({ n: 15 })}`, Icon: Shuffle, ten: t('luyenTapL.tronCau') }] : []),
         { to: '/bai-tap/dien-cau', Icon: PencilLine, ten: t('luyenTapL.dienCau') },
         { to: '/bai-tap/chia-dong-tu', Icon: Table2, ten: t('luyenTapL.dongTu') },
         ...(coSoNhieu ? [{ to: '/so-nhieu', Icon: Tally5, ten: t('luyenTapL.soNhieu') }] : []),
         ...(coAi ? [{ to: '/bai-tap/viet-cau', Icon: MessageSquareText, ten: t('luyenTapL.vietCau') }] : []),
-        ...(sai > 0 ? [{ to: `/bai-tap/lam${truyVan({ on: 1, n: 15 })}`, Icon: RefreshCcw, ten: `${t('luyenTapL.cauSai')} · ${so(sai)}`, nhan: t('luyenTapL.cauSaiNhan', { n: so(sai) }) }] : []),
     ];
     const lopTra = 'inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-4 hover:decoration-2';
 
@@ -297,27 +303,29 @@ export function BaiTap() {
                         </li>
                     ))}
                 </ul>
-                <div className="mt-7 grid items-start gap-6 lg:grid-cols-[1.1fr_1fr]">
+                <div className="mt-7 grid gap-6 lg:grid-cols-[1.1fr_1fr]">
                     <OThiThu />
-                    <div>
+                    <div className="flex flex-col">
                         <h2 id={idNhanh} className="mb-2 text-label font-semibold text-ink-2">
                             {t('luyenTapL.luyenNhanh')}
                         </h2>
-                        <ul aria-labelledby={idNhanh} className="grid grid-cols-3 gap-2">
+                        <ul aria-labelledby={idNhanh} data-luyen-nhanh className={`grid flex-1 gap-2 ${COT_NHANH[nhanh.length] ?? 'grid-cols-3'}`}>
                             {nhanh.map((x) => (
                                 <li key={x.to}>
-                                    <Link
-                                        to={x.to}
-                                        aria-label={x.nhan}
-                                        className={`flex min-h-[76px] flex-col items-center justify-center gap-1.5 rounded-md p-1.5 text-center text-label leading-tight font-semibold transition-colors duration-200 hover:bg-tim-tint ${
-                                            x.nhan ? 'bg-danger-tint' : 'bg-sunken'
-                                        }`}
-                                    >
-                                        <x.Icon size={22} aria-hidden="true" className={x.nhan ? 'text-pen' : 'text-ink-2'} />
+                                    <Link to={x.to} className={`${O_NHANH} min-h-[76px] flex-col gap-1.5 bg-sunken p-1`}>
+                                        <x.Icon size={22} aria-hidden="true" className="text-ink-2" />
                                         {x.ten}
                                     </Link>
                                 </li>
                             ))}
+                            {sai > 0 && (
+                                <li className="col-span-full">
+                                    <Link to={`/bai-tap/lam${truyVan({ on: 1, n: 15 })}`} aria-label={t('luyenTapL.cauSaiNhan', { n: so(sai) })} className={`${O_NHANH} min-h-12 gap-2 bg-danger-tint px-3`}>
+                                        <RefreshCcw size={20} aria-hidden="true" className="text-pen" />
+                                        {t('luyenTapL.cauSai')} · {so(sai)}
+                                    </Link>
+                                </li>
+                            )}
                         </ul>
                     </div>
                 </div>

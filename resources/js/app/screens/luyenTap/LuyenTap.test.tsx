@@ -183,6 +183,35 @@ describe('Bài tập', () => {
         expect(await screen.findByRole('link', { name: 'Viết câu' })).toBeTruthy();
     });
 
+    it('Kỹ năng (27/12/2026): bốn ô Luyện nhanh nằm một hàng, cả khi có câu sai; Câu sai là dòng riêng bên dưới', async () => {
+        const cot = () => document.querySelector('[data-luyen-nhanh]')!.className;
+        const o = () => [...document.querySelectorAll('[data-luyen-nhanh] > li')].map((li) => [li.textContent, li.className]);
+        const coAi = () => ({ json: { data: toiMau({ ai: { state: 'ready' } as never }) } });
+        const bo = (sai: number, soNhieu: boolean) => ({
+            json: { data: { ...DS_BAI_TAP, sets: DS_BAI_TAP.sets.filter((s) => soNhieu || s.section !== 'plural').map((s, i) => ({ ...s, weak: i === 0 ? sai : 0 })) } },
+        });
+
+        giaApi({ 'GET /api/v1/bai-tap': () => bo(0, false), 'GET /api/v1/toi': coAi });
+        const { unmount } = renderAppCoTaiKhoan('/bai-tap');
+        await waitFor(() => expect(o().map(([ten]) => ten)).toEqual(['Trộn câu', 'Điền câu', 'Động từ', 'Viết câu']));
+        expect(cot()).toMatch(/(^| )grid-cols-4( |$)/);
+        unmount();
+
+        giaApi({ 'GET /api/v1/bai-tap': () => bo(12, false), 'GET /api/v1/toi': coAi });
+        const lan2 = renderAppCoTaiKhoan('/bai-tap');
+        await waitFor(() => expect(o()).toHaveLength(5));
+        expect(o()[4]).toEqual(['Câu sai · 12', 'col-span-full']);
+        expect(cot()).toMatch(/(^| )grid-cols-4( |$)/);
+        expect(screen.getByRole('link', { name: 'Câu sai, 12 câu' }).getAttribute('href')).toBe('/bai-tap/lam?on=1&n=15');
+        lan2.unmount();
+
+        // Có thêm Số nhiều: năm ô, một hàng khi đủ chỗ
+        giaApi({ 'GET /api/v1/bai-tap': () => bo(0, true), 'GET /api/v1/toi': coAi });
+        renderAppCoTaiKhoan('/bai-tap');
+        await waitFor(() => expect(o()).toHaveLength(5));
+        expect(cot()).toContain('sm:grid-cols-5');
+    });
+
     it('Kỹ năng: ảnh hỏng thì ô vẫn còn tên và vẫn bấm được', async () => {
         giaApi({ 'GET /api/v1/bai-tap': () => ({ json: { data: DS_BAI_TAP } }) });
         renderApp('/bai-tap');

@@ -1,7 +1,9 @@
 {{-- Các khối của bài ngữ pháp cho trang công khai (G5 tuần 2), theo components/KhoiNguPhap.tsx của app, khác ba điểm: không tô
-     đậm, không tách câu (chỉ xuống dòng theo \n), không có nút Hỏi AI. Biến: $khoi, $tieng. Mọi chữ in bằng {{ }}, trừ khối md (Str::markdown, thoát HTML). --}}
+     đậm, không tách câu (chỉ xuống dòng theo \n), không có nút Hỏi AI. Biến: $khoi, $tieng, $tenBai (tên đang là h1 của trang), $chuong
+     (bảng tra của ThanBai::linkChuong). Mọi chữ in bằng {{ }}, trừ khối md (Str::markdown, thoát HTML). --}}
 @php
     use App\Support\CongKhai\ChuNguPhap;
+    use App\Support\CongKhai\ThanBai;
 
     // Gom li, kv liền nhau thành một nhóm
     $nhom = [];
@@ -20,6 +22,12 @@
     $chu = fn (?string $x) => ChuNguPhap::chonTieng(ChuNguPhap::tachTieng((string) $x), $tieng);
     $chuL = fn (mixed $L) => is_array($L) ? ChuNguPhap::chonTieng($L, $tieng) : null;
     $hop = ['tip' => __('Mẹo'), 'recap' => __('Nhắc lại'), 'note' => __('Lưu ý')];
+    // Hộp trích trong bài markdown: chữ mở đầu cho biết là mẹo, điều cần nhớ hay chỗ dễ sai, để tô đúng màu của loại đó
+    $loaiHop = ['Tipp' => 'tip', 'Tip' => 'tip', 'Merkhilfe' => 'recap', 'Merke' => 'recap', 'Remember' => 'recap', 'Achtung' => 'note', 'Careful' => 'note', 'Vorsicht' => 'note'];
+    $md = fn (string $chu) => preg_replace_callback('/<blockquote>(\s*<p><strong>(\w+):?<\/strong>)/u',
+        fn (array $m) => isset($loaiHop[$m[2]]) ? '<blockquote data-loai="'.$loaiHop[$m[2]].'">'.$m[1] : $m[0],
+        ThanBai::bocBang(ThanBai::linkChuong(\Illuminate\Support\Str::markdown(ThanBai::boGhiChu($chu), ['html_input' => 'escape', 'allow_unsafe_links' => false]), $chuong ?? []), __('Bảng, cuộn ngang để xem thêm')));
+    $soPhan = 0;
 @endphp
 @foreach ($nhom as $k)
     @php $langKhoi = ($k['vi'] ?? false) ? 'vi' : null; @endphp
@@ -46,11 +54,17 @@
             </dl>
             @break
         @case('h2')
-            <h2 @if ($langKhoi) lang="vi" @endif class="mt-8 border-b border-line pb-1 text-title font-bold">{{ ChuNguPhap::tieuDePhan((string) ($k['x'] ?? '')) }}</h2>
+            @php $tenPhan = ThanBai::boMa(ChuNguPhap::tieuDePhan((string) ($k['x'] ?? ''))); @endphp
+            {{-- Phần đầu trùng tên bài thì không nhắc lại tên ngay dưới tên --}}
+            @if (++$soPhan === 1 && $tenPhan === ($tenBai ?? null))
+                <span id="phan-1"></span>
+            @else
+                <h2 id="phan-{{ $soPhan }}" @if ($langKhoi) lang="vi" @endif>{{ $tenPhan }}</h2>
+            @endif
             @break
         @case('h3')
             @php $c = $chu(ChuNguPhap::tieuDeNho((string) ($k['x'] ?? ''))); @endphp
-            <h3 @if ($c && $c['lang']) lang="{{ $c['lang'] }}" @elseif ($langKhoi) lang="vi" @endif class="mt-5 font-bold">{{ $c['text'] ?? '' }}</h3>
+            <h3 @if ($c && $c['lang']) lang="{{ $c['lang'] }}" @elseif ($langKhoi) lang="vi" @endif>{{ $c['text'] ?? '' }}</h3>
             @break
         @case('p')
             @php $c = $chu($k['x'] ?? ''); @endphp
@@ -62,8 +76,8 @@
         @case('recap')
         @case('note')
             @php $c = $chu($k['x'] ?? ''); @endphp
-            <aside class="mt-4 rounded-md bg-sunken px-4 py-3">
-                <p class="text-label font-bold">{{ $hop[$k['t']] }}</p>
+            <aside class="lb-ck-hop" data-loai="{{ $k['t'] }}">
+                <p>{{ $hop[$k['t']] }}</p>
                 <div @if ($c && $c['lang']) lang="{{ $c['lang'] }}" @elseif ($langKhoi) lang="vi" @endif class="mt-1">
                     @foreach (ChuNguPhap::cacDong($c['text'] ?? '') as $d)<span class="block">{{ $d }}</span>@endforeach
                 </div>
@@ -72,8 +86,8 @@
         @case('tipl')
             @php $c = $chuL($k['L'] ?? null); @endphp
             @if ($c)
-                <aside class="mt-4 rounded-md bg-sunken px-4 py-3">
-                    <p class="text-label font-bold">{{ $hop['tip'] }}</p>
+                <aside class="lb-ck-hop" data-loai="tip">
+                    <p>{{ $hop['tip'] }}</p>
                     <div lang="{{ $c['lang'] }}" class="mt-1">
                         @foreach (ChuNguPhap::cacDong($c['text']) as $d)<span class="block">{{ $d }}</span>@endforeach
                     </div>
@@ -82,8 +96,8 @@
             @break
         @case('fm')
             @php $c = $chuL($k['L'] ?? null); @endphp
-            <div class="mt-4 border-y-[1.5px] border-line-strong py-3">
-                <p lang="de" class="text-title font-bold break-words">{{ $k['x'] ?? '' }}</p>
+            <div class="lb-ck-mau-cau">
+                <p lang="de">{{ $k['x'] ?? '' }}</p>
                 @if ($c)<p lang="{{ $c['lang'] }}" class="text-ink-2">{{ $c['text'] }}</p>@endif
             </div>
             @break
@@ -92,7 +106,7 @@
                 $c = isset($k['L']) ? $chuL($k['L']) : (isset($k['tr']) ? $chu($k['tr']) : null);
                 $langDich = $c && $c['lang'] ? $c['lang'] : $langKhoi;
             @endphp
-            <div class="mt-2 border-l-[3px] border-line-strong py-0.5 pl-3">
+            <div class="lb-ck-vd">
                 <p lang="de" class="font-semibold break-words">
                     @foreach (explode("\n", (string) ($k['x'] ?? '')) as $n => $d)
                         <span class="block">@if ($n === 0 && filled($k['who'] ?? null))<span class="font-normal text-ink-2">{{ $k['who'] }} · </span>@endif{{ $d }}</span>
@@ -102,8 +116,9 @@
             </div>
             @break
         @case('tbl')
-            <div @if ($langKhoi) lang="vi" @endif class="mt-4 overflow-x-auto">
-                <table class="border-collapse text-left">
+            @php $cuon = collect($k['rows'] ?? [])->max(fn ($h) => is_array($h) ? count($h) : 0) >= 4; @endphp
+            <div @if ($langKhoi) lang="vi" @endif class="lb-ck-bang" @if ($cuon) tabindex="0" role="region" aria-label="{{ __('Bảng, cuộn ngang để xem thêm') }}" @endif>
+                <table>
                     <tbody>
                         @foreach (($k['rows'] ?? []) as $hang)
                             <tr>
@@ -114,11 +129,11 @@
                                         $kieu = (int) ($o[2] ?? 0);
                                     @endphp
                                     @if ($kieu === 1)
-                                        <th scope="col" @if ($gop > 1) colspan="{{ $gop }}" @endif class="border border-line bg-sunken px-3 py-1.5 align-top font-semibold">{{ (string) ($o[0] ?? '') }}</th>
+                                        <th scope="col" @if ($gop > 1) colspan="{{ $gop }}" @endif>{{ (string) ($o[0] ?? '') }}</th>
                                     @elseif ($kieu === 2)
-                                        <th scope="row" @if ($gop > 1) colspan="{{ $gop }}" @endif class="border border-line px-3 py-1.5 align-top font-semibold">{{ (string) ($o[0] ?? '') }}</th>
+                                        <th scope="row" @if ($gop > 1) colspan="{{ $gop }}" @endif>{{ (string) ($o[0] ?? '') }}</th>
                                     @else
-                                        <td @if ($gop > 1) colspan="{{ $gop }}" @endif class="border border-line px-3 py-1.5 align-top">{{ (string) ($o[0] ?? '') }}</td>
+                                        <td @if ($gop > 1) colspan="{{ $gop }}" @endif>{{ (string) ($o[0] ?? '') }}</td>
                                     @endif
                                 @endforeach
                             </tr>
@@ -129,9 +144,7 @@
             @break
         @case('md')
             {{-- Đức–Anh đợt 2: thân markdown của bài nhập từ khoá học; HTML trong chữ bị thoát, không nhận link nguy hiểm --}}
-            <div class="lb-md mt-4 [&_table]:border-collapse [&_td]:border [&_td]:border-line [&_td]:px-3 [&_td]:py-1.5 [&_th]:border [&_th]:border-line [&_th]:px-3 [&_th]:py-1.5 [&_table]:block [&_table]:overflow-x-auto [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mt-3 [&_blockquote]:border-l-[3px] [&_blockquote]:border-line-strong [&_blockquote]:pl-3">
-                {!! \Illuminate\Support\Str::markdown((string) ($k['x'] ?? ''), ['html_input' => 'escape', 'allow_unsafe_links' => false]) !!}
-            </div>
+            <div class="lb-md">{!! $md((string) ($k['x'] ?? '')) !!}</div>
             @break
     @endswitch
 @endforeach

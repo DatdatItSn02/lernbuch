@@ -285,23 +285,32 @@ final class CongKhai
 
         $du = (int) $dong->is_public === 1;
         $khoi = $b['blocks'];
+        // Tên các phần (tiêu đề h2) của cả bài, để người đọc biết trong app còn những gì; nội dung phần chưa hiện vẫn không ra HTML
+        $phan = array_values(array_map(fn (array $k) => ThanBai::boMa(ChuNguPhap::tieuDePhan((string) ($k['x'] ?? ''))),
+            array_filter($khoi, fn ($k) => is_array($k) && ($k['t'] ?? null) === 'h2')));
         $conLai = 0;
 
         if (! $du) {
             [$khoi, $conLai] = self::moDau($khoi);
         }
 
+        $daHien = count($phan) - $conLai;
+
         $daCongKhai = self::cacBai()->whereIn('grammar_lessons.slug', array_filter([$b['prev']['slug'] ?? null, $b['next']['slug'] ?? null]))
             ->pluck('grammar_lessons.slug')->all();
         $ben = fn (?array $x) => $x !== null && in_array($x['slug'], $daCongKhai, true)
-            ? ['url' => self::duongBai($tieng, $x['slug']), 'ten' => ChuNguPhap::tenBai(['title' => $x['title']])] : null;
+            ? ['url' => self::duongBai($tieng, $x['slug']), 'ten' => MucLucNguPhap::tenGon(ChuNguPhap::tenBai(['title' => $x['title']]), $x['slug'])] : null;
 
         return [
             'slug' => $b['slug'],
-            'ten' => ChuNguPhap::tenBai($b),
+            'ten' => MucLucNguPhap::tenGon(ChuNguPhap::tenBai($b), $b['slug']),
             'level' => $b['level'],
-            'chapter' => $b['chapter'],
+            'chapter' => MucLucNguPhap::cacY((string) ($b['chapter']['name'] ?? ''))[0] ?? null,
+            'parts' => array_map(fn (string $ten, int $i) => ['ten' => $ten, 'co' => $i < $daHien], $phan, array_keys($phan)),
             'blocks' => $khoi,
+            // Chương khác được nhắc trong bài ("see K20") thành link: chỉ tra khi bài có mã chương
+            'chuong' => preg_match('/\bK\d{2}/', (string) json_encode($khoi)) === 1
+                ? ThanBai::cacBaiTheoChuong(self::cacBai()->where('grammar_lessons.slug', 'like', 'lw-k%')->pluck('grammar_lessons.slug'), fn (string $s) => self::duongBai($tieng, $s)) : [],
             'full' => $du,
             'rest' => $conLai,
             'machine' => collect($khoi)->contains(fn ($k) => is_array($k) && ($k['mt'] ?? false) === true),

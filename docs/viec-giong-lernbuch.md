@@ -102,3 +102,18 @@ Trên máy chủ từ 26/12/2026: **48.724 chữ, 39,6 giờ tiếng, 888 MB** (
 - Người học báo chữ đọc sai: thử cách viết (`thu_doc.py`), ghi vào `cach-doc.json`, `tao` với `lam_lai`, rồi `chep` (hỏi người dùng trước).
 - Ngoài phạm vi: file giọng chậm (nút chậm đang phát file thường ở tốc độ 0,75, giữ cao độ); đọc lời của AI và thẻ tự viết bằng giọng này (cần máy chủ tạo tiếng ngay lúc đó).
 - Đường ống cũ `audio.yml` (Piper) và 8.466 file Piper trên máy chủ vẫn để đó, không dùng khi giọng Lernbuch đang bật; bỏ thì hỏi người dùng.
+
+## 10. Các câu đọc của trang không đăng nhập (`public/am-thanh`)
+
+Trang giới thiệu có tám câu tiếng Đức bấm nghe được (sáu câu của sáu chặng ở `app/Support/Chang.php`, câu và từ mẫu của phần Kỹ năng). Trang này không dùng thư mục audio của máy chủ, nên tám file nằm thẳng trong kho: `public/am-thanh/<mã>.mp3`, giọng F4, tên tính từ chữ như mọi file của bộ giọng (`AmThanh::hash`). Không có file thì trang tự bỏ nút nghe; `ChangTest` báo câu thiếu file và file thừa.
+
+Đổi một câu:
+
+```bash
+# Mô hình (khoảng 400 MB, một lần): thư mục đích là tham số đầu, đừng gọi kèm --help
+python3 tools/giong/tai_mo_hinh.py ~/mo-hinh
+# can.jsonl, mỗi dòng: {"giong": "st3-f4", "chu": "Einen Kaffee, bitte!", "ma": "<AmThanh::hash('st3-f4', chữ)>"}
+python3 tools/giong/tao.py --vao can.jsonl --ra ra --mo-hinh ~/mo-hinh --tien-trinh 1 --luong 2
+```
+
+Xem cột `chep`, `lech` trong `ra/manifest-*.jsonl` (lời máy nghe chép được, 0 là nghe đúng), chép file MP3 vào `public/am-thanh`, xoá file của câu cũ. Câu "Ich nehme eine Zimtschnecke und einen Kaffee." còn có mốc bắt đầu của từng từ (mili giây) ở `$tuMon` trong `resources/views/trang-chu-l.blade.php`: đổi file đó thì đo lại mốc, không thì chữ hiện lệch với giọng đọc.

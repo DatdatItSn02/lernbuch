@@ -731,9 +731,9 @@ test.describe('trang công khai ở giao diện L', () => {
 
         const batSkin = () => page.evaluate(() => (document.documentElement.dataset.skin = 'l'));
 
-        // Bảng màu L có tác dụng ở trang công khai (đợt 9: không cần data-skin, nền đầu trang là màu giấy L)
+        // Bảng màu L có tác dụng ở trang công khai (đợt 9: không cần data-skin, nền trang là màu giấy L)
         await page.goto('/vi/preise');
-        expect(await page.locator('header').first().evaluate((h) => getComputedStyle(h).backgroundColor)).toBe('oklch(0.975 0.008 75)');
+        expect(await page.locator('body').evaluate((h) => getComputedStyle(h).backgroundColor)).toBe('oklch(0.975 0.008 75)');
 
         const khung = info.project.use.viewport ?? { width: 1280, height: 800 };
         for (const [ten, duong] of [
@@ -930,23 +930,145 @@ test.describe('trang chủ L, đợt 15', () => {
         await kiemMan(page, 'trang-chu-dot-15');
     });
 
-    test('không giảm chuyển động: câu trả lời tiếng Đức đổi sau vài giây; nút Chương sau cuộn dải chương', async ({ page }) => {
+    test('không giảm chuyển động: câu trả lời tiếng Đức đổi sau vài giây', async ({ page }) => {
         await page.emulateMedia({ reducedMotion: 'no-preference' });
-        await page.setViewportSize({ width: 1280, height: 800 });
         await page.goto('/');
         const dap = page.locator('[data-dap]');
         const dau = await dap.textContent();
         await expect.poll(() => dap.textContent(), { timeout: 6000 }).not.toBe(dau);
+    });
 
-        const dai = page.locator('.lb-tc-dai');
-        if ((await dai.count()) === 0) return;
-        await dai.scrollIntoViewIfNeeded();
-        const sau = page.locator('[data-cuon-dai="1"]');
-        if (!(await sau.isVisible())) return;
-        const x0 = await dai.evaluate((e) => e.scrollLeft);
-        const coCuon = await dai.evaluate((e) => e.scrollWidth > e.clientWidth);
-        await sau.click();
-        if (coCuon) await expect.poll(() => dai.evaluate((e) => e.scrollLeft)).toBeGreaterThan(x0);
+    // Làm lại 27/12/2026 (docs/viec-trang-cong-khai.md). Database thử chỉ có chương A1 nên máy chủ in một bậc: nhân bậc đó và phần chữ
+    // của nó thành đủ sáu chặng ngay trong HTML trả về, để kiểm script và CSS như trên web thật.
+    test('lộ trình: bậc thang sáu chặng chọn bằng chuột, bấm, phím mũi tên; mỗi lúc một chặng hiện chữ; không còn mã chương', async ({ page, isMobile }) => {
+        await page.route(
+            (u) => u.pathname === '/',
+            async (r) => {
+                const res = await r.fetch();
+                const html = await res.text();
+                const nhan = (mau: RegExp, doi: (x: string, n: number) => string) => (h: string) => h.replace(mau, (x) => [1, 2, 3, 4, 5, 6].map((n) => doi(x, n)).join(''));
+                const bac = nhan(/<label class="lb-bac-mot"[\s\S]*?<\/label>/, (x, n) => {
+                    const y = x.replace('--i: 0', `--i: ${n - 1}`).replace('value="1"', `value="${n}"`).replace('chang-1', `chang-${n}`).replace('A1', ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'][n - 1]);
+                    return n === 1 ? y : y.replace(/ checked/, '').replace(/<small>.*?<\/small>/, '');
+                });
+                const chu = nhan(/<div class="lb-tc-o"[\s\S]*?<\/div>/, (x, n) => x.replace('data-o="1"', `data-o="${n}"`).replace('chang-1', `chang-${n}`).replace('<h3>', `<h3>${n}. `));
+                await r.fulfill({ response: res, body: chu(bac(html)) });
+            },
+        );
+        await page.goto('/');
+        const nhom = page.getByRole('group', { name: 'Các chặng' });
+        await expect(nhom.getByRole('radio')).toHaveCount(6);
+        await expect(page.locator('.lb-tc-leo')).not.toContainText(/K\d{2}/);
+        const hien = () => page.locator('.lb-tc-o').evaluateAll((ds) => ds.filter((d) => getComputedStyle(d).visibility === 'visible').map((d) => (d as HTMLElement).dataset.o));
+        const bac = (n: number) => page.locator('.lb-bac-mot').nth(n - 1);
+        await nhom.scrollIntoViewIfNeeded();
+        expect(await hien()).toEqual(['1']);
+
+        // Bấm hay chạm vào bậc
+        await bac(4).click();
+        await expect(nhom.getByRole('radio').nth(3)).toBeChecked();
+        await expect.poll(hien).toEqual(['4']);
+        // Phím mũi tên đi từng bậc, chữ của bậc là phần mô tả của ô chọn
+        await nhom.getByRole('radio').nth(3).focus();
+        await page.keyboard.press('ArrowRight');
+        await expect(nhom.getByRole('radio').nth(4)).toBeChecked();
+        await expect(nhom.getByRole('radio').nth(4)).toHaveAccessibleDescription(/^5\. /);
+        await expect.poll(hien).toEqual(['5']);
+        // Rê chuột: đi qua bậc nào thì chọn bậc đó, và bậc nở ra không đẩy con trỏ sang bậc khác
+        if (!isMobile) {
+            for (const n of [6, 3, 1, 2]) {
+                await bac(n).hover({ position: { x: 8, y: 60 } });
+                await expect.poll(hien).toEqual([String(n)]);
+                await page.waitForTimeout(900);
+                expect(await hien()).toEqual([String(n)]);
+            }
+        }
+        // Chữ không đè lên ảnh của bậc ở mọi chặng
+        for (const n of [1, 2, 3, 4, 5, 6]) {
+            await nhom.getByRole('radio').nth(n - 1).check({ force: true });
+            await expect.poll(hien).toEqual([String(n)]);
+            const cach = await page.evaluate((cap) => {
+                const o = document.querySelector(`.lb-tc-o[data-o="${cap}"]`)!;
+                const chu = [...o.children].map((c) => {
+                    const v = document.createRange();
+                    v.selectNodeContents(c);
+                    return v.getBoundingClientRect();
+                });
+                const bacs = [...document.querySelectorAll('.lb-tc-bac .lb-bac-mot')].map((b) => b.getBoundingClientRect());
+                return chu.some((c) => bacs.some((b) => c.left < b.right && b.left < c.right && c.top < b.bottom && b.top < c.bottom));
+            }, n);
+            expect(cach, `chữ của chặng ${n} đè lên bậc thang`).toBe(false);
+        }
+        await kiemMan(page, 'lo-trinh-6-chang');
+        await page.setViewportSize({ width: 320, height: 640 });
+        await kiemMan(page, 'lo-trinh-6-chang-320');
+    });
+
+    test('kỹ năng: một câu, mỗi kỹ năng một việc làm thử; khối không nhảy cao thấp; đạt WCAG ở mọi trạng thái', async ({ page }) => {
+        await page.goto('/');
+        const san = page.locator('[data-ky-nang]');
+        const ky = san.getByRole('group', { name: 'Chọn một kỹ năng' }).getByRole('radio');
+        await expect(ky).toHaveCount(6);
+        await expect(page.getByRole('heading', { level: 2, name: 'Một câu, sáu cách học' })).toBeAttached();
+        await san.scrollIntoViewIfNeeded();
+        const cao = new Set<number>();
+        const viec = (ma: string) => san.locator(`.lb-tc-viec[data-ky="${ma}"]`);
+        const cau = () => san.locator('.lb-tc-t').evaluateAll((ds) => ds.filter((d) => (d as HTMLElement).offsetWidth > 0).sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top || a.getBoundingClientRect().left - b.getBoundingClientRect().left).map((d) => [...d.querySelectorAll('b')].filter((x) => x.offsetWidth > 0).map((x) => x.textContent).join('')));
+        const xem = async (ma: string) => {
+            await expect(viec(ma)).toBeVisible();
+            for (const khac of ['nghe', 'doc', 'ngu-phap', 'bai-tap', 'viet', 'noi'].filter((x) => x !== ma)) await expect(viec(khac)).toBeHidden();
+            cao.add(Math.round((await san.boundingBox())!.height));
+            await kiemMan(page, `ky-nang-${ma}`);
+        };
+
+        await xem('nghe');
+        await ky.first().focus();
+        await page.keyboard.press('ArrowRight');
+        await xem('doc');
+        await expect(san.locator('.lb-tc-t small').first()).toBeVisible();
+
+        await page.keyboard.press('ArrowRight');
+        await xem('ngu-phap');
+        expect((await cau()).slice(0, 2)).toEqual(['Ich', 'nehme']);
+        await viec('ngu-phap').getByRole('checkbox').check({ force: true });
+        expect((await cau()).slice(0, 3)).toEqual(['Heute', 'nehme', 'ich']);
+        await xem('ngu-phap');
+
+        await ky.nth(3).check({ force: true });
+        await xem('bai-tap');
+        await viec('bai-tap').getByRole('radio', { name: 'eine', exact: true }).check({ force: true });
+        await expect(viec('bai-tap').getByRole('status')).toContainText('Chưa đúng');
+        await xem('bai-tap');
+        await viec('bai-tap').getByRole('radio', { name: 'einen', exact: true }).check({ force: true });
+        await expect(viec('bai-tap').getByRole('status')).toContainText('Đúng rồi');
+        await xem('bai-tap');
+
+        await ky.nth(4).check({ force: true });
+        await xem('viet');
+        await viec('viet').getByRole('checkbox').check({ force: true });
+        await expect(viec('viet').getByText('Zimtschnecke là die, nên „ein“ thành „eine“.')).toBeVisible();
+        await xem('viet');
+
+        await ky.nth(5).check({ force: true });
+        await xem('noi');
+        await expect(san.locator('.t-z i')).toBeVisible();
+        expect(Math.max(...cao) - Math.min(...cao), `các chiều cao: ${[...cao].join(', ')}`).toBeLessThanOrEqual(2);
+    });
+
+    test('nút nghe: từng từ hiện theo giọng đọc, đọc xong thì cả câu hiện; file có thật', async ({ page }) => {
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
+        await page.goto('/');
+        const nut = page.locator('[data-ky-nang] [data-theo-chu]');
+        await nut.scrollIntoViewIfNeeded();
+        const file = (await nut.getAttribute('data-nghe'))!;
+        const r = await page.request.get(file);
+        expect(r.status()).toBe(200);
+        expect(r.headers()['content-type']).toContain('audio');
+        const tu = page.locator('.lb-tc-t[data-luc]');
+        await expect(page.locator('.lb-tc-t[data-hien-chu]')).toHaveCount(0);
+        await nut.click();
+        await expect(page.locator('.lb-tc-t[data-hien-chu]')).toHaveCount(await tu.count(), { timeout: 15_000 });
+        await expect(nut).not.toHaveAttribute('data-dang', '');
     });
 
     for (const [rong, cao] of [

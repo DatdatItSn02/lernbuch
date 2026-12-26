@@ -9,23 +9,20 @@ use Illuminate\Support\Facades\DB;
 /** Số liệu của trang chủ: nội dung đang xuất bản, đếm từ database, nhớ đệm một giờ (không viết cứng số). */
 final class TrangChu
 {
-    /** Đợt 15 đổi khoá (thêm .v2): nhớ đệm dạng cũ chỉ có the, bai, cau còn trên máy chủ tới một giờ sau deploy. */
-    public const KHOA_NHO = 'trang-chu.so-lieu.v2';
+    /** Đổi dạng số liệu thì đổi khoá (.v2 đợt 15, .v3 27/12/2026): nhớ đệm dạng cũ còn trên máy chủ tới một giờ sau deploy. */
+    public const KHOA_NHO = 'trang-chu.so-lieu.v3';
 
-    public const MAC_DINH = ['the' => 0, 'bai' => 0, 'cau' => 0, 'nghe' => 0, 'doc' => 0, 'viet' => 0, 'noi' => 0, 'chuong' => 0, 'capCao' => 0, 'caps' => [], 'chuongDau' => []];
+    public const MAC_DINH = ['the' => 0, 'bai' => 0, 'cau' => 0, 'nghe' => 0, 'doc' => 0, 'viet' => 0, 'noi' => 0, 'chuong' => 0, 'capCao' => 0, 'caps' => [], 'dau' => ''];
 
     /** Tên cấp theo course_chapters.level (1–6). */
     public const CAP = [1 => 'A1', 2 => 'A2', 3 => 'B1', 4 => 'B2', 5 => 'C1', 6 => 'C2'];
 
-    /** Số chương đầu hiện ở dải ảnh của trang chủ (giao diện L, đợt 15). */
-    public const SO_CHUONG_DAU = 12;
-
     /**
      * the, bai, cau: thẻ chung, bài ngữ pháp, câu bài tập. Đợt 15 thêm: nghe, doc, viet, noi (bài nghe của thư viện, bài đọc,
      * đề viết, câu nói đọc theo), chuong (chương khoá học), capCao (cấp cao nhất có chương, 0 khi không có), caps (các cấp có
-     * chương, tăng dần), chuongDau (12 chương đầu của cấp thấp nhất: mã, tên Đức, có ảnh bìa hay không).
+     * chương, tăng dần), dau (tên Đức của chương đầu tiên, rỗng khi chưa có chương).
      *
-     * @return array{the: int, bai: int, cau: int, nghe: int, doc: int, viet: int, noi: int, chuong: int, capCao: int, caps: list<int>, chuongDau: list<array{code: string, title: string, anh: bool}>}
+     * @return array{the: int, bai: int, cau: int, nghe: int, doc: int, viet: int, noi: int, chuong: int, capCao: int, caps: list<int>, dau: string}
      */
     public static function soLieu(): array
     {
@@ -34,17 +31,6 @@ final class TrangChu
             $dem = fn (string $bang): Builder => DB::table($bang)->whereNull('deleted_at')->where('status', 'published');
 
             $caps = array_values(array_map('intval', $dem('course_chapters')->distinct()->orderBy('level')->pluck('level')->all()));
-            $chuongDau = [];
-
-            if ($caps !== []) {
-                $chuongDau = $dem('course_chapters')->where('level', $caps[0])->orderBy('sort')->orderBy('id')
-                    ->limit(self::SO_CHUONG_DAU)->get(['code', 'title_de'])
-                    ->map(fn (object $c): array => [
-                        'code' => (string) $c->code,
-                        'title' => (string) $c->title_de,
-                        'anh' => is_file(public_path('anh/bia/'.strtolower((string) $c->code).'-600.jpg')),
-                    ])->values()->all();
-            }
 
             return [
                 'the' => $dem('cards')->whereNull('owner_user_id')->count(),
@@ -57,12 +43,12 @@ final class TrangChu
                 'chuong' => $dem('course_chapters')->count(),
                 'capCao' => $caps === [] ? 0 : (int) end($caps),
                 'caps' => $caps,
-                'chuongDau' => $chuongDau,
+                'dau' => (string) ($dem('course_chapters')->orderBy('level')->orderBy('sort')->orderBy('id')->value('title_de') ?? ''),
             ];
         });
 
         // Nhớ đệm thiếu khoá (dạng cũ, hay bị sửa tay) thì lấy số 0 thay vì làm trang chủ lỗi
-        /** @var array{the: int, bai: int, cau: int, nghe: int, doc: int, viet: int, noi: int, chuong: int, capCao: int, caps: list<int>, chuongDau: list<array{code: string, title: string, anh: bool}>} */
+        /** @var array{the: int, bai: int, cau: int, nghe: int, doc: int, viet: int, noi: int, chuong: int, capCao: int, caps: list<int>, dau: string} */
         return array_replace(self::MAC_DINH, is_array($so) ? array_intersect_key($so, self::MAC_DINH) : []);
     }
 

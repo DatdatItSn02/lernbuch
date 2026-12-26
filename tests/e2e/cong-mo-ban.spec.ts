@@ -50,24 +50,41 @@ async function giaNgayTat(page: Page) {
     }
 }
 
-test('bảng giá công khai hai tiếng: bảng 12 hàng, giá 99.000 đ, link vào app; đạt axe, không tràn ngang', async ({ page }, info) => {
+// Làm lại 27/12/2026 (docs/viec-trang-cong-khai.md): hai gói cạnh nhau, một nút chính, bảng đủ gập lại, không ghi người bán
+test('bảng giá công khai hai tiếng: hai gói, giá 99.000 đ, một nút chính, bảng 12 mục gập lại; đạt axe, không tràn ngang', async ({ page }, info) => {
     const loi = ghiLoi(page);
     await page.goto('/vi/preise');
-    await expect(page.getByRole('heading', { level: 1, name: 'Bảng giá Lernbuch' })).toBeVisible();
-    // Đợt 17a: bảng so sánh gập; nút theo trạng thái như trang chủ (khách: Tạo tài khoản, Đăng nhập)
+    await expect(page.getByRole('heading', { level: 1, name: 'Bắt đầu miễn phí, đi tiếp khi bạn muốn' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Miễn phí', 'Premium']);
+    const prem = page.getByRole('region', { name: 'Premium' });
+    await expect(prem.getByText('99.000 đ', { exact: true })).toBeVisible();
+    await expect(prem.getByText('/ tháng')).toBeVisible();
+    await expect(prem.getByRole('link', { name: 'Mua Premium' })).toHaveAttribute('href', /\/app\/goi$/);
+    await expect(page.getByRole('region', { name: 'Miễn phí' }).getByRole('link', { name: /^(Học miễn phí|Tạo tài khoản|Đăng nhập)$/ })).toBeVisible();
+    // Đúng một nút cam trên cả trang
+    const cam = await page.evaluate(() => {
+        const mau = getComputedStyle(document.querySelector('.lb-ck-nut-chinh')!).backgroundColor;
+        return [...document.querySelectorAll('a, button')].filter((a) => a.checkVisibility() && getComputedStyle(a).backgroundColor === mau).length;
+    });
+    expect(cam).toBe(1);
+    await expect(page.getByText(/Người bán|Seller/)).toHaveCount(0);
+
+    const bang = page.getByRole('table');
+    await expect(bang).toBeHidden();
     await page.getByText('Xem bảng so sánh đầy đủ').click();
-    await expect(page.getByRole('table').getByRole('rowheader')).toHaveCount(12);
-    await expect(page.getByText('99.000 đ / 1 tháng')).toBeVisible();
-    await expect(page.getByRole('link', { name: /^(Vào app để mua|Tạo tài khoản|Đăng nhập)$/ }).first()).toBeVisible();
+    // 12 mục và hai tên nhóm (Học, Số lượt mỗi ngày)
+    await expect(bang.getByRole('rowheader')).toHaveCount(14);
     await expect(page.getByRole('link', { name: 'Xem Điều khoản' })).toBeVisible();
     await kiem(page, info, 'gia-vi', false);
 
     await page.goto('/en/preise');
-    await expect(page.getByRole('heading', { level: 1, name: 'Lernbuch pricing' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Start free. Climb on when you are ready.' })).toBeVisible();
     await page.getByText('See the full comparison').click();
-    await expect(page.getByRole('table').getByRole('rowheader')).toHaveCount(12);
-    await expect(page.getByText('99.000 VND / 1 month')).toBeVisible();
+    await expect(page.getByRole('table').getByRole('rowheader')).toHaveCount(14);
+    await expect(page.getByRole('region', { name: 'Premium' }).getByText('99.000 VND', { exact: true })).toBeVisible();
     await kiem(page, info, 'gia-en', false);
+    await page.setViewportSize({ width: 320, height: 720 });
+    await kiem(page, info, 'gia-en-320', false);
     expect(loi).toEqual([]);
 });
 

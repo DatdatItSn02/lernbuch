@@ -129,9 +129,11 @@ it('trang chủ theo tiếng: người học đã đăng nhập không bị đ�
     expect($r->getCookie('ngon_ngu', false))->toBeNull()->and($u->fresh()->ui_locale)->toBe('en');
 });
 
-it('link "Xem ngữ pháp" ở trang chủ chỉ có khi trang công khai bật', function () {
-    $this->get('/vi')->assertDontSee('Xem ngữ pháp tiếng Đức');
+it('link Ngữ pháp ở menu và chân trang chủ chỉ có khi trang công khai bật; Bảng giá thì luôn có', function () {
+    $dem = fn (string $duong, string $link) => substr_count((string) $this->get($duong)->assertOk()->getContent(), 'href="'.url($link).'"');
+    expect($dem('/vi', '/vi/grammatik'))->toBe(0)->and($dem('/vi', '/vi/preise'))->toBe(2);
     batCongKhai();
-    $this->get('/vi')->assertSee('Xem ngữ pháp tiếng Đức')->assertSee('href="'.url('/vi/grammatik').'"', false);
-    $this->get('/en')->assertSee('Browse German grammar')->assertSee('href="'.url('/en/grammatik').'"', false);
+    expect($dem('/vi', '/vi/grammatik'))->toBe(2)->and($dem('/en', '/en/grammatik'))->toBe(2);
+    $this->get('/vi')->assertSee('>Ngữ pháp</a>', false)->assertSee('>Bảng giá</a>', false);
+    $this->get('/en')->assertSee('>Grammar</a>', false)->assertSee('>Pricing</a>', false);
 });

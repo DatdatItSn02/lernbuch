@@ -3,10 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Support\CongKhai\CongKhai;
+use App\Support\CongKhai\MucLucNguPhap;
 use App\Support\Goi\Goi;
 use App\Support\NgonNgu;
 use App\Support\ThanhToan\CaiDatThanhToan;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
@@ -48,12 +50,22 @@ class CongKhaiController extends Controller
         return response()->view('cong-khai.tu', ['the' => $the, 'tieng' => $tieng]);
     }
 
-    public function mucLuc(string $tieng): Response
+    /** Mục lục ngữ pháp; ?thema=<chủ đề> hay ?q=<chữ> thì chỉ hiện bài khớp (trang kết quả không cho máy tìm kiếm ghi). */
+    public function mucLuc(Request $request, string $tieng): Response
     {
         abort_unless(CongKhai::bat(), 404);
         App::setLocale($tieng);
+        $thema = $request->query('thema');
+        $thema = is_string($thema) && isset(MucLucNguPhap::CHU_DE[$thema]) ? $thema : null;
+        $q = $thema === null ? MucLucNguPhap::donChuTim($request->query('q')) : '';
 
-        return response()->view('cong-khai.ngu-phap', ['nhom' => CongKhai::mucLuc($tieng), 'tieng' => $tieng]);
+        return response()->view('cong-khai.ngu-phap', [
+            'tieng' => $tieng,
+            'thema' => $thema,
+            'q' => $q,
+            'nhom' => $thema === null && $q === '' ? MucLucNguPhap::theoChang($tieng) : [],
+            'ketQua' => $thema !== null ? MucLucNguPhap::chuDe($tieng, $thema) : ($q !== '' ? MucLucNguPhap::tim($tieng, $q) : []),
+        ]);
     }
 
     public function bai(string $tieng, string $slug): Response
@@ -74,8 +86,9 @@ class CongKhaiController extends Controller
         return response()->view('cong-khai.gia', [
             'tieng' => $tieng,
             'bang' => Goi::bangCongKhai(),
-            'nguoiBan' => CaiDatThanhToan::nguoiBan(),
             'hoanNgay' => (int) config('thanh-toan.hoan_ngay'),
+            // Người bán không ghi ở đây nữa (người dùng 27/12/2026), chỉ còn link thông báo của Bộ Công Thương khi đã điền
+            'boCongThuong' => CaiDatThanhToan::tatCa()['bct_url'],
         ]);
     }
 

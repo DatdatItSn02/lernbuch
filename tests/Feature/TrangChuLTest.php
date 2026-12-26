@@ -4,6 +4,7 @@ use App\Http\Middleware\KhachXemThu;
 use App\Models\DailyPhotoWord;
 use App\Models\User;
 use App\Support\AnhNgay\AnhNgay;
+use App\Support\Chang;
 use App\Support\TaiKhoan\TranDangKy;
 use App\Support\TrangChu;
 use Illuminate\Support\Facades\Cache;
@@ -11,6 +12,7 @@ use Illuminate\Support\Facades\DB;
 
 // Giao diện L, đợt 2: trang chủ mới (trang-chu-l.blade.php), từ đợt 9 là trang chủ duy nhất; trang tài khoản, trang công khai thêm lớp lb-*.
 // Đợt 15 (docs/viec-giao-dien-l-dot-15.md): sáu khối, thẻ lật từ ảnh của ngày, lộ trình, kỹ năng có số thật.
+// 27/12/2026 (docs/viec-trang-cong-khai.md): lộ trình là bậc thang ảnh, không còn mã chương; kỹ năng là một câu, mỗi kỹ năng một cách học.
 
 const ANH_TRANG_CHU_L = 'anh/trang-chu-l.jpg';
 const H1_L_VI = 'Sáng mai ở Đức, bạn sẽ nói gì?';
@@ -123,7 +125,7 @@ it('có file ảnh nền tuỳ chọn (không có ảnh của ngày): ảnh đ�
 it('trang đăng nhập và trang công khai có lớp lb-dau, lb-logo, lb-vo', function (?string $giaoDien) {
     foreach (['/dang-nhap', '/vi/grammatik'] as $duong) {
         $html = moTrangL($this, $duong, $giaoDien);
-        expect($html)->toMatch('/<header class="lb-dau /')->toContain('lb-logo')->toContain('lb-vo');
+        expect($html)->toMatch('/<header class="lb-dau[ "]/')->toContain('lb-logo')->toContain('lb-vo');
     }
 })->with(['l', null]);
 
@@ -157,13 +159,23 @@ it('có ảnh của ngày: ảnh nền ba cỡ, điểm giữ, danh sách từ t
     expect($en)->toContain('<strong>fog</strong>')->toContain('2 words in today&#039;s photo');
 });
 
+it('thẻ từ của ảnh: từ dài nhỏ chữ lại theo hai mức để không bị cắt rời cuối từ, từ thường thì giữ cỡ', function () {
+    $anh = taoAnhNgay([], 3);
+    foreach (['der See', 'der Sonnenstrahl', 'der Heißluftballon'] as $i => $tu) {
+        DailyPhotoWord::query()->where('photo_id', $anh->id)->where('sort', $i)->update(['front' => $tu]);
+    }
+    preg_match_all('/class="lb-tc-mat-chu">\s*<b lang="de"([^>]*)>(.*?)<\/b>/s', moTrangL($this, '/'), $m);
+    $co = array_combine(array_map(fn (string $b) => strip_tags($b), $m[2]), array_map(fn (string $x) => preg_replace('/\D/', '', $x), $m[1]));
+    expect($co['der See'])->toBe('')->and($co['der Sonnenstrahl'])->toBe('1')->and($co['der Heißluftballon'])->toBe('2');
+});
+
 it('ảnh của ngày: tối đa bốn thẻ, từ chính đứng đầu, góc cận theo x, y của từ; một từ thì tiêu đề số ít', function () {
     $anh = taoAnhNgay([], 6);
     // Nhãn đặt cạnh vật (label_x, label_y) không đổi góc cận: thẻ vẫn phóng vào tâm vật
     DailyPhotoWord::query()->where('photo_id', $anh->id)->where('sort', 4)->update(['is_main' => true, 'label_x' => 70, 'label_y' => 71]);
 
     $html = moTrangL($this, '/');
-    preg_match_all('/class="lb-tc-mat-chu">\s*<b lang="de">(.*?)<\/b>/s', $html, $m);
+    preg_match_all('/class="lb-tc-mat-chu">\s*<b lang="de"[^>]*>(.*?)<\/b>/s', $html, $m);
     expect(substr_count($html, 'class="lb-tc-the"'))->toBe(4)
         ->and(array_map(fn (string $b) => strip_tags($b), $m[1]))->toBe(['das Wort4', 'das Wort0', 'das Wort1', 'das Wort2'])
         ->and($html)->toContain('background-position: 14% 24%')->toContain('<span class="text-das">das</span> Wort4')
@@ -183,54 +195,59 @@ function chuongThu(string $code, int $level, string $title, string $status = 'pu
     Cache::forget(TrangChu::KHOA_NHO);
 }
 
-it('lộ trình: có chương thì có dải ảnh theo thứ tự, số chương, cấp cao nhất, các chặng có chương; chương nháp không tính', function () {
+/** Các bậc của lộ trình: cấp, và bậc nào đang chọn sẵn. @return array{0: list<string>, 1: list<string>} */
+function bacLoTrinh(string $html): array
+{
+    preg_match('/<fieldset class="lb-bac lb-tc-bac".*?<\/fieldset>/s', $html, $m);
+    preg_match_all('/<input type="radio" name="chang" value="(\d)"[^>]*>/', $m[0] ?? '', $o);
+    preg_match_all('/<input type="radio" name="chang" value="(\d)"[^>]*\schecked/', $m[0] ?? '', $chon);
+
+    return [$o[1], $chon[1]];
+}
+
+it('lộ trình: mỗi cấp có chương là một bậc ảnh, thấp trước cao sau, chọn sẵn bậc đầu; không còn mã hay tên chương; chương nháp không tính', function () {
     DB::table('course_chapters')->delete();
+    chuongThu('K13', 2, 'Unterwegs', sort: 13);
     chuongThu('K02', 1, 'Familie', sort: 2);
     chuongThu('K01', 1, 'Hallo!', sort: 1);
-    chuongThu('K13', 2, 'Unterwegs', sort: 13);
     chuongThu('K40', 4, 'Politik', sort: 40);
     chuongThu('K70', 6, 'Nháp', 'draft', 70);
-    chuongThu('K99', 1, 'Ohne Bild', sort: 3);
 
-    $so = TrangChu::soLieu();
-    expect($so)->toMatchArray(['chuong' => 5, 'capCao' => 4, 'caps' => [1, 2, 4]])
-        ->and(array_column($so['chuongDau'], 'code'))->toBe(['K01', 'K02', 'K99'])
-        ->and(array_column($so['chuongDau'], 'anh'))->toBe([true, true, false]);
+    expect(TrangChu::soLieu())->toMatchArray(['chuong' => 4, 'capCao' => 4, 'caps' => [1, 2, 4], 'dau' => 'Hallo!']);
 
     $html = moTrangL($this, '/');
-    // Đợt 27: khối chương chỉ còn tiêu đề cho trình đọc màn hình, không còn câu đếm chương và đoạn mô tả
-    expect($html)->toContain('<h2 id="h-lo" class="sr-only">Các chương</h2>')
-        ->not->toContain('5 chương')
-        ->not->toContain('Mỗi chương là một chuyện đời thường')
+    expect(bacLoTrinh($html))->toBe([['1', '2', '4'], ['1']])
+        ->and($html)->toContain('<h2 id="h-lo" data-hien>Càng lên cao, càng nói được nhiều</h2>')
         ->toContain('Lộ trình tiếng Đức từ A1 đến B2.')
-        ->toContain('Chương đầu tiên: <span lang="de">„Hallo!“</span>')
-        ->toContain('src="'.asset('anh/bia/k01-600.jpg').'"')
-        ->not->toContain('anh/bia/k99-600.jpg')
-        ->toContain('<span class="lb-tc-ten"><small>K99</small><b lang="de">Ohne Bild</b></span>')
         ->toContain('Bắt đầu ở đây')
-        // Dải cuộn ngang nhận tiêu điểm bàn phím (axe scrollable-region-focusable)
-        ->toContain('data-chuong tabindex="0"')
-        ->toContain('--so-chang: 3')
-        ->toContain('<b>A1</b><span>chào hỏi, gọi món</span>')
-        ->toContain('<b>B2</b><span>tranh luận, viết thư dài</span>')
-        ->not->toContain('<b>B1</b>')->not->toContain('Nháp');
-    expect(strpos($html, '<small>K01</small>'))->toBeLessThan(strpos($html, '<small>K02</small>'));
+        ->toContain('Chương đầu tiên: <span lang="de">„Hallo!“</span>')
+        // Người dùng 27/12/2026: bỏ K01, K02… ở lộ trình; tên chương cũng không còn (chương đầu chỉ ở khối kết)
+        ->not->toMatch('/\bK\d{2}\b/')->not->toContain('Familie')->not->toContain('Unterwegs')->not->toContain('Politik')->not->toContain('Nháp');
 
-    $en = moTrangL($this, '/', 'l', 'en');
-    expect($en)->toContain('<h2 id="h-lo" class="sr-only">Chapters</h2>')->not->toContain('5 chapters')->toContain('Start here');
+    // Mỗi bậc có việc làm được, câu tiếng Đức, nghĩa, nút nghe, và ô chọn trỏ tới đoạn đó cho trình đọc màn hình
+    foreach ([1, 2, 4] as $cap) {
+        expect($html)->toContain('id="chang-'.$cap.'"')->toContain('aria-describedby="chang-'.$cap.'"')
+            ->toContain('<h3>'.e(Chang::viec($cap)).'</h3>')
+            ->toContain('<p class="lb-tc-cau" lang="de">'.e(Chang::CAU[$cap]).'</p>')
+            ->toContain('<p class="lb-tc-dich">'.e(Chang::dich($cap)).'</p>')
+            ->toContain('data-nghe="'.Chang::amThanh(Chang::CAU[$cap]).'"');
+    }
+    expect($html)->not->toContain('id="chang-3"')->not->toContain(e(Chang::CAU[6]));
+
+    expect(moTrangL($this, '/', 'l', 'en'))->toContain('The higher you climb, the more you can say')->toContain('Start here')
+        ->toContain('A coffee, please!')->not->toContain('Cho tôi một cà phê!');
 });
 
-it('lộ trình: chỉ có chương A1 thì một chặng, câu không ghi cấp; không có chương thì không có khối, khối kết dự phòng', function () {
+it('lộ trình: chỉ có chương A1 thì một bậc, câu không ghi cấp; không có chương thì không có khối, khối kết dự phòng', function () {
     DB::table('course_chapters')->delete();
     chuongThu('K01', 1, 'Hallo!', sort: 1);
     $html = moTrangL($this, '/');
-    expect($html)->toContain('id="h-lo"')->not->toContain('1 chương, bắt đầu với')
-        ->toContain('Mỗi ngày một bài tiếng Đức ngắn')->toContain('--so-chang: 1');
+    expect(bacLoTrinh($html))->toBe([['1'], ['1']])->and($html)->toContain('Mỗi ngày một bài tiếng Đức ngắn');
 
     DB::table('course_chapters')->delete();
     Cache::forget(TrangChu::KHOA_NHO);
     $html = moTrangL($this, '/');
-    expect($html)->not->toContain('id="h-lo"')->not->toContain('data-chuong')
+    expect($html)->not->toContain('id="h-lo"')->not->toContain('name="chang"')
         ->toContain('<h2 id="h-ket">')->toContain('Bắt đầu từ hôm nay');
 });
 
@@ -251,7 +268,15 @@ it('khối kết: ảnh đỉnh núi đủ ba cỡ, điểm giữ lấy từ bia
         ->and(TrangChu::bia('khong-co'))->toBeNull();
 });
 
-it('kỹ năng: chỉ ô có nội dung, mỗi ô chỉ có tên (đợt 27); dưới ba ô thì ẩn cả khối', function () {
+/** Các kỹ năng đang bày: mã theo thứ tự. @return list<string> */
+function kyNangBay(string $html): array
+{
+    preg_match_all('/<input type="radio" name="ky" value="([a-z-]+)"/', $html, $m);
+
+    return $m[1];
+}
+
+it('kỹ năng: một câu, chỉ các kỹ năng đang có nội dung, tiêu đề ghi đúng số cách; dưới ba thì ẩn cả khối', function () {
     foreach (['listening_clips', 'reading_texts', 'writing_tasks', 'speaking_sentences', 'grammar_lessons', 'exercises'] as $bang) {
         DB::table($bang)->update(['status' => 'draft']);
     }
@@ -269,23 +294,43 @@ it('kỹ năng: chỉ ô có nội dung, mỗi ô chỉ có tên (đợt 27); d�
     }
     DB::table('reading_texts')->where('id', $docId)->update(['status' => 'published', 'deleted_at' => null]);
     Cache::forget(TrangChu::KHOA_NHO);
-    $so = TrangChu::soLieu();
     $html = moTrangL($this, '/');
-    expect($so['doc'])->toBe(1)
-        ->and($html)->toContain('data-ky-nang')
-        ->toContain('<span class="lb-tc-ten"><b>Ngữ pháp</b></span>')
-        ->toContain('<span class="lb-tc-ten"><b>Đọc</b></span>')
-        ->not->toContain('máy chấm ngay')
-        ->not->toContain('<b>Nghe</b>')->not->toContain('<b>Nói</b>')
-        ->toContain('--cot: 2')
-        ->not->toContain('data-chan');
+    expect(TrangChu::soLieu()['doc'])->toBe(1)
+        ->and($html)->toContain('<h2 id="h-kn" data-hien>Một câu, ba cách học</h2>')
+        ->and(kyNangBay($html))->toBe(['doc', 'ngu-phap', 'bai-tap'])
+        // Kỹ năng không bày thì cũng không có phần việc của nó
+        ->and($html)->not->toContain('data-ky="nghe"')->not->toContain('data-ky="noi"')->not->toContain('data-ky="viet"');
+});
+
+it('kỹ năng: đủ sáu thì mỗi kỹ năng một phần việc; câu vẽ từng từ là hình, trình đọc nghe câu trọn; đáp án đúng là einen', function () {
+    DB::table('listening_clips')->update(['status' => 'published', 'deleted_at' => null, 'owner_user_id' => null]);
+    foreach (['reading_texts', 'writing_tasks', 'speaking_sentences', 'grammar_lessons', 'exercises'] as $bang) {
+        DB::table($bang)->update(['status' => 'published', 'deleted_at' => null]);
+    }
+    Cache::put(TrangChu::KHOA_NHO, array_replace(TrangChu::MAC_DINH, ['the' => 9, 'bai' => 1, 'cau' => 1, 'nghe' => 1, 'doc' => 1, 'viet' => 1, 'noi' => 1]), 60);
+
+    $html = moTrangL($this, '/');
+    expect(kyNangBay($html))->toBe(['nghe', 'doc', 'ngu-phap', 'bai-tap', 'viet', 'noi'])
+        ->and($html)->toContain('Một câu, sáu cách học')
+        ->toMatch('/<p class="sr-only"><span lang="de">Ich nehme eine Zimtschnecke und einen Kaffee\.<\/span> Cho tôi một bánh cuộn quế/')
+        ->toMatch('/<p class="lb-tc-loi" lang="de" aria-hidden="true">/')
+        ->toContain('data-theo-chu')->toContain('data-dao')->toContain('data-cham')
+        ->toContain('<p class="p-einen" role="status">Đúng rồi. Kaffee là der, nên ở đây là „einen“.</p>');
+    preg_match_all('/<input type="radio" name="dap" value="(\w+)"/', $html, $dap);
+    preg_match_all('/data-luc="(\d+)"/', $html, $luc);
+    $moc = array_map('intval', $luc[1]);
+    $tang = $moc;
+    sort($tang);
+    expect($dap[1])->toBe(['ein', 'eine', 'einen'])->and($moc)->toHaveCount(7)->toBe($tang);
+
+    expect(moTrangL($this, '/', 'l', 'en'))->toContain('One sentence, six ways to learn it')->toContain('>cinnamon roll<')->not->toContain('>bánh cuộn quế<');
 });
 
 it('nhớ đệm số liệu dạng cũ (chỉ the, bai, cau) không làm trang chủ lỗi: khoá mới, thiếu khoá thì lấy 0', function () {
     Cache::put('trang-chu.so-lieu', ['the' => 5, 'bai' => 1, 'cau' => 2], 3600);
     Cache::put(TrangChu::KHOA_NHO, ['the' => 5, 'bai' => 1, 'cau' => 2], 3600);
 
-    expect(TrangChu::soLieu())->toMatchArray(['the' => 5, 'nghe' => 0, 'chuong' => 0, 'caps' => [], 'chuongDau' => []])
+    expect(TrangChu::soLieu())->toMatchArray(['the' => 5, 'nghe' => 0, 'chuong' => 0, 'caps' => [], 'dau' => ''])
         ->and(TrangChu::KHOA_NHO)->not->toBe('trang-chu.so-lieu');
     expect(h1Cua(moTrangL($this, '/')))->toBe(H1_L_VI);
 

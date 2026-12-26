@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Lernbuch: bản thử trang giới thiệu, ngữ pháp, bảng giá</title>
+<meta name="claude:search" content="Bản bấm thử của web học tiếng Đức Lernbuch, chưa đưa lên web thật: trang giới thiệu có lộ trình là bậc thang ảnh núi và khối kỹ năng một câu sáu cách học, trang ngữ pháp có ô tìm và tám chủ đề, bảng giá hai gói, trang Kỹ năng của app. Thanh dưới cùng đổi trang và đổi tiếng Anh, tiếng Việt.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100dvh; margin: 0; background: #161a25; font: 600 15px/1.3 system-ui, sans-serif; }
+iframe { display: block; width: 100%; height: 100%; border: 0; background: #faf6f1; }
+nav { display: flex; gap: 4px; width: 100%; max-width: 620px; margin-inline: auto; padding: 6px max(8px, env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)); }
+button { flex: 1 1 auto; min-height: 44px; padding: 0 6px; border: 0; border-radius: 10px; background: none; color: #d5d6dd; font: inherit; white-space: nowrap; cursor: pointer; }
+@media (max-width: 420px) { nav { gap: 2px; } button { padding: 0 4px; font-size: 13.5px; } }
+button[aria-current] { background: #faf6f1; color: #161a25; }
+button:focus-visible { outline: 2px solid #faf6f1; outline-offset: -4px; }
+#tieng { flex: 0 0 44px; border: 1px solid #6b7080; }
+</style>
+</head>
+<body>
+<iframe id="khung" title="Trang đang xem thử" src="gt-en.html" allow="autoplay"></iframe>
+<nav aria-label="Các trang của bản thử">
+<button type="button" data-trang="gt" aria-current="page">Giới thiệu</button>
+<button type="button" data-trang="np">Ngữ pháp</button>
+<button type="button" data-trang="gia">Bảng giá</button>
+<button type="button" data-trang="kn">Kỹ năng</button>
+<button type="button" id="tieng" aria-label="Đổi tiếng của trang">EN</button>
+</nav>
+<script>
+{
+    const khung = document.getElementById('khung');
+    const nut = document.getElementById('tieng');
+    let tieng = 'en', trang = 'gt';
+    const mo = () => { khung.src = `${trang}-${trang === 'kn' ? 'en' : tieng}.html`; };
+    document.querySelectorAll('[data-trang]').forEach((b) => b.addEventListener('click', () => { trang = b.dataset.trang; mo(); }));
+    nut.addEventListener('click', () => { tieng = tieng === 'en' ? 'vi' : 'en'; if (trang === 'kn') trang = 'gt'; mo(); });
+    // Bấm link trong trang cũng đổi trang: thanh dưới theo trang đang hiện
+    khung.addEventListener('load', () => {
+        let ten = '';
+        try { ten = khung.contentWindow.location.pathname.split('/').pop(); } catch { return; }
+        const m = ten.match(/^(gt|np|bai|gia|kn)-(en|vi)/);
+        if (!m) return;
+        trang = m[1] === 'bai' ? 'np' : m[1];
+        if (trang !== 'kn') tieng = m[2];
+        nut.textContent = tieng.toUpperCase();
+        document.querySelectorAll('[data-trang]').forEach((b) => b.toggleAttribute('aria-current', b.dataset.trang === trang));
+        document.querySelector('[aria-current]')?.setAttribute('aria-current', 'page');
+    });
+}
+</script>
+</body>
+</html>

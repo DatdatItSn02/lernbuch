@@ -56,6 +56,18 @@ graphify explain "HoiAi"
 grep -n "^CREATE TABLE ai_requests " -A 26 database/sql/schema.sql
 ```
 
+**Chạy test tại chỗ (từ 27/12, `tools/ci/tai-cho.sh`)**: trong môi trường của Claude chạy được đủ Pest, Pint, Larastan và Playwright, nhanh hơn chờ CI nhiều (Pest hết 5 phút, một file vài giây; ba bốn file Playwright một, hai phút).
+
+```bash
+bash tools/ci/tai-cho.sh dung                      # một lần cho mỗi máy mới, 10 đến 15 phút
+bash tools/ci/tai-cho.sh pest tests/Feature/TrangChuLTest.php
+bash tools/ci/tai-cho.sh php                       # Pint, Larastan
+bash tools/ci/tai-cho.sh nap                       # database cho Playwright, dựng lại từ đầu
+npx vite build && bash tools/ci/tai-cho.sh e2e trang-chu.spec.ts -g "trang chủ"
+```
+
+Database tắt khi môi trường ngủ rồi dậy; mỗi lệnh tự bật lại. CI vẫn phải xanh trước khi hỏi đưa lên `main`: CI chạy MariaDB 11.4 và thêm các bước so cấu trúc database.
+
 Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng, 2 khi hết giờ chờ (chạy lại). Thông điệp commit có `[anh]` thì CI chụp ảnh mọi màn: chỉ dùng ở lần đẩy cuối của tuần. Thông điệp có `[skip ci]` thì CI không chạy: chỉ dùng cho commit chỉ sửa tài liệu.
 
 ## 4. Bản đồ code
@@ -842,3 +854,11 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - Test: lời giải thích nằm lại trong database, nên hai lần gọi liền nhau cho một thẻ thì lần hai không tới AI. Muốn đếm lượt AI thì xoá dòng giữa hai lần hoặc dùng `hoiTraTuAi()` của `AiCacheTest`. E2E: mỗi ca và mỗi cỡ màn hình một từ riêng.
 - Ô câu ví dụ có nút nghe, bấm chữ để tra: `components/theTu/OViDu.tsx`. Phiếu báo lỗi dùng ở nhiều chỗ: `components/theTu/PhieuBaoLoi.tsx`.
 - Phiếu đóng lại mà nút mở nó đã biến mất (chữ thay chỗ nút): tiêu điểm phải về khối chứa nó, đặt trong `useLayoutEffect` (`useOLai` ở `GiaiThichAi.tsx`).
+
+**Trang giới thiệu, ngữ pháp công khai, bảng giá làm lại (27/12, `docs/viec-trang-cong-khai.md`)**
+
+- Bậc thang ảnh sáu chặng: `<x-bac-thang :cac="[1,2,3]" ten="chang" …>` (chọn được) hoặc không có `ten`, có `:mo` (chỉ xem). Dữ liệu ở `App\Support\Chang`. CSS riêng của trang công khai: `resources/css/cong-khai.css`.
+- Trang công khai không có script: thêm tương tác bằng `<details>`, ô chọn và `:has()`. Ẩn hiện nhiều lời nhắn thì xếp chồng một ô lưới và đổi `visibility` (lời đang hiện dùng `inherit`, để khối cha ẩn thì nó ẩn theo), đừng đổi `display`: khối đổi chiều cao thì trang nhảy.
+- axe đo chữ nằm trong phần tử `position: fixed` bằng nền ở **giữa trang** chứ không phải nền ở chỗ nó đang đứng, nên thêm bớt một khối ở trang giới thiệu cũng có thể làm menu trong suốt bị báo tương phản. Menu có vệt nền riêng (`::before`) thì hết.
+- `lang/en.json`: test `BanDichMayChuTest`, `ChangTest` báo chuỗi `__()` thiếu bản tiếng Anh; chuỗi không còn dùng thì xoá luôn.
+- **Chạy đủ test ngay trong môi trường của Claude (từ 27/12):** xem mục 3, "Chạy test tại chỗ".

@@ -1,9 +1,11 @@
 {{-- Trang chủ (giao diện L). Đợt 15 (docs/viec-giao-dien-l-dot-15.md, bản mẫu design/mau/trang-gioi-thieu.html): sáu khối
      (ảnh và câu trả lời tiếng Đức, thẻ lật từ ảnh của ngày, lộ trình, kỹ năng, dải câu tiếng Đức, kết). Số liệu: TrangChu::soLieu().
+     Lộ trình và kỹ năng làm lại 27/12/2026 (docs/viec-trang-cong-khai.md): bậc thang ảnh, một câu nhiều cách học.
      CSS và script riêng: resources/js/trang-chu.ts (nạp resources/css/trang-chu.css). Không có script thì trang vẫn đủ. --}}
 @php
     use App\Http\Middleware\KhachXemThu;
     use App\Support\AnhNgay\AnhNgay;
+    use App\Support\Chang;
     use App\Support\CongKhai\CongKhai;
     use App\Support\GiaoDien;
     use App\Support\NgonNgu;
@@ -60,25 +62,27 @@
     $mauMao = ['der' => 'text-der', 'die' => 'text-die', 'das' => 'text-das'];
     $tachMaoTu = fn (string $tu) => preg_match('/^(der|die|das) (.+)$/u', $tu, $m) === 1 ? [$m[1], $m[2]] : [null, $tu];
 
-    // Khối 3: lộ trình
+    // Khối 3: lộ trình là sáu bậc ảnh leo núi (App\Support\Chang), chỉ những cấp có chương
     $capCao = TrangChu::tenCap($so['capCao']);
-    $dau = $so['chuongDau'][0]['title'] ?? null;
-    $dauHtml = $dau !== null ? '<span lang="de">„'.e($dau).'“</span>' : '';
-    $viecCap = [
-        1 => __('chào hỏi, gọi món'), 2 => __('kể chuyện hằng ngày'), 3 => __('đi làm, đi học nghề'),
-        4 => __('tranh luận, viết thư dài'), 5 => __('học đại học'), 6 => __('đọc, nghe gần như mọi thứ'),
-    ];
+    $dauHtml = $so['dau'] !== '' ? '<span lang="de">„'.e($so['dau']).'“</span>' : '';
+    $chang = array_values(array_filter($so['caps'], fn (int $cap) => Chang::anh($cap) !== null));
 
-    // Khối 4: ô kỹ năng có số lớn hơn 0; dưới ba ô thì ẩn cả khối
+    // Khối 4: một câu gọi món dưới tấm ảnh đĩa bánh, mỗi kỹ năng một cách nhìn câu đó; chỉ kỹ năng đang có nội dung, dưới ba thì ẩn cả khối
     $kyNang = array_values(array_filter([
-        ['lt-nghe', __('Nghe'), $so['nghe']],
-        ['lt-ngu-phap', __('Ngữ pháp'), $so['bai']],
-        ['lt-bai-tap', __('Bài tập'), $so['cau']],
-        ['lt-doc', __('Đọc'), $so['doc']],
-        ['lt-viet', __('Viết'), $so['viet']],
-        ['lt-noi', __('Nói'), $so['noi']],
-    ], fn (array $o) => $o[2] > 0));
-    $cotDuoi = count($kyNang) > 3 ? intdiv(6, count($kyNang) - 3) : 2;
+        ['nghe', __('Nghe'), 'headphones', $so['nghe']],
+        ['doc', __('Đọc'), 'book-open', $so['doc']],
+        ['ngu-phap', __('Ngữ pháp'), 'blocks', $so['bai']],
+        ['bai-tap', __('Bài tập'), 'list-checks', $so['cau']],
+        ['viet', __('Viết'), 'pen-line', $so['viet']],
+        ['noi', __('Nói'), 'mic', $so['noi']],
+    ], fn (array $o) => $o[3] > 0));
+    $tuaKyNang = [3 => __('Một câu, ba cách học'), 4 => __('Một câu, bốn cách học'), 5 => __('Một câu, năm cách học'), 6 => __('Một câu, sáu cách học')][count($kyNang)] ?? '';
+    // Từng từ của câu: [chữ, nghĩa ở Đọc, lúc giọng đọc bắt đầu từ đó (ms, đo trên file đọc sẵn), lớp]
+    $cauMon = 'Ich nehme eine Zimtschnecke und einen Kaffee.';
+    $tuMon = [
+        ['Ich', __('tôi'), 30, 'ich'], ['nehme', __('lấy'), 170, 'v'], ['eine', __('một'), 360, 'eine'], ['Zimtschnecke', __('bánh cuộn quế'), 600, 'z'],
+        ['und', __('và'), 1400, ''], ['einen', __('một'), 1540, 'einen'], ['Kaffee.', __('cà phê'), 1780, ''],
+    ];
 
     // Dải câu tiếng Đức (trang trí)
     $bang = [
@@ -136,9 +140,9 @@
             <p class="lb-logo">Lernbuch <small>Beta</small></p>
             <nav aria-label="{{ __('Điều hướng chính') }}">
                 @if (CongKhai::bat())
-                    <a href="{{ CongKhai::duongMucLuc(app()->getLocale()) }}">{{ __('Xem ngữ pháp tiếng Đức') }}</a>
+                    <a href="{{ CongKhai::duongMucLuc(app()->getLocale()) }}">{{ __('Ngữ pháp') }}</a>
                 @endif
-                <a href="{{ route('cong-khai.gia', ['tieng' => $tieng]) }}">{{ __('gia.tieuDe') }}</a>
+                <a href="{{ route('cong-khai.gia', ['tieng' => $tieng]) }}">{{ __('gia.menu') }}</a>
                 <a class="lb-tc-vao" href="{{ $vao[0] }}">{{ $vao[1] }}</a>
             </nav>
         </div>
@@ -208,7 +212,7 @@
                             <span class="lb-tc-mat">
                                 <span class="lb-tc-can" style="background-position: {{ $t['x'] }}% {{ $t['y'] }}%"></span>
                                 <span class="lb-tc-mat-chu">
-                                    <b lang="de">@if ($mao)<span class="{{ $mauMao[$mao] }}">{{ $mao }}</span> @endif{{ $goc }}</b>
+                                    <b lang="de" @if (mb_strlen($goc) > 10) data-dai="{{ mb_strlen($goc) > 13 ? 2 : 1 }}" @endif>@if ($mao)<span class="{{ $mauMao[$mao] }}">{{ $mao }}</span> @endif{{ $goc }}</b>
                                     <small><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>{{ __('Chạm để xem nghĩa') }}</small>
                                 </span>
                             </span>
@@ -222,52 +226,99 @@
             </div>
         </section>
 
-        {{-- 3. Lộ trình --}}
-        @if ($so['chuong'] > 0)
-            <section class="lb-tc-khoi lb-tc-lo" aria-labelledby="h-lo">
-                <h2 id="h-lo" class="sr-only">{{ __('Các chương') }}</h2>
-                <ul class="lb-tc-dai" data-chuong tabindex="0" aria-label="{{ __('Các chương của chặng :cap', ['cap' => TrangChu::tenCap($so['caps'][0] ?? 1)]) }}">
-                    @foreach ($so['chuongDau'] as $i => $c)
-                        @php($b = TrangChu::bia(strtolower($c['code'])))
-                        <li data-hien style="--i:{{ min($i, 5) }}@if ($b); background-color: {{ $b['mau'] }}@endif">
-                            @if ($c['anh'])
-                                <img src="{{ $bia(strtolower($c['code']), 600) }}" alt="" loading="lazy" decoding="async" width="{{ $b['rong'] ?? 1200 }}" height="{{ $b['cao'] ?? 800 }}" @if ($b) style="object-position: {{ $b['focus'][0] }}% {{ $b['focus'][1] }}%" @endif>
-                            @endif
-                            @if ($i === 0)
-                                <span class="lb-tc-day">{{ __('Bắt đầu ở đây') }}</span>
-                            @endif
-                            <span class="lb-tc-ten"><small>{{ $c['code'] }}</small><b lang="de">{{ $c['title'] }}</b></span>
-                        </li>
-                    @endforeach
-                </ul>
-                <div class="lb-tc-khung lb-tc-mui">
-                    <button type="button" aria-label="{{ __('Chương trước') }}" data-cuon-dai="-1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button>
-                    <button type="button" aria-label="{{ __('Chương sau') }}" data-cuon-dai="1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
-                </div>
-                <div class="lb-tc-khung">
-                    <ol class="lb-tc-chang" aria-label="{{ __('Các chặng') }}" style="--so-chang: {{ max(1, count($so['caps'])) }}">
-                        @foreach ($so['caps'] as $i => $cap)
-                            <li data-hien style="--i:{{ $i }}"><b>{{ TrangChu::tenCap($cap) }}</b><span>{{ $viecCap[$cap] ?? '' }}</span></li>
+        {{-- 3. Lộ trình: bậc thang ảnh từ thung lũng lên đỉnh núi. Chọn một bậc (ô chọn, CSS :has) thì chữ đổi theo; không cần script --}}
+        @if ($chang !== [])
+            <section class="lb-tc-leo" aria-labelledby="h-lo">
+                <div class="lb-tc-khung lb-tc-leo-chu">
+                    <h2 id="h-lo" data-hien>{{ __('Càng lên cao, càng nói được nhiều') }}</h2>
+                    <div class="lb-tc-cac-o" data-hien style="--i:1">
+                        @foreach ($chang as $cap)
+                            @php($am = Chang::amThanh(Chang::CAU[$cap]))
+                            <div class="lb-tc-o" data-o="{{ $cap }}" id="chang-{{ $cap }}">
+                                <h3>{{ Chang::viec($cap) }}</h3>
+                                <p class="lb-tc-cau" lang="de">{{ Chang::CAU[$cap] }}</p>
+                                <p class="lb-tc-dich">{{ Chang::dich($cap) }}</p>
+                                @if ($am)
+                                    <button type="button" class="lb-tc-nghe" data-nghe="{{ $am }}"><x-hinh ten="volume-2" />{{ __('Nghe câu này') }}</button>
+                                @endif
+                            </div>
                         @endforeach
-                    </ol>
-                    <p class="lb-tc-xep" data-hien>{{ __('Chưa biết mình đang ở chặng nào? Trong app có bài xếp trình độ.') }}</p>
+                    </div>
                 </div>
+                <x-bac-thang class="lb-tc-bac" data-hien :cac="$chang" ten="chang" :nhan="__('Các chặng')" :dau="__('Bắt đầu ở đây')" :mo-ta="fn (int $cap) => 'chang-'.$cap" />
             </section>
         @endif
 
-        {{-- 4. Kỹ năng --}}
-        @if (count($kyNang) >= 3)
+        {{-- 4. Kỹ năng: một câu, mỗi kỹ năng một cách học câu đó. Câu vẽ bằng từng từ là hình (aria-hidden), trình đọc nghe câu trọn ở đoạn ẩn --}}
+        @if ($tuaKyNang !== '')
             <section class="lb-tc-khung lb-tc-khoi" aria-labelledby="h-kn">
-                <h2 id="h-kn" data-hien>{{ __('Nghe, đọc, viết, nói ở cùng một chỗ') }}</h2>
-                <ul class="lb-tc-luoi" data-ky-nang @if (count($kyNang) % 2 === 0) data-chan @endif style="--cot: {{ $cotDuoi }}">
-                    @foreach ($kyNang as $i => [$ten, $nhan])
-                        @php($b = TrangChu::bia($ten))
-                        <li data-hien style="--i:{{ $i }}@if ($b); background-color: {{ $b['mau'] }}@endif">
-                            <img src="{{ $bia($ten, $i === 0 ? 1200 : 600) }}" @if ($i === 0) srcset="{{ $bia($ten, 600) }} 600w, {{ $bia($ten, 1200) }} 1200w" sizes="(min-width: 768px) 50vw, 100vw" @endif alt="" loading="lazy" decoding="async" width="{{ $b['rong'] ?? 1200 }}" height="{{ $b['cao'] ?? 800 }}" @if ($b) style="object-position: {{ $b['focus'][0] }}% {{ $b['focus'][1] }}%" @endif>
-                            <span class="lb-tc-ten"><b>{{ $nhan }}</b></span>
-                        </li>
-                    @endforeach
-                </ul>
+                <h2 id="h-kn" data-hien>{{ $tuaKyNang }}</h2>
+                <div class="lb-tc-san" data-ky-nang data-hien style="--i:1">
+                    <div class="lb-tc-san-anh" style="background-color: {{ $k04['mau'] }}">
+                        <img src="{{ $bia('k04', 1200) }}" srcset="{{ $bia('k04', 600) }} 600w, {{ $bia('k04', 1200) }} 1200w" sizes="(min-width: 1120px) 1056px, 100vw" alt="" loading="lazy" decoding="async" width="{{ $k04['rong'] }}" height="{{ $k04['cao'] }}">
+                    </div>
+                    <fieldset class="lb-tc-chon" style="--so: {{ count($kyNang) }}">
+                        <legend class="sr-only">{{ __('Chọn một kỹ năng') }}</legend>
+                        @foreach ($kyNang as $i => [$ma, $nhan, $hinh])
+                            <label style="--k: {{ $i }}"><input type="radio" name="ky" value="{{ $ma }}" class="sr-only" aria-describedby="ky-{{ $ma }}" @checked($i === 0)><x-hinh :ten="$hinh" /><span>{{ $nhan }}</span></label>
+                        @endforeach
+                    </fieldset>
+                    <p class="sr-only"><span lang="de">{{ $cauMon }}</span> {{ __('Cho tôi một bánh cuộn quế và một cà phê.') }}</p>
+                    <p class="lb-tc-loi" lang="de" aria-hidden="true">
+                        <span class="lb-tc-t t-heute"><i class="vt">{{ __('vị trí :n', ['n' => 1]) }}</i><b>Heute</b></span>
+                        @foreach ($tuMon as [$chu, $nghia, $luc, $lop])
+                            <span class="lb-tc-t @if ($lop) t-{{ $lop }} @endif" data-luc="{{ $luc }}" style="--w: {{ $loop->index }}">@if ($lop === 'ich')<i class="vt">{{ __('vị trí :n', ['n' => 1]) }}</i><b class="hoa">Ich</b><b class="thuong">ich</b>@elseif ($lop === 'v')<i class="vt">{{ __('vị trí :n', ['n' => 2]) }}</i><b>nehme</b>@elseif ($lop === 'eine')<s>ein</s><b>eine</b>@elseif ($lop === 'z')<i class="am">Z = ts</i><b>Zimtschnecke</b>@elseif ($lop === 'einen')<b>einen</b><span class="trong"><u data-v="ein">ein</u><u data-v="eine">eine</u><u data-v="einen">einen</u></span>@else<b>{{ $chu }}</b>@endif<small lang="{{ $tieng }}">{{ $nghia }}</small></span>
+                        @endforeach
+                    </p>
+                    <div class="lb-tc-cac-viec">
+                        @foreach ($kyNang as [$ma])
+                            <div class="lb-tc-viec" data-ky="{{ $ma }}" id="ky-{{ $ma }}">
+                                @switch($ma)
+                                    @case('nghe')
+                                        @if ($am = Chang::amThanh($cauMon))
+                                            <button type="button" class="lb-tc-lam lb-tc-lam-chinh" data-nghe="{{ $am }}" data-theo-chu><x-hinh ten="volume-2" />{{ __('Nghe câu này') }}</button>
+                                        @endif
+                                        <p>{{ __('Nghe trước, chữ hiện theo giọng đọc.') }}</p>
+                                        @break
+                                    @case('doc')
+                                        <p>{{ __('Trong bài đọc, chạm từ nào là thấy nghĩa của từ đó.') }}</p>
+                                        @break
+                                    @case('ngu-phap')
+                                        <label class="lb-tc-lam"><input type="checkbox" class="sr-only" data-dao><span class="lb-tc-gat"></span>{{ __('Đưa „heute“ lên đầu câu') }}</label>
+                                        <p>{{ __('Đầu câu đổi, động từ vẫn đứng thứ hai.') }}</p>
+                                        @break
+                                    @case('bai-tap')
+                                        <fieldset class="lb-tc-dap-an">
+                                            <legend class="sr-only">{{ __('Chọn từ còn thiếu trước Kaffee') }}</legend>
+                                            @foreach (['ein', 'eine', 'einen'] as $v)
+                                                <label class="lb-tc-lam" lang="de"><input type="radio" name="dap" value="{{ $v }}" class="sr-only">{{ $v }}</label>
+                                            @endforeach
+                                        </fieldset>
+                                        <div class="lb-tc-nhan">
+                                            <p class="p-dau">{{ __('Chọn từ còn thiếu.') }}</p>
+                                            <p class="p-ein" role="status">{{ __('Chưa đúng. Kaffee là der, và ở đây „ein“ phải thêm đuôi.') }}</p>
+                                            <p class="p-eine" role="status">{{ __('Chưa đúng. „eine“ đi với từ die, còn Kaffee là der.') }}</p>
+                                            <p class="p-einen" role="status">{{ __('Đúng rồi. Kaffee là der, nên ở đây là „einen“.') }}</p>
+                                        </div>
+                                        @break
+                                    @case('viet')
+                                        <label class="lb-tc-lam"><input type="checkbox" class="sr-only" data-cham><x-hinh ten="check" /><span class="l-chua">{{ __('Chấm câu này') }}</span><span class="l-roi">{{ __('Xem lại câu gốc') }}</span></label>
+                                        <div class="lb-tc-nhan">
+                                            <p class="p-chua">{{ __('Một người học vừa viết câu này.') }}</p>
+                                            <p class="p-roi">{{ __('Zimtschnecke là die, nên „ein“ thành „eine“.') }}</p>
+                                        </div>
+                                        @break
+                                    @case('noi')
+                                        @if ($am = Chang::amThanh('die Zimtschnecke'))
+                                            <button type="button" class="lb-tc-lam" data-nghe="{{ $am }}"><x-hinh ten="volume-2" />{{ __('Nghe mẫu') }}</button>
+                                        @endif
+                                        <p>{{ __('Ví dụ một lần chấm: chữ Z đọc là „ts“.') }}</p>
+                                        @break
+                                @endswitch
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
                 <p class="lb-tc-them" data-hien>{{ __('Mất mạng vẫn học được: tiến độ tự gửi khi có mạng lại.') }}</p>
             </section>
         @endif
@@ -286,7 +337,7 @@
             <img src="{{ $bia('dinh-nui', 1200) }}" srcset="{{ $bia('dinh-nui', 600) }} 600w, {{ $bia('dinh-nui', 1200) }} 1200w, {{ $bia('dinh-nui', 1920) }} 1920w" sizes="max(100vw, 57rem)" alt="" loading="lazy" decoding="async" style="object-position: {{ $anhKet['focus'][0] ?? 50 }}% {{ $anhKet['focus'][1] ?? 50 }}%">
             <div class="lb-tc-khung" data-hien>
                 <h2 id="h-ket">
-                    @if ($dau !== null)
+                    @if ($dauHtml !== '')
                         {!! __('Chương đầu tiên: :dau', ['dau' => $dauHtml]) !!}
                     @else
                         {{ __('Bắt đầu từ hôm nay') }}
@@ -312,7 +363,10 @@
             <x-doi-ngon-ngu />
         @endif
         <nav aria-label="{{ __('Pháp lý') }}" class="mt-2 flex flex-wrap gap-x-4 text-label">
-            <a href="{{ route('cong-khai.gia', ['tieng' => $tieng]) }}" class="{{ $linkNho }}">{{ __('gia.tieuDe') }}</a>
+            @if (CongKhai::bat())
+                <a href="{{ CongKhai::duongMucLuc(app()->getLocale()) }}" class="{{ $linkNho }}">{{ __('Ngữ pháp') }}</a>
+            @endif
+            <a href="{{ route('cong-khai.gia', ['tieng' => $tieng]) }}" class="{{ $linkNho }}">{{ __('gia.menu') }}</a>
             <a href="{{ route('dieu-khoan') }}" class="{{ $linkNho }}">{{ __('Điều khoản') }}</a>
             <a href="{{ route('quyen-rieng-tu') }}" class="{{ $linkNho }}">{{ __('Quyền riêng tư') }}</a>
         </nav>
