@@ -111,6 +111,7 @@ dat	vitest	-	resources/js/app/components/BangDiemL.test.tsx	BangDiemL › tên b
 dat	vitest	-	resources/js/app/components/BangDiemL.test.tsx	BangDiemL › không có dòng nào thì chỉ còn hàng đầu
 dat	vitest	-	resources/js/app/components/CacTieng.test.tsx	CacTieng › chỉ có tiếng Anh, người học chỉ bật tiếng Việt: hiện tiếng Anh, gắn lang="en"
 dat	vitest	-	resources/js/app/components/CacTieng.test.tsx	CacTieng › có cả hai tiếng: hiện tiếng người học bật như cũ
+dat	vitest	-	resources/js/app/components/CacTieng.test.tsx	CacTieng › giao diện tiếng Anh, bật cả ba tiếng: tiếng Anh đứng đầu; tắt hết thì lấy tiếng Anh
 dat	vitest	-	resources/js/app/components/CacTieng.test.tsx	CacTieng › không có tiếng nào: không hiện gì
 dat	vitest	-	resources/js/app/components/CauBamDuoc.test.tsx	CauBamDuoc › chữ không gạch chân; bấm ra thẻ trong khung của câu, ghi từ gốc và dạng gộp
 dat	vitest	-	resources/js/app/components/CauBamDuoc.test.tsx	CauBamDuoc › chữ đầu câu gửi dau_cau=1; giữa câu mà không có thì báo có thể là tên riêng, viết thường thì báo chưa có
@@ -161,6 +162,7 @@ dat	vitest	-	resources/js/app/components/MoRongThe.test.tsx	Thẻ từ: phát â
 dat	vitest	-	resources/js/app/components/MoRongThe.test.tsx	Thẻ từ: phát âm, cụm từ, mẫu giới từ › thẻ chỉ có nghĩa Anh, tắt cả ba thứ tiếng: không hiện nghĩa, nhắc bật lại ở Cài đặt
 dat	vitest	-	resources/js/app/components/MoRongThe.test.tsx	Thẻ từ: phát âm, cụm từ, mẫu giới từ › có nghĩa ở tiếng đang bật thì không thêm dòng nghĩa chính
 dat	vitest	-	resources/js/app/components/MoRongThe.test.tsx	cacNghiaHien › tiếng đang bật có nghĩa thì giữ; không có thì nghĩa chính; tắt hết thì rỗng
+dat	vitest	-	resources/js/app/components/MoRongThe.test.tsx	cacNghiaHien › giao diện tiếng Anh: tiếng Anh đứng đầu
 dat	vitest	-	resources/js/app/components/MoRongThe.test.tsx	Flashcard: IPA ở mặt sau › chưa lật thì chưa có IPA; lật thì IPA nhỏ ở đầu đáp án; thẻ không có IPA thì không có dòng
 dat	vitest	-	resources/js/app/components/MungXong.test.tsx	MungXong › h1 nhận tiêu điểm; 30 mẩu giấy (bản lớn 64), ẩn với trình đọc; rung một lần; nút đóng gọi onClick
 dat	vitest	-	resources/js/app/components/MungXong.test.tsx	MungXong › đợt 27i: tên và dòng phụ nằm dưới dải ảnh, không đè lên ảnh
@@ -1562,6 +1564,7 @@ dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Trợ giúp › Cài 
 dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Đánh dấu bài ngữ pháp đã đọc › danh sách có dấu tích ở bài đã đọc và dòng Đã đọc n/tong ở chương
 dat	vitest	-	resources/js/app/screens/hoTro/HoTro.test.tsx	Đánh dấu bài ngữ pháp đã đọc › bấm Đánh dấu đã đọc: nút đổi ngay, gửi PUT; lỗi mạng thì trả nút về như cũ và báo
 dat	vitest	-	resources/js/app/screens/hoc/CardL.test.tsx	Flashcard ở giao diện L › thẻ phẳng: h1 là từ, nhãn mức không ghép giai đoạn, không có lề vở
+dat	vitest	-	resources/js/app/screens/hoc/CardL.test.tsx	Flashcard ở giao diện L › giao diện tiếng Anh: nghĩa tiếng Anh là chữ lớn, tiếng Việt chữ nhỏ ở dưới
 dat	vitest	-	resources/js/app/screens/hoc/CardL.test.tsx	Flashcard ở giao diện L › mẹo giống từ chỉ hiện sau khi lật thẻ; thẻ kế không có mẹo thì không có dòng mẹo
 dat	vitest	-	resources/js/app/screens/hoc/CardL.test.tsx	Flashcard ở giao diện L › thẻ mới có nhãn Từ mới; Space lật: đáp án giữ tiêu điểm, câu hỏi và 4 nút chấm có phím 1–4
 dat	vitest	-	resources/js/app/screens/hoc/CardL.test.tsx	Flashcard ở giao diện L › chấm Tốt: gửi rating 2 (Tốt), sang thẻ kế; bấm chuột thì tiêu điểm vào nút Lật thẻ
@@ -1956,6 +1959,7 @@ dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình họ
 dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: kết quả bài tập (đợt 3) › không có sets: như đợt 2
 dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: thẻ thật của bài (đợt 3b) › Nhớ rồi ở thẻ chưa học ghi một lượt Tốt; Chưa nhớ ghi Quên, gặp lại không ghi nữa; mạo từ tô màu
 dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: thẻ thật của bài (đợt 3b) › mặt sau: nghĩa chính chữ lớn, tiếng khác nhỏ hơn; mẹo giống từ; câu ví dụ kèm bản dịch; mặt trước chưa lộ gì
+dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: thẻ thật của bài (đợt 3b) › tắt hết các tiếng trong Cài đặt: hiện một nghĩa theo tiếng giao diện
 dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: thẻ thật của bài (đợt 3b) › thẻ không có mẹo, câu ví dụ chưa có bản dịch: chỉ có câu tiếng Đức
 dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: thẻ thật của bài (đợt 3b) › thẻ đã ở hàng ôn (box 2): chỉ xem, không ghi
 dat	vitest	-	resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx	Trình học: thẻ thật của bài (đợt 3b) › rời bước rồi quay lại: thẻ đã chấm không ghi lần hai
