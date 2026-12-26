@@ -1364,6 +1364,7 @@ dat	pest	-	tests/Feature/GiaoDienTest.php	cookie xem thử cũ "cu" không còn 
 dat	pest	-	tests/Feature/GiaoDienTest.php	trang đăng nhập quản trị không có data-skin
 dat	pest	-	tests/Feature/GiongLernbuchTest.php	chưa có file đánh dấu: giọng Piper như cũ, trang app không có thẻ meta; có rồi thì bật; AUDIO_BO_GIONG ép bật hay tắt
 dat	pest	-	tests/Feature/GiongLernbuchTest.php	đã bật: thẻ trả địa chỉ file của giọng chính theo đúng mặt trước như app tính, chưa có file thì null
+dat	pest	-	tests/Feature/GiongLernbuchTest.php	đã bật: trang Nguồn và giấy phép nói rõ giọng đọc do máy tạo, bằng mô hình nào, giấy phép gì
 dat	pest	-	tests/Feature/GiongLernbuchTest.php	giọng lạ thì không nhận: manifest st4, st3-f6, có dấu / bị bỏ with data set "('st4-f4')"
 dat	pest	-	tests/Feature/GiongLernbuchTest.php	giọng lạ thì không nhận: manifest st4, st3-f6, có dấu / bị bỏ with data set "('st3-f6')"
 dat	pest	-	tests/Feature/GiongLernbuchTest.php	giọng lạ thì không nhận: manifest st4, st3-f6, có dấu / bị bỏ with data set "('st3-f4/../x')"
