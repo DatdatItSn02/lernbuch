@@ -8,7 +8,7 @@
 {"k": "lw-v-00028-1", "de": "die Sprache", "vi": "ngôn ngữ", "vd": {"de": "Welche Sprachen sprichst du?", "vi": "Bạn nói được những tiếng nào?"}, "meo": {"kind": "ending", "ending": "-e"}}
 {"k": "lw-v-00029-1", "de": "Deutschland", "vi": "nước Đức", "vd": {"de": "Ich lerne für mein Leben in Deutschland.", "vi": "Mình học để sang Đức sinh sống."}}
 {"k": "lw-v-00030-1", "de": "Österreich", "vi": "nước Áo", "vd": {"de": "Wien liegt in Österreich.", "vi": "Viên nằm ở nước Áo."}}
-{"k": "lw-v-00031-1", "de": "die Schweiz", "vi": "Thụy Sĩ", "vd": {"de": "In der Schweiz ist alles teuer.", "vi": "Ở Thụy Sĩ cái gì cũng đắt."}}
+{"k": "lw-v-00031-1", "de": "die Schweiz", "vi": "Thuỵ Sĩ", "vd": {"de": "In der Schweiz ist alles teuer.", "vi": "Ở Thuỵ Sĩ cái gì cũng đắt."}}
 {"k": "lw-v-00032-1", "de": "Italien", "vi": "nước Ý", "vd": {"de": "In Italien schmeckt das Eis am besten.", "vi": "Kem ở Ý là ngon nhất."}}
 {"k": "lw-v-00033-1", "de": "Spanien", "vi": "Tây Ban Nha", "vd": {"de": "Meine Mitbewohnerin kommt aus Spanien.", "vi": "Bạn cùng nhà mình đến từ Tây Ban Nha."}}
 {"k": "lw-v-00034-1", "de": "Frankreich", "vi": "nước Pháp", "vd": {"de": "Sie macht im Juli Urlaub in Frankreich.", "vi": "Tháng Bảy chị ấy đi nghỉ ở Pháp."}}
@@ -125,7 +125,7 @@
 {"k": "lw-v-00203-1", "de": "der Computer", "vi": "máy tính", "vd": {"de": "Mein Computer ist sehr langsam.", "vi": "Máy tính của mình chậm lắm."}, "meo": {"kind": "ending", "ending": "-er"}}
 {"k": "lw-v-00204-1", "de": "das Handy", "vi": "điện thoại di động", "vd": {"de": "Mein Handy liegt zu Hause.", "vi": "Mình để điện thoại ở nhà rồi."}}
 {"k": "lw-v-00205-1", "de": "die Uhr", "vi": "đồng hồ", "vd": {"de": "Die Uhr war ein Geschenk von meinem Vater.", "vi": "Chiếc đồng hồ là quà của bố mình."}}
-{"k": "lw-v-00206-1", "de": "der Schlüssel", "vi": "chìa khóa", "vd": {"de": "Ich finde meinen Schlüssel nicht.", "vi": "Mình không tìm thấy chìa khóa."}}
+{"k": "lw-v-00206-1", "de": "der Schlüssel", "vi": "chìa khoá", "vd": {"de": "Ich finde meinen Schlüssel nicht.", "vi": "Mình không tìm thấy chìa khoá."}}
 {"k": "lw-v-00207-1", "de": "das Wörterbuch", "vi": "từ điển", "vd": {"de": "Schau im Wörterbuch nach!", "vi": "Tra từ điển đi!"}}
 {"k": "lw-v-00208-1", "de": "die Brille", "vi": "kính", "vd": {"de": "Ohne Brille kann ich nichts lesen.", "vi": "Không có kính mình chẳng đọc được gì."}, "meo": {"kind": "ending", "ending": "-e"}}
 {"k": "lw-v-00209-1", "de": "die Hausaufgabe", "vi": "bài tập về nhà", "vd": {"de": "Hast du die Hausaufgabe schon gemacht?", "vi": "Bạn làm bài tập về nhà chưa?"}, "meo": {"kind": "compound", "first": "Haus", "last": "Aufgabe"}}
@@ -162,7 +162,7 @@
 {"k": "lw-v-00274-1", "de": "der Euro", "vi": "euro", "vd": {"de": "Der Kaffee kostet drei Euro.", "vi": "Ly cà phê giá ba euro."}, "meo": {"kind": "exception", "ending": "-o", "usual": "das"}}
 {"k": "lw-v-00274-2", "de": "der Cent", "vi": "xu", "vd": {"de": "Ein Euro hat hundert Cent.", "vi": "Một euro có một trăm xu."}}
 {"k": "lw-v-00275-1", "de": "kosten", "vi": "có giá; nếm thử", "vd": {"de": "Was kostet das?", "vi": "Cái này bao nhiêu tiền?"}}
-{"k": "lw-v-00276-1", "de": "finden", "vi": "tìm thấy; thấy (là), cho là", "vd": {"de": "Ich finde meinen Schlüssel nicht.", "vi": "Mình không tìm thấy chìa khóa."}}
+{"k": "lw-v-00276-1", "de": "finden", "vi": "tìm thấy; thấy (là), cho là", "vd": {"de": "Ich finde meinen Schlüssel nicht.", "vi": "Mình không tìm thấy chìa khoá."}}
 {"k": "lw-v-00278-1", "de": "das Obst", "vi": "trái cây nói chung", "vd": {"de": "Iss mehr Obst!", "vi": "Ăn nhiều trái cây vào nhé!"}}
 {"k": "lw-v-00279-1", "de": "der Apfel", "vi": "táo", "vd": {"de": "Nimm dir einen Apfel mit.", "vi": "Mang theo một quả táo nhé."}}
 {"k": "lw-v-00280-1", "de": "die Banane", "vi": "chuối", "vd": {"de": "Die Banane ist noch grün.", "vi": "Quả chuối còn xanh."}, "meo": {"kind": "ending", "ending": "-e"}}
@@ -234,7 +234,7 @@
 {"k": "lw-v-00356-1", "de": "scharf", "vi": "cay", "vd": {"de": "Isst du gern scharf?", "vi": "Bạn có thích ăn cay không?"}}
 {"k": "lw-v-00357-1", "de": "salzig", "vi": "mặn", "vd": {"de": "Die Suppe ist zu salzig.", "vi": "Súp mặn quá."}}
 {"k": "lw-v-00358-1", "de": "frisch", "vi": "tươi", "vd": {"de": "Der Salat ist ganz frisch.", "vi": "Rau salad rất tươi."}}
-{"k": "lw-v-00359-1", "de": "gesund", "vi": "lành mạnh, khỏe mạnh", "vd": {"de": "Obst ist gesund.", "vi": "Trái cây tốt cho sức khỏe."}}
+{"k": "lw-v-00359-1", "de": "gesund", "vi": "lành mạnh, khoẻ mạnh", "vd": {"de": "Obst ist gesund.", "vi": "Trái cây tốt cho sức khoẻ."}}
 {"k": "lw-v-00360-1", "de": "vegetarisch", "vi": "chay (không thịt, cá)", "vd": {"de": "Haben Sie vegetarische Gerichte?", "vi": "Quán có món chay không ạ?"}}
 {"k": "lw-v-00363-1", "de": "der Durst", "vi": "cảm giác khát", "vd": {"de": "Ich habe Durst, gibst du mir Wasser?", "vi": "Mình khát quá, cho mình xin nước nhé?"}}
 {"k": "lw-v-00364-1", "de": "geben", "vi": "đưa, cho", "vd": {"de": "Gib mir bitte das Salz!", "vi": "Đưa mình lọ muối với!"}}
@@ -253,8 +253,8 @@
 {"k": "lw-v-00381-1", "de": "der Apfelsaft", "vi": "nước táo", "vd": {"de": "Die Kinder trinken am liebsten Apfelsaft.", "vi": "Bọn trẻ thích nước táo nhất."}, "meo": {"kind": "compound", "first": "Apfel", "last": "Saft"}}
 {"k": "lw-v-00382-1", "de": "das Mineralwasser", "vi": "nước khoáng", "vd": {"de": "Ein Mineralwasser ohne Kohlensäure, bitte.", "vi": "Cho tôi một chai nước khoáng không ga."}, "meo": {"kind": "compound", "first": "Mineral", "last": "Wasser"}}
 {"k": "lw-v-00384-1", "de": "die Tasse", "vi": "tách", "vd": {"de": "Möchtest du eine Tasse Kaffee?", "vi": "Bạn uống một tách cà phê không?"}, "meo": {"kind": "ending", "ending": "-e"}}
-{"k": "lw-v-00385-1", "de": "das Glas", "vi": "ly thủy tinh, lọ thủy tinh", "vd": {"de": "Ein Glas Wasser, bitte.", "vi": "Cho mình một ly nước."}}
-{"k": "lw-v-00386-1", "de": "die Rechnung", "vi": "hóa đơn", "vd": {"de": "Ich habe die Rechnung schon bezahlt.", "vi": "Mình trả hóa đơn rồi."}, "meo": {"kind": "ending", "ending": "-ung"}}
+{"k": "lw-v-00385-1", "de": "das Glas", "vi": "ly thuỷ tinh, lọ thuỷ tinh", "vd": {"de": "Ein Glas Wasser, bitte.", "vi": "Cho mình một ly nước."}}
+{"k": "lw-v-00386-1", "de": "die Rechnung", "vi": "hoá đơn", "vd": {"de": "Ich habe die Rechnung schon bezahlt.", "vi": "Mình trả hoá đơn rồi."}, "meo": {"kind": "ending", "ending": "-ung"}}
 {"k": "lw-v-00387-1", "de": "das Trinkgeld", "vi": "tiền boa", "vd": {"de": "In Deutschland gibt man ungefähr zehn Prozent Trinkgeld.", "vi": "Ở Đức người ta boa khoảng mười phần trăm."}, "meo": {"kind": "compound", "first": "Trink", "last": "Geld"}}
 {"k": "lw-v-00388-1", "de": "bestellen", "vi": "gọi món, đặt hàng", "vd": {"de": "Ich möchte bitte bestellen.", "vi": "Cho mình gọi món."}}
 {"k": "lw-v-00389-1", "de": "bezahlen", "vi": "trả tiền, thanh toán", "vd": {"de": "Ich bezahle mit Karte.", "vi": "Mình trả bằng thẻ."}}
@@ -264,7 +264,7 @@
 {"k": "lw-v-00401-1", "de": "der Tag", "vi": "ngày", "vd": {"de": "Schönen Tag noch!", "vi": "Chúc một ngày tốt lành!"}}
 {"k": "lw-v-00402-1", "de": "die Woche", "vi": "tuần", "vd": {"de": "Die Woche hat sieben Tage.", "vi": "Một tuần có bảy ngày."}, "meo": {"kind": "ending", "ending": "-e"}}
 {"k": "lw-v-00403-1", "de": "das Wochenende", "vi": "cuối tuần", "vd": {"de": "Schönes Wochenende!", "vi": "Chúc cuối tuần vui vẻ!"}, "meo": {"kind": "compound", "first": "Wochen", "last": "Ende"}}
-{"k": "lw-v-00404-1", "de": "der Montag", "vi": "thứ Hai", "vd": {"de": "Am Montag beginnt der Kurs.", "vi": "Thứ Hai khóa học bắt đầu."}, "meo": {"kind": "group", "group": "time"}}
+{"k": "lw-v-00404-1", "de": "der Montag", "vi": "thứ Hai", "vd": {"de": "Am Montag beginnt der Kurs.", "vi": "Thứ Hai khoá học bắt đầu."}, "meo": {"kind": "group", "group": "time"}}
 {"k": "lw-v-00405-1", "de": "der Dienstag", "vi": "thứ Ba", "vd": {"de": "Am Dienstag gehe ich schwimmen.", "vi": "Thứ Ba mình đi bơi."}, "meo": {"kind": "group", "group": "time"}}
 {"k": "lw-v-00406-1", "de": "der Mittwoch", "vi": "thứ Tư", "vd": {"de": "Am Mittwoch hat die Praxis nur bis zwölf offen.", "vi": "Thứ Tư phòng khám chỉ mở đến mười hai giờ."}, "meo": {"kind": "group", "group": "time"}}
 {"k": "lw-v-00407-1", "de": "der Donnerstag", "vi": "thứ Năm", "vd": {"de": "Am Donnerstag ist Markt.", "vi": "Thứ Năm có chợ."}, "meo": {"kind": "group", "group": "time"}}
@@ -287,7 +287,7 @@
 {"k": "lw-v-00428-1", "de": "früh", "vi": "sớm", "vd": {"de": "Es ist noch früh.", "vi": "Vẫn còn sớm."}}
 {"k": "lw-v-00429-1", "de": "spät", "vi": "muộn", "vd": {"de": "Es ist schon spät.", "vi": "Muộn rồi."}}
 {"k": "lw-v-00430-1", "de": "pünktlich", "vi": "đúng giờ", "vd": {"de": "Der Zug ist heute pünktlich.", "vi": "Hôm nay tàu đúng giờ."}}
-{"k": "lw-v-00431-1", "de": "der Kurs", "vi": "khóa học", "vd": {"de": "Der Kurs ist leider schon voll.", "vi": "Tiếc là khóa học đã đủ người."}}
+{"k": "lw-v-00431-1", "de": "der Kurs", "vi": "khoá học", "vd": {"de": "Der Kurs ist leider schon voll.", "vi": "Tiếc là khoá học đã đủ người."}}
 {"k": "lw-v-00432-1", "de": "der Unterricht", "vi": "giờ học, việc giảng dạy", "vd": {"de": "Der Unterricht fällt heute aus.", "vi": "Hôm nay được nghỉ học."}}
 {"k": "lw-v-00433-1", "de": "die Pause", "vi": "giờ nghỉ", "vd": {"de": "Jetzt machen wir zehn Minuten Pause.", "vi": "Giờ mình nghỉ giải lao mười phút."}, "meo": {"kind": "ending", "ending": "-e"}}
 {"k": "lw-v-00434-1", "de": "beginnen", "vi": "bắt đầu", "vd": {"de": "Der Film beginnt gleich.", "vi": "Phim sắp bắt đầu."}}
@@ -299,7 +299,7 @@
 {"k": "lw-v-00446-1", "de": "fernsehen", "vi": "xem ti vi", "vd": {"de": "Abends sehen wir oft fern.", "vi": "Buổi tối nhà mình hay xem ti vi."}}
 {"k": "lw-v-00447-1", "de": "anrufen", "vi": "gọi điện cho ai", "vd": {"de": "Ich rufe dich morgen an.", "vi": "Mai mình gọi cho bạn."}}
 {"k": "lw-v-00448-1", "de": "aufräumen", "vi": "dọn dẹp", "vd": {"de": "Räum bitte dein Zimmer auf!", "vi": "Con dọn phòng đi!"}}
-{"k": "lw-v-00449-1", "de": "anfangen", "vi": "bắt đầu", "vd": {"de": "Der Kurs fängt um neun an.", "vi": "Khóa học bắt đầu lúc 9 giờ."}}
+{"k": "lw-v-00449-1", "de": "anfangen", "vi": "bắt đầu", "vd": {"de": "Der Kurs fängt um neun an.", "vi": "Khoá học bắt đầu lúc 9 giờ."}}
 {"k": "lw-v-00450-1", "de": "ankommen", "vi": "đến nơi", "vd": {"de": "Der Zug kommt um neun an.", "vi": "Tàu đến lúc 9 giờ."}}
 {"k": "lw-v-00451-1", "de": "abfahren", "vi": "khởi hành", "vd": {"de": "Der Zug fährt von Gleis drei ab.", "vi": "Tàu chạy từ đường ray số 3."}}
 {"k": "lw-v-00452-1", "de": "fahren", "vi": "đi (bằng xe, tàu), lái", "vd": {"de": "Wir fahren mit dem Auto.", "vi": "Nhà mình đi ô tô."}}
@@ -307,7 +307,7 @@
 {"k": "lw-v-00454-1", "de": "gehen", "vi": "đi, đi bộ", "vd": {"de": "Ich gehe zu Fuß.", "vi": "Mình đi bộ."}}
 {"k": "lw-v-00457-1", "de": "das Bett", "vi": "giường", "vd": {"de": "Ich bin müde und gehe ins Bett.", "vi": "Mình mệt rồi, mình đi ngủ đây."}}
 {"k": "lw-v-00458-1", "de": "der Bus", "vi": "xe buýt", "vd": {"de": "Der Bus kommt alle zehn Minuten.", "vi": "Cứ mười phút có một chuyến xe buýt."}}
-{"k": "lw-v-00459-1", "de": "der Zug", "vi": "tàu hỏa", "vd": {"de": "Der Zug fährt um 8:15 Uhr ab.", "vi": "Tàu khởi hành lúc 8 giờ 15."}}
+{"k": "lw-v-00459-1", "de": "der Zug", "vi": "tàu hoả", "vd": {"de": "Der Zug fährt um 8:15 Uhr ab.", "vi": "Tàu khởi hành lúc 8 giờ 15."}}
 {"k": "lw-v-00460-1", "de": "zuerst", "vi": "đầu tiên", "vd": {"de": "Zuerst wasche ich das Gemüse.", "vi": "Đầu tiên mình rửa rau."}}
 {"k": "lw-v-00461-1", "de": "dann", "vi": "rồi, sau đó", "vd": {"de": "Zuerst dusche ich, dann ziehe ich mich an.", "vi": "Mình tắm trước, rồi mặc đồ."}}
 {"k": "lw-v-00462-1", "de": "danach", "vi": "sau đó", "vd": {"de": "Wir essen. Danach gehen wir spazieren.", "vi": "Tụi mình ăn. Sau đó đi dạo."}}
@@ -353,7 +353,7 @@
 {"k": "lw-v-00515-1", "de": "die Musik", "vi": "âm nhạc", "vd": {"de": "Die Musik ist mir zu laut.", "vi": "Nhạc to quá với mình."}, "meo": {"kind": "ending", "ending": "-ik", "often": true}}
 {"k": "lw-v-00516-1", "de": "der Film", "vi": "bộ phim", "vd": {"de": "Der Film ist auf Deutsch mit Untertiteln.", "vi": "Phim nói tiếng Đức có phụ đề."}}
 {"k": "lw-v-00517-1", "de": "das Kino", "vi": "rạp chiếu phim", "vd": {"de": "Das Kino ist gleich neben dem Bahnhof.", "vi": "Rạp chiếu phim ở ngay cạnh nhà ga."}, "meo": {"kind": "ending", "ending": "-o", "often": true}}
-{"k": "lw-v-00518-1", "de": "das Konzert", "vi": "buổi hòa nhạc", "vd": {"de": "Das Konzert war einfach super!", "vi": "Buổi hòa nhạc hay tuyệt!"}}
+{"k": "lw-v-00518-1", "de": "das Konzert", "vi": "buổi hoà nhạc", "vd": {"de": "Das Konzert war einfach super!", "vi": "Buổi hoà nhạc hay tuyệt!"}}
 {"k": "lw-v-00519-1", "de": "der Park", "vi": "công viên", "vd": {"de": "Nach der Arbeit gehe ich im Park spazieren.", "vi": "Sau giờ làm mình đi dạo trong công viên."}}
 {"k": "lw-v-00520-1", "de": "das Schwimmbad", "vi": "hồ bơi", "vd": {"de": "Das Schwimmbad öffnet um sechs Uhr.", "vi": "Hồ bơi mở cửa lúc sáu giờ."}, "meo": {"kind": "compound", "first": "Schwimm", "last": "Bad"}}
 {"k": "lw-v-00521-1", "de": "das Museum", "vi": "bảo tàng", "vd": {"de": "Das Museum ist am ersten Sonntag kostenlos.", "vi": "Chủ nhật đầu tháng bảo tàng miễn phí."}, "meo": {"kind": "ending", "ending": "-um"}}
@@ -366,7 +366,7 @@
 {"k": "lw-v-00533-1", "de": "spazieren gehen", "vi": "đi dạo", "vd": {"de": "Wir gehen im Park spazieren.", "vi": "Tụi mình đi dạo trong công viên."}}
 {"k": "lw-v-00534-1", "de": "schwimmen gehen", "vi": "đi bơi", "vd": {"de": "Gehen wir heute schwimmen?", "vi": "Hôm nay đi bơi không?"}}
 {"k": "lw-v-00535-1", "de": "zusammen", "vi": "cùng nhau", "vd": {"de": "Wir lernen zusammen.", "vi": "Tụi mình học cùng nhau."}}
-{"k": "lw-v-00540-1", "de": "gut", "vi": "tốt, khỏe", "vd": {"de": "Mir geht es gut.", "vi": "Mình khỏe."}}
+{"k": "lw-v-00540-1", "de": "gut", "vi": "tốt, khoẻ", "vd": {"de": "Mir geht es gut.", "vi": "Mình khoẻ."}}
 {"k": "lw-v-00544-1", "de": "schön", "vi": "đẹp", "vd": {"de": "Das Kleid ist schön.", "vi": "Cái váy này đẹp."}}
 {"k": "lw-v-00546-1", "de": "vielleicht", "vi": "có thể", "vd": {"de": "Vielleicht komme ich später.", "vi": "Có thể mình đến muộn hơn."}}
 {"k": "lw-v-00547-1", "de": "der Vorschlag", "vi": "đề xuất", "vd": {"de": "Ich habe einen Vorschlag: Wir treffen uns am Freitag.", "vi": "Mình đề xuất thế này: thứ Sáu gặp nhau nhé."}, "meo": {"kind": "compound", "first": "Vor", "last": "Schlag"}}
@@ -376,7 +376,7 @@
 {"k": "lw-v-00557-1", "de": "abholen", "vi": "đón, đến lấy", "vd": {"de": "Ich hole die Kinder ab.", "vi": "Mình đi đón bọn trẻ."}}
 {"k": "lw-v-00558-1", "de": "mitkommen", "vi": "đi cùng", "vd": {"de": "Kommst du mit?", "vi": "Bạn đi cùng không?"}}
 {"k": "lw-v-00559-1", "de": "warten", "vi": "đợi", "vd": {"de": "Warte kurz, ich komme gleich!", "vi": "Đợi chút, mình ra ngay!"}}
-{"k": "lw-v-00561-1", "de": "absagen", "vi": "báo hủy, từ chối", "vd": {"de": "Ich muss leider absagen.", "vi": "Tiếc là mình không đi được."}}
+{"k": "lw-v-00561-1", "de": "absagen", "vi": "báo huỷ, từ chối", "vd": {"de": "Ich muss leider absagen.", "vi": "Tiếc là mình không đi được."}}
 {"k": "lw-v-00562-1", "de": "das Theater", "vi": "nhà hát", "vd": {"de": "Im Theater muss man das Handy ausmachen.", "vi": "Trong nhà hát phải tắt điện thoại."}}
 {"k": "lw-v-00563-1", "de": "der Garten", "vi": "khu vườn", "vd": {"de": "Die Kinder spielen im Garten.", "vi": "Bọn trẻ đang chơi trong vườn."}}
 {"k": "lw-v-00566-1", "de": "dort", "vi": "ở đằng kia", "vd": {"de": "Dort ist eine Bank.", "vi": "Đằng kia có ngân hàng."}}
@@ -440,13 +440,13 @@
 {"k": "lw-v-00667-1", "de": "die Besichtigung", "vi": "việc đến xem nhà", "vd": {"de": "Die Besichtigung ist morgen um 17 Uhr.", "vi": "Ngày mai 17 giờ đi xem nhà."}, "meo": {"kind": "ending", "ending": "-ung"}}
 {"k": "lw-v-00668-1", "de": "die Miete", "vi": "tiền thuê", "vd": {"de": "Die Miete ist am Monatsanfang fällig.", "vi": "Tiền thuê nhà phải trả vào đầu tháng."}, "meo": {"kind": "ending", "ending": "-e"}}
 {"k": "lw-v-00669-1", "de": "die Kaltmiete", "vi": "tiền thuê cơ bản", "vd": {"de": "Die Kaltmiete beträgt 500 Euro.", "vi": "Tiền thuê chưa gồm phụ phí là 500 euro."}, "meo": {"kind": "compound", "first": "Kalt", "last": "Miete"}}
-{"k": "lw-v-00670-1", "de": "die Warmmiete", "vi": "tiền thuê gồm chi phí phụ theo thỏa thuận", "vd": {"de": "Die Warmmiete ist 650 Euro.", "vi": "Tiền thuê đã gồm phụ phí là 650 euro."}, "meo": {"kind": "compound", "first": "Warm", "last": "Miete"}}
+{"k": "lw-v-00670-1", "de": "die Warmmiete", "vi": "tiền thuê gồm chi phí phụ theo thoả thuận", "vd": {"de": "Die Warmmiete ist 650 Euro.", "vi": "Tiền thuê đã gồm phụ phí là 650 euro."}, "meo": {"kind": "compound", "first": "Warm", "last": "Miete"}}
 {"k": "lw-v-00671-1", "de": "die Nebenkosten", "vi": "chi phí phụ", "vd": {"de": "Die Nebenkosten kommen noch dazu.", "vi": "Còn phải cộng thêm chi phí phụ nữa."}}
 {"k": "lw-v-00672-1", "de": "die Kaution", "vi": "tiền đặt cọc", "vd": {"de": "Die Kaution bekommst du beim Auszug zurück.", "vi": "Khi dọn đi bạn được trả lại tiền đặt cọc."}, "meo": {"kind": "ending", "ending": "-ion", "often": true}}
 {"k": "lw-v-00673-1", "de": "der Vermieter", "vi": "chủ nhà cho thuê", "vd": {"de": "Der Vermieter ist sehr nett.", "vi": "Chủ nhà rất dễ thương."}, "meo": {"kind": "ending", "ending": "-er"}}
 {"k": "lw-v-00674-1", "de": "der Nachbar", "vi": "hàng xóm nam", "vd": {"de": "Unser Nachbar ist sehr hilfsbereit.", "vi": "Bác hàng xóm nhà mình rất hay giúp đỡ."}}
 {"k": "lw-v-00675-1", "de": "der Hausmeister", "vi": "nhân viên quản lý, bảo trì", "vd": {"de": "Der Hausmeister repariert die Lampe im Flur.", "vi": "Bác bảo trì đang sửa đèn ở hành lang."}, "meo": {"kind": "ending", "ending": "-er"}}
-{"k": "lw-v-00676-1", "de": "die Hausordnung", "vi": "nội quy tòa nhà", "vd": {"de": "Die Hausordnung hängt im Treppenhaus.", "vi": "Nội quy tòa nhà dán ở khu cầu thang."}, "meo": {"kind": "ending", "ending": "-ung"}}
+{"k": "lw-v-00676-1", "de": "die Hausordnung", "vi": "nội quy toà nhà", "vd": {"de": "Die Hausordnung hängt im Treppenhaus.", "vi": "Nội quy toà nhà dán ở khu cầu thang."}, "meo": {"kind": "ending", "ending": "-ung"}}
 {"k": "lw-v-00677-1", "de": "der Müll", "vi": "rác", "vd": {"de": "Bringst du bitte den Müll raus?", "vi": "Bạn mang rác ra ngoài giúp nhé?"}}
 {"k": "lw-v-00680-1", "de": "sofort", "vi": "ngay lập tức", "vd": {"de": "Ich komme sofort!", "vi": "Mình đến ngay!"}}
 {"k": "lw-v-00682-1", "de": "sonntags", "vi": "vào các ngày Chủ nhật", "vd": {"de": "Sonntags sind die Geschäfte zu.", "vi": "Chủ nhật cửa hàng đóng cửa."}}
@@ -455,7 +455,7 @@
 {"k": "lw-v-00690-1", "de": "die Post", "vi": "bưu điện", "vd": {"de": "Ich gehe schnell zur Post.", "vi": "Mình chạy ra bưu điện một chút."}}
 {"k": "lw-v-00691-1", "de": "die Bank", "vi": "ngân hàng", "vd": {"de": "Die Bank ist samstags geschlossen.", "vi": "Thứ Bảy ngân hàng đóng cửa."}}
 {"k": "lw-v-00692-1", "de": "die Apotheke", "vi": "hiệu thuốc", "vd": {"de": "Gibt es hier in der Nähe eine Apotheke?", "vi": "Gần đây có hiệu thuốc nào không ạ?"}, "meo": {"kind": "ending", "ending": "-e"}}
-{"k": "lw-v-00693-1", "de": "das Rathaus", "vi": "tòa thị chính", "vd": {"de": "Sie heiraten am Freitag im Rathaus.", "vi": "Thứ Sáu họ làm lễ cưới ở tòa thị chính."}, "meo": {"kind": "compound", "first": "Rat", "last": "Haus"}}
+{"k": "lw-v-00693-1", "de": "das Rathaus", "vi": "toà thị chính", "vd": {"de": "Sie heiraten am Freitag im Rathaus.", "vi": "Thứ Sáu họ làm lễ cưới ở toà thị chính."}, "meo": {"kind": "compound", "first": "Rat", "last": "Haus"}}
 {"k": "lw-v-00694-1", "de": "die Kirche", "vi": "nhà thờ", "vd": {"de": "Die Kirche ist über 500 Jahre alt.", "vi": "Nhà thờ đã hơn 500 năm tuổi."}, "meo": {"kind": "ending", "ending": "-e"}}
 {"k": "lw-v-00695-1", "de": "das Hotel", "vi": "khách sạn", "vd": {"de": "Das Hotel liegt direkt am Strand.", "vi": "Khách sạn nằm ngay bãi biển."}}
 {"k": "lw-v-00696-1", "de": "die Bibliothek", "vi": "thư viện", "vd": {"de": "In der Bibliothek kann ich gut lernen.", "vi": "Học ở thư viện mình tập trung hơn."}}
@@ -494,11 +494,11 @@
 {"k": "lw-v-00746-1", "de": "die Straßenbahn", "vi": "xe điện mặt đất", "vd": {"de": "Die Straßenbahn hält direkt vor der Tür.", "vi": "Tàu điện dừng ngay trước cửa."}, "meo": {"kind": "compound", "first": "Straßen", "last": "Bahn"}}
 {"k": "lw-v-00747-1", "de": "die U-Bahn", "vi": "tàu điện đô thị, tàu điện ngầm", "vd": {"de": "Mit der U-Bahn geht es am schnellsten.", "vi": "Đi tàu điện ngầm là nhanh nhất."}, "meo": {"kind": "compound", "first": "U-", "last": "Bahn"}}
 {"k": "lw-v-00748-1", "de": "die S-Bahn", "vi": "tàu đường sắt đô thị và ngoại ô", "vd": {"de": "Die S-Bahn fährt bis zum Flughafen.", "vi": "Tàu S-Bahn chạy đến tận sân bay."}, "meo": {"kind": "compound", "first": "S-", "last": "Bahn"}}
-{"k": "lw-v-00749-1", "de": "die Bahn", "vi": "tàu hỏa, đường sắt", "vd": {"de": "Ich fahre lieber mit der Bahn als mit dem Auto.", "vi": "Mình thích đi tàu hơn đi xe hơi."}}
+{"k": "lw-v-00749-1", "de": "die Bahn", "vi": "tàu hoả, đường sắt", "vd": {"de": "Ich fahre lieber mit der Bahn als mit dem Auto.", "vi": "Mình thích đi tàu hơn đi xe hơi."}}
 {"k": "lw-v-00750-1", "de": "das Flugzeug", "vi": "máy bay", "vd": {"de": "Das Flugzeug landet in 20 Minuten.", "vi": "Hai mươi phút nữa máy bay hạ cánh."}, "meo": {"kind": "compound", "first": "Flug", "last": "Zeug"}}
 {"k": "lw-v-00751-1", "de": "der Flughafen", "vi": "sân bay", "vd": {"de": "Wir müssen zwei Stunden vorher am Flughafen sein.", "vi": "Phải có mặt ở sân bay trước hai tiếng."}, "meo": {"kind": "compound", "first": "Flug", "last": "Hafen"}}
 {"k": "lw-v-00752-1", "de": "das Taxi", "vi": "taxi", "vd": {"de": "Wir nehmen ein Taxi, es ist schon spät.", "vi": "Khuya rồi, mình đi taxi thôi."}}
-{"k": "lw-v-00753-1", "de": "das Schiff", "vi": "tàu thủy", "vd": {"de": "Das Schiff fährt nach Schweden.", "vi": "Con tàu đi Thụy Điển."}}
+{"k": "lw-v-00753-1", "de": "das Schiff", "vi": "tàu thuỷ", "vd": {"de": "Das Schiff fährt nach Schweden.", "vi": "Con tàu đi Thuỵ Điển."}}
 {"k": "lw-v-00754-1", "de": "die Fahrkarte", "vi": "vé đi phương tiện", "vd": {"de": "Die Fahrkarte kostet 3,20 Euro.", "vi": "Vé giá 3,20 euro."}, "meo": {"kind": "compound", "first": "Fahr", "last": "Karte"}}
 {"k": "lw-v-00755-1", "de": "die Fahrt", "vi": "chuyến đi", "vd": {"de": "Gute Fahrt!", "vi": "Thượng lộ bình an nhé!"}}
 {"k": "lw-v-00756-1", "de": "der Fahrplan", "vi": "lịch trình phương tiện", "vd": {"de": "Schau mal auf den Fahrplan!", "vi": "Xem lịch tàu xe thử đi!"}, "meo": {"kind": "compound", "first": "Fahr", "last": "Plan"}}
@@ -535,7 +535,7 @@
 {"k": "lw-v-00792-1", "de": "warm", "vi": "ấm", "vd": {"de": "Heute ist es schön warm.", "vi": "Hôm nay trời ấm áp."}}
 {"k": "lw-v-00793-1", "de": "bunt", "vi": "nhiều màu sắc", "vd": {"de": "Im Herbst sind die Blätter bunt.", "vi": "Mùa thu lá nhiều màu."}}
 {"k": "lw-v-00794-1", "de": "eng", "vi": "chật", "vd": {"de": "Das Bad ist sehr eng.", "vi": "Phòng tắm rất chật."}}
-{"k": "lw-v-00796-1", "de": "das Kaufhaus", "vi": "cửa hàng bách hóa", "vd": {"de": "Das Kaufhaus hat fünf Etagen.", "vi": "Cửa hàng bách hóa có năm tầng."}, "meo": {"kind": "compound", "first": "Kauf", "last": "Haus"}}
+{"k": "lw-v-00796-1", "de": "das Kaufhaus", "vi": "cửa hàng bách hoá", "vd": {"de": "Das Kaufhaus hat fünf Etagen.", "vi": "Cửa hàng bách hoá có năm tầng."}, "meo": {"kind": "compound", "first": "Kauf", "last": "Haus"}}
 {"k": "lw-v-00797-1", "de": "der Kunde", "vi": "khách hàng nam", "vd": {"de": "Der Kunde möchte das Hemd umtauschen.", "vi": "Khách muốn đổi cái áo sơ mi."}, "meo": {"kind": "exception", "ending": "-e", "usual": "die"}}
 {"k": "lw-v-00800-1", "de": "anprobieren", "vi": "mặc thử", "vd": {"de": "Kann ich das Kleid anprobieren?", "vi": "Mình thử cái váy này được không?"}}
 {"k": "lw-v-00801-1", "de": "anziehen", "vi": "mặc vào, mặc quần áo", "vd": {"de": "Ich ziehe mich schnell an.", "vi": "Mình mặc đồ nhanh thôi."}}
@@ -582,7 +582,7 @@
 {"k": "lw-v-00865-1", "de": "die Grippe", "vi": "cúm", "vd": {"de": "Sie liegt mit Grippe im Bett.", "vi": "Chị ấy bị cúm đang nằm trên giường."}, "meo": {"kind": "ending", "ending": "-e"}}
 {"k": "lw-v-00866-1", "de": "krank", "vi": "ốm, bệnh", "vd": {"de": "Ich bin krank.", "vi": "Mình bị ốm."}}
 {"k": "lw-v-00867-1", "de": "müde", "vi": "mệt, buồn ngủ", "vd": {"de": "Ich bin sehr müde.", "vi": "Mình buồn ngủ quá."}}
-{"k": "lw-v-00868-1", "de": "fit", "vi": "khỏe khoắn", "vd": {"de": "Nach dem Urlaub bin ich wieder fit.", "vi": "Nghỉ xong mình khỏe lại rồi."}}
+{"k": "lw-v-00868-1", "de": "fit", "vi": "khoẻ khoắn", "vd": {"de": "Nach dem Urlaub bin ich wieder fit.", "vi": "Nghỉ xong mình khoẻ lại rồi."}}
 {"k": "lw-v-00876-1", "de": "die Praxis", "vi": "phòng khám", "vd": {"de": "Die Praxis ist im zweiten Stock.", "vi": "Phòng khám ở tầng hai."}}
 {"k": "lw-v-00877-1", "de": "die Sprechstunde", "vi": "giờ tiếp dân, giờ khám hoặc tư vấn", "vd": {"de": "Die Sprechstunde ist montags von 8 bis 12 Uhr.", "vi": "Giờ khám là thứ Hai từ 8 đến 12 giờ."}, "meo": {"kind": "compound", "first": "Sprech", "last": "Stunde"}}
 {"k": "lw-v-00878-1", "de": "der Patient", "vi": "bệnh nhân nam", "vd": {"de": "Der Patient hat seit drei Tagen Fieber.", "vi": "Bệnh nhân bị sốt ba ngày nay."}, "meo": {"kind": "ending", "ending": "-ent"}}
@@ -593,9 +593,9 @@
 {"k": "lw-v-00883-1", "de": "die Tablette", "vi": "viên thuốc", "vd": {"de": "Ich nehme morgens und abends eine Tablette.", "vi": "Sáng và tối mình uống một viên thuốc."}, "meo": {"kind": "ending", "ending": "-ette", "often": true}}
 {"k": "lw-v-00884-1", "de": "die Krankmeldung", "vi": "thông báo nghỉ vì ốm", "vd": {"de": "Schick die Krankmeldung bitte an die Firma.", "vi": "Gửi giấy báo ốm cho công ty nhé."}, "meo": {"kind": "ending", "ending": "-ung"}}
 {"k": "lw-v-00885-1", "de": "das Problem", "vi": "vấn đề", "vd": {"de": "Kein Problem, ich helfe dir.", "vi": "Không sao, mình giúp bạn."}}
-{"k": "lw-v-00886-1", "de": "die Besserung", "vi": "sự hồi phục", "vd": {"de": "Gute Besserung!", "vi": "Chúc mau khỏe!"}, "meo": {"kind": "ending", "ending": "-ung"}}
+{"k": "lw-v-00886-1", "de": "die Besserung", "vi": "sự hồi phục", "vd": {"de": "Gute Besserung!", "vi": "Chúc mau khoẻ!"}, "meo": {"kind": "ending", "ending": "-ung"}}
 {"k": "lw-v-00887-1", "de": "untersuchen", "vi": "khám", "vd": {"de": "Die Ärztin untersucht mich.", "vi": "Bác sĩ khám cho mình."}}
-{"k": "lw-v-00888-1", "de": "fehlen", "vi": "thiếu; vắng mặt; bị làm sao (sức khỏe)", "vd": {"de": "Im Salat fehlt noch Salz.", "vi": "Món salad còn thiếu muối."}}
+{"k": "lw-v-00888-1", "de": "fehlen", "vi": "thiếu; vắng mặt; bị làm sao (sức khoẻ)", "vd": {"de": "Im Salat fehlt noch Salz.", "vi": "Món salad còn thiếu muối."}}
 {"k": "lw-v-00890-1", "de": "wissen", "vi": "biết (một điều)", "vd": {"de": "Ich weiß es nicht.", "vi": "Mình không biết."}}
 {"k": "lw-v-00892-1", "de": "täglich", "vi": "hằng ngày", "vd": {"de": "Ich lerne täglich zehn Wörter.", "vi": "Mỗi ngày mình học mười từ."}}
 {"k": "lw-v-00897-1", "de": "gefährlich", "vi": "nguy hiểm", "vd": {"de": "Die Straße ist gefährlich.", "vi": "Con đường này nguy hiểm."}}
@@ -609,7 +609,7 @@
 {"k": "lw-v-00909-1", "de": "der Krankenwagen", "vi": "xe cứu thương", "vd": {"de": "Rufen Sie bitte einen Krankenwagen!", "vi": "Làm ơn gọi xe cứu thương!"}, "meo": {"kind": "compound", "first": "Kranken", "last": "Wagen"}}
 {"k": "lw-v-00910-1", "de": "der Unfall", "vi": "tai nạn", "vd": {"de": "Auf der Autobahn war ein Unfall.", "vi": "Trên cao tốc có tai nạn."}}
 {"k": "lw-v-00911-1", "de": "die Polizei", "vi": "cảnh sát", "vd": {"de": "Ruf die Polizei, mein Fahrrad ist weg!", "vi": "Gọi cảnh sát đi, xe đạp mình mất rồi!"}, "meo": {"kind": "ending", "ending": "-ei"}}
-{"k": "lw-v-00912-1", "de": "die Feuerwehr", "vi": "lực lượng cứu hỏa", "vd": {"de": "Die Feuerwehr war in fünf Minuten da.", "vi": "Năm phút sau xe cứu hỏa đã đến."}}
+{"k": "lw-v-00912-1", "de": "die Feuerwehr", "vi": "lực lượng cứu hoả", "vd": {"de": "Die Feuerwehr war in fünf Minuten da.", "vi": "Năm phút sau xe cứu hoả đã đến."}}
 {"k": "lw-v-00913-1", "de": "die Hilfe", "vi": "sự giúp đỡ", "vd": {"de": "Hilfe! Mein Portemonnaie ist weg!", "vi": "Cứu với! Mình mất ví rồi!"}, "meo": {"kind": "ending", "ending": "-e"}}
 {"k": "lw-v-00915-1", "de": "ungesund", "vi": "không lành mạnh", "vd": {"de": "Zu viel Zucker ist ungesund.", "vi": "Ăn nhiều đường không tốt."}}
 {"k": "lw-v-00916-1", "de": "der Schlaf", "vi": "giấc ngủ", "vd": {"de": "Ich brauche acht Stunden Schlaf.", "vi": "Mình cần ngủ tám tiếng."}}
@@ -642,7 +642,7 @@
 {"k": "lw-v-00952-1", "de": "trocken", "vi": "khô", "vd": {"de": "Die Wäsche ist trocken.", "vi": "Quần áo khô rồi."}}
 {"k": "lw-v-00954-1", "de": "das Picknick", "vi": "buổi dã ngoại", "vd": {"de": "Das Picknick im Park war schön.", "vi": "Buổi dã ngoại ở công viên vui lắm."}}
 {"k": "lw-v-00955-1", "de": "der Nebel", "vi": "sương mù", "vd": {"de": "Fahr langsam, der Nebel ist dicht.", "vi": "Lái chậm thôi, sương mù dày lắm."}, "meo": {"kind": "group", "group": "weather"}}
-{"k": "lw-v-00957-1", "de": "mild", "vi": "dịu, ôn hòa; không cay"}
+{"k": "lw-v-00957-1", "de": "mild", "vi": "dịu, ôn hoà; không cay"}
 {"k": "lw-v-00958-1", "de": "der Regenschirm", "vi": "ô dù che mưa", "vd": {"de": "Nimm den Regenschirm mit, es regnet gleich.", "vi": "Mang dù theo đi, sắp mưa rồi."}, "meo": {"kind": "compound", "first": "Regen", "last": "Schirm"}}
 {"k": "lw-v-00959-1", "de": "das Blatt", "vi": "lá", "vd": {"de": "Ein Blatt Minze macht das Getränk frisch.", "vi": "Một lá bạc hà làm đồ uống thơm mát hơn."}}
 {"k": "lw-v-00960-1", "de": "die Blume", "vi": "hoa", "vd": {"de": "Auf dem Kleid sind kleine Blumen.", "vi": "Trên váy có những bông hoa nhỏ."}, "meo": {"kind": "ending", "ending": "-e"}}
@@ -678,7 +678,7 @@
 {"k": "lw-v-00998-1", "de": "schon", "vi": "đã, rồi", "vd": {"de": "Bist du schon fertig?", "vi": "Bạn xong chưa?"}}
 {"k": "lw-v-01005-1", "de": "das Einzelzimmer", "vi": "phòng đơn", "vd": {"de": "Ich möchte ein Einzelzimmer für eine Nacht.", "vi": "Tôi muốn một phòng đơn cho một đêm."}, "meo": {"kind": "compound", "first": "Einzel", "last": "Zimmer"}}
 {"k": "lw-v-01006-1", "de": "das Doppelzimmer", "vi": "phòng đôi", "vd": {"de": "Das Doppelzimmer kostet 90 Euro.", "vi": "Phòng đôi giá 90 euro."}, "meo": {"kind": "compound", "first": "Doppel", "last": "Zimmer"}}
-{"k": "lw-v-01007-1", "de": "die Person", "vi": "người", "vd": {"de": "Im Kurs sind zwölf Personen.", "vi": "Trong khóa học có mười hai người."}}
+{"k": "lw-v-01007-1", "de": "die Person", "vi": "người", "vd": {"de": "Im Kurs sind zwölf Personen.", "vi": "Trong khoá học có mười hai người."}}
 {"k": "lw-v-01009-1", "de": "die Reservierung", "vi": "việc đặt chỗ", "vd": {"de": "Haben Sie eine Reservierung?", "vi": "Anh/chị có đặt bàn trước không?"}, "meo": {"kind": "ending", "ending": "-ung"}}
 {"k": "lw-v-01010-1", "de": "reservieren", "vi": "đặt chỗ trước", "vd": {"de": "Ich möchte einen Tisch reservieren.", "vi": "Tôi muốn đặt bàn."}}
 {"k": "lw-v-01013-1", "de": "der Gast", "vi": "khách", "vd": {"de": "Der Gast an Tisch vier möchte zahlen.", "vi": "Khách bàn số bốn muốn tính tiền."}}
@@ -726,7 +726,7 @@
 {"k": "lw-v-01087-1", "de": "die Grundschule", "vi": "trường tiểu học", "vd": {"de": "Meine Tochter geht in die Grundschule.", "vi": "Con gái mình học tiểu học."}, "meo": {"kind": "compound", "first": "Grund", "last": "Schule"}}
 {"k": "lw-v-01088-1", "de": "das Gymnasium", "vi": "trường trung học định hướng đại học", "vd": {"de": "Nach der vierten Klasse geht er aufs Gymnasium.", "vi": "Học hết lớp bốn em ấy lên trường Gymnasium."}, "meo": {"kind": "ending", "ending": "-um"}}
 {"k": "lw-v-01089-1", "de": "die Volkshochschule", "vi": "trung tâm giáo dục người lớn", "vd": {"de": "An der Volkshochschule sind die Deutschkurse günstig.", "vi": "Học tiếng Đức ở trung tâm Volkshochschule rẻ."}, "meo": {"kind": "compound", "first": "Volks", "last": "Hochschule"}}
-{"k": "lw-v-01090-1", "de": "der Sprachkurs", "vi": "khóa học ngoại ngữ", "vd": {"de": "Der Sprachkurs findet abends statt.", "vi": "Khóa học ngoại ngữ diễn ra buổi tối."}, "meo": {"kind": "compound", "first": "Sprach", "last": "Kurs"}}
+{"k": "lw-v-01090-1", "de": "der Sprachkurs", "vi": "khoá học ngoại ngữ", "vd": {"de": "Der Sprachkurs findet abends statt.", "vi": "Khoá học ngoại ngữ diễn ra buổi tối."}, "meo": {"kind": "compound", "first": "Sprach", "last": "Kurs"}}
 {"k": "lw-v-01093-1", "de": "der Mensch", "vi": "con người", "vd": {"de": "Jeder Mensch lernt anders.", "vi": "Mỗi người học một kiểu."}}
 {"k": "lw-v-01094-1", "de": "die Leute", "vi": "mọi người", "vd": {"de": "Die Leute hier sind sehr nett.", "vi": "Mọi người ở đây rất tốt bụng."}}
 {"k": "lw-v-01097-1", "de": "das Fest", "vi": "lễ hội, buổi lễ", "vd": {"de": "Zum Fest kommt die ganze Familie.", "vi": "Cả nhà đều đến dự tiệc."}}
