@@ -5,7 +5,7 @@ import { AudioButton } from './AudioButton';
 import { HinhSao } from './HinhSao';
 import { LinkThe } from './LinkThe';
 import { api } from '../lib/api';
-import { thuTuTieng } from '../lib/luyen';
+import { cacNghiaHien } from '../lib/luyen';
 import type { SoTay, TheTomTat } from '../lib/noiDung';
 import { rung } from '../lib/rung';
 import { quenDaTai, useApi } from '../lib/useApi';
@@ -220,7 +220,6 @@ function TheTraChu({
             dat(!sao);
         }
     };
-    const langs = thuTuTieng().filter((l) => settings.langs[l]);
     const bao = loi ? t('theTu.traChuLoi', { chu }) : !ds ? t('theTu.traChuDangTra', { chu }) : ds.length > 0 ? null : t(kind === 'name' ? 'theTu.traChuTenRieng' : 'theTu.traChuKhongCo', { chu });
 
     return (
@@ -265,13 +264,11 @@ function TheTraChu({
                                 <DongDang the={x} />
                             </p>
                             <div className="clear-both mt-2 border-t border-on-box/25 pt-2">
-                                {langs.map((l) =>
-                                    x.meanings[l] ? (
-                                        <span key={l} lang={l} className={`block ${l === 'vi' ? '' : 'text-label text-on-box/80'} ${l === 'zh' ? 'font-zh' : ''}`}>
-                                            {x.meanings[l]}
-                                        </span>
-                                    ) : null,
-                                )}
+                                {cacNghiaHien(x, settings.langs).map((l, i) => (
+                                    <span key={l} lang={l} className={`block ${i === 0 ? '' : 'text-label text-on-box/80'} ${l === 'zh' ? 'font-zh' : ''}`}>
+                                        {x.meanings[l]}
+                                    </span>
+                                ))}
                             </div>
                             <div className="mt-3 flex flex-wrap items-center gap-2">
                                 {!khach && (

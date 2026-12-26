@@ -1,16 +1,16 @@
 import { renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { datNgonNgu } from '../i18n';
-import { SETTINGS_KEY, canPersist, defaultSettings, initialState, loadSettings, macDinhTheoTieng, reducer, sanitizeSettings, seasonOf, useStore } from './store';
+import { SETTINGS_KEY, canPersist, defaultSettings, doiTiengNghia, initialState, loadSettings, macDinhTheoTieng, reducer, sanitizeSettings, seasonOf, useStore } from './store';
 
 describe('cài đặt lưu trên trình duyệt', () => {
-    it('chưa lưu gì thì dùng mặc định', () => {
-        expect(loadSettings()).toEqual(defaultSettings);
+    it('chưa lưu gì thì dùng mặc định của tiếng giao diện', () => {
+        expect(loadSettings()).toEqual(macDinhTheoTieng('vi'));
     });
 
     it('JSON hỏng thì dùng mặc định', () => {
         window.localStorage.setItem(SETTINGS_KEY, '{"theme":');
-        expect(loadSettings()).toEqual(defaultSettings);
+        expect(loadSettings()).toEqual(macDinhTheoTieng('vi'));
     });
 
     it('giữ giá trị đúng, bỏ giá trị lạ', () => {
@@ -69,9 +69,10 @@ it('useStore ngoài StoreProvider thì báo lỗi rõ ràng', () => {
 describe('mặc định theo tiếng giao diện', () => {
     afterEach(() => datNgonNgu('vi'));
 
-    it('máy chưa lưu, giao diện tiếng Anh: chỉ bật nghĩa tiếng Anh; tiếng Việt giữ mặc định cũ', () => {
+    it('máy chưa lưu: chỉ bật nghĩa bằng đúng tiếng giao diện, phần khác giữ mặc định', () => {
         expect(macDinhTheoTieng('en').langs).toEqual({ vi: false, en: true, zh: false });
-        expect(macDinhTheoTieng('vi')).toEqual(defaultSettings);
+        expect(macDinhTheoTieng('vi')).toEqual({ ...defaultSettings, langs: { vi: true, en: false, zh: false } });
+        expect(loadSettings().langs).toEqual({ vi: true, en: false, zh: false });
         datNgonNgu('en');
         expect(loadSettings().langs).toEqual({ vi: false, en: true, zh: false });
     });
@@ -82,5 +83,26 @@ describe('mặc định theo tiếng giao diện', () => {
         expect(loadSettings().langs).toEqual({ vi: true, en: true, zh: true });
         window.localStorage.setItem(SETTINGS_KEY, '{hỏng');
         expect(loadSettings().langs).toEqual({ vi: false, en: true, zh: false });
+    });
+
+    it('đổi tiếng giao diện: máy đang chỉ bật đúng tiếng cũ thì đổi theo; người học tự chọn thì để yên; chưa lưu hay bản lưu hỏng thì không lỗi', () => {
+        const luu = (langs: object) => window.localStorage.setItem(SETTINGS_KEY, JSON.stringify({ ...defaultSettings, theme: 'dark', langs }));
+        luu({ vi: false, en: true, zh: false });
+        doiTiengNghia('en', 'vi');
+        expect(loadSettings()).toMatchObject({ theme: 'dark', langs: { vi: true, en: false, zh: false } });
+        doiTiengNghia('vi', 'en');
+        expect(loadSettings().langs).toEqual({ vi: false, en: true, zh: false });
+
+        for (const tuChon of [{ vi: true, en: true, zh: false }, { vi: false, en: false, zh: false }, { vi: true, en: false, zh: false }]) {
+            luu(tuChon);
+            doiTiengNghia('en', 'vi');
+            expect(loadSettings().langs).toEqual(tuChon);
+        }
+
+        window.localStorage.removeItem(SETTINGS_KEY);
+        doiTiengNghia('en', 'vi');
+        expect(window.localStorage.getItem(SETTINGS_KEY)).toBeNull();
+        window.localStorage.setItem(SETTINGS_KEY, '{hỏng');
+        expect(() => doiTiengNghia('en', 'vi')).not.toThrow();
     });
 });

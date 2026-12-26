@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { giaApi } from '../../test/fakeApi';
 import { renderWith } from '../../test/render';
 import { quenDaTai } from '../lib/useApi';
+import { defaultSettings, initialState } from '../state/store';
 import { CauBamDuoc } from './CauBamDuoc';
 
 // Giao diện L, đợt 18d: thẻ nghĩa nổi dưới chữ, từ gốc, tên riêng, đầu câu, đóng.
@@ -31,6 +32,21 @@ describe('CauBamDuoc', () => {
         expect(bang()!.parentElement!.contains(screen.getByRole('group'))).toBe(true);
         bam('im');
         await waitFor(() => expect(bang()!.textContent).toContain('im = in + dem'));
+    });
+
+    it('thẻ chỉ có nghĩa ở tiếng đang tắt: vẫn hiện nghĩa đó, không để thẻ trống; bật nhiều tiếng thì tiếng giao diện chữ lớn', async () => {
+        const langs = (vi: boolean, en: boolean) => initialState({ ...defaultSettings, langs: { vi, en, zh: false } });
+        giaApi({ 'GET /api/v1/tra-chu': tra([the(1, 'gut', { meanings: { en: 'good' } }), the(2, 'das Gut', { meanings: { vi: 'hàng hoá', en: 'goods' } })]) });
+        const mot = renderWith(<CauBamDuoc cau="Sehr gut." />, '/', langs(true, false));
+        bam('gut');
+        expect((await within(bang()!).findByText('good')).getAttribute('lang')).toBe('en');
+        expect(within(bang()!).getByText('hàng hoá').className).not.toContain('text-label');
+        expect(within(bang()!).queryByText('goods')).toBeNull();
+        mot.unmount();
+        renderWith(<CauBamDuoc cau="Sehr gut." />, '/', langs(true, true));
+        bam('gut');
+        expect((await within(bang()!).findByText('goods')).className).toContain('text-label');
+        expect(within(bang()!).getByText('hàng hoá').className).not.toContain('text-label');
     });
 
     it('chữ đầu câu gửi dau_cau=1; giữa câu mà không có thì báo có thể là tên riêng, viết thường thì báo chưa có', async () => {

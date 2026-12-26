@@ -131,6 +131,20 @@ export function dichCau(cau: { translations: Partial<Record<NgonNguNghia, string
 }
 
 /**
+ * Các bản dịch dưới một câu ví dụ ở trang thẻ từ: mọi tiếng đang bật mà câu có, tiếng giao diện đứng đầu. Câu chưa có bản dịch ở tiếng nào
+ * đang bật thì lấy một bản ở tiếng khác, để câu tiếng Đức không đứng trơ trọi. Tắt hết các tiếng thì không có dòng nào.
+ */
+export function cacBanDich(cau: { translations: Partial<Record<NgonNguNghia, string>> }, langs: Record<NgonNguNghia, boolean>): { chu: string; tieng: NgonNguNghia }[] {
+    const co = thuTuTieng().flatMap((tieng) => {
+        const chu = langs[tieng] ? cau.translations[tieng] : undefined;
+        return chu ? [{ chu, tieng }] : [];
+    });
+    if (co.length > 0) return co;
+    const mot = dichCau(cau, langs);
+    return mot ? [mot] : [];
+}
+
+/**
  * Câu ví dụ hiện ở trang thẻ từ: thẻ có câu dịch tiếng Anh và câu dịch tiếng Việt thì chỉ hiện câu có bản dịch ở tiếng đang bật (người học
  * chỉ bật tiếng Anh không gặp câu Đức trơ trọi); không câu nào có thì hiện hết.
  */

@@ -24,7 +24,7 @@ import { useCoMau } from '../lib/coMau';
 import { useTuDau } from '../lib/duongVe';
 import { coMicro } from '../lib/ghiAm';
 import { suaHoacCho } from '../lib/ghiSau';
-import { cauHien, nghiaChinh, thuTuTieng } from '../lib/luyen';
+import { cacBanDich, cauHien, nghiaChinh, thuTuTieng } from '../lib/luyen';
 import { tachTen, tenLoaiTu, type MaoTu, type SoTay, type TheChiTiet } from '../lib/noiDung';
 import { rung } from '../lib/rung';
 import { quenDaTai, taiTruoc, useApi } from '../lib/useApi';
@@ -489,7 +489,7 @@ function MeaningTab({ word, onGiaiThich }: { word: TheChiTiet; onGiaiThich: (d: 
                     <TenPhan>{t('theTu.viDu')}</TenPhan>
                     <ul className="space-y-1.5">
                         {cauHien(word.examples, langs).map((ex) => (
-                            <OViDu key={ex.sentence} cau={ex.sentence} ma={ex.id} dich={thuTuTieng().flatMap((l) => (langs[l] && ex.translations[l] ? [{ tieng: l, chu: ex.translations[l] }] : []))} />
+                            <OViDu key={ex.sentence} cau={ex.sentence} ma={ex.id} dich={cacBanDich(ex, langs)} />
                         ))}
                     </ul>
                 </>

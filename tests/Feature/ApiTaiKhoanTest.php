@@ -45,7 +45,7 @@ it('GET /toi: mã ULID thay cho id số, cài đặt mặc định, khoá học 
     $r->assertJsonPath('data.id', $user->public_id)
         ->assertJsonPath('data.name', 'Lan')
         ->assertJsonPath('data.ui_locale', 'vi')
-        ->assertJsonPath('data.settings', UserSetting::MAC_DINH)
+        ->assertJsonPath('data.settings', UserSetting::macDinh())->assertJsonPath('data.settings.meaning_langs', ['vi'])
         ->assertJsonPath('data.course', ['slug' => 'tieng-duc', 'level_min' => 1, 'level_max' => 4, 'goal' => null, 'level' => null, 'target_level' => null]);
     expect(json_encode($r->json()))->not->toContain('"user_id"')->not->toContain('"password"')->not->toContain('$2y$');
     expect(strlen($user->public_id))->toBe(26);
@@ -99,7 +99,7 @@ it('cài đặt: đổi phần nào giữ phần kia; 0 từ mới = tất cả;
         ->assertJsonPath('data.theme', 'dark')->assertJsonPath('data.meaning_langs', ['zh', 'vi']);
     $this->putJson('/api/v1/toi/cai-dat', ['meaning_langs' => []])->assertOk()->assertJsonPath('data.meaning_langs', []);
 
-    $this->actingAs($b)->getJson('/api/v1/toi/cai-dat')->assertOk()->assertJsonPath('data', UserSetting::MAC_DINH);
+    $this->actingAs($b)->getJson('/api/v1/toi/cai-dat')->assertOk()->assertJsonPath('data', UserSetting::macDinh());
     expect(DB::table('user_settings')->where('user_id', $a->id)->value('updated_at'))->toBeInt();
 });
 
@@ -119,7 +119,7 @@ it('cài đặt sai thì 422 đúng ô, giá trị cũ giữ nguyên', function 
     $this->putJson('/api/v1/toi/cai-dat', ['meaning_langs' => ['vi', 'vi']])->assertStatus(422);
     $this->putJson('/api/v1/toi/cai-dat', ['meaning_langs' => 'vi'])->assertStatus(422)->assertJsonValidationErrors('meaning_langs');
 
-    $this->getJson('/api/v1/toi/cai-dat')->assertJsonPath('data.theme', 'dark')->assertJsonPath('data.meaning_langs', ['vi', 'en', 'zh']);
+    $this->getJson('/api/v1/toi/cai-dat')->assertJsonPath('data.theme', 'dark')->assertJsonPath('data.meaning_langs', ['vi']);
 });
 
 it('danh sách máy: chỉ phiên của mình, đọc được trình duyệt, ghi rõ máy này, không trả mã phiên', function () {

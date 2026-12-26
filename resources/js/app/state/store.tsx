@@ -7,6 +7,7 @@ export type Theme = 'light' | 'dark' | 'auto';
 export type FontSize = 'sm' | 'md' | 'lg';
 export type Season = 'auto' | 'spring' | 'summer' | 'autumn' | 'winter';
 export type Lang = 'vi' | 'en' | 'zh';
+const LANGS: readonly Lang[] = ['vi', 'en', 'zh'];
 export type NewCount = 10 | 20 | 30 | 50 | 100 | 'all';
 /** Số thẻ ôn tối đa mỗi ngày; 0 = không giới hạn (G3 tuần 5). */
 export type ReviewLimit = 0 | 50 | 100 | 200;
@@ -95,9 +96,29 @@ export function loadSettings(): Settings {
     }
 }
 
-/** Mặc định của máy chưa lưu cài đặt: giao diện tiếng Anh thì chỉ bật nghĩa tiếng Anh; tiếng khác giữ mặc định cũ. */
+/**
+ * Mặc định của máy chưa lưu cài đặt: nghĩa và bản dịch chỉ hiện bằng tiếng giao diện (người dùng 27/12/2026; máy chủ làm cùng luật ở
+ * UserSetting::macDinh). Muốn thêm tiếng khác thì bật ở Cài đặt.
+ */
 export function macDinhTheoTieng(ma: string = ngonNgu()): Settings {
-    return ma === 'en' ? { ...defaultSettings, langs: { vi: false, en: true, zh: false } } : defaultSettings;
+    return { ...defaultSettings, langs: { vi: ma === 'vi', en: ma !== 'vi', zh: false } };
+}
+
+/**
+ * Đổi tiếng giao diện thì trang tải lại: máy đang chỉ bật đúng tiếng cũ thì ghi sẵn tiếng mới, để lần vẽ đầu không hiện nghĩa bằng tiếng
+ * cũ trong lúc chờ hồ sơ. Người học đã tự chọn thêm bớt tiếng thì để yên.
+ */
+export function doiTiengNghia(cu: string, moi: string) {
+    try {
+        const raw = window.localStorage.getItem(SETTINGS_KEY);
+        if (!raw) return;
+        const s = sanitizeSettings(JSON.parse(raw));
+        const theoCu = macDinhTheoTieng(cu).langs;
+        if (LANGS.some((l) => s.langs[l] !== theoCu[l])) return;
+        window.localStorage.setItem(SETTINGS_KEY, JSON.stringify({ ...s, langs: macDinhTheoTieng(moi).langs }));
+    } catch {
+        // trình duyệt chặn lưu hay bản lưu hỏng: hồ sơ tải xong thì đúng lại
+    }
 }
 
 /** Trình duyệt có cho lưu không (chế độ riêng tư hoặc chặn cookie thì không). */

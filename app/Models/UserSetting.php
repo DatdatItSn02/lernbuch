@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\App;
 
 /**
  * Cài đặt học và giao diện của một người, đồng bộ giữa các máy (bảng user_settings, khoá là user_id).
@@ -18,14 +19,14 @@ class UserSetting extends Model
 {
     public const CREATED_AT = null;
 
-    /** Giá trị khi người dùng chưa đổi gì (app học dùng cùng giá trị). 0 từ mới mỗi lượt = tất cả. */
-    public const MAC_DINH = [
+    /** Giá trị khi người dùng chưa đổi gì (app học dùng cùng giá trị). 0 từ mới mỗi lượt = tất cả. meaning_langs: xem macDinh(). */
+    private const MAC_DINH = [
         'new_per_session' => 10,
         'daily_goal' => 20,
         'theme' => 'light',
         'font_size' => 'md',
         'season' => 'auto',
-        'meaning_langs' => ['vi', 'en', 'zh'],
+        'meaning_langs' => [],
         // AI tự giải thích khi trả lời sai (mỗi lần sai tốn một lượt AI): mặc định tắt
         'ai_auto_explain' => false,
         // G3 tuần 5: ngày học trong tuần (1 = thứ Hai … 7 = Chủ nhật), số thẻ ôn tối đa mỗi ngày (0 = không giới hạn), trợ năng
@@ -61,6 +62,17 @@ class UserSetting extends Model
     }
 
     /**
+     * Cài đặt khi người học chưa đổi gì. Tiếng của nghĩa đi theo tiếng giao diện đang dùng (người dùng 27/12/2026): giao diện tiếng Anh thì
+     * chỉ hiện bản dịch tiếng Anh, đổi sang tiếng Việt thì hiện bản dịch tiếng Việt. Ai tự chọn ở Cài đặt thì theo lựa chọn đó.
+     *
+     * @return array{new_per_session: int, daily_goal: int, theme: string, font_size: string, season: string, meaning_langs: list<string>, ai_auto_explain: bool, study_days: list<int>, review_limit: int, high_contrast: bool, reduced_motion: bool}
+     */
+    public static function macDinh(): array
+    {
+        return array_replace(self::MAC_DINH, ['meaning_langs' => [App::getLocale()]]);
+    }
+
+    /**
      * Cài đặt đầy đủ của một người: giá trị đã lưu, thiếu thì lấy mặc định.
      *
      * @return array{new_per_session: int, daily_goal: int, theme: string, font_size: string, season: string, meaning_langs: list<string>, ai_auto_explain: bool, study_days: list<int>, review_limit: int, high_contrast: bool, reduced_motion: bool}
@@ -69,7 +81,7 @@ class UserSetting extends Model
     {
         $dong = self::query()->find($user->id);
         $prefs = $dong !== null ? ($dong->prefs ?? []) : [];
-        $kq = self::MAC_DINH;
+        $kq = self::macDinh();
 
         if ($dong !== null) {
             $kq['new_per_session'] = $dong->new_per_session;

@@ -1,9 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import xuChung from '../../../../tests/chung/xu-che-do.json';
 import { theHoc } from '../../test/noiDungGia';
 import { datNgonNgu } from '../i18n';
 import { CAC_CHE_DO, XU, laCheDo, type TheHoc } from './hoc';
-import { cauHien, chamGo, chiaVong, chonKieu, dapAnQuiz, fold, goiYChu, lev, nghiaChinh, tachCau, tachMaoTu, thuTuTron } from './luyen';
+import { cacBanDich, cauHien, chamGo, chiaVong, chonKieu, dapAnQuiz, fold, goiYChu, lev, nghiaChinh, tachCau, tachMaoTu, thuTuTron } from './luyen';
 
 const LANGS = { vi: true, en: true, zh: true };
 /** Số ngẫu nhiên lặp lại được (LCG) để test thứ tự trộn. */
@@ -180,6 +180,25 @@ describe('chế độ học và xu', () => {
 });
 
 // Hoàn thiện A1, A2 chặng 3: gói tu-vi thêm câu chỉ có bản dịch tiếng Việt cạnh câu chỉ có bản dịch tiếng Anh
+describe('cacBanDich: các dòng dịch dưới một câu ví dụ', () => {
+    const ca = { translations: { vi: 'Tôi ăn.', en: 'I eat.' } };
+    const chiViet = { translations: { vi: 'Tôi ăn.' } };
+    afterEach(() => datNgonNgu('vi'));
+
+    it('chỉ tiếng đang bật; bật nhiều tiếng thì tiếng giao diện đứng đầu', () => {
+        expect(cacBanDich(ca, { vi: false, en: true, zh: false })).toEqual([{ tieng: 'en', chu: 'I eat.' }]);
+        expect(cacBanDich(ca, { vi: true, en: true, zh: true })).toEqual([{ tieng: 'vi', chu: 'Tôi ăn.' }, { tieng: 'en', chu: 'I eat.' }]);
+        datNgonNgu('en');
+        expect(cacBanDich(ca, { vi: true, en: true, zh: false }).map((x) => x.tieng)).toEqual(['en', 'vi']);
+    });
+
+    it('câu chưa có bản dịch ở tiếng đang bật: lấy một bản ở tiếng khác; tắt hết hay câu không có bản nào thì rỗng', () => {
+        expect(cacBanDich(chiViet, { vi: false, en: true, zh: false })).toEqual([{ tieng: 'vi', chu: 'Tôi ăn.' }]);
+        expect(cacBanDich(ca, { vi: false, en: false, zh: false })).toEqual([]);
+        expect(cacBanDich({ translations: {} }, { vi: true, en: true, zh: true })).toEqual([]);
+    });
+});
+
 describe('cauHien: câu ví dụ ở trang thẻ từ', () => {
     const a = { sentence: 'a', translations: { en: 'a' } };
     const v = { sentence: 'v', translations: { vi: 'v' } };

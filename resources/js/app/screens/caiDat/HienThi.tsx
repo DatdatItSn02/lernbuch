@@ -5,7 +5,7 @@ import { CAC_NGON_NGU, ghiCookieNgonNgu, laMaNgonNgu, ngonNgu, t, trang, type Ma
 import { api } from '../../lib/api';
 import { KHO_API } from '../../lib/offline';
 import { batRung, coRung, datRung } from '../../lib/rung';
-import { useStore, type FontSize, type Settings, type Theme } from '../../state/store';
+import { doiTiengNghia, useStore, type FontSize, type Settings, type Theme } from '../../state/store';
 import { DongLuu, LOP_LEGEND, LOP_O, OMuc, useTheoTaiKhoan } from './khung';
 
 const NEN = [
@@ -117,6 +117,7 @@ function NgonNguGiaoDien() {
         try {
             if (theoTaiKhoan) await api.sua('/toi/ho-so', { ui_locale: ma });
             ghiCookieNgonNgu(ma);
+            doiTiengNghia(hienTai, ma);
             if (typeof caches !== 'undefined') await caches.delete(KHO_API).catch(() => false);
             trang.taiLai();
         } catch {
