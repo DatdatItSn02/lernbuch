@@ -14,6 +14,7 @@ on:
       - 'app/Console/Commands/SoatCap.php'
       - 'config/lernweb.php'
       - 'database/data/lernweb-sua.json'
+      - 'database/data/lernweb-tu-sua.json'
       - 'database/data/lernweb-vi/**'
       - '.github/workflows/lernweb-thu.yml'
   workflow_dispatch:
@@ -95,10 +96,19 @@ jobs:
           nhap --ghi --kiem
           echo "== Lần 2: ghi lại, mọi mục phải 0 tạo 0 sửa" | tee -a /tmp/lernweb-thu.log
           nhap --ghi --kiem --khong-doi
-      - name: Đếm độ đầy đủ A1, A2
+      - name: Đếm độ đầy đủ A1, A2; mọi câu ví dụ phải có bản tiếng Anh, mọi thẻ từ A1, A2 phải có nghĩa Việt và một câu ví dụ có bản tiếng Việt
         run: |
           set -eo pipefail
-          php artisan app:soat-cap -n 2>&1 | tee -a /tmp/lernweb-thu.log
+          php artisan app:soat-cap --json=/tmp/soat.json -n 2>&1 | tee -a /tmp/lernweb-thu.log
+          dem() { mysql -h127.0.0.1 -uroot -proot -N lernbuch -e "$1"; }
+          the="c.owner_user_id IS NULL AND c.deleted_at IS NULL AND c.card_key LIKE 'lw-%'"
+          coso="$the AND c.level <= 2 AND (c.card_key LIKE 'lw-v-%' OR c.card_key LIKE 'lw-x-%' OR c.card_key LIKE 'lw-g-%')"
+          co() { echo "COALESCE(JSON_UNQUOTE(JSON_EXTRACT(e.translations, '\$.$1')), '')"; }
+          thieuAnh=$(dem "SELECT COUNT(*) FROM card_examples e JOIN cards c ON c.id = e.card_id WHERE $the AND $(co en) = ''")
+          thieuNghia=$(dem "SELECT COUNT(*) FROM cards c WHERE $coso AND NOT EXISTS (SELECT 1 FROM card_translations t WHERE t.card_id = c.id AND t.lang = 'vi' AND t.meaning <> '')")
+          thieuCau=$(dem "SELECT COUNT(*) FROM cards c WHERE $coso AND NOT EXISTS (SELECT 1 FROM card_examples e WHERE e.card_id = c.id AND $(co vi) <> '')")
+          echo "Câu ví dụ thiếu tiếng Anh (mọi cấp): $thieuAnh; thẻ A1, A2 thiếu nghĩa Việt: $thieuNghia; thiếu câu có bản tiếng Việt: $thieuCau" | tee -a /tmp/lernweb-thu.log
+          test "$thieuAnh" = 0 && test "$thieuNghia" = 0 && test "$thieuCau" = 0
       - name: Ghi kết quả vào nhánh ci-results
         if: always()
         env:

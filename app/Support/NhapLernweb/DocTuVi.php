@@ -7,20 +7,22 @@ use App\Support\NoiDung;
 use RuntimeException;
 
 /**
- * Đọc và kiểm các file tu-*.jsonl của gói tu-vi (database/data/lernweb-vi, docs/viec-hoan-thien-a1-a2.md chặng 3): nghĩa tiếng Việt,
- * câu ví dụ có bản dịch tiếng Việt, mẹo giống từ của thẻ từ khoá học. Mỗi dòng một thẻ:
- *   k   mã thẻ (card_key, lw-v-00020-1)
+ * Đọc và kiểm các file tu-*.jsonl của gói tu-vi (database/data/lernweb-vi, docs/viec-hoan-thien-a1-a2.md chặng 3, docs/viec-moi-tieng.md):
+ * nghĩa tiếng Việt, câu ví dụ có bản dịch, mẹo giống từ của thẻ từ và thẻ mẫu giới từ khoá học. Mỗi dòng một thẻ:
+ *   k   mã thẻ (card_key, lw-v-00020-1; mẫu giới từ lw-g-0001)
  *   de  mặt trước của thẻ, để chắc bản dịch gắn đúng thẻ
  *   vi  nghĩa
- *   vd  câu ví dụ {de, vi} (tuỳ chọn)
+ *   vd  câu ví dụ {de, en (tuỳ chọn), vi} (tuỳ chọn): thẻ chưa có câu này thì gói thêm; câu gói thêm phải có en để giao diện tiếng Anh đủ
+ *   cau câu đang có ở thẻ [{de, vi}] (tuỳ chọn): chỉ gắn bản dịch tiếng Việt, không thêm câu
  *   meo mẹo giống từ, dạng của MeoGiong (tuỳ chọn, chỉ ở danh từ có mạo từ)
  * Hàm thuần, không đụng database.
  *
- * @phpstan-type DongTuVi array{de: string, vi: string, vd: array{de: string, vi: string}|null, meo: array<string, string|bool>|null}
+ * @phpstan-type CauTuVi array{de: string, vi: string, en?: string}
+ * @phpstan-type DongTuVi array{de: string, vi: string, vd: CauTuVi|null, cau: list<CauTuVi>, meo: array<string, string|bool>|null}
  */
 final class DocTuVi
 {
-    private const KHOA = ['k' => 0, 'de' => 0, 'vi' => 0, 'vd' => 0, 'meo' => 0];
+    private const KHOA = ['k' => 0, 'de' => 0, 'vi' => 0, 'vd' => 0, 'cau' => 0, 'meo' => 0];
 
     /** @return array{0: array<string, DongTuVi>, 1: list<string>} mã thẻ → dòng; các lỗi */
     public static function doc(string $thuMuc): array
@@ -59,13 +61,23 @@ final class DocTuVi
 
                 $ra[$k] = [
                     'de' => trim($d['de']), 'vi' => trim($d['vi']),
-                    'vd' => isset($d['vd']) ? ['de' => trim($d['vd']['de']), 'vi' => trim($d['vd']['vi'])] : null,
+                    'vd' => isset($d['vd']) ? self::cau($d['vd']) : null,
+                    'cau' => array_values(array_map(self::cau(...), $d['cau'] ?? [])),
                     'meo' => isset($d['meo']) ? MeoGiong::doc($d['meo']) : null,
                 ];
             }
         }
 
         return [$ra, $loi];
+    }
+
+    /**
+     * @param  array<string, string>  $c
+     * @return CauTuVi
+     */
+    private static function cau(array $c): array
+    {
+        return ['de' => trim($c['de']), 'vi' => trim($c['vi']), ...(isset($c['en']) ? ['en' => trim($c['en'])] : [])];
     }
 
     /**
@@ -77,8 +89,8 @@ final class DocTuVi
         $loi = [];
         $chu = fn (mixed $v, int $dai): bool => is_string($v) && trim($v) !== '' && mb_strlen(trim($v)) <= $dai;
 
-        if (preg_match('/^lw-[vx]-\d+-\d+$/', $k) !== 1) {
-            $loi[] = 'k không phải mã thẻ từ (lw-v-…, lw-x-…)';
+        if (preg_match('/^lw-(?:[vx]-\d+-\d+|g-\d+)$/', $k) !== 1) {
+            $loi[] = 'k không phải mã thẻ từ (lw-v-…, lw-x-…, lw-g-…)';
         }
 
         if (! $chu($d['de'] ?? null, 500)) {
@@ -89,8 +101,19 @@ final class DocTuVi
             $loi[] = 'vi trống hay quá 500 ký tự';
         }
 
-        if (isset($d['vd']) && (! is_array($d['vd']) || ! $chu($d['vd']['de'] ?? null, 600) || ! $chu($d['vd']['vi'] ?? null, 600))) {
-            $loi[] = 'vd phải có de và vi, mỗi câu tối đa 600 ký tự';
+        $laCau = fn (mixed $c, bool $coEn): bool => is_array($c) && $chu($c['de'] ?? null, 600) && $chu($c['vi'] ?? null, 600)
+            && (! array_key_exists('en', $c) || ($coEn && $chu($c['en'], 600)));
+
+        if (isset($d['vd']) && ! $laCau($d['vd'], true)) {
+            $loi[] = 'vd phải có de và vi (en tuỳ chọn), mỗi câu tối đa 600 ký tự';
+        }
+
+        if (isset($d['cau'])) {
+            $cau = is_array($d['cau']) && array_is_list($d['cau']) && $d['cau'] !== [] ? $d['cau'] : [null];
+
+            if (array_filter($cau, fn (mixed $c) => ! $laCau($c, false)) !== []) {
+                $loi[] = 'cau phải là danh sách {de, vi}, mỗi câu tối đa 600 ký tự';
+            }
         }
 
         if (isset($d['meo'])) {

@@ -10,6 +10,9 @@ return [
     // Sửa nội dung khoá học đã duyệt (docs/viec-hoan-thien-a1-a2.md chặng 2), đè lên dữ liệu gốc lúc nhập gói khoa-hoc
     'sua' => dirname(__DIR__).'/database/data/lernweb-sua.json',
 
+    // Sửa nghĩa tiếng Anh, ghi chú, câu ví dụ của thẻ từ và thẻ mẫu giới từ (docs/viec-moi-tieng.md), đè lên dữ liệu gốc lúc nhập gói tu-vung, cum-tu
+    'sua_tu' => dirname(__DIR__).'/database/data/lernweb-tu-sua.json',
+
     // Nghĩa tiếng Việt, câu ví dụ, mẹo giống từ của thẻ từ khoá học (cùng file việc, chặng 3): thư mục các file tu-*.jsonl của gói tu-vi
     'vi' => dirname(__DIR__).'/database/data/lernweb-vi',
 
@@ -20,13 +23,14 @@ return [
     'xep_trinh_do' => ['cau' => 8, 'dat' => 75],
 
     'mong_doi' => [
-        'tu-vung' => ['doc' => 8495],
+        // sua_tu: số thẻ được sửa theo database/data/lernweb-tu-sua.json (docs/viec-moi-tieng.md)
+        'tu-vung' => ['doc' => 8495, 'sua_tu' => 77],
         // Đức–Anh đợt 10 (docs/viec-de-en-dot-10.md mục 6): nghĩa reference của Wortschatz V6
         'tu-chu-de' => ['doc' => 6509, 'bo_trung' => 21, 'chu_de_nho' => 195],
         // Đức–Anh đợt 11 (docs/viec-de-en-dot-11.md mục 6)
-        'cum-tu' => ['cau' => 856, 'chu_de_cau' => 41, 'dong_tu' => 935, 'dong_tu_noi_the' => 613, 'mau' => 225, 'the_nhan_mau' => 121, 'mau_khong_noi_the' => 109],
+        'cum-tu' => ['cau' => 856, 'chu_de_cau' => 41, 'dong_tu' => 935, 'dong_tu_noi_the' => 613, 'mau' => 225, 'the_nhan_mau' => 121, 'mau_khong_noi_the' => 109, 'sua_tu' => 3],
         // Hoàn thiện A1, A2 chặng 3
-        'tu-vi' => ['dong' => 1399, 'cau' => 1394, 'meo' => 574, 'the_khop' => 1399],
+        'tu-vi' => ['dong' => 2385, 'cau' => 2347, 'cau_co_san' => 66, 'meo' => 733, 'the_khop' => 2385],
         'khoa-hoc' => [
             'chuong' => 72, 'phan' => 577, 'bai_ngu_phap' => 216, 'bo' => 720, 'bo_co_ngu_canh' => 152, 'bo_co_loi_thoai' => 72,
             'cau_tu_cham' => 2200, 'tong:cau ' => 13474,

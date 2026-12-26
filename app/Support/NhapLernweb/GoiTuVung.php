@@ -69,6 +69,7 @@ final class GoiTuVung
         $v6 = NhapLernweb::thuMucWortschatz($this->raw);
         $this->bc->nguon[] = $v6 !== null ? 'Dữ liệu: wortschatz V6 '.NhapLernweb::phienBanWortschatz($v6) : 'Dữ liệu: vocabulary_forms.json';
         [$the, $chuDe] = $v6 !== null ? $this->docTheV6($v6) : $this->docThe();
+        $the = SuaTu::doc(config('lernweb.sua_tu'))->apDung($the, $this->bc);
 
         if ($this->bc->coLoi() || ! $ghi) {
             return $this->bc;

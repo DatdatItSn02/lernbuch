@@ -154,6 +154,55 @@ it('tu-vung ghi lại một thẻ đã đổi: nghĩa Việt, câu của gói tu
         ]);
 });
 
+it('câu của gói có bản tiếng Anh: câu mới có đủ hai tiếng, câu nhập trước đó chỉ có tiếng Việt thì được bổ sung, câu có sẵn giữ bản tiếng Anh đang có', function () {
+    nhapTuVi();
+    $dong = [
+        ['k' => 'lw-v-00003-1', 'de' => 'der Name', 'vi' => 'tên', 'vd' => ['de' => 'Wie ist Ihr Name?', 'en' => "What's your name?", 'vi' => 'Tên anh/chị là gì?'], 'meo' => ['kind' => 'exception', 'ending' => '-e', 'usual' => 'die']],
+        ['k' => 'lw-v-00004-1', 'de' => 'sprechen', 'vi' => 'nói', 'vd' => ['de' => 'Sprechen Sie Deutsch?', 'en' => 'Bản khác', 'vi' => 'Anh/chị nói tiếng Đức không?']],
+        // Câu có sẵn nhưng chưa có bản tiếng Anh; câu mới của một thẻ chưa có câu của gói
+        ['k' => 'lw-x-00001-1', 'de' => 'die Heizung', 'vi' => 'hệ thống sưởi', 'vd' => ['de' => 'Die Heizung ist kaputt.', 'en' => 'The heating is broken.', 'vi' => 'Lò sưởi bị hỏng.'], 'meo' => ['kind' => 'ending', 'ending' => '-ung']],
+        ['k' => 'lw-v-00006-1', 'de' => 'die Tafel', 'vi' => 'bảng', 'vd' => ['de' => 'Die Tafel ist sauber.', 'en' => 'The board is clean.', 'vi' => 'Bảng sạch.']],
+    ];
+    datDongTuVi($dong);
+    $bc = nhapTuVi();
+
+    expect($bc['ghi']['vi_du_vi'])->toBe(['tao' => 1, 'sua' => 2, 'giu' => 1])->and($bc['ghi']['nghia_vi'])->toBe(['tao' => 0, 'sua' => 0, 'giu' => 4])
+        ->and(cauTuVi('lw-v-00003-1')[2])->toEqual(['Wie ist Ihr Name?', ['en' => "What's your name?", 'vi' => 'Tên anh/chị là gì?']])
+        ->and(cauTuVi('lw-v-00004-1')[0])->toEqual(['Sprechen Sie Deutsch?', ['en' => 'Do you speak German?', 'vi' => 'Anh/chị nói tiếng Đức không?']])
+        ->and(cauTuVi('lw-x-00001-1'))->toEqual([['Die Heizung ist kaputt.', ['en' => 'The heating is broken.', 'vi' => 'Lò sưởi bị hỏng.']]])
+        ->and(cauTuVi('lw-v-00006-1')[1])->toEqual(['Die Tafel ist sauber.', ['en' => 'The board is clean.', 'vi' => 'Bảng sạch.']]);
+
+    $bc = nhapTuVi();
+    expect($bc['ghi']['vi_du_vi'])->toBe(['tao' => 0, 'sua' => 0, 'giu' => 4])
+        // Gói tu-vung chạy lại không mất bản dịch và không coi là thay đổi, trừ câu vừa được bổ sung tiếng Anh (dữ liệu gốc không có)
+        ->and(nhapTuVi('tu-vung')['ghi']['the']['tao'])->toBe(0);
+});
+
+it('cau: chỉ gắn bản tiếng Việt vào câu đang có; thẻ không có câu đó thì cảnh báo, câu người quản trị đã dịch thì giữ', function () {
+    $dong = fn (string $vi) => [['k' => 'lw-v-00003-1', 'de' => 'der Name', 'vi' => 'tên', 'cau' => [
+        ['de' => 'Mein Name ist Tom.', 'vi' => $vi], ['de' => 'Wie ist dein  Name?', 'vi' => 'Tên bạn là gì?'], ['de' => 'Kein Satz.', 'vi' => 'Không có.'],
+    ]]];
+    datDongTuVi($dong('Tên mình là Tom.'));
+    $thu = nhapTuVi('tu-vi', []);
+    expect($thu['so'])->toMatchArray(['cau_co_san' => 3, 'vi_du_co_san sẽ tạo' => 0, 'vi_du_co_san sẽ sửa' => 2])->and(cauTuVi('lw-v-00003-1')[0][1])->toBe(['en' => 'My name is Tom.']);
+
+    $bc = nhapTuVi();
+    expect($bc['ghi']['vi_du_co_san'])->toBe(['tao' => 0, 'sua' => 2, 'giu' => 0])
+        ->and(implode("\n", $bc['canh_bao']))->toContain('lw-v-00003-1 (der Name): thẻ không có câu "Kein Satz."')
+        ->and(cauTuVi('lw-v-00003-1'))->toEqual([
+            ['Mein Name ist Tom.', ['en' => 'My name is Tom.', 'vi' => 'Tên mình là Tom.']], ['Wie ist dein Name?', ['en' => 'What is your name?', 'vi' => 'Tên bạn là gì?']],
+        ]);
+
+    // Chạy lại: giữ. Người quản trị sửa bản dịch của câu đầu: file đổi cũng không đè
+    expect(nhapTuVi()['ghi']['vi_du_co_san'])->toBe(['tao' => 0, 'sua' => 0, 'giu' => 2]);
+    DB::table('card_examples')->where('card_id', theTuVi('lw-v-00003-1')->id)->where('sort', 0)
+        ->update(['translations' => json_encode(['en' => 'My name is Tom.', 'vi' => 'Tôi là Tom.']), 'updated_by' => nhanVien('content_editor')->id]);
+    datDongTuVi($dong('Mình tên Tom.'));
+    $bc = nhapTuVi();
+    expect($bc['ghi']['vi_du_co_san'])->toBe(['tao' => 0, 'sua' => 0, 'giu' => 3])->and($bc['so']['nguoi_sua_vi_du_co_san'])->toBe(2)
+        ->and(cauTuVi('lw-v-00003-1')[0][1]['vi'])->toBe('Tôi là Tom.');
+});
+
 it('người quản trị đã sửa ở trang Thẻ: nghĩa và câu ví dụ giữ nguyên, câu đã xoá không thêm lại; chỉ đếm', function () {
     nhapTuVi();
     $this->actingAs(nhanVien('content_editor'));

@@ -29,7 +29,7 @@ function themSoatCap(int $cap, array $truoc): array
 
 it('đếm thẻ từ theo cấp: nghĩa, ví dụ, bản dịch, ảnh; thẻ nháp, thẻ riêng không tính', function () {
     expect(themSoatCap(1, $this->truoc[1]))->toBe(['tong' => 13, 'nghia_vi' => 0, 'nghia_en' => 13, 'co_vi_du' => 13, 'vi_du_vi' => 0, 'vi_du_en' => 4,
-        'danh_tu' => 7, 'co_meo' => 0, 'co_anh' => 0, 'danh_tu_chua_anh' => 7])
+        'cau_thieu_vi' => 15, 'cau_thieu_en' => 9, 'danh_tu' => 7, 'co_meo' => 0, 'co_anh' => 0, 'danh_tu_chua_anh' => 7])
         ->and(themSoatCap(2, $this->truoc[2])['tong'])->toBe(1);
 
     $id = DB::table('cards')->where('card_key', 'lw-v-00003-1')->value('id');
@@ -44,7 +44,7 @@ it('đếm thẻ từ theo cấp: nghĩa, ví dụ, bản dịch, ảnh; thẻ n
     DB::table('cards')->where('card_key', 'lw-v-00006-1')->update(['image' => '1F600']);
     DB::table('cards')->where('card_key', 'lw-v-00001-1')->update(['status' => 'draft']);
 
-    expect(themSoatCap(1, $this->truoc[1]))->toMatchArray(['tong' => 12, 'nghia_vi' => 1, 'vi_du_vi' => 1, 'co_meo' => 1, 'co_anh' => 1, 'danh_tu_chua_anh' => 6]);
+    expect(themSoatCap(1, $this->truoc[1]))->toMatchArray(['tong' => 12, 'nghia_vi' => 1, 'vi_du_vi' => 1, 'cau_thieu_vi' => 13, 'cau_thieu_en' => 8, 'co_meo' => 1, 'co_anh' => 1, 'danh_tu_chua_anh' => 6]);
 });
 
 it('đếm khoá học: chương, khối, bộ, câu; bộ ẩn hay hết câu thì báo mã khối', function () {

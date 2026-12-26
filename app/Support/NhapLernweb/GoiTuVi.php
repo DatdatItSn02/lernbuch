@@ -8,14 +8,17 @@ use RuntimeException;
 use stdClass;
 
 /**
- * Gói tu-vi (docs/viec-hoan-thien-a1-a2.md chặng 3): nghĩa tiếng Việt, câu ví dụ có bản dịch tiếng Việt và mẹo giống từ cho thẻ từ
- * mà gói tu-vung đã nhập. Đọc file trong mã nguồn (config lernweb.vi), không đọc thư mục dữ liệu gốc.
- * - Nghĩa: card_translations tiếng vi. Câu ví dụ: thêm một dòng card_examples; câu đã có sẵn ở thẻ thì chỉ thêm bản dịch vào câu đó.
+ * Gói tu-vi (docs/viec-hoan-thien-a1-a2.md chặng 3, docs/viec-moi-tieng.md bước 2 và 3): nghĩa tiếng Việt, câu ví dụ có bản dịch và mẹo
+ * giống từ cho thẻ từ, thẻ mẫu giới từ mà gói tu-vung, cum-tu đã nhập. Đọc file trong mã nguồn (config lernweb.vi), không đọc thư mục
+ * dữ liệu gốc.
+ * - Nghĩa: card_translations tiếng vi. Câu ví dụ (vd): thêm một dòng card_examples với bản dịch Anh, Việt; câu đã có sẵn ở thẻ thì chỉ
+ *   thêm bản dịch còn thiếu vào câu đó (bản tiếng Anh đang có giữ nguyên). cau: chỉ gắn bản tiếng Việt vào câu đang có.
  *   Mẹo: cards.extra.gender_tip (MeoGiong).
  * - Người quản trị đã sửa hay duyệt thì giữ nguyên, chỉ đếm (nguoi_sua_…). Chạy lại không nhân đôi.
  * - Chạy thử cũng so với database và báo sẽ tạo, sẽ sửa bao nhiêu.
  *
  * @phpstan-import-type DongTuVi from DocTuVi
+ * @phpstan-import-type CauTuVi from DocTuVi
  */
 final class GoiTuVi
 {
@@ -46,6 +49,7 @@ final class GoiTuVi
         $this->bc->loi = $loi;
         $this->bc->dem('dong', count($dong));
         $this->bc->dem('cau', count(array_filter($dong, fn (array $d) => $d['vd'] !== null)));
+        $this->bc->dem('cau_co_san', array_sum(array_map(fn (array $d) => count($d['cau']), $dong)));
         $this->bc->dem('meo', count(array_filter($dong, fn (array $d) => $d['meo'] !== null)));
 
         if ($this->bc->coLoi()) {
@@ -196,6 +200,15 @@ final class GoiTuVi
                 $this->dem('vi_du_vi', $kqCau);
             }
 
+            foreach ($d['cau'] as $c) {
+                $kq = $this->cauCoSan("{$k} ({$d['de']})", $c, $cauCu[$id] ?? [], $ghi);
+
+                if ($kq !== null) {
+                    $this->dem('vi_du_co_san', $kq);
+                    $kqCau = $kq === 'sua' ? 'sua' : $kqCau;
+                }
+            }
+
             [$kqMeo, $extra] = self::meo($d['meo'], $t->extra);
 
             if ($kqMeo !== null) {
@@ -249,9 +262,49 @@ final class GoiTuVi
     }
 
     /**
+     * Câu đang có ở thẻ, chỉ gắn bản tiếng Việt. Null: thẻ không có câu này (cảnh báo).
+     *
+     * @param  CauTuVi  $c
+     * @param  list<stdClass>  $cu
+     * @return 'sua'|'giu'|'nguoi_sua'|null
+     */
+    private function cauCoSan(string $the, array $c, array $cu, bool $ghi): ?string
+    {
+        $dong = array_values(array_filter($cu, fn (stdClass $x) => self::gon((string) $x->sentence) === self::gon($c['de'])))[0] ?? null;
+
+        if ($dong === null) {
+            // Người quản trị đã sửa danh sách câu của thẻ thì câu có thể đã bỏ
+            if (array_filter($cu, fn (stdClass $x) => $x->updated_by !== null) !== []) {
+                return 'nguoi_sua';
+            }
+
+            $this->bc->canhBao[] = "{$the}: thẻ không có câu \"{$c['de']}\", bỏ qua bản dịch.";
+
+            return null;
+        }
+
+        $dich = self::dich($dong);
+
+        if (($dich['vi'] ?? '') === $c['vi']) {
+            return 'giu';
+        }
+
+        if ($dong->updated_by !== null && ($dich['vi'] ?? '') !== '') {
+            return 'nguoi_sua';
+        }
+
+        if ($ghi) {
+            DB::table('card_examples')->where('id', $dong->id)
+                ->update(['translations' => json_encode([...$dich, 'vi' => $c['vi']], JSON_UNESCAPED_UNICODE), 'updated_at' => $this->bay]);
+        }
+
+        return 'sua';
+    }
+
+    /**
      * Câu ví dụ của một thẻ: câu đã có ở thẻ (nguồn khác) thì thêm bản dịch vào câu đó; không thì một dòng riêng của gói.
      *
-     * @param  array{de: string, vi: string}  $vd
+     * @param  CauTuVi  $vd
      * @param  list<stdClass>  $cu  câu đang có, theo sort
      * @param  list<array<string, mixed>>  $them  dòng cần thêm (gom để ghi một lần); chạy thử thì để trống
      * @return 'tao'|'sua'|'giu'|'nguoi_sua'
@@ -263,8 +316,9 @@ final class GoiTuVi
 
         if ($trung !== null) {
             $dich = self::dich($trung);
+            $moi = [...(isset($vd['en']) ? ['en' => $vd['en']] : []), ...array_filter($dich, fn (string $c) => $c !== ''), 'vi' => $vd['vi']];
 
-            if (($dich['vi'] ?? '') === $vd['vi'] && $cuaGoi === []) {
+            if ($moi == $dich && $cuaGoi === []) {
                 return 'giu';
             }
 
@@ -275,16 +329,20 @@ final class GoiTuVi
             if ($ghi) {
                 DB::table('card_examples')->whereIn('id', array_map(fn (stdClass $c) => (int) $c->id, $cuaGoi))->delete();
                 DB::table('card_examples')->where('id', $trung->id)
-                    ->update(['translations' => json_encode([...$dich, 'vi' => $vd['vi']], JSON_UNESCAPED_UNICODE), 'updated_at' => $this->bay]);
+                    ->update(['translations' => json_encode($moi, JSON_UNESCAPED_UNICODE), 'updated_at' => $this->bay]);
             }
 
             return 'sua';
         }
 
+        $dichGoi = array_diff_key($vd, ['de' => 0]);
+        ksort($dichGoi);
+
         if ($cuaGoi !== []) {
             $c = $cuaGoi[0];
 
-            if ((string) $c->sentence === $vd['de'] && (self::dich($c)['vi'] ?? '') === $vd['vi']) {
+            // So không kể thứ tự khoá: MySQL xếp lại khoá của cột JSON
+            if ((string) $c->sentence === $vd['de'] && self::dich($c) == $dichGoi) {
                 return 'giu';
             }
 
@@ -294,7 +352,7 @@ final class GoiTuVi
 
             if ($ghi) {
                 DB::table('card_examples')->where('id', $c->id)->update([
-                    'sentence' => $vd['de'], 'translations' => json_encode(['vi' => $vd['vi']], JSON_UNESCAPED_UNICODE), 'updated_at' => $this->bay,
+                    'sentence' => $vd['de'], 'translations' => json_encode($dichGoi, JSON_UNESCAPED_UNICODE), 'updated_at' => $this->bay,
                 ]);
             }
 
@@ -314,7 +372,7 @@ final class GoiTuVi
         }
 
         if ($ghi) {
-            $them[] = ['card_id' => $id, 'sort' => $sort, 'sentence' => $vd['de'], 'translations' => json_encode(['vi' => $vd['vi']], JSON_UNESCAPED_UNICODE),
+            $them[] = ['card_id' => $id, 'sort' => $sort, 'sentence' => $vd['de'], 'translations' => json_encode($dichGoi, JSON_UNESCAPED_UNICODE),
                 'is_manual' => 0, 'source_id' => $this->nguonId, 'created_at' => $this->bay, 'updated_at' => $this->bay];
         }
 

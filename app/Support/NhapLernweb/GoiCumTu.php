@@ -87,6 +87,7 @@ final class GoiCumTu
         [$theCau, $chuDeCau] = $this->docCau($d['phrases']);
         $mau = $this->docMau($d['prepositional_patterns']);
         [$theMau, $chuDeMau] = $this->theMau($mau);
+        $theMau = SuaTu::doc(config('lernweb.sua_tu'))->apDung($theMau, $this->bc);
         $theCuaNghia = $this->theCuaNghia($raw);
         $dongTu = $this->docDongTu($d['verbs'], $mau, $theCuaNghia);
         $ganMau = $this->ganMau($mau, $dongTu, $theCuaNghia);

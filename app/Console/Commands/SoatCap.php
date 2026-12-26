@@ -67,16 +67,23 @@ class SoatCap extends Command
         $nghia = fn (string $l) => $q()->whereExists(fn ($c) => $c->selectRaw('1')->from('card_translations as t')->whereColumn('t.card_id', 'cards.id')
             ->where('t.lang', $l)->where('t.meaning', '<>', ''))->count();
         $viDu = $viDuVi = $viDuEn = $meo = 0;
+        // Câu ví dụ (từng câu) chưa có bản dịch: tiếng Anh là tiếng mặc định của web nên phải là 0 (docs/viec-moi-tieng.md)
+        $thieu = ['en' => 0, 'vi' => 0];
 
         // Thẻ có bản dịch khi một câu ví dụ bất kỳ của nó có (phiên học lấy câu có bản dịch tiếng giao diện); đọc theo lô, giải mã JSON
         // trong PHP (không phụ thuộc hàm JSON của database)
-        $q()->select(['cards.id', 'cards.extra'])->orderBy('cards.id')->chunk(1000, function ($lo) use (&$viDu, &$viDuVi, &$viDuEn, &$meo) {
+        $q()->select(['cards.id', 'cards.extra'])->orderBy('cards.id')->chunk(1000, function ($lo) use (&$viDu, &$viDuVi, &$viDuEn, &$meo, &$thieu) {
             $meo += $lo->filter(fn ($t) => MeoGiong::cuaExtra($t->extra) !== null)->count();
 
             foreach (DB::table('card_examples')->whereIn('card_id', $lo->pluck('id')->all())->get(['card_id', 'translations'])->groupBy('card_id') as $cau) {
                 $dich = $cau->map(fn ($v) => is_string($v->translations) ? json_decode($v->translations, true) : null)->filter(fn ($d) => is_array($d));
                 $co = fn (string $l) => $dich->contains(fn ($d) => trim((string) ($d[$l] ?? '')) !== '') ? 1 : 0;
                 $viDu++;
+
+                foreach (array_keys($thieu) as $l) {
+                    $thieu[$l] += $cau->count() - $dich->filter(fn ($d) => trim((string) ($d[$l] ?? '')) !== '')->count();
+                }
+
                 $viDuVi += $co('vi');
                 $viDuEn += $co('en');
             }
@@ -84,6 +91,7 @@ class SoatCap extends Command
 
         return [
             'tong' => $q()->count(), 'nghia_vi' => $nghia('vi'), 'nghia_en' => $nghia('en'), 'co_vi_du' => $viDu, 'vi_du_vi' => $viDuVi, 'vi_du_en' => $viDuEn,
+            'cau_thieu_vi' => $thieu['vi'], 'cau_thieu_en' => $thieu['en'],
             'danh_tu' => $q()->where('cards.pos', 'noun')->count(), 'co_meo' => $meo,
             'co_anh' => $q()->where('cards.image', 'like', 'p-%')->count(),
             'danh_tu_chua_anh' => $q()->where('cards.pos', 'noun')->where(fn ($c) => $c->whereNull('cards.image')->orWhere('cards.image', 'not like', 'p-%'))->count(),
