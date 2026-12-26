@@ -18,9 +18,9 @@ import tao  # noqa: E402
 from da_co import con_dung  # noqa: E402
 from doc_chu import cach_doc, doc_chu, so_dem, so_nam, so_thu_tu  # noqa: E402
 from giong import hash_audio  # noqa: E402
-from kiem import DAT, gon, lech, ma_am, muc_dat  # noqa: E402
-from soat import nghe_khac  # noqa: E402
+from kiem import DAT, gon, lech, ma_am, muc_dat, nghe_khac  # noqa: E402
 from tong_ket import tong_ket  # noqa: E402
+from tu_ghep import KhoTu, kho_tu  # noqa: E402
 
 try:
     import numpy as np
@@ -110,6 +110,7 @@ class CachDoc(unittest.TestCase):
         self.cap({
             "Der Toaster und das Toastbrot": "Der Tohster und das Tohstbrot.", "die Modalverben und die Verben": "die Modalwerben und die Werben.",
             "das Verb": "das Verb.", "Der Raum muss gereinigt werden.": "Der Raum muss ge-reinigt werden.", "die Regierungschefin": "die Regierungsscheffin.",
+            "Das Stadttheater hat eine Theaterkasse, das Theater nicht.": "Das Stadt-Te-ater hat eine Te-ater-Kasse, das Te-ater nicht.",  # khoá dài thắng khoá ngắn
         })
 
     def test_ghi_tay_thang_luat_chung(self):
@@ -149,6 +150,23 @@ class MayNghe(unittest.TestCase):
         self.assertLessEqual(lech(dai, dai.lower()), muc_dat(dai))
 
 
+class TuGhep(unittest.TestCase):
+    KHO = KhoTu(["Abfall", "Eimer", "Geburt", "Urkunde", "Eis", "schnell", "Lauf", "auf", "führen", "Schule", "Fest", "ein", "Hund"])
+
+    def test_gach_noi(self):
+        for tu, mong in {"Abfalleimer": ["Abfall-Eimer"], "Geburtsurkunde": ["Geburts-Urkunde"], "Eisschnelllauf": ["Eis-Schnell-Lauf"], "aufführen": ["auf-führen"],
+                         "Schulfest": ["Schul-Fest"], "Eimer": [], "Theater": [], "Hundeschnell": [], "Hut-Eimer": []}.items():
+            self.assertEqual(self.KHO.gach_noi(tu), mong, tu)
+
+    def test_kho_tu_biet_danh_tu(self):
+        kho = kho_tu(["Der Eimer ist voll.", "Laufen macht Spaß.", "laufen", "Guten Tag! Komm rein.", "USA"])
+        self.assertIn("Eimer", kho)
+        self.assertIn("Spaß", kho)
+        self.assertIn("laufen", kho)  # viết hoa chỉ vì đứng đầu câu
+        self.assertIn("komm", kho)
+        self.assertIn("usa", kho)
+
+
 class Chay(unittest.TestCase):
     def test_tach_khuc(self):
         self.assertEqual(tao.tach_khuc("Guten Tag! Was darf es sein?"), ["Guten Tag! Was darf es sein?"])
@@ -181,6 +199,11 @@ class Chay(unittest.TestCase):
         self.assertTrue(con_dung(cu, {}))
         self.assertFalse(con_dung(cu, {"die EU": "die Europäische Union."}))
         self.assertTrue(con_dung({"text": "das Haus", "hash": "b"}, {}))
+        # --bo-sai: file còn từ nghe thành từ khác cũng tạo lại
+        sai = {"text": "der Abfalleimer", "hash": "c", "chep": "der Apfelleimer."}
+        self.assertTrue(con_dung(sai, {}))
+        self.assertFalse(con_dung(sai, {}, bo_sai=True))
+        self.assertTrue(con_dung({**sai, "chep": "Der Abfalleimer"}, {}, bo_sai=True))
 
     def test_hai_luot_thi_luot_sau_de(self):
         with tempfile.TemporaryDirectory() as d:
@@ -226,28 +249,41 @@ class DocLai(unittest.TestCase):
             da_doc.append(c)
             return tieng, tao.TAN_SO
 
-        with mock.patch.object(tao, "doc", doc), mock.patch.object(tao, "chep", chep), mock.patch.dict(tao._may, {"tay": {}}, clear=True):
+        with mock.patch.object(tao, "doc", doc), mock.patch.object(tao, "chep", chep), mock.patch.dict(tao._may, {"tay": {}, "kho_tu": KhoTu(["Abfall", "Eimer"])}, clear=True):
             return tao.doc_khuc(chu, "st3-f4", lan), [c for c in da_doc if c != tao.NEN]
 
     def test_nghe_dung_ngay_thi_doc_mot_lan(self):
-        (d, _, loi, lan), da_doc = self.chay(lambda may, y: "Das deutsche Wort heißt, guten Morgen.")
+        (d, _, loi, lan, _, _), da_doc = self.chay(lambda may, y: "Das deutsche Wort heißt, guten Morgen.")
         self.assertEqual((d, loi, lan, da_doc), (0.0, "guten Morgen.", 1, ["Guten Morgen."]))
 
     def test_nghe_lech_thi_doc_lai_roi_giu_lan_tot_nhat(self):
-        loi = iter(["Guten Tag."] * 4 + ["Guten Morgan."] + ["Hallo."] * 3 + ["Guten Tag."] * 40)
-        (d, _, nghe, lan), da_doc = self.chay(lambda may, y: next(loi))
-        # Lần hai máy nghe chép "Morgan": khác một chữ cái, cùng âm, coi là đúng nên dừng
-        self.assertEqual((d, nghe, lan, len(da_doc)), (0.0, "Guten Morgan.", 2, 2))
-        (d, _, _, lan), da_doc = self.chay(lambda may, y: "Hallo.", lan=3)
+        loi = iter(["Guten Tag."] * 4 + ["Guten Morgen."])
+        (d, _, nghe, lan, sai, _), da_doc = self.chay(lambda may, y: next(loi))
+        self.assertEqual((d, nghe, lan, sai, len(da_doc)), (0.0, "Guten Morgen.", 2, [], 2))
+        (d, _, _, lan, sai, _), da_doc = self.chay(lambda may, y: "Hallo.", lan=3)
         self.assertGreater(d, tao.DAT)
-        self.assertEqual((lan, len(da_doc)), (3, 3))
+        self.assertEqual((lan, sai, len(da_doc)), (3, ["Guten", "Morgen"], 3))
+
+    def test_cung_ma_am_ma_nghe_thanh_tu_khac_thi_doc_them_mot_lan(self):
+        # "Färben" cùng mã âm với "Werben" nên cả khúc coi là đúng, nhưng từng từ thì khác: đọc lại một lần rồi thôi, ghi từ đó vào báo cáo
+        (d, _, _, lan, sai, _), da_doc = self.chay(lambda may, y: "die Färben", chu="die Werben.", lan=5)
+        self.assertEqual((d, lan, sai, len(da_doc)), (0.0, 2, ["Werben"], 2))
+
+    def test_tu_ghep_ngat_sai_cho_thi_viet_co_gach_noi(self):
+        dang = []
+        nghe = {"der Abfalleimer.": "der Apfelleimer", "der Abfall-Eimer.": "der Abfalleimer"}
+        tieng = 0.1 * np.sin(2 * np.pi * 220 * np.arange(tao.TAN_SO) / tao.TAN_SO).astype(np.float32)
+        with mock.patch.object(tao, "doc", lambda c, g: (dang.append(c) if c != tao.NEN else None, (tieng, tao.TAN_SO))[1]), \
+                mock.patch.object(tao, "chep", lambda may, y: nghe[dang[-1]]), mock.patch.dict(tao._may, {"tay": {}, "kho_tu": KhoTu(["Abfall", "Eimer"])}, clear=True):
+            d, _, loi, lan, sai, viet = tao.doc_khuc("der Abfalleimer.", "st3-f4", 5)
+        self.assertEqual((d, loi, lan, sai, viet), (0.0, "der Abfalleimer", 2, [], "der Abfall-Eimer."))
 
     def test_chu_dai_noi_nhieu_khuc_va_bao_khuc_lech(self):
         cau = ["Der erste Satz ist schon recht lang und er steht hier ganz allein am Anfang vom Text.", "Der zweite Satz ist auch nicht kurz und er kommt gleich nach dem ersten Satz im Text."]
         tieng = 0.1 * np.sin(2 * np.pi * 220 * np.arange(tao.TAN_SO * 4) / tao.TAN_SO).astype(np.float32)
         dang = []
         chu = " ".join(cau)
-        with tempfile.TemporaryDirectory() as d, mock.patch.object(tao, "ghi_mp3", lambda y, duong: 1234), mock.patch.dict(tao._may, {"tay": {}}, clear=True), \
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(tao, "ghi_mp3", lambda y, duong: 1234), mock.patch.dict(tao._may, {"tay": {}, "kho_tu": KhoTu([])}, clear=True), \
                 mock.patch.object(tao, "doc", lambda c, g: (dang.append(c), (tieng, tao.TAN_SO))[1]):
             muc = {"giong": "st3-f4", "chu": chu, "ma": hash_audio("st3-f4", chu)}
             with mock.patch.object(tao, "chep", lambda may, y: dang[-1]):

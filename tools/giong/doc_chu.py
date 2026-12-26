@@ -204,7 +204,9 @@ def tu_rieng() -> tuple[tuple[re.Pattern[str], str], ...]:
     "-verben" là mọi từ kết thúc bằng verben (Modalverben), không có gạch là đúng cả từ.
     """
     tu = json.loads(FILE_CACH_DOC.read_text(encoding="utf-8")).get("tu", {}) if FILE_CACH_DOC.is_file() else {}
-    return tuple((re.compile((r"(?<=\w)" if k.startswith("-") else r"(?<!\w)") + re.escape(k.strip("-")) + ("" if k.endswith("-") else r"(?!\w)")), v) for k, v in tu.items())
+    # Khoá dài trước: "Theaterkasse" thắng "Theater-"
+    ds = sorted(tu.items(), key=lambda x: -len(x[0]))
+    return tuple((re.compile((r"(?<=\w)" if k.startswith("-") else r"(?<!\w)") + re.escape(k.strip("-")) + ("" if k.endswith("-") else r"(?!\w)")), v) for k, v in ds)
 
 
 def _doc(chu: str) -> str:

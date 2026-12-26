@@ -5,10 +5,11 @@
 
 Vào: danh sách của gom.mjs, mỗi dòng {"giong", "chu", "ma"}. Mỗi chữ: đổi thành chữ để đọc (doc_chu.py); chữ dài chia khúc theo câu (đọc cả
 đoạn một lần thì giọng máy hay lặp từ, chèn từ); đọc từng khúc, cho máy nghe chép lại rồi so (kiem.py). Khúc ngắn thì nghe kèm một câu nền
-tiếng Đức, vì từ đứng lẻ hay bị máy nghe đoán thành tiếng Anh. Lệch thì hỏi máy nghe thứ hai; vẫn lệch thì đọc lại (mỗi lần đọc một
-khác), tối đa --lan lần, giữ lần tốt nhất.
+tiếng Đức, vì từ đứng lẻ hay bị máy nghe đoán thành tiếng Anh. Lệch, hay có từ nghe thành từ khác, thì hỏi máy nghe thứ hai; vẫn vậy thì
+đọc lại (mỗi lần đọc một khác; từ ghép bị ngắt sai chỗ thì viết có gạch nối, tu_ghep.py), tối đa --lan lần, giữ lần tốt nhất.
 Ra: <ra>/<giọng>/<2 ký tự>/<mã>.mp3 (24 kHz, một kênh, 48 kbps) và <ra>/manifest-<phần>.jsonl để máy chủ ghi vào media_assets, mỗi dòng có thêm
-"lech" (của khúc lệch nhất, 0 là nghe đúng) và "chep" (lời máy nghe chép được) để soát lại.
+"lech" (của khúc lệch nhất, 0 là nghe đúng), "chep" (lời máy nghe chép được), "sai" (từ vẫn nghe thành từ khác), "viet" (cách viết đã dùng nếu có
+thêm gạch nối) để soát lại.
 Cần: sherpa-onnx, numpy, scipy, ffmpeg; mô hình tải bằng tai_mo_hinh.py.
 """
 from __future__ import annotations
@@ -28,7 +29,8 @@ GOC = Path(__file__).resolve().parent
 sys.path[:0] = [str(GOC), str(GOC.parent / "audio")]
 from doc_chu import cach_doc, doc_chu  # noqa: E402
 from giong import duong_dan, hash_audio  # noqa: E402
-from kiem import DAT, lech, muc_dat  # noqa: E402
+from kiem import DAT, cac_tu, cho_khac, lech, muc_dat  # noqa: E402
+from tu_ghep import KhoTu  # noqa: E402
 
 TAN_SO = 24000
 KBPS = 48
@@ -121,9 +123,11 @@ def ghi_mp3(y, duong: Path) -> int:
 
 # ---------------------------------------------------------------- máy đọc, máy nghe
 
-def nap(mo_hinh: str, luong: int) -> None:
+def nap(mo_hinh: str, luong: int, tu_vung: str = "") -> None:
     """Mỗi tiến trình một bộ máy."""
     import sherpa_onnx as so
+
+    _may["kho_tu"] = KhoTu(Path(tu_vung).read_text(encoding="utf-8").split() if tu_vung else [])
 
     cd = json.loads((GOC / "mo-hinh.json").read_text(encoding="utf-8"))
     goc = Path(mo_hinh)
@@ -202,8 +206,11 @@ def tach_khuc(chu: str) -> list[str]:
     return khuc
 
 
-def nghe_lai(y, chu: str, giong: str) -> tuple[float, str]:
-    """Cho máy nghe chép lại một khúc: (lệch, lời chép được) của lần nghe gần đúng nhất, dừng ngay khi đã đúng."""
+def nghe_lai(y, chu: str, giong: str) -> tuple[float, str, set[int]]:
+    """
+    Cho máy nghe chép lại một khúc: (lệch, lời chép của lần nghe gần đúng nhất, vị trí các từ mà mọi lần nghe đều ra từ khác). Dừng ngay khi đã
+    nghe đúng cả khúc và từng từ.
+    """
     import numpy as np
 
     cach = [(may, y) for may in (0, 1)]
@@ -213,31 +220,56 @@ def nghe_lai(y, chu: str, giong: str) -> tuple[float, str]:
             nen[giong] = np.concatenate([xu_ly(*doc(NEN, giong)), np.zeros(int(TAN_SO * 0.22), np.float32)])
         co_nen = np.concatenate([nen[giong], y])
         cach = [(0, co_nen), (1, co_nen), *cach]
-    tot = (9.0, "")
+    d, tot, sai = 9.0, "", None
     for may, z in cach:
         loi = chep(may, z)
         loi = bo_nen(loi) if z is not y else loi
-        d = lech(chu, loi)
-        if d < tot[0]:
-            tot = (d, loi)
-        if d <= muc_dat(chu):
+        moi, khac = lech(chu, loi), set(cho_khac(chu, loi))
+        sai = khac if sai is None else sai & khac
+        if moi < d:
+            d, tot = moi, loi
+        if d <= muc_dat(chu) and not sai:
             break
-    return tot
+    return d, tot, sai or set()
+
+
+def gach_noi(chu: str, sai: set[int]) -> list[str]:
+    """Các cách viết của khúc, trong đó từ ghép nghe thành từ khác có thêm gạch nối."""
+    kho, tu = _may["kho_tu"], cac_tu(chu)
+    cach = {tu[i]: kho.gach_noi(tu[i]) for i in sai}
+    ra = []
+    for k in range(max(map(len, cach.values()), default=0)):
+        thay = {t: c[min(k, len(c) - 1)] for t, c in cach.items() if c}
+        ra.append(re.sub(r"[^\W\d_]+(?:[-'][^\W\d_]+)*", lambda m: thay.get(m[0], m[0]), chu))
+    return ra
 
 
 def doc_khuc(chu: str, giong: str, so_lan: int):
-    """Đọc một khúc tới khi máy nghe chép đúng, tối đa so_lan lần: (lệch, sóng âm, lời chép được, số lần đọc)."""
-    tot = None
+    """
+    Đọc một khúc tới khi máy nghe chép đúng, tối đa so_lan lần: (lệch, sóng âm, lời chép được, số lần đọc, các từ còn nghe thành từ khác, cách viết
+    đã dùng). Từ nghe thành từ khác mà không còn cách viết nào để thử thì đọc hai lần là thôi: phần lớn là tên riêng máy nghe không quen.
+    """
+    tot, da_thu, cho = None, [chu], [chu]
     for lan in range(1, so_lan + 1):
-        y = xu_ly(*doc(chu, giong))
-        d, loi = nghe_lai(y, chu, giong)
+        viet = cho.pop(0) if cho else tot[6]
+        y = xu_ly(*doc(viet, giong))
+        d, loi, sai = nghe_lai(y, chu, giong)
         if nhip_la(y, chu):
             d += 0.5
-        if tot is None or d < tot[0]:
-            tot = (d, y, loi, lan)
-        if d <= muc_dat(chu):
+        con_lech = d > muc_dat(chu)
+        hang = (con_lech, len(sai), d)
+        if tot is None or hang < tot[0]:
+            tot = (hang, d, y, loi, lan, sai, viet)
+        if not con_lech and not sai:
             break
-    return (*tot[:3], lan)
+        moi = [c for c in gach_noi(chu, sai) if c not in da_thu]
+        da_thu += moi
+        cho += moi
+        if lan >= 2 and not cho and not tot[0][0]:
+            break
+    _, d, y, loi, _, sai, viet = tot
+    tu = cac_tu(chu)
+    return d, y, loi, lan, [tu[i] for i in sorted(sai)], viet
 
 
 def mot(muc: dict, ra: str, so_lan: int) -> dict:
@@ -252,15 +284,17 @@ def mot(muc: dict, ra: str, so_lan: int) -> dict:
 
     khuc = [(k, *doc_khuc(k, giong, so_lan)) for k in tach_khuc(dinh_doc)]
     nghi = np.zeros(int(TAN_SO * NGHI), np.float32)
-    song = [x for _, _, y, _, _ in khuc for x in (nghi, y)][1:]
+    song = [x for k in khuc for x in (nghi, k[2])][1:]
     y = np.concatenate(song)
     # Khúc nào lệch quá mức của khúc đó thì cả file là còn lệch
-    con_lech = [d for k, d, _, _, _ in khuc if d > muc_dat(k)]
+    con_lech = [k[1] for k in khuc if k[1] > muc_dat(k[0])]
+    sai, viet = [t for k in khuc for t in k[5]], " ".join(k[6] for k in khuc)
     dd = duong_dan(giong, ma)
     byte = ghi_mp3(y, Path(ra) / dd)
     return {"hash": ma, "path": dd, "text": chu, "voice": giong, "speed": "normal", "bytes": byte, "duration_ms": round(len(y) / TAN_SO * 1000),
             "lech": round(max(max(con_lech), DAT * 1.01) if con_lech else 0.0, 4), "lan": max(k[4] for k in khuc),
-            **({"doc": dinh_doc} if dinh_doc.rstrip(".") != chu.rstrip(".") else {}), "chep": " ".join(k[3] for k in khuc)}
+            **({"doc": dinh_doc} if dinh_doc.rstrip(".") != chu.rstrip(".") else {}), "chep": " ".join(k[3] for k in khuc),
+            **({"sai": sai} if sai else {}), **({"viet": viet} if viet != " ".join(k[0] for k in khuc) else {})}
 
 
 # ---------------------------------------------------------------- chạy
@@ -284,6 +318,7 @@ def main() -> int:
     p.add_argument("--vao", required=True, type=Path)
     p.add_argument("--ra", required=True, type=Path)
     p.add_argument("--mo-hinh", required=True)
+    p.add_argument("--tu-vung", default="", help="kho từ (tu_ghep.py) để thêm gạch nối cho từ ghép đọc sai; không có thì chỉ đọc lại")
     p.add_argument("--phan", default="1/1")
     p.add_argument("--tien-trinh", type=int, default=4)
     p.add_argument("--luong", type=int, default=1)
@@ -305,7 +340,7 @@ def main() -> int:
     bat = time.time()
     dem, loi, giay, byte = Counter(), [], 0.0, 0
     # Chữ dài trước cho đều tay; mỗi lúc chỉ đưa vào một đoạn để dừng được khi hết giờ
-    with ProcessPoolExecutor(a.tien_trinh, initializer=nap, initargs=(a.mo_hinh, a.luong)) as pool, f_manifest.open("a", encoding="utf-8") as mf:
+    with ProcessPoolExecutor(a.tien_trinh, initializer=nap, initargs=(a.mo_hinh, a.luong, a.tu_vung)) as pool, f_manifest.open("a", encoding="utf-8") as mf:
         cho = iter(ds)
         dang = {pool.submit(mot, x, str(a.ra), a.lan): x for _, x in zip(range(a.tien_trinh * 4), cho)}
         while dang:

@@ -5,6 +5,7 @@ từng chữ cái, và mã âm tiếng Đức (Kölner Phonetik: các chữ nghe
 """
 from __future__ import annotations
 
+import difflib
 import re
 import unicodedata
 
@@ -89,3 +90,40 @@ DAT = 0.02
 def muc_dat(dinh_doc: str) -> float:
     """Mức lệch còn coi là đúng của một khúc: khúc dài thì chặt hơn, để một từ ngắn bị lặp hay chèn thêm vẫn bị bắt."""
     return min(DAT, 1.6 / max(1, len(gon(dinh_doc))))
+
+
+# ---------------------------------------------------------------- so từng từ
+
+# Các cách viết đọc như nhau trong tiếng Đức
+CUNG_AM = [(r"ph", "f"), (r"th", "t"), (r"sch", "S"), (r"ck", "k"), (r"tz", "z"), (r"dt\b", "t"), (r"qu", "kw"), (r"aeu", "eu"), (r"oi|oy", "eu"), (r"ai|ay|ey", "ei"),
+           (r"ie", "i"), (r"c(?=[aoulrkt])", "k"), (r"([aeiou])h(?![aeiou])", r"\1"), (r"(.)\1", r"\1"), (r"d\b", "t"), (r"b\b", "p"), (r"g\b", "k"), (r"y", "i"), (r"j", "i"), (r"x", "ks")]
+
+
+def am(tu: str) -> str:
+    """Từ viết theo âm: hai cách viết đọc như nhau ("Maier", "Meyer") ra cùng một chuỗi. Khác ma_am ở chỗ giữ nguyên âm và phân biệt f với w."""
+    s = gon(tu)
+    for a, b in CUNG_AM:
+        s = re.sub(a, b, s)
+    return s
+
+
+def cac_tu(s: str) -> list[str]:
+    return re.findall(r"[^\W\d_]+(?:[-'][^\W\d_]+)*", s)
+
+
+def cho_khac(dinh_doc: str, nghe: str) -> dict[int, str]:
+    """Vị trí các từ định đọc mà máy nghe chép thành từ khác, kèm chữ nghe được ở chỗ đó."""
+    a, b = cac_tu(dinh_doc), cac_tu(doc_chu(nghe, {}))
+    ra = {}
+    for viec, i1, i2, j1, j2 in difflib.SequenceMatcher(a=[am(x) for x in a], b=[am(x) for x in b], autojunk=False).get_opcodes():
+        # Từ ghép viết rời, từ rời viết liền: cùng một chuỗi âm thì không khác
+        if viec == "equal" or i1 == i2 or am("".join(a[i1:i2])) == am("".join(b[j1:j2])):
+            continue
+        ra.update({i: " ".join(b[j1:j2]) or "(không nghe thấy)" for i in range(i1, i2)})
+    return ra
+
+
+def nghe_khac(dinh_doc: str, nghe: str) -> list[tuple[str, str]]:
+    """Các từ định đọc mà máy nghe chép thành từ khác: (từ, chữ nghe được ở chỗ đó)."""
+    tu = cac_tu(dinh_doc)
+    return [(tu[i], x) for i, x in cho_khac(dinh_doc, nghe).items()]
