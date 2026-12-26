@@ -1,15 +1,16 @@
 workflow: lernweb-thu  job: nhap  status: success
-commit: 6a8c7597917b2069c3769a15510d6b604324478a  ref: work/nghia-viet  run: 51875968736
+commit: ac32ee219d90c6992043ed5107c2d455f80dbb2f  ref: work/nghia-viet  run: 51877450028
 
 ✔ Đạt với các gói đã chạy
 ✔ Đạt với các gói đã chạy
+✔ Chạy thử không đổi dòng nào trong database
 ✔ Đạt với các gói đã chạy
 ✔ Đạt với các gói đã chạy
 
 ----- cuối log -----
 raw_v7 từ work/raw-lernweb 276ac15: 92 file
-  2027_06_22_000001_chuong_mo_voi_goi_free ....................... 1.98ms DONE
-  2027_06_29_000001_dong_tu_vi_du ................................ 2.04ms DONE
+  2027_06_22_000001_chuong_mo_voi_goi_free ....................... 2.78ms DONE
+  2027_06_29_000001_dong_tu_vi_du ................................ 2.55ms DONE
 
 
    INFO  Seeding database.  
@@ -53,6 +54,7 @@ Chạy thử xong, chưa ghi gì. Thêm --ghi để ghi vào database.
 | tu-vi | xong    | 0   | 0        | 0   | 0   | 0   |      |
 +-------+---------+-----+----------+-----+-----+-----+------+
 ✔ Đạt với các gói đã chạy
+✔ Chạy thử không đổi dòng nào trong database
 == Lần 1: ghi, so số lượng
 Thư mục gốc: /home/runner/work/_temp/lernweb
 
@@ -68,7 +70,7 @@ Nguồn: Dữ liệu: wortschatz V6 6.3.1
   Chủ đề: cấp: mới 0, sửa 0, giữ nguyên 6
   Chủ đề: chương, gói từ thêm: mới 0, sửa 0, giữ nguyên 78
   Chủ đề: bài: mới 0, sửa 0, giữ nguyên 264
-  Thẻ: mới 0, sửa 1.339, giữ nguyên 7.156
+  Thẻ: mới 0, sửa 0, giữ nguyên 8.495
 
 == tu-chu-de ==
 Gói tu-chu-de: /home/runner/work/_temp/lernweb/lo-trinh/raw_v7/wortschatz
@@ -144,19 +146,19 @@ Cảnh báo: Bài nghe đọc bằng giọng có sẵn của máy người học
   Bộ câu hỏi nối bài nghe: mới 0, sửa 72, giữ nguyên 0
 
 == Tóm tắt ==
-+-----------+---------+-----+----------+-------+------+------+------+
-| Gói       | Kết quả | Lỗi | Cảnh báo | Tạo   | Sửa  | Giữ  | Nháp |
-+-----------+---------+-----+----------+-------+------+------+------+
-| tu-vung   | xong    | 0   | 0        | 0     | 1339 | 7504 |      |
-| tu-chu-de | xong    | 0   | 0        | 6708  | 0    | 0    |      |
-| cum-tu    | xong    | 0   | 0        | 2075  | 121  | 0    |      |
-| tu-vi     | xong    | 0   | 0        | 3312  | 55   | 0    |      |
-| khoa-hoc  | xong    | 0   | 0        | 16923 | 0    | 5    |      |
-| doc       | thiếu   | 0   | 0        | 0     | 0    | 0    |      |
-| viet      | thiếu   | 0   | 0        | 0     | 0    | 0    |      |
-| noi       | thiếu   | 0   | 0        | 0     | 0    | 0    |      |
-| nghe      | xong    | 0   | 1        | 3617  | 360  | 0    |      |
-+-----------+---------+-----+----------+-------+------+------+------+
++-----------+---------+-----+----------+-------+-----+------+------+
+| Gói       | Kết quả | Lỗi | Cảnh báo | Tạo   | Sửa | Giữ  | Nháp |
++-----------+---------+-----+----------+-------+-----+------+------+
+| tu-vung   | xong    | 0   | 0        | 0     | 0   | 8843 |      |
+| tu-chu-de | xong    | 0   | 0        | 6708  | 0   | 0    |      |
+| cum-tu    | xong    | 0   | 0        | 2075  | 121 | 0    |      |
+| tu-vi     | xong    | 0   | 0        | 3312  | 55  | 0    |      |
+| khoa-hoc  | xong    | 0   | 0        | 16923 | 0   | 5    |      |
+| doc       | thiếu   | 0   | 0        | 0     | 0   | 0    |      |
+| viet      | thiếu   | 0   | 0        | 0     | 0   | 0    |      |
+| noi       | thiếu   | 0   | 0        | 0     | 0   | 0    |      |
+| nghe      | xong    | 0   | 1        | 3617  | 360 | 0    |      |
++-----------+---------+-----+----------+-------+-----+------+------+
 Gói thiếu file hoặc chưa đủ điều kiện: doc, viet, noi
 ✔ Đạt với các gói đã chạy
 == Lần 2: ghi lại, mọi mục phải 0 tạo 0 sửa

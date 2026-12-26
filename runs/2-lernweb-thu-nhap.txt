@@ -1,0 +1,275 @@
+workflow: lernweb-thu  job: nhap  status: success
+commit: ac32ee219d90c6992043ed5107c2d455f80dbb2f  ref: work/nghia-viet  run: 51877450028
+
+✔ Đạt với các gói đã chạy
+✔ Đạt với các gói đã chạy
+✔ Chạy thử không đổi dòng nào trong database
+✔ Đạt với các gói đã chạy
+✔ Đạt với các gói đã chạy
+
+----- cuối log -----
+raw_v7 từ work/raw-lernweb 276ac15: 92 file
+  2027_06_22_000001_chuong_mo_voi_goi_free ....................... 2.78ms DONE
+  2027_06_29_000001_dong_tu_vi_du ................................ 2.55ms DONE
+
+
+   INFO  Seeding database.  
+
+== Nhập tu-vung rồi chạy thử tu-vi
+Thư mục gốc: /home/runner/work/_temp/lernweb
+
+== tu-vung ==
+Gói tu-vung: /home/runner/work/_temp/lernweb/lo-trinh/raw_v7
+Bản ghi đọc được: 8.495, chủ đề nhỏ: 264
+  theo cấp: A1 1.208 · A2 1.144 · B1 1.294 · B2 1.531 · C1 1.679 · C2 1.639
+  khác: vi_du 9.037 · co_ipa 4.829 · co_ghi_chu 2.380 · so_nhieu full_form 3.967 · so_nhieu normally_singular 1.283 · so_nhieu plural_entry 103
+Nguồn: lernweb-kurs (vừa tạo, quyền dùng allowed)
+Nguồn: wiktionary-de (vừa tạo, quyền dùng allowed)
+Nguồn: Dữ liệu: wortschatz V6 6.3.1
+Đã ghi vào database:
+  Chủ đề: cấp: mới 6, sửa 0, giữ nguyên 0
+  Chủ đề: chương, gói từ thêm: mới 78, sửa 0, giữ nguyên 0
+  Chủ đề: bài: mới 264, sửa 0, giữ nguyên 0
+  Thẻ: mới 8.495, sửa 0, giữ nguyên 0
+
+== Tóm tắt ==
++---------+---------+-----+----------+------+-----+-----+------+
+| Gói     | Kết quả | Lỗi | Cảnh báo | Tạo  | Sửa | Giữ | Nháp |
++---------+---------+-----+----------+------+-----+-----+------+
+| tu-vung | xong    | 0   | 0        | 8843 | 0   | 0   |      |
++---------+---------+-----+----------+------+-----+-----+------+
+✔ Đạt với các gói đã chạy
+Thư mục gốc: /home/runner/work/_temp/lernweb
+
+== tu-vi ==
+Gói tu-vi: /home/runner/work/lernbuch/lernbuch/database/data/lernweb-vi (trong mã nguồn; không đọc /home/runner/work/_temp/lernweb)
+Đọc được: dong 1.399 · cau 1.394 · meo 574 · the_khop 1.399 · nghia_vi sẽ tạo 1.399 · nghia_vi sẽ sửa 0 · vi_du_vi sẽ tạo 1.339 · vi_du_vi sẽ sửa 55 · meo_giong sẽ tạo 574 · meo_giong sẽ sửa 0
+Nguồn: lernbuch-tu-vi (sẽ tạo, quyền dùng allowed)
+Chạy thử xong, chưa ghi gì. Thêm --ghi để ghi vào database.
+
+== Tóm tắt ==
++-------+---------+-----+----------+-----+-----+-----+------+
+| Gói   | Kết quả | Lỗi | Cảnh báo | Tạo | Sửa | Giữ | Nháp |
++-------+---------+-----+----------+-----+-----+-----+------+
+| tu-vi | xong    | 0   | 0        | 0   | 0   | 0   |      |
++-------+---------+-----+----------+-----+-----+-----+------+
+✔ Đạt với các gói đã chạy
+✔ Chạy thử không đổi dòng nào trong database
+== Lần 1: ghi, so số lượng
+Thư mục gốc: /home/runner/work/_temp/lernweb
+
+== tu-vung ==
+Gói tu-vung: /home/runner/work/_temp/lernweb/lo-trinh/raw_v7
+Bản ghi đọc được: 8.495, chủ đề nhỏ: 264
+  theo cấp: A1 1.208 · A2 1.144 · B1 1.294 · B2 1.531 · C1 1.679 · C2 1.639
+  khác: vi_du 9.037 · co_ipa 4.829 · co_ghi_chu 2.380 · so_nhieu full_form 3.967 · so_nhieu normally_singular 1.283 · so_nhieu plural_entry 103
+Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
+Nguồn: wiktionary-de (đã có, quyền dùng allowed)
+Nguồn: Dữ liệu: wortschatz V6 6.3.1
+Đã ghi vào database:
+  Chủ đề: cấp: mới 0, sửa 0, giữ nguyên 6
+  Chủ đề: chương, gói từ thêm: mới 0, sửa 0, giữ nguyên 78
+  Chủ đề: bài: mới 0, sửa 0, giữ nguyên 264
+  Thẻ: mới 0, sửa 0, giữ nguyên 8.495
+
+== tu-chu-de ==
+Gói tu-chu-de: /home/runner/work/_temp/lernweb/lo-trinh/raw_v7/wortschatz
+Đọc được: doc 6.509 · loai expression 303 · vi_du 6.828 · co_ipa 2.219 · co_domain 3.224 · loai formula 5 · loai noun_or_nominal_phrase 5.210 · bo_trung 21 · loai adjective 151 · loai adverb 7 · loai noun 63 · loai numeral 47 · loai verb 240 · loai verb_phrase 264 · loai combining_form 3 · loai proper_noun 191 · loai nominalized_adjective 2 · loai determiner_or_pronoun 2 · the 6.488 · chu_de_vua 24 · chu_de_nho 195
+Nguồn: lernweb-wortschatz (vừa tạo, quyền dùng allowed)
+Nguồn: wiktionary-de (đã có, quyền dùng allowed)
+Nguồn: Dữ liệu: wortschatz V6 6.3.1
+Đã ghi vào database:
+  Chủ đề: cấp: mới 1, sửa 0, giữ nguyên 0
+  Chủ đề: chương, gói từ thêm: mới 24, sửa 0, giữ nguyên 0
+  Chủ đề: bài: mới 195, sửa 0, giữ nguyên 0
+  Thẻ: mới 6.488, sửa 0, giữ nguyên 0
+
+== cum-tu ==
+Gói cum-tu: /home/runner/work/_temp/lernweb/lo-trinh/raw_v7/phrase/lernweb_de_en.json
+Đọc được: cau 856 · kind phrase 774 · kind qa 52 · kind pattern 30 · chu_de_cau 41 · mau 225 · mau verb 181 · mau adjective 33 · mau noun 11 · chu_de_mau 10 · dong_tu 935 · dong_tu cap A1 276 · dong_tu_tach 289 · dong_tu_bat_quy_tac 341 · dong_tu_sein 118 · dong_tu_co_ghi_chu 557 · dong_tu_noi_the 613 · dong_tu_chua_noi_the 322 · dong_tu cap A2 353 · dong_tu cap B1 181 · dong_tu cap B2 121 · dong_tu cap C1 4 · the_nhan_mau 121 · mau_khong_noi_the 109 · dong_tu_bo_sung 0 · dong_tu_da_xoa 0
+Nguồn: lernweb-phrasen (vừa tạo, quyền dùng allowed)
+Nguồn: Dữ liệu: phrase 2.2.1
+Đã ghi vào database:
+  Chủ đề câu: nhóm: mới 1, sửa 0, giữ nguyên 0
+  Chủ đề câu: vừa: mới 3, sửa 0, giữ nguyên 0
+  Chủ đề câu: nhỏ: mới 41, sửa 0, giữ nguyên 0
+  Thẻ câu giao tiếp: mới 856, sửa 0, giữ nguyên 0
+  Chủ đề mẫu: nhóm: mới 1, sửa 0, giữ nguyên 0
+  Chủ đề mẫu: loại từ: mới 3, sửa 0, giữ nguyên 0
+  Chủ đề mẫu: cấp: mới 10, sửa 0, giữ nguyên 0
+  Thẻ mẫu giới từ: mới 225, sửa 0, giữ nguyên 0
+  Động từ: mới 935, sửa 0, giữ nguyên 0
+  Thẻ từ nhận mẫu giới từ: mới 0, sửa 121, giữ nguyên 0
+
+== tu-vi ==
+Gói tu-vi: /home/runner/work/lernbuch/lernbuch/database/data/lernweb-vi (trong mã nguồn; không đọc /home/runner/work/_temp/lernweb)
+Đọc được: dong 1.399 · cau 1.394 · meo 574 · the_khop 1.399
+Nguồn: lernbuch-tu-vi (vừa tạo, quyền dùng allowed)
+Đã ghi vào database:
+  Nghĩa tiếng Việt: mới 1.399, sửa 0, giữ nguyên 0
+  Câu ví dụ có bản dịch tiếng Việt: mới 1.339, sửa 55, giữ nguyên 0
+  Mẹo giống từ: mới 574, sửa 0, giữ nguyên 0
+
+== khoa-hoc ==
+Gói khoa-hoc: /home/runner/work/_temp/lernweb/lo-trinh/raw_v7
+Đọc được: chuong 72 · cap A1 12 · bai_ngu_phap 216 · sua_cau 130 · sua_bo_bai 16 · phan 577 · khoi goals 216 · khoi vocab 216 · khoi dialog 216 · khoi grammar 216 · khoi exercises 432 · bo 720 · bo_co_ngu_canh 152 · bo_co_loi_thoai 72 · cau mc 6.419 · cau_tu_cham 2.200 · cau fill 4.994 · cau order 574 · cau open 1.487 · khoi reading 72 · khoi listening 72 · khoi script 72 · khoi writing 72 · khoi speaking 72 · cau_an 5 · sua_doan 27 · cap A2 12 · cap B1 12 · khoi text 135 · cap B2 12 · cap C1 12 · cap C2 12 · cau_khong_con_trong_file 0
+Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
+Đã ghi vào database:
+  Khoá học: mới 1, sửa 0, giữ nguyên 0
+  Chương ngữ pháp: mới 72, sửa 0, giữ nguyên 0
+  Chương khoá học: mới 72, sửa 0, giữ nguyên 0
+  Bài ngữ pháp: mới 216, sửa 0, giữ nguyên 0
+  Phần: mới 577, sửa 0, giữ nguyên 0
+  Bộ bài: mới 720, sửa 0, giữ nguyên 0
+  Câu bài tập: mới 13.474, sửa 0, giữ nguyên 0
+  Khối: mới 1.791, sửa 0, giữ nguyên 0
+  Câu ẩn theo file sửa: mới 0, sửa 0, giữ nguyên 5
+
+== doc ==
+Không thấy lesen.json trong "/home/runner/work/_temp/lernweb" (thử lesen.json, lesen/lesen.json, data/lesen.json).
+
+== viet ==
+Không thấy Lernweb_Schreiben*.json trong "/home/runner/work/_temp/lernweb" (thử thư mục đó, schreiben/, data/).
+
+== noi ==
+Thiếu file của gói Nói trong "/home/runner/work/_temp/lernweb": speaking_sentences.json, speaking_topics.json, speaking_exams.json, speaking_long_answers.json, speaking_long_rubrics.json, speaking_model_answers.json, speaking_exam_rubrics.json.
+
+== nghe ==
+Gói nghe: /home/runner/work/_temp/lernweb (không đọc: gói nghe đọc khối khoá học trong database)
+Đọc được: bai_nghe 288 · bai_nghe dialog 216 · bai_nghe A1 48 · luot_loi 3.317 · luot_tach 12 · cau_nghe 3.329 · bai_nghe script 72 · bai_nghe A2 48 · bai_nghe B1 48 · bai_nghe B2 48 · bai_nghe C1 48 · bai_nghe C2 48 · nguoi_noi 161 · bo_noi_bai_nghe 72 · khoi_noi_bai_nghe 288
+Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
+Cảnh báo: Bài nghe đọc bằng giọng có sẵn của máy người học cho tới khi có file âm thanh.
+Đã ghi vào database:
+  Bài nghe (nháp tới khi có âm thanh): mới 288, sửa 0, giữ nguyên 0
+  Câu bài nghe: mới 3.329, sửa 0, giữ nguyên 0
+  Khối nối bài nghe: mới 0, sửa 288, giữ nguyên 0
+  Bộ câu hỏi nối bài nghe: mới 0, sửa 72, giữ nguyên 0
+
+== Tóm tắt ==
++-----------+---------+-----+----------+-------+-----+------+------+
+| Gói       | Kết quả | Lỗi | Cảnh báo | Tạo   | Sửa | Giữ  | Nháp |
++-----------+---------+-----+----------+-------+-----+------+------+
+| tu-vung   | xong    | 0   | 0        | 0     | 0   | 8843 |      |
+| tu-chu-de | xong    | 0   | 0        | 6708  | 0   | 0    |      |
+| cum-tu    | xong    | 0   | 0        | 2075  | 121 | 0    |      |
+| tu-vi     | xong    | 0   | 0        | 3312  | 55  | 0    |      |
+| khoa-hoc  | xong    | 0   | 0        | 16923 | 0   | 5    |      |
+| doc       | thiếu   | 0   | 0        | 0     | 0   | 0    |      |
+| viet      | thiếu   | 0   | 0        | 0     | 0   | 0    |      |
+| noi       | thiếu   | 0   | 0        | 0     | 0   | 0    |      |
+| nghe      | xong    | 0   | 1        | 3617  | 360 | 0    |      |
++-----------+---------+-----+----------+-------+-----+------+------+
+Gói thiếu file hoặc chưa đủ điều kiện: doc, viet, noi
+✔ Đạt với các gói đã chạy
+== Lần 2: ghi lại, mọi mục phải 0 tạo 0 sửa
+Thư mục gốc: /home/runner/work/_temp/lernweb
+
+== tu-vung ==
+Gói tu-vung: /home/runner/work/_temp/lernweb/lo-trinh/raw_v7
+Bản ghi đọc được: 8.495, chủ đề nhỏ: 264
+  theo cấp: A1 1.208 · A2 1.144 · B1 1.294 · B2 1.531 · C1 1.679 · C2 1.639
+  khác: vi_du 9.037 · co_ipa 4.829 · co_ghi_chu 2.380 · so_nhieu full_form 3.967 · so_nhieu normally_singular 1.283 · so_nhieu plural_entry 103
+Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
+Nguồn: wiktionary-de (đã có, quyền dùng allowed)
+Nguồn: Dữ liệu: wortschatz V6 6.3.1
+Đã ghi vào database:
+  Chủ đề: cấp: mới 0, sửa 0, giữ nguyên 6
+  Chủ đề: chương, gói từ thêm: mới 0, sửa 0, giữ nguyên 78
+  Chủ đề: bài: mới 0, sửa 0, giữ nguyên 264
+  Thẻ: mới 0, sửa 0, giữ nguyên 8.495
+
+== tu-chu-de ==
+Gói tu-chu-de: /home/runner/work/_temp/lernweb/lo-trinh/raw_v7/wortschatz
+Đọc được: doc 6.509 · loai expression 303 · vi_du 6.828 · co_ipa 2.219 · co_domain 3.224 · loai formula 5 · loai noun_or_nominal_phrase 5.210 · bo_trung 21 · loai adjective 151 · loai adverb 7 · loai noun 63 · loai numeral 47 · loai verb 240 · loai verb_phrase 264 · loai combining_form 3 · loai proper_noun 191 · loai nominalized_adjective 2 · loai determiner_or_pronoun 2 · the 6.488 · chu_de_vua 24 · chu_de_nho 195
+Nguồn: lernweb-wortschatz (đã có, quyền dùng allowed)
+Nguồn: wiktionary-de (đã có, quyền dùng allowed)
+Nguồn: Dữ liệu: wortschatz V6 6.3.1
+Đã ghi vào database:
+  Chủ đề: cấp: mới 0, sửa 0, giữ nguyên 1
+  Chủ đề: chương, gói từ thêm: mới 0, sửa 0, giữ nguyên 24
+  Chủ đề: bài: mới 0, sửa 0, giữ nguyên 195
+  Thẻ: mới 0, sửa 0, giữ nguyên 6.488
+
+== cum-tu ==
+Gói cum-tu: /home/runner/work/_temp/lernweb/lo-trinh/raw_v7/phrase/lernweb_de_en.json
+Đọc được: cau 856 · kind phrase 774 · kind qa 52 · kind pattern 30 · chu_de_cau 41 · mau 225 · mau verb 181 · mau adjective 33 · mau noun 11 · chu_de_mau 10 · dong_tu 935 · dong_tu cap A1 276 · dong_tu_tach 289 · dong_tu_bat_quy_tac 341 · dong_tu_sein 118 · dong_tu_co_ghi_chu 557 · dong_tu_noi_the 613 · dong_tu_chua_noi_the 322 · dong_tu cap A2 353 · dong_tu cap B1 181 · dong_tu cap B2 121 · dong_tu cap C1 4 · the_nhan_mau 121 · mau_khong_noi_the 109 · dong_tu_bo_sung 0 · dong_tu_da_xoa 0
+Nguồn: lernweb-phrasen (đã có, quyền dùng allowed)
+Nguồn: Dữ liệu: phrase 2.2.1
+Đã ghi vào database:
+  Chủ đề câu: nhóm: mới 0, sửa 0, giữ nguyên 1
+  Chủ đề câu: vừa: mới 0, sửa 0, giữ nguyên 3
+  Chủ đề câu: nhỏ: mới 0, sửa 0, giữ nguyên 41
+  Thẻ câu giao tiếp: mới 0, sửa 0, giữ nguyên 856
+  Chủ đề mẫu: nhóm: mới 0, sửa 0, giữ nguyên 1
+  Chủ đề mẫu: loại từ: mới 0, sửa 0, giữ nguyên 3
+  Chủ đề mẫu: cấp: mới 0, sửa 0, giữ nguyên 10
+  Thẻ mẫu giới từ: mới 0, sửa 0, giữ nguyên 225
+  Động từ: mới 0, sửa 0, giữ nguyên 935
+  Thẻ từ nhận mẫu giới từ: mới 0, sửa 0, giữ nguyên 121
+
+== tu-vi ==
+Gói tu-vi: /home/runner/work/lernbuch/lernbuch/database/data/lernweb-vi (trong mã nguồn; không đọc /home/runner/work/_temp/lernweb)
+Đọc được: dong 1.399 · cau 1.394 · meo 574 · the_khop 1.399
+Nguồn: lernbuch-tu-vi (đã có, quyền dùng allowed)
+Đã ghi vào database:
+  Nghĩa tiếng Việt: mới 0, sửa 0, giữ nguyên 1.399
+  Câu ví dụ có bản dịch tiếng Việt: mới 0, sửa 0, giữ nguyên 1.394
+  Mẹo giống từ: mới 0, sửa 0, giữ nguyên 574
+
+== khoa-hoc ==
+Gói khoa-hoc: /home/runner/work/_temp/lernweb/lo-trinh/raw_v7
+Đọc được: chuong 72 · cap A1 12 · bai_ngu_phap 216 · sua_cau 130 · sua_bo_bai 16 · phan 577 · khoi goals 216 · khoi vocab 216 · khoi dialog 216 · khoi grammar 216 · khoi exercises 432 · bo 720 · bo_co_ngu_canh 152 · bo_co_loi_thoai 72 · cau mc 6.419 · cau_tu_cham 2.200 · cau fill 4.994 · cau order 574 · cau open 1.487 · khoi reading 72 · khoi listening 72 · khoi script 72 · khoi writing 72 · khoi speaking 72 · cau_an 5 · sua_doan 27 · cap A2 12 · cap B1 12 · khoi text 135 · cap B2 12 · cap C1 12 · cap C2 12 · cau_khong_con_trong_file 0
+Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
+Đã ghi vào database:
+  Khoá học: mới 0, sửa 0, giữ nguyên 1
+  Chương ngữ pháp: mới 0, sửa 0, giữ nguyên 72
+  Chương khoá học: mới 0, sửa 0, giữ nguyên 72
+  Bài ngữ pháp: mới 0, sửa 0, giữ nguyên 216
+  Phần: mới 0, sửa 0, giữ nguyên 577
+  Bộ bài: mới 0, sửa 0, giữ nguyên 720
+  Câu bài tập: mới 0, sửa 0, giữ nguyên 13.474
+  Khối: mới 0, sửa 0, giữ nguyên 1.791
+  Câu ẩn theo file sửa: mới 0, sửa 0, giữ nguyên 5
+
+== doc ==
+Không thấy lesen.json trong "/home/runner/work/_temp/lernweb" (thử lesen.json, lesen/lesen.json, data/lesen.json).
+
+== viet ==
+Không thấy Lernweb_Schreiben*.json trong "/home/runner/work/_temp/lernweb" (thử thư mục đó, schreiben/, data/).
+
+== noi ==
+Thiếu file của gói Nói trong "/home/runner/work/_temp/lernweb": speaking_sentences.json, speaking_topics.json, speaking_exams.json, speaking_long_answers.json, speaking_long_rubrics.json, speaking_model_answers.json, speaking_exam_rubrics.json.
+
+== nghe ==
+Gói nghe: /home/runner/work/_temp/lernweb (không đọc: gói nghe đọc khối khoá học trong database)
+Đọc được: bai_nghe 288 · bai_nghe dialog 216 · bai_nghe A1 48 · luot_loi 3.317 · luot_tach 12 · cau_nghe 3.329 · bai_nghe script 72 · bai_nghe A2 48 · bai_nghe B1 48 · bai_nghe B2 48 · bai_nghe C1 48 · bai_nghe C2 48 · nguoi_noi 161 · bo_noi_bai_nghe 72 · khoi_noi_bai_nghe 288
+Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
+Cảnh báo: Bài nghe đọc bằng giọng có sẵn của máy người học cho tới khi có file âm thanh.
+Đã ghi vào database:
+  Bài nghe (nháp tới khi có âm thanh): mới 0, sửa 0, giữ nguyên 288
+  Câu bài nghe: mới 0, sửa 0, giữ nguyên 3.329
+  Khối nối bài nghe: mới 0, sửa 0, giữ nguyên 288
+  Bộ câu hỏi nối bài nghe: mới 0, sửa 0, giữ nguyên 72
+
+== Tóm tắt ==
++-----------+---------+-----+----------+-----+-----+-------+------+
+| Gói       | Kết quả | Lỗi | Cảnh báo | Tạo | Sửa | Giữ   | Nháp |
++-----------+---------+-----+----------+-----+-----+-------+------+
+| tu-vung   | xong    | 0   | 0        | 0   | 0   | 8843  |      |
+| tu-chu-de | xong    | 0   | 0        | 0   | 0   | 6708  |      |
+| cum-tu    | xong    | 0   | 0        | 0   | 0   | 2196  |      |
+| tu-vi     | xong    | 0   | 0        | 0   | 0   | 3367  |      |
+| khoa-hoc  | xong    | 0   | 0        | 0   | 0   | 16928 |      |
+| doc       | thiếu   | 0   | 0        | 0   | 0   | 0     |      |
+| viet      | thiếu   | 0   | 0        | 0   | 0   | 0     |      |
+| noi       | thiếu   | 0   | 0        | 0   | 0   | 0     |      |
+| nghe      | xong    | 0   | 1        | 0   | 0   | 3977  |      |
++-----------+---------+-----+----------+-----+-----+-------+------+
+Gói thiếu file hoặc chưa đủ điều kiện: doc, viet, noi
+✔ Đạt với các gói đã chạy
+== A1
+  Thẻ từ: tong 1.217 · nghia_vi 785 · nghia_en 1.217 · co_vi_du 1.217 · vi_du_vi 784 · vi_du_en 1.217 · danh_tu 619 · co_meo 309 · co_anh 0 · danh_tu_chua_anh 619
+  Khoá học: chuong 12 · chuong_ten_vi 0 · phan 96 · khoi 276 · bo 120 · cau 1.523 · khoi_bo_trong không · khoi_khong_noi_dung không · mo_cho_free không
+== A2
+  Thẻ từ: tong 1.168 · nghia_vi 614 · nghia_en 1.168 · co_vi_du 1.168 · vi_du_vi 610 · vi_du_en 1.168 · danh_tu 604 · co_meo 265 · co_anh 0 · danh_tu_chua_anh 604
+  Khoá học: chuong 12 · chuong_ten_vi 0 · phan 97 · khoi 276 · bo 120 · cau 1.919 · khoi_bo_trong không · khoi_khong_noi_dung không · mo_cho_free không
