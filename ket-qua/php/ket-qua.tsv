@@ -2126,7 +2126,7 @@ dat	pest	-	tests/Feature/NhapLernwebTuViTest.php	file hỏng thì mã 1, không 
 dat	pest	-	tests/Feature/NhapLernwebTuViTest.php	--ban-nhap và nguồn bị cấm dùng: không ghi, báo lý do
 dat	pest	-	tests/Feature/NhapLernwebTuViTest.php	API: thẻ, danh sách chủ đề có nghĩa Việt và mẹo; câu có bản dịch tiếng giao diện đứng trước; tìm bằng tiếng Việt không dấu
 dat	pest	-	tests/Feature/NhapLernwebTuVungTest.php	chạy thử: đọc đủ, đếm theo cấp, cảnh báo loại từ lạ; không ghi dòng nào, không tạo nguồn
-hong	pest	-	tests/Feature/NhapLernwebTuVungTest.php	--ghi: hai nguồn mặc định, cây ba tầng, thẻ đã xuất bản với nghĩa en, câu ví dụ, extra, dạng từ, card_count; nhật ký
+dat	pest	-	tests/Feature/NhapLernwebTuVungTest.php	--ghi: hai nguồn mặc định, cây ba tầng, thẻ đã xuất bản với nghĩa en, câu ví dụ, extra, dạng từ, card_count; nhật ký
 dat	pest	-	tests/Feature/NhapLernwebTuVungTest.php	chạy lần hai: không tạo gì, tất cả giữ nguyên, nguồn không nhân đôi; đổi một nghĩa thì đúng một thẻ sửa, tăng version
 dat	pest	-	tests/Feature/NhapLernwebTuVungTest.php	--ban-nhap ghi nháp; chạy lại không --ban-nhap thì xuất bản; đã xuất bản thì --ban-nhap không kéo về nháp
 dat	pest	-	tests/Feature/NhapLernwebTuVungTest.php	nguồn lernweb-kurs có sẵn với quyền chưa rõ: không ghi đè, thẻ nháp, có cảnh báo
@@ -2142,7 +2142,7 @@ dat	pest	-	tests/Feature/NhapLernwebV6Test.php	tu-vung: bản cũ rồi bản V6
 dat	pest	-	tests/Feature/NhapLernwebV6Test.php	tu-vung V6 chạy lại: mọi mục 0 tạo, 0 sửa; chạy thử in số khác
 dat	pest	-	tests/Feature/NhapLernwebV6Test.php	tu-vung V6: nghĩa của từ không có trong senses.jsonl hay dòng JSONL hỏng thì mã 1, không ghi gì with data set "dataset "nghĩa thiếu""
 dat	pest	-	tests/Feature/NhapLernwebV6Test.php	tu-vung V6: nghĩa của từ không có trong senses.jsonl hay dòng JSONL hỏng thì mã 1, không ghi gì with data set "dataset "dòng hỏng""
-hong	pest	-	tests/Feature/NhapLernwebV6Test.php	tu-chu-de: thẻ theo chủ đề, bỏ trùng, cây ba tầng, nguồn lernweb-wortschatz; chạy lại 0 tạo 0 sửa, giữ patterns
+dat	pest	-	tests/Feature/NhapLernwebV6Test.php	tu-chu-de: thẻ theo chủ đề, bỏ trùng, cây ba tầng, nguồn lernweb-wortschatz; chạy lại 0 tạo 0 sửa, giữ patterns
 dat	pest	-	tests/Feature/NhapLernwebV6Test.php	tu-chu-de chạy thử không ghi gì; --ban-nhap ghi nháp
 dat	pest	-	tests/Feature/NhapLernwebV6Test.php	tu-chu-de: không có wortschatz/ thì mã 2; dữ liệu hỏng thì mã 1, không ghi gì
 dat	pest	-	tests/Feature/NhapLernwebV6Test.php	API: nhóm "Wortschatz nach Themen" có ở Chủ đề; mở chủ đề nhỏ thấy thẻ nghĩa tiếng Anh; gói Free bị khoá
