@@ -57,3 +57,8 @@ Code: `components/ai/GiaiThichAi.tsx` (`KhoiGiaiThichAi`, `GiaiThichTrongPhien`)
 1. Hỏi người dùng: đổi màn hình, thêm một bảng.
 2. Deploy chạy migration (chỉ thêm bảng), không phải chạy lệnh nào khác.
 3. Lời giải thích đã có trong `ai_cache` không chuyển sang bảng mới: từ nào có người bấm lại thì AI viết một lần nữa rồi lưu.
+
+## 7. Kết quả
+
+- **Lên `main` và web thật 27/12/2026, 00:33** (người dùng đồng ý 26/12 23:59), bản `d0e2c83`: CI trên `main` run 51980043229 đạt (PHP 23/23, web 11/11, Vitest 2.092, Playwright 438), migration 274 ms, "✔ Web đã chạy bản 20261226173253-d0e2c83", `/up` 200.
+- Xem lại trên web thật ở vai khách, chỉ GET (thẻ "die Eltern", mã 12011; 1024px và 375px): ba tab, dòng "Explain this word" ở cuối tab, không còn dòng nguồn, không tràn ngang; trang `/en/quellen` vẫn ghi công Wiktionary. Chưa bấm thử trên web thật (bấm là gọi AI và ghi database): việc đó người dùng làm.
