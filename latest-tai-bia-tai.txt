@@ -1,5 +1,5 @@
 workflow: tai-bia  job: tai  status: success
-commit: 7df93096950221ec1251e9314f828a1bc60d19c0  ref: work/may-ao  run: 51967888521
+commit: 6dcf55c671a2b5e58f69078707cc7f71fabed5c8  ref: work/giai-thich-chung  run: 51978793859
 
 ✔ lt-nghe
 ✔ lt-doc
