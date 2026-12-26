@@ -146,8 +146,9 @@ Xem bằng `viec=xem-alwaysdata`, chỉ lệnh đọc, bằng khoá deploy cũ:
 - **Thư**: máy ảo không có hộp thư của alwaysdata. `MAIL_MAILER=log` nghĩa là thư chỉ ghi vào log. Web đang tắt đăng nhập nên
   chưa cần; trước khi bật đăng nhập phải nối một dịch vụ gửi thư (SMTP) và thêm các dòng `MAIL_*` vào `ENV_GHI_DE`, mật khẩu
   vào secret `MAIL_PASSWORD`.
-- **Địa chỉ web đổi**: đăng nhập Google và webhook SePay đang khai theo địa chỉ cũ, phải khai lại theo địa chỉ mới trước khi
-  dùng. Passkey của tài khoản quản trị gắn với tên miền cũ, phải tạo lại.
+- **Địa chỉ web đổi**: đăng nhập Google và webhook SePay khai theo địa chỉ, đổi địa chỉ thì phải khai lại ở Google và SePay.
+  Google: thêm `https://<địa chỉ mới>/dang-nhap/google/ve` vào **Authorized redirect URIs** của OAuth client (26/12/2026 người
+  dùng bật đăng nhập, Google báo `redirect_uri_mismatch` vì chưa khai; cách làm ở mục 13 của `docs/viec-cua-nguoi-dung.md`). Passkey của tài khoản quản trị gắn với tên miền cũ, phải tạo lại.
 - **Diễn tập** (`dien-tap`) cần database `lernbuch_staging`, máy ảo chưa có: chưa dùng được.
 - **Hết 90 ngày dùng thử** Google dừng máy nếu chưa nâng lên tài khoản trả phí. Trước ngày đó phải chuyển sang máy chủ thuê
   (dựng bằng cùng script, đổi ba biến) hoặc nâng cấp. Bản sao lưu ngoài hằng ngày vẫn chạy nên dữ liệu không phụ thuộc máy ảo.
