@@ -1,0 +1,38 @@
+name: thu-anh-dep
+
+# Tìm ảnh nghệ thuật khổ ngang cho dải ảnh đầu trang Hôm nay (tools/anh-ngay/tim_dep.py): hỏi Wikimedia Commons, chấm thẩm mỹ bằng CLIP,
+# chấm mức vừa khung dẹt. Kết quả ghi vào nhánh ci-results, thư mục anh-dep-tim/. Chỉ chạy trên nhánh thử thu/anh-nghe-thuat (không
+# kéo theo CI chính).
+on:
+  push:
+    branches: ['thu/anh-nghe-thuat']
+    paths: ['tools/anh-ngay/tim_dep.py', 'tools/anh-ngay/chu-de-dep.json', '.github/workflows/thu-anh-dep.yml']
+
+concurrency:
+  group: thu-anh-dep
+  cancel-in-progress: true
+
+permissions:
+  contents: write   # chỉ để ghi kết quả vào nhánh ci-results
+
+jobs:
+  tim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cài công cụ
+        run: |
+          python3 -m pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          python3 -m pip install -q open_clip_torch pillow scipy numpy
+      - name: Tìm, chấm và vẽ tờ xem
+        run: |
+          set -o pipefail
+          python3 tools/anh-ngay/tim_dep.py /tmp/anh-dep-tim 384 2>&1 | tee /tmp/tim-dep.log
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_FILES: /tmp/anh-dep-tim
+          REPORT_FILES_TO: anh-dep-tim
+        run: bash .github/scripts/report.sh tim "${{ job.status }}" /tmp/tim-dep.log
