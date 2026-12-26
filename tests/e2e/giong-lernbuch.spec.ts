@@ -107,7 +107,8 @@ test('hội thoại: người nữ giọng F4, người nam giọng M4, câu nà
     await expect.poll(async () => (await daPhat(page)).map((x) => x.url)).toEqual(mong);
     // Đọc xong cả bài thì nút trở lại, và không câu nào phải đọc bằng giọng của máy
     await expect(page.getByRole('button', { name: 'Nghe lời thoại' })).toHaveAttribute('aria-pressed', 'false');
-    expect([...new Set(hoi)]).toEqual(mong);
+    // Câu kế được tải trước nên thứ tự hỏi không theo thứ tự đọc; không hỏi file nào khác
+    expect(new Set(hoi)).toEqual(new Set(mong));
     expect(await daDoc(page)).toEqual([]);
     expect(loi).toEqual([]);
 });
