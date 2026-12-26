@@ -1,0 +1,34 @@
+name: thu-anh-unsplash
+
+# Tải bản nhỏ của các ảnh Unsplash trong tools/anh-ngay/unsplash-ung-vien.json (chỉ ảnh giấy phép tự do) và vẽ tờ xem trong khung dẹt
+# của trang Hôm nay. Kết quả ghi vào nhánh ci-results, thư mục anh-unsplash/. Chỉ chạy trên nhánh thử thu/anh-nghe-thuat.
+on:
+  push:
+    branches: ['thu/anh-nghe-thuat']
+    paths: ['tools/anh-ngay/xem_unsplash.py', 'tools/anh-ngay/unsplash-ung-vien.json', '.github/workflows/thu-anh-unsplash.yml']
+
+concurrency:
+  group: thu-anh-unsplash
+  cancel-in-progress: true
+
+permissions:
+  contents: write   # chỉ để ghi kết quả vào nhánh ci-results
+
+jobs:
+  xem:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tải và vẽ tờ xem
+        run: |
+          set -o pipefail
+          python3 -m pip install -q pillow scipy numpy
+          python3 tools/anh-ngay/xem_unsplash.py /tmp/anh-unsplash 2>&1 | tee /tmp/xem-unsplash.log
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_FILES: /tmp/anh-unsplash
+          REPORT_FILES_TO: anh-unsplash
+        run: bash .github/scripts/report.sh xem "${{ job.status }}" /tmp/xem-unsplash.log
