@@ -1,53 +1,263 @@
 {
-  "ghi_chu": "Ứng viên trên Unsplash cho dải ảnh Hôm nay (tìm 26/12/2026). Chỉ ghi ảnh mà trang ảnh ghi 'Free to use under the Unsplash License' (tên trang kết thúc bằng 'Free Photo on Unsplash'); ảnh Unsplash+ (trả phí) đã bỏ. Mỗi dòng: mã ảnh, tác giả, nơi chụp theo trang.",
-  "anh": [
-    ["5JGvJ89Eofk", "Marek Piwnicki", "Bavaria, Germany"], ["8Jbo0T-DxUI", "Philipp", "Hintersee, Ramsau bei Berchtesgaden"],
-    ["HsiOyfLjq0M", "Wolfgang Hasselmann", ""], ["4sXQF1vTOzM", "Philipp Angerhofer", "Schwangau, Germany"],
-    ["Y-rrgKyNArs", "Sergei Gussev", "Eibsee, Bavaria"], ["zshyCr6HGw0", "Chris Holgersson", "Walchensee, Kochel"],
-    ["ljYMwppew5g", "Marco Xu", "Spitzingsee, Schliersee"], ["IxdiXgDIb9I", "Philipp", "Hintersee, Ramsau bei Berchtesgaden"],
-    ["gc_4h537oLo", "David Becker", "Hopfensee, Füssen"], ["HpaDxLjg2kQ", "Rasmus Gundorff Sæderup", "Bayern, Germany"],
-    ["OgLSqFUukB4", "Daniel Seßler", "Wilder Kaiser, Austria"], ["n3UD4_oQHsw", "Valentin Karisch", "Nauders, Österreich"],
-    ["3yl7UjGj4ko", "Marek Piwnicki", "Eng Alm, Austria"], ["yY34wkMgeK4", "Patrick Langwallner", "Salzburg, Austria"],
-    ["pTgj8jOydgI", "Erik Adair", "Upper Austria"], ["BxtP30g-g3c", "Timo Wagner", "Seebensee, Austria"],
-    ["HTb2aTv2JHs", "Marek Piwnicki", "Switzerland"], ["3xs5yZ1JBVA", "Marek Piwnicki", "Eng Alm, Austria"],
-    ["qy8l3MUSl4Y", "Othmar Ortner", "Prebersee, Tamsweg"], ["wOWEyyoFEyU", "Daniel Rauber", "Black Forest, Germany"],
-    ["JonGFaeFPgg", "Lili Kovac", "Black Forest, Germany"], ["5gEj_9CBhIw", "Fabian Kleiser", "Black Forest, Germany"],
-    ["Nf6-e1TO3HY", "Bernd Dittrich", "Burgruine Windeck, Weinheim"], ["upR8raSXvwg", "Philipp", "Krün, Deutschland"],
-    ["c_tKEGCJ-_k", "Jonathan Rautenberg", "Hamburg"], ["gRfog-eUJ7k", "Moritz Lüdtke", "Hamburg"],
-    ["_K5fyMfA9m8", "Moritz Lüdtke", "Hamburg"], ["IMVzdn0ZqG4", "Tim Hüfner", "Hamburg"], ["SSlEWHOXzb8", "Moritz Lüdtke", "Hamburg"],
-    ["gEAFZAAUuSo", "Danyu Wang", "Hamburg"], ["qpemSW6_1Z0", "Claudio Testa", "Speicherstadt, Hamburg"],
-    ["16f6zg260g4", "Gerald Schömbs", "Berlin"], ["I4U41KPNy9U", "Michael Busch", "Berlin"], ["D4QSLz4W7as", "Artem Sapegin", "Berlin"],
-    ["iwpCOs7Okdw", "J M", "Berlin"], ["mjYCTlJCY7E", "Christian Lue", "Berlin"], ["rbiLY6ZwvXQ", "Daniel Koponyas", "Hallstatt, Austria"],
-    ["rQZYDXNtpp8", "Siva Adimulam", "Hallstatt, Austria"], ["LTcUvlp9AIY", "Martin Katler", "Hallstatt, Austria"],
-    ["tV06QVJXVxU", "Dahee Son", "Hallstatt, Austria"], ["q2dUSl9S4Xg", "Sheng L", "Hallstatt, Austria"],
-    ["BOFxWQL4On0", "Daniela Castro", "Hallstatt, Austria"], ["r76sQCumIRI", "Ivan Rohovchenko", "Hallstatt, Austria"],
-    ["8j35T0jGvFI", "simon", ""], ["3BZa3gjzkt0", "Wolfgang Hasselmann", ""], ["GXBZkYOJkqY", "Wolfgang Hasselmann", ""],
-    ["7Szqjk7xAmA", "Christian Englmeier", "Friedberg, Bayern"], ["d5SALKdoGb4", "Stephan Widua", "Entenfang, Wesseling"],
-    ["HUYPJupBvwE", "Pascal Debrunner", "Schweiz"], ["xRpRSjO5LL4", "Danial soheyli", ""], ["_l6v3cQ7KAs", "Geoffrey Baumbach", "Switzerland"],
-    ["a4AlHQITueU", "Jeremy Hynes", ""], ["U_vhPuKtp0A", "Iain", ""], ["av7MnNYJgCQ", "Benjamin Behre", "Baltic Sea"],
-    ["Jz59zYgdf_Q", "Sean Pierce", ""], ["NfAmCivTSuI", "Anzhela Bets", "Warnemünde, Rostock"], ["FPU4-fCqn3Q", "Marco Grosso", "Sicilia, Italia"],
-    ["2dnCS1KANh4", "Marek Piwnicki", "Baltic Sea"], ["ZJAHyorvToM", "Marek Piwnicki", "Baltic Sea"], ["nEw4Eyfilfo", "Intricate Explorer", ""],
-    ["TiZ2KN6O16o", "set.sj", ""], ["vzPUfbTeZNs", "Tharun Thejas J P", "Neuschwanstein, Schwangau"],
-    ["Y7BG6yO9Q9o", "Mathias Konrath", "Neuschwanstein, Schwangau"], ["bOcuqGS-y5s", "Kayle Kaupanger", "Neuschwanstein, Schwangau"],
-    ["WMpcBStEPNY", "Dmitry Limonov", "Neuschwanstein, Schwangau"], ["l3UZBQ_nmDg", "Patrick Schätz", "Neuschwanstein, Schwangau"],
-    ["Au8KMj4JBDo", "Felix", "Neuschwanstein, Schwangau"], ["T_1hk73c8QE", "Jey Key", "Neuschwanstein, Schwangau"],
-    ["IZunjrb3soo", "Eric Marty", "Neuschwanstein, Schwangau"], ["OwMTchwUTNw", "Johannes Plenio", "Neuschwanstein, Schwangau"],
-    ["Y5EDZPnqSR4", "", "Amselsee, Sächsische Schweiz"], ["e2uTOpgW5Ec", "Artem Sapegin", "Sächsische Schweiz"],
-    ["H8Ez3qwUjdE", "Daniel J. Schwarz", "Sebnitz, Sächsische Schweiz"], ["HCdDfGkYip8", "Dario Gartmann", "Switzerland"],
-    ["yJkHUCm2hsY", "Pascal Debrunner", "Schweiz"], ["1527pjeb6jg", "Sam Ferrara", "Weisshorn, Randa"],
-    ["mjE1VxiGc-Y", "Livia", "Switzerland"], ["3BmQiYQCQEw", "Pascal Debrunner", "Schweiz"], ["sdDYuyLw9O8", "Christian Lue", "Marburg, Germany"],
-    ["rK_Bno4P8fg", "Simon Spring", "Schlatt-Haslen, Appenzell"], ["K01Msi5DGzw", "Tingwei Zhang", "Zermatt, Switzerland"],
-    ["G7thwXtE6i8", "Simon Spring", "Schlatt-Haslen, Appenzell"], ["evJh_sTH0b8", "Renato Muolo", "Piz Rosatsch, St. Moritz"],
-    ["W9rKEWKdNHY", "Ricardo Gomez Angel", "Engelberg, Switzerland"], ["ScrKv_dKiJs", "Ricardo Gomez Angel", "Hirzel, Switzerland"],
-    ["GdcYjQfkHwY", "Mantas Hesthaven", ""], ["Otfon_ktcvA", "Kristaps Ungurs", ""], ["SJVgzugQw_M", "Marius Matuschzik", "Wetter (Ruhr)"],
-    ["kSxkjuDMY0Q", "Agnese Rudzīte", ""], ["oa0AJsTwWk8", "Kris Rae Orlowski", "Germany"], ["mK04iTNRMq4", "Bernd Dittrich", "Ladenburg, Germany"],
-    ["YLQKQChrlto", "Dirk Röhrig", "Köln"], ["kSyNwLkjvHw", "Soroush H. Zargarbashi", "Köln"], ["wtQwcvlAteE", "Glenn Carstens-Peters", "Köln"],
-    ["2D3RxwfQtbY", "Chris Weiher", "Köln"], ["Dk3VR0z9rCE", "Ilia Bronskiy", "Zermatt, Switzerland"], ["_p_zoXTd8O4", "Ilia Bronskiy", "Zermatt, Switzerland"],
-    ["ORr6zGrHvDU", "Ilia Bronskiy", "Zermatt, Switzerland"], ["7bYsjkMTqpw", "Ilia Bronskiy", "Zermatt, Switzerland"],
-    ["cvujtp2I2Bo", "Sven", "Zermatt, Switzerland"], ["JSeROcGUxkY", "Fabrice Villard", "Zermatt, Switzerland"],
-    ["Hom2rJ51jaQ", "Nadine Marfurt", "Zermatt, Switzerland"], ["XyhZuGUln5A", "Fidel Fernando", "Zermatt, Switzerland"],
-    ["qnPEmE8M1c4", "Luke Tanis", "Zermatt, Switzerland"], ["omiTbS-nb_M", "Henrique Ferreira", "Zürich"],
-    ["a7ITodWFJSw", "Jahanzeb Ahsan", "Salzburg, Austria"], ["faV9Qf-QiAE", "Ram Lanka", "Heidelberg, Germany"],
-    ["PZyD-3ZxWLs", "Wolfgang Hasselmann", ""], ["R-9CWICkxig", "Karsten Würth", "Biedesheim, Germany"]
-  ]
+ "ghi_chu": "Ứng viên Unsplash cho dải ảnh Hôm nay (tìm 26/12/2026, ba trang tìm công khai: morning-landscape, austrian-alps, foggy-sunrise). Chỉ ghi ảnh không gắn nhãn 'For Unsplash+', tức ảnh theo Unsplash License (dùng tự do, không buộc ghi tên). ma: mã trang ảnh (unsplash.com/photos/<ma>), anh: phần sau 'photo-' của link ảnh trên images.unsplash.com.",
+ "anh": [
+  {
+   "ma": "-G3rw6Y02D0",
+   "tac_gia": "Dawid Zawiła",
+   "anh": "1470252649378-9c29740c9fa8",
+   "ta": "trees under cloudy sky during sunset"
+  },
+  {
+   "ma": "jlVEj8IDPQc",
+   "tac_gia": "Simon Wilkes",
+   "anh": "1528184039930-bd03972bd974",
+   "ta": "river beside trees and grass field"
+  },
+  {
+   "ma": "tfikLKXLZ_c",
+   "tac_gia": "Dave Hoefler",
+   "anh": "1599409522056-e7fab1dadfec",
+   "ta": "green grass field with trees during sunset"
+  },
+  {
+   "ma": "23Q38zUVb-s",
+   "tac_gia": "Yuliya Grechushkina",
+   "anh": "1696279976107-4d80eb0a7d82",
+   "ta": "a foggy field with trees in the background"
+  },
+  {
+   "ma": "suSwPNTaQ5Q",
+   "tac_gia": "Taneli Lahtinen",
+   "anh": "1565772838491-cbeb32fac6ca",
+   "ta": "aerial view of land"
+  },
+  {
+   "ma": "B64sjafiUf8",
+   "tac_gia": "Soner Ozmen",
+   "anh": "1623578540859-adf2416e09b3",
+   "ta": "green grass field under blue sky"
+  },
+  {
+   "ma": "6DgtNvK8Ozk",
+   "tac_gia": "Frames For Your Heart",
+   "anh": "1599657074544-27a171fb4d3c",
+   "ta": "green trees and mountains during sunset"
+  },
+  {
+   "ma": "2h9UHGndev0",
+   "tac_gia": "Ainārs Cekuls",
+   "anh": "1662709425020-80dcb53e7ae1",
+   "ta": "a field with trees in the background"
+  },
+  {
+   "ma": "biWIhjjgSDM",
+   "tac_gia": "Artem Balashevsky",
+   "anh": "1694517112518-3a355d01cc80",
+   "ta": "a foggy field with a lone tree in the distance"
+  },
+  {
+   "ma": "YQwVE8cpi4g",
+   "tac_gia": "Lennart Hellwig",
+   "anh": "1559722345-0bef499140fb",
+   "ta": "pine trees near house on vast land"
+  },
+  {
+   "ma": "q1wd1Q2LYHc",
+   "tac_gia": "Jakub Kriz",
+   "anh": "1469353680598-5dc830efef5c",
+   "ta": "brown mountain"
+  },
+  {
+   "ma": "ltE8bDLjX9E",
+   "tac_gia": "Sara Kurfeß",
+   "anh": "1552838671-4c793a745d03",
+   "ta": "sun rays on green grass field"
+  },
+  {
+   "ma": "RAJONCCrXh8",
+   "tac_gia": "Johannes Plenio",
+   "anh": "1497010184051-25b08385ab1d",
+   "ta": "trees near mountain during orange sunset"
+  },
+  {
+   "ma": "01k-C0uY_0Y",
+   "tac_gia": "Aleksei Agafonov",
+   "anh": "1776806399638-3f6693f8dcd4",
+   "ta": "sunrise over a misty meadow with tall grass"
+  },
+  {
+   "ma": "XGBugDIOBVM",
+   "tac_gia": "Michael Bai",
+   "anh": "1736649236088-9e5abca1c08d",
+   "ta": "a foggy field with tall grass in the foreground"
+  },
+  {
+   "ma": "Pjahvxsub28",
+   "tac_gia": "Nellia Kurme",
+   "anh": "1509738098174-4002778183da",
+   "ta": "mountain covered with snow near trees"
+  },
+  {
+   "ma": "tFurzPel6Y4",
+   "tac_gia": "Marek Piwnicki",
+   "anh": "1767034553714-3d877cb003d0",
+   "ta": "majestic mountain illuminated by golden hour sunlight"
+  },
+  {
+   "ma": "NKDI7qlLsM0",
+   "tac_gia": "Tino Rischawy",
+   "anh": "1679597454618-d1ae16573606",
+   "ta": "a green mountain with a few clouds"
+  },
+  {
+   "ma": "KCquKxmj2Is",
+   "tac_gia": "the iop",
+   "anh": "1762175112207-bd63eb77a9fc",
+   "ta": "mountain village with river and snow-capped peaks"
+  },
+  {
+   "ma": "KpZWF9Y1YtU",
+   "tac_gia": "Olga Mandel",
+   "anh": "1619413846466-83656798d054",
+   "ta": "green trees and mountains under blue sky"
+  },
+  {
+   "ma": "SAzDn8Q6V5E",
+   "tac_gia": "Daniel Diesenreither",
+   "anh": "1621532450828-732396728722",
+   "ta": "green trees near snow covered mountain"
+  },
+  {
+   "ma": "WFwdbVRaBBM",
+   "tac_gia": "Jan Suchánek",
+   "anh": "1762949321690-ceebcbcdc333",
+   "ta": "village on a lake with mountains in background"
+  },
+  {
+   "ma": "8-qVs88xUqg",
+   "tac_gia": "Thomas Peham",
+   "anh": "1520189958970-44b5ac583096",
+   "ta": "ice covered mountain covered with fog"
+  },
+  {
+   "ma": "iRQbXxGCabU",
+   "tac_gia": "Swagath Vijayan",
+   "anh": "1777714114176-6a7812e59b7a",
+   "ta": "village on a lake with snow-capped mountains behind"
+  },
+  {
+   "ma": "OgFIOCqpdW0",
+   "tac_gia": "Anna Oliinyk",
+   "anh": "1626797236912-978b89528ce5",
+   "ta": "green trees near lake and mountain"
+  },
+  {
+   "ma": "N4B4BixqZa8",
+   "tac_gia": "Jeffrey Zhang",
+   "anh": "1761272407481-f3a4d587e494",
+   "ta": "a village nestled by a lake with snowy mountains"
+  },
+  {
+   "ma": "rXzvkeSDdPQ",
+   "tac_gia": "Jan",
+   "anh": "1709489787912-00e3998f8407",
+   "ta": "a mountain range with snow capped mountains in the distance"
+  },
+  {
+   "ma": "p2JdcH5KEnA",
+   "tac_gia": "Richard van Hattem",
+   "anh": "1617842051702-a266e2735e3d",
+   "ta": "snow covered mountain"
+  },
+  {
+   "ma": "pYBfPJ77zKI",
+   "tac_gia": "Samuel Schroth",
+   "anh": "1666089044377-ee9dd3bd9dc1",
+   "ta": "a body of water with buildings along it"
+  },
+  {
+   "ma": "U3nTMi9ABhs",
+   "tac_gia": "Arthur Dent",
+   "anh": "1640806750645-33cd2176ab43",
+   "ta": "a dirt road going through a lush green valley"
+  },
+  {
+   "ma": "hNv5s6NEYig",
+   "tac_gia": "Ravi Sharma",
+   "anh": "1514241516423-6c0a5e031aa2",
+   "ta": "low sun over layered mountain ridges above a valley filled with thick fog"
+  },
+  {
+   "ma": "0udumAdfds0",
+   "tac_gia": "Hide Obara",
+   "anh": "1514958566123-9ec36678c8c6",
+   "ta": "orange sunset"
+  },
+  {
+   "ma": "w-EAWnIgoM0",
+   "tac_gia": "Alexandre Grégoire",
+   "anh": "1528164604878-28ea0fb4f462",
+   "ta": "silhouette of trees and body of water in sunrise background"
+  },
+  {
+   "ma": "kcvlb727mn8",
+   "tac_gia": "NOAA",
+   "anh": "1580193769210-b8d1c049a7d9",
+   "ta": "green trees on mountain under cloudy sky"
+  },
+  {
+   "ma": "WtjaOw9G5FA",
+   "tac_gia": "Simon Wilkes",
+   "anh": "1503424160383-57de83bd6fb2",
+   "ta": "tree against golden sun"
+  },
+  {
+   "ma": "Wtgfn5grR3M",
+   "tac_gia": "Sami Matias Breilin",
+   "anh": "1581713872605-b9dfbc84eaa4",
+   "ta": "white clouds over the lake"
+  },
+  {
+   "ma": "CBjLvRQGzZs",
+   "tac_gia": "fabian jones",
+   "anh": "1630994140678-75e45a637516",
+   "ta": "silhouette of mountain during sunset"
+  },
+  {
+   "ma": "cwL_DmFQTMI",
+   "tac_gia": "Julien DI MAJO",
+   "anh": "1512508497406-d4c5505afbca",
+   "ta": "low sun above a thick layer of clouds over a distant coastal city"
+  },
+  {
+   "ma": "TvtKqzHlGcg",
+   "tac_gia": "Travis Walser",
+   "anh": "1610393307356-ef676733cd2a",
+   "ta": "body of water near trees during sunset"
+  },
+  {
+   "ma": "G0EOSG4ScWM",
+   "tac_gia": "João Barbosa",
+   "anh": "1534543210152-32025bcfaad9",
+   "ta": "sunset"
+  },
+  {
+   "ma": "H0efsWaFCyM",
+   "tac_gia": "Lukáš Konvica",
+   "anh": "1627973794709-1d9ddf1788e1",
+   "ta": "brown mountain with fog"
+  },
+  {
+   "ma": "3Ak7bElpf5s",
+   "tac_gia": "Abhishek Harikrishnan",
+   "anh": "1691567742768-2775809328e3",
+   "ta": "a foggy field with trees in the distance"
+  },
+  {
+   "ma": "kUTNLp8chcs",
+   "tac_gia": "Vova Pintia",
+   "anh": "1585768836334-6d23416c542d",
+   "ta": "brown grass field under white sky"
+  }
+ ]
 }

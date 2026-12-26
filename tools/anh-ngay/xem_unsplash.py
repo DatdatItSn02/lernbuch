@@ -1,6 +1,6 @@
 """Tải bản nhỏ của các ảnh Unsplash trong một danh sách rồi vẽ tờ xem trong khung dẹt của trang Hôm nay. Chạy trên GitHub (workflow
-thu-anh-unsplash). Dùng đúng link "Download free" của trang ảnh, lần lượt từng ảnh, mỗi ảnh cách nhau hơn một giây; bị từ chối (403,
-trang kiểm người máy) thì ghi lại và dừng hỏi ảnh đó, không tìm đường khác.
+thu-anh-unsplash). Tải thẳng từ link ảnh công khai (images.unsplash.com, link lấy từ trang tìm công khai), lần lượt từng ảnh, mỗi ảnh cách
+nhau hơn một giây. Link tải của trang ảnh (/photos/<mã>/download) trả 401 cho máy, nên không dùng; bị từ chối thì ghi lại và bỏ ảnh đó.
 
 Ghi vào thư mục ra: ung-vien.json (kèm link ảnh gốc images.unsplash.com, cỡ thật), to-NN.jpg.
 Dùng: python3 tools/anh-ngay/xem_unsplash.py <thư mục ra> [file danh sách]
@@ -20,9 +20,9 @@ sys.path.insert(0, str(Path(__file__).parent))
 from tim_dep import UA, cua_so  # noqa: E402
 
 
-def tai(ma: str, rong: int) -> tuple[bytes, str] | str:
+def tai(anh: str, rong: int) -> tuple[bytes, str] | str:
     """Nội dung ảnh và link cuối cùng, hoặc lý do không tải được."""
-    yc = urllib.request.Request(f"https://unsplash.com/photos/{ma}/download?force=true&w={rong}", headers={"User-Agent": UA})
+    yc = urllib.request.Request(f"https://images.unsplash.com/photo-{anh}?fm=jpg&q=80&w={rong}", headers={"User-Agent": UA})
     for lan in range(3):
         try:
             with urllib.request.urlopen(yc, timeout=60) as r:
@@ -62,8 +62,9 @@ def to_xem(ds: list[dict], ra: Path, cot: int = 4, hang: int = 8, o_rong: int = 
 def main(ra: Path, tep: Path) -> None:
     ra.mkdir(parents=True, exist_ok=True)
     ds, loi = [], 0
-    for so, (ma, tac_gia, noi) in enumerate(json.loads(tep.read_text(encoding="utf-8"))["anh"], 1):
-        kq = tai(ma, 1080)
+    for so, muc in enumerate(json.loads(tep.read_text(encoding="utf-8"))["anh"], 1):
+        ma = muc["ma"]
+        kq = tai(muc["anh"], 1080)
         if isinstance(kq, str):
             loi += 1
             print(f"✘ {so} {ma}: {kq}", flush=True)
@@ -73,7 +74,7 @@ def main(ra: Path, tep: Path) -> None:
         else:
             anh = Image.open(io.BytesIO(kq[0])).convert("RGB")
             tren, duoi, giu = cua_so(anh)
-            ds.append({"so": so, "ma": ma, "tac_gia": tac_gia, "noi": noi, "url": kq[1].split("?")[0], "ti_le": round(anh.width / anh.height, 3),
+            ds.append({"so": so, **muc, "url": kq[1].split("?")[0], "ti_le": round(anh.width / anh.height, 3),
                        "giu": round(giu, 2), "cua_so": [round(100 * tren), round(100 * duoi)], "_anh": anh})
         time.sleep(1.2)
     ngang = [a for a in ds if a["ti_le"] >= 1.3]
