@@ -6,7 +6,7 @@ import { vi } from 'vitest';
  */
 export function fakeAudio({ thieu = () => false }: { thieu?: (url: string) => boolean } = {}) {
     const cacLan: { url: string; tocDo: number }[] = [];
-    const so = { the: 0 };
+    const so = { the: 0, load: 0 };
     let chan = false;
     class AudioGia {
         src = '';
@@ -34,6 +34,9 @@ export function fakeAudio({ thieu = () => false }: { thieu?: (url: string) => bo
         }
         pause() {
             this.paused = true;
+        }
+        load() {
+            so.load++;
         }
         bao(ten: string) {
             for (const f of [...(this.nghe.get(ten) ?? [])]) f();

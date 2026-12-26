@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppRoutes } from '../../App';
 import { trang } from '../../i18n';
+import { datThuMucGiong } from '../../lib/giongDoc';
 import { cacLuot, datLaiChoTest, themLuot } from '../../lib/hangCho';
 import { MAN_RONG, MAY_TOI } from '../../lib/khopMan';
 import { batRung } from '../../lib/rung';
@@ -588,6 +589,14 @@ describe('Cài đặt: danh sách nhóm', () => {
             mo('/cai-dat/tro-giup');
             expect(await screen.findByRole('button', { name: 'Đăng xuất' })).toBeTruthy();
             expect(screen.getByRole('link', { name: 'Câu hỏi thường gặp' }).getAttribute('href')).toBe('/tro-giup');
+            expect(screen.queryByText(/do máy tạo/)).toBeNull();
+        });
+
+        it('web đã bật giọng Lernbuch: Trợ giúp nói rõ giọng đọc do máy tạo, dẫn tới trang nguồn', async () => {
+            datThuMucGiong('/audio');
+            mo('/cai-dat/tro-giup');
+            expect(await screen.findByText(/Giọng đọc tiếng Đức trong app do máy tạo bằng Supertonic 3/)).toBeTruthy();
+            expect(screen.getByRole('link', { name: 'Nguồn và giấy phép' }).getAttribute('href')).toBe('/vi/quellen');
         });
     });
 });

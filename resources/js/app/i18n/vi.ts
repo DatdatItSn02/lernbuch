@@ -1621,6 +1621,8 @@ export const vi = {
         conLuot: 'Còn {n} lượt chấm phát âm hôm nay.',
     },
     hoTro: {
+        giongMay: 'Giọng đọc tiếng Đức trong app do máy tạo bằng Supertonic 3, không phải người thật đọc.',
+        nguon: 'Nguồn và giấy phép',
         baoLoi: 'Báo lỗi',
         baoLoiCau: 'Báo lỗi câu: {cau}',
         baoLoiTu: 'Báo lỗi động từ {tu}',

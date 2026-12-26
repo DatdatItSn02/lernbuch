@@ -1623,6 +1623,8 @@ export const en: TuDien = {
         conLuot: '{n} pronunciation check left today.||{n} pronunciation checks left today.',
     },
     hoTro: {
+        giongMay: 'The German voice in this app is computer-generated with Supertonic 3. It is not a person reading.',
+        nguon: 'Sources and licences',
         baoLoi: 'Report a problem',
         baoLoiCau: 'Report a problem with the question: {cau}',
         baoLoiTu: 'Report a problem with the verb {tu}',

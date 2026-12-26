@@ -69,6 +69,15 @@ it('đã bật: thẻ trả địa chỉ file của giọng chính theo đúng m
         ->and(iterator_to_array(AmThanh::chuThieu(AmThanh::giong(), false), false))->toContain('das Brot')->not->toContain('die Eltern (Pl.)');
 });
 
+it('đã bật: trang Nguồn và giấy phép nói rõ giọng đọc do máy tạo, bằng mô hình nào, giấy phép gì', function () {
+    DB::table('content_sources')->update(['attribution' => null]);
+    $this->get('/vi/quellen')->assertOk()->assertDontSee('Supertonic');
+    file_put_contents($this->audio.'/'.AmThanh::DAU_BO_GIONG, '{}');
+    $this->get('/vi/quellen')->assertOk()->assertSee('do máy tạo bằng mô hình Supertonic 3')->assertSee('BigScience Open RAIL-M')
+        ->assertSee('href="'.AmThanh::NGUON_GIONG.'"', false)->assertDontSee('Hiện chưa có nguồn nào cần ghi công.');
+    $this->get('/en/quellen')->assertOk()->assertSee('computer-generated with the Supertonic 3 model');
+});
+
 it('giọng lạ thì không nhận: manifest st4, st3-f6, có dấu / bị bỏ', function (string $giong) {
     $h = AmThanh::hash($giong, 'Hallo');
     $manifest = tempnam(sys_get_temp_dir(), 'manifest');

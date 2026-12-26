@@ -16,7 +16,7 @@ it('200 ở hai tiếng kể cả khi công tắc trang công khai tắt; không
     $vi = $this->get('/vi/quellen')->assertOk()->assertSee('<h1 class="text-headline font-bold">Nguồn và giấy phép</h1>', false)
         ->assertSee('hreflang="en" href="'.url('/en/quellen').'"', false)->assertSee('<link rel="canonical" href="'.url('/vi/quellen').'">', false);
     expect($vi->headers->getCookies())->toBe([]);
-    $this->get('/en/quellen')->assertOk()->assertSee('Sources and licences');
+    $this->get('/en/quellen')->assertOk()->assertSee('Sources and licences')->assertDontSee('Supertonic');
     $this->get('/de/quellen')->assertNotFound();
     $this->get('/xx/quellen')->assertNotFound();
 });

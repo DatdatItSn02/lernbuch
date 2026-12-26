@@ -4,6 +4,7 @@
 import { api, LoiApi } from './api';
 import { CHO_KET_QUA, guiLaiKetQua } from './baiTap';
 import { boGhiSau, guiGhiSau } from './ghiSau';
+import { diaChiGiong } from './giongDoc';
 import { boHetLuot, guiDi, khiNhanLo, type KetQuaLo } from './hangCho';
 import type { CheDo, PhienHoc, TheHoc } from './hoc';
 import { BANG_CHU_DE, BANG_PHIEN, giaoDich } from './khoMay';
@@ -109,7 +110,8 @@ async function luuAudio(urls: string[], baoTienDo: (xong: number) => void): Prom
     return co;
 }
 
-const audioCua = (ds: GoiChuDe[]) => new Set(ds.flatMap((g) => g.cards.map((c) => c.audio).filter((u): u is string => !!u)));
+/** File đọc của từ và của câu ví dụ (câu ví dụ chỉ có khi web đã bật giọng Lernbuch). */
+const audioCua = (ds: GoiChuDe[]) => new Set(ds.flatMap((g) => g.cards.flatMap((c) => [c.audio, c.example ? diaChiGiong(c.example.sentence) : null])).filter((u): u is string => !!u));
 
 export type TienDoTai = { buoc: 'the' | 'audio'; xong: number; tong: number };
 

@@ -5,6 +5,7 @@ import { giaCaches } from '../../test/fakeCaches';
 import { phienMau, theHoc } from '../../test/noiDungGia';
 import { CHO_KET_QUA } from './baiTap';
 import { KHOA_GHI_SAU } from './ghiSau';
+import { datThuMucGiong, diaChiGiong } from './giongDoc';
 import { cacLuot, datLaiChoTest, guiDi, themLuot, type LuotCham } from './hangCho';
 import { KHOA_CHUONG, KHO_TAI } from './taiVe';
 import type { TheHoc } from './hoc';
@@ -136,6 +137,21 @@ describe('chủ đề đã tải', () => {
         giaApi(tuyenGoi(goi('so-dem', [the(10, 3, NOW + 86400)], { saved_at: NOW })));
         await taiChuDe('so-dem');
         expect((await cacGoi()).map((x) => [x.slug, x.cards.length, x.saved_at])).toEqual([['so-dem', 1, NOW]]);
+    });
+
+    it('web đã bật giọng Lernbuch: tải cả file đọc câu ví dụ; câu chưa có file thì bỏ', async () => {
+        datThuMucGiong('/audio');
+        const kho = giaCaches();
+        const cau = (sentence: string) => ({ example: { sentence, translations: {} } });
+        const co = diaChiGiong('Ich zähle bis acht.')!;
+        giaApi({
+            ...tuyenGoi(goi('so-dem', [the(8, 0, null, { audio: '/audio/a.mp3', ...cau('Ich zähle bis acht.') }), the(9, 0, null, cau('Neun fehlt.'))])),
+            'GET /audio/a.mp3': () => ({ json: 1 }),
+            [`GET ${co}`]: () => ({ json: 2 }),
+        });
+
+        expect((await taiChuDe('so-dem')).so_audio).toBe(2);
+        expect([...(kho.get(KHO_AUDIO)?.keys() ?? [])].sort()).toEqual(['http://localhost:3000/audio/a.mp3', `http://localhost:3000${co}`].sort());
     });
 
     it('không tải được (mất mạng, máy chủ lỗi) thì báo lỗi, không lưu gì', async () => {

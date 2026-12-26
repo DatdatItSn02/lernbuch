@@ -25,6 +25,18 @@ export function boTheChoTest(): void {
 }
 const coThe = () => typeof window !== 'undefined' && typeof window.Audio === 'function';
 
+/**
+ * Mở thẻ <audio> chung ở cú chạm đầu tiên vào trang, để màn tự đọc khi vừa mở (Nghe, lời thoại) phát được trên iPhone. load() trong cú
+ * chạm là đủ để Safari gỡ chặn cho thẻ này, không phát ra tiếng nên không ngắt nhạc người học đang nghe.
+ */
+export function batDauNghe(): void {
+    if (!coBoGiong() || !coThe()) return;
+    const mo = () => {
+        if (!dangPhat) theChung().load();
+    };
+    window.addEventListener('click', mo, { once: true, capture: true });
+}
+
 /** Dừng file đang phát (bấm nghe lại hay nghe từ khác): lần phát trước báo "interrupted", không phải lỗi. */
 export function dungPhat(): void {
     if (!dangPhat) return;

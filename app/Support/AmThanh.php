@@ -29,6 +29,9 @@ final class AmThanh
     /** Giọng chính của bộ Lernbuch, đọc từ và câu ví dụ (người dùng chọn 26/12/2026). Khớp GIONG_CHINH trong giongDoc.ts. */
     public const GIONG_CHINH = 'st3-f4';
 
+    /** Mô hình tạo ra bộ giọng Lernbuch, ghi ở trang Nguồn và giấy phép. */
+    public const NGUON_GIONG = 'https://huggingface.co/Supertone/supertonic-3';
+
     /** File đánh dấu ở gốc thư mục audio: có là web dùng bộ giọng Lernbuch. Workflow giong-doc đặt vào sau khi chép xong file. */
     public const DAU_BO_GIONG = 'bo-giong.json';
 

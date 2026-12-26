@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import App from './App';
 import { RanhGioiLoi } from './components/RanhGioiLoi';
 import { taiNgonNgu } from './i18n';
+import { batDauNghe } from './lib/amThanh';
 import { guiLaiKetQua } from './lib/baiTap';
 import { batDauBaoLoiMay } from './lib/baoLoiMay';
 import { batDauGhiSau } from './lib/ghiSau';
@@ -30,6 +31,7 @@ batDauBaoLoiMay();
 registerServiceWorker();
 // Đợt 27k: rung nhẹ khi chọn, trạng thái nhấn hiện ngay trên iPhone
 batDauCamGiac();
+batDauNghe();
 // Lượt chấm, kết quả bài tập và thay đổi nhỏ còn nằm trên máy từ lần trước (mất mạng, đóng tab): gửi ngay; có mạng lại thì gửi tiếp
 batDauOffline();
 batDauHangCho();

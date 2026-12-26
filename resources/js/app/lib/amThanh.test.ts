@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fakeAudio } from '../../test/fakeAudio';
 import { fakeSpeech } from '../../test/fakeSpeech';
 import { AudioButton } from '../components/AudioButton';
-import { CHO_FILE_MS, datTocDoFile, dungPhat, nghe, phanDaPhat, taiTruocGiong, TOC_DO_CHAM } from './amThanh';
+import { batDauNghe, CHO_FILE_MS, datTocDoFile, dungPhat, nghe, phanDaPhat, taiTruocGiong, TOC_DO_CHAM } from './amThanh';
 import { datThuMucGiong, diaChiGiong } from './giongDoc';
 
 // Giọng đọc tạo sẵn (docs/viec-giong-lernbuch.md): file của giọng Lernbuch trước, giọng tiếng Đức của máy là dự phòng.
@@ -225,6 +225,29 @@ describe('đổi tốc độ, vị trí, tải trước', () => {
         taiTruocGiong(null);
         await nhip();
         expect(diaChiGiong('das Brot')).toBe(kia);
+    });
+});
+
+describe('mở thẻ audio ở cú chạm đầu tiên', () => {
+    it('một lần, không phát tiếng; lần nghe sau dùng lại chính thẻ đó', async () => {
+        const am = fakeAudio();
+        datThuMucGiong('/audio');
+        batDauNghe();
+        window.dispatchEvent(new MouseEvent('click'));
+        window.dispatchEvent(new MouseEvent('click'));
+        expect(am.so).toEqual({ the: 1, load: 1 });
+        expect(am.cacLan).toHaveLength(0);
+        const kq = nghe('das Brot');
+        am.xong();
+        expect(await kq).toBe('ok');
+        expect(am.so.the).toBe(1);
+    });
+
+    it('web chưa bật bộ giọng thì không làm gì', () => {
+        const am = fakeAudio();
+        batDauNghe();
+        window.dispatchEvent(new MouseEvent('click'));
+        expect(am.so.the).toBe(0);
     });
 });
 
