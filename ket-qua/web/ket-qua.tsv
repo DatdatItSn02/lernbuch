@@ -155,10 +155,9 @@ dat	vitest	-	resources/js/app/components/LuaChuoi.test.tsx	Lửa chuỗi: phiế
 dat	vitest	-	resources/js/app/components/LuaChuoi.test.tsx	Lửa chuỗi: phiếu tuần này › chưa học hôm nay: ô hôm nay viền đứt, nhắc giữ chuỗi và nút Ôn ngay; có lượt đóng băng thì ghi số lượt
 dat	vitest	-	resources/js/app/components/LuaChuoi.test.tsx	Lửa chuỗi: phiếu tuần này › chưa có chuỗi: tiêu đề và lời nhắc khác; ngày nghỉ theo lịch: nói không mất chuỗi, không giục ôn
 dat	vitest	-	resources/js/app/components/LuaChuoi.test.tsx	Lửa chuỗi: phiếu tuần này › không tải được tuần này: vẫn có số ngày, có nút Thử lại
-dat	vitest	-	resources/js/app/components/MoRongThe.test.tsx	docMoRong › bỏ dấu / [] ở IPA, bỏ mục rỗng hay lạ, tối đa 6; nguồn Wiktionary
+dat	vitest	-	resources/js/app/components/MoRongThe.test.tsx	docMoRong › bỏ dấu / [] ở IPA, bỏ mục rỗng hay lạ, tối đa 6
 dat	vitest	-	resources/js/app/components/MoRongThe.test.tsx	docMoRong › extra null, rỗng hay sai kiểu thì không có gì
-dat	vitest	-	resources/js/app/components/MoRongThe.test.tsx	Thẻ từ: phát âm, cụm từ, mẫu giới từ › có đủ: IPA dưới từ (lang de-fonipa, nhãn đọc), dòng ghi công dẫn tới trang nguồn, hai khối ở tab Nghĩa
-dat	vitest	-	resources/js/app/components/MoRongThe.test.tsx	Thẻ từ: phát âm, cụm từ, mẫu giới từ › IPA không từ Wiktionary thì không có dòng ghi công
+dat	vitest	-	resources/js/app/components/MoRongThe.test.tsx	Thẻ từ: phát âm, cụm từ, mẫu giới từ › có đủ: IPA dưới từ (lang de-fonipa, nhãn đọc), hai khối ở tab Nghĩa; không có dòng nguồn (ghi công ở trang Nguồn và giấy phép)
 dat	vitest	-	resources/js/app/components/MoRongThe.test.tsx	Thẻ từ: phát âm, cụm từ, mẫu giới từ › thẻ không có extra thì không có khối nào
 dat	vitest	-	resources/js/app/components/MoRongThe.test.tsx	Thẻ từ: phát âm, cụm từ, mẫu giới từ › thẻ chỉ có nghĩa Anh, chỉ bật tiếng Việt: vẫn hiện nghĩa Anh (lang en)
 dat	vitest	-	resources/js/app/components/MoRongThe.test.tsx	Thẻ từ: phát âm, cụm từ, mẫu giới từ › thẻ chỉ có nghĩa Anh, tắt cả ba thứ tiếng: không hiện nghĩa, nhắc bật lại ở Cài đặt
