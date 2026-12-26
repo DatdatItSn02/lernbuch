@@ -1,0 +1,7 @@
+workflow: thu-anh-chon  job: tai  status: success
+commit: d2087784063baa253cf5ff87b3976770f1b5532f  ref: thu/anh-nghe-thuat  run: 51966117476
+
+KẾT QUẢ: 3 ảnh, 0 lỗi
+
+----- cuối log -----
+KẾT QUẢ: 3 ảnh, 0 lỗi
