@@ -1,11 +1,11 @@
 workflow: giong-doc  job: gom  status: success
-commit: 6d16b443d9a46be050b42d96966fea76e2a5ef01  ref: work/giong-doc  run: 51936738661
+commit: 311e609f3437441d5b492ba886115c28c0c5e5c6  ref: work/giong-doc  run: 51940508096
 
 ✔ Đạt với các gói đã chạy
-✔ Nội dung 38899 dòng; 39902 chữ cần file, đã có 37852, còn phải tạo 2050
+✔ Nội dung 38899 dòng; 39902 chữ cần file, đã có 38659, còn phải tạo 1243
 
 ----- cuối log -----
-Việc: tao, nguồn: dien-tap, lượt đã tạo: 51929182372, giới hạn: 0
+Việc: tao, nguồn: dien-tap, lượt đã tạo: 51929182372 51936738661, giới hạn: 0
 
 120 packages you are using are looking for funding.
 Use the `composer fund` command to find out more!
@@ -42,8 +42,8 @@ Gói thiếu file hoặc chưa đủ điều kiện: doc, viet, noi
   de_luyen: mới 30, sửa 0, giữ nguyên 0
   phan_de_luyen: mới 195, sửa 0, giữ nguyên 0
 Đã xuất: cau 36799, khoi 1223, loi 343, mau 45, np 216.
-Lượt trước có 39902 file, 2050 file phải tạo lại vì cách đọc đã đổi hay còn từ nghe sai
-✔ Nội dung 38899 dòng; 39902 chữ cần file, đã có 37852, còn phải tạo 2050
+Lượt trước có 39902 file, 1243 file phải tạo lại vì cách đọc đã đổi hay còn từ nghe sai
+✔ Nội dung 38899 dòng; 39902 chữ cần file, đã có 38659, còn phải tạo 1243
   st3-f4: 37384 chữ, 1275809 ký tự
   st3-m4: 1057 chữ, 96999 ký tự
   st3-f1: 605 chữ, 72606 ký tự
@@ -54,4 +54,4 @@ Lượt trước có 39902 file, 2050 file phải tạo lại vì cách đọc �
   st3-f2: 51 chữ, 4141 ký tự
   st3-m5: 28 chữ, 2438 ký tự
   st3-m2: 9 chữ, 578 ký tự
-2050 chữ, chia 7 phần
+1243 chữ, chia 5 phần
