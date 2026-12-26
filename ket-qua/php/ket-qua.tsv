@@ -617,6 +617,7 @@ dat	pest	-	tests/Feature/AnhNgayNapTest.php	chạy lại: không tạo thêm, kh
 dat	pest	-	tests/Feature/AnhNgayNapTest.php	ảnh lỗi (404, không phải ảnh, thiếu trường, quá 3 từ) bị bỏ qua, ảnh khác vẫn vào, mã thoát 0
 dat	pest	-	tests/Feature/AnhNgayNapTest.php	--bat: ảnh hẹp, ảnh không có từ, ảnh thiếu mô tả vẫn là nháp
 dat	pest	-	tests/Feature/AnhNgayNapTest.php	file không có hay không phải mảng: mã thoát 1; --thu không ghi gì
+dat	pest	-	tests/Feature/AnhNgayNapTest.php	mục có status off (ảnh ngừng dùng): ảnh đã có thì tắt, chữ và từ giữ nguyên, không tải; chưa có thì không tạo; --thu chỉ báo
 dat	pest	-	tests/Feature/AnhNgayNapTest.php	file mặc định database/data/anh-ngay.json: 100 ảnh, mã không trùng, mỗi ảnh 1 đến 3 từ, một từ chính, chạy thử không lỗi
 dat	pest	-	tests/Feature/AnhNgayNapTest.php	tải ảnh qua mạng có ghi tên trình gửi (Wikimedia từ chối yêu cầu không tên)
 dat	pest	-	tests/Feature/AnhNgayQuanTriTest.php	quyền: người sửa nội dung mở được ba trang; vai trò khác 403
