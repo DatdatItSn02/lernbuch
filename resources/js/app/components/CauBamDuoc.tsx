@@ -5,6 +5,7 @@ import { AudioButton } from './AudioButton';
 import { HinhSao } from './HinhSao';
 import { LinkThe } from './LinkThe';
 import { api } from '../lib/api';
+import { thuTuTieng } from '../lib/luyen';
 import type { SoTay, TheTomTat } from '../lib/noiDung';
 import { rung } from '../lib/rung';
 import { quenDaTai, useApi } from '../lib/useApi';
@@ -219,7 +220,7 @@ function TheTraChu({
             dat(!sao);
         }
     };
-    const langs = (['vi', 'en', 'zh'] as const).filter((l) => settings.langs[l]);
+    const langs = thuTuTieng().filter((l) => settings.langs[l]);
     const bao = loi ? t('theTu.traChuLoi', { chu }) : !ds ? t('theTu.traChuDangTra', { chu }) : ds.length > 0 ? null : t(kind === 'name' ? 'theTu.traChuTenRieng' : 'theTu.traChuKhongCo', { chu });
 
     return (

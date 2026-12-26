@@ -23,7 +23,7 @@ import { useCoGiongDuc, useCoMau } from '../lib/coMau';
 import { useTuDau } from '../lib/duongVe';
 import { coMicro } from '../lib/ghiAm';
 import { suaHoacCho } from '../lib/ghiSau';
-import { cauHien, nghiaChinh } from '../lib/luyen';
+import { cauHien, nghiaChinh, thuTuTieng } from '../lib/luyen';
 import { tachTen, tenLoaiTu, type MaoTu, type SoTay, type TheChiTiet } from '../lib/noiDung';
 import { rung } from '../lib/rung';
 import { quenDaTai, taiTruoc, useApi } from '../lib/useApi';
@@ -455,7 +455,7 @@ function MeaningTab({ word }: { word: TheChiTiet }) {
     // Nghĩa chính chữ lớn (tiếng giao diện trước; thẻ không có nghĩa ở tiếng nào đang bật thì vẫn hiện nghĩa có được), các tiếng khác nhỏ hơn
     const chinh = none ? '' : nghiaChinh(word, langs);
     const tiengChinh = TIENG.find((l) => word.meanings[l] === chinh);
-    const khac = TIENG.filter((l) => l !== tiengChinh && langs[l] && word.meanings[l]);
+    const khac = thuTuTieng().filter((l) => l !== tiengChinh && langs[l] && word.meanings[l]);
     const moRong = docMoRong(word.extra);
     return (
         <>
@@ -538,7 +538,7 @@ function ViDu({ ex }: { ex: TheChiTiet['examples'][number] }) {
                     <CauBamDuoc
                         cau={ex.sentence}
                         className="font-semibold"
-                        sauCau={TIENG.map((l) =>
+                        sauCau={thuTuTieng().map((l) =>
                             langs[l] && ex.translations[l] ? (
                                 <p key={l} lang={l} className={`text-label leading-snug text-ink-2 ${l === 'zh' ? 'font-zh' : ''}`}>
                                     {ex.translations[l]}

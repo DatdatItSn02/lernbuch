@@ -91,23 +91,28 @@ export function tron<T>(ds: readonly T[], r: Rnd = Math.random): T[] {
     return a;
 }
 
+/** Ba thứ tiếng của nghĩa, tiếng giao diện đứng đầu: thứ tự ở mọi chỗ bày nghĩa hay bản dịch bằng nhiều tiếng. */
+export function thuTuTieng(giaoDien: string = ngonNgu()): NgonNguNghia[] {
+    const goc: NgonNguNghia[] = ['vi', 'en', 'zh'];
+    return goc.includes(giaoDien as NgonNguNghia) ? [giaoDien as NgonNguNghia, ...goc.filter((l) => l !== giaoDien)] : goc;
+}
+
 /** Nghĩa hiện cho người học: tiếng giao diện trước, rồi vi, en, zh; chỉ lấy tiếng đang bật, tắt hết thì lấy nghĩa đầu tiên có. */
 export function nghiaChinh(
     the: { meanings: Partial<Record<NgonNguNghia, string>> },
     langs: Record<NgonNguNghia, boolean>,
     giaoDien: string = ngonNgu(),
 ): string {
-    const goc: NgonNguNghia[] = ['vi', 'en', 'zh'];
-    const thu = goc.includes(giaoDien as NgonNguNghia) ? [giaoDien as NgonNguNghia, ...goc.filter((l) => l !== giaoDien)] : goc;
+    const thu = thuTuTieng(giaoDien);
     return thu.filter((l) => langs[l]).map((l) => the.meanings[l]).find(Boolean) ?? thu.map((l) => the.meanings[l]).find(Boolean) ?? '';
 }
 
 /**
- * Các tiếng nghĩa hiện ở mặt sau Flashcard: các tiếng đang bật có nghĩa; không tiếng nào đang bật có nghĩa (vd thẻ chỉ có
- * nghĩa Anh khi chỉ bật tiếng Việt) thì nghĩa chính; tắt hết thì rỗng (màn hiện "đang tắt nghĩa").
+ * Các tiếng nghĩa hiện ở mặt sau Flashcard, tiếng giao diện đứng đầu (chữ lớn): các tiếng đang bật có nghĩa; không tiếng nào đang
+ * bật có nghĩa (vd thẻ chỉ có nghĩa Anh khi chỉ bật tiếng Việt) thì nghĩa chính; tắt hết thì rỗng (màn hiện "đang tắt nghĩa").
  */
 export function cacNghiaHien(the: { meanings: Partial<Record<NgonNguNghia, string>> }, langs: Record<NgonNguNghia, boolean>): NgonNguNghia[] {
-    const goc: NgonNguNghia[] = ['vi', 'en', 'zh'];
+    const goc = thuTuTieng();
     const ds = goc.filter((l) => langs[l] && the.meanings[l]);
     if (ds.length > 0 || !goc.some((l) => langs[l])) return ds;
     const chinh = nghiaChinh(the, langs);

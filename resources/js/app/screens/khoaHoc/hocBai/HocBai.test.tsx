@@ -629,6 +629,18 @@ describe("Trình học: thẻ thật của bài (đợt 3b)", () => {
         expect(mat.textContent).toContain("Ich möchte zwei Brötchen, bitte.Cho tôi hai cái bánh mì nhỏ.");
     });
 
+    // 26/12: trước đó luôn lấy tiếng Anh dù giao diện tiếng Việt và thẻ đã có nghĩa Việt
+    it("tắt hết các tiếng trong Cài đặt: hiện một nghĩa theo tiếng giao diện", async () => {
+        const toi = toiMau();
+        coThe([theHoc(1)], { "GET /api/v1/toi": () => ({ json: { data: { ...toi, settings: { ...toi.settings, meaning_langs: [] } } } }) });
+        renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=2");
+        await screen.findByText(/Chọn Nhớ rồi/);
+        lat();
+        const mat = screen.getByRole("button", { pressed: true });
+        expect(mat.textContent).toContain("bánh mì nhỏ (ổ tròn)");
+        expect(mat.textContent).not.toContain("bread roll");
+    });
+
     it("thẻ không có mẹo, câu ví dụ chưa có bản dịch: chỉ có câu tiếng Đức", async () => {
         coThe([{ ...theHoc(1), example: { sentence: "Das Brötchen ist frisch.", translations: {} } }]);
         renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=2");

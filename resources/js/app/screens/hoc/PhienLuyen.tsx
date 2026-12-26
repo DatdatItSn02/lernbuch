@@ -19,6 +19,7 @@ import {
     goiYChu,
     nghiaChinh,
     tachCau,
+    thuTuTieng,
     thuTuTron,
     tron,
     type Diem,
@@ -156,8 +157,9 @@ type CauProps<M> = { muc: M; langs: Langs; onCham: (id: number, diem: Diem, hien
 
 /** Nghĩa ở các tiếng đang bật. lon: đề của câu hỏi, chữ lớn giữa thẻ. */
 function CacNghia({ the, langs, lon = false }: { the: Pick<TheHoc, 'meanings'>; langs: Langs; lon?: boolean }) {
-    const ds = (['vi', 'en', 'zh'] as const).filter((l) => langs[l] && the.meanings[l]);
-    const hien = ds.length > 0 ? ds : (['vi', 'en', 'zh'] as const).filter((l) => the.meanings[l]).slice(0, 1);
+    const thu = thuTuTieng();
+    const ds = thu.filter((l) => langs[l] && the.meanings[l]);
+    const hien = ds.length > 0 ? ds : thu.filter((l) => the.meanings[l]).slice(0, 1);
     return (
         <>
             {hien.map((l, i) => (

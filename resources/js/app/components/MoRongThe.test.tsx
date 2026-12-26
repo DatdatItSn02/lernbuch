@@ -4,8 +4,9 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { giaApi, type Tuyen } from '../../test/fakeApi';
 import { giaNoiDung, phienMau, theHoc, tuyenThe } from '../../test/noiDungGia';
 import { renderApp } from '../../test/render';
+import { datNgonNgu } from '../i18n';
 import { datLaiChoTest } from '../lib/hangCho';
-import { cacNghiaHien } from '../lib/luyen';
+import { cacNghiaHien, thuTuTieng } from '../lib/luyen';
 import { initialState } from '../state/store';
 import { docMoRong } from './MoRongThe';
 
@@ -109,6 +110,20 @@ describe('cacNghiaHien', () => {
         expect(cacNghiaHien(the, { vi: true, en: false, zh: false })).toEqual(['en']);
         expect(cacNghiaHien(the, { vi: false, en: false, zh: false })).toEqual([]);
         expect(cacNghiaHien({ meanings: {} }, { vi: true, en: true, zh: true })).toEqual([]);
+    });
+
+    // 26/12: khách của web thật xem giao diện tiếng Anh mà bật cả ba tiếng nghĩa; thẻ có nghĩa Việt thì chữ lớn phải là tiếng Anh
+    it('giao diện tiếng Anh: tiếng Anh đứng đầu', () => {
+        datNgonNgu('en');
+        try {
+            expect(cacNghiaHien({ meanings: { vi: 'bàn', en: 'table', zh: '桌子' } }, { vi: true, en: true, zh: true })).toEqual(['en', 'vi', 'zh']);
+            expect(cacNghiaHien({ meanings: { vi: 'bàn' } }, { vi: false, en: true, zh: false })).toEqual(['vi']);
+            expect(thuTuTieng()).toEqual(['en', 'vi', 'zh']);
+        } finally {
+            datNgonNgu('vi');
+        }
+        expect(thuTuTieng()).toEqual(['vi', 'en', 'zh']);
+        expect(thuTuTieng('fr')).toEqual(['vi', 'en', 'zh']);
     });
 });
 

@@ -4,6 +4,8 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { giaApi, type LanGoi, type Tuyen } from '../../../test/fakeApi';
 import { phienMau, theHoc } from '../../../test/noiDungGia';
 import { renderApp } from '../../../test/render';
+import { datNgonNgu, themBanDich } from '../../i18n';
+import { en } from '../../i18n/en';
 import { datLaiChoTest } from '../../lib/hangCho';
 import type { PhienHoc } from '../../lib/hoc';
 
@@ -51,6 +53,21 @@ describe('Flashcard ở giao diện L', () => {
         expect(screen.queryByText(/ · /, { selector: 'p, span' })).toBeNull();
         expect(screen.getByText('Quen')).toBeTruthy();
         expect(screen.getByRole('progressbar', { name: 'Tiến độ phiên học' }).firstElementChild?.getAttribute('style')).toContain('scaleX');
+    });
+
+    // 26/12: như khách của web thật, giao diện tiếng Anh mà bật cả ba tiếng nghĩa
+    it('giao diện tiếng Anh: nghĩa tiếng Anh là chữ lớn, tiếng Việt chữ nhỏ ở dưới', async () => {
+        themBanDich('en', en);
+        datNgonNgu('en');
+        try {
+            mo();
+            await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
+            key(' ');
+            const nghia = [...document.querySelectorAll<HTMLElement>('.lb-reveal .border-t p[lang]')];
+            expect(nghia.map((x) => [x.lang, x.className.includes('text-headline')])).toEqual([['en', true], ['vi', false], ['zh', false]]);
+        } finally {
+            datNgonNgu('vi');
+        }
     });
 
     // Hoàn thiện A1, A2 chặng 3

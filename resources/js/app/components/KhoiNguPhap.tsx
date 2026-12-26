@@ -5,6 +5,7 @@ import { HopGhiChu } from './nguPhap/HopGhiChu';
 import { KhungCuon } from './nguPhap/KhungCuon';
 import { TieuDeSo } from './nguPhap/TieuDeSo';
 import type { Khoi, Nghia } from '../lib/baiTap';
+import { thuTuTieng } from '../lib/luyen';
 import { chuanBang, giongTheoDay } from '../lib/mauNguPhap';
 import { cacDong, canNho, maPhan, tachNhan, tachTieng, tieuDeNho, tieuDePhan } from '../lib/nguPhap';
 import type { NgonNguNghia } from '../lib/noiDung';
@@ -12,7 +13,6 @@ import { dauDong, mauCua, soanMd, THU_TU_MAU, type MauBai } from '../lib/soanMd'
 import { VanBanMd } from './VanBanMd';
 
 type Langs = Record<NgonNguNghia, boolean>;
-const THU: NgonNguNghia[] = ['vi', 'en', 'zh'];
 
 /** Phần lớn (tiêu đề h2) của bài, để làm mục lục. */
 export type Phan = { id: string; chu: string; /** Tiêu đề chưa dịch, còn tiếng Việt trong giao diện tiếng khác. */ lang?: 'vi' };
@@ -62,10 +62,11 @@ function CacDong({ chu }: { chu: string }) {
     );
 }
 
-/** Cùng một ý theo các thứ tiếng người học bật trong Cài đặt; tắt hết thì hiện thứ tiếng đầu tiên có. */
+/** Cùng một ý theo các thứ tiếng người học bật trong Cài đặt, tiếng giao diện đứng đầu; tắt hết thì hiện thứ tiếng đầu tiên có. */
 export function CacTieng({ o, langs, dong = false, phu = false }: { o: Nghia; langs: Langs; dong?: boolean; phu?: boolean }) {
-    const bat = THU.filter((l) => langs[l] && o[l]);
-    const hien = bat.length > 0 ? bat : THU.filter((l) => o[l]).slice(0, 1);
+    const thu = thuTuTieng();
+    const bat = thu.filter((l) => langs[l] && o[l]);
+    const hien = bat.length > 0 ? bat : thu.filter((l) => o[l]).slice(0, 1);
     return (
         <>
             {hien.map((l, i) => (

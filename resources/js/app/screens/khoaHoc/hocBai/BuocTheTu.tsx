@@ -2,7 +2,7 @@ import { DongDang, TuDuc } from '../../../components/Article';
 import { AudioButton } from '../../../components/AudioButton';
 import { MeoGiong } from '../../../components/theTu/MeoGiong';
 import type { TheHoc } from '../../../lib/hoc';
-import { cacNghiaHien, dichCau } from '../../../lib/luyen';
+import { cacNghiaHien, dichCau, nghiaChinh } from '../../../lib/luyen';
 import { useStore } from '../../../state/store';
 import { useTaiKhoan } from '../../../state/taiKhoan';
 import { so, t } from '../../../i18n';
@@ -50,7 +50,7 @@ export function BuocTheTu({
             )}
             matSau={(c) => {
                 const ngu = cacNghiaHien(c, settings.langs);
-                const nghia = ngu.length > 0 ? ngu.map((l) => c.meanings[l]) : [c.meanings.en ?? c.meanings.vi ?? ''];
+                const nghia = ngu.length > 0 ? ngu.map((l) => c.meanings[l]) : [nghiaChinh(c, settings.langs)];
                 const dich = dichCau(c.example, settings.langs);
                 return (
                     <>
