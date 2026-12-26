@@ -29,7 +29,8 @@ class EditAnhNgay extends EditRecord
         $anh = $this->getRecord();
         assert($anh instanceof DailyPhoto);
         $data['tu'] = $anh->tu()->get()->map(fn (DailyPhotoWord $w) => [
-            'front' => $w->front, 'meaning_vi' => $w->meaning_vi, 'meaning_en' => $w->meaning_en, 'x' => $w->x, 'y' => $w->y, 'is_main' => $w->is_main,
+            'front' => $w->front, 'meaning_vi' => $w->meaning_vi, 'meaning_en' => $w->meaning_en, 'x' => $w->x, 'y' => $w->y,
+            'label_x' => $w->label_x, 'label_y' => $w->label_y, 'is_main' => $w->is_main,
         ])->all();
 
         return $data;

@@ -1,8 +1,13 @@
 import type { TheTomTat } from './noiDung';
 import { useApi } from './useApi';
 
-/** Ảnh mỗi ngày (GET /api/v1/anh-hom-nay, giao diện L đợt 3, 4): ảnh chung của ngày theo múi giờ người học. */
-export type TuAnh = { front: string; meaning: string; x: number; y: number; main: boolean; card: TheTomTat | null };
+type Diem = { x: number; y: number };
+
+/**
+ * Ảnh mỗi ngày (GET /api/v1/anh-hom-nay, giao diện L đợt 3, 4): ảnh chung của ngày theo múi giờ người học. Từ: `x`, `y` là tâm của
+ * vật (phần trăm của ảnh); `label` là chỗ đặt nhãn khi nhãn đứng ngay trên vật thì che mất vật (dữ liệu cũ không có khoá này).
+ */
+export type TuAnh = { front: string; meaning: string; x: number; y: number; label?: Diem | null; main: boolean; card: TheTomTat | null };
 
 export type AnhNgay = {
     day: number;
@@ -29,18 +34,21 @@ export function duongHocCacTu(a: AnhNgay): string | null {
 
 export const tuChinh = (a: AnhNgay): TuAnh | undefined => a.words.find((w) => w.main) ?? a.words[0];
 
+/** Chỗ đặt nhãn của một từ (phần trăm của ảnh): cạnh vật nếu dữ liệu ghi riêng, không thì ngay trên vật. */
+export const choNhan = (w: Diem & { label?: Diem | null }): Diem => w.label ?? { x: w.x, y: w.y };
+
 /** Khung nhìn thấy của ảnh phủ ngang (px). */
 export type KhungAnh = { rong: number; cao: number };
-type Diem = { x: number; y: number };
 
 /**
  * Khung của dải ảnh ở đầu màn Hôm nay, dùng chung cho ảnh và khung xương lúc đang tải (khỏi nhảy trang). Điện thoại: tỉ lệ 16:10.
- * Từ md: cao 31% bề ngang, ít nhất 280px, nhiều nhất 420px; từ 1920px trở lên cao theo bề ngang (21,875vw là 420px ở 1920px), vì màn
- * càng rộng mà khung không cao thêm thì dải ảnh nhìn thấy càng mỏng, không còn chứa nổi mọi từ của ảnh. Đổi công thức này thì đổi cả
- * `caoDai` của tests/js/anhNgayDuTu.test.ts (test đó kiểm mọi từ của mọi ảnh đều hiện được trong khung này).
+ * Từ md: cao 31% bề ngang, ít nhất 280px; dừng ở 420px từ 1355px tới 1680px cho nút chính còn nằm gần màn đầu; rộng hơn nữa thì lại
+ * cao theo bề ngang (25vw), không quá 60% chiều cao cửa sổ. Nhờ vậy khung không bao giờ dẹt hơn 4:1 trên màn thường: ảnh 3:2 luôn hiện
+ * từ 37,5% chiều cao trở lên, đủ cho phần chính của ảnh (người dùng 26/12: khung quá dẹt so với ảnh thì phần chính bị cắt mất). Đổi
+ * công thức này thì đổi cả `caoDai` của tests/js/anhNgayDuTu.test.ts (test đó kiểm phần chính và mọi từ của mọi ảnh đều hiện được).
  */
 export const LOP_KHUNG_NGANG =
-    'relative left-1/2 aspect-[16/10] w-screen -translate-x-1/2 md:aspect-auto md:h-[clamp(17.5rem,31vw,max(26.25rem,21.875vw))]';
+    'relative left-1/2 aspect-[16/10] w-screen -translate-x-1/2 md:aspect-auto md:h-[clamp(17.5rem,31vw,max(26.25rem,min(25vw,60vh)))]';
 
 /** Cỡ của ảnh khi phủ kín khung (object-fit: cover): một chiều vừa khít khung, chiều kia dài hơn và bị cắt. */
 const coPhu = (k: KhungAnh, tiLe: number) => ({ w: Math.max(k.rong, k.cao * tiLe), h: Math.max(k.cao, k.rong / tiLe) });

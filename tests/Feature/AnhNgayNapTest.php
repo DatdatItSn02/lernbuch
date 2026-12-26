@@ -2,9 +2,11 @@
 
 use App\Console\Commands\NapAnhNgay;
 use App\Models\DailyPhoto;
+use App\Support\AnhNgay\AnhNgay;
 use App\Support\AnhNgay\KhoAnhNgay;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Sleep;
 use Illuminate\Support\Str;
 
 // Giao diện L, đợt 3: lệnh app:nap-anh-ngay (nạp ảnh kèm từ vựng từ file JSON).
@@ -113,6 +115,22 @@ it('file không có hay không phải mảng: mã thoát 1; --thu không ghi gì
     expect(DailyPhoto::query()->count())->toBe(0)->and(Storage::disk(KhoAnhNgay::O)->allFiles())->toBe([]);
 });
 
+it('chỗ đặt nhãn riêng (label): lưu kèm tâm vật; không có thì để trống; nạp lại không có label thì xoá; label sai dạng thì bỏ qua cả ảnh', function () {
+    $tu = fn (array $doi) => ['words' => [['front' => 'die Sonne', 'vi' => 'mặt trời', 'x' => 50, 'y' => 40, ...$doi], ['front' => 'das Meer', 'vi' => 'biển', 'x' => 80, 'y' => 60]]];
+    $this->artisan('app:nap-anh-ngay', ['file' => fileNap([mucNap($tu(['label' => [62, 41]]))])])->assertSuccessful();
+    $lay = fn () => DailyPhoto::query()->where('code', 'thu-mot')->first()->tu()->get()->map->only(['x', 'y', 'label_x', 'label_y'])->all();
+    expect($lay())->toBe([['x' => 50, 'y' => 40, 'label_x' => 62, 'label_y' => 41], ['x' => 80, 'y' => 60, 'label_x' => null, 'label_y' => null]]);
+
+    foreach ([[62], [62, 41, 3], [62, 'giữa'], 62] as $sai) {
+        $this->artisan('app:nap-anh-ngay', ['file' => fileNap([mucNap($tu(['label' => $sai]))])])->assertSuccessful()
+            ->expectsOutputToContain('label của từ die Sonne phải là [x, y]')->expectsOutputToContain('bỏ qua 1');
+    }
+    expect($lay()[0]['label_x'])->toBe(62);
+
+    $this->artisan('app:nap-anh-ngay', ['file' => fileNap([mucNap($tu([]))])])->assertSuccessful();
+    expect($lay()[0])->toBe(['x' => 50, 'y' => 40, 'label_x' => null, 'label_y' => null]);
+});
+
 it('mục có status off (ảnh ngừng dùng): ảnh đã có thì tắt, chữ và từ giữ nguyên, không tải; chưa có thì không tạo; --thu chỉ báo', function () {
     $this->artisan('app:nap-anh-ngay', ['file' => fileNap([mucNap()]), '--bat' => true])->assertSuccessful();
     $anh = DailyPhoto::query()->where('code', 'thu-mot')->first();
@@ -141,11 +159,61 @@ it('mục có status off (ảnh ngừng dùng): ảnh đã có thì tắt, chữ
     expect($anh->fresh()->status)->toBe('off');
 });
 
-it('file mặc định database/data/anh-ngay.json: 100 ảnh, mã không trùng, mỗi ảnh 1 đến 3 từ, một từ chính, chạy thử không lỗi', function () {
-    $ds = json_decode((string) file_get_contents(base_path('database/data/anh-ngay.json')), true);
+it('thay cả bộ ảnh: ảnh mới vào kho và bật trước, ảnh cũ tắt sau dù đứng đầu file; ngày hôm nay chuyển sang ảnh mới', function () {
+    $this->artisan('app:nap-anh-ngay', ['file' => fileNap([mucNap()]), '--bat' => true])->assertSuccessful();
+    $ngay = AnhNgay::ngayCua(time(), 'Asia/Ho_Chi_Minh');
+    expect(AnhNgay::cuaNgay($ngay)?->code)->toBe('thu-mot');
 
-    expect($ds)->toHaveCount(100)
-        ->and(array_unique(array_column($ds, 'code')))->toHaveCount(100);
+    // Lúc tắt ảnh cũ thì ảnh mới đã đang bật
+    $luc = [];
+    DailyPhoto::updated(function (DailyPhoto $a) use (&$luc) {
+        if ($a->wasChanged('status')) {
+            $luc[] = "{$a->code}:{$a->status}:".AnhNgay::dungDuoc()->count();
+        }
+    });
+
+    $tep = fileNap([mucNap(['status' => 'off']), mucNap(['code' => 'thu-moi'])]);
+    $this->artisan('app:nap-anh-ngay', ['file' => $tep, '--bat' => true])->assertSuccessful()->expectsOutputToContain('Tạo mới 1');
+    expect($luc)->toBe(['thu-moi:active:2', 'thu-mot:off:1'])
+        ->and(AnhNgay::cuaNgay($ngay)?->code)->toBe('thu-moi');
+});
+
+it('ảnh mới nạp hỏng mà kho chưa đủ ảnh thay: chưa tắt ảnh cũ nào; đủ ảnh thay rồi thì tắt', function () {
+    $this->artisan('app:nap-anh-ngay', ['file' => fileNap([mucNap()]), '--bat' => true])->assertSuccessful();
+    Http::fake(['anh.example/*' => Http::response('không có', 404)]);
+    $tep = fileNap([mucNap(['status' => 'off']), mucNap(['code' => 'thu-hong', 'url' => 'https://anh.example/mat.jpg']), mucNap(['code' => 'thu-moi'])]);
+
+    $this->artisan('app:nap-anh-ngay', ['file' => $tep, '--bat' => true])->assertSuccessful()
+        ->expectsOutputToContain('Chưa tắt ảnh ngừng dùng nào')->expectsOutputToContain('Tạo mới 1, cập nhật 0, bỏ qua 1');
+    expect(DailyPhoto::query()->where('code', 'thu-mot')->value('status'))->toBe('active');
+
+    // Lịch chỉ cần hơn tranh_lap ảnh là không lặp: kho còn 1 ảnh mới đang bật, tranh_lap 0 thì đủ
+    config(['anh_ngay.tranh_lap' => 0]);
+    $this->artisan('app:nap-anh-ngay', ['file' => $tep, '--bat' => true])->assertSuccessful()
+        ->expectsOutputToContain('đã tắt')->doesntExpectOutputToContain('Chưa tắt ảnh ngừng dùng nào');
+    expect(DailyPhoto::query()->where('code', 'thu-mot')->value('status'))->toBe('off');
+});
+
+it('nguồn trả 429 khi tải dồn: chờ rồi tải lại; 404 thì không thử lại', function () {
+    Sleep::fake();
+    Http::fake([
+        'anh.example/ban.jpg' => Http::sequence()->push('', 429)->push('', 503)->push((string) file_get_contents(base_path('tests/fixtures/anh-ngay/rong-1920.jpg'))),
+        'anh.example/mat.jpg' => Http::response('không có', 404),
+    ]);
+    $tep = fileNap([mucNap(['code' => 'thu-ban', 'url' => 'https://anh.example/ban.jpg']), mucNap(['code' => 'thu-404', 'url' => 'https://anh.example/mat.jpg'])]);
+
+    $this->artisan('app:nap-anh-ngay', ['file' => $tep, '--bat' => true])->assertSuccessful()->expectsOutputToContain('Tạo mới 1, cập nhật 0, bỏ qua 1');
+    Http::assertSentCount(4);
+    expect(DailyPhoto::query()->pluck('status', 'code')->all())->toBe(['thu-ban' => 'active']);
+});
+
+it('file mặc định database/data/anh-ngay.json: mã không trùng, đủ ảnh đang dùng cho lịch, mỗi ảnh 1 đến 3 từ, một từ chính, chạy thử không lỗi', function () {
+    $ds = json_decode((string) file_get_contents(base_path('database/data/anh-ngay.json')), true);
+    $dung = array_values(array_filter($ds, fn (array $a) => ($a['status'] ?? null) !== 'off'));
+
+    // Lịch xếp trước 14 ngày và không lặp một ảnh trong 30 ngày trước sau: ít nhất chừng hai tháng ảnh
+    expect(count($dung))->toBeGreaterThanOrEqual(62)
+        ->and(array_unique(array_column($ds, 'code')))->toHaveCount(count($ds));
 
     foreach ($ds as $a) {
         expect(count($a['words']))->toBeGreaterThanOrEqual(1)->toBeLessThanOrEqual(3)

@@ -186,6 +186,8 @@ final class AnhNgay
                 'meaning' => (string) $chon($w->meaning_vi, $w->meaning_en),
                 'x' => $w->x,
                 'y' => $w->y,
+                // Nhãn đứng cạnh vật khi đứng ngay trên thì che mất vật; null: nhãn đứng ngay trên vật
+                'label' => $w->label_x !== null && $w->label_y !== null ? ['x' => $w->label_x, 'y' => $w->label_y] : null,
                 'main' => $w->id === $chinh,
             ])->values()->all(),
         ];

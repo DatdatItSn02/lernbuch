@@ -74,7 +74,11 @@ for (const r of rong.split(',')) {
         const [W, H] = kq.tn;
         // Ảnh phủ kín khung (object-fit: cover): chỗ của một điểm của ảnh trong khung
         const s = Math.max(fw / W, fh / H);
-        const diem = (t) => ({ x: ((fw - W * s) * kq.vt[0]) / 100 + (t.x / 100) * W * s, y: ((fh - H * s) * kq.vt[1]) / 100 + (t.y / 100) * H * s });
+        // `label`: nhãn đứng cạnh vật (đứng trên thì che mất vật); không có thì nhãn đứng ngay trên vật
+        const diem = (t) => {
+            const [x, y] = t.label ?? [t.x, t.y];
+            return { x: ((fw - W * s) * kq.vt[0]) / 100 + (x / 100) * W * s, y: ((fh - H * s) * kq.vt[1]) / 100 + (y / 100) * H * s };
+        };
         const sai = [];
         a.words.forEach((t, i) => {
             const n = kq.nhan[i];
@@ -82,7 +86,7 @@ for (const r of rong.split(',')) {
             if (!n.hien) return sai.push(`${t.front}: ẩn`);
             const d = diem(t);
             if (d.x < n.x - 12 || d.x > n.x + n.w + 12 || d.y < n.y - 12 || d.y > n.y + n.h + 12) {
-                sai.push(`${t.front}: lệch vật (vật ${Math.round(d.x)},${Math.round(d.y)}; nhãn ${Math.round(n.x)},${Math.round(n.y)} ${Math.round(n.w)}x${Math.round(n.h)})`);
+                sai.push(`${t.front}: lệch chỗ đã đặt (chỗ đặt ${Math.round(d.x)},${Math.round(d.y)}; nhãn ${Math.round(n.x)},${Math.round(n.y)} ${Math.round(n.w)}x${Math.round(n.h)})`);
             }
             if (n.x < 4 || n.y < 4 || n.x + n.w > fw - 4 || n.y + n.h > fh - 4) sai.push(`${t.front}: sát hoặc tràn mép khung`);
             kq.nhan.forEach((m, j) => {

@@ -115,15 +115,18 @@ class AnhNgayResource extends Resource
                 Textarea::make('alt_en')->label('Mô tả ảnh (tiếng Anh)')->rows(2)->maxLength(300),
                 Textarea::make('source_note')->label('Ghi chú nguồn (chỉ quản trị thấy)')->rows(2)->maxLength(500)->columnSpanFull(),
             ]),
-            Section::make('Từ vựng trên ảnh')->description('Tối đa '.config('anh_ngay.tu_toi_da').' từ. Vị trí nhãn tính bằng phần trăm của ảnh, tính từ góc trên bên trái. Từ chính hiện trên điện thoại; không chọn thì từ đầu là từ chính.')->schema([
+            Section::make('Từ vựng trên ảnh')->description('Tối đa '.config('anh_ngay.tu_toi_da').' từ. Vị trí tính bằng phần trăm của ảnh, từ góc trên bên trái. Từ chính hiện trên điện thoại; không chọn thì từ đầu là từ chính.')->schema([
                 Repeater::make('tu')->hiddenLabel()
                     ->schema([
                         TextInput::make('front')->label('Từ tiếng Đức (có mạo từ)')->required()->maxLength(120),
                         TextInput::make('meaning_vi')->label('Nghĩa tiếng Việt')->required()->maxLength(160),
                         TextInput::make('meaning_en')->label('Nghĩa tiếng Anh')->maxLength(160),
-                        TextInput::make('x')->label('Ngang (%)')->integer()->minValue(0)->maxValue(100)->default(50)->required()->live(onBlur: true),
-                        TextInput::make('y')->label('Dọc (%)')->integer()->minValue(0)->maxValue(100)->default(50)->required()->live(onBlur: true),
+                        TextInput::make('x')->label('Tâm của vật, ngang (%)')->integer()->minValue(0)->maxValue(100)->default(50)->required()->live(onBlur: true),
+                        TextInput::make('y')->label('Tâm của vật, dọc (%)')->integer()->minValue(0)->maxValue(100)->default(50)->required()->live(onBlur: true),
                         Toggle::make('is_main')->label('Từ chính'),
+                        TextInput::make('label_x')->label('Chỗ đặt nhãn, ngang (%)')->integer()->minValue(0)->maxValue(100)->requiredWith('label_y')->live(onBlur: true)
+                            ->helperText('Để trống: nhãn đứng ngay trên vật. Điền khi nhãn che mất vật.'),
+                        TextInput::make('label_y')->label('Chỗ đặt nhãn, dọc (%)')->integer()->minValue(0)->maxValue(100)->requiredWith('label_x')->live(onBlur: true),
                     ])
                     ->columns(3)
                     ->maxItems((int) config('anh_ngay.tu_toi_da'))

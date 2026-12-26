@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent,
 import { Link } from 'react-router';
 import { nghe } from '../lib/amThanh';
 import { api } from '../lib/api';
-import { LOP_KHUNG_NGANG, biMepCat, chonChoCat, diemTrongKhung, srcSetAnh, tuChinh, xepNhan, type AnhNgay, type TuAnh } from '../lib/anhNgay';
+import { LOP_KHUNG_NGANG, biMepCat, choNhan, chonChoCat, diemTrongKhung, srcSetAnh, tuChinh, xepNhan, type AnhNgay, type TuAnh } from '../lib/anhNgay';
 import type { SoTay } from '../lib/noiDung';
 import { rung } from '../lib/rung';
 import { quenDaTai } from '../lib/useApi';
@@ -25,9 +25,9 @@ const NHAN = 'absolute max-w-[calc(100%-1.25rem)] -translate-x-1/2 -translate-y-
 /**
  * Ảnh của ngày kèm nhãn từ; bấm nhãn mở phiếu của từ. kieu 'lon' (màn Ảnh hôm nay): ảnh không cắt, nhãn của mọi từ; điện thoại chỉ
  * ghi chữ Đức cho đỡ che ảnh (nghĩa nằm ở danh sách ngay dưới).
- * kieu 'ngang' (đầu màn Hôm nay, đợt 27): ảnh phủ hết bề ngang màn hình, cắt sao cho mọi vật có nhãn nằm trọn trong khung
- * (chonChoCat; dữ liệu ảnh phải đặt các từ gọn trong một dải ngang, test `tests/js/anhNgayDuTu.test.ts` giữ điều đó); điện thoại
- * chỉ hiện nhãn của từ chính, máy tính hiện nhãn của mọi từ.
+ * kieu 'ngang' (đầu màn Hôm nay, đợt 27): ảnh phủ hết bề ngang màn hình, cắt sao cho phần chính của ảnh và mọi nhãn nằm trọn trong
+ * khung (chonChoCat; dữ liệu ảnh phải có phần chính và các từ gọn trong một dải ngang, test `tests/js/anhNgayDuTu.test.ts` giữ điều
+ * đó); điện thoại chỉ hiện nhãn của từ chính, máy tính hiện nhãn của mọi từ.
  */
 export function AnhCuaNgay({ anh, kieu }: { anh: AnhNgay; kieu: 'ngang' | 'lon' }) {
     const [mo, setMo] = useState<number | null>(null);
@@ -69,8 +69,9 @@ function NhanTu({ w, bam, className, style, gon = false }: { w: TuAnh; bam: Retu
 type Diem = { x: number; y: number };
 
 /**
- * Đo khung rồi đặt từng nhãn đúng vật của nó, không cắt chữ, không chồng nhau (lib/anhNgay.ts). cat: khung cắt bớt ảnh (ảnh phủ
- * ngang): chọn luôn chỗ đặt ảnh theo các vật có nhãn, và không gắn nhãn cho vật bị mép khung cắt ngang.
+ * Đo khung rồi đặt từng nhãn đúng chỗ của nó trên ảnh (`choNhan`: ngay trên vật, hoặc cạnh vật khi đứng trên thì che mất vật), không
+ * cắt chữ, không chồng nhau (lib/anhNgay.ts). cat: khung cắt bớt ảnh (ảnh phủ ngang): chọn luôn chỗ đặt ảnh theo các nhãn, và không
+ * hiện nhãn mà chỗ của nó bị mép khung cắt ngang.
  */
 function useDatNhan(khung: RefObject<HTMLDivElement | null>, anh: AnhNgay, cat = false): { viTri: (w: TuAnh, i: number) => CSSProperties; anhO: Diem | null; doDuoc: boolean } {
     const chinh = tuChinh(anh);
@@ -86,13 +87,14 @@ function useDatNhan(khung: RefObject<HTMLDivElement | null>, anh: AnhNgay, cat =
         const tinh = () => {
             const k = { rong: el.clientWidth, cao: el.clientHeight };
             if (k.rong === 0 || k.cao === 0) return;
-            const o = cat ? chonChoCat(k, tiLe, anh.focus, anh.words) : anh.focus;
+            const cho = anh.words.map((w) => ({ ...choNhan(w), main: w.main }));
+            const o = cat ? chonChoCat(k, tiLe, anh.focus, cho) : anh.focus;
             // Từ chính được đặt trước, các từ khác tránh nó
             const thuTu = anh.words.map((_, i) => i).sort((a, b) => Number(anh.words[b] === chinh) - Number(anh.words[a] === chinh));
             const xep = xepNhan(
                 k,
                 thuTu.map((i) => {
-                    const p = diemTrongKhung(k, tiLe, o, anh.words[i]);
+                    const p = diemTrongKhung(k, tiLe, o, cho[i]);
                     return { ...p, w: cat && biMepCat(k, tiLe, o, p) ? 0 : (nhan[i]?.offsetWidth ?? 0), h: nhan[i]?.offsetHeight ?? 0 };
                 }),
             );
@@ -110,7 +112,8 @@ function useDatNhan(khung: RefObject<HTMLDivElement | null>, anh: AnhNgay, cat =
         viTri: (w, i) => {
             const p = dat?.cho[i];
             if (p) return { left: p.x, top: p.y };
-            return { left: `${kep(w.x)}%`, top: `${kep(w.y)}%`, visibility: dat !== null || doDuoc ? 'hidden' : undefined };
+            const n = choNhan(w);
+            return { left: `${kep(n.x)}%`, top: `${kep(n.y)}%`, visibility: dat !== null || doDuoc ? 'hidden' : undefined };
         },
         anhO: dat?.anh ?? null,
         doDuoc,
@@ -170,10 +173,16 @@ function KhungNgang({ anh, bam }: { anh: AnhNgay; bam: Bam }) {
                     <NhanTu key={i} w={w} bam={bam(i)} className={`${NHAN} ${w === chinh ? 'inline-flex' : 'hidden md:inline-flex'}`} style={viTri(w, i)} />
                 ))}
             </div>
-            <div className="mx-auto flex min-h-11 w-full max-w-6xl items-center justify-between gap-4 px-5 text-label md:px-8">
-                <p className="min-w-0 truncate text-ink-2">
+            {/* Điện thoại: địa danh đứng dòng riêng dưới tên ảnh, vì cùng dòng thì bị cắt cụt giữa chữ ("Appe…"); máy tính: một dòng */}
+            <div className="mx-auto flex min-h-11 w-full max-w-6xl items-center justify-between gap-4 px-5 text-label max-md:py-2 md:px-8">
+                <p className="min-w-0 text-ink-2 max-md:leading-snug md:truncate">
                     <b className="font-bold text-ink">{anh.title}</b>
-                    {anh.place && ` · ${anh.place}`}
+                    {anh.place && (
+                        <>
+                            <span className="max-md:hidden"> · </span>
+                            <span className="max-md:block">{anh.place}</span>
+                        </>
+                    )}
                 </p>
                 {n > 0 && (
                     <Link to="/anh-hom-nay" className="inline-flex min-h-11 shrink-0 items-center font-semibold text-ink underline underline-offset-3">

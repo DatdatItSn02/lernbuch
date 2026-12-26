@@ -32,7 +32,7 @@ if (q.get('co')) document.documentElement.style.setProperty('--type-scale', Stri
 // từ nguồn nên cần mạng), để xem nhãn và chỗ cắt ở mọi cỡ màn trước khi nạp
 const maAnh = q.get('anh');
 if (maAnh) {
-    type AnhThat = { code: string; title_vi: string; title_en: string; place: string; alt_vi: string; alt_en: string; url: string; focus: [number, number]; words: { front: string; vi: string; en: string; x: number; y: number; main?: boolean }[] };
+    type AnhThat = { code: string; title_vi: string; title_en: string; place: string; alt_vi: string; alt_en: string; url: string; focus: [number, number]; words: { front: string; vi: string; en: string; x: number; y: number; label?: [number, number]; main?: boolean }[] };
     const a = ((await import('../../database/data/anh-ngay.json')).default as AnhThat[]).find((x) => x.code === maAnh);
     if (a) {
         const en = q.get('tieng') === 'en';
@@ -43,7 +43,7 @@ if (maAnh) {
             data: {
                 day: 20261225, title: en ? a.title_en : a.title_vi, place: a.place, alt: en ? a.alt_en : a.alt_vi, src: { '480': a.url, '960': a.url, '1920': a.url },
                 width: anh.naturalWidth || 1920, height: anh.naturalHeight || 1280, focus: { x: a.focus[0], y: a.focus[1] },
-                words: a.words.map((w) => ({ front: w.front, meaning: en ? w.en : w.vi, x: w.x, y: w.y, main: w.main === true, card: null })),
+                words: a.words.map((w) => ({ front: w.front, meaning: en ? w.en : w.vi, x: w.x, y: w.y, label: w.label ? { x: w.label[0], y: w.label[1] } : null, main: w.main === true, card: null })),
             },
         };
     }

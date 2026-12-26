@@ -111,7 +111,7 @@ Model: `DailyPhoto` (`GhiNhatKy`, `SoftDeletes`, quan hệ `tu()` hasMany `Daily
 
 ### 1.6 Lệnh nạp: `app:nap-anh-ngay {file=database/data/anh-ngay.json} {--bat} {--tai-lai} {--thu}`
 
-File là mảng JSON; mỗi phần tử: `code` (bắt buộc, `[a-z0-9-]{3,40}`), `title_vi` (bắt buộc), `title_en`, `place`, `alt_vi`, `alt_en`, `url` (bắt buộc), `source_note`, `focus` `[x, y]`, `words` (tối đa `tu_toi_da`; mỗi từ `front`, `vi` bắt buộc; `en`, `x`, `y`, `main` tuỳ chọn). Mẫu: `tests/fixtures/anh-ngay/manifest-thu.json`.
+File là mảng JSON; mỗi phần tử: `code` (bắt buộc, `[a-z0-9-]{3,40}`), `title_vi` (bắt buộc), `title_en`, `place`, `alt_vi`, `alt_en`, `url` (bắt buộc), `source_note`, `focus` `[x, y]`, `words` (tối đa `tu_toi_da`; mỗi từ `front`, `vi` bắt buộc; `en`, `x`, `y`, `main` tuỳ chọn). Mẫu: `tests/fixtures/anh-ngay/manifest-thu.json`. **Thêm từ 26/12/2026:** `status: "off"` (ảnh ngừng dùng: lệnh tắt ảnh đã có, không tạo mới, không tải), `label: [x, y]` của một từ (chỗ đặt nhãn khi nhãn che mất vật; `x`, `y` vẫn là tâm vật), `keep: [y trên, y dưới]` (dải chứa phần chính của ảnh, chỉ test dùng); xem mục "bộ ảnh nghệ thuật" ở cuối `docs/huong-dan-lam-viec.md`.
 
 - `url` bắt đầu bằng `http://` hoặc `https://`: tải bằng `Http::timeout(30)->retry(2, 500)`. Còn lại: đường dẫn file tính từ gốc dự án (cho test và CI).
 - Theo `code`: chưa có thì tạo (`status` là `draft`, có `--bat` thì `active`); có rồi thì cập nhật chữ và **thay hết** các từ, **không** tải lại ảnh và **không** đổi `status`, trừ khi có `--tai-lai` (tải lại ảnh).

@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { biMepCat, chonChoCat, diemTrongKhung, xepNhan } from './anhNgay';
+import { biMepCat, choNhan, chonChoCat, diemTrongKhung, xepNhan } from './anhNgay';
 
 // Đợt 27 (docs/viec-giao-dien-l-dot-27.md mục 2.2): nhãn từ nằm đúng vật khi ảnh bị cắt để phủ hết bề ngang.
+describe('choNhan: chỗ đặt nhãn của một từ', () => {
+    it('có label thì theo label, không có (null, hay dữ liệu cũ không có khoá) thì ngay trên vật', () => {
+        expect(choNhan({ x: 50, y: 40, label: { x: 62, y: 41 } })).toEqual({ x: 62, y: 41 });
+        expect(choNhan({ x: 50, y: 40, label: null })).toEqual({ x: 50, y: 40 });
+        expect(choNhan({ x: 50, y: 40 })).toEqual({ x: 50, y: 40 });
+    });
+});
+
 describe('diemTrongKhung', () => {
     const giua = { x: 50, y: 50 };
     it('khung cùng tỉ lệ ảnh: đúng phần trăm', () => {

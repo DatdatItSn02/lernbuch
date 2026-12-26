@@ -33,6 +33,18 @@ it('có ảnh: đủ khoá, mỗi từ có card (thẻ trùng chữ) hoặc null
         ->and($data['words'][1]['card'])->toBeNull();
 });
 
+it('từ có chỗ đặt nhãn riêng thì trả label, tâm vật giữ nguyên; không có (hay chỉ có một số) thì label null', function () {
+    $anh = taoAnhNgay([], 0);
+    $tu = fn (int $thu, array $doi) => DailyPhotoWord::query()->create(['photo_id' => $anh->id, 'sort' => $thu, 'front' => "das Wort{$thu}", 'meaning_vi' => 'từ', 'x' => 50, 'y' => 40, ...$doi]);
+    $tu(0, ['label_x' => 62, 'label_y' => 41]);
+    $tu(1, []);
+    $tu(2, ['label_x' => 62]);
+
+    $ds = $this->actingAs(User::factory()->create())->getJson('/api/v1/anh-hom-nay')->assertOk()->json('data.words');
+    expect(array_column($ds, 'label'))->toBe([['x' => 62, 'y' => 41], null, null])
+        ->and([$ds[0]['x'], $ds[0]['y']])->toBe([50, 40]);
+});
+
 it('hai múi giờ cách nhau 25 giờ nhận hai ngày khác nhau (một hoặc hai ngày)', function () {
     taoAnhNgay();
     $dau = User::factory()->create(['timezone' => 'Pacific/Kiritimati']);

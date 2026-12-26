@@ -4,8 +4,10 @@ namespace App\Console\Commands;
 
 use App\Models\DailyPhoto;
 use App\Models\DailyPhotoWord;
+use App\Support\AnhNgay\AnhNgay;
 use App\Support\AnhNgay\KhoAnhNgay;
 use Illuminate\Console\Command;
+use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
@@ -14,7 +16,8 @@ use Throwable;
 /**
  * Nạp ảnh mỗi ngày kèm từ vựng từ một file JSON (giao diện L, đợt 3). Theo `code`: chưa có thì tạo, có rồi thì cập nhật chữ
  * và thay hết các từ (không tải lại ảnh, không đổi trạng thái, trừ --tai-lai). Một ảnh hỏng thì bỏ qua ảnh đó, làm tiếp.
- * Mục có `"status": "off"` là ảnh ngừng dùng (nguồn đã mất, không soát lại được): đã có trong kho thì tắt, chưa có thì không tạo.
+ * Mục có `"status": "off"` là ảnh ngừng dùng (nguồn đã mất, hay cả bộ ảnh cũ đã thay): đã có trong kho thì tắt, chưa có thì không
+ * tạo. Các mục này xét sau cùng, và ảnh mới tải hỏng nhiều tới mức kho không còn đủ ảnh đang bật cho lịch thì chưa tắt ảnh nào.
  * Dạng file: docs/viec-giao-dien-l-dot-3.md mục 1.6; mẫu: tests/fixtures/anh-ngay/manifest-thu.json.
  */
 class NapAnhNgay extends Command
@@ -40,6 +43,9 @@ class NapAnhNgay extends Command
 
         $dem = ['moi' => 0, 'sua' => 0, 'bo' => 0];
         $bang = [];
+        // Ảnh ngừng dùng xét sau ảnh mới: lúc nạp cả bộ mới thay bộ cũ, không có lúc nào web hết ảnh
+        $ds = collect($ds)->sortBy(fn ($m) => is_array($m) && ($m['status'] ?? null) === 'off' ? 1 : 0)->all();
+        $chuaTat = null;
 
         foreach ($ds as $i => $muc) {
             $loi = self::kiem($muc);
@@ -54,7 +60,8 @@ class NapAnhNgay extends Command
             }
 
             if (($muc['status'] ?? null) === 'off') {
-                $bang[] = [$ma, $this->tat($ma), 'ảnh ngừng dùng'];
+                $chuaTat ??= $dem['bo'] > 0 && ! self::duAnhThay($ds);
+                $bang[] = [$ma, $chuaTat ? 'chưa tắt' : $this->tat($ma), $chuaTat ? 'ảnh mới chưa đủ' : 'ảnh ngừng dùng'];
 
                 continue;
             }
@@ -77,9 +84,27 @@ class NapAnhNgay extends Command
         }
 
         $this->table(['Mã', 'Kết quả', 'Ghi chú'], $bang);
+
+        if ($chuaTat === true) {
+            $this->warn('Chưa tắt ảnh ngừng dùng nào: có ảnh mới nạp hỏng và kho chưa đủ ảnh thay. Chạy lại lệnh để nạp tiếp.');
+        }
+
         $this->info(sprintf('Tạo mới %d, cập nhật %d, bỏ qua %d. Kho ảnh dùng %.1f trên %d MB.', $dem['moi'], $dem['sua'], $dem['bo'], KhoAnhNgay::daDung() / 1048576, (int) config('anh_ngay.tran_mb')));
 
         return self::SUCCESS;
+    }
+
+    /**
+     * Tắt mọi ảnh ngừng dùng trong file xong thì kho còn đủ ảnh đang bật để lịch không lặp ảnh (hơn anh_ngay.tranh_lap) không.
+     *
+     * @param  array<int, mixed>  $ds
+     */
+    private static function duAnhThay(array $ds): bool
+    {
+        $ngung = collect($ds)->filter(fn ($m) => is_array($m) && ($m['status'] ?? null) === 'off')->pluck('code')->filter()->values()->all();
+
+        // Ảnh thêm tay ở trang quản trị có thể không có mã
+        return AnhNgay::dungDuoc()->where(fn ($q) => $q->whereNull('code')->orWhereNotIn('code', $ngung))->count() > (int) config('anh_ngay.tranh_lap');
     }
 
     /** Ảnh ngừng dùng: đang bật hay còn là nháp thì tắt (lịch các ngày tới tự bốc ảnh khác); chữ, từ và file giữ nguyên. Trả kết quả để in. */
@@ -100,9 +125,12 @@ class NapAnhNgay extends Command
         return 'đã tắt';
     }
 
-    /** Lý do bỏ qua một mục, null khi đủ trường. */
     public const TEN_TRINH_GUI = 'Lernbuch/1.0 (+https://lernbuch.alwaysdata.net)';
 
+    /** Chờ bao lâu (mili giây) trước mỗi lần thử tải lại. */
+    private const CHO_THU_LAI = [1000, 5000, 15000];
+
+    /** Lý do bỏ qua một mục, null khi đủ trường. */
     private static function kiem(mixed $m): ?string
     {
         if (! is_array($m)) {
@@ -128,6 +156,10 @@ class NapAnhNgay extends Command
         foreach ($tu as $w) {
             if (! is_array($w) || ! filled($w['front'] ?? null) || ! filled($w['vi'] ?? null)) {
                 return 'từ thiếu front hoặc vi';
+            }
+
+            if (isset($w['label']) && (! is_array($w['label']) || count(array_filter($w['label'], 'is_numeric')) !== 2 || count($w['label']) !== 2)) {
+                return "label của từ {$w['front']} phải là [x, y]";
             }
         }
 
@@ -165,10 +197,13 @@ class NapAnhNgay extends Command
             $chinh = collect($tu)->search(fn ($w) => ! empty($w['main']));
 
             foreach ($tu as $i => $w) {
+                $nhan = is_array($w['label'] ?? null) ? array_values($w['label']) : null;
                 DailyPhotoWord::query()->create([
                     'photo_id' => $anh->id, 'sort' => $i, 'front' => trim((string) $w['front']), 'meaning_vi' => trim((string) $w['vi']),
                     'meaning_en' => filled($w['en'] ?? null) ? trim((string) $w['en']) : null,
-                    'x' => self::phanTram($w['x'] ?? 50), 'y' => self::phanTram($w['y'] ?? 50), 'is_main' => $i === $chinh,
+                    'x' => self::phanTram($w['x'] ?? 50), 'y' => self::phanTram($w['y'] ?? 50),
+                    'label_x' => $nhan === null ? null : self::phanTram($nhan[0]), 'label_y' => $nhan === null ? null : self::phanTram($nhan[1]),
+                    'is_main' => $i === $chinh,
                 ]);
             }
 
@@ -196,8 +231,11 @@ class NapAnhNgay extends Command
     private static function tai(string $url): string
     {
         if (preg_match('#^https?://#i', $url) === 1) {
-            // Wikimedia từ chối yêu cầu không ghi rõ tên trình gửi (việc 3b: ảnh lấy từ Wikimedia Commons)
-            $tl = Http::withUserAgent(self::TEN_TRINH_GUI)->timeout(30)->retry(2, 500, throw: false)->get($url);
+            // Wikimedia từ chối yêu cầu không ghi rõ tên trình gửi (việc 3b: ảnh lấy từ Wikimedia Commons), và trả 429 khi tải dồn
+            // (nạp cả bộ mấy chục ảnh): chờ lâu dần rồi thử lại. Lỗi khác (404, 403) thì thử lại cũng vậy
+            $tl = Http::withUserAgent(self::TEN_TRINH_GUI)->timeout(30)
+                ->retry(self::CHO_THU_LAI, when: fn (Throwable $e) => ! $e instanceof RequestException || in_array($e->response->status(), [429, 500, 502, 503, 504], true), throw: false)
+                ->get($url);
 
             if (! $tl->successful()) {
                 throw new RuntimeException("tải ảnh lỗi (HTTP {$tl->status()})");

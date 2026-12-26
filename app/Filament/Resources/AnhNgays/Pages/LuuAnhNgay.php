@@ -63,10 +63,13 @@ trait LuuAnhNgay
                 foreach ($tu as $i => $w) {
                     $chinh = ! $daCoChinh && ! empty($w['is_main']);
                     $daCoChinh = $daCoChinh || $chinh;
+                    // Chỗ nhãn: có đủ cả hai số mới tính
+                    $coNhan = filled($w['label_x'] ?? null) && filled($w['label_y'] ?? null);
                     DailyPhotoWord::query()->create([
                         'photo_id' => $anh->id, 'sort' => $i, 'front' => trim((string) $w['front']), 'meaning_vi' => trim((string) $w['meaning_vi']),
                         'meaning_en' => filled($w['meaning_en'] ?? null) ? trim((string) $w['meaning_en']) : null,
-                        'x' => (int) ($w['x'] ?? 50), 'y' => (int) ($w['y'] ?? 50), 'is_main' => $chinh,
+                        'x' => (int) ($w['x'] ?? 50), 'y' => (int) ($w['y'] ?? 50),
+                        'label_x' => $coNhan ? (int) $w['label_x'] : null, 'label_y' => $coNhan ? (int) $w['label_y'] : null, 'is_main' => $chinh,
                     ]);
                 }
 

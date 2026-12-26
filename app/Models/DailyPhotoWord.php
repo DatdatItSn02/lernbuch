@@ -14,20 +14,25 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $front
  * @property string $meaning_vi
  * @property string|null $meaning_en
- * @property int $x
+ * @property int $x tâm của vật, phần trăm của ảnh
  * @property int $y
+ * @property int|null $label_x chỗ đặt nhãn; null = ngay trên vật
+ * @property int|null $label_y
  * @property bool $is_main
  */
 class DailyPhotoWord extends Model
 {
     protected $dateFormat = 'U';
 
-    protected $fillable = ['photo_id', 'sort', 'front', 'meaning_vi', 'meaning_en', 'x', 'y', 'is_main'];
+    protected $fillable = ['photo_id', 'sort', 'front', 'meaning_vi', 'meaning_en', 'x', 'y', 'label_x', 'label_y', 'is_main'];
 
     /** @return array<string, string> */
     protected function casts(): array
     {
-        return ['photo_id' => 'integer', 'sort' => 'integer', 'x' => 'integer', 'y' => 'integer', 'is_main' => 'boolean'];
+        return [
+            'photo_id' => 'integer', 'sort' => 'integer', 'x' => 'integer', 'y' => 'integer', 'label_x' => 'integer', 'label_y' => 'integer',
+            'is_main' => 'boolean',
+        ];
     }
 
     protected static function booted(): void

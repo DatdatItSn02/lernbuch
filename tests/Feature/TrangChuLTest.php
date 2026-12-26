@@ -159,13 +159,15 @@ it('có ảnh của ngày: ảnh nền ba cỡ, điểm giữ, danh sách từ t
 
 it('ảnh của ngày: tối đa bốn thẻ, từ chính đứng đầu, góc cận theo x, y của từ; một từ thì tiêu đề số ít', function () {
     $anh = taoAnhNgay([], 6);
-    DailyPhotoWord::query()->where('photo_id', $anh->id)->where('sort', 4)->update(['is_main' => true]);
+    // Nhãn đặt cạnh vật (label_x, label_y) không đổi góc cận: thẻ vẫn phóng vào tâm vật
+    DailyPhotoWord::query()->where('photo_id', $anh->id)->where('sort', 4)->update(['is_main' => true, 'label_x' => 70, 'label_y' => 71]);
 
     $html = moTrangL($this, '/');
     preg_match_all('/class="lb-tc-mat-chu">\s*<b lang="de">(.*?)<\/b>/s', $html, $m);
     expect(substr_count($html, 'class="lb-tc-the"'))->toBe(4)
         ->and(array_map(fn (string $b) => strip_tags($b), $m[1]))->toBe(['das Wort4', 'das Wort0', 'das Wort1', 'das Wort2'])
         ->and($html)->toContain('background-position: 14% 24%')->toContain('<span class="text-das">das</span> Wort4')
+        ->not->toContain('background-position: 70% 71%')
         ->toContain('<h2 id="h-tu">4 từ trong tấm ảnh hôm nay</h2>');
 
     DailyPhotoWord::query()->where('photo_id', $anh->id)->where('sort', '>', 0)->delete();

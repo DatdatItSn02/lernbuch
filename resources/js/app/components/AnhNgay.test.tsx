@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { anhMau } from '../../test/anhNgayGia';
 import { giaApi, toiMau, type Tuyen } from '../../test/fakeApi';
+import type { AnhNgay } from '../lib/anhNgay';
 import { initialState, StoreProvider } from '../state/store';
 import { TaiKhoanProvider, useTaiKhoan } from '../state/taiKhoan';
 import { AnhCuaNgay } from './AnhNgay';
@@ -10,8 +11,9 @@ import { AnhCuaNgay } from './AnhNgay';
 // Giao diện L, đợt 4: nhãn từ trên ảnh và phiếu từ (docs/viec-giao-dien-l-dot-4.md 1.5).
 /** Chờ GET /toi về rồi mới vẽ ảnh (nút sao cần biết có phải khách không). */
 let kieuVe: 'lon' | 'ngang' = 'lon';
+let anhVe: AnhNgay | null = null;
 function SauKhiCoToi() {
-    return useTaiKhoan().toi ? <AnhCuaNgay anh={anhMau()} kieu={kieuVe} /> : null;
+    return useTaiKhoan().toi ? <AnhCuaNgay anh={anhVe ?? anhMau()} kieu={kieuVe} /> : null;
 }
 const mo = async (o: { khach?: boolean; tuyen?: Record<string, Tuyen> } = {}) => {
     const goi = giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau(o.khach ? { guest: true } : {}) } }), ...o.tuyen });
@@ -39,6 +41,7 @@ beforeEach(() => {
 afterEach(() => {
     vi.unstubAllGlobals();
     kieuVe = 'lon';
+    anhVe = null;
 });
 
 // Đợt 10 (docs/viec-giao-dien-l-dot-10.md 1.1): mỗi từ chỉ hiện một nhãn. Lớp hiển thị do nơi gọi đưa vào, không để
@@ -53,6 +56,22 @@ describe('Ảnh của ngày: lớp hiển thị của nhãn', () => {
         for (const l of ds) if (l.includes('hidden')) expect(l).not.toContain('inline-flex');
         expect(ds.filter((l) => l.includes('md:inline-flex'))).toHaveLength(ds.length - 1);
         expect(nhan('das Brot').className.split(/\s+/)).toContain('inline-flex');
+    });
+
+    it('phủ ngang: dưới ảnh có tên ảnh và địa danh; điện thoại địa danh xuống dòng riêng, không cắt cụt; ảnh không có địa danh thì không có dấu chấm giữa', async () => {
+        kieuVe = 'ngang';
+        await mo();
+        const p = screen.getByText('Tiệm bánh buổi sáng').closest('p')!;
+        expect(p.textContent).toBe('Tiệm bánh buổi sáng · München');
+        // Chỉ cắt bằng dấu ba chấm từ md; dưới md thì địa danh là một khối riêng và dấu chấm giữa ẩn đi
+        expect(p.className.split(/\s+/)).toContain('md:truncate');
+        expect(p.className.split(/\s+/)).not.toContain('truncate');
+        expect(within(p).getByText('München').className).toBe('max-md:block');
+        cleanup();
+
+        anhVe = anhMau({ place: null });
+        await mo();
+        expect(screen.getByText('Tiệm bánh buổi sáng').closest('p')!.textContent).toBe('Tiệm bánh buổi sáng');
     });
 
     it('kiểu lớn (màn Ảnh hôm nay): mọi nhãn hiện, không có nhãn góc', async () => {
@@ -73,6 +92,14 @@ describe('Ảnh của ngày: nhãn và phiếu từ', () => {
         expect(screen.getAllByRole('button', { name: /^das Brötchen|^das Brot|^der Ofen/ })).toHaveLength(3);
         expect(nhan('der Ofen').style.left).toBe('80%');
         expect(nhan('der Ofen').querySelector('[lang="de"]')?.textContent).toBe('der Ofen');
+        cleanup();
+
+        // Từ có chỗ đặt nhãn riêng: nhãn đứng ở đó, không đứng trên vật
+        const goc = anhMau();
+        anhVe = { ...goc, words: goc.words.map((w) => (w.front === 'der Ofen' ? { ...w, label: { x: 62, y: 31 } } : w)) };
+        await mo();
+        expect([nhan('der Ofen').style.left, nhan('der Ofen').style.top]).toEqual(['62%', '31%']);
+        expect(nhan('das Brot').style.left).toBe('60%');
     });
 
     it('bấm nhãn mở hộp thoại; nút sao gọi PUT so-tay và đổi aria-pressed; Esc đóng, tiêu điểm về nhãn', async () => {
@@ -173,6 +200,24 @@ describe('Ảnh phủ ngang: đặt nhãn theo khung đã đo', () => {
         expect(screen.queryByRole('button', { name: /^der Ofen/ })).toBeNull();
         cleanup();
         expect(thoi).toHaveBeenCalled();
+        vi.restoreAllMocks();
+
+        // Từ có chỗ đặt nhãn riêng (label): nhãn đứng ở đó thay vì trên vật, và chỗ cắt ảnh tính theo chỗ nhãn
+        kt('clientWidth', 1200);
+        kt('clientHeight', 400);
+        kt('offsetWidth', 160);
+        kt('offsetHeight', 44);
+        const goc = anhMau();
+        anhVe = { ...goc, words: goc.words.map((w) => (w.front === 'das Brot' ? { ...w, label: { x: 75, y: 45 } } : w.front === 'der Ofen' ? { ...w, label: null } : w)) };
+        await mo();
+        act(() => goi());
+        // Từ chính nay ở 75/45 (y 360 trên ảnh cao 800): chỉ cần cắt 112 ở trên vẫn vừa cả ba; das Brot 900px, 360 - 112 = 248px
+        expect(o()).toEqual([
+            ['360px', '208px', ''],
+            ['900px', '248px', ''],
+            ['960px', '48px', ''],
+        ]);
+        cleanup();
         vi.restoreAllMocks();
     });
 });
