@@ -247,16 +247,16 @@
   "giay_phep": "CC0"
  },
  {
-  "ten": "xong",
+  "ten": "dinh-nui",
   "rong": 1200,
-  "cao": 826,
+  "cao": 800,
   "focus": [
-   52,
-   55
+   36,
+   20
   ],
-  "alt_vi": "Một người đứng trên đỉnh núi lúc bình minh",
-  "alt_en": "A person standing on a summit at sunrise",
-  "nguon": "https://commons.wikimedia.org/wiki/File:Watching_a_Silver_Rock_Sunrise_(Unsplash).jpg",
-  "giay_phep": "CC0"
+  "alt_vi": "Đỉnh núi nhô lên khỏi biển mây trong nắng vàng",
+  "alt_en": "A mountain peak above a sea of clouds in golden light",
+  "nguon": "https://unsplash.com/photos/_yoyrunJZho",
+  "giay_phep": "Unsplash License"
  }
 ]
