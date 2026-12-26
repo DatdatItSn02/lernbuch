@@ -1,5 +1,5 @@
 workflow: soat-anh  job: soat  status: success
-commit: c42ea653af21059adf867062ef31b6e9c621a9b5  ref: work/may-ao  run: 51889606127
+commit: 525c44e99af4c4e8152c21d1669f29d6ff7558d7  ref: work/may-ao  run: 51893604133
 
 KẾT QUẢ: 91/91 ảnh tải được, 0 ảnh ngoài giới hạn của lệnh nạp, 8 tờ
 
