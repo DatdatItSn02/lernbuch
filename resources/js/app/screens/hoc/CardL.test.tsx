@@ -53,6 +53,19 @@ describe('Flashcard ở giao diện L', () => {
         expect(screen.getByRole('progressbar', { name: 'Tiến độ phiên học' }).firstElementChild?.getAttribute('style')).toContain('scaleX');
     });
 
+    // Hoàn thiện A1, A2 chặng 3
+    it('mẹo giống từ chỉ hiện sau khi lật thẻ; thẻ kế không có mẹo thì không có dòng mẹo', async () => {
+        mo(phienMau([{ ...theHoc(10), gender_tip: { kind: 'ending', ending: '-e' } }, theHoc(8)]));
+        await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
+        expect(document.querySelector('[data-meo-giong]')).toBeNull();
+        key(' ');
+        expect(document.querySelector('[data-meo-giong]')?.textContent).toBe('Mẹo: Đuôi -e: phần lớn là die.');
+        key('3');
+        await screen.findByRole('heading', { level: 1, name: 'zahlen' });
+        key(' ');
+        expect(document.querySelector('[data-meo-giong]')).toBeNull();
+    });
+
     it('thẻ mới có nhãn Từ mới; Space lật: đáp án giữ tiêu điểm, câu hỏi và 4 nút chấm có phím 1–4', async () => {
         mo(phienMau([theHoc(8), theHoc(9)]));
         await screen.findByRole('heading', { level: 1, name: 'zahlen' });

@@ -1,0 +1,101 @@
+name: lernweb-thu
+
+# Thử nhập dữ liệu Lernweb thật trên máy của GitHub, không đụng web thật (thay cho workflow dien-tap, không dùng được từ khi web chạy
+# trên máy ảo): database trống cùng bản MariaDB với máy chủ, dữ liệu gốc từ nhánh work/raw-lernweb, các file trong database/data/ của
+# nhánh đang chạy. Nhập đủ các gói có dữ liệu (doc, viet, noi chỉ có trên máy chủ thì bỏ qua), so số lượng với config/lernweb.php, nhập
+# lại lần hai phải 0 tạo 0 sửa, rồi đếm độ đầy đủ A1, A2. Tự chạy khi đẩy nhánh work/** có sửa bộ nhập hay dữ liệu; bấm tay được khi
+# workflow đã có trên main. Báo cáo ở nhánh ci-results (latest-lernweb-thu-nhap.txt).
+on:
+  push:
+    branches: ['work/**']
+    paths:
+      - 'app/Support/NhapLernweb/**'
+      - 'app/Console/Commands/NhapLernweb*.php'
+      - 'app/Console/Commands/SoatCap.php'
+      - 'config/lernweb.php'
+      - 'database/data/lernweb-sua.json'
+      - 'database/data/lernweb-vi/**'
+      - '.github/workflows/lernweb-thu.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write   # chỉ để ghi kết quả vào nhánh ci-results
+
+concurrency:
+  group: lernweb-thu-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  nhap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      db:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: lernbuch
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=30
+    env:
+      DB_CONNECTION: mariadb
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_DATABASE: lernbuch
+      DB_USERNAME: root
+      DB_PASSWORD: root
+      CACHE_STORE: file
+      QUEUE_CONNECTION: sync
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, intl, pdo_mysql, pdo_sqlite, zip, bcmath
+          tools: composer:v2
+          coverage: none
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/composer
+          key: composer-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Dữ liệu gốc từ nhánh work/raw-lernweb
+        run: |
+          set -eo pipefail
+          { git fetch -q --depth 1 origin work/raw-lernweb
+            mkdir -p "$RUNNER_TEMP/lernweb/lo-trinh"
+            git show FETCH_HEAD:raw_v7.tar.gz | tar -xz -C "$RUNNER_TEMP/lernweb/lo-trinh"
+            echo "raw_v7 từ work/raw-lernweb $(git rev-parse --short FETCH_HEAD): $(find "$RUNNER_TEMP/lernweb/lo-trinh/raw_v7" -type f | wc -l) file"
+          } 2>&1 | tee -a /tmp/lernweb-thu.log
+      - name: Dựng database
+        run: |
+          set -eo pipefail
+          cp .env.example .env && php artisan key:generate --force -n >/dev/null
+          { php artisan migrate --force -n | tail -n 3; php artisan db:seed --force -n; } 2>&1 | tee -a /tmp/lernweb-thu.log
+      - name: Gói tu-vi chạy thử trên thẻ từ vừa nhập (như lần đầu trên web thật)
+        run: |
+          set -eo pipefail
+          nhap() { php artisan app:nhap-lernweb-tat-ca --goc="$RUNNER_TEMP/lernweb" -n "$@" 2>&1 | tee -a /tmp/lernweb-thu.log; }
+          echo "== Nhập tu-vung rồi chạy thử tu-vi" | tee -a /tmp/lernweb-thu.log
+          nhap --chi=tu-vung --ghi --kiem
+          nhap --chi=tu-vi --kiem
+      - name: Nhập đủ các gói, rồi nhập lại (0 tạo, 0 sửa)
+        run: |
+          set -eo pipefail
+          nhap() { php artisan app:nhap-lernweb-tat-ca --goc="$RUNNER_TEMP/lernweb" --bo-qua-thieu -n "$@" 2>&1 | tee -a /tmp/lernweb-thu.log; }
+          echo "== Lần 1: ghi, so số lượng" | tee -a /tmp/lernweb-thu.log
+          nhap --ghi --kiem
+          echo "== Lần 2: ghi lại, mọi mục phải 0 tạo 0 sửa" | tee -a /tmp/lernweb-thu.log
+          nhap --ghi --kiem --khong-doi
+      - name: Đếm độ đầy đủ A1, A2
+        run: |
+          set -eo pipefail
+          php artisan app:soat-cap -n 2>&1 | tee -a /tmp/lernweb-thu.log
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/report.sh nhap "${{ job.status }}" /tmp/lernweb-thu.log

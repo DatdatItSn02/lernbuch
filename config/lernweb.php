@@ -10,6 +10,9 @@ return [
     // Sửa nội dung khoá học đã duyệt (docs/viec-hoan-thien-a1-a2.md chặng 2), đè lên dữ liệu gốc lúc nhập gói khoa-hoc
     'sua' => dirname(__DIR__).'/database/data/lernweb-sua.json',
 
+    // Nghĩa tiếng Việt, câu ví dụ, mẹo giống từ của thẻ từ khoá học (cùng file việc, chặng 3): thư mục các file tu-*.jsonl của gói tu-vi
+    'vi' => dirname(__DIR__).'/database/data/lernweb-vi',
+
     // Lộ trình học đợt 3: phần trăm câu đúng (lần trả lời gần nhất của từng câu) để bài tự kiểm cuối chương đạt
     'diem_dat' => 70,
 
@@ -22,6 +25,8 @@ return [
         'tu-chu-de' => ['doc' => 6509, 'bo_trung' => 21, 'chu_de_nho' => 195],
         // Đức–Anh đợt 11 (docs/viec-de-en-dot-11.md mục 6)
         'cum-tu' => ['cau' => 856, 'chu_de_cau' => 41, 'dong_tu' => 935, 'dong_tu_noi_the' => 613, 'mau' => 225, 'the_nhan_mau' => 121, 'mau_khong_noi_the' => 109],
+        // Hoàn thiện A1, A2 chặng 3
+        'tu-vi' => ['dong' => 1399, 'cau' => 1394, 'meo' => 574, 'the_khop' => 1399],
         'khoa-hoc' => [
             'chuong' => 72, 'phan' => 577, 'bai_ngu_phap' => 216, 'bo' => 720, 'bo_co_ngu_canh' => 152, 'bo_co_loi_thoai' => 72,
             'cau_tu_cham' => 2200, 'tong:cau ' => 13474,

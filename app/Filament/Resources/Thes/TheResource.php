@@ -114,7 +114,7 @@ class TheResource extends Resource
                 Textarea::make('giai_thich_en')->label('Giải thích (tiếng Anh)')->rows(3)->maxLength(300)
                     ->disabled(fn (Get $get) => blank($get('nghia_en'))),
             ]),
-            Section::make('Câu ví dụ')->description('Câu đầu tiên là câu chính (Đặt câu và Hỗn hợp dùng câu này). Tối đa '.CardExample::TOI_DA.' câu.')->schema([
+            Section::make('Câu ví dụ')->description('Câu đầu tiên là câu chính. Đặt câu và Hỗn hợp lấy câu có bản dịch theo tiếng của người học, không có thì lấy câu chính. Tối đa '.CardExample::TOI_DA.' câu.')->schema([
                 Repeater::make('cau_vi_du')->hiddenLabel()
                     ->schema([
                         TextInput::make('sentence')->label('Câu tiếng Đức')->required()->maxLength(600)->columnSpanFull(),

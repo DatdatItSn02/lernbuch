@@ -2764,4 +2764,25 @@ export const en: TuDien = {
             nguPhap: 'Grammar',
         },
     },
+    // Mẹo nhớ giống từ (hoàn thiện A1, A2 chặng 3)
+    meoGiong: {
+        nhan: 'Tip:',
+        ghep: 'Compound {dau} + {cuoi}: the last word sets the gender.',
+        duoi: 'Ending {duoi}: {giong}.',
+        duoiThuong: 'Ending {duoi}: usually {giong}.',
+        duoiE: 'Ending {duoi}: mostly {giong}.',
+        duoiIn: 'Female person ending in {duoi}: {giong}.',
+        duoiEr: 'Person or machine ending in {duoi}: {giong}.',
+        duoiEnt: 'Person ending in {duoi}: {giong}.',
+        ngoaiLe: 'Exception: the ending {duoi} is usually {thuong}, this word is {giong}.',
+        nguoi: 'Male person: {der}, female person: {die}.',
+        nhom: {
+            time: 'Days, months, seasons, times of day: {giong}.',
+            direction: 'Compass directions: {giong}.',
+            weather: 'Rain, wind, snow: {giong}.',
+            language: 'Names of languages: {giong}.',
+            infinitive: 'Verbs used as nouns: {giong}.',
+            ge: 'Many words starting with {ge} are {giong}.',
+        },
+    },
 };

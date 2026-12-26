@@ -128,17 +128,37 @@ export function dichCau(cau: { translations: Partial<Record<NgonNguNghia, string
 /**
  * Quiz: nghĩa đúng và 3 nghĩa nhiễu khác nhau (bỏ nghĩa trùng), trộn thứ tự. cua song song với cacDapAn: đáp án nhiễu của ô đó,
  * null là đáp án đúng (chính thẻ đang hỏi).
+ * Bốn đáp án cùng một thứ tiếng: thẻ đã có nghĩa tiếng Việt nằm lẫn thẻ chỉ có nghĩa tiếng Anh thì đáp án khác tiếng lộ ngay là sai.
+ * Tiếng của nghĩa chính không đủ 3 nghĩa nhiễu thì thử tiếng khác mà thẻ có; không tiếng nào đủ thì mỗi thẻ lấy nghĩa chính của nó.
  */
 export function dapAnQuiz(the: TheHoc, langs: Record<NgonNguNghia, boolean>, r: Rnd = Math.random): { cacDapAn: string[]; dung: string; cua: (DapAnNhieu | null)[] } {
-    const dung = nghiaChinh(the, langs);
-    const da = new Set([dung]);
-    const sai: [string, DapAnNhieu][] = [];
-    for (const d of tron(the.options ?? [], r)) {
-        const n = nghiaChinh(d, langs);
-        if (n && !da.has(n)) {
-            da.add(n);
-            sai.push([n, d]);
-            if (sai.length === 3) break;
+    const nhieu = tron(the.options ?? [], r);
+    const chinh = nghiaChinh(the, langs);
+    const lay = (dung: string, nghiaCua: (d: DapAnNhieu) => string | undefined): [string, DapAnNhieu][] => {
+        const da = new Set([dung]);
+        const sai: [string, DapAnNhieu][] = [];
+        for (const d of nhieu) {
+            const n = nghiaCua(d);
+            if (n && !da.has(n)) {
+                da.add(n);
+                sai.push([n, d]);
+                if (sai.length === 3) break;
+            }
+        }
+        return sai;
+    };
+    let dung = chinh;
+    let sai = lay(chinh, (d) => nghiaChinh(d, langs));
+    const cacTieng = (['vi', 'en', 'zh'] as const).filter((l) => the.meanings[l]);
+    // Tiếng của nghĩa chính trước, rồi tiếng đang bật
+    const bac = (l: NgonNguNghia) => (the.meanings[l] === chinh ? 0 : langs[l] ? 1 : 2);
+    for (const l of cacTieng.sort((a, b) => bac(a) - bac(b))) {
+        const nghia = the.meanings[l] ?? '';
+        const cungTieng = lay(nghia, (d) => d.meanings[l]);
+        if (cungTieng.length === 3) {
+            dung = nghia;
+            sai = cungTieng;
+            break;
         }
     }
     const ds = tron<[string, DapAnNhieu | null]>([[dung, null], ...sai], r);

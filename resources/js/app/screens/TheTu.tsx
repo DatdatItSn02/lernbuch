@@ -13,6 +13,7 @@ import { NutVe } from '../components/NutVe';
 import { Phieu } from '../components/Phieu';
 import { DangTai, LoiTai } from '../components/TaiNoiDung';
 import { GhiGon } from '../components/theTu/GhiGon';
+import { MeoGiong } from '../components/theTu/MeoGiong';
 import { TuLon } from '../components/theTu/TuLon';
 import { PhieuCuaThe } from '../components/theTu/PhieuCuaThe';
 import { useTamNgung } from '../components/theTu/tamNgung';
@@ -487,6 +488,7 @@ function MeaningTab({ word }: { word: TheChiTiet }) {
                     })}
                 </p>
             )}
+            <MeoGiong the={word} className="mt-4" />
             <GiaiThich chu={word.explain} className="mt-4" />
             <KhoiMoRong m={moRong} />
 

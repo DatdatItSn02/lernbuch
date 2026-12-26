@@ -99,6 +99,45 @@ describe('dựng câu hỏi', () => {
         expect(nghiaChinh(zahl, { vi: false, en: false, zh: false })).toBe(zahl.meanings.vi);
     });
 
+    // Hoàn thiện A1, A2 chặng 3: thẻ đã có nghĩa Việt nằm lẫn thẻ chỉ có nghĩa Anh
+    describe('Quiz: bốn đáp án cùng một thứ tiếng', () => {
+        const o = (id: number, meanings: TheHoc['meanings']) => ({ id, front: `w${id}`, article: null, word: `w${id}`, gender: null, meanings });
+        const hoi = (meanings: TheHoc['meanings'], options: ReturnType<typeof o>[], langs = LANGS) => dapAnQuiz({ ...zahl, meanings, options }, langs, rnd());
+
+        it('đủ 3 thẻ có nghĩa Việt: không lấy thẻ chỉ có nghĩa Anh dù nó đứng trước', () => {
+            const q = hoi({ vi: 'bàn', en: 'table' }, [o(1, { en: 'to buy' }), o(2, { en: 'car' }), o(3, { vi: 'ghế', en: 'chair' }), o(4, { vi: 'đèn', en: 'lamp' }), o(5, { vi: 'cửa sổ', en: 'window' })]);
+            expect(q.dung).toBe('bàn');
+            expect([...q.cacDapAn].sort()).toEqual(['bàn', 'cửa sổ', 'ghế', 'đèn'].sort());
+        });
+
+        it('không đủ 3 nghĩa Việt nhưng đủ 3 nghĩa Anh: cả bốn đáp án bằng tiếng Anh, đáp án đúng cũng đổi', () => {
+            const q = hoi({ vi: 'bàn', en: 'table' }, [o(1, { en: 'to buy' }), o(2, { en: 'car' }), o(3, { vi: 'ghế', en: 'chair' })]);
+            expect(q.dung).toBe('table');
+            expect([...q.cacDapAn].sort()).toEqual(['car', 'chair', 'table', 'to buy']);
+            expect(q.cua[q.cacDapAn.indexOf('table')]).toBeNull();
+        });
+
+        it('thẻ chỉ có nghĩa Anh ở giao diện tiếng Việt: đáp án nhiễu cũng bằng tiếng Anh, kể cả của thẻ có nghĩa Việt', () => {
+            const q = hoi({ en: 'table' }, [o(1, { vi: 'ghế', en: 'chair' }), o(2, { vi: 'đèn', en: 'lamp' }), o(3, { en: 'car' })]);
+            expect([...q.cacDapAn].sort()).toEqual(['car', 'chair', 'lamp', 'table']);
+        });
+
+        it('không tiếng nào đủ 3: vẫn đủ bốn đáp án bằng nghĩa chính của từng thẻ', () => {
+            const q = hoi({ vi: 'bàn' }, [o(1, { en: 'to buy' }), o(2, { en: 'car' }), o(3, { vi: 'ghế' })]);
+            expect(q.dung).toBe('bàn');
+            expect([...q.cacDapAn].sort()).toEqual(['bàn', 'car', 'ghế', 'to buy'].sort());
+        });
+
+        it('giao diện tiếng Anh: tiếng Anh như trước, không có đáp án nhiễu thì chỉ có đáp án đúng', () => {
+            datNgonNgu('en');
+            const chiAnh = { vi: false, en: true, zh: false };
+            const q = hoi({ vi: 'bàn', en: 'table' }, [o(1, { vi: 'ghế', en: 'chair' }), o(2, { vi: 'đèn', en: 'lamp' }), o(3, { en: 'car' })], chiAnh);
+            expect([...q.cacDapAn].sort()).toEqual(['car', 'chair', 'lamp', 'table']);
+            expect(hoi({ en: 'table' }, [], chiAnh)).toEqual({ cacDapAn: ['table'], dung: 'table', cua: [null] });
+            datNgonNgu('vi');
+        });
+    });
+
     it('Ghép cặp: vòng đều nhau tối đa 6 cặp; vòng dưới 3 cặp thì thêm cặp nhiễu (không chấm) từ đáp án nhiễu', () => {
         const nhieu = [
             { id: 90, front: 'eins', article: null, word: 'eins', gender: null, meanings: { vi: 'số một' } },

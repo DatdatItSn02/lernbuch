@@ -4,9 +4,13 @@ use App\Console\Commands\NhapLernwebTatCa;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 
-// Đức–Anh đợt 9 (docs/viec-de-en-dot-9.md mục 3): nhập đủ các gói một lần (đợt 10 thêm tu-chu-de, đợt 11 thêm cum-tu), tự kiểm số lượng, nhập lại không đổi.
+// Đức–Anh đợt 9 (docs/viec-de-en-dot-9.md mục 3): nhập đủ các gói một lần (đợt 10 thêm tu-chu-de, đợt 11 thêm cum-tu, hoàn thiện A1, A2 thêm
+// tu-vi), tự kiểm số lượng, nhập lại không đổi.
 
-beforeEach(fn () => $this->seed());
+beforeEach(function () {
+    $this->seed();
+    config(['lernweb.vi' => base_path('tests/fixtures/lernweb-vi')]);
+});
 
 /** Gốc mẫu: raw_v7 bản V6 (có wortschatz/, Đức–Anh đợt 10) và ba thư mục lesen, schreiben, sprechen của mẫu cũ. */
 function gocLw(): string
@@ -35,17 +39,18 @@ function soMauLw(): array
         $thuMuc = $con !== null && is_dir(gocLw()."/{$con}") ? gocLw()."/{$con}" : gocLw();
         $json = tempnam(sys_get_temp_dir(), 'lwt');
         expect(Artisan::call('app:nhap-lernweb', ['goi' => $goi, 'nguon' => $thuMuc, '--json' => $json]))->toBe(0);
-        $mong[$goi] = json_decode((string) file_get_contents($json), true)['so'];
+        // "… sẽ tạo", "… sẽ sửa" (gói tu-vi) chỉ có khi chạy thử
+        $mong[$goi] = array_filter(json_decode((string) file_get_contents($json), true)['so'], fn ($k) => ! str_contains($k, ' sẽ '), ARRAY_FILTER_USE_KEY);
     }
 
     return $mong;
 }
 
-it('chạy thử: đủ các gói, nghe chờ khoa-hoc, mã 0, không ghi dòng nào', function () {
+it('chạy thử: đủ các gói, tu-vi chờ tu-vung, nghe chờ khoa-hoc, mã 0, không ghi dòng nào', function () {
     $ma = Artisan::call('app:nhap-lernweb-tat-ca', ['--goc' => gocLw()]);
     $ra = Artisan::output();
 
-    expect($ma)->toBe(0, $ra)->and($ra)->toContain('chờ khoa-hoc')->toContain('✔ Đủ các gói');
+    expect($ma)->toBe(0, $ra)->and($ra)->toContain('chờ tu-vung')->toContain('chờ khoa-hoc')->toContain('✔ Đủ các gói');
 
     expect(DB::table('reading_texts')->whereNotNull('code')->count())->toBe(0)
         ->and(DB::table('listening_clips')->whereNotNull('code')->count())->toBe(0)
@@ -63,7 +68,8 @@ it('ghi: đủ nội dung của các gói; lần hai --kiem --khong-doi khớp s
         ->and(DB::table('listening_clips')->whereNotNull('code')->count())->toBeGreaterThan(0)
         ->and(DB::table('cards')->where('card_key', 'like', 'lw-s-%')->count())->toBeGreaterThan(0)
         ->and(DB::table('cards')->where('card_key', 'like', 'lw-p-%')->count())->toBeGreaterThan(0)
-        ->and(DB::table('verbs')->whereNotNull('extra')->count())->toBeGreaterThan(0);
+        ->and(DB::table('verbs')->whereNotNull('extra')->count())->toBeGreaterThan(0)
+        ->and(DB::table('card_translations')->where('lang', 'vi')->whereIn('meaning', ['tên', 'nói', 'bảng', 'hệ thống sưởi'])->count())->toBe(4);
 
     config(['lernweb.mong_doi' => soMauLw()]);
 
@@ -110,6 +116,15 @@ it('--chi chỉ chạy một gói; gói lạ mã 2; --ban-nhap ghi bài đọc �
     expect(DB::table('reading_texts')->whereNotNull('code')->count())->toBeGreaterThan(0)
         ->and(DB::table('reading_texts')->whereNotNull('code')->where('status', '!=', 'draft')->count())->toBe(0)
         ->and(DB::table('course_chapters')->count())->toBe(0);
+});
+
+it('--chi=tu-vi: chưa có thẻ từ thì mã 1 kèm lý do; có thẻ rồi thì ghi', function () {
+    test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => gocLw(), '--chi' => 'tu-vi', '--ghi' => true])
+        ->expectsOutputToContain('chạy gói tu-vung trước')->assertExitCode(1);
+    test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => gocLw(), '--chi' => 'tu-vung', '--ghi' => true])->assertExitCode(0);
+    test()->artisan('app:nhap-lernweb-tat-ca', ['--goc' => gocLw(), '--chi' => 'tu-vi', '--ghi' => true])->assertExitCode(0);
+
+    expect(DB::table('card_translations')->where('lang', 'vi')->where('meaning', 'tên')->exists())->toBeTrue();
 });
 
 it('--chi=nghe chạy được sau khi đã có khoá học (gói không có thư mục con)', function () {

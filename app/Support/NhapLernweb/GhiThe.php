@@ -139,19 +139,34 @@ final class GhiThe
             ->get(['id', 'card_key', 'front', 'article', 'gender', 'pos', 'forms', 'level', 'level_min', 'level_max', 'lektion', 'source_topic', 'topic_id', 'extra',
                 'note', 'status', 'source_id', 'version', 'published_at', 'deleted_at'])->keyBy('card_key');
         $idCu = $cu->pluck('id')->map(fn ($v) => (int) $v)->all();
-        $nghiaCu = DB::table('card_translations')->whereIn('card_id', $idCu)->where('lang', 'en')->pluck('meaning', 'card_id')->all();
+        // Nghĩa các tiếng khác (tiếng Việt do gói tu-vi hay người quản trị ghi) không thuộc gói này: chỉ dùng để tính lại chữ để tìm
+        $nghiaCu = $nghiaKhac = [];
+
+        foreach (DB::table('card_translations')->whereIn('card_id', $idCu)->orderBy('lang')->get(['card_id', 'lang', 'meaning']) as $n) {
+            if ((string) $n->lang === 'en') {
+                $nghiaCu[(int) $n->card_id] = (string) $n->meaning;
+            } else {
+                $nghiaKhac[(int) $n->card_id][(string) $n->lang] = (string) $n->meaning;
+            }
+        }
+
+        // Câu viết tay và câu của gói tu-vi giữ nguyên chỗ; bản dịch tiếng khác của câu tự nhập thì mang sang khi ghi lại câu đó
+        $nguonTuVi = (int) DB::table('content_sources')->where('code', GoiTuVi::NGUON)->value('id');
         $viDuCu = [];
+        $dichKhac = [];
         $soThuCong = [];
 
-        foreach (DB::table('card_examples')->whereIn('card_id', $idCu)->orderBy('sort')->get(['card_id', 'sort', 'sentence', 'translations', 'is_manual']) as $v) {
-            if ((int) $v->is_manual === 1) {
+        foreach (DB::table('card_examples')->whereIn('card_id', $idCu)->orderBy('sort')->get(['card_id', 'sort', 'sentence', 'translations', 'is_manual', 'source_id']) as $v) {
+            if ((int) $v->is_manual === 1 || ($nguonTuVi > 0 && (int) $v->source_id === $nguonTuVi)) {
                 $soThuCong[(int) $v->card_id][] = (int) $v->sort;
 
                 continue;
             }
 
             $dich = is_string($v->translations) ? json_decode($v->translations, true) : null;
-            $viDuCu[(int) $v->card_id][] = ['de' => (string) $v->sentence, 'en' => is_array($dich) && is_string($dich['en'] ?? null) ? $dich['en'] : null];
+            $dich = is_array($dich) ? $dich : [];
+            $viDuCu[(int) $v->card_id][] = ['de' => (string) $v->sentence, 'en' => is_string($dich['en'] ?? null) ? $dich['en'] : null];
+            $dichKhac[(int) $v->card_id][(string) $v->sentence] = array_diff_key($dich, ['en' => 0]);
         }
 
         $tao = $sua = $giu = 0;
@@ -182,7 +197,7 @@ final class GhiThe
             $doi[] = [
                 'lang' => NoiDung::LANG, 'collection' => $this->boThe, 'card_key' => $x['card_key'], 'owner_user_id' => null, ...$cot,
                 'extra' => $cot['extra'] !== null ? json_encode($cot['extra'], JSON_UNESCAPED_UNICODE) : null,
-                'search_text' => Str::limit(NoiDung::chuTim($x['front'], $x['forms'], ['en' => $x['nghia']]), 1500, ''),
+                'search_text' => Str::limit(NoiDung::chuTim($x['front'], $x['forms'], ['en' => $x['nghia'], ...($d !== null ? $nghiaKhac[(int) $d->id] ?? [] : [])]), 1500, ''),
                 'version' => $d !== null ? (int) $d->version + 1 : 1,
                 'published_at' => $trangThai === 'published' ? ($d !== null && $d->published_at !== null ? (int) $d->published_at : $this->bay) : null,
                 'deleted_at' => null, 'created_at' => $this->bay, 'updated_at' => $this->bay, '_x' => $x,
@@ -212,7 +227,8 @@ final class GhiThe
             ->whereIn('card_key', array_column($doi, 'card_key'))->pluck('id', 'card_key')->map(fn ($v) => (int) $v)->all();
         $ids = array_values($id);
         DB::table('card_translations')->whereIn('card_id', $ids)->where('lang', 'en')->delete();
-        DB::table('card_examples')->whereIn('card_id', $ids)->where('is_manual', 0)->delete();
+        DB::table('card_examples')->whereIn('card_id', $ids)->where('is_manual', 0)
+            ->where(fn ($q) => $q->whereNull('source_id')->orWhere('source_id', '<>', $nguonTuVi))->delete();
         DB::table('word_forms')->whereIn('card_id', $ids)->where('kind', 'lemma')->delete();
         $nghia = $viDu = $dang = [];
 
@@ -220,7 +236,7 @@ final class GhiThe
             $x = $h['_x'];
             $cardId = $id[$x['card_key']];
             $nghia[] = ['card_id' => $cardId, 'lang' => 'en', 'meaning' => $x['nghia'], 'is_verified' => 0, 'source_id' => $nguonId, 'updated_at' => $this->bay];
-            // Câu tự nhập lấy các số thứ tự còn trống (câu viết tay giữ chỗ của nó)
+            // Câu tự nhập lấy các số thứ tự còn trống (câu viết tay và câu của gói tu-vi giữ chỗ của nó)
             $daDung = array_flip($soThuCong[$cardId] ?? []);
             $so = 0;
 
@@ -229,8 +245,9 @@ final class GhiThe
                     $so++;
                 }
 
+                $dich = [...($v['en'] !== null ? ['en' => $v['en']] : []), ...($dichKhac[$cardId][$v['de']] ?? [])];
                 $viDu[] = ['card_id' => $cardId, 'sort' => $so, 'sentence' => $v['de'],
-                    'translations' => $v['en'] !== null ? json_encode(['en' => $v['en']], JSON_UNESCAPED_UNICODE) : null,
+                    'translations' => $dich !== [] ? json_encode($dich, JSON_UNESCAPED_UNICODE) : null,
                     'is_manual' => 0, 'source_id' => $nguonId, 'created_at' => $this->bay, 'updated_at' => $this->bay];
                 $so++;
             }

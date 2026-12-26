@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Support\MeoGiong;
 use App\Support\NhapLernweb\GhiThe;
 use App\Support\NoiDung;
 use Illuminate\Console\Command;
@@ -9,7 +10,7 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * Đếm độ đầy đủ của nội dung theo cấp trong database (docs/viec-hoan-thien-a1-a2.md, chặng 1): thẻ từ có nghĩa Việt, Anh, câu ví dụ,
- * bản dịch của ví dụ, ảnh; chương, khối, bộ, câu của khoá học. Chỉ đọc, chỉ in số đếm và mã (chạy được trên web thật và bản diễn tập).
+ * bản dịch của ví dụ, mẹo giống từ, ảnh; chương, khối, bộ, câu của khoá học. Chỉ đọc, chỉ in số đếm và mã (chạy được trên web thật và bản diễn tập).
  */
 class SoatCap extends Command
 {
@@ -65,23 +66,25 @@ class SoatCap extends Command
             ->where('cards.level', $cap)->where('cards.status', 'published')->whereNull('cards.deleted_at');
         $nghia = fn (string $l) => $q()->whereExists(fn ($c) => $c->selectRaw('1')->from('card_translations as t')->whereColumn('t.card_id', 'cards.id')
             ->where('t.lang', $l)->where('t.meaning', '<>', ''))->count();
-        $viDu = $viDuVi = $viDuEn = 0;
+        $viDu = $viDuVi = $viDuEn = $meo = 0;
 
-        // Câu ví dụ chính của mỗi thẻ (sort nhỏ nhất); đọc theo lô, giải mã JSON trong PHP (không phụ thuộc hàm JSON của database)
-        $q()->select('cards.id')->orderBy('cards.id')->chunk(1000, function ($lo) use (&$viDu, &$viDuVi, &$viDuEn) {
-            $cau = DB::table('card_examples')->whereIn('card_id', $lo->pluck('id')->all())->orderBy('sort')->get(['card_id', 'translations'])->unique('card_id');
+        // Thẻ có bản dịch khi một câu ví dụ bất kỳ của nó có (phiên học lấy câu có bản dịch tiếng giao diện); đọc theo lô, giải mã JSON
+        // trong PHP (không phụ thuộc hàm JSON của database)
+        $q()->select(['cards.id', 'cards.extra'])->orderBy('cards.id')->chunk(1000, function ($lo) use (&$viDu, &$viDuVi, &$viDuEn, &$meo) {
+            $meo += $lo->filter(fn ($t) => MeoGiong::cuaExtra($t->extra) !== null)->count();
 
-            foreach ($cau as $v) {
-                $dich = is_string($v->translations) ? json_decode($v->translations, true) : null;
+            foreach (DB::table('card_examples')->whereIn('card_id', $lo->pluck('id')->all())->get(['card_id', 'translations'])->groupBy('card_id') as $cau) {
+                $dich = $cau->map(fn ($v) => is_string($v->translations) ? json_decode($v->translations, true) : null)->filter(fn ($d) => is_array($d));
+                $co = fn (string $l) => $dich->contains(fn ($d) => trim((string) ($d[$l] ?? '')) !== '') ? 1 : 0;
                 $viDu++;
-                $viDuVi += is_array($dich) && trim((string) ($dich['vi'] ?? '')) !== '' ? 1 : 0;
-                $viDuEn += is_array($dich) && trim((string) ($dich['en'] ?? '')) !== '' ? 1 : 0;
+                $viDuVi += $co('vi');
+                $viDuEn += $co('en');
             }
         });
 
         return [
             'tong' => $q()->count(), 'nghia_vi' => $nghia('vi'), 'nghia_en' => $nghia('en'), 'co_vi_du' => $viDu, 'vi_du_vi' => $viDuVi, 'vi_du_en' => $viDuEn,
-            'danh_tu' => $q()->where('cards.pos', 'noun')->count(),
+            'danh_tu' => $q()->where('cards.pos', 'noun')->count(), 'co_meo' => $meo,
             'co_anh' => $q()->where('cards.image', 'like', 'p-%')->count(),
             'danh_tu_chua_anh' => $q()->where('cards.pos', 'noun')->where(fn ($c) => $c->whereNull('cards.image')->orWhere('cards.image', 'not like', 'p-%'))->count(),
         ];

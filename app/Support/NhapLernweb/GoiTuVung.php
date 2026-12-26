@@ -24,8 +24,8 @@ final class GoiTuVung
 
     private const GIONG = GhiThe::GIONG;
 
-    /** Khoá extra mà bản V6 không có: giữ giá trị đang có ở thẻ (patterns do gói cum-tu ghi từ đợt 11). */
-    private const GIU_EXTRA = ['article_variants', 'patterns', 'register'];
+    /** Khoá extra mà bản V6 không có: giữ giá trị đang có ở thẻ (patterns do gói cum-tu ghi từ đợt 11, gender_tip do gói tu-vi). */
+    private const GIU_EXTRA = ['article_variants', 'gender_tip', 'patterns', 'register'];
 
     private BaoCao $bc;
 
@@ -259,7 +259,7 @@ final class GoiTuVung
                 'card_key' => 'lw-'.($them ? 'x' : 'v')."-{$m[2]}-{$m[3]}", 'chu_de' => $maChuDe,
                 'front' => $truoc, 'article' => $maoTu, 'gender' => $soNhieu === '(Pl.)' ? 'p' : (self::GIONG[$maoTu] ?? null),
                 'forms' => $soNhieu === '(Pl.)' ? null : $soNhieu, 'pos' => $loai, 'level' => $cap, 'lektion' => $baiMa,
-                'source_topic' => (string) ($r['chapter_or_level'] ?? ''), 'extra' => $extra,
+                'source_topic' => (string) ($r['chapter_or_level'] ?? ''), 'extra' => $extra, 'giu_extra' => ['gender_tip'],
                 'nghia' => $nghia,
                 'vi_du' => $viDu !== '' ? [['de' => $viDu, 'en' => is_string($r['example_en'] ?? null) && trim($r['example_en']) !== '' ? trim($r['example_en']) : null]] : [],
                 'goc' => mb_strtolower($goc !== '' ? $goc : $hien),

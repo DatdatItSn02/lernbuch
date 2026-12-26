@@ -1,7 +1,8 @@
 import { DongDang, TuDuc } from '../../../components/Article';
 import { AudioButton } from '../../../components/AudioButton';
+import { MeoGiong } from '../../../components/theTu/MeoGiong';
 import type { TheHoc } from '../../../lib/hoc';
-import { cacNghiaHien } from '../../../lib/luyen';
+import { cacNghiaHien, dichCau } from '../../../lib/luyen';
 import { useStore } from '../../../state/store';
 import { useTaiKhoan } from '../../../state/taiKhoan';
 import { so, t } from '../../../i18n';
@@ -50,16 +51,26 @@ export function BuocTheTu({
             matSau={(c) => {
                 const ngu = cacNghiaHien(c, settings.langs);
                 const nghia = ngu.length > 0 ? ngu.map((l) => c.meanings[l]) : [c.meanings.en ?? c.meanings.vi ?? ''];
+                const dich = dichCau(c.example, settings.langs);
                 return (
                     <>
+                        {/* Nghĩa chính chữ lớn, tiếng khác nhỏ hơn: như mặt sau Flashcard */}
                         {nghia.map((n, i) => (
-                            <span key={i} className="block text-title font-bold">
+                            <span key={i} lang={ngu[i]} className={i === 0 ? 'block text-title font-bold' : 'mt-0.5 block text-ink-2'}>
                                 {n}
                             </span>
                         ))}
+                        <MeoGiong the={c} className="mt-3" />
                         {c.example?.sentence && (
-                            <span lang="de" className="mt-2 block text-label text-ink-2">
-                                {c.example.sentence}
+                            <span className="mt-3 block leading-snug">
+                                <span lang="de" className="block">
+                                    {c.example.sentence}
+                                </span>
+                                {dich && (
+                                    <span lang={dich.tieng} className="mt-0.5 block text-label text-ink-2">
+                                        {dich.chu}
+                                    </span>
+                                )}
                             </span>
                         )}
                     </>

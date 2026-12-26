@@ -38,6 +38,7 @@ import { DuoiO } from '../../components/ThanhNhap';
 import { O_GO_DUC, useNutNhap } from '../../lib/banPhim';
 import { KhungTheL } from './KhungTheL';
 import { PhienAm } from '../../components/MoRongThe';
+import { MeoGiong } from '../../components/theTu/MeoGiong';
 import { TuLon } from '../../components/theTu/TuLon';
 
 /** Thẻ sai quay lại trong phiên tối đa chừng này lần (để luyện, không tính vào tiến độ). */
@@ -196,6 +197,7 @@ function DapAnThe({ the, langs, hienTu = true, nghia = 'het', sai = false, coGia
                         ))}
                 </div>
             </div>
+            <MeoGiong the={the} className="mt-4" />
             {coGiaiThich && <GiaiThich chu={the.explain} />}
             {the.example && (
                 <div className="mt-4 flex items-center gap-3 rounded-md bg-sunken p-3">

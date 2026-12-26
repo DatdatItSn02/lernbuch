@@ -523,7 +523,9 @@ final class PhienHoc
         $dong = NoiDung::cacThe($user)->whereIn('cards.id', $ids)->get([...NoiDung::cotTomTat(), 'cards.topic_id'])->keyBy('id');
         $nhieu = in_array($cheDo, self::CHE_DO_CO_NHIEU, true) ? self::dapAnNhieu($user, $dong->values()->all()) : null;
         $tomTat = collect(NoiDung::tomTat($dong->values(), $user))->keyBy('id');
-        $viDu = DB::table('card_examples')->whereIn('card_id', $ids)->where('sort', 0)->get(['card_id', 'sentence', 'translations'])->keyBy('card_id');
+        // Câu ví dụ của phiên: câu có bản dịch tiếng giao diện, không có thì câu đầu (sort nhỏ nhất)
+        $viDu = DB::table('card_examples')->whereIn('card_id', $ids)->orderBy('sort')->get(['card_id', 'sentence', 'translations'])
+            ->groupBy('card_id')->map(fn ($ds) => NoiDung::xepViDu($ds)[0]);
         $tienDo = DB::table('card_progress')->where('user_id', $user->id)->whereIn('card_id', $ids)
             ->get(['card_id', 'box', 'due_at', 'lapses', 'last_seen_at', 'stability', 'difficulty', 'suspended_at'])->keyBy('card_id');
         $fsrs = LichOn::fsrsTu() !== null;
@@ -557,6 +559,8 @@ final class PhienHoc
     /**
      * Đáp án nhiễu như Lernbuch: thẻ khác cùng loại thẻ và cùng loại từ, ưu tiên cùng chủ đề; thiếu (dưới 4) thì thêm
      * thẻ bất kỳ cùng loại thẻ. Bỏ thẻ trùng mặt trước hay trùng nghĩa tiếng Việt với thẻ đang hỏi, để không có hai đáp án đúng.
+     * Nghĩa của đáp án nhiễu cùng một thứ tiếng với nghĩa của thẻ đang hỏi: thẻ đã có nghĩa tiếng Việt nằm lẫn thẻ chỉ có nghĩa
+     * tiếng Anh thì đáp án khác tiếng lộ ngay là sai (hoàn thiện A1, A2 chặng 3).
      * Lấy một lần cho cả phiên: thẻ của các chủ đề trong phiên, chỉ khi thiếu mới lấy thêm thẻ ngẫu nhiên.
      *
      * @param  list<stdClass>  $the  thẻ của phiên (cột tóm tắt và topic_id)
@@ -567,38 +571,78 @@ final class PhienHoc
         $cot = ['cards.id', 'cards.collection', 'cards.topic_id', 'cards.front', 'cards.article', 'cards.gender', 'cards.pos'];
         $chuDe = array_values(array_unique(array_filter(array_map(fn (stdClass $t) => $t->topic_id !== null ? (int) $t->topic_id : null, $the))));
         $kho = NoiDung::cacThe($user)->whereIn('cards.topic_id', $chuDe)->get($cot)->keyBy('id')->all();
-        $thieu = function (stdClass $t) use ($kho): bool {
-            $cungLoaiTu = array_filter($kho, fn (stdClass $x) => $x->collection === $t->collection && $x->pos === $t->pos && (int) $x->id !== (int) $t->id);
+        [$nghia, $giai] = NoiDung::nghiaVaGiaiThich(array_map('intval', array_keys($kho + array_column($the, null, 'id'))));
+        // Tiếng của nghĩa chính của từng thẻ đang hỏi (tiếng giao diện, rồi en, rồi vi); thẻ không có nghĩa nào thì ''
+        $tieng = array_map(fn (stdClass $t): string => NoiDung::tiengChinh($nghia[(int) $t->id] ?? []) ?? '', $the);
+        $thieu = [];
 
-            return count($cungLoaiTu) < self::SO_NHIEU;
-        };
-        $boThieu = array_values(array_unique(array_map(fn (stdClass $t) => (string) $t->collection, array_filter($the, $thieu))));
+        foreach ($the as $i => $t) {
+            $cung = array_filter($kho, fn (stdClass $x) => $x->collection === $t->collection && $x->pos === $t->pos && (int) $x->id !== (int) $t->id
+                && trim($nghia[(int) $x->id][$tieng[$i]] ?? '') !== '');
 
-        if ($boThieu !== []) {
-            // Chủ đề nhỏ ít thẻ: thêm thẻ ngẫu nhiên cùng loại thẻ (một lần cho cả phiên)
-            foreach (NoiDung::cacThe($user)->whereIn('cards.collection', $boThieu)->inRandomOrder()->limit(self::SO_NHIEU * 10)->get($cot) as $x) {
-                $kho[(int) $x->id] ??= $x;
+            if (count($cung) < self::SO_NHIEU) {
+                $thieu["{$t->collection} {$tieng[$i]}"] = [(string) $t->collection, $tieng[$i]];
             }
         }
 
-        [$nghia, $giai] = NoiDung::nghiaVaGiaiThich(array_map('intval', array_keys($kho + array_column($the, null, 'id'))));
+        $them = [];
+
+        foreach ($thieu as [$bo, $l]) {
+            // Chủ đề nhỏ ít thẻ: thêm thẻ ngẫu nhiên cùng loại thẻ (một lần cho mỗi loại thẻ và tiếng). Thẻ hệ thống nào cũng có nghĩa
+            // tiếng Anh nên chỉ các tiếng khác mới phải lọc
+            $q = NoiDung::cacThe($user)->where('cards.collection', $bo)
+                ->when($l !== '' && $l !== 'en', fn (Builder $q) => $q->whereExists(fn (Builder $c) => $c->selectRaw('1')->from('card_translations as ct')
+                    ->whereColumn('ct.card_id', 'cards.id')->where('ct.lang', $l)));
+
+            foreach ($q->inRandomOrder()->limit(self::SO_NHIEU * 10)->get($cot) as $x) {
+                if (! isset($kho[(int) $x->id])) {
+                    $them[(int) $x->id] = $x;
+                }
+            }
+        }
+
+        if ($them !== []) {
+            $kho += $them;
+            [$nghiaThem, $giaiThem] = NoiDung::nghiaVaGiaiThich(array_values(array_diff(array_keys($them), array_keys($nghia))));
+            $nghia += $nghiaThem;
+            $giai += $giaiThem;
+        }
+
         $ra = [];
 
-        // Đức–Anh đợt 1: so nghĩa chính theo tiếng giao diện (thẻ chỉ có nghĩa en vẫn có đáp án nhiễu khác nghĩa)
-        $chinh = array_map(fn (array $n) => NoiDung::nghiaChinh($n), $nghia);
-
-        foreach ($the as $t) {
+        foreach ($the as $i => $t) {
             $id = (int) $t->id;
-            $nghiaT = $chinh[$id] ?? '';
-            $hopLe = fn (stdClass $x) => (int) $x->id !== $id && $x->collection === $t->collection
-                && mb_strtolower((string) $x->front) !== mb_strtolower((string) $t->front)
-                && ($chinh[(int) $x->id] ?? '') !== '' && mb_strtolower($chinh[(int) $x->id]) !== mb_strtolower($nghiaT);
-            $cungLoaiTu = array_filter($kho, fn (stdClass $x) => $hopLe($x) && $x->pos === $t->pos);
-            $cungChuDe = array_filter($cungLoaiTu, fn (stdClass $x) => (int) $x->topic_id === (int) $t->topic_id);
-            $chon = [...self::tron($cungChuDe), ...self::tron(array_diff_key($cungLoaiTu, $cungChuDe))];
+            $l = $tieng[$i];
+            // Đức–Anh đợt 1: so nghĩa theo tiếng của thẻ đang hỏi; thẻ khác không có tiếng đó thì so nghĩa chính của nó
+            $chu = fn (stdClass $x) => trim($nghia[(int) $x->id][$l] ?? '') !== '' ? $nghia[(int) $x->id][$l] : NoiDung::nghiaChinh($nghia[(int) $x->id] ?? []);
+            $nghiaT = mb_strtolower($chu($t));
+            $nhom = [[], [], [], [], []];
 
-            if (count($chon) < 4) {
-                $chon = [...$chon, ...self::tron(array_diff_key(array_filter($kho, $hopLe), $cungLoaiTu))];
+            foreach ($kho as $x) {
+                $nghiaX = (int) $x->id !== $id && $x->collection === $t->collection && mb_strtolower((string) $x->front) !== mb_strtolower((string) $t->front) ? $chu($x) : '';
+
+                if ($nghiaX === '' || mb_strtolower($nghiaX) === $nghiaT) {
+                    continue;
+                }
+
+                $cungTieng = trim($nghia[(int) $x->id][$l] ?? '') !== '';
+                $cungLoaiTu = $x->pos === $t->pos;
+                $nhom[match (true) {
+                    $cungTieng && $cungLoaiTu && (int) $x->topic_id === (int) $t->topic_id => 0,
+                    $cungTieng && $cungLoaiTu => 1,
+                    $cungTieng => 2,
+                    $cungLoaiTu => 3,
+                    default => 4,
+                }][] = $x;
+            }
+
+            $chon = [...self::tron($nhom[0]), ...self::tron($nhom[1])];
+
+            // Chưa đủ thì lấy lần lượt: cùng tiếng khác loại từ, cùng loại từ khác tiếng, rồi thẻ bất kỳ
+            foreach ([2, 3, 4] as $n) {
+                if (count($chon) < 4) {
+                    $chon = [...$chon, ...self::tron($nhom[$n])];
+                }
             }
 
             $ra[$id] = array_slice($chon, 0, self::SO_NHIEU);

@@ -65,6 +65,17 @@ describe('Chế độ luyện ở giao diện L', () => {
         expect(o.className).toContain('border-success-ink');
     });
 
+    // Hoàn thiện A1, A2 chặng 3: gõ sai mạo từ thì mẹo giống từ hiện ngay ở đáp án
+    it('Typing: mẹo giống từ không hiện lúc đang gõ, hiện sau khi trả lời', async () => {
+        mo('/hoc?che-do=typing', phienMau([{ ...theHoc(10), gender_tip: { kind: 'ending', ending: '-e' } }], { mode: 'typing' }));
+        const o = await screen.findByRole('textbox', { name: 'Câu trả lời' });
+        expect(document.querySelector('[data-meo-giong]')).toBeNull();
+        fireEvent.change(o, { target: { value: 'der Zahl' } });
+        fireEvent.keyDown(o, { key: 'Enter' });
+        expect(screen.getAllByRole('status').some((x) => x.textContent?.startsWith('Sai mạo từ'))).toBe(true);
+        expect(document.querySelector('[data-meo-giong]')?.textContent).toBe('Mẹo: Đuôi -e: phần lớn là die.');
+    });
+
     it('Đặt câu: đề là bản dịch của câu; câu chưa có bản dịch thì đề là nghĩa của từ', async () => {
         const cau = (translations: object) => ({ sentence: 'Die Zahl ist groß.', translations });
         mo('/hoc?che-do=sentence', phienMau([{ ...theHoc(10), example: cau({ vi: 'Con số này lớn.' }) }, { ...theHoc(8), example: cau({}) }], { mode: 'sentence' }));

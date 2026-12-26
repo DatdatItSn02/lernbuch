@@ -39,6 +39,10 @@ final class NguonMacDinh
         'lernbuch-de-thi' => [
             'name' => 'Lernbuch Übungstests', 'license' => 'tự soạn (AI soạn, người duyệt)', 'commercial_use' => 'allowed', 'attribution' => null, 'url' => null,
         ],
+        // Hoàn thiện A1, A2 chặng 3: nghĩa Việt, câu ví dụ, mẹo giống từ lấy từ bộ thẻ từ người dùng tự soạn (gói tu-vi, 26/12/2026)
+        'lernbuch-tu-vi' => [
+            'name' => 'Lernbuch từ vựng Đức–Việt', 'license' => 'tự soạn', 'commercial_use' => 'allowed', 'attribution' => null, 'url' => null,
+        ],
         'wiktionary-de' => [
             'name' => 'German Wiktionary (Kaikki, Wiktextract), ipa-dict', 'license' => 'CC BY-SA 4.0', 'commercial_use' => 'allowed',
             'attribution' => 'Pronunciations (IPA) and word data: German Wiktionary contributors, CC BY-SA 4.0, via Kaikki.org (Wiktextract). Additional pronunciations: ipa-dict (MIT).',

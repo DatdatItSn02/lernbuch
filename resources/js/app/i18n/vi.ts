@@ -2763,4 +2763,25 @@ export const vi = {
             nguPhap: 'Ngữ pháp',
         },
     },
+    // Mẹo nhớ giống từ (hoàn thiện A1, A2 chặng 3); {giong}, {thuong} là mạo từ tô màu
+    meoGiong: {
+        nhan: 'Mẹo:',
+        ghep: 'Từ ghép {dau} + {cuoi}: giống theo từ cuối.',
+        duoi: 'Đuôi {duoi}: {giong}.',
+        duoiThuong: 'Đuôi {duoi}: thường là {giong}.',
+        duoiE: 'Đuôi {duoi}: phần lớn là {giong}.',
+        duoiIn: 'Người nữ, đuôi {duoi}: {giong}.',
+        duoiEr: 'Người hoặc máy móc, đuôi {duoi}: {giong}.',
+        duoiEnt: 'Người có đuôi {duoi}: {giong}.',
+        ngoaiLe: 'Ngoại lệ: đuôi {duoi} thường là {thuong}, từ này là {giong}.',
+        nguoi: 'Người nam: {der}, người nữ: {die}.',
+        nhom: {
+            time: 'Ngày, tháng, mùa, buổi: {giong}.',
+            direction: 'Phương hướng: {giong}.',
+            weather: 'Mưa, gió, tuyết: {giong}.',
+            language: 'Tên ngôn ngữ: {giong}.',
+            infinitive: 'Động từ dùng làm danh từ: {giong}.',
+            ge: 'Nhiều từ bắt đầu bằng {ge} là {giong}.',
+        },
+    },
 };

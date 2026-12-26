@@ -33,6 +33,16 @@ describe('Thẻ từ (API)', () => {
         await waitFor(() => expect(document.title).toBe('das Brötchen · Lernbuch'));
     });
 
+    // Hoàn thiện A1, A2 chặng 3
+    it('mẹo giống từ nằm ngay dưới nghĩa, trước câu ví dụ; thẻ không có mẹo thì không có', async () => {
+        await mo(1, tuyenThe(1, { gender_tip: { kind: 'compound', first: 'Früh', last: 'Brötchen' } }));
+        const panel = screen.getByRole('tabpanel');
+        const meo = panel.querySelector('[data-meo-giong]') as HTMLElement;
+        expect(meo.textContent).toBe('Mẹo: Từ ghép Früh + das Brötchen: giống theo từ cuối.');
+        expect(panel.querySelector('[data-nghia-chinh]')!.compareDocumentPosition(meo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(meo.compareDocumentPosition(panel.querySelector('[data-vi-du]')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
     it('tab Nghĩa và ví dụ: nghĩa tiếng giao diện chữ lớn, hai tiếng kia nhỏ hơn; câu ví dụ kèm bản dịch; mẹo trong ô Mẹo', async () => {
         await mo(1);
         const panel = screen.getByRole('tabpanel');

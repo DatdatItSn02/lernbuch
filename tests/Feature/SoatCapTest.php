@@ -29,18 +29,22 @@ function themSoatCap(int $cap, array $truoc): array
 
 it('đếm thẻ từ theo cấp: nghĩa, ví dụ, bản dịch, ảnh; thẻ nháp, thẻ riêng không tính', function () {
     expect(themSoatCap(1, $this->truoc[1]))->toBe(['tong' => 13, 'nghia_vi' => 0, 'nghia_en' => 13, 'co_vi_du' => 13, 'vi_du_vi' => 0, 'vi_du_en' => 4,
-        'danh_tu' => 7, 'co_anh' => 0, 'danh_tu_chua_anh' => 7])
+        'danh_tu' => 7, 'co_meo' => 0, 'co_anh' => 0, 'danh_tu_chua_anh' => 7])
         ->and(themSoatCap(2, $this->truoc[2])['tong'])->toBe(1);
 
     $id = DB::table('cards')->where('card_key', 'lw-v-00003-1')->value('id');
     DB::table('cards')->where('id', $id)->update(['image' => 'p-name']);
     DB::table('card_translations')->insert(['card_id' => $id, 'lang' => 'vi', 'meaning' => 'tên']);
-    DB::table('card_examples')->where('card_id', $id)->where('sort', 0)->update(['translations' => json_encode(['en' => 'x', 'vi' => 'Tên tôi là Tom.'])]);
+    // Bản dịch tiếng Việt nằm ở câu thứ hai vẫn tính là thẻ có câu ví dụ tiếng Việt
+    DB::table('card_examples')->where('card_id', $id)->where('sort', 1)->update(['translations' => json_encode(['en' => 'x', 'vi' => 'Tên bạn là gì?'])]);
+    DB::table('cards')->where('id', $id)->update(['extra' => json_encode(['gender_tip' => ['kind' => 'exception', 'ending' => '-e', 'usual' => 'die']])]);
+    // Mẹo sai dạng không tính
+    DB::table('cards')->where('card_key', 'lw-v-00007-1')->update(['extra' => json_encode(['gender_tip' => ['kind' => 'khac']])]);
     // Mã OpenMoji cũ không phải ảnh chụp
     DB::table('cards')->where('card_key', 'lw-v-00006-1')->update(['image' => '1F600']);
     DB::table('cards')->where('card_key', 'lw-v-00001-1')->update(['status' => 'draft']);
 
-    expect(themSoatCap(1, $this->truoc[1]))->toMatchArray(['tong' => 12, 'nghia_vi' => 1, 'vi_du_vi' => 1, 'co_anh' => 1, 'danh_tu_chua_anh' => 6]);
+    expect(themSoatCap(1, $this->truoc[1]))->toMatchArray(['tong' => 12, 'nghia_vi' => 1, 'vi_du_vi' => 1, 'co_meo' => 1, 'co_anh' => 1, 'danh_tu_chua_anh' => 6]);
 });
 
 it('đếm khoá học: chương, khối, bộ, câu; bộ ẩn hay hết câu thì báo mã khối', function () {

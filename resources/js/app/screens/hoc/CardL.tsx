@@ -7,6 +7,7 @@ import { AnhThe } from '../../components/AnhTu';
 import { GiaiThich } from '../../components/GiaiThich';
 import { Kbd } from '../../components/Kbd';
 import { PhienAm } from '../../components/MoRongThe';
+import { MeoGiong } from '../../components/theTu/MeoGiong';
 import { TuLon } from '../../components/theTu/TuLon';
 import { cacNghiaHien, dichCau } from '../../lib/luyen';
 import { GRADES, formatInterval, xemTruoc, type Grade } from '../../lib/srs';
@@ -72,6 +73,7 @@ export function CardL(props: CardProps) {
                                         {nghia.length === 0 && <p className="text-ink-2">{t('hoc.tatNghia')}</p>}
                                     </div>
                                     <div className="text-left">
+                                        <MeoGiong the={card} className="mt-4" />
                                         <GiaiThich chu={card.explain} />
                                         {example && (
                                             <div className="mt-4 flex items-center gap-3 rounded-md bg-sunken p-3">

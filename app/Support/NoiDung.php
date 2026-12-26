@@ -160,19 +160,50 @@ final class NoiDung
      */
     public static function nghiaChinh(array $nghia, ?string $tieng = null): string
     {
-        foreach (array_unique([$tieng ?? App::getLocale(), 'en', 'vi']) as $l) {
-            if (isset($nghia[$l]) && trim($nghia[$l]) !== '') {
-                return $nghia[$l];
+        $l = self::tiengChinh($nghia, $tieng);
+
+        return $l !== null ? (string) $nghia[$l] : '';
+    }
+
+    /**
+     * Tiếng của nghĩa chính (nghiaChinh); thẻ không có nghĩa nào thì null.
+     *
+     * @param  array<string, string>  $nghia  tiếng => nghĩa
+     */
+    public static function tiengChinh(array $nghia, ?string $tieng = null): ?string
+    {
+        foreach (array_unique([$tieng ?? App::getLocale(), 'en', 'vi', ...array_keys($nghia)]) as $l) {
+            if (isset($nghia[$l]) && trim((string) $nghia[$l]) !== '') {
+                return (string) $l;
             }
         }
 
-        foreach ($nghia as $chu) {
-            if (trim((string) $chu) !== '') {
-                return (string) $chu;
+        return null;
+    }
+
+    /**
+     * Xếp câu ví dụ của một thẻ theo tiếng giao diện: câu có bản dịch tiếng đó đứng trước, trong mỗi nhóm giữ thứ tự cũ (sort). Thẻ có
+     * câu dịch tiếng Anh và câu dịch tiếng Việt thì mỗi người gặp câu mình đọc được bản dịch.
+     *
+     * @param  iterable<stdClass>  $cau  dòng card_examples có cột translations, đã theo sort
+     * @return list<stdClass>
+     */
+    public static function xepViDu(iterable $cau, ?string $tieng = null): array
+    {
+        $tieng ??= App::getLocale();
+        $co = $khong = [];
+
+        foreach ($cau as $c) {
+            $dich = is_string($c->translations) ? json_decode($c->translations, true) : null;
+
+            if (is_array($dich) && is_string($dich[$tieng] ?? null) && trim($dich[$tieng]) !== '') {
+                $co[] = $c;
+            } else {
+                $khong[] = $c;
             }
         }
 
-        return '';
+        return [...$co, ...$khong];
     }
 
     public static function tenTheoNgonNgu(?string $vi, ?string $en): string
@@ -264,6 +295,8 @@ final class NoiDung
                 ...(($sac = self::sacThai($t->extra ?? null)) !== null ? ['register' => $sac] : []),
                 // Đức–Anh đợt 1: phiên âm IPA, chỉ có khi thẻ có
                 ...(($ipa = self::ipa($t->extra ?? null)) !== null ? ['ipa' => $ipa] : []),
+                // Hoàn thiện A1, A2 chặng 3: mẹo giống từ (dạng mã, app viết thành câu), chỉ có khi thẻ có
+                ...(($meo = MeoGiong::cuaExtra($t->extra ?? null)) !== null ? ['gender_tip' => $meo] : []),
                 // Việc từ, nghe, đọc C2: lời giải thích theo tiếng giao diện, chỉ có khi thẻ có
                 ...(isset($giai[$id]) ? ['explain' => $giai[$id]] : []),
                 ...(isset($muc[$id]) ? ['box' => $muc[$id]] : []),

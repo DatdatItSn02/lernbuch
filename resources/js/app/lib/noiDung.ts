@@ -4,6 +4,14 @@ import { so, t, type Khoa } from '../i18n';
 export type MaoTu = 'der' | 'die' | 'das';
 export type NgonNguNghia = 'vi' | 'en' | 'zh';
 
+/** Mẹo nhớ giống từ ở dạng mã (máy chủ: App\Support\MeoGiong); câu viết theo tiếng giao diện ở components/theTu/MeoGiong.tsx. */
+export type MeoGiong =
+    | { kind: 'compound'; first: string; last: string }
+    | { kind: 'ending'; ending: string; often?: true }
+    | { kind: 'group'; group: 'time' | 'direction' | 'weather' | 'language' | 'infinitive' | 'ge' }
+    | { kind: 'exception'; ending: string; usual: MaoTu }
+    | { kind: 'person' };
+
 /** Tóm tắt thẻ trong danh sách. word = mặt trước bỏ mạo từ đứng đầu (để tô màu mạo từ riêng). */
 export type TheTomTat = {
     id: number;
@@ -39,6 +47,8 @@ export type TheTomTat = {
     explain?: string;
     /** Đức–Anh đợt 1: phiên âm IPA (không có dấu /), chỉ có khi thẻ có. */
     ipa?: string;
+    /** Hoàn thiện A1, A2 chặng 3: mẹo nhớ giống từ của danh từ, chỉ có khi thẻ có. */
+    gender_tip?: MeoGiong;
 };
 
 export type DemCap = { level: number; count: number };

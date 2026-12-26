@@ -24,8 +24,8 @@ class NhapLernwebTatCa extends Command
 
     protected $description = 'Nhập đủ các gói Lernweb Đức–Anh theo thứ tự, tự kiểm số lượng';
 
-    /** Thứ tự cố định và thư mục con của từng gói (gói nghe đọc database, nhận thư mục gốc). */
-    public const GOI = ['tu-vung' => 'lo-trinh', 'tu-chu-de' => 'lo-trinh', 'cum-tu' => 'lo-trinh', 'khoa-hoc' => 'lo-trinh', 'doc' => 'lesen', 'viet' => 'schreiben', 'noi' => 'sprechen', 'nghe' => null];
+    /** Thứ tự cố định và thư mục con của từng gói (gói tu-vi đọc file trong mã nguồn, gói nghe đọc database: nhận thư mục gốc). */
+    public const GOI = ['tu-vung' => 'lo-trinh', 'tu-chu-de' => 'lo-trinh', 'cum-tu' => 'lo-trinh', 'tu-vi' => null, 'khoa-hoc' => 'lo-trinh', 'doc' => 'lesen', 'viet' => 'schreiben', 'noi' => 'sprechen', 'nghe' => null];
 
     public function handle(): int
     {
@@ -79,6 +79,7 @@ class NhapLernwebTatCa extends Command
             $kq = match (true) {
                 $ma === 0 => 'xong',
                 $ma === 2 && $goi === 'nghe' && ! $ghi && str_contains($chu, 'khoa-hoc') => 'chờ khoa-hoc',
+                $ma === 2 && $goi === 'tu-vi' && ! $ghi && str_contains($chu, 'tu-vung') => 'chờ tu-vung',
                 $ma === 2 => 'thiếu',
                 default => 'lỗi',
             };

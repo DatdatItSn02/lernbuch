@@ -644,6 +644,27 @@
     "ok": true
    },
    {
+    "fg": "der",
+    "bg": "gp-meo-nen",
+    "ratio": 6.05,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "die",
+    "bg": "gp-meo-nen",
+    "ratio": 6.38,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "das",
+    "bg": "gp-meo-nen",
+    "ratio": 5.43,
+    "need": 4.5,
+    "ok": true
+   },
+   {
     "fg": "success-ink",
     "bg": "gp-meo-nen",
     "ratio": 6.77,
@@ -1334,6 +1355,27 @@
     "fg": "ink",
     "bg": "gp-nho-nen",
     "ratio": 12.61,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "der",
+    "bg": "gp-meo-nen",
+    "ratio": 6.94,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "die",
+    "bg": "gp-meo-nen",
+    "ratio": 6.52,
+    "need": 4.5,
+    "ok": true
+   },
+   {
+    "fg": "das",
+    "bg": "gp-meo-nen",
+    "ratio": 7.49,
     "need": 4.5,
     "ok": true
    },
@@ -2040,6 +2082,27 @@
     "ok": true
    },
    {
+    "fg": "der",
+    "bg": "gp-meo-nen",
+    "ratio": 10.0,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "die",
+    "bg": "gp-meo-nen",
+    "ratio": 10.32,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "das",
+    "bg": "gp-meo-nen",
+    "ratio": 9.54,
+    "need": 7.0,
+    "ok": true
+   },
+   {
     "fg": "success-ink",
     "bg": "gp-meo-nen",
     "ratio": 7.05,
@@ -2730,6 +2793,27 @@
     "fg": "ink",
     "bg": "gp-nho-nen",
     "ratio": 16.98,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "der",
+    "bg": "gp-meo-nen",
+    "ratio": 11.49,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "die",
+    "bg": "gp-meo-nen",
+    "ratio": 11.09,
+    "need": 7.0,
+    "ok": true
+   },
+   {
+    "fg": "das",
+    "bg": "gp-meo-nen",
+    "ratio": 12.22,
     "need": 7.0,
     "ok": true
    },

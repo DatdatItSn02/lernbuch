@@ -211,10 +211,10 @@ final class CongKhai
     /** @return array{sentence: string, translation: string|null}|null */
     private static function viDu(int $id, string $tieng): ?array
     {
-        $v = DB::table('card_examples')->leftJoin('content_sources as ns', 'ns.id', '=', 'card_examples.source_id')
+        $v = NoiDung::xepViDu(DB::table('card_examples')->leftJoin('content_sources as ns', 'ns.id', '=', 'card_examples.source_id')
             ->where('card_examples.card_id', $id)
             ->where(fn (Builder $q) => $q->whereNull('card_examples.source_id')->orWhereIn('ns.commercial_use', self::NGUON_DUOC))
-            ->orderBy('card_examples.sort')->first(['card_examples.sentence', 'card_examples.translations']);
+            ->orderBy('card_examples.sort')->get(['card_examples.sentence', 'card_examples.translations']), $tieng)[0] ?? null;
 
         if ($v === null) {
             return null;

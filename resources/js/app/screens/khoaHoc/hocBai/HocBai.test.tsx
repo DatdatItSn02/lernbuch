@@ -615,6 +615,30 @@ describe("Trình học: thẻ thật của bài (đợt 3b)", () => {
         expect(await cacLuot()).toHaveLength(2);
     });
 
+    // Hoàn thiện A1, A2 chặng 3: nghĩa Việt, câu ví dụ có bản dịch, mẹo giống từ
+    it("mặt sau: nghĩa chính chữ lớn, tiếng khác nhỏ hơn; mẹo giống từ; câu ví dụ kèm bản dịch; mặt trước chưa lộ gì", async () => {
+        coThe([{ ...theHoc(1), gender_tip: { kind: "ending", ending: "-chen" } }]);
+        renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=2");
+        await screen.findByText(/Chọn Nhớ rồi/);
+        expect(document.querySelector("[data-meo-giong]")).toBeNull();
+        lat();
+        const mat = screen.getByRole("button", { pressed: true });
+        const nghia = [...mat.querySelectorAll("[lang=vi], [lang=en]")].slice(0, 2);
+        expect(nghia.map((x) => [x.getAttribute("lang"), x.className.includes("text-title")])).toEqual([["vi", true], ["en", false]]);
+        expect(mat.querySelector("[data-meo-giong]")?.textContent).toBe("Mẹo: Đuôi -chen: das.");
+        expect(mat.textContent).toContain("Ich möchte zwei Brötchen, bitte.Cho tôi hai cái bánh mì nhỏ.");
+    });
+
+    it("thẻ không có mẹo, câu ví dụ chưa có bản dịch: chỉ có câu tiếng Đức", async () => {
+        coThe([{ ...theHoc(1), example: { sentence: "Das Brötchen ist frisch.", translations: {} } }]);
+        renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=2");
+        await screen.findByText(/Chọn Nhớ rồi/);
+        lat();
+        const mat = screen.getByRole("button", { pressed: true });
+        expect(mat.querySelector("[data-meo-giong]")).toBeNull();
+        expect(mat.textContent?.endsWith("Das Brötchen ist frisch.")).toBe(true);
+    });
+
     it("thẻ đã ở hàng ôn (box 2): chỉ xem, không ghi", async () => {
         coThe([theHoc(1, 2)]);
         renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=2");

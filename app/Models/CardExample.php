@@ -7,7 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * Câu ví dụ của thẻ (card_examples), tối đa 4 câu, sort 0 là câu chính (Đặt câu, Hỗn hợp dùng câu này).
+ * Câu ví dụ của thẻ (card_examples), sort 0 là câu chính. Phiên học lấy câu có bản dịch tiếng giao diện, không có thì câu chính
+ * (NoiDung::xepViDu).
  *
  * @property int $id
  * @property int $card_id
@@ -19,7 +20,8 @@ class CardExample extends Model
 {
     use GhiNhatKy;
 
-    public const TOI_DA = 4;
+    /** Số câu tối đa khi sửa ở trang quản trị: dữ liệu Wortschatz có thẻ 5 câu, gói tu-vi thêm một câu có bản dịch tiếng Việt. */
+    public const TOI_DA = 6;
 
     protected $dateFormat = 'U';
 
