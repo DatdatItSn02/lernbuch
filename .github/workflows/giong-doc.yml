@@ -1,0 +1,115 @@
+name: giong-doc
+
+# Tạo file đọc tiếng Đức bằng giọng Lernbuch (Supertonic 3) cho mọi chữ mà app cho nghe (docs/viec-giong-lernbuch.md).
+#   dem: gom danh sách chữ, đếm; danh sách ở nhánh ci-results, thư mục giong-doc/.
+# nguon: dien-tap là database dựng tại chỗ từ dữ liệu trong kho (không đụng web thật); may-chu là đọc nội dung đang có trên web thật
+# (php artisan app:giong-xuat, chỉ đọc).
+# Khi chưa có trên main thì chạy bằng cách sửa tools/giong/chay.json rồi đẩy nhánh work/giong-doc (hay work/giong-doc-chay).
+on:
+  workflow_dispatch:
+    inputs:
+      che_do:
+        description: 'dem: chỉ gom và đếm chữ'
+        type: choice
+        options: [dem]
+        default: dem
+      nguon:
+        description: 'dien-tap: dữ liệu trong kho; may-chu: nội dung đang có trên web thật (chỉ đọc)'
+        type: choice
+        options: [dien-tap, may-chu]
+        default: may-chu
+  push:
+    branches: ['work/giong-doc', 'work/giong-doc-chay']
+    paths: ['tools/giong/chay.json']
+
+permissions:
+  contents: write   # chỉ để ghi kết quả vào nhánh ci-results
+
+concurrency:
+  group: giong-doc
+  cancel-in-progress: false
+
+jobs:
+  gom:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      db:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: lernbuch
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=30
+    env:
+      DB_CONNECTION: mariadb
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_DATABASE: lernbuch
+      DB_USERNAME: root
+      DB_PASSWORD: root
+      CACHE_STORE: file
+      QUEUE_CONNECTION: sync
+      LOG: /tmp/giong-doc.log
+    steps:
+      - uses: actions/checkout@v4
+      - name: Đọc việc cần làm
+        run: |
+          CHE_DO="${{ inputs.che_do }}"; NGUON="${{ inputs.nguon }}"
+          [ -n "$CHE_DO" ] || CHE_DO=$(jq -r .che_do tools/giong/chay.json)
+          [ -n "$NGUON" ] || NGUON=$(jq -r .nguon tools/giong/chay.json)
+          echo "CHE_DO=$CHE_DO" >> "$GITHUB_ENV"; echo "NGUON=$NGUON" >> "$GITHUB_ENV"
+          echo "Việc: $CHE_DO, nguồn: $NGUON" | tee -a "$LOG"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - uses: shivammathur/setup-php@v2
+        if: env.NGUON == 'dien-tap'
+        with:
+          php-version: '8.4'
+          extensions: mbstring, intl, pdo_mysql, pdo_sqlite, zip, bcmath
+          tools: composer:v2
+          coverage: none
+      - uses: actions/cache@v4
+        if: env.NGUON == 'dien-tap'
+        with:
+          path: ~/.cache/composer
+          key: composer-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-
+      - name: Dựng database từ dữ liệu trong kho
+        if: env.NGUON == 'dien-tap'
+        run: |
+          set -eo pipefail
+          { composer install --no-interaction --prefer-dist --no-progress 2>&1 | tail -3
+            git fetch -q --depth 1 origin work/raw-lernweb
+            mkdir -p "$RUNNER_TEMP/lernweb/lo-trinh"
+            git show FETCH_HEAD:raw_v7.tar.gz | tar -xz -C "$RUNNER_TEMP/lernweb/lo-trinh"
+            cp .env.example .env && php artisan key:generate --force -n >/dev/null
+            php artisan migrate --force -n | tail -n 1; php artisan db:seed --force -n | tail -n 1
+            php artisan app:nhap-lernweb-tat-ca --goc="$RUNNER_TEMP/lernweb" --bo-qua-thieu --ghi -n | tail -n 25
+            php artisan app:nhap-de-thi --ghi --xuat-ban -n | tail -n 5
+          } 2>&1 | tee -a "$LOG"
+      - name: Xuất nội dung có chữ cần đọc
+        run: |
+          set -eo pipefail
+          php artisan app:giong-xuat -n > /tmp/noi-dung.jsonl 2> /tmp/xuat.err || { cat /tmp/xuat.err | tee -a "$LOG"; exit 1; }
+          cat /tmp/xuat.err | tee -a "$LOG"
+          # Từ trên ảnh mỗi ngày: bản dựng tại chỗ không nạp ảnh, lấy thẳng từ gói dữ liệu
+          jq -c '.[] | select(.status != "off") | .words[] | {k: "cau", t: .front}' database/data/anh-ngay.json >> /tmp/noi-dung.jsonl
+      - name: Gom danh sách chữ bằng các hàm của app
+        run: |
+          set -eo pipefail
+          node tools/giong/gom.mjs /tmp/noi-dung.jsonl > /tmp/can.jsonl 2> /tmp/gom.err || { cat /tmp/gom.err | tee -a "$LOG"; exit 1; }
+          sed 's/^Nội dung/✔ Nội dung/' /tmp/gom.err | tee -a "$LOG"
+          mkdir -p /tmp/giong-doc && gzip -9 -c /tmp/can.jsonl > /tmp/giong-doc/can.jsonl.gz
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_FILES: /tmp/giong-doc
+          REPORT_FILES_TO: giong-doc
+        run: bash .github/scripts/report.sh gom "${{ job.status }}" "$LOG"
