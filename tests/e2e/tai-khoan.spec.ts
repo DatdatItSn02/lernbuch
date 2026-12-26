@@ -34,6 +34,8 @@ test('đăng ký xong thì tới trang Xác minh email: đạt WCAG 2.2 AA, khô
     await page.getByRole('checkbox', { name: /Tôi đồng ý với/ }).check();
     await page.getByRole('button', { name: 'Tạo tài khoản' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Xác minh email' })).toBeVisible();
+    // Tới bằng gửi form thì tiêu đề có trước khi CSS nạp xong: chờ nạp hết, không thì axe báo nút nhỏ hơn 24px (như tuan8.spec.ts)
+    await page.waitForLoadState('load');
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), 'tràn ngang (px)').toBeLessThanOrEqual(0);
     const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
     expect(violations.map((v) => v.id)).toEqual([]);

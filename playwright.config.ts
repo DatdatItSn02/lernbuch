@@ -22,6 +22,9 @@ export default defineConfig({
     workers: process.env.CI ? 2 : undefined,
     forbidOnly: !!process.env.CI,
     retries: 0,
+    // CI: máy của GitHub có lúc chậm, `php artisan serve` làm từng yêu cầu một nên yêu cầu sau chờ yêu cầu lâu của test chạy song song.
+    // Chờ lâu hơn 5 giây mặc định chỉ đổi lúc báo hỏng, không bỏ qua lỗi nào (26/12: hai test hết giờ chờ, chạy lại thì đạt)
+    expect: { timeout: process.env.CI ? 15_000 : 5_000 },
     reporter: [['list']],
     use: {
         baseURL: `http://127.0.0.1:${port}`,
