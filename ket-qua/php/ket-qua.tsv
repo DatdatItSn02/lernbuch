@@ -903,6 +903,7 @@ dat	pest	-	tests/Feature/BangGiaCongKhaiTest.php	200 ở hai tiếng kể cả k
 dat	pest	-	tests/Feature/BangGiaCongKhaiTest.php	bảng 12 hàng khớp Goi::bangSoSanh, cùng cách ghi số với màn Gói
 dat	pest	-	tests/Feature/BangGiaCongKhaiTest.php	bán tắt: không có giá, có câu sắp bán, không nút mua; bán mở: có giá, giá cũ gạch, nút vào app
 dat	pest	-	tests/Feature/BangGiaCongKhaiTest.php	ô giá có tiết kiệm và giá mỗi tháng; năm điều; bảng nằm trong details; ô tin cậy có số ngày hoàn
+dat	pest	-	tests/Feature/BangGiaCongKhaiTest.php	ảnh đầu trang: có file thật, giữ đúng điểm nhìn của bia.json
 dat	pest	-	tests/Feature/BangGiaCongKhaiTest.php	lỗi: chưa bán thì không có nút vào app hay tạo tài khoản, vẫn có ô tin cậy
 dat	pest	-	tests/Feature/BangGiaCongKhaiTest.php	người bán và link Bộ Công Thương chỉ hiện khi đã điền
 dat	pest	-	tests/Feature/BangGiaCongKhaiTest.php	có trong sitemap trang (khi công tắc bật), chân trang công khai và trang chủ có link
@@ -2546,6 +2547,7 @@ dat	pest	-	tests/Feature/TrangChuLTest.php	có ảnh của ngày: ảnh nền ba
 dat	pest	-	tests/Feature/TrangChuLTest.php	ảnh của ngày: tối đa bốn thẻ, từ chính đứng đầu, góc cận theo x, y của từ; một từ thì tiêu đề số ít
 dat	pest	-	tests/Feature/TrangChuLTest.php	lộ trình: có chương thì có dải ảnh theo thứ tự, số chương, cấp cao nhất, các chặng có chương; chương nháp không tính
 dat	pest	-	tests/Feature/TrangChuLTest.php	lộ trình: chỉ có chương A1 thì một chặng, câu không ghi cấp; không có chương thì không có khối, khối kết dự phòng
+dat	pest	-	tests/Feature/TrangChuLTest.php	khối kết: ảnh đỉnh núi đủ ba cỡ, điểm giữ lấy từ bia.json; mọi ảnh bìa của trang đều có file
 bo_qua	pest	-	tests/Feature/TrangChuLTest.php	kỹ năng: chỉ ô có nội dung, mỗi ô chỉ có tên (đợt 27); dưới ba ô thì ẩn cả khối
 dat	pest	-	tests/Feature/TrangChuLTest.php	nhớ đệm số liệu dạng cũ (chỉ the, bai, cau) không làm trang chủ lỗi: khoá mới, thiếu khoá thì lấy 0
 dat	pest	-	tests/Feature/TrangChuTest.php	hai tiếng: câu chính, câu giới thiệu, dòng beta, link pháp lý và dòng "Bản …" with data set "dataset "vi""
