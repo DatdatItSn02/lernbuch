@@ -1,21 +1,7 @@
 workflow: thu-anh-unsplash  job: xem  status: success
-commit: 9cdb260808d102161ae2373a108659074c62179d  ref: thu/anh-nghe-thuat  run: 51873535495
+commit: 5b9cc4245e4fc62dc927ed945afb89ab31fd79e9  ref: thu/anh-nghe-thuat  run: 51876800263
 
-✘ 1 5JGvJ89Eofk: HTTP 401
-✘ 2 8Jbo0T-DxUI: HTTP 401
-✘ 3 HsiOyfLjq0M: HTTP 401
-✘ 4 4sXQF1vTOzM: HTTP 401
-✘ 5 Y-rrgKyNArs: HTTP 401
-✘ 6 zshyCr6HGw0: HTTP 401
-✘ Unsplash từ chối: dừng, không thử cách khác
-KẾT QUẢ: 0 ảnh tải được, 6 ảnh lỗi, 0 ảnh ngang
+KẾT QUẢ: 43 ảnh tải được, 0 ảnh lỗi, 27 ảnh ngang
 
 ----- cuối log -----
-✘ 1 5JGvJ89Eofk: HTTP 401
-✘ 2 8Jbo0T-DxUI: HTTP 401
-✘ 3 HsiOyfLjq0M: HTTP 401
-✘ 4 4sXQF1vTOzM: HTTP 401
-✘ 5 Y-rrgKyNArs: HTTP 401
-✘ 6 zshyCr6HGw0: HTTP 401
-✘ Unsplash từ chối: dừng, không thử cách khác
-KẾT QUẢ: 0 ảnh tải được, 6 ảnh lỗi, 0 ảnh ngang
+KẾT QUẢ: 43 ảnh tải được, 0 ảnh lỗi, 27 ảnh ngang

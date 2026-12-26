@@ -1,0 +1,7 @@
+workflow: thu-anh-unsplash  job: xem  status: success
+commit: 5b9cc4245e4fc62dc927ed945afb89ab31fd79e9  ref: thu/anh-nghe-thuat  run: 51876800263
+
+KẾT QUẢ: 43 ảnh tải được, 0 ảnh lỗi, 27 ảnh ngang
+
+----- cuối log -----
+KẾT QUẢ: 43 ảnh tải được, 0 ảnh lỗi, 27 ảnh ngang
