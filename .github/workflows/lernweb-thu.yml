@@ -16,6 +16,8 @@ on:
       - 'database/data/lernweb-sua.json'
       - 'database/data/lernweb-tu-sua.json'
       - 'database/data/lernweb-vi/**'
+      - 'database/data/ban-dich/**'
+      - 'app/Support/BanDichAnh.php'
       - '.github/workflows/lernweb-thu.yml'
   workflow_dispatch:
 

@@ -54,6 +54,6 @@ return [
             'khoi_noi_bai_nghe' => 288,
         ],
         // docs/viec-moi-tieng.md bước 4, 5: số mảnh có bản dịch
-        'ban-dich' => ['manh_vi' => 2181],
+        'ban-dich' => ['manh_vi' => 2454],
     ],
 ];
