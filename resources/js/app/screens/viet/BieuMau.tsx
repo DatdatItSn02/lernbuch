@@ -1,5 +1,5 @@
 import { Check, X } from "lucide-react";
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { LoiApi } from "../../lib/api";
 import { DuoiO } from "../../components/ThanhNhap";
 import { O_GO_DUC } from "../../lib/banPhim";
@@ -23,7 +23,13 @@ export function BieuMau({ de }: { de: DeVietChiTiet }) {
     const [dang, setDang] = useState(false);
     const [loi, setLoi] = useState<string | null>(null);
     const tieuDeKq = useRef<HTMLHeadingElement>(null);
+    const [lanNop, setLanNop] = useState(0);
     const du = cacO.every((o) => (giaTri[o.id] ?? "").trim() !== "");
+
+    // Nộp xong thì đưa tiêu điểm tới dòng điểm, sau khi phần kết quả đã vẽ (hẹn giờ 0 thì máy chậm chạy trước lúc vẽ, tiêu điểm không tới đâu cả)
+    useEffect(() => {
+        if (lanNop > 0) tieuDeKq.current?.focus();
+    }, [lanNop]);
 
     const nop = async (e: FormEvent) => {
         e.preventDefault();
@@ -34,7 +40,7 @@ export function BieuMau({ de }: { de: DeVietChiTiet }) {
         try {
             const r = await apiViet.nopBieuMau(de.id, giaTri);
             setKq(r.data);
-            window.setTimeout(() => tieuDeKq.current?.focus(), 0);
+            setLanNop((n) => n + 1);
         } catch (x) {
             setLoi(
                 x instanceof LoiApi && x.trangThai === 422

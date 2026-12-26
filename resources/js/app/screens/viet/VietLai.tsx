@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { LoiApi } from "../../lib/api";
 import { DuoiO } from "../../components/ThanhNhap";
 import { O_GO_DUC } from "../../lib/banPhim";
@@ -24,7 +24,13 @@ export function VietLai({ de }: { de: DeVietChiTiet }) {
     const [dang, setDang] = useState(false);
     const [loi, setLoi] = useState<string | null>(null);
     const tieuDeKq = useRef<HTMLHeadingElement>(null);
+    const [lanNop, setLanNop] = useState(0);
     const du = cacCau.every((c) => (tl[c.id] ?? "").trim() !== "");
+
+    // Nộp xong thì đưa tiêu điểm tới dòng điểm, sau khi phần kết quả đã vẽ (hẹn giờ 0 thì máy chậm chạy trước lúc vẽ, tiêu điểm không tới đâu cả)
+    useEffect(() => {
+        if (lanNop > 0) tieuDeKq.current?.focus();
+    }, [lanNop]);
 
     const batTat = (cau: string, kiem: string) =>
         setDanh((cu) => {
@@ -51,7 +57,7 @@ export function VietLai({ de }: { de: DeVietChiTiet }) {
                 })),
             );
             setKq(r.data);
-            window.setTimeout(() => tieuDeKq.current?.focus(), 0);
+            setLanNop((n) => n + 1);
         } catch (x) {
             setLoi(
                 x instanceof LoiApi && x.trangThai === 422

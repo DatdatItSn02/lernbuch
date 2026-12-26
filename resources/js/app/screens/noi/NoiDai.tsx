@@ -54,6 +54,7 @@ export function NoiDai({ de }: { de: DeNoiChiTiet }) {
     const phien = useRef<ReturnType<typeof nhanGiongDai> | null>(null);
     const dem = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
     const tieuDeKq = useRef<HTMLHeadingElement>(null);
+    const [lanNop, setLanNop] = useState(0);
     const { dangHoi, loi, hoi, thuLai } = useHoiAi<KetQuaNoi>();
     const minW = de.min_words ?? 3;
     const maxS = de.long_seconds ?? 60;
@@ -67,6 +68,11 @@ export function NoiDai({ de }: { de: DeNoiChiTiet }) {
         },
         [],
     );
+
+    // Chấm xong thì đưa tiêu điểm tới dòng điểm, sau khi phần kết quả đã vẽ
+    useEffect(() => {
+        if (lanNop > 0) tieuDeKq.current?.focus();
+    }, [lanNop]);
 
     const batDau = async () => {
         const n = nhanGiongDai({
@@ -107,7 +113,7 @@ export function NoiDai({ de }: { de: DeNoiChiTiet }) {
         setLuot(r.data);
         setSoLan((n) => n + 1);
         setTt({ o: "san" });
-        window.setTimeout(() => tieuDeKq.current?.focus(), 0);
+        setLanNop((n) => n + 1);
     };
 
     const soTu = tt.o === "xong" ? demTu(tt.chu) : 0;
