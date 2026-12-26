@@ -1,5 +1,13 @@
 {
-  "ghi_chu": "Cách đọc ghi tay cho giọng Lernbuch: chữ hiện trong app (đúng từng ký tự, đã gộp khoảng trắng) → chữ để giọng máy đọc. Chỉ dùng khi luật chung của doc_chu.py đọc không hay. Sửa ở đây thì phải tạo lại file của chữ đó (tao.py --lam-lai).",
+  "ghi_chu": "Cách đọc ghi tay cho giọng Lernbuch, chỉ dùng khi luật chung của doc_chu.py đọc không hay. \"tu\": từ hay tên riêng gốc nước ngoài → cách viết để giọng máy đọc đúng, thay ở mọi câu có nó. \"chu\": cả chữ hiện trong app (đúng từng ký tự, đã gộp khoảng trắng) → chữ để đọc. Sửa ở đây thì các chữ có cách đọc đổi theo phải tạo lại file (workflow giong-doc tự làm khi chạy lại tao).",
+  "tu": {
+    "Nguyen": "Nujen",
+    "Phở": "Fö",
+    "Phú Quốc": "Fu Quock",
+    "Côte d'Ivoire": "Kot Diwoar",
+    "Crème brûlée": "Krem Brülee",
+    "Brathendl": "Brat-Hendl"
+  },
   "chu": {
     "2-Zi.-Whg., 48 qm, 2. OG, Balkon, Kü., KM 520 €, NK 120 €, frei ab 01.03., Besichtigung Sa 10 Uhr.": "Zweizimmerwohnung, achtundvierzig Quadratmeter, zweites Obergeschoss, Balkon, Küche, Kaltmiete fünfhundertzwanzig Euro, Nebenkosten hundertzwanzig Euro, frei ab ersten März, Besichtigung Samstag, zehn Uhr.",
     "250 g Nudeln · 1 Paprika · 2 Karotten · 1 TL Salz · 2 EL Öl · Pfeffer.": "Zweihundertfünfzig Gramm Nudeln, eine Paprika, zwei Karotten, ein Teelöffel Salz, zwei Esslöffel Öl, Pfeffer.",

@@ -13,6 +13,7 @@ import json
 import re
 import sys
 import unicodedata
+from functools import lru_cache
 from pathlib import Path
 
 FILE_CACH_DOC = Path(__file__).with_name("cach-doc.json")
@@ -69,7 +70,7 @@ def tung_so(s: str) -> str:
 # ---------------------------------------------------------------- chữ cái, chữ viết tắt
 
 CHU_CAI = {"A": "A", "B": "Be", "C": "Ce", "D": "De", "E": "E", "F": "Eff", "G": "Ge", "H": "Ha", "I": "I", "J": "Jott", "K": "Ka",
-           "L": "Ell", "M": "Emm", "N": "Enn", "O": "O", "P": "Pe", "Q": "Ku", "R": "Err", "S": "Ess", "T": "Te", "U": "U", "V": "Vau",
+           "L": "Ell", "M": "Emm", "N": "Enn", "O": "O", "P": "Peh", "Q": "Ku", "R": "Err", "S": "Ess", "T": "Te", "U": "U", "V": "Vau",
            "W": "We", "X": "Ix", "Y": "Ypsilon", "Z": "Zett", "Ä": "Ä", "Ö": "Ö", "Ü": "Ü"}
 
 # Chữ viết hoa không đánh vần từng chữ cái, hay có cách đọc riêng
@@ -196,10 +197,19 @@ def _viet_hoa(s: str) -> str:
     return re.sub(r"(?<![\w-])([B-HJ-NP-Z])(?![\w'-]|\.\w)", lambda m: CHU_CAI[m[1]], s)
 
 
+@lru_cache(maxsize=1)
+def tu_rieng() -> tuple[tuple[re.Pattern[str], str], ...]:
+    """Từ, tên riêng gốc nước ngoài giọng máy đọc sai (mục "tu" của cach-doc.json): thay ở mọi câu có nó."""
+    tu = json.loads(FILE_CACH_DOC.read_text(encoding="utf-8")).get("tu", {}) if FILE_CACH_DOC.is_file() else {}
+    return tuple((re.compile(rf"(?<!\w){re.escape(k)}(?!\w)"), v) for k, v in tu.items())
+
+
 def _doc(chu: str) -> str:
-    s = unicodedata.normalize("NFC", chu)
+    s = unicodedata.normalize("NFC", chu).replace("ı", "i")
     s = re.sub(r"[®™*]", "", s)
     s = re.sub(r"[’‘](?=\w)|(?<=\w)’", "'", s)
+    for mau, doc in tu_rieng():
+        s = mau.sub(doc, s)
     s = re.sub(r"[„“”\"«»‚‘]", "", s)
     s = re.sub(r"\s+", " ", s).strip()
     # Ký hiệu ngữ pháp: "(+ Dat. / Gen.)", "+ Akk.", "+ Verb"

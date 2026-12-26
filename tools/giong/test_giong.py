@@ -70,14 +70,14 @@ class CachDoc(unittest.TestCase):
 
     def test_tu_ghep_voi_so(self):
         self.cap({
-            "die B1-Prüfung": "die Be-eins-Prüfung.", "Niveau C1.": "Niveau Ce eins.", "der MP3-Player": "der Emm-Pe-drei-Player.", "viel CO2": "viel Ce-O zwei.",
+            "die B1-Prüfung": "die Be-eins-Prüfung.", "Niveau C1.": "Niveau Ce eins.", "der MP3-Player": "der Emm-Peh-drei-Player.", "viel CO2": "viel Ce-O zwei.",
             "ihr 50-jähriges Jubiläum": "ihr fünfzigjähriges Jubiläum.", "in den 1950er Jahren": "in den neunzehnhundertfünfziger Jahren.",
             "Ende der 1950er-Jahre": "Ende der neunzehnhundertfünfziger Jahre.", "eine 3-Zimmer-Wohnung": "eine Drei-Zimmer-Wohnung.", "die 10b": "die zehn Be.",
         })
 
     def test_chu_viet_tat(self):
         self.cap({
-            "die EU": "die E-U.", "der ÖPNV": "der Ö-Pe-Enn-Vau.", "die PIN": "die Pin.", "das WLAN": "das We-Lan.", "der DVD-Player": "der De-Vau-De-Player.",
+            "die EU": "die E-U.", "der ÖPNV": "der Ö-Peh-Enn-Vau.", "die PIN": "die Pin.", "das WLAN": "das We-Lan.", "der DVD-Player": "der De-Vau-De-Player.",
             "jdm. danken für + Akk.": "jemandem danken für.", "sich über jdn./etw. lustig machen": "sich über jemanden, etwas lustig machen.",
             "Ich mag Obst, z. B. Äpfel.": "Ich mag Obst, zum Beispiel Äpfel.", "Frau Prof. Dr. Köhler": "Frau Professor Doktor Köhler.",
             "Konjunktiv II": "Konjunktiv zwei.", "Das ist der Konjunktiv I.": "Das ist der Konjunktiv eins.", "Größe M": "Größe Emm.", "S-I-L-V-A.": "Ess, I, Ell, Vau, A.",
@@ -99,6 +99,10 @@ class CachDoc(unittest.TestCase):
             "Kommst du mit? – Ja, gern!": "Kommst du mit? Ja, gern!", "„Wie geht’s?“, fragt sie.": "Wie geht's? fragt sie.", "Kein Punkt": "Kein Punkt.",
         })
         self.assertEqual(doc_chu(" … – ", {}), "")
+
+    def test_ten_rieng_goc_nuoc_ngoai_thay_o_moi_cau(self):
+        self.cap({"Phở ist eine Spezialität.": "Fö ist eine Spezialität.", "Herr Nguyen, bitte!": "Herr Nujen, bitte!", "Côte d’Ivoire": "Kot Diwoar.", "Ayşe Aydın": "Ayşe Aydin."})
+        self.assertEqual(doc_chu("Nguyens Haus", {}), "Nguyens Haus.")  # chỉ thay cả từ
 
     def test_ghi_tay_thang_luat_chung(self):
         self.assertEqual(doc_chu("bzw.  (beziehungsweise)"), "beziehungsweise.")
