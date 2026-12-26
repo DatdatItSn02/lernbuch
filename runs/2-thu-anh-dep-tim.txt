@@ -1,0 +1,45 @@
+workflow: thu-anh-dep  job: tim  status: success
+commit: 22e2fb3e89b9860a9d00377bc8da22ce8b9bd4f7  ref: thu/anh-nghe-thuat  run: 51965716708
+
+KẾT QUẢ: 335 ảnh tìm được, 335 ảnh tải được, chọn 129 ảnh điểm cao nhất, 5 tờ
+
+----- cuối log -----
+1/34 hot air balloon sunrise: 5 ảnh
+2/34 hot air balloons mist: 5 ảnh
+3/34 hot air balloon mountains: 9 ảnh
+4/34 balloon morning fog: 9 ảnh
+5/34 castle fog: 13 ảnh
+6/34 castle sunrise: 17 ảnh
+7/34 Neuschwanstein: 52 ảnh
+8/34 Hohenzollern castle: 60 ảnh
+9/34 Burg Eltz: 60 ảnh
+10/34 Zugspitze: 74 ảnh
+11/34 Königssee: 74 ảnh
+12/34 Eibsee: 78 ảnh
+13/34 Hintersee Ramsau: 83 ảnh
+14/34 Allgäu: 117 ảnh
+15/34 Berchtesgaden: 117 ảnh
+16/34 Bavaria sunrise: 118 ảnh
+17/34 Germany sunrise: 118 ảnh
+18/34 Rhine valley: 118 ảnh
+19/34 Moselle: 118 ảnh
+20/34 Saxon Switzerland sunrise: 120 ảnh
+21/34 Bastei: 137 ảnh
+22/34 Berlin sunrise: 187 ảnh
+23/34 sunrise above clouds: 213 ảnh
+24/34 sea of clouds sunrise: 213 ảnh
+25/34 summit sunrise: 259 ảnh
+26/34 alpenglow: 259 ảnh
+27/34 mountain road sunrise: 259 ảnh
+28/34 winding road mountains: 297 ảnh
+29/34 path mountains sunrise: 299 ảnh
+30/34 dock lake sunrise: 302 ảnh
+31/34 jetty sunrise: 302 ảnh
+32/34 lighthouse sunrise: 302 ảnh
+33/34 sky lanterns: 326 ảnh
+34/34 kites sky: 335 ảnh
+đã tải 335 ảnh nhỏ, 44 giây
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  CLIP 0/335
+  CLIP 240/335
+KẾT QUẢ: 335 ảnh tìm được, 335 ảnh tải được, chọn 129 ảnh điểm cao nhất, 5 tờ
