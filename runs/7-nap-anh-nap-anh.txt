@@ -1,0 +1,203 @@
+workflow: nap-anh  job: nap-anh  status: success
+commit: 525c44e99af4c4e8152c21d1669f29d6ff7558d7  ref: main  run: 51901289270
+
+
+----- cuối log -----
+== app:nap-anh-ngay (chay-thu), bản 20261226051018-525c44e
+GD: co
++----------------------------+---------+----------------+
+| Mã                         | Kết quả | Ghi chú        |
++----------------------------+---------+----------------+
+| ho-seealpsee               | sẽ tạo  | 3 từ           |
+| ho-oeschinen               | sẽ tạo  | 3 từ           |
+| thung-lung-tuyet           | sẽ tạo  | 3 từ           |
+| matterhorn-hoang-hon       | sẽ tạo  | 3 từ           |
+| duong-ve-adelboden         | sẽ tạo  | 3 từ           |
+| dinh-nui-adelboden         | sẽ tạo  | 3 từ           |
+| doi-hirzel-nang-vang       | sẽ tạo  | 3 từ           |
+| doi-hirzel-mua-dong        | sẽ tạo  | 3 từ           |
+| binh-minh-tren-alps        | sẽ tạo  | 3 từ           |
+| ho-xanh-giua-tuyet         | sẽ tạo  | 3 từ           |
+| duong-qua-vuon-nho         | sẽ tạo  | 3 từ           |
+| ngoi-ben-ho                | sẽ tạo  | 3 từ           |
+| di-trong-rung-tuyet        | sẽ tạo  | 3 từ           |
+| cau-go-luzern              | sẽ tạo  | 3 từ           |
+| song-bang-aletsch          | sẽ tạo  | 3 từ           |
+| nui-trong-suong-pontresina | sẽ tạo  | 3 từ           |
+| frankfurt-ve-dem           | sẽ tạo  | 3 từ           |
+| nui-xanh-noville           | sẽ tạo  | 3 từ           |
+| cao-nguyen-chieu-tim       | sẽ tạo  | 3 từ           |
+| cau-rong-da-nang           | sẽ tạo  | 3 từ           |
+| sa-pa-trong-suong          | sẽ tạo  | 3 từ           |
+| nha-go-len-den             | sẽ tạo  | 3 từ           |
+| di-bo-tren-bien            | sẽ tạo  | 3 từ           |
+| nha-tho-ben-ho-thu         | sẽ tạo  | 3 từ           |
+| ngam-hoang-hon             | sẽ tạo  | 3 từ           |
+| cuc-quang                  | sẽ tạo  | 3 từ           |
+| nang-qua-vuon-cay          | sẽ tạo  | 3 từ           |
+| cau-vong                   | sẽ tạo  | 3 từ           |
+| paris-chang-vang           | sẽ tạo  | 3 từ           |
+| co-trong-nang              | sẽ tạo  | 3 từ           |
+| may-cam-tren-ho            | sẽ tạo  | 3 từ           |
+| hang-cay-mua-thu           | sẽ tạo  | 3 từ           |
+| ho-suong-som               | sẽ tạo  | 3 từ           |
+| nui-vang-ben-ho            | sẽ tạo  | 3 từ           |
+| nui-hong-cuoi-ngay         | sẽ tạo  | 3 từ           |
+| dai-ngan-ha                | sẽ tạo  | 3 từ           |
+| khuc-song-uon              | sẽ tạo  | 3 từ           |
+| nha-do-trong-tuyet         | sẽ tạo  | 3 từ           |
+| nha-go-giua-dong-hoa       | sẽ tạo  | 3 từ           |
+| cau-tau-chieu-ta           | sẽ tạo  | 3 từ           |
+| cheo-kayak                 | sẽ tạo  | 3 từ           |
+| luot-song                  | sẽ tạo  | 3 từ           |
+| coi-gio-binh-minh          | sẽ tạo  | 3 từ           |
+| huou-trong-suong           | sẽ tạo  | 3 từ           |
+| nha-vang-ben-bien          | sẽ tạo  | 3 từ           |
+| khinh-khi-cau-soi-bong     | sẽ tạo  | 3 từ           |
+| london-chang-vang          | sẽ tạo  | 3 từ           |
+| con-cat-chieu              | sẽ tạo  | 3 từ           |
+| rung-bang-ben-ho           | sẽ tạo  | 3 từ           |
+| doi-lop-lop                | sẽ tạo  | 3 từ           |
+| may-ngang-nui              | sẽ tạo  | 3 từ           |
+| duong-ham-la-vang          | sẽ tạo  | 3 từ           |
+| cay-don-doc                | sẽ tạo  | 3 từ           |
+| nui-tim                    | sẽ tạo  | 3 từ           |
+| rung-chim-trong-suong      | sẽ tạo  | 3 từ           |
+| dem-trang                  | sẽ tạo  | 3 từ           |
+| thuyen-buom-hoang-hon      | sẽ tạo  | 3 từ           |
+| dong-hoa-nghe-tay          | sẽ tạo  | 3 từ           |
+| nha-kho-tren-dong-co       | sẽ tạo  | 3 từ           |
+| ho-giua-nui-xanh           | sẽ tạo  | 3 từ           |
+| trang-moc                  | sẽ tạo  | 3 từ           |
+| nha-nho-ben-ho-thu         | sẽ tạo  | 3 từ           |
+| nguoi-tren-dinh-nui        | sẽ tạo  | 3 từ           |
+| firenze-chieu-tim          | sẽ tạo  | 3 từ           |
+| rung-phu-tuyet             | sẽ tạo  | 3 từ           |
+| nang-qua-rung-tuyet        | sẽ tạo  | 3 từ           |
+| troi-hong-tren-dong        | sẽ tạo  | 3 từ           |
+| khinh-khi-cau-tren-suong   | sẽ tạo  | 3 từ           |
+| leu-tren-tuyet             | sẽ tạo  | 3 từ           |
+| hoa-dai-hoang-hon          | sẽ tạo  | 3 từ           |
+| nha-ben-ho-dem-dong        | sẽ tạo  | 3 từ           |
+| binh-minh-tren-dong        | sẽ tạo  | 3 từ           |
+| suong-ven-rung             | sẽ tạo  | 3 từ           |
+| suong-tren-cao-nguyen      | sẽ tạo  | 3 từ           |
+| doi-suong-som              | sẽ tạo  | 3 từ           |
+| duong-uon-tren-doi         | sẽ tạo  | 3 từ           |
+| hoang-hon-tren-nui         | sẽ tạo  | 3 từ           |
+| nang-som-trong-co          | sẽ tạo  | 3 từ           |
+| dong-co-trong-suong        | sẽ tạo  | 3 từ           |
+| dinh-nui-nang-vang         | sẽ tạo  | 3 từ           |
+| nui-xanh-mua-he            | sẽ tạo  | 3 từ           |
+| nui-tuyet-trong-suong      | sẽ tạo  | 3 từ           |
+| lang-ho-mua-dong           | sẽ tạo  | 3 từ           |
+| rung-tuyet                 | sẽ tạo  | 3 từ           |
+| duong-vao-thung-lung       | sẽ tạo  | 3 từ           |
+| mat-troi-tren-nuoc         | sẽ tạo  | 3 từ           |
+| dao-nho-trong-suong        | sẽ tạo  | 3 từ           |
+| bien-may                   | sẽ tạo  | 3 từ           |
+| binh-minh-ben-ho           | sẽ tạo  | 3 từ           |
+| dong-co-chieu-tim          | sẽ tạo  | 3 từ           |
+| cay-lieu-ben-song          | sẽ tạo  | 3 từ           |
+| suong-som-bayern           | sẽ tắt  | ảnh ngừng dùng |
+| quay-banh-mi               | sẽ tắt  | ảnh ngừng dùng |
+| bang-gia-banh-mi           | sẽ tắt  | ảnh ngừng dùng |
+| o-banh-chua                | sẽ tắt  | ảnh ngừng dùng |
+| ban-an-sang                | sẽ tắt  | ảnh ngừng dùng |
+| banh-sung-bo               | sẽ tắt  | ảnh ngừng dùng |
+| doc-sach-buoi-sang         | sẽ tắt  | ảnh ngừng dùng |
+| dia-salad                  | sẽ tắt  | ảnh ngừng dùng |
+| ban-quan-ca-phe            | sẽ tắt  | ảnh ngừng dùng |
+| tach-ca-phe                | sẽ tắt  | ảnh ngừng dùng |
+| choi-game                  | sẽ tắt  | ảnh ngừng dùng |
+| rau-ngoai-cho              | sẽ tắt  | ảnh ngừng dùng |
+| sap-hoa-qua                | sẽ tắt  | ảnh ngừng dùng |
+| dau-tay                    | sẽ tắt  | ảnh ngừng dùng |
+| can-hoa-qua                | sẽ tắt  | ảnh ngừng dùng |
+| quay-rau-cu                | sẽ tắt  | ảnh ngừng dùng |
+| pho-mat-va-nho             | sẽ tắt  | ảnh ngừng dùng |
+| cua-hang-pho-mat           | sẽ tắt  | ảnh ngừng dùng |
+| banh-mi-nuong              | sẽ tắt  | ảnh ngừng dùng |
+| banh-xoan                  | sẽ tắt  | ảnh ngừng dùng |
+| may-tren-thanh-pho         | sẽ tắt  | ảnh ngừng dùng |
+| banh-quy-socola            | sẽ tắt  | ảnh ngừng dùng |
+| ghe-sofa                   | sẽ tắt  | ảnh ngừng dùng |
+| mon-an-chay                | sẽ tắt  | ảnh ngừng dùng |
+| tau-dien-tren-pho          | sẽ tắt  | ảnh ngừng dùng |
+| tau-dien-vang              | sẽ tắt  | ảnh ngừng dùng |
+| pho-thanh-pho              | sẽ tắt  | ảnh ngừng dùng |
+| duong-xe-dap               | sẽ tắt  | ảnh ngừng dùng |
+| duong-qua-rung             | sẽ tắt  | ảnh ngừng dùng |
+| phong-cho-san-bay          | sẽ tắt  | ảnh ngừng dùng |
+| canh-dong-tulip            | sẽ tắt  | ảnh ngừng dùng |
+| bo-bien-co-thuyen          | sẽ tắt  | ảnh ngừng dùng |
+| ca-voi                     | sẽ tắt  | ảnh ngừng dùng |
+| tau-ven-song               | sẽ tắt  | ảnh ngừng dùng |
+| cau-treo                   | sẽ tắt  | ảnh ngừng dùng |
+| pho-co-luc-toi             | sẽ tắt  | ảnh ngừng dùng |
+| quang-truong               | sẽ tắt  | ảnh ngừng dùng |
+| toa-thi-chinh              | sẽ tắt  | ảnh ngừng dùng |
+| nha-go-xanh                | sẽ tắt  | ảnh ngừng dùng |
+| nha-gach-cu                | sẽ tắt  | ảnh ngừng dùng |
+| lau-dai-neuschwanstein     | sẽ tắt  | ảnh ngừng dùng |
+| day-nha-pho                | sẽ tắt  | ảnh ngừng dùng |
+| lang-nho                   | sẽ tắt  | ảnh ngừng dùng |
+| dan-cuu                    | sẽ tắt  | ảnh ngừng dùng |
+| con-cuu                    | sẽ tắt  | ảnh ngừng dùng |
+| hai-con-ngua               | sẽ tắt  | ảnh ngừng dùng |
+| ngua-trong-suong           | sẽ tắt  | ảnh ngừng dùng |
+| meo-ngu                    | sẽ tắt  | ảnh ngừng dùng |
+| meo-va-cua-so              | sẽ tắt  | ảnh ngừng dùng |
+| duong-mon-trong-rung       | sẽ tắt  | ảnh ngừng dùng |
+| ho-giua-nui                | sẽ tắt  | ảnh ngừng dùng |
+| nui-in-bong                | sẽ tắt  | ảnh ngừng dùng |
+| dong-co-duoi-nui           | sẽ tắt  | ảnh ngừng dùng |
+| bai-bien-o-du              | sẽ tắt  | ảnh ngừng dùng |
+| ben-thuyen                 | sẽ tắt  | ảnh ngừng dùng |
+| bai-cat-vang               | sẽ tắt  | ảnh ngừng dùng |
+| hoa-sen                    | sẽ tắt  | ảnh ngừng dùng |
+| hang-rao-dong-co           | sẽ tắt  | ảnh ngừng dùng |
+| canh-dong-cai              | sẽ tắt  | ảnh ngừng dùng |
+| hoa-huong-duong            | sẽ tắt  | ảnh ngừng dùng |
+| bong-huong-duong           | sẽ tắt  | ảnh ngừng dùng |
+| la-roi-mua-thu             | sẽ tắt  | ảnh ngừng dùng |
+| ghe-go-mua-thu             | sẽ tắt  | ảnh ngừng dùng |
+| nui-tuyet                  | sẽ tắt  | ảnh ngừng dùng |
+| cao-tuyet                  | sẽ tắt  | ảnh ngừng dùng |
+| vuon-nhat                  | sẽ tắt  | ảnh ngừng dùng |
+| xem-bong-da                | sẽ tắt  | ảnh ngừng dùng |
+| nha-ben-duong              | sẽ tắt  | ảnh ngừng dùng |
+| ao-phong                   | sẽ tắt  | ảnh ngừng dùng |
+| giay-da                    | sẽ tắt  | ảnh ngừng dùng |
+| anh-tren-tuong             | sẽ tắt  | ảnh ngừng dùng |
+| phong-khach                | sẽ tắt  | ảnh ngừng dùng |
+| can-phong-cu               | sẽ tắt  | ảnh ngừng dùng |
+| phong-an                   | sẽ tắt  | ảnh ngừng dùng |
+| phong-ngu-co               | sẽ tắt  | ảnh ngừng dùng |
+| giuong-hong                | sẽ tắt  | ảnh ngừng dùng |
+| phong-tam                  | sẽ tắt  | ảnh ngừng dùng |
+| cua-so-vom                 | sẽ tắt  | ảnh ngừng dùng |
+| khung-cua-sang             | sẽ tắt  | ảnh ngừng dùng |
+| nhin-qua-cua-so            | sẽ tắt  | ảnh ngừng dùng |
+| bo-bien-thanh-pho          | sẽ tắt  | ảnh ngừng dùng |
+| san-tennis                 | sẽ tắt  | ảnh ngừng dùng |
+| san-quan-vot-xanh          | sẽ tắt  | ảnh ngừng dùng |
+| di-bo-hoang-hon            | sẽ tắt  | ảnh ngừng dùng |
+| ho-va-rung                 | sẽ tắt  | ảnh ngừng dùng |
+| rung-trong-suong           | sẽ tắt  | ảnh ngừng dùng |
+| leu-cam-trai               | sẽ tắt  | ảnh ngừng dùng |
+| ba-chiec-leu               | sẽ tắt  | ảnh ngừng dùng |
+| leu-tren-doi               | sẽ tắt  | ảnh ngừng dùng |
+| may-pha-ca-phe             | sẽ tắt  | ảnh ngừng dùng |
+| phim-dan                   | sẽ tắt  | ảnh ngừng dùng |
+| choi-piano                 | sẽ tắt  | ảnh ngừng dùng |
+| thuy-phi-co                | sẽ tắt  | ảnh ngừng dùng |
+| chim-co-do                 | sẽ tắt  | ảnh ngừng dùng |
+| gio-tao                    | sẽ tắt  | ảnh ngừng dùng |
+| nha-tho-lang               | sẽ tắt  | ảnh ngừng dùng |
+| lang-va-vuon-nho           | sẽ tắt  | ảnh ngừng dùng |
+| chum-nho                   | sẽ tắt  | ảnh ngừng dùng |
+| may-keo                    | sẽ tắt  | ảnh ngừng dùng |
+| canh-dong-xanh             | sẽ tắt  | ảnh ngừng dùng |
++----------------------------+---------+----------------+
+Tạo mới 0, cập nhật 0, bỏ qua 0. Kho ảnh dùng 69.3 trên 200 MB.
