@@ -1,0 +1,26 @@
+workflow: nhap-lernweb  job: nhap-lernweb  status: success
+commit: 1cbd3ae367854a0aa39e5c177f5bc5cc380652e5  ref: main  run: 52060988589
+
+
+----- cuối log -----
+Chép raw_v7 từ work/raw-lernweb (276ac15, 7763805 byte)
+Có 92 file trong raw_v7
+== app:nhap-lernweb tu-chu-de (ghi, nháp: khong), bản 20261227050034-1cbd3ae
+Gói tu-chu-de: /home/lernbuch/lernbuch/shared/lernweb/lo-trinh/raw_v7/wortschatz
+Đọc được: doc 6.509 · loai expression 303 · vi_du 6.828 · co_ipa 2.219 · co_domain 3.224 · loai formula 5 · loai noun_or_nominal_phrase 5.210 · bo_trung 21 · loai adjective 151 · loai adverb 7 · loai noun 63 · loai numeral 47 · loai verb 240 · loai verb_phrase 264 · loai combining_form 3 · loai proper_noun 191 · loai nominalized_adjective 2 · loai determiner_or_pronoun 2 · the 6.488 · chu_de_vua 24 · chu_de_nho 195
+Nguồn: lernweb-wortschatz (đã có, quyền dùng allowed)
+Nguồn: wiktionary-de (đã có, quyền dùng allowed)
+Nguồn: Dữ liệu: wortschatz V6 6.3.1
+Đã ghi vào database:
+  Chủ đề: cấp: mới 0, sửa 1, giữ nguyên 0
+  Chủ đề: chương, gói từ thêm: mới 0, sửa 24, giữ nguyên 0
+  Chủ đề: bài: mới 0, sửa 195, giữ nguyên 0
+  Thẻ: mới 0, sửa 0, giữ nguyên 6.488
+== app:soat-cap
+== A1
+  Thẻ từ: tong 1.217 · nghia_vi 785 · nghia_en 1.217 · co_vi_du 1.217 · vi_du_vi 784 · vi_du_en 1.217 · cau_thieu_vi 1.389 · cau_thieu_en 743 · danh_tu 619 · co_meo 309 · co_anh 260 · danh_tu_chua_anh 359
+  Khoá học: chuong 12 · chuong_ten_vi 0 · phan 96 · khoi 276 · bo 120 · cau 1.523 · khoi_bo_trong không · khoi_khong_noi_dung không · mo_cho_free không
+== A2
+  Thẻ từ: tong 1.168 · nghia_vi 614 · nghia_en 1.168 · co_vi_du 1.168 · vi_du_vi 610 · vi_du_en 1.168 · cau_thieu_vi 1.305 · cau_thieu_en 596 · danh_tu 604 · co_meo 265 · co_anh 0 · danh_tu_chua_anh 604
+  Khoá học: chuong 12 · chuong_ten_vi 0 · phan 97 · khoi 276 · bo 120 · cau 1.919 · khoi_bo_trong không · khoi_khong_noi_dung không · mo_cho_free không
+Sau khi chạy: /up của web thật trả 200
