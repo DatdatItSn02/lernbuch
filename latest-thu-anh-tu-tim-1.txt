@@ -1,312 +1,345 @@
 workflow: thu-anh-tu  job: tim-1  status: success
-commit: cd6aaec09ab7e78fa1d69085124a9005531eac42  ref: thu/anh-tu-vung  run: 50734093313
+commit: 22cafb61489bf2da158193a72865450968bfc2ab  ref: thu/anh-tu-vung  run: 52113655694
 
-KẾT QUẢ {"so_tu": 305, "W": 73, "W_tu_do": 73, "C": 278, "O": 0, "it_nhat_mot_tu_do": 285, "openverse_bi_chan": false}
 
 ----- cuối log -----
-  1. die Familie: W1 C0 O0
-  2. die Eltern: W1 C2 O0
-  3. das Kind: W0 C6 O0
-  4. die Großeltern: W1 C1 O0
-  5. der Großvater: W1 C2 O0
-  6. die Großmutter: W1 C3 O0
-  7. der Mann: W1 C2 O0
-  8. die Frau: W1 C2 O0
-  9. der Lehrer: W1 C2 O0
- 10. die Lehrerin: W1 C2 O0
- 11. der Student: W1 C2 O0
- 12. der Schüler: W0 C0 O0
- 13. der Arzt: W1 C6 O0
- 14. die Ärztin: W1 C6 O0
- 15. der Krankenpfleger: W1 C2 O0
- 16. die Krankenschwester: W1 C3 O0
- 17. der Koch: W0 C2 O0
- 18. die Köchin: W0 C4 O0
- 19. der Verkäufer: W0 C2 O0
- 20. die Verkäuferin: W0 C2 O0
- 21. der Elektriker: W0 C2 O0
- 22. die Elektrikerin: W0 C2 O0
- 23. der Friseur: W0 C2 O0
- 24. die Friseurin: W0 C3 O0
- 25. der Kellner: W0 C2 O0
- 26. die Kellnerin: W0 C0 O0
- 27. das Krankenhaus: W1 C4 O0
- 28. das Restaurant: W0 C2 O0
- 29. die Schule: W1 C2 O0
- 30. der Tisch: W0 C4 O0
- 31. der Stuhl: W0 C4 O0
- 32. die Tafel: W0 C2 O0
- 33. die Tür: W1 C0 O0
- 34. das Fenster: W0 C6 O0
- 35. das Buch: W1 C4 O0
- 36. das Heft: W0 C0 O0
- 37. der Stift: W0 C0 O0
- 38. der Kugelschreiber: W0 C2 O0
- 39. der Bleistift: W0 C4 O0
- 40. das Blatt: W0 C4 O0
- 41. das Papier: W0 C4 O0
- 42. die Tasche: W0 C4 O0
- 43. der Rucksack: W1 C4 O0
- 44. die Lampe: W0 C4 O0
- 45. der Computer: W0 C2 O0
- 46. das Handy: W1 C4 O0
- 47. die Uhr: W1 C6 O0
- 48. der Schlüssel: W1 C2 O0
- 49. das Wörterbuch: W0 C5 O0
- 50. die Brille: W0 C2 O0
- 51. das Büro: W0 C4 O0
- 52. der Schreibtisch: W0 C6 O0
- 53. der Drucker: W1 C0 O0
- 54. der Bildschirm: W0 C4 O0
- 55. die Tastatur: W0 C4 O0
- 56. die Maus: W0 C2 O0
- 57. das Telefon: W0 C4 O0
- 58. die Zeitung: W0 C2 O0
- 59. der Brief: W0 C4 O0
- 60. der Schrank: W1 C2 O0
- 61. das Regal: W0 C1 O0
- 62. das Zimmer: W0 C0 O0
- 63. das Haus: W0 C4 O0
- 64. die Wohnung: W0 C2 O0
- 65. der Hund: W0 C2 O0
- 66. die Katze: W1 C2 O0
- 67. der Euro: W1 C2 O0
- 68. das Obst: W0 C4 O0
- 69. der Apfel: W0 C2 O0
- 70. die Banane: W0 C2 O0
- 71. die Orange: W0 C4 O0
- 72. die Erdbeere: W0 C3 O0
- 73. das Gemüse: W0 C4 O0
- 74. die Kartoffel: W0 C4 O0
- 75. die Tomate: W0 C2 O0
- 76. die Gurke: W0 C0 O0
- 77. der Salat: W0 C6 O0
- 78. die Zwiebel: W0 C4 O0
- 79. die Möhre: W1 C0 O0
- 80. der Reis: W0 C2 O0
- 81. die Nudeln: W0 C3 O0
- 82. das Brot: W0 C3 O0
- 83. das Brötchen: W0 C2 O0
- 84. die Butter: W0 C5 O0
- 85. der Käse: W0 C2 O0
- 86. das Ei: W1 C2 O0
- 87. die Milch: W0 C2 O0
- 88. das Fleisch: W1 C4 O0
- 89. die Wurst: W0 C3 O0
- 90. der Fisch: W0 C3 O0
- 91. das Hähnchen: W0 C6 O0
- 92. der Zucker: W0 C2 O0
- 93. das Salz: W0 C2 O0
- 94. der Joghurt: W0 C2 O0
- 95. das Wasser: W0 C4 O0
- 96. der Saft: W0 C2 O0
- 97. der Kaffee: W0 C2 O0
- 98. der Tee: W1 C2 O0
- 99. das Bier: W1 C2 O0
-100. der Wein: W0 C6 O0
-101. die Flasche: W1 C2 O0
-102. die Dose: W0 C2 O0
-103. die Packung: W0 C6 O0
-104. die Tüte: W0 C4 O0
-105. der Supermarkt: W0 C4 O0
-106. die Bäckerei: W1 C2 O0
-107. die Kasse: W0 C3 O0
-108. das Frühstück: W0 C3 O0
-109. die Marmelade: W0 C4 O0
-110. der Honig: W1 C2 O0
-111. das Müsli: W0 C2 O0
-112. die Schokolade: W0 C0 O0
-113. der Kuchen: W0 C4 O0
-114. das Eis: W0 C2 O0
-115. die Suppe: W1 C2 O0
-116. die Pizza: W0 C2 O0
-117. die Pommes: W0 C0 O0
-118. der Kakao: W0 C2 O0
-119. die Limonade: W0 C2 O0
-120. das Café: W1 C4 O0
-121. die Speisekarte: W0 C4 O0
-122. der Nachtisch: W0 C2 O0
-123. das Schnitzel: W0 C2 O0
-124. die Bratwurst: W0 C4 O0
-125. der Kartoffelsalat: W0 C2 O0
-126. die Tomatensuppe: W0 C2 O0
-127. der Apfelkuchen: W0 C0 O0
-128. die Torte: W0 C0 O0
-129. der Apfelsaft: W0 C2 O0
-130. das Mineralwasser: W0 C2 O0
-131. die Tasse: W0 C2 O0
-132. das Glas: W1 C2 O0
-133. das Bett: W0 C6 O0
-134. der Bus: W0 C4 O0
-135. der Zug: W0 C2 O0
-136. der Kalender: W1 C2 O0
-137. der Geburtstag: W0 C3 O0
-138. die Party: W1 C4 O0
-139. das Kino: W0 C2 O0
-140. das Konzert: W1 C2 O0
-141. der Park: W0 C4 O0
-142. das Schwimmbad: W0 C2 O0
-143. das Museum: W0 C2 O0
-144. die Gitarre: W0 C0 O0
-145. das Klavier: W0 C2 O0
-146. der Fußball: W0 C4 O0
-147. das Theater: W0 C6 O0
-148. der Garten: W0 C3 O0
-149. das Wohnzimmer: W0 C5 O0
-150. das Schlafzimmer: W0 C0 O0
-151. das Kinderzimmer: W1 C2 O0
-152. die Küche: W1 C4 O0
-153. das Bad: W0 C0 O0
-154. die Toilette: W1 C4 O0
-155. der Flur: W0 C3 O0
-156. der Balkon: W0 C2 O0
-157. der Keller: W1 C4 O0
-158. das Erdgeschoss: W0 C5 O0
-159. der Stock: W0 C6 O0
-160. der Aufzug: W0 C2 O0
-161. die Möbel: W0 C2 O0
-162. das Sofa: W0 C4 O0
-163. der Sessel: W0 C4 O0
-164. der Herd: W0 C3 O0
-165. der Kühlschrank: W0 C2 O0
-166. die Waschmaschine: W0 C4 O0
-167. der Fernseher: W0 C3 O0
-168. der Teppich: W0 C2 O0
-169. der Spiegel: W0 C2 O0
-170. die Dusche: W0 C2 O0
-171. die Wand: W0 C2 O0
-172. der Boden: W1 C6 O0
-173. das Licht: W0 C4 O0
-174. der Müll: W0 C0 O0
-175. die Tonne: W0 C2 O0
-176. der Bahnhof: W0 C2 O0
-177. die Post: W0 C2 O0
-178. die Bank: W0 C2 O0
-179. die Apotheke: W0 C2 O0
-180. das Rathaus: W0 C3 O0
-181. die Kirche: W0 C4 O0
-182. das Hotel: W0 C2 O0
-183. die Bibliothek: W0 C2 O0
-184. der Markt: W0 C4 O0
-185. der Parkplatz: W0 C4 O0
-186. das Geschäft: W0 C2 O0
-187. die Brücke: W0 C2 O0
-188. der Fluss: W0 C4 O0
-189. der Berg: W0 C2 O0
-190. das Dorf: W0 C4 O0
-191. die Ampel: W1 C2 O0
-192. die Kreuzung: W0 C4 O0
-193. die Haltestelle: W0 C2 O0
-194. der Weg: W0 C4 O0
-195. das Auto: W0 C4 O0
-196. das Fahrrad: W0 C3 O0
-197. das Motorrad: W0 C2 O0
-198. die Straßenbahn: W0 C2 O0
-199. die U-Bahn: W0 C4 O0
-200. die S-Bahn: W0 C2 O0
-201. die Bahn: W0 C1 O0
-202. das Flugzeug: W0 C4 O0
-203. der Flughafen: W0 C4 O0
-204. das Taxi: W0 C4 O0
-205. das Schiff: W0 C2 O0
-206. das Gleis: W0 C4 O0
-207. die Kleidung: W1 C6 O0
-208. der Pullover: W0 C2 O0
-209. die Jacke: W1 C6 O0
-210. der Mantel: W1 C4 O0
-211. die Hose: W0 C2 O0
-212. die Jeans: W0 C2 O0
-213. das Hemd: W0 C4 O0
-214. das T-Shirt: W1 C2 O0
-215. die Bluse: W1 C4 O0
-216. das Kleid: W1 C4 O0
-217. der Rock: W0 C2 O0
-218. der Schuh: W0 C2 O0
-219. die Socke: W1 C2 O0
-220. die Mütze: W0 C1 O0
-221. der Schal: W1 C0 O0
-222. das Kaufhaus: W0 C2 O0
-223. das Geschenk: W0 C2 O0
-224. die Umkleidekabine: W0 C3 O0
-225. der Preis: W1 C2 O0
-226. der Kopf: W0 C4 O0
-227. das Gesicht: W1 C0 O0
-228. das Auge: W0 C6 O0
-229. das Ohr: W1 C2 O0
-230. die Nase: W0 C2 O0
-231. der Mund: W0 C0 O0
-232. der Zahn: W0 C4 O0
-233. der Hals: W1 C4 O0
-234. der Rücken: W1 C4 O0
-235. der Bauch: W0 C4 O0
-236. der Arm: W0 C5 O0
-237. die Hand: W0 C2 O0
-238. der Finger: W0 C2 O0
-239. das Bein: W0 C0 O0
-240. das Knie: W0 C4 O0
-241. der Fuß: W0 C3 O0
-242. das Medikament: W0 C2 O0
-243. die Tablette: W0 C4 O0
-244. der Hustensaft: W0 C2 O0
-245. die Salbe: W0 C2 O0
-246. der Löffel: W0 C3 O0
-247. der Krankenwagen: W0 C4 O0
-248. die Polizei: W0 C4 O0
-249. die Feuerwehr: W0 C2 O0
-250. die Sonne: W0 C2 O0
-251. der Regen: W0 C1 O0
-252. der Schnee: W1 C4 O0
-253. die Wolke: W0 C4 O0
-254. das Gewitter: W0 C0 O0
-255. der Himmel: W0 C4 O0
-256. der Frühling: W0 C5 O0
-257. der Sommer: W0 C2 O0
-258. der Herbst: W1 C4 O0
-259. der Winter: W0 C4 O0
-260. das Picknick: W1 C4 O0
-261. der Nebel: W0 C2 O0
-262. der Regenschirm: W0 C4 O0
-263. das Blatt: W0 C2 O0
-264. die Blume: W0 C2 O0
-265. der Berg: W0 C6 O0
-266. der Fluss: W0 C4 O0
-267. der Hafen: W0 C2 O0
-268. das Meer: W0 C4 O0
-269. der Strand: W0 C4 O0
-270. die Insel: W1 C2 O0
-271. der See: W0 C4 O0
-272. der Koffer: W0 C2 O0
-273. der Tourist: W0 C2 O0
-274. das Einzelzimmer: W0 C2 O0
-275. das Doppelzimmer: W0 C2 O0
-276. die Postkarte: W0 C4 O0
-277. der Reiseführer: W1 C2 O0
-278. die Kantine: W1 C2 O0
-279. die Werkstatt: W0 C2 O0
-280. die Besprechung: W1 C2 O0
-281. der Mechaniker: W0 C6 O0
-282. der Taxifahrer: W1 C2 O0
-283. der Bäcker: W1 C0 O0
-284. die Universität: W1 C3 O0
-285. der Kindergarten: W0 C0 O0
-286. die Grundschule: W0 C1 O0
-287. der Spaziergang: W0 C2 O0
-288. der Schinken: W0 C2 O0
-289. die Sahne: W0 C6 O0
-290. der Pfeffer: W0 C2 O0
-291. der Orangensaft: W0 C2 O0
-292. die Birne: W1 C3 O0
-293. die Olive: W0 C6 O0
-294. das Kaffeehaus: W1 C2 O0
-295. der Biergarten: W0 C2 O0
-296. die Heizung: W0 C0 O0
-297. die Spülmaschine: W0 C2 O0
-298. das Handtuch: W0 C0 O0
-299. die Garage: W1 C4 O0
-300. der Spielplatz: W0 C3 O0
-301. der Turm: W0 C2 O0
-302. die Altstadt: W0 C6 O0
-303. die Landschaft: W0 C2 O0
-304. das Gepäck: W1 C2 O0
-305. das Paket: W0 C2 O0
-KẾT QUẢ {"so_tu": 305, "W": 73, "W_tu_do": 73, "C": 278, "O": 0, "it_nhat_mot_tu_do": 285, "openverse_bi_chan": false}
+1. die Stadt: 0
+2. Deutschland: 1
+3. Österreich: 4
+4. die Schweiz: 1
+5. Italien: 2
+6. Spanien: 0
+7. Frankreich: 4
+8. Polen: 1
+9. die Türkei: 1
+10. die Ukraine: 2
+11. Vietnam: 4
+12. China: 2
+13. Japan: 2
+14. Indien: 4
+15. Jordanien: 4
+16. Brasilien: 2
+17. die USA: 4
+18. das Formular: 0
+19. die Straße: 2
+20. die Hausnummer: 4
+21. der Vater: 4
+22. die Mutter: 0
+23. der Bruder: 2
+24. die Schwester: 2
+25. die Geschwister: 3
+26. der Sohn: 2
+27. die Tochter: 2
+28. der Freund: 0
+29. die Freundin: 4
+30. das Foto: 0
+31. die Lehrerin: 0
+32. der Student: 0
+33. die Studentin: 0
+34. der Schüler: 2
+35. die Schülerin: 4
+36. der Krankenpfleger: 0
+37. die Köchin: 0
+38. die Verkäuferin: 2
+39. die Elektrikerin: 2
+40. der Informatiker: 4
+41. die Informatikerin: 4
+42. der Ingenieur: 2
+43. die Ingenieurin: 2
+44. der Friseur: 4
+45. die Friseurin: 0
+46. die Firma: 2
+47. die Tafel: 0
+48. das Heft: 2
+49. die Hausaufgabe: 0
+50. das Bild: 4
+51. die Farbe: 3
+52. der Cent: 0
+53. der Einkaufszettel: 1
+54. das Mittagessen: 4
+55. das Abendessen: 2
+56. das Getränk: 4
+57. das Gericht: 4
+58. die Vorspeise: 4
+59. die Hauptspeise: 4
+60. der Kartoffelsalat: 2
+61. die Tomatensuppe: 3
+62. die Rechnung: 2
+63. das Trinkgeld: 0
+64. die Zeit: 1
+65. der Morgen: 3
+66. der Abend: 2
+67. die Nacht: 4
+68. der Unterricht: 0
+69. die Pause: 4
+70. das Datum: 4
+71. die Einladung: 2
+72. die Freizeit: 2
+73. der Sport: 0
+74. die Musik: 2
+75. der Film: 4
+76. das Spiel: 4
+77. der Test: 2
+78. der Eingang: 2
+79. der Ausgang: 2
+80. das Ticket: 4
+81. das Kinderzimmer: 0
+82. der Aufzug: 2
+83. die Dusche: 2
+84. der Boden: 4
+85. die Post: 2
+86. die Bank: 0
+87. der Platz: 2
+88. der Parkplatz: 2
+89. die Ecke: 4
+90. die Haltestelle: 2
+91. der Weg: 2
+92. die Fahrkarte: 1
+93. der Fahrplan: 4
+94. die Abfahrt: 2
+95. die Reise: 0
+96. die Jeans: 0
+97. der Kunde: 0
+98. die Umkleidekabine: 2
+99. das Sonderangebot: 1
+100. die Quittung: 0
+101. der Preis: 1
+102. die Nase: 4
+103. der Zahn: 2
+104. der Hals: 3
+105. der Rücken: 2
+106. der Bauch: 3
+107. das Herz: 2
+108. die Haut: 2
+109. die Schmerzen: 2
+110. das Fieber: 2
+111. der Husten: 0
+112. der Schnupfen: 0
+113. die Erkältung: 0
+114. die Praxis: 3
+115. der Patient: 0
+116. das Rezept: 4
+117. der Apotheker: 0
+118. der Hustensaft: 0
+119. der Unfall: 3
+120. die Hilfe: 4
+121. der Schlaf: 4
+122. das Wetter: 1
+123. die Temperatur: 2
+124. der Wind: 0
+125. die Jahreszeit: 0
+126. der Urlaub: 2
+127. der Ausflug: 0
+128. das Flugzeug: 4
+129. die Sehenswürdigkeit: 2
+130. der Tourist: 3
+131. das Souvenir: 3
+132. das Einzelzimmer: 2
+133. das Doppelzimmer: 4
+134. der Gast: 2
+135. der Arbeitsplatz: 0
+136. der Kollege: 4
+137. der Taxifahrer: 4
+138. die Sekretärin: 2
+139. der Journalist: 2
+140. die Prüfung: 0
+141. die Liste: 4
+142. der Sprachkurs: 0
+143. die Leute: 0
+144. das Studio: 2
+145. das Fest: 4
+146. das Glück: 2
+147. die Gruppe: 4
+148. die Natur: 3
+149. die Welt: 1
+150. der Schinken: 2
+151. das Kaffeehaus: 3
+152. der Biergarten: 4
+153. die Heizung: 2
+154. die Garage: 4
+155. das Gepäck: 4
+156. die Kunst: 3
+157. die Bewegung: 0
+158. das Computerspiel: 4
+159. das Plakat: 2
+160. das Interview: 0
+161. die Notiz: 3
+162. sprechen: 0
+163. alt: 3
+164. jung: 0
+165. verheiratet: 2
+166. arbeiten: 2
+167. kochen: 3
+168. tanzen: 4
+169. schwimmen: 4
+170. lesen: 4
+171. fotografieren: 3
+172. reisen: 2
+173. rot: 4
+174. blau: 4
+175. gelb: 4
+176. grün: 4
+177. schwarz: 2
+178. weiß: 4
+179. braun: 0
+180. grau: 0
+181. orange: 3
+182. rosa: 4
+183. kaufen: 2
+184. essen: 4
+185. trinken: 2
+186. frühstücken: 0
+187. lecker: 0
+188. süß: 4
+189. scharf: 4
+190. frisch: 0
+191. gesund: 4
+192. vegetarisch: 3
+193. bezahlen: 1
+194. bar: 2
+195. aufstehen: 4
+196. duschen: 2
+197. lernen: 0
+198. einkaufen: 4
+199. fernsehen: 4
+200. anrufen: 4
+201. aufräumen: 2
+202. fahren: 4
+203. schlafen: 2
+204. gehen: 1
+205. feiern: 0
+206. geöffnet: 4
+207. geschlossen: 0
+208. spielen: 2
+209. singen: 4
+210. wandern: 4
+211. joggen: 2
+212. warten: 2
+213. telefonieren: 4
+214. verboten: 2
+215. leise: 0
+216. laut: 4
+217. rauchen: 4
+218. parken: 2
+219. helfen: 2
+220. öffnen: 4
+221. langsam: 0
+222. gemütlich: 0
+223. bequem: 2
+224. modern: 4
+225. stehen: 2
+226. liegen: 2
+227. hängen: 0
+228. sitzen: 4
+229. suchen: 2
+230. umziehen: 0
+231. waschen: 4
+232. überqueren: 0
+233. einsteigen: 2
+234. fliegen: 3
+235. laufen: 2
+236. elegant: 2
+237. warm: 1
+238. bunt: 4
+239. bunt: 4
+240. schauen: 0
+241. anprobieren: 2
+242. tragen: 2
+243. schenken: 0
+244. verkaufen: 1
+245. krank: 4
+246. müde: 1
+247. fit: 3
+248. wehtun: 2
+249. untersuchen: 0
+250. gefährlich: 2
+251. rufen: 2
+252. ungesund: 2
+253. regnen: 4
+254. schneien: 4
+255. scheinen: 2
+256. sonnig: 2
+257. windig: 2
+258. bewölkt: 4
+259. heiß: 0
+260. kalt: 1
+261. nass: 2
+262. trocken: 1
+263. blühen: 4
+264. fliegen: 2
+265. packen: 1
+266. langweilig: 2
+267. anstrengend: 0
+268. kaputt: 4
+269. studieren: 2
+270. üben: 1
+  lỗi commons.wikimedia.org: HTTP Error 429: Too Many Requests
+  commons.wikimedia.org bảo chờ 3 giây
+271. denken: 0
+272. notieren: 3
+273. markieren: 1
+274. lustig: 4
+275. allein: 2
+276. lieben: 2
+277. heiraten: 2
+278. backen: 0
+279. grillen: 4
+280. präsentieren: 2
+281. leer: 0
+282. der Umzugswagen: 2
+283. der Karton: 2
+284. die Kiste: 0
+285. das Treppenhaus: 4
+286. die Klingel: 3
+287. der Mietvertrag: 0
+288. das Geschirr: 4
+289. die Wäsche: 0
+290. die Pflanze: 2
+291. der Briefkasten: 0
+292. die Überraschung: 2
+293. der Knopf: 2
+294. die Mülltonne: 0
+295. der Glascontainer: 0
+296. das Pfand: 2
+297. der Lärm: 2
+298. die Waschküche: 1
+299. die Treppe: 2
+300. der Staubsauger: 2
+301. das Schild: 3
+302. die Haustür: 0
+303. der Strom: 1
+304. die Mülltrennung: 0
+305. die Umwelt: 0
+306. der Zettel: 4
+307. das Lotto: 0
+308. die Steckdose: 2
+309. der Vorhang: 2
+310. das Kissen: 2
+311. die Decke: 2
+312. die Glühbirne: 2
+313. die Leiter: 2
+314. der Hammer: 0
+315. der Nagel: 4
+316. die Schraube: 2
+317. das Werkzeug: 4
+318. der Rahmen: 2
+319. die Schublade: 4
+320. der Haken: 0
+321. die Kommode: 0
+322. der Fußboden: 2
+323. das Möbelstück: 1
+324. der Schalter: 0
+325. das Kabel: 0
+326. das WLAN: 2
+327. das Möbelhaus: 0
+328. der Baumarkt: 2
+329. der Transporter: 1
+330. das Lager: 2
+331. der Dachboden: 0
+332. die Garage: 2
+333. der Hof: 4
+334. der Mülleimer: 3
+335. die Reparatur: 2
+  lỗi commons.wikimedia.org: HTTP Error 429: Too Many Requests
+  commons.wikimedia.org bảo chờ 5 giây
+336. der Handwerker: 0
