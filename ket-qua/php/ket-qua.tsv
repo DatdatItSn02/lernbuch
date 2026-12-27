@@ -896,6 +896,7 @@ dat	pest	-	tests/Feature/BanDichAnhTest.php	gói ban-dich: file hỏng thì mã 
 dat	pest	-	tests/Feature/BanDichAnhTest.php	tên lúc nhập: chủ đề, chương, chương ngữ pháp, bài ngữ pháp có tên tiếng Việt; tên tiếng Anh giữ nguyên; chưa có bản dịch thì như cũ
 dat	pest	-	tests/Feature/BanDichAnhTest.php	phần của khoá học: giao diện Việt hiện bản dịch trong lời mở đầu, mục tiêu, từ vựng, hội thoại, ngữ pháp; giao diện Anh nguyên văn
 dat	pest	-	tests/Feature/BanDichAnhTest.php	bài tập: lời dặn, đề, tình huống theo tiếng giao diện; lựa chọn, đáp án giữ nguyên nên vẫn chấm đúng
+dat	pest	-	tests/Feature/BanDichAnhTest.php	bài tập: lựa chọn viết bằng tiếng Anh có chữ để hiện ở tiếng giao diện, chữ gửi đi vẫn là chữ gốc
 dat	pest	-	tests/Feature/BanDichAnhTest.php	bài nghe: bản dịch của câu theo tiếng giao diện; ghi chú của thẻ từ dịch từng phần
 dat	pest	-	tests/Feature/BanDichApiTest.php	giao diện tiếng Việt: bài, phiên, danh sách bộ, thẻ giống hệt dù database có bản dịch; không có khoá mt, vi; translation null
 dat	pest	-	tests/Feature/BanDichApiTest.php	bài ngữ pháp tiếng Anh: khối có bản dịch được thay, cờ mt và vi đúng, bản đã duyệt không có mt; chỉ một truy vấn bản dịch
