@@ -6,23 +6,6 @@ dat	pest	-	tests/Unit/AnhXaTiengGocTest.php	động từ: nghĩa của các ti�
 dat	pest	-	tests/Unit/ArchTest.php	không để lại hàm gỡ lỗi
 dat	pest	-	tests/Unit/ArchTest.php	model nằm trong App\Models hoặc module
 dat	pest	-	tests/Unit/ArchTest.php	app không đọc file ODS, XLSX bằng openspout
-dat	pest	-	tests/Unit/BanDichAnhTest.php	md: đoạn, danh sách, khối trích, điểm có số, bảng; khung giữ nguyên, mảnh chưa dịch giữ nguyên văn
-dat	pest	-	tests/Unit/BanDichAnhTest.php	hội thoại: bản dịch theo cả câu Đức lẫn câu Anh; dấu * và chỉ dẫn không ảnh hưởng
-dat	pest	-	tests/Unit/BanDichAnhTest.php	chu, cum: lời dặn hai tiếng chỉ đổi phần sau gạch cuối; tên ghép đổi từng phần; không có bản dịch nào thì nguyên văn
-dat	pest	-	tests/Unit/BanDichAnhTest.php	manh: liệt kê đủ các mảnh cần tra, bỏ dòng kẻ, dòng trống và ô chỉ có số
-dat	pest	-	tests/Unit/BanDichAnhTest.php	đọc file: gộp mọi file của tiếng, câu có de thì khoá theo cặp, dòng trùng cùng bản dịch thì bỏ qua
-dat	pest	-	tests/Unit/BanDichAnhTest.php	đọc file: dòng sai báo tên file, số dòng, lý do with data set "dataset "JSON hỏng""
-dat	pest	-	tests/Unit/BanDichAnhTest.php	đọc file: dòng sai báo tên file, số dòng, lý do with data set "dataset "thiếu bản dịch""
-dat	pest	-	tests/Unit/BanDichAnhTest.php	đọc file: dòng sai báo tên file, số dòng, lý do with data set "dataset "chữ gốc trống""
-dat	pest	-	tests/Unit/BanDichAnhTest.php	đọc file: dòng sai báo tên file, số dòng, lý do with data set "dataset "quá dài""
-dat	pest	-	tests/Unit/BanDichAnhTest.php	đọc file: dòng sai báo tên file, số dòng, lý do with data set "dataset "có xuống dòng""
-dat	pest	-	tests/Unit/BanDichAnhTest.php	đọc file: dòng sai báo tên file, số dòng, lý do with data set "dataset "khoá lạ""
-dat	pest	-	tests/Unit/BanDichAnhTest.php	đọc file: dòng sai báo tên file, số dòng, lý do with data set "dataset "chưa dịch""
-dat	pest	-	tests/Unit/BanDichAnhTest.php	đọc file: dòng sai báo tên file, số dòng, lý do with data set "dataset "thiếu ô""
-dat	pest	-	tests/Unit/BanDichAnhTest.php	đọc file: dòng sai báo tên file, số dòng, lý do with data set "dataset "dấu * không đóng""
-dat	pest	-	tests/Unit/BanDichAnhTest.php	đọc file: dòng sai báo tên file, số dòng, lý do with data set "dataset "hai bản dịch khác nhau""
-dat	pest	-	tests/Unit/BanDichAnhTest.php	đọc file: không có file nào của tiếng thì ném lỗi
-dat	pest	-	tests/Unit/BanDichAnhTest.php	file thật database/data/ban-dich: không lỗi, đủ số mảnh ghi ở config, bản tiếng Việt không bỏ quên chữ Anh dài
 dat	pest	-	tests/Unit/BangTieuChiTest.php	dòng gửi AI: mã, tên, tối đa N, mô tả từng bậc; bỏ dấu | và xuống dòng
 dat	pest	-	tests/Unit/BangTieuChiTest.php	đổi bậc ra mức và điểm lẻ; bậc ngoài khoảng kẹp lại
 dat	pest	-	tests/Unit/BangTieuChiTest.php	hệ số nhân vào từng tiêu chí và tổng; tổng không vượt tối đa
@@ -138,14 +121,6 @@ dat	pest	-	tests/Unit/ChuyenLoiThoaiLernwebTest.php	lỗi: thân rỗng, không 
 dat	pest	-	tests/Unit/DiemNoiDaiTest.php	quy điểm: 9 cho mọi tiêu chí ra 92, 10 ra 100; điểm AI ngoài 0–10 bị kẹp
 dat	pest	-	tests/Unit/DiemNoiDaiTest.php	thiếu tiêu chí thì lỗi
 dat	pest	-	tests/Unit/DiemNoiDaiTest.php	cắt bản chép ở 3.000 ký tự tại khoảng trắng
-dat	pest	-	tests/Unit/DongTuVietTest.php	file thật: đủ 935 động từ, mỗi động từ có nghĩa và bản dịch của câu ví dụ khác câu tiếng Đức
-dat	pest	-	tests/Unit/DongTuVietTest.php	không đặt đường dẫn thì rỗng; thiếu file thì dừng
-dat	pest	-	tests/Unit/DongTuVietTest.php	dòng hỏng thì dừng, báo số dòng with data set "dataset "không phải JSON""
-dat	pest	-	tests/Unit/DongTuVietTest.php	dòng hỏng thì dừng, báo số dòng with data set "dataset "mã trùng""
-dat	pest	-	tests/Unit/DongTuVietTest.php	dòng hỏng thì dừng, báo số dòng with data set "dataset "mã sai dạng""
-dat	pest	-	tests/Unit/DongTuVietTest.php	dòng hỏng thì dừng, báo số dòng with data set "dataset "thiếu nghĩa""
-dat	pest	-	tests/Unit/DongTuVietTest.php	dòng hỏng thì dừng, báo số dòng with data set "dataset "câu thiếu bản dịch""
-dat	pest	-	tests/Unit/DongTuVietTest.php	dòng hỏng thì dừng, báo số dòng with data set "dataset "trường lạ""
 dat	pest	-	tests/Unit/FsrsTest.php	hằng số, S và D của thẻ mới khớp bảng
 dat	pest	-	tests/Unit/FsrsTest.php	xác suất nhớ, khoảng ôn, mức, chuyển từ mức
 dat	pest	-	tests/Unit/FsrsTest.php	mọi bước công thức của bảng
@@ -272,12 +247,6 @@ dat	pest	-	tests/Unit/MucLucNguPhapTest.php	mẫu của mỗi chủ đề là bi
 dat	pest	-	tests/Unit/MucLucNguPhapTest.php	mẫu của mỗi chủ đề là biểu thức hợp lệ, khớp ý của nó và không khớp ý khác chủ đề with data set "('adjektiv', ['Adjective endings — the compl…erview', 'Without an article — typical in ads'], ['Sending a card', 'Verbs with stem ending in -t or -d'])"
 dat	pest	-	tests/Unit/MucLucNguPhapTest.php	mẫu của mỗi chủ đề là biểu thức hợp lệ, khớp ý của nó và không khớp ý khác chủ đề with data set "('praeposition', ['mit + dative = by (vehicle)', 'um – am – von … bis', 'Präpositionen mit Genitiv'], ['What the flat has: haben + accusative'])"
 dat	pest	-	tests/Unit/MucLucNguPhapTest.php	mẫu của mỗi chủ đề là biểu thức hợp lệ, khớp ý của nó và không khớp ý khác chủ đề with data set "('konjunktiv', ['Unreal wenn-clauses', 'als ob + Konjunktiv II', 'Irreale Bedingung', …], ['Passive Präteritum: wurde + P…zip II'])"
-dat	pest	-	tests/Unit/MucLucNguPhapTest.php	mẫu của mỗi chủ đề là biểu thức hợp lệ, khớp ý của nó và không khớp ý khác chủ đề with data set "('kasus', ['Động từ đi với cách 3', 'Hai câu hỏi — hai cách', 'Tổng quan mạo từ và các cách'], ['Khuyên người khác: ba cách', 'So sánh các cách đi lại'])"
-dat	pest	-	tests/Unit/MucLucNguPhapTest.php	mẫu của mỗi chủ đề là biểu thức hợp lệ, khớp ý của nó và không khớp ý khác chủ đề with data set "('wortstellung', ['Vị trí của động từ', 'nicht đứng ở đâu?', 'Thứ tự các tân ngữ'], ['Động từ chỉ vị trí'])"
-dat	pest	-	tests/Unit/MucLucNguPhapTest.php	mẫu của mỗi chủ đề là biểu thức hợp lệ, khớp ý của nó và không khớp ý khác chủ đề with data set "('nebensatz', ['Mệnh đề quan hệ (Nominativ)'], ['Câu mệnh lệnh'])"
-dat	pest	-	tests/Unit/MucLucNguPhapTest.php	mẫu của mỗi chủ đề là biểu thức hợp lệ, khớp ý của nó và không khớp ý khác chủ đề with data set "('adjektiv', ['Tính từ đứng trước danh từ', 'Sau ein / kein / mein — cách …cách 4', 'So sánh hơn trước danh từ'], ['sein + tính từ'])"
-dat	pest	-	tests/Unit/MucLucNguPhapTest.php	mẫu của mỗi chủ đề là biểu thức hợp lệ, khớp ý của nó và không khớp ý khác chủ đề with data set "('praeposition', ['seit + cách 3 = từ (lúc nào đến nay)', 'Giới từ đi với cách 4', 'Dạng rút gọn'], ['Căn hộ có gì: haben + cách 4'])"
-dat	pest	-	tests/Unit/MucLucNguPhapTest.php	mẫu của mỗi chủ đề là biểu thức hợp lệ, khớp ý của nó và không khớp ý khác chủ đề with data set "('konjunktiv', ['Mệnh đề wenn không có thật'], ['Mệnh đề wenn'])"
 dat	pest	-	tests/Unit/QuyDoiDiemTest.php	A1: hệ số 1,66, không vượt thang, không có ngưỡng thì passed null
 dat	pest	-	tests/Unit/QuyDoiDiemTest.php	A2 hệ số 1,25; B1 đạt ở 60, chưa đạt ở 59; thang tự tính khi thiếu scaled_max; thiếu raw_max thì null
 dat	pest	-	tests/Unit/SoChuThuTuTest.php	so theo thứ tự: từ lặp không nhảy cóc, đảo thứ tự, nói thừa, rỗng, ß thành ss
@@ -324,7 +293,7 @@ dat	pest	-	tests/Unit/TuViLernwebTest.php	mẹo giống từ: dữ liệu sai d�
 dat	pest	-	tests/Unit/TuViLernwebTest.php	mẹo giống từ: dữ liệu sai dạng thì null with data set "dataset "giống lạ""
 dat	pest	-	tests/Unit/TuViLernwebTest.php	cuaExtra: nhận chuỗi JSON hay mảng; không có, hỏng thì null
 dat	pest	-	tests/Unit/TuViLernwebTest.php	file thật database/data/lernweb-vi: không lỗi, đủ số dòng, câu, mẹo ghi ở config
-dat	pest	-	tests/Unit/TuViLernwebTest.php	đọc nhiều file, cắt khoảng trắng, vd, cau và meo tuỳ chọn; thẻ mẫu giới từ lw-g-…
+dat	pest	-	tests/Unit/TuViLernwebTest.php	đọc nhiều file, cắt khoảng trắng, vd và meo tuỳ chọn
 dat	pest	-	tests/Unit/TuViLernwebTest.php	dòng sai: báo tên file, số dòng, lý do; dòng đó không vào kết quả with data set "dataset "JSON hỏng""
 dat	pest	-	tests/Unit/TuViLernwebTest.php	dòng sai: báo tên file, số dòng, lý do; dòng đó không vào kết quả with data set "dataset "mã sai""
 dat	pest	-	tests/Unit/TuViLernwebTest.php	dòng sai: báo tên file, số dòng, lý do; dòng đó không vào kết quả with data set "dataset "mã trùng""
@@ -332,10 +301,6 @@ dat	pest	-	tests/Unit/TuViLernwebTest.php	dòng sai: báo tên file, số dòng,
 dat	pest	-	tests/Unit/TuViLernwebTest.php	dòng sai: báo tên file, số dòng, lý do; dòng đó không vào kết quả with data set "dataset "nghĩa trống""
 dat	pest	-	tests/Unit/TuViLernwebTest.php	dòng sai: báo tên file, số dòng, lý do; dòng đó không vào kết quả with data set "dataset "nghĩa quá dài""
 dat	pest	-	tests/Unit/TuViLernwebTest.php	dòng sai: báo tên file, số dòng, lý do; dòng đó không vào kết quả with data set "dataset "câu thiếu bản dịch""
-dat	pest	-	tests/Unit/TuViLernwebTest.php	dòng sai: báo tên file, số dòng, lý do; dòng đó không vào kết quả with data set "dataset "câu có bản tiếng Anh trống""
-dat	pest	-	tests/Unit/TuViLernwebTest.php	dòng sai: báo tên file, số dòng, lý do; dòng đó không vào kết quả with data set "dataset "cau không phải danh sách""
-dat	pest	-	tests/Unit/TuViLernwebTest.php	dòng sai: báo tên file, số dòng, lý do; dòng đó không vào kết quả with data set "dataset "cau thiếu bản dịch""
-dat	pest	-	tests/Unit/TuViLernwebTest.php	dòng sai: báo tên file, số dòng, lý do; dòng đó không vào kết quả with data set "dataset "cau không nhận tiếng Anh""
 dat	pest	-	tests/Unit/TuViLernwebTest.php	dòng sai: báo tên file, số dòng, lý do; dòng đó không vào kết quả with data set "dataset "câu không phải mảng""
 dat	pest	-	tests/Unit/TuViLernwebTest.php	dòng sai: báo tên file, số dòng, lý do; dòng đó không vào kết quả with data set "dataset "mẹo sai dạng""
 dat	pest	-	tests/Unit/TuViLernwebTest.php	dòng sai: báo tên file, số dòng, lý do; dòng đó không vào kết quả with data set "dataset "mẹo ở từ không có mạo từ""
@@ -771,6 +736,7 @@ dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	đoán trình duyệt và loại m�
 dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	đoán trình duyệt và loại máy từ User-Agent with data set "dataset "trống""
 dat	pest	-	tests/Feature/ApiTaiKhoanTest.php	tuỳ chọn AI tự giải thích khi sai: mặc định tắt, lưu được, giá trị không phải true/false thì 422
 dat	pest	-	tests/Feature/BaiDocApiTest.php	danh sách: chỉ bài đã xuất bản; xếp theo cấp (chưa xếp cấp cuối), thứ tự, mã; read và quiz theo từng người
+dat	pest	-	tests/Feature/BaiDocApiTest.php	đoạn mở đầu: trọn câu trong 220 ký tự; câu quá dài thì cắt ở ranh giới từ; bài ngắn giữ nguyên
 dat	pest	-	tests/Feature/BaiDocApiTest.php	bài nháp, đã ẩn, đã xoá: không có trong danh sách và 404 ở cả ba route có {id}
 dat	pest	-	tests/Feature/BaiDocApiTest.php	chi tiết: đoạn tách đúng, nguồn và link bài gốc, câu hỏi đã xuất bản xếp theo sort
 dat	pest	-	tests/Feature/BaiDocApiTest.php	không lộ đáp án: không có answer, evidence, distractors, câu nháp, câu đã ẩn, đã xoá; options đủ và giữ thứ tự
@@ -917,6 +883,7 @@ dat	pest	-	tests/Feature/BaiTapTaiTest.php	bộ quá 60 câu vẫn đủ: thêm 
 dat	pest	-	tests/Feature/BaiTapTaiTest.php	slug lạ, bộ nháp: 404; slug sai dạng: 404
 dat	pest	-	tests/Feature/BaiTapTaiTest.php	khách xem thử dùng được
 dat	pest	-	tests/Feature/BaiVietApiTest.php	danh sách: chỉ đề đã xuất bản; xếp theo cấp (chưa xếp cấp cuối), thứ tự, mã; attempts và last theo từng người
+dat	pest	-	tests/Feature/BaiVietApiTest.php	tờ giấy của đề ở danh sách: biểu mẫu là nhãn các ô, viết lại câu là câu đầu và từ cho sẵn, không lộ đáp án
 dat	pest	-	tests/Feature/BaiVietApiTest.php	đề nháp, đã ẩn, đã xoá: không có trong danh sách và 404 ở cả ba route có {id}
 dat	pest	-	tests/Feature/BaiVietApiTest.php	chi tiết: đủ khoá, tổng điểm tối đa, các lần nộp mới nhất trước, latest đầy đủ, quota theo gói
 dat	pest	-	tests/Feature/BaiVietApiTest.php	khách xem thử xem được đề, không có lần nộp
@@ -937,13 +904,6 @@ dat	pest	-	tests/Feature/BaiVietNopTest.php	hết writing_daily: 429 kèm limit,
 dat	pest	-	tests/Feature/BaiVietNopTest.php	năm ca cổng AI và hết ai_daily: đúng mã, không gọi AI, không lưu
 dat	pest	-	tests/Feature/BaiVietNopTest.php	sửa tiêu chí của đề sau khi nộp: bài cũ vẫn trả tiêu chí cũ
 dat	pest	-	tests/Feature/BaiVietNopTest.php	lời nhắc write của seed.sql giống hệt migration; đang dùng, 4000 token
-dat	pest	-	tests/Feature/BanDichAnhTest.php	gói ban-dich: chạy thử không ghi; ghi rồi chạy lại 0 tạo 0 sửa; dòng người quản trị đã sửa hay duyệt thì giữ
-dat	pest	-	tests/Feature/BanDichAnhTest.php	gói ban-dich: file hỏng thì mã 1, không ghi; --ban-nhap không ghi; có --nguon-ma hay thiếu thư mục thì mã 2
-dat	pest	-	tests/Feature/BanDichAnhTest.php	tên lúc nhập: chủ đề, chương, chương ngữ pháp, bài ngữ pháp có tên tiếng Việt; tên tiếng Anh giữ nguyên; chưa có bản dịch thì như cũ
-dat	pest	-	tests/Feature/BanDichAnhTest.php	phần của khoá học: giao diện Việt hiện bản dịch trong lời mở đầu, mục tiêu, từ vựng, hội thoại, ngữ pháp; giao diện Anh nguyên văn
-dat	pest	-	tests/Feature/BanDichAnhTest.php	bài tập: lời dặn, đề, tình huống theo tiếng giao diện; lựa chọn, đáp án giữ nguyên nên vẫn chấm đúng
-dat	pest	-	tests/Feature/BanDichAnhTest.php	bài tập: lựa chọn viết bằng tiếng Anh có chữ để hiện ở tiếng giao diện, chữ gửi đi vẫn là chữ gốc
-dat	pest	-	tests/Feature/BanDichAnhTest.php	bài nghe: bản dịch của câu theo tiếng giao diện; ghi chú của thẻ từ dịch từng phần
 dat	pest	-	tests/Feature/BanDichApiTest.php	giao diện tiếng Việt: bài, phiên, danh sách bộ, thẻ giống hệt dù database có bản dịch; không có khoá mt, vi; translation null
 dat	pest	-	tests/Feature/BanDichApiTest.php	bài ngữ pháp tiếng Anh: khối có bản dịch được thay, cờ mt và vi đúng, bản đã duyệt không có mt; chỉ một truy vấn bản dịch
 dat	pest	-	tests/Feature/BanDichApiTest.php	?goc=1 trả nguyên bản gốc; sửa chuỗi gốc thì về tiếng Việt kèm cờ vi
@@ -966,7 +926,6 @@ dat	pest	-	tests/Feature/BanDichMayChuTest.php	trang chủ vẫn ghi "Bản <tê
 dat	pest	-	tests/Feature/BanDichMayChuTest.php	đăng nhập sai bằng tiếng Anh: thông báo lỗi tiếng Anh
 dat	pest	-	tests/Feature/BanDichQuanTriTest.php	trang cần content.edit: biên tập viên xem được, nhân viên hỗ trợ và người học thì 403
 dat	pest	-	tests/Feature/BanDichQuanTriTest.php	lọc theo trạng thái, theo loại; tìm theo chuỗi gốc và bản dịch
-dat	pest	-	tests/Feature/BanDichQuanTriTest.php	chiều dịch: mặc định chỉ hiện Việt sang Anh; lọc Anh sang Việt thì thấy bản dịch của khoá học
 dat	pest	-	tests/Feature/BanDichQuanTriTest.php	sửa: đổi chữ thì thành người sửa và đã duyệt, ghi nhật ký; không đổi chữ thì giữ nguyên; chuỗi gốc không sửa được
 dat	pest	-	tests/Feature/BanDichQuanTriTest.php	duyệt từng dòng và hàng loạt: không đổi chữ, không đổi nguồn; dòng đã duyệt không có nút Duyệt
 dat	pest	-	tests/Feature/BanDichQuanTriTest.php	xoá là xoá thật, có nhật ký; chuỗi đó lại thành cần dịch
@@ -980,6 +939,7 @@ dat	pest	-	tests/Feature/BangGiaCongKhaiTest.php	bán tắt: không có giá, c�
 dat	pest	-	tests/Feature/BangGiaCongKhaiTest.php	bán mở, một kỳ: giá, giá cũ gạch, một nút chính vào màn Gói; không có ô chọn kỳ
 dat	pest	-	tests/Feature/BangGiaCongKhaiTest.php	nhiều kỳ: mỗi kỳ một ô chọn và một giá, chọn sẵn kỳ như màn Gói, có tiết kiệm và giá mỗi tháng
 dat	pest	-	tests/Feature/BangGiaCongKhaiTest.php	nút của gói miễn phí: đang xem thử hay đã đăng nhập thì vào app, còn chỗ thì tạo tài khoản, hết chỗ thì đăng nhập
+dat	pest	-	tests/Feature/BangGiaCongKhaiTest.php	chữ của gói miễn phí đi theo cấp gói đang mở, cả hai tiếng; không mở cấp nào thì chỉ còn các bài mẫu
 dat	pest	-	tests/Feature/BangGiaCongKhaiTest.php	bậc thang của hai gói: các cấp đang có chương, sáng tới cấp gói mở, ảnh có thật; chưa có chương thì đủ sáu
 dat	pest	-	tests/Feature/BangGiaCongKhaiTest.php	không ghi người bán ở trang giá dù đã điền, vẫn còn ở Điều khoản; link Bộ Công Thương chỉ hiện khi đã điền
 dat	pest	-	tests/Feature/BangGiaCongKhaiTest.php	không có gói bậc 2 nào công khai: chỉ thẻ miễn phí, bảng hai cột, không lỗi
@@ -1169,7 +1129,6 @@ dat	pest	-	tests/Feature/CongKhaiNenTest.php	đủ đầu bảo mật, CSP chặ
 dat	pest	-	tests/Feature/CongKhaiNenTest.php	quá số lần mỗi phút của một IP thì 429; IP khác vẫn mở được
 dat	pest	-	tests/Feature/CongKhaiNenTest.php	đường dẫn sai dạng: tiếng lạ, mã không phải số, slug ký tự lạ đều 404
 dat	pest	-	tests/Feature/CongKhaiNguPhapTest.php	bài hiện đủ: mọi khối, bảng có th scope, hộp Nhắc lại, Bài sau; không có câu phần mở đầu
-dat	pest	-	tests/Feature/CongKhaiNguPhapTest.php	link Bài sau theo tiếng của trang: bài có tên tiếng Việt thì trang tiếng Việt dùng tên đó
 dat	pest	-	tests/Feature/CongKhaiNguPhapTest.php	bài chưa hiện đủ: chỉ phần mở đầu, nội dung phần sau không có trong HTML ở cả hai tiếng; chỉ tên phần còn lại, nút vào đúng bài trong app with data set "dataset "vi""
 dat	pest	-	tests/Feature/CongKhaiNguPhapTest.php	bài chưa hiện đủ: chỉ phần mở đầu, nội dung phần sau không có trong HTML ở cả hai tiếng; chỉ tên phần còn lại, nút vào đúng bài trong app with data set "dataset "en""
 dat	pest	-	tests/Feature/CongKhaiNguPhapTest.php	bản tiếng Anh: nhãn bản dịch máy khi khối đang hiện có bản chưa duyệt; khối chưa dịch có lang="vi"
@@ -2121,7 +2080,6 @@ dat	pest	-	tests/Feature/NhapLernbuchTest.php	kiểm từ đơn của Từ vựn
 dat	pest	-	tests/Feature/NhapLernbuchTest.php	chạy lại bộ nhập Lernbuch cũ sau một lượt nhập file mới: nội dung của lượt nhập vẫn hiện, kể cả nguồn "chưa rõ quyền"
 dat	pest	-	tests/Feature/NhapLernwebCumTuTest.php	câu giao tiếp: thẻ comm, cây Redemittel ba tầng, chủ đề lạ vào Weitere; API Giao tiếp thấy nhóm
 dat	pest	-	tests/Feature/NhapLernwebCumTuTest.php	động từ: cột theo file, card_id ưu tiên thẻ khoá học, extra ví dụ, ghi chú, mẫu; API bảng động từ trả ba trường
-dat	pest	-	tests/Feature/NhapLernwebCumTuTest.php	động từ có bản tiếng Việt: nghĩa, câu ví dụ, ghi chú theo tiếng giao diện; mã trùng mà khác động từ hay khác câu thì không lấy; nhập lại không đổi gì
 dat	pest	-	tests/Feature/NhapLernwebCumTuTest.php	dòng động từ của nguồn khác chỉ được bổ sung; dòng xoá mềm để yên
 dat	pest	-	tests/Feature/NhapLernwebCumTuTest.php	mẫu giới từ: gắn vào thẻ từ nối được, giữ khoá extra khác; thẻ không chạm tới giữ patterns cũ; thẻ lw-g và cây lw-g
 dat	pest	-	tests/Feature/NhapLernwebCumTuTest.php	chạy lại cum-tu, tu-vung, tu-chu-de: 0 tạo 0 sửa, patterns còn
@@ -2175,8 +2133,6 @@ dat	pest	-	tests/Feature/NhapLernwebTuViTest.php	ghi: nghĩa Việt, câu mới,
 dat	pest	-	tests/Feature/NhapLernwebTuViTest.php	chạy lại: 0 tạo, 0 sửa, version giữ nguyên; tu-vung chạy lại cũng 0 sửa
 dat	pest	-	tests/Feature/NhapLernwebTuViTest.php	file đổi: sửa nghĩa, câu, mẹo của gói; bỏ mẹo khỏi file thì gỡ khỏi thẻ
 dat	pest	-	tests/Feature/NhapLernwebTuViTest.php	tu-vung ghi lại một thẻ đã đổi: nghĩa Việt, câu của gói tu-vi, bản dịch của câu có sẵn, mẹo và chữ để tìm còn nguyên
-dat	pest	-	tests/Feature/NhapLernwebTuViTest.php	câu của gói có bản tiếng Anh: câu mới có đủ hai tiếng, câu nhập trước đó chỉ có tiếng Việt thì được bổ sung, câu có sẵn giữ bản tiếng Anh đang có
-dat	pest	-	tests/Feature/NhapLernwebTuViTest.php	cau: chỉ gắn bản tiếng Việt vào câu đang có; thẻ không có câu đó thì cảnh báo, câu người quản trị đã dịch thì giữ
 dat	pest	-	tests/Feature/NhapLernwebTuViTest.php	người quản trị đã sửa ở trang Thẻ: nghĩa và câu ví dụ giữ nguyên, câu đã xoá không thêm lại; chỉ đếm
 dat	pest	-	tests/Feature/NhapLernwebTuViTest.php	nghĩa Việt đã duyệt hay của nguồn khác thì giữ; lời giải thích của dòng nghĩa không mất khi gói sửa nghĩa
 dat	pest	-	tests/Feature/NhapLernwebTuViTest.php	thẻ trong file chưa có, hay mặt trước khác file: bỏ qua và cảnh báo, các thẻ khác vẫn ghi
@@ -2539,20 +2495,6 @@ dat	pest	-	tests/Feature/SuaKhoaHocTest.php	mã lạ, đoạn không thấy, l�
 dat	pest	-	tests/Feature/SuaKhoaHocTest.php	mã lạ, đoạn không thấy, lựa chọn lạ, ẩn hết câu của khối: mã 1, không ghi gì with data set "dataset "ẩn hết""
 dat	pest	-	tests/Feature/SuaKhoaHocTest.php	chương trùng mã khác số câu thì không đụng; file hỏng thì dừng, mã 2
 dat	pest	-	tests/Feature/SuaKhoaHocTest.php	file sửa thật: đọc được, không vừa ẩn vừa sửa một câu, số khớp config
-dat	pest	-	tests/Feature/SuaTuTest.php	gói tu-vung: nghĩa, ghi chú, câu ví dụ theo file sửa; bản dịch tiếng Việt của câu không đổi còn nguyên; chạy lại 0 sửa
-dat	pest	-	tests/Feature/SuaTuTest.php	gói cum-tu: ghi chú của thẻ mẫu giới từ theo file sửa
-dat	pest	-	tests/Feature/SuaTuTest.php	câu cũ trong file sửa không có ở thẻ thì báo lỗi và không ghi gì
-dat	pest	-	tests/Feature/SuaTuTest.php	file sửa hỏng thì dừng, báo mã thẻ và lý do with data set "dataset "JSON hỏng""
-dat	pest	-	tests/Feature/SuaTuTest.php	file sửa hỏng thì dừng, báo mã thẻ và lý do with data set "dataset "thiếu mục tu""
-dat	pest	-	tests/Feature/SuaTuTest.php	file sửa hỏng thì dừng, báo mã thẻ và lý do with data set "dataset "mã sai""
-dat	pest	-	tests/Feature/SuaTuTest.php	file sửa hỏng thì dừng, báo mã thẻ và lý do with data set "dataset "thiếu de""
-dat	pest	-	tests/Feature/SuaTuTest.php	file sửa hỏng thì dừng, báo mã thẻ và lý do with data set "dataset "không có gì để sửa""
-dat	pest	-	tests/Feature/SuaTuTest.php	file sửa hỏng thì dừng, báo mã thẻ và lý do with data set "dataset "khoá lạ""
-dat	pest	-	tests/Feature/SuaTuTest.php	file sửa hỏng thì dừng, báo mã thẻ và lý do with data set "dataset "nghĩa trống""
-dat	pest	-	tests/Feature/SuaTuTest.php	file sửa hỏng thì dừng, báo mã thẻ và lý do with data set "dataset "thừa khoảng trắng""
-dat	pest	-	tests/Feature/SuaTuTest.php	file sửa hỏng thì dừng, báo mã thẻ và lý do with data set "dataset "câu thiếu bản tiếng Anh""
-dat	pest	-	tests/Feature/SuaTuTest.php	file sửa hỏng thì dừng, báo mã thẻ và lý do with data set "dataset "vd không phải mảng""
-dat	pest	-	tests/Feature/SuaTuTest.php	không có đường dẫn thì không sửa; file thật đọc được, đủ số thẻ ghi ở config
 dat	pest	-	tests/Feature/TachCauTest.php	ra y hệt bản Python trên mọi trường hợp của bộ mẫu
 dat	pest	-	tests/Feature/TachCauTest.php	bất biến: không mất chữ, mốc không lùi, câu không chồng lên câu sau
 dat	pest	-	tests/Feature/TachCauTest.php	câu hết giữa mảnh được tách, câu sau bắt đầu giữa mảnh
