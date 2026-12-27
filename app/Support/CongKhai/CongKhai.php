@@ -299,7 +299,7 @@ final class CongKhai
         $daCongKhai = self::cacBai()->whereIn('grammar_lessons.slug', array_filter([$b['prev']['slug'] ?? null, $b['next']['slug'] ?? null]))
             ->pluck('grammar_lessons.slug')->all();
         $ben = fn (?array $x) => $x !== null && in_array($x['slug'], $daCongKhai, true)
-            ? ['url' => self::duongBai($tieng, $x['slug']), 'ten' => MucLucNguPhap::tenGon(ChuNguPhap::tenBai(['title' => $x['title']]), $x['slug'])] : null;
+            ? ['url' => self::duongBai($tieng, $x['slug']), 'ten' => MucLucNguPhap::tenGon(ChuNguPhap::tenBai($x), $x['slug'])] : null;
 
         return [
             'slug' => $b['slug'],

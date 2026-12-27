@@ -45,10 +45,10 @@ it('bài tra cứu không chương mở bằng slug; bài trước, bài sau c�
         ->toMatchArray(['role' => 'reference', 'chapter' => null, 'title_local' => 'Tra nhanh: mạo từ, đại từ', 'topics' => []]);
 
     // Như trước G3: bài theo chương nối theo thứ tự, bài nháp không tính
-    expect($this->getJson('/api/v1/ngu-phap/g-A1-23')->json('data'))->toMatchArray(['prev' => ['slug' => 'g-A1-22', 'title' => 'Genus: der, die, das  ·  Giống: der, die, das']]);
+    expect($this->getJson('/api/v1/ngu-phap/g-A1-23')->json('data'))->toMatchArray(['prev' => ['slug' => 'g-A1-22', 'title' => 'Genus: der, die, das  ·  Giống: der, die, das', 'title_de' => null, 'title_local' => null]]);
     expect($this->getJson('/api/v1/ngu-phap/g-B2-61')->json('data'))->toMatchArray([
-        'prev' => ['slug' => 'g-B2-63', 'title' => 'Textkohärenz  ·  Liên kết văn bản'],
-        'next' => ['slug' => 'g-B2-62', 'title' => 'Finalsätze  ·  Câu chỉ mục đích'],
+        'prev' => ['slug' => 'g-B2-63', 'title' => 'Textkohärenz  ·  Liên kết văn bản', 'title_de' => 'Textkohärenz', 'title_local' => 'Liên kết văn bản'],
+        'next' => ['slug' => 'g-B2-62', 'title' => 'Finalsätze  ·  Câu chỉ mục đích', 'title_de' => 'Finalsätze', 'title_local' => 'Câu chỉ mục đích'],
     ]);
 });
 

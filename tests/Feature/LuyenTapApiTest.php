@@ -54,17 +54,17 @@ it('một bài ngữ pháp: khối nội dung, bộ bài tập của bài, bài 
 
     $b = $this->getJson('/api/v1/ngu-phap/g-A1-22')->assertOk()->json('data');
     expect($b)->toMatchArray([
-        'slug' => 'g-A1-22', 'level' => 'A1', 'prev' => null, 'next' => ['slug' => 'g-A1-23', 'title' => 'Plural  ·  Số nhiều'],
+        'slug' => 'g-A1-22', 'level' => 'A1', 'prev' => null, 'next' => ['slug' => 'g-A1-23', 'title' => 'Plural  ·  Số nhiều', 'title_de' => null, 'title_local' => null],
         'chapter' => ['code' => 'A1-1', 'level' => 'A1', 'no' => 1, 'name' => 'Danh từ & mạo từ', 'subgroups' => []],
         'sets' => [['slug' => 'bt-LB3', 'title' => 'Giống danh từ & mạo từ (der / die / das)', 'count' => 4], ['slug' => 'dx-g1-1A', 'title' => '1A · Điền der / die / das', 'count' => 3]],
     ])->and($b['blocks'])->toEqual(json_decode((string) DB::table('grammar_lessons')->where('slug', 'g-A1-22')->value('blocks'), true))
         ->and(array_column($b['blocks'], 't'))->toBe(['fm', 'tipl', 'h2', 'ex', 'ex', 'h2', 'tbl', 'recap']);
 
     // Bài cuối theo chương: bài nháp sau nó không tính
-    expect($this->getJson('/api/v1/ngu-phap/g-A1-23')->json('data'))->toMatchArray(['prev' => ['slug' => 'g-A1-22', 'title' => 'Genus: der, die, das  ·  Giống: der, die, das'], 'next' => null]);
+    expect($this->getJson('/api/v1/ngu-phap/g-A1-23')->json('data'))->toMatchArray(['prev' => ['slug' => 'g-A1-22', 'title' => 'Genus: der, die, das  ·  Giống: der, die, das', 'title_de' => null, 'title_local' => null], 'next' => null]);
     // Bài không chương (phần Tra cứu) và chuyên đề nối với nhau, không nối với bài theo chương
-    expect($this->getJson('/api/v1/ngu-phap/a1-1')->json('data'))->toMatchArray(['chapter' => null, 'sets' => [], 'prev' => null, 'next' => ['slug' => 'slang', 'title' => 'Tiếng lóng & tiếng Đức đời thường']])
-        ->and($this->getJson('/api/v1/ngu-phap/slang')->json('data'))->toMatchArray(['level' => null, 'prev' => ['slug' => 'a1-1', 'title' => 'Nền tảng: đại từ, mạo từ, chia động từ, trật tự câu'], 'next' => null]);
+    expect($this->getJson('/api/v1/ngu-phap/a1-1')->json('data'))->toMatchArray(['chapter' => null, 'sets' => [], 'prev' => null, 'next' => ['slug' => 'slang', 'title' => 'Tiếng lóng & tiếng Đức đời thường', 'title_de' => null, 'title_local' => null]])
+        ->and($this->getJson('/api/v1/ngu-phap/slang')->json('data'))->toMatchArray(['level' => null, 'prev' => ['slug' => 'a1-1', 'title' => 'Nền tảng: đại từ, mạo từ, chia động từ, trật tự câu', 'title_de' => null, 'title_local' => null], 'next' => null]);
 });
 
 it('bài nháp, bài không có, slug lạ thì 404; chưa đăng nhập thì 401', function () {

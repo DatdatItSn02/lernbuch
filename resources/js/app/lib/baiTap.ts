@@ -156,7 +156,7 @@ export type DongTuBang = DongTu & {
     meanings: Nghia;
     card_id: number | null;
     /** Đức–Anh đợt 11: câu ví dụ, ghi chú, mẫu giới từ (có thể không có ở API cũ). */
-    example?: { de: string; en: string | null } | null;
+    example?: { de: string; en: string | null; vi?: string } | null;
     note?: string | null;
     patterns?: MauDongTu[];
 };

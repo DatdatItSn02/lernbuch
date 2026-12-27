@@ -383,6 +383,7 @@ final class GoiCumTu
     {
         $ra = [];
         $ten = [];
+        $banViet = DocDongTuVi::doc(config('lernweb.vi'));
 
         foreach ($ds as $i => $v) {
             $id = is_array($v) && is_string($v['id'] ?? null) ? $v['id'] : '';
@@ -455,7 +456,14 @@ final class GoiCumTu
             }
 
             $vd = GhiThe::viDu([['de' => $v['example_de'] ?? null, 'en' => $v['example_en'] ?? null]]);
-            $ghiChu = $dang('grammar_note_en_de');
+            $viet = ($banViet[$id]['de'] ?? null) === $inf ? $banViet[$id] : null;
+            $ghiChu = $viet['note'] ?? $dang('grammar_note_en_de');
+
+            if ($viet !== null && isset($vd[0]) && $vd[0]['de'] === $viet['vd']['de']) {
+                $vd[0]['vi'] = $viet['vd']['vi'];
+                $this->bc->dem('dong_tu_vi_du_vi');
+            }
+
             $extra = array_filter(['example' => $vd[0] ?? null, 'note' => $ghiChu !== null ? Str::limit($ghiChu, 500, '') : null, 'patterns' => array_slice($cacMau, 0, 6)],
                 fn ($x) => $x !== null && $x !== []);
             ksort($extra);
@@ -473,6 +481,7 @@ final class GoiCumTu
             $batQuyTac = self::batQuyTac($inf, $tienTo, $cot['preterite']);
             $this->bc->dem('dong_tu');
             $this->bc->dem('dong_tu cap '.$v['cefr']);
+            $this->bc->dem('dong_tu_vi', $viet !== null ? 1 : 0);
             $this->bc->dem('dong_tu_tach', $tienTo !== null ? 1 : 0);
             $this->bc->dem('dong_tu_bat_quy_tac', $batQuyTac ? 1 : 0);
             $this->bc->dem('dong_tu_sein', $phu === 'sein' ? 1 : 0);
@@ -481,7 +490,7 @@ final class GoiCumTu
 
             $ra[$id] = [
                 'infinitive' => $inf, 'level' => $cap, 'is_separable' => $tienTo !== null ? 1 : 0, 'prefix' => $tienTo, 'auxiliary' => $phu,
-                'is_irregular' => $batQuyTac ? 1 : 0, ...$cot, 'meanings' => ['en' => Str::limit($nghia, 500, '')], 'extra' => $extra,
+                'is_irregular' => $batQuyTac ? 1 : 0, ...$cot, 'meanings' => ['en' => Str::limit($nghia, 500, ''), ...($viet !== null ? ['vi' => $viet['vi']] : [])], 'extra' => $extra,
                 'card_id' => $the, 'sense' => $nghiaId,
             ];
         }
@@ -602,14 +611,14 @@ final class GoiCumTu
                 $nghiaMoi = $cot['meanings'];
                 $extraMoi = $cot['extra'] !== [] ? $cot['extra'] : null;
             } else {
-                // Dòng của nguồn khác: chỉ điền chỗ trống, thêm nghĩa en khi chưa có
+                // Dòng của nguồn khác: chỉ điền chỗ trống, thêm nghĩa en, vi khi chưa có
                 $moi = [];
                 foreach (['level', 'prefix', 'auxiliary', 'form_du', 'form_er', 'preterite', 'perfect', 'card_id'] as $k) {
                     if ($d->{$k} === null && $cot[$k] !== null) {
                         $moi[$k] = $cot[$k];
                     }
                 }
-                $nghiaMoi = isset($nghiaCu['en']) ? $nghiaCu : [...$nghiaCu, 'en' => $cot['meanings']['en']];
+                $nghiaMoi = [...$cot['meanings'], ...$nghiaCu];
                 $extraMoi = $d->extra === null && $cot['extra'] !== [] ? $cot['extra'] : $doc($d->extra);
             }
 

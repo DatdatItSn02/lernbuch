@@ -131,9 +131,10 @@ final class NguPhap
             ->get(['exercise_sets.slug', 'exercise_sets.title', 'exercise_sets.title_en', DB::raw('COUNT(*) AS n')]);
 
         $thuTu = self::cacBai()->when($b->chapter_id !== null, fn (Builder $q) => $q->whereNotNull('chapter_id'), fn (Builder $q) => $q->whereNull('chapter_id'))
-            ->orderBy('sort')->orderBy('id')->get(['slug', 'title'])->values();
+            ->orderBy('sort')->orderBy('id')->get(['slug', 'title', 'title_de', 'title_vi', 'title_en'])->values();
         $i = $thuTu->search(fn ($x) => $x->slug === $b->slug);
-        $ben = fn (int $k) => isset($thuTu[$k]) ? ['slug' => (string) $thuTu[$k]->slug, 'title' => (string) $thuTu[$k]->title] : null;
+        $ben = fn (int $k) => isset($thuTu[$k]) ? ['slug' => (string) $thuTu[$k]->slug, 'title' => (string) $thuTu[$k]->title,
+            'title_de' => self::truongTen($thuTu[$k])['title_de'], 'title_local' => self::tenTheoTieng($thuTu[$k])] : null;
         $khoi = json_decode((string) $b->blocks, true);
         $khoi = is_array($khoi) ? array_values($khoi) : [];
         $dich = null;

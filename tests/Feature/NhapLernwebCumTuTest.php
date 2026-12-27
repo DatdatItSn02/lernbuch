@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\User;
+use App\Support\DichMay\KhoBanDich;
 use App\Support\LuyenTap\DongTu;
 use Illuminate\Support\Facades\DB;
 
@@ -130,6 +131,37 @@ it('động từ: cột theo file, card_id ưu tiên thẻ khoá học, extra v�
     expect($v['example'])->toBe(['de' => 'Es regnet seit Stunden.', 'en' => 'It has been raining for hours.'])
         ->and($v['note'])->toBe('Meist unpersönlich: es regnet.')->and($v['patterns'])->toBe([])
         ->and($v['level'])->toBe('A1');
+});
+
+it('động từ có bản tiếng Việt: nghĩa, câu ví dụ, ghi chú theo tiếng giao diện; mã trùng mà khác động từ hay khác câu thì không lấy; nhập lại không đổi gì', function () {
+    config(['lernweb.vi' => base_path('tests/fixtures/lernweb-vi')]);
+    $bc = nhapDuCt();
+
+    expect($bc['so'])->toMatchArray(['dong_tu_vi' => 2, 'dong_tu_vi_du_vi' => 1])
+        ->and(json_decode(dongTuCt('sprechen')->meanings, true))->toEqual(['en' => 'to speak', 'vi' => 'nói'])
+        ->and(json_decode(dongTuCt('sprechen')->extra, true)['example'])->toEqual(['de' => 'Wir sprechen Deutsch.', 'en' => 'We speak German.', 'vi' => 'Chúng tôi nói tiếng Đức.'])
+        ->and(json_decode(dongTuCt('regnen')->meanings, true))->toBe(['en' => 'to rain'])
+        ->and(json_decode(dongTuCt('lesen')->meanings, true))->toEqual(['en' => 'to read', 'vi' => 'đọc'])
+        ->and(json_decode(dongTuCt('lesen')->extra, true)['example'])->not->toHaveKey('vi');
+
+    // Ghi chú và nghĩa của mẫu giới từ dịch theo chuỗi (content_translations)
+    foreach (['Regular weak verb.' => 'Động từ yếu, có quy tắc.', 'to talk with' => 'nói chuyện với'] as $en => $vi) {
+        DB::table('content_translations')->insert(['lang' => 'vi', 'src_hash' => KhoBanDich::khoa($en), 'src_text' => $en, 'text' => $vi, 'kind' => 'lernweb', 'origin' => 'human', 'created_at' => time()]);
+    }
+
+    $lay = function (string $tieng, string $q): array {
+        $this->actingAs(User::factory()->create(['ui_locale' => $tieng]));
+
+        return collect($this->getJson('/api/v1/dong-tu?q='.urlencode($q))->assertOk()->json('data'))->firstWhere('infinitive', 'sprechen');
+    };
+    // Tìm bằng nghĩa tiếng Việt, không cần dấu
+    $vi = $lay('vi', 'noi');
+    $en = $lay('en', 'speak');
+
+    expect($vi['note'])->toBe('Động từ yếu, có quy tắc.')->and($vi['patterns'][0]['meaning'])->toBe('nói chuyện với')
+        ->and($vi['patterns'][0]['pattern'])->toBe('sprechen mit + Dat.')->and($vi['example']['vi'])->toBe('Chúng tôi nói tiếng Đức.')
+        ->and($en['note'])->toBe('Regular weak verb.')->and($en['patterns'][0]['meaning'])->toBe('to talk with')
+        ->and(nhapCt('cum-tu', ['--ghi' => true])['ghi']['dong_tu'])->toBe(['tao' => 0, 'sua' => 0, 'giu' => 6]);
 });
 
 it('dòng động từ của nguồn khác chỉ được bổ sung; dòng xoá mềm để yên', function () {

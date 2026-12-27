@@ -1,0 +1,935 @@
+{"k": "V-0001", "de": "abbauen", "vi": "tháo dỡ; cắt giảm", "vd": {"de": "Sie bauen das alte Gartenhaus ab.", "vi": "Họ đang dỡ cái chòi cũ trong vườn."}}
+{"k": "V-0002", "de": "abfahren", "vi": "khởi hành", "vd": {"de": "Der Zug fährt um 8 Uhr ab.", "vi": "Tàu chạy lúc 8 giờ."}}
+{"k": "V-0003", "de": "abgeben", "vi": "nộp, giao", "vd": {"de": "Geben Sie das Formular ab.", "vi": "Anh/chị nộp tờ đơn đi ạ."}}
+{"k": "V-0004", "de": "abholen", "vi": "đón, đến lấy", "vd": {"de": "Ich hole dich am Bahnhof ab.", "vi": "Mình ra ga đón bạn."}}
+{"k": "V-0005", "de": "abmelden", "vi": "huỷ đăng ký; đăng xuất", "vd": {"de": "Ich melde mich vom Kurs ab.", "vi": "Tôi xin rút khỏi khoá học."}}
+{"k": "V-0006", "de": "abnehmen", "vi": "giảm cân; giảm; lấy (máu); bỏ (mũ)", "vd": {"de": "Ich möchte abnehmen.", "vi": "Tôi muốn giảm cân."}}
+{"k": "V-0007", "de": "absagen", "vi": "báo huỷ, từ chối", "vd": {"de": "Ich sage den Termin ab.", "vi": "Tôi báo huỷ cuộc hẹn."}}
+{"k": "V-0008", "de": "abschicken", "vi": "gửi đi", "vd": {"de": "Ich schicke den Brief ab.", "vi": "Tôi gửi lá thư đi."}}
+{"k": "V-0009", "de": "abwaschen", "vi": "rửa bát", "vd": {"de": "Ich wasche das Geschirr ab.", "vi": "Tôi rửa bát đĩa."}}
+{"k": "V-0010", "de": "anbieten", "vi": "mời; chào bán", "vd": {"de": "Sie bieten Kaffee an.", "vi": "Họ mời cà phê."}}
+{"k": "V-0011", "de": "anfangen", "vi": "bắt đầu", "vd": {"de": "Der Film fängt um 20 Uhr an.", "vi": "Phim bắt đầu lúc 20 giờ."}}
+{"k": "V-0012", "de": "anklicken", "vi": "nhấp chuột vào", "vd": {"de": "Klicken Sie das Bild an!", "vi": "Hãy nhấp vào bức ảnh!"}}
+{"k": "V-0013", "de": "ankommen", "vi": "đến nơi; (es kommt auf … an) tuỳ thuộc vào", "vd": {"de": "Wir kommen um 10 Uhr an.", "vi": "Chúng tôi đến nơi lúc 10 giờ."}}
+{"k": "V-0014", "de": "ankreuzen", "vi": "đánh dấu chọn", "vd": {"de": "Kreuzen Sie die Antwort an.", "vi": "Hãy đánh dấu vào câu trả lời."}}
+{"k": "V-0015", "de": "anmelden", "vi": "đăng ký; đăng nhập", "vd": {"de": "Ich melde mich für den Kurs an.", "vi": "Tôi đăng ký khoá học."}}
+{"k": "V-0016", "de": "anprobieren", "vi": "mặc thử", "vd": {"de": "Ich probiere die Jacke an.", "vi": "Tôi mặc thử cái áo khoác."}}
+{"k": "V-0017", "de": "anrufen", "vi": "gọi điện cho ai", "vd": {"de": "Ich rufe meine Mutter an.", "vi": "Tôi gọi điện cho mẹ."}}
+{"k": "V-0018", "de": "anschauen", "vi": "xem", "vd": {"de": "Wir schauen uns den Film an.", "vi": "Chúng tôi xem bộ phim đó."}}
+{"k": "V-0019", "de": "ansehen", "vi": "xem, nhìn", "vd": {"de": "Sie sieht sich das Bild an.", "vi": "Cô ấy ngắm bức tranh."}}
+{"k": "V-0020", "de": "antworten", "vi": "trả lời", "vd": {"de": "Antworten Sie bitte!", "vi": "Anh/chị trả lời đi ạ!"}}
+{"k": "V-0021", "de": "anziehen", "vi": "mặc vào", "vd": {"de": "Ich ziehe den Mantel an.", "vi": "Tôi mặc áo măng tô vào."}}
+{"k": "V-0022", "de": "arbeiten", "vi": "làm việc", "vd": {"de": "Ich arbeite in Berlin.", "vi": "Tôi làm việc ở Berlin."}}
+{"k": "V-0023", "de": "aufbauen", "vi": "lắp ráp; xây dựng", "vd": {"de": "Ich baue den Tisch auf.", "vi": "Tôi lắp cái bàn."}}
+{"k": "V-0024", "de": "aufhören", "vi": "dừng, thôi", "vd": {"de": "Ich höre um fünf Uhr auf.", "vi": "Tôi nghỉ tay lúc năm giờ."}}
+{"k": "V-0025", "de": "aufladen", "vi": "sạc (pin)", "vd": {"de": "Ich lade das Handy auf.", "vi": "Tôi sạc điện thoại."}}
+{"k": "V-0026", "de": "aufmachen", "vi": "mở", "vd": {"de": "Machen Sie bitte die Tür auf.", "vi": "Làm ơn mở cửa ra ạ."}}
+{"k": "V-0027", "de": "aufpassen", "vi": "chú ý, cẩn thận; trông nom", "vd": {"de": "Pass bitte auf!", "vi": "Cẩn thận nhé!"}}
+{"k": "V-0028", "de": "aufräumen", "vi": "dọn dẹp", "vd": {"de": "Ich räume die Wohnung auf.", "vi": "Tôi dọn dẹp căn hộ."}}
+{"k": "V-0029", "de": "aufschreiben", "vi": "viết ra, ghi lại", "vd": {"de": "Schreiben Sie die Adresse auf.", "vi": "Hãy ghi địa chỉ ra giấy."}}
+{"k": "V-0030", "de": "aufstehen", "vi": "thức dậy, ra khỏi giường", "vd": {"de": "Ich stehe um 6 Uhr auf.", "vi": "Tôi dậy lúc 6 giờ."}}
+{"k": "V-0031", "de": "aufwachen", "vi": "tỉnh giấc", "vd": {"de": "Ich wache um sechs Uhr auf.", "vi": "Tôi tỉnh giấc lúc sáu giờ."}}
+{"k": "V-0032", "de": "ausdrucken", "vi": "in ra", "vd": {"de": "Ich drucke die E-Mail aus.", "vi": "Tôi in email ra."}}
+{"k": "V-0033", "de": "ausfüllen", "vi": "điền (mẫu đơn)", "vd": {"de": "Füllen Sie das Formular aus.", "vi": "Hãy điền vào mẫu đơn."}}
+{"k": "V-0034", "de": "ausgeben", "vi": "tiêu (tiền)", "vd": {"de": "Ich gebe viel Geld aus.", "vi": "Tôi tiêu nhiều tiền."}}
+{"k": "V-0035", "de": "ausgehen", "vi": "đi chơi; (đèn) tắt; (von etwas) cho rằng", "vd": {"de": "Das Licht geht aus.", "vi": "Đèn tắt."}}
+{"k": "V-0036", "de": "ausleihen", "vi": "mượn; cho mượn", "vd": {"de": "Ich leihe ein Buch aus.", "vi": "Tôi mượn một quyển sách."}}
+{"k": "V-0037", "de": "ausmachen", "vi": "tắt; hẹn, thoả thuận; làm phiền, hề gì", "vd": {"de": "Mach bitte das Licht aus!", "vi": "Tắt đèn giúp mình với!"}}
+{"k": "V-0038", "de": "auspacken", "vi": "mở (quà, gói hàng)", "vd": {"de": "Ich packe den Karton aus.", "vi": "Tôi mở thùng các-tông lấy đồ ra."}}
+{"k": "V-0039", "de": "ausprobieren", "vi": "thử, dùng thử", "vd": {"de": "Ich probiere das Rezept aus.", "vi": "Tôi thử nấu theo công thức này."}}
+{"k": "V-0040", "de": "ausruhen", "vi": "nghỉ ngơi", "vd": {"de": "Ich ruhe mich am Sonntag aus.", "vi": "Chủ nhật tôi nghỉ ngơi."}}
+{"k": "V-0041", "de": "ausschalten", "vi": "tắt (máy)", "vd": {"de": "Schalte das Handy aus!", "vi": "Tắt điện thoại đi!"}}
+{"k": "V-0042", "de": "aussehen", "vi": "trông (như thế nào)", "vd": {"de": "Das Kleid sieht schön aus.", "vi": "Chiếc váy trông đẹp quá."}}
+{"k": "V-0043", "de": "aussprechen", "vi": "phát âm", "vd": {"de": "Sprechen Sie das Wort aus.", "vi": "Hãy phát âm từ này."}}
+{"k": "V-0044", "de": "aussteigen", "vi": "xuống xe, xuống tàu", "vd": {"de": "Ich steige am Bahnhof aus.", "vi": "Tôi xuống ở nhà ga."}}
+{"k": "V-0045", "de": "aussuchen", "vi": "chọn, chọn ra", "vd": {"de": "Ich suche ein Geschenk aus.", "vi": "Tôi đang chọn một món quà."}}
+{"k": "V-0046", "de": "auswechseln", "vi": "thay, thay thế", "vd": {"de": "Er wechselt das Rad aus.", "vi": "Anh ấy thay bánh xe."}}
+{"k": "V-0047", "de": "ausziehen", "vi": "cởi ra; dọn đi", "vd": {"de": "Zieh die Jacke aus!", "vi": "Cởi áo khoác ra đi!"}}
+{"k": "V-0048", "de": "backen", "vi": "nướng bằng lò", "vd": {"de": "Sie bäckt einen Kuchen.", "vi": "Cô ấy nướng một cái bánh."}}
+{"k": "V-0049", "de": "bedeuten", "vi": "có nghĩa là", "vd": {"de": "Was bedeutet das Wort?", "vi": "Từ này nghĩa là gì?"}}
+{"k": "V-0050", "de": "beginnen", "vi": "bắt đầu", "vd": {"de": "Der Kurs beginnt um 8 Uhr.", "vi": "Khoá học bắt đầu lúc 8 giờ."}}
+{"k": "V-0051", "de": "bekommen", "vi": "nhận được", "vd": {"de": "Ich habe ein Geschenk bekommen.", "vi": "Tôi được tặng một món quà."}}
+{"k": "V-0052", "de": "beobachten", "vi": "quan sát", "vd": {"de": "Er beobachtet das Kind.", "vi": "Anh ấy quan sát đứa bé."}}
+{"k": "V-0053", "de": "beschreiben", "vi": "mô tả", "vd": {"de": "Beschreiben Sie das Bild.", "vi": "Hãy mô tả bức tranh."}}
+{"k": "V-0054", "de": "besichtigen", "vi": "tham quan; xem (nhà)", "vd": {"de": "Wir besichtigen die Stadt.", "vi": "Chúng tôi tham quan thành phố."}}
+{"k": "V-0055", "de": "bestehen", "vi": "thi đỗ; tồn tại; (aus) gồm có; (auf) nhất quyết đòi", "vd": {"de": "Sie besteht die Prüfung.", "vi": "Cô ấy thi đỗ."}}
+{"k": "V-0056", "de": "bestellen", "vi": "gọi món, đặt hàng", "vd": {"de": "Ich bestelle einen Kaffee.", "vi": "Tôi gọi một ly cà phê."}}
+{"k": "V-0057", "de": "bestimmen", "vi": "quyết định, xác định", "vd": {"de": "Das Verb bestimmt den Aufbau des Satzes.", "vi": "Động từ quyết định cấu trúc của câu."}}
+{"k": "V-0058", "de": "besuchen", "vi": "đến thăm", "vd": {"de": "Ich besuche meine Oma.", "vi": "Tôi đến thăm bà."}}
+{"k": "V-0059", "de": "beten", "vi": "cầu nguyện", "vd": {"de": "Sie betet in der Kirche.", "vi": "Cô ấy cầu nguyện trong nhà thờ."}}
+{"k": "V-0060", "de": "betonen", "vi": "nhấn mạnh, nhấn trọng âm", "vd": {"de": "Betonen Sie das Wort.", "vi": "Hãy nhấn vào từ này."}}
+{"k": "V-0061", "de": "betragen", "vi": "lên tới, là (số tiền)", "vd": {"de": "Der Gesamtbetrag beträgt 10 Euro.", "vi": "Tổng số tiền là 10 euro."}}
+{"k": "V-0062", "de": "bezahlen", "vi": "trả tiền, thanh toán", "vd": {"de": "Ich bezahle das Essen.", "vi": "Tôi trả tiền ăn."}}
+{"k": "V-0063", "de": "bleiben", "vi": "ở lại", "vd": {"de": "Ich bin gestern zu Hause geblieben.", "vi": "Hôm qua tôi ở nhà."}}
+{"k": "V-0064", "de": "braten", "vi": "chiên, áp chảo; quay", "vd": {"de": "Sie brät Fleisch.", "vi": "Cô ấy đang rán thịt."}}
+{"k": "V-0065", "de": "brauchen", "vi": "cần; mất (thời gian)", "vd": {"de": "Ich brauche Hilfe.", "vi": "Tôi cần giúp đỡ."}}
+{"k": "V-0066", "de": "brechen", "vi": "gãy, làm gãy", "vd": {"de": "Er hat sich das Bein gebrochen.", "vi": "Anh ấy bị gãy chân."}}
+{"k": "V-0067", "de": "bringen", "vi": "mang đến", "vd": {"de": "Kannst du mir Wasser bringen?", "vi": "Bạn mang nước cho mình được không?"}}
+{"k": "V-0068", "de": "buchen", "vi": "đặt (vé, phòng, tour)", "vd": {"de": "Ich buche ein Doppelzimmer.", "vi": "Tôi đặt một phòng đôi."}}
+{"k": "V-0069", "de": "buchstabieren", "vi": "đánh vần", "vd": {"de": "Buchstabieren Sie bitte Ihren Namen.", "vi": "Anh/chị đánh vần tên mình giúp ạ."}}
+{"k": "V-0070", "de": "dauern", "vi": "kéo dài, mất (thời gian)", "vd": {"de": "Die Reise dauert zwei Tage.", "vi": "Chuyến đi kéo dài hai ngày."}}
+{"k": "V-0071", "de": "demonstrieren", "vi": "biểu tình", "vd": {"de": "Die Leute demonstrieren.", "vi": "Mọi người đang biểu tình."}}
+{"k": "V-0072", "de": "denken", "vi": "nghĩ", "vd": {"de": "Ich denke oft an dich.", "vi": "Mình hay nghĩ đến bạn."}}
+{"k": "V-0073", "de": "diskutieren", "vi": "thảo luận", "vd": {"de": "Wir diskutieren zusammen.", "vi": "Chúng tôi cùng nhau thảo luận."}}
+{"k": "V-0074", "de": "durchfallen", "vi": "thi trượt", "vd": {"de": "Er ist bei der Prüfung durchgefallen.", "vi": "Anh ấy thi trượt."}}
+{"k": "V-0075", "de": "durchlesen", "vi": "đọc hết, đọc từ đầu đến cuối", "vd": {"de": "Lesen Sie den Text noch einmal durch!", "vi": "Hãy đọc lại bài một lần nữa!"}}
+{"k": "V-0076", "de": "dürfen", "vi": "được phép", "vd": {"de": "Darf ich fragen?", "vi": "Tôi hỏi được không ạ?"}}
+{"k": "V-0077", "de": "einfügen", "vi": "dán vào, chèn vào", "vd": {"de": "Ich füge den Text ein.", "vi": "Tôi chèn đoạn văn vào."}}
+{"k": "V-0078", "de": "einkaufen", "vi": "đi mua sắm, đi chợ", "vd": {"de": "Ich kaufe am Samstag ein.", "vi": "Thứ bảy tôi đi chợ."}}
+{"k": "V-0079", "de": "einladen", "vi": "mời", "vd": {"de": "Ich lade dich ein.", "vi": "Mình mời bạn nhé."}}
+{"k": "V-0080", "de": "einpacken", "vi": "gói lại, đóng gói", "vd": {"de": "Ich packe die Bücher ein.", "vi": "Tôi xếp sách vào túi."}}
+{"k": "V-0081", "de": "einschalten", "vi": "bật (máy)", "vd": {"de": "Schalte bitte den Fernseher ein!", "vi": "Bật ti vi lên giúp mình với!"}}
+{"k": "V-0082", "de": "einschlafen", "vi": "ngủ thiếp đi", "vd": {"de": "Das Kind schläft früh ein.", "vi": "Đứa bé ngủ sớm."}}
+{"k": "V-0083", "de": "einsteigen", "vi": "lên xe, lên tàu", "vd": {"de": "Ich steige in den Bus ein.", "vi": "Tôi lên xe buýt."}}
+{"k": "V-0084", "de": "einstellen", "vi": "tuyển dụng; ngừng", "vd": {"de": "Die Firma stellt neue Mitarbeiter ein.", "vi": "Công ty đang tuyển nhân viên mới."}}
+{"k": "V-0085", "de": "eintragen", "vi": "điền vào, ghi vào", "vd": {"de": "Tragen Sie Ihren Namen ein.", "vi": "Hãy điền tên của mình vào."}}
+{"k": "V-0086", "de": "einziehen", "vi": "dọn vào ở", "vd": {"de": "Wir ziehen nächste Woche ein.", "vi": "Tuần sau chúng tôi dọn vào ở."}}
+{"k": "V-0087", "de": "empfangen", "vi": "đón tiếp; nhận", "vd": {"de": "Der Chef empfängt die Gäste.", "vi": "Sếp ra đón khách."}}
+{"k": "V-0088", "de": "empfehlen", "vi": "giới thiệu, gợi ý", "vd": {"de": "Ich empfehle Ihnen dieses Buch.", "vi": "Tôi giới thiệu với anh/chị quyển sách này."}}
+{"k": "V-0089", "de": "entdecken", "vi": "khám phá, phát hiện", "vd": {"de": "Wir entdecken die Stadt.", "vi": "Chúng tôi khám phá thành phố."}}
+{"k": "V-0090", "de": "entscheiden", "vi": "quyết định", "vd": {"de": "Du musst entscheiden.", "vi": "Bạn phải quyết định thôi."}}
+{"k": "V-0091", "de": "ergänzen", "vi": "điền thêm, bổ sung", "vd": {"de": "Ergänzen Sie die Sätze.", "vi": "Hãy hoàn thành các câu sau."}}
+{"k": "V-0092", "de": "erklären", "vi": "giải thích", "vd": {"de": "Können Sie das erklären?", "vi": "Anh/chị giải thích điều đó được không ạ?"}}
+{"k": "V-0093", "de": "erreichen", "vi": "đến kịp; đạt được; liên lạc được", "vd": {"de": "Wir erreichen den Zug.", "vi": "Chúng tôi kịp chuyến tàu."}}
+{"k": "V-0094", "de": "erzählen", "vi": "kể", "vd": {"de": "Sie erzählt eine Geschichte.", "vi": "Cô ấy kể một câu chuyện."}}
+{"k": "V-0095", "de": "essen", "vi": "ăn", "vd": {"de": "Ich esse gern Reis.", "vi": "Tôi thích ăn cơm."}}
+{"k": "V-0096", "de": "fahren", "vi": "đi (bằng xe, tàu), lái", "vd": {"de": "Ich fahre nach Berlin.", "vi": "Tôi đi Berlin."}}
+{"k": "V-0097", "de": "fallen", "vi": "ngã, rơi, đổ", "vd": {"de": "Die Mauer fällt.", "vi": "Bức tường đổ."}}
+{"k": "V-0098", "de": "fehlen", "vi": "thiếu; vắng mặt", "vd": {"de": "Wer fehlt heute?", "vi": "Hôm nay ai vắng mặt?"}}
+{"k": "V-0099", "de": "feiern", "vi": "ăn mừng, tổ chức tiệc", "vd": {"de": "Wir feiern meinen Geburtstag.", "vi": "Chúng tôi mừng sinh nhật tôi."}}
+{"k": "V-0100", "de": "fernsehen", "vi": "xem ti vi", "vd": {"de": "Wir sehen am Abend fern.", "vi": "Buổi tối chúng tôi xem ti vi."}}
+{"k": "V-0101", "de": "finden", "vi": "tìm thấy; thấy (là), cho là", "vd": {"de": "Ich finde den Film sehr gut.", "vi": "Tôi thấy bộ phim rất hay."}}
+{"k": "V-0102", "de": "fliegen", "vi": "bay, đi máy bay", "vd": {"de": "Wir sind nach Deutschland geflogen.", "vi": "Chúng tôi đã bay sang Đức."}}
+{"k": "V-0103", "de": "fotografieren", "vi": "chụp ảnh", "vd": {"de": "Ich fotografiere gern.", "vi": "Tôi thích chụp ảnh."}}
+{"k": "V-0104", "de": "fotokopieren", "vi": "phô tô", "vd": {"de": "Ich fotokopiere das Blatt.", "vi": "Tôi phô tô tờ giấy này."}}
+{"k": "V-0105", "de": "fragen", "vi": "hỏi", "vd": {"de": "Darf ich Sie etwas fragen?", "vi": "Tôi hỏi anh/chị một chút được không ạ?"}}
+{"k": "V-0106", "de": "frühstücken", "vi": "ăn sáng", "vd": {"de": "Wir frühstücken zusammen.", "vi": "Chúng tôi ăn sáng cùng nhau."}}
+{"k": "V-0107", "de": "funktionieren", "vi": "hoạt động, chạy tốt", "vd": {"de": "Ihr Plan funktioniert gut.", "vi": "Kế hoạch của anh/chị tiến triển tốt."}}
+{"k": "V-0108", "de": "geben", "vi": "đưa, cho", "vd": {"de": "Gib mir bitte das Buch!", "vi": "Đưa giúp mình quyển sách với!"}}
+{"k": "V-0109", "de": "gefallen", "vi": "vừa ý ai, làm ai thích", "vd": {"de": "Die Stadt gefällt mir sehr.", "vi": "Tôi rất thích thành phố này."}}
+{"k": "V-0110", "de": "gehen", "vi": "đi, đi bộ", "vd": {"de": "Ich bin ins Kino gegangen.", "vi": "Tôi đã đi xem phim."}}
+{"k": "V-0111", "de": "gelten", "vi": "có hiệu lực; được coi là", "vd": {"de": "Die Karte gilt ein Jahr.", "vi": "Thẻ có giá trị một năm."}}
+{"k": "V-0112", "de": "gewinnen", "vi": "thắng; giành được", "vd": {"de": "Die größte Gruppe gewinnt.", "vi": "Nhóm đông nhất sẽ thắng."}}
+{"k": "V-0113", "de": "glauben", "vi": "tin, nghĩ rằng", "vd": {"de": "Ich glaube, er kommt.", "vi": "Tôi nghĩ là anh ấy sẽ đến."}}
+{"k": "V-0114", "de": "haben", "vi": "có", "vd": {"de": "Ich habe einen Bruder.", "vi": "Tôi có một người anh trai."}}
+{"k": "V-0115", "de": "halten", "vi": "cầm, giữ; dừng lại; (für) coi là; (von) nghĩ về", "vd": {"de": "Er hält eine Tasse in der Hand.", "vi": "Anh ấy cầm một cái cốc trong tay."}}
+{"k": "V-0116", "de": "heiraten", "vi": "cưới, kết hôn", "vd": {"de": "Sie heiraten im Sommer.", "vi": "Mùa hè này họ cưới."}}
+{"k": "V-0117", "de": "heißen", "vi": "tên là", "vd": {"de": "Wie heißt du? – Ich heiße Minh.", "vi": "Bạn tên là gì? – Mình tên là Minh."}}
+{"k": "V-0118", "de": "helfen", "vi": "giúp, giúp đỡ", "vd": {"de": "Kannst du mir bitte helfen?", "vi": "Bạn giúp mình được không?"}}
+{"k": "V-0119", "de": "hereinkommen", "vi": "đi vào (đây)", "vd": {"de": "Kommen Sie herein!", "vi": "Mời anh/chị vào!"}}
+{"k": "V-0120", "de": "herkommen", "vi": "lại đây", "vd": {"de": "Komm bitte her!", "vi": "Lại đây nào!"}}
+{"k": "V-0121", "de": "herstellen", "vi": "sản xuất", "vd": {"de": "Die Firma stellt Autos her.", "vi": "Công ty này sản xuất ô tô."}}
+{"k": "V-0122", "de": "herunterfahren", "vi": "tắt (máy tính)", "vd": {"de": "Ich fahre den Computer herunter.", "vi": "Tôi tắt máy tính."}}
+{"k": "V-0123", "de": "herunterladen", "vi": "tải xuống", "vd": {"de": "Ich lade das Programm herunter.", "vi": "Tôi tải chương trình về."}}
+{"k": "V-0124", "de": "hinfahren", "vi": "đi đến đó (bằng xe)", "vd": {"de": "Wir fahren morgen hin.", "vi": "Ngày mai chúng tôi đi đến đó."}}
+{"k": "V-0125", "de": "hingehen", "vi": "đi đến đó", "vd": {"de": "Ich gehe heute hin.", "vi": "Hôm nay tôi đến đó."}}
+{"k": "V-0126", "de": "hochfahren", "vi": "khởi động (máy tính)", "vd": {"de": "Ich fahre den Computer hoch.", "vi": "Tôi khởi động máy tính."}}
+{"k": "V-0127", "de": "hochladen", "vi": "tải lên", "vd": {"de": "Ich lade das Foto hoch.", "vi": "Tôi tải ảnh lên."}}
+{"k": "V-0128", "de": "hören", "vi": "nghe", "vd": {"de": "Ich höre gern Musik.", "vi": "Tôi thích nghe nhạc."}}
+{"k": "V-0129", "de": "informieren", "vi": "thông báo, báo tin", "vd": {"de": "Ich informiere dich morgen.", "vi": "Mai mình báo cho bạn nhé."}}
+{"k": "V-0130", "de": "interviewen", "vi": "phỏng vấn", "vd": {"de": "Sie interviewt den Künstler.", "vi": "Cô ấy phỏng vấn người nghệ sĩ."}}
+{"k": "V-0131", "de": "joggen", "vi": "chạy bộ", "vd": {"de": "Ich jogge jeden Morgen.", "vi": "Sáng nào tôi cũng chạy bộ."}}
+{"k": "V-0132", "de": "kaufen", "vi": "mua", "vd": {"de": "Ich habe mir ein Handy gekauft.", "vi": "Tôi đã mua một chiếc điện thoại."}}
+{"k": "V-0133", "de": "kennen", "vi": "biết, quen (người, nơi chốn)", "vd": {"de": "Kennst du diesen Mann?", "vi": "Bạn có quen người đàn ông này không?"}}
+{"k": "V-0134", "de": "kennenlernen", "vi": "làm quen", "vd": {"de": "Ich lerne neue Leute kennen.", "vi": "Tôi làm quen với nhiều người mới."}}
+{"k": "V-0135", "de": "kochen", "vi": "nấu, luộc", "vd": {"de": "Ich koche gern.", "vi": "Tôi thích nấu ăn."}}
+{"k": "V-0136", "de": "kombinieren", "vi": "kết hợp, ghép", "vd": {"de": "Kombinieren Sie die Wörter.", "vi": "Hãy ghép các từ với nhau."}}
+{"k": "V-0137", "de": "kommen", "vi": "đến, đến từ", "vd": {"de": "Woher kommst du?", "vi": "Bạn đến từ đâu?"}}
+{"k": "V-0138", "de": "komponieren", "vi": "sáng tác (nhạc)", "vd": {"de": "Er komponiert Lieder.", "vi": "Anh ấy sáng tác bài hát."}}
+{"k": "V-0139", "de": "korrigieren", "vi": "sửa lỗi", "vd": {"de": "Korrigieren Sie die Fehler.", "vi": "Hãy sửa các lỗi sai."}}
+{"k": "V-0140", "de": "kosten", "vi": "có giá; nếm thử", "vd": {"de": "Was kostet das?", "vi": "Cái này giá bao nhiêu?"}}
+{"k": "V-0141", "de": "können", "vi": "có thể, biết (làm gì)", "vd": {"de": "Ich kann Deutsch sprechen.", "vi": "Tôi biết nói tiếng Đức."}}
+{"k": "V-0142", "de": "lachen", "vi": "cười", "vd": {"de": "Wir lachen viel.", "vi": "Chúng tôi cười nhiều lắm."}}
+{"k": "V-0143", "de": "lassen", "vi": "nhờ (thuê) người làm; để cho", "vd": {"de": "Ich lasse mein Auto reparieren.", "vi": "Tôi mang xe đi sửa."}}
+{"k": "V-0144", "de": "laufen", "vi": "chạy, đi bộ", "vd": {"de": "Er läuft jeden Morgen im Park.", "vi": "Sáng nào anh ấy cũng chạy trong công viên."}}
+{"k": "V-0145", "de": "leben", "vi": "sống", "vd": {"de": "Sie leben in Basel.", "vi": "Họ sống ở Basel."}}
+{"k": "V-0146", "de": "leihen", "vi": "cho mượn; mượn", "vd": {"de": "Könntest du mir Geld leihen?", "vi": "Bạn cho mình mượn ít tiền được không?"}}
+{"k": "V-0147", "de": "leiten", "vi": "điều hành, dẫn dắt", "vd": {"de": "Sie leitet die Gruppe.", "vi": "Cô ấy phụ trách nhóm này."}}
+{"k": "V-0148", "de": "lernen", "vi": "học", "vd": {"de": "Ich lerne Deutsch.", "vi": "Tôi học tiếng Đức."}}
+{"k": "V-0149", "de": "lesen", "vi": "đọc", "vd": {"de": "Sie liest gern Bücher.", "vi": "Cô ấy thích đọc sách."}}
+{"k": "V-0150", "de": "liegen", "vi": "nằm (ở đâu)", "vd": {"de": "Das Buch liegt auf dem Tisch.", "vi": "Quyển sách nằm trên bàn."}}
+{"k": "V-0151", "de": "lösen", "vi": "giải (bài tập, vấn đề)", "vd": {"de": "Lösen Sie die Aufgabe.", "vi": "Hãy giải bài tập này."}}
+{"k": "V-0152", "de": "machen", "vi": "làm", "vd": {"de": "Was machst du am Wochenende?", "vi": "Cuối tuần bạn làm gì?"}}
+{"k": "V-0153", "de": "markieren", "vi": "đánh dấu", "vd": {"de": "Markieren Sie das Wort.", "vi": "Hãy đánh dấu từ đó."}}
+{"k": "V-0154", "de": "meinen", "vi": "nghĩ, có ý là", "vd": {"de": "Was meinst du?", "vi": "Bạn nghĩ sao?"}}
+{"k": "V-0155", "de": "mitbringen", "vi": "mang theo, mang đến", "vd": {"de": "Bring bitte Brot mit.", "vi": "Bạn mang bánh mì đến nhé."}}
+{"k": "V-0156", "de": "mitfahren", "vi": "đi cùng (xe)", "vd": {"de": "Möchtest du mitfahren?", "vi": "Bạn có muốn đi xe cùng không?"}}
+{"k": "V-0157", "de": "mitkommen", "vi": "đi cùng, đến cùng", "vd": {"de": "Kommst du mit?", "vi": "Bạn đi cùng không?"}}
+{"k": "V-0158", "de": "mitlaufen", "vi": "chạy cùng", "vd": {"de": "Läufst du mit?", "vi": "Bạn chạy cùng không?"}}
+{"k": "V-0159", "de": "mitmachen", "vi": "tham gia", "vd": {"de": "Machst du mit?", "vi": "Bạn tham gia không?"}}
+{"k": "V-0160", "de": "mitnehmen", "vi": "mang theo; mang về", "vd": {"de": "Ich nehme meinen Hund mit.", "vi": "Tôi dắt chó đi cùng."}}
+{"k": "V-0161", "de": "mitsingen", "vi": "hát cùng", "vd": {"de": "Singst du mit?", "vi": "Bạn hát cùng không?"}}
+{"k": "V-0162", "de": "mitspielen", "vi": "chơi cùng", "vd": {"de": "Spielst du mit?", "vi": "Bạn chơi cùng không?"}}
+{"k": "V-0163", "de": "mitteilen", "vi": "thông báo cho ai", "vd": {"de": "Ich teile Ihnen die Uhrzeit mit.", "vi": "Tôi sẽ báo giờ cho anh/chị."}}
+{"k": "V-0164", "de": "montieren", "vi": "lắp ráp, lắp đặt", "vd": {"de": "Er montiert das Bett.", "vi": "Anh ấy lắp cái giường."}}
+{"k": "V-0165", "de": "mögen", "vi": "thích", "vd": {"de": "Ich mag keine Katzen.", "vi": "Tôi không thích mèo."}}
+{"k": "V-0166", "de": "müssen", "vi": "phải", "vd": {"de": "Ich muss jetzt gehen.", "vi": "Bây giờ tôi phải đi."}}
+{"k": "V-0167", "de": "nachdenken", "vi": "suy nghĩ, ngẫm nghĩ", "vd": {"de": "Sie dachten darüber nach.", "vi": "Họ đã suy nghĩ về điều đó."}}
+{"k": "V-0168", "de": "nachfragen", "vi": "hỏi lại, hỏi thêm", "vd": {"de": "Ich frage beim Arzt nach.", "vi": "Tôi sẽ hỏi lại bác sĩ."}}
+{"k": "V-0169", "de": "nachsprechen", "vi": "nhắc lại theo", "vd": {"de": "Sprechen Sie bitte nach.", "vi": "Mời anh/chị nhắc lại theo tôi."}}
+{"k": "V-0170", "de": "nehmen", "vi": "lấy, chọn; đi (xe, tàu)", "vd": {"de": "Ich nehme eine Suppe.", "vi": "Cho tôi một phần súp."}, "note": "etw. nehmen (+ Akk.); mitnehmen = take along."}
+{"k": "V-0171", "de": "nennen", "vi": "gọi là, nêu tên", "vd": {"de": "Man nennt die Organisation auch „Vereinte Nationen“.", "vi": "Tổ chức này còn được gọi là „Liên Hợp Quốc“."}}
+{"k": "V-0172", "de": "notieren", "vi": "ghi lại", "vd": {"de": "Notieren Sie die Nummer.", "vi": "Hãy ghi lại số này."}}
+{"k": "V-0173", "de": "nummerieren", "vi": "đánh số", "vd": {"de": "Nummerieren Sie die Sätze.", "vi": "Hãy đánh số các câu."}}
+{"k": "V-0174", "de": "nähen", "vi": "may, khâu", "vd": {"de": "Sie näht ein Kleid.", "vi": "Cô ấy may một chiếc váy."}}
+{"k": "V-0175", "de": "ordnen", "vi": "sắp xếp", "vd": {"de": "Ordnen Sie die Wörter.", "vi": "Hãy sắp xếp các từ."}}
+{"k": "V-0176", "de": "organisieren", "vi": "tổ chức", "vd": {"de": "Wir organisieren ein Fest.", "vi": "Chúng tôi tổ chức một bữa tiệc."}}
+{"k": "V-0177", "de": "passen", "vi": "vừa, phù hợp", "vd": {"de": "Die Hose passt gut.", "vi": "Cái quần vừa lắm."}}
+{"k": "V-0178", "de": "passieren", "vi": "xảy ra", "vd": {"de": "Was ist passiert?", "vi": "Có chuyện gì vậy?"}}
+{"k": "V-0179", "de": "pendeln", "vi": "đi làm xa hằng ngày", "vd": {"de": "Er pendelt jeden Tag nach Basel.", "vi": "Ngày nào anh ấy cũng đi đi về về làm việc ở Basel."}}
+{"k": "V-0180", "de": "pfeffern", "vi": "rắc tiêu", "vd": {"de": "Pfeffern Sie die Suppe.", "vi": "Hãy cho tiêu vào súp."}}
+{"k": "V-0181", "de": "planen", "vi": "lên kế hoạch", "vd": {"de": "Wir planen eine Reise.", "vi": "Chúng tôi đang lên kế hoạch cho một chuyến đi."}}
+{"k": "V-0182", "de": "probieren", "vi": "nếm thử, thử", "vd": {"de": "Probieren Sie den Kuchen!", "vi": "Mời anh/chị nếm thử bánh!"}}
+{"k": "V-0183", "de": "produzieren", "vi": "sản xuất", "vd": {"de": "Die Firma produziert Autos.", "vi": "Công ty này sản xuất ô tô."}}
+{"k": "V-0184", "de": "präsentieren", "vi": "trình bày, giới thiệu", "vd": {"de": "Wir präsentieren das Projekt.", "vi": "Chúng tôi trình bày dự án."}}
+{"k": "V-0185", "de": "putzen", "vi": "lau chùi", "vd": {"de": "Ich putze die Fenster.", "vi": "Tôi lau cửa sổ."}}
+{"k": "V-0186", "de": "rauchen", "vi": "hút thuốc", "vd": {"de": "Hier darf man nicht rauchen.", "vi": "Ở đây không được hút thuốc."}}
+{"k": "V-0187", "de": "reisen", "vi": "đi du lịch", "vd": {"de": "Wir reisen gern.", "vi": "Chúng tôi thích đi du lịch."}}
+{"k": "V-0188", "de": "rennen", "vi": "chạy (nhanh)", "vd": {"de": "Das Kind rannte zum Strand.", "vi": "Đứa bé chạy ra bãi biển."}}
+{"k": "V-0189", "de": "reparieren", "vi": "sửa chữa", "vd": {"de": "Der Mann repariert das Auto.", "vi": "Người đàn ông đang sửa ô tô."}}
+{"k": "V-0190", "de": "riechen", "vi": "có mùi; ngửi", "vd": {"de": "Die Suppe riecht gut.", "vi": "Món súp thơm quá."}}
+{"k": "V-0191", "de": "rufen", "vi": "gọi, kêu lên", "vd": {"de": "„Halt!“, rufe ich.", "vi": "„Dừng lại!“, tôi kêu lên."}}
+{"k": "V-0192", "de": "sagen", "vi": "nói", "vd": {"de": "Was sagen Sie?", "vi": "Anh/chị nói gì ạ?"}}
+{"k": "V-0193", "de": "salzen", "vi": "cho muối", "vd": {"de": "Salzen Sie die Suppe.", "vi": "Hãy cho muối vào súp."}}
+{"k": "V-0194", "de": "schauen", "vi": "nhìn, xem", "vd": {"de": "Schau mal!", "vi": "Nhìn này!"}}
+{"k": "V-0195", "de": "scheinen", "vi": "chiếu sáng; có vẻ", "vd": {"de": "Er scheint müde.", "vi": "Anh ấy có vẻ mệt."}}
+{"k": "V-0196", "de": "schlafen", "vi": "ngủ", "vd": {"de": "Hast du gut geschlafen?", "vi": "Bạn ngủ ngon không?"}}
+{"k": "V-0197", "de": "schlagen", "vi": "đánh, đập", "vd": {"de": "Die Universität schlägt eine Brücke zwischen Forschung und Praxis.", "vi": "Trường đại học bắc nhịp cầu giữa nghiên cứu và thực tiễn."}}
+{"k": "V-0198", "de": "schließen", "vi": "đóng, đóng cửa; kết (bạn)", "vd": {"de": "Das Geschäft schließt um 18 Uhr.", "vi": "Cửa hàng đóng cửa lúc 18 giờ."}}
+{"k": "V-0199", "de": "schmecken", "vi": "có vị, ngon (với ai)", "vd": {"de": "Das Essen schmeckt mir gut.", "vi": "Tôi thấy món này rất ngon."}}
+{"k": "V-0200", "de": "schneiden", "vi": "cắt", "vd": {"de": "Schneiden Sie das Brot.", "vi": "Hãy cắt bánh mì."}}
+{"k": "V-0201", "de": "schreiben", "vi": "viết", "vd": {"de": "Ich schreibe dir eine E-Mail.", "vi": "Mình viết email cho bạn."}}
+{"k": "V-0202", "de": "schwimmen", "vi": "bơi", "vd": {"de": "Wir schwimmen im Meer.", "vi": "Chúng tôi bơi ở biển."}}
+{"k": "V-0203", "de": "schälen", "vi": "gọt vỏ", "vd": {"de": "Schälen Sie die Kartoffeln.", "vi": "Hãy gọt vỏ khoai tây."}}
+{"k": "V-0204", "de": "sehen", "vi": "nhìn, thấy", "vd": {"de": "Ich habe ihn gestern gesehen.", "vi": "Hôm qua tôi có thấy anh ấy."}}
+{"k": "V-0205", "de": "sein", "vi": "là; thì; ở", "vd": {"de": "Ich bin Student. Gestern war ich krank.", "vi": "Tôi là sinh viên. Hôm qua tôi bị ốm."}}
+{"k": "V-0206", "de": "singen", "vi": "hát", "vd": {"de": "Sie singt gern.", "vi": "Cô ấy thích hát."}}
+{"k": "V-0207", "de": "sitzen", "vi": "ngồi", "vd": {"de": "Wir sitzen im Café.", "vi": "Chúng tôi đang ngồi trong quán cà phê."}}
+{"k": "V-0208", "de": "sollen", "vi": "nên, phải (theo lời người khác)", "vd": {"de": "Du sollst mehr schlafen.", "vi": "Bạn nên ngủ nhiều hơn."}}
+{"k": "V-0209", "de": "sortieren", "vi": "phân loại", "vd": {"de": "Sortieren Sie die Wörter.", "vi": "Hãy phân loại các từ."}}
+{"k": "V-0210", "de": "spielen", "vi": "chơi; (phim, truyện) diễn ra (ở đâu)", "vd": {"de": "Die Kinder spielen.", "vi": "Bọn trẻ đang chơi."}}
+{"k": "V-0211", "de": "sprechen", "vi": "nói (tiếng), nói chuyện", "vd": {"de": "Sprichst du Deutsch?", "vi": "Bạn có nói tiếng Đức không?"}}
+{"k": "V-0212", "de": "springen", "vi": "nhảy", "vd": {"de": "Das Kind springt ins Wasser.", "vi": "Đứa bé nhảy xuống nước."}}
+{"k": "V-0213", "de": "stattfinden", "vi": "diễn ra", "vd": {"de": "Das Konzert findet heute statt.", "vi": "Buổi hoà nhạc diễn ra hôm nay."}}
+{"k": "V-0214", "de": "stehen", "vi": "đứng; (đồ vật) ở", "vd": {"de": "Das Auto steht vor dem Haus.", "vi": "Chiếc ô tô đỗ trước nhà."}}
+{"k": "V-0215", "de": "steigen", "vi": "leo; tăng, lên", "vd": {"de": "Wir steigen auf den Berg.", "vi": "Chúng tôi leo lên núi."}}
+{"k": "V-0216", "de": "sterben", "vi": "chết, qua đời", "vd": {"de": "Sein Vater ist gestorben.", "vi": "Bố anh ấy đã mất."}}
+{"k": "V-0217", "de": "studieren", "vi": "học đại học", "vd": {"de": "Er studiert Medizin in Berlin.", "vi": "Anh ấy học ngành y ở Berlin."}}
+{"k": "V-0218", "de": "suchen", "vi": "tìm, tìm kiếm", "vd": {"de": "Ich suche eine Wohnung.", "vi": "Tôi đang tìm một căn hộ."}}
+{"k": "V-0219", "de": "teilnehmen", "vi": "tham gia", "vd": {"de": "Ich nehme am Kurs teil.", "vi": "Tôi tham gia khoá học."}}
+{"k": "V-0220", "de": "telefonieren", "vi": "nói chuyện điện thoại", "vd": {"de": "Ich telefoniere mit meiner Mutter.", "vi": "Tôi đang nói chuyện điện thoại với mẹ."}}
+{"k": "V-0221", "de": "tragen", "vi": "mặc, đeo; mang, xách", "vd": {"de": "Sie trägt heute ein schönes Kleid.", "vi": "Hôm nay cô ấy mặc một chiếc váy đẹp."}}
+{"k": "V-0222", "de": "treffen", "vi": "gặp, gặp gỡ", "vd": {"de": "Ich treffe meine Freunde im Park.", "vi": "Tôi gặp bạn bè ở công viên."}}
+{"k": "V-0223", "de": "trinken", "vi": "uống", "vd": {"de": "Trinkst du gern Kaffee?", "vi": "Bạn có thích uống cà phê không?"}}
+{"k": "V-0224", "de": "tun", "vi": "làm", "vd": {"de": "Was tust du da?", "vi": "Bạn đang làm gì đấy?"}}
+{"k": "V-0225", "de": "umbenennen", "vi": "đổi tên", "vd": {"de": "Ich benenne die Datei um.", "vi": "Tôi đổi tên tập tin."}}
+{"k": "V-0226", "de": "umsteigen", "vi": "đổi tàu, đổi xe", "vd": {"de": "Wir müssen in Köln umsteigen.", "vi": "Chúng tôi phải đổi tàu ở Köln."}}
+{"k": "V-0227", "de": "umtauschen", "vi": "đổi (hàng)", "vd": {"de": "Ich möchte die Hose umtauschen.", "vi": "Tôi muốn đổi cái quần này."}}
+{"k": "V-0228", "de": "umziehen", "vi": "chuyển nhà; (sich) thay quần áo", "vd": {"de": "Wir ziehen nach Berlin um.", "vi": "Chúng tôi sắp chuyển nhà đến Berlin."}}
+{"k": "V-0229", "de": "unterrichten", "vi": "dạy", "vd": {"de": "Sie unterrichtet Deutsch.", "vi": "Cô ấy dạy tiếng Đức."}}
+{"k": "V-0230", "de": "verbessern", "vi": "cải thiện", "vd": {"de": "Ich möchte mein Deutsch verbessern.", "vi": "Tôi muốn học tiếng Đức giỏi hơn."}}
+{"k": "V-0231", "de": "verbinden", "vi": "nối, kết nối", "vd": {"de": "Verbinden Sie die Sätze.", "vi": "Hãy nối các câu với nhau."}}
+{"k": "V-0232", "de": "verbringen", "vi": "dành, trải qua (thời gian)", "vd": {"de": "Ich verbringe den Urlaub am Meer.", "vi": "Tôi đi nghỉ ở biển."}}
+{"k": "V-0233", "de": "vergessen", "vi": "quên", "vd": {"de": "Ich habe meinen Schlüssel vergessen.", "vi": "Tôi quên chìa khoá rồi."}}
+{"k": "V-0234", "de": "vergleichen", "vi": "so sánh", "vd": {"de": "Vergleichen Sie die Preise der beiden Angebote.", "vi": "Hãy so sánh giá của hai lời chào hàng."}}
+{"k": "V-0235", "de": "verkaufen", "vi": "bán", "vd": {"de": "Er verkauft Obst.", "vi": "Anh ấy bán hoa quả."}}
+{"k": "V-0236", "de": "verlieren", "vi": "làm mất; thua", "vd": {"de": "Ich habe mein Geld verloren.", "vi": "Tôi bị mất tiền."}}
+{"k": "V-0237", "de": "verstehen", "vi": "hiểu", "vd": {"de": "Ich habe das nicht verstanden.", "vi": "Tôi không hiểu điều đó."}}
+{"k": "V-0238", "de": "vorbeikommen", "vi": "ghé qua", "vd": {"de": "Kommst du morgen vorbei?", "vi": "Mai bạn ghé qua không?"}}
+{"k": "V-0239", "de": "vorbereiten", "vi": "chuẩn bị", "vd": {"de": "Ich bereite das Essen vor.", "vi": "Tôi đang chuẩn bị bữa ăn."}}
+{"k": "V-0240", "de": "vorhaben", "vi": "dự định", "vd": {"de": "Was hast du am Wochenende vor?", "vi": "Cuối tuần bạn định làm gì?"}}
+{"k": "V-0241", "de": "vorlesen", "vi": "đọc to (cho người khác nghe)", "vd": {"de": "Lesen Sie den Text vor.", "vi": "Hãy đọc to bài đọc."}}
+{"k": "V-0242", "de": "vorschlagen", "vi": "đề nghị, gợi ý", "vd": {"de": "Ich schlage einen Spaziergang vor.", "vi": "Tôi đề nghị đi dạo một vòng."}}
+{"k": "V-0243", "de": "vorstellen", "vi": "giới thiệu; (sich) tự giới thiệu, hình dung", "vd": {"de": "Darf ich vorstellen? Das ist Tom.", "vi": "Cho phép tôi giới thiệu nhé? Đây là Tom."}}
+{"k": "V-0244", "de": "wachsen", "vi": "mọc, lớn lên", "vd": {"de": "Auf den Dächern wachsen Pflanzen.", "vi": "Cây mọc trên các mái nhà."}}
+{"k": "V-0245", "de": "warten", "vi": "chờ, đợi", "vd": {"de": "Ich warte auf den Bus.", "vi": "Tôi đang chờ xe buýt."}}
+{"k": "V-0246", "de": "waschen", "vi": "rửa, giặt", "vd": {"de": "Ich wasche das Auto.", "vi": "Tôi rửa ô tô."}}
+{"k": "V-0247", "de": "wecken", "vi": "đánh thức", "vd": {"de": "Er weckt die Kinder.", "vi": "Anh ấy đánh thức bọn trẻ."}}
+{"k": "V-0248", "de": "wegfahren", "vi": "đi khỏi, đi xa (bằng xe)", "vd": {"de": "Wir fahren am Freitag weg.", "vi": "Thứ sáu chúng tôi đi xa."}}
+{"k": "V-0249", "de": "weggehen", "vi": "đi khỏi, rời đi", "vd": {"de": "Er geht um acht Uhr weg.", "vi": "Tám giờ anh ấy rời đi."}}
+{"k": "V-0250", "de": "wegwerfen", "vi": "vứt đi", "vd": {"de": "Ich werfe die Zeitung weg.", "vi": "Tôi vứt tờ báo đi."}}
+{"k": "V-0251", "de": "wehtun", "vi": "đau", "vd": {"de": "Mein Kopf tut weh.", "vi": "Tôi đau đầu."}}
+{"k": "V-0252", "de": "weiterfragen", "vi": "hỏi tiếp", "vd": {"de": "Fragen Sie weiter!", "vi": "Hãy hỏi tiếp đi!"}}
+{"k": "V-0253", "de": "weitergehen", "vi": "đi tiếp; tiếp tục", "vd": {"de": "Gehen Sie bitte weiter!", "vi": "Xin mời đi tiếp!"}}
+{"k": "V-0254", "de": "weitermachen", "vi": "làm tiếp", "vd": {"de": "Machen Sie bitte weiter.", "vi": "Anh/chị cứ làm tiếp đi ạ."}}
+{"k": "V-0255", "de": "werden", "vi": "trở thành; sẽ", "vd": {"de": "Er wird Arzt.", "vi": "Anh ấy sẽ trở thành bác sĩ."}}
+{"k": "V-0256", "de": "werfen", "vi": "ném, vứt", "vd": {"de": "Werfen Sie Plastik bitte in die dafür vorgesehene Tonne.", "vi": "Vui lòng bỏ đồ nhựa vào đúng thùng dành cho nó."}}
+{"k": "V-0257", "de": "wiederholen", "vi": "nhắc lại, ôn lại", "vd": {"de": "Wiederholen Sie bitte.", "vi": "Anh/chị nhắc lại giúp ạ."}}
+{"k": "V-0258", "de": "wissen", "vi": "biết (thông tin)", "vd": {"de": "Ich weiß nicht, wo er wohnt.", "vi": "Tôi không biết anh ấy sống ở đâu."}}
+{"k": "V-0259", "de": "wohnen", "vi": "sống, ở", "vd": {"de": "Ich wohne in Hanoi.", "vi": "Tôi sống ở Hà Nội."}}
+{"k": "V-0260", "de": "wollen", "vi": "muốn", "vd": {"de": "Ich will nach Hause gehen.", "vi": "Tôi muốn về nhà."}}
+{"k": "V-0261", "de": "ziehen", "vi": "kéo; chuyển đi (nơi ở)", "vd": {"de": "Ich ziehe den Koffer unter dem Bett hervor.", "vi": "Tôi kéo chiếc va li từ gầm giường ra."}}
+{"k": "V-0262", "de": "zuhören", "vi": "lắng nghe", "vd": {"de": "Hören Sie bitte zu!", "vi": "Xin hãy lắng nghe!"}}
+{"k": "V-0263", "de": "zumachen", "vi": "đóng lại", "vd": {"de": "Machen Sie bitte die Tür zu!", "vi": "Làm ơn đóng cửa lại!"}}
+{"k": "V-0264", "de": "zunehmen", "vi": "tăng cân; tăng", "vd": {"de": "Im Winter nehme ich zu.", "vi": "Mùa đông tôi tăng cân."}}
+{"k": "V-0265", "de": "zuordnen", "vi": "ghép, xếp cho đúng", "vd": {"de": "Ordnen Sie die Bilder zu.", "vi": "Hãy ghép các bức tranh cho đúng."}}
+{"k": "V-0266", "de": "zurückfahren", "vi": "lái xe về, đi về (bằng xe)", "vd": {"de": "Wir fahren am Sonntag zurück.", "vi": "Chủ nhật chúng tôi về."}}
+{"k": "V-0267", "de": "zurückgeben", "vi": "trả lại", "vd": {"de": "Ich gebe das Buch zurück.", "vi": "Tôi trả lại quyển sách."}}
+{"k": "V-0268", "de": "zurückgehen", "vi": "quay lại; giảm xuống", "vd": {"de": "Wir gehen zurück zum Hotel.", "vi": "Chúng tôi quay lại khách sạn."}}
+{"k": "V-0269", "de": "zurückkommen", "vi": "quay lại, trở về", "vd": {"de": "Wann kommst du zurück?", "vi": "Bao giờ bạn về?"}}
+{"k": "V-0270", "de": "zurückliegen", "vi": "đã qua (bao lâu)", "vd": {"de": "Das liegt schon lange zurück.", "vi": "Chuyện đó đã lâu lắm rồi."}}
+{"k": "V-0271", "de": "zurückrufen", "vi": "gọi lại", "vd": {"de": "Ich rufe dich später zurück.", "vi": "Lát nữa mình gọi lại cho bạn."}}
+{"k": "V-0272", "de": "zusagen", "vi": "nhận lời", "vd": {"de": "Ich sage gern zu.", "vi": "Tôi rất vui được nhận lời."}}
+{"k": "V-0273", "de": "zusammenfassen", "vi": "tóm tắt", "vd": {"de": "Fassen Sie den Text zusammen!", "vi": "Hãy tóm tắt bài đọc!"}}
+{"k": "V-0274", "de": "zusammenpassen", "vi": "hợp nhau", "vd": {"de": "Die Farben passen gut zusammen.", "vi": "Các màu này rất hợp nhau."}}
+{"k": "V-0275", "de": "zuschauen", "vi": "đứng xem, nhìn xem (ai làm gì)", "vd": {"de": "Die Kinder schauen zu.", "vi": "Bọn trẻ đứng xem."}}
+{"k": "V-0276", "de": "öffnen", "vi": "mở", "vd": {"de": "1989 öffnete die DDR die Grenzen.", "vi": "Năm 1989, CHDC Đức mở cửa biên giới."}}
+{"k": "V-0277", "de": "abbiegen", "vi": "rẽ", "vd": {"de": "Das Auto vor uns ist plötzlich abgebogen.", "vi": "Chiếc xe phía trước chúng tôi bỗng rẽ ngang."}}
+{"k": "V-0278", "de": "abbrechen", "vi": "bỏ dở, ngừng giữa chừng; bẻ gãy", "vd": {"de": "Matthias will die Ausbildung abbrechen.", "vi": "Matthias muốn bỏ dở khoá học nghề."}}
+{"k": "V-0279", "de": "abgewinnen", "vi": "giành được từ", "vd": {"de": "Sie gewinnen dem Meer Land ab.", "vi": "Họ lấn biển lấy đất."}}
+{"k": "V-0280", "de": "abhalten", "vi": "tổ chức (cuộc họp); ngăn cản", "vd": {"de": "Sie halten eine Versammlung ab.", "vi": "Họ đang tổ chức một cuộc họp."}}
+{"k": "V-0281", "de": "abheben", "vi": "rút tiền; cất cánh; (sich) nổi bật", "vd": {"de": "Er hebt 2500 Franken ab.", "vi": "Anh ấy rút 2500 franc."}}
+{"k": "V-0282", "de": "abkürzen", "vi": "đi tắt; viết tắt", "vd": {"de": "Man hat Treppen gebaut, um Wege abzukürzen.", "vi": "Người ta đã xây các bậc thang làm lối đi tắt."}}
+{"k": "V-0283", "de": "abreißen", "vi": "xé rời, bẻ gãy; phá dỡ", "vd": {"de": "Der Sturm hat mehrere Äste abgerissen.", "vi": "Cơn bão làm gãy nhiều cành cây."}}
+{"k": "V-0284", "de": "abschließen", "vi": "ký kết, mua (bảo hiểm); khoá; hoàn thành (khoá học)", "vd": {"de": "Wir sollten eine Rechtsschutzversicherung abschließen.", "vi": "Chúng ta nên mua bảo hiểm chi phí pháp lý."}}
+{"k": "V-0285", "de": "abtrennen", "vi": "tách ra", "vd": {"de": "Man trennte Teile Preußens von Deutschland ab.", "vi": "Người ta đã tách một số phần của nước Phổ khỏi Đức."}}
+{"k": "V-0286", "de": "abwarten", "vi": "chờ xem", "vd": {"de": "Abwarten und Tee trinken!", "vi": "Cứ bình tĩnh chờ xem sao!"}}
+{"k": "V-0287", "de": "achten", "vi": "chú ý, để ý", "vd": {"de": "Achten Sie auf Ihr Gewicht.", "vi": "Anh/chị hãy chú ý đến cân nặng."}}
+{"k": "V-0288", "de": "adoptieren", "vi": "nhận con nuôi", "vd": {"de": "Sie möchten ein Kind adoptieren.", "vi": "Họ muốn nhận một đứa con nuôi."}}
+{"k": "V-0289", "de": "akzeptieren", "vi": "chấp nhận", "vd": {"de": "Meine Eltern akzeptieren das.", "vi": "Bố mẹ tôi chấp nhận điều đó."}}
+{"k": "V-0290", "de": "anbauen", "vi": "trồng trọt", "vd": {"de": "Die Rebsorte Trollinger wird vor allem in Schwaben angebaut.", "vi": "Giống nho Trollinger được trồng chủ yếu ở vùng Schwaben."}}
+{"k": "V-0291", "de": "anerkennen", "vi": "công nhận", "vd": {"de": "Die Firma erkennt ihren Abschluss an.", "vi": "Công ty công nhận bằng cấp của cô ấy."}}
+{"k": "V-0292", "de": "angeln", "vi": "câu cá", "vd": {"de": "Er angelt am Hafen.", "vi": "Anh ấy câu cá ở bến cảng."}}
+{"k": "V-0293", "de": "anlegen", "vi": "lập, tạo dựng (vườn, đường)", "vd": {"de": "Man hat Weinberge angelegt.", "vi": "Người ta đã lập những vườn nho."}}
+{"k": "V-0294", "de": "anmachen", "vi": "bật", "vd": {"de": "Machst du bitte das Radio an?", "vi": "Bạn bật đài lên giúp mình nhé?"}}
+{"k": "V-0295", "de": "anschalten", "vi": "bật (máy)", "vd": {"de": "Schalten Sie den Rechner an.", "vi": "Hãy bật máy tính lên."}}
+{"k": "V-0296", "de": "ansteigen", "vi": "tăng lên", "vd": {"de": "Der Stromverbrauch steigt an.", "vi": "Lượng điện tiêu thụ đang tăng lên."}}
+{"k": "V-0297", "de": "aufbrechen", "vi": "lên đường, khởi hành", "vd": {"de": "Wir brachen früh am Morgen auf.", "vi": "Chúng tôi lên đường từ sáng sớm."}}
+{"k": "V-0298", "de": "auffahren", "vi": "bám sát đuôi xe; đâm vào đuôi xe", "vd": {"de": "Hinter uns fährt jemand viel zu dicht auf.", "vi": "Có ai đó đang bám sát quá mức phía sau chúng tôi."}}
+{"k": "V-0299", "de": "auffüllen", "vi": "đổ đầy", "vd": {"de": "Füllen Sie die Flasche mit Wasser auf.", "vi": "Hãy đổ đầy nước vào chai."}}
+{"k": "V-0300", "de": "aufgeben", "vi": "đăng (quảng cáo); từ bỏ", "vd": {"de": "Wollen Sie eine Anzeige aufgeben?", "vi": "Anh/chị có muốn đăng tin không ạ?"}}
+{"k": "V-0301", "de": "aufgehen", "vi": "mở ra; mọc (mặt trời)", "vd": {"de": "Wie geht diese Dose auf?", "vi": "Cái hộp này mở thế nào?"}}
+{"k": "V-0302", "de": "aufnehmen", "vi": "ghi lại, thu; tiếp nhận", "vd": {"de": "Die Polizei wird den Unfall aufnehmen.", "vi": "Cảnh sát sẽ lập biên bản vụ tai nạn."}}
+{"k": "V-0303", "de": "aufstellen", "vi": "dựng, đặt", "vd": {"de": "Wir stellen den Gartentisch auf.", "vi": "Chúng tôi kê cái bàn ra vườn."}}
+{"k": "V-0304", "de": "aufwachsen", "vi": "lớn lên", "vd": {"de": "Er wuchs am Meer auf.", "vi": "Anh ấy lớn lên bên bờ biển."}}
+{"k": "V-0305", "de": "aufziehen", "vi": "(mây) kéo đến; nuôi lớn; lên dây (đồng hồ)", "vd": {"de": "Dunkle Wolken können sehr schnell aufziehen.", "vi": "Mây đen có thể kéo đến rất nhanh."}}
+{"k": "V-0306", "de": "aufzählen", "vi": "liệt kê", "vd": {"de": "Zählen Sie einige Beispiele auf.", "vi": "Hãy kể ra vài ví dụ."}}
+{"k": "V-0307", "de": "ausdrücken", "vi": "diễn đạt, thể hiện", "vd": {"de": "Wie drücken Sie Freude aus?", "vi": "Anh/chị thể hiện niềm vui như thế nào?"}}
+{"k": "V-0308", "de": "ausrauben", "vi": "cướp", "vd": {"de": "Zwei Diebe haben ein Geschäft ausgeraubt.", "vi": "Hai tên trộm đã cướp một cửa hàng."}}
+{"k": "V-0309", "de": "ausrichten", "vi": "nhắn lại", "vd": {"de": "Könnten Sie ihm ausrichten, dass ich zurückrufe?", "vi": "Anh/chị nhắn anh ấy là tôi sẽ gọi lại được không ạ?"}}
+{"k": "V-0310", "de": "ausschenken", "vi": "rót bán (đồ uống)", "vd": {"de": "Sie dürfen hier ihren eigenen Wein ausschenken.", "vi": "Ở đây họ được phép bán rượu vang của mình."}}
+{"k": "V-0311", "de": "ausspülen", "vi": "tráng sạch", "vd": {"de": "Spülen Sie die Kanne mit klarem Wasser aus.", "vi": "Hãy tráng bình bằng nước sạch."}}
+{"k": "V-0312", "de": "ausstellen", "vi": "trưng bày; cấp (giấy tờ)", "vd": {"de": "Sie stellt ihre Bilder aus.", "vi": "Cô ấy trưng bày tranh của mình."}}
+{"k": "V-0313", "de": "auswandern", "vi": "di cư ra nước ngoài", "vd": {"de": "Hast du Vorfahren, die aus ihrer Heimat ausgewandert sind?", "vi": "Bạn có tổ tiên nào từng rời quê hương sang nước khác không?"}}
+{"k": "V-0314", "de": "auszahlen", "vi": "chi trả (tiền)", "vd": {"de": "Die Bank zahlt das Geld aus.", "vi": "Ngân hàng chi trả tiền."}}
+{"k": "V-0315", "de": "auszeichnen", "vi": "trao giải, vinh danh", "vd": {"de": "Man zeichnet herausragende Persönlichkeiten mit diesem Preis aus.", "vi": "Giải thưởng này được trao cho những nhân vật xuất sắc."}}
+{"k": "V-0316", "de": "baden", "vi": "tắm", "vd": {"de": "Wir baden im See.", "vi": "Chúng tôi tắm ở hồ."}}
+{"k": "V-0317", "de": "bauen", "vi": "xây", "vd": {"de": "Sie bauen ein neues Haus.", "vi": "Họ đang xây một ngôi nhà mới."}}
+{"k": "V-0318", "de": "beachten", "vi": "chú ý, tuân thủ", "vd": {"de": "Bitte beachten Sie die Regeln.", "vi": "Vui lòng tuân thủ các quy định."}}
+{"k": "V-0319", "de": "beantragen", "vi": "làm đơn xin", "vd": {"de": "Sie müssen eine Aufenthaltserlaubnis beantragen.", "vi": "Anh/chị phải làm đơn xin giấy phép cư trú."}}
+{"k": "V-0320", "de": "beantworten", "vi": "trả lời (câu hỏi)", "vd": {"de": "Können Sie die Fragen beantworten?", "vi": "Anh/chị trả lời các câu hỏi được không ạ?"}}
+{"k": "V-0321", "de": "bedienen", "vi": "phục vụ", "vd": {"de": "Die Kellnerin bedient die Gäste.", "vi": "Cô phục vụ đang tiếp khách."}}
+{"k": "V-0322", "de": "beeindrucken", "vi": "gây ấn tượng", "vd": {"de": "Ihre Energie beeindruckt mich.", "vi": "Năng lượng của chị ấy làm tôi rất ấn tượng."}}
+{"k": "V-0323", "de": "beeinflussen", "vi": "ảnh hưởng đến", "vd": {"de": "Das Französische hat die deutsche Sprache beeinflusst.", "vi": "Tiếng Pháp đã ảnh hưởng đến tiếng Đức."}}
+{"k": "V-0324", "de": "beenden", "vi": "kết thúc, hoàn thành", "vd": {"de": "Ich habe mein Studium beendet.", "vi": "Tôi đã học xong đại học."}}
+{"k": "V-0325", "de": "begleiten", "vi": "đi cùng, tháp tùng", "vd": {"de": "Sie begleitet ihre Oma zum Arzt.", "vi": "Cô ấy đưa bà đi khám bác sĩ."}}
+{"k": "V-0326", "de": "begründen", "vi": "nêu lý do; lập luận cho", "vd": {"de": "Begründen Sie Ihre Meinung.", "vi": "Hãy nêu lý do cho ý kiến của mình."}}
+{"k": "V-0327", "de": "begrüßen", "vi": "chào, chào đón", "vd": {"de": "Der Arzt begrüßt die Patientin.", "vi": "Bác sĩ chào bệnh nhân."}}
+{"k": "V-0328", "de": "behalten", "vi": "giữ lại", "vd": {"de": "Ich möchte meine Staatsangehörigkeit behalten.", "vi": "Tôi muốn giữ quốc tịch của mình."}}
+{"k": "V-0329", "de": "behandeln", "vi": "điều trị; đối xử", "vd": {"de": "Der Arzt behandelt einen Patienten.", "vi": "Bác sĩ điều trị cho một bệnh nhân."}}
+{"k": "V-0330", "de": "beibehalten", "vi": "duy trì, giữ nguyên", "vd": {"de": "Die Familie hat ihre alten Traditionen beibehalten.", "vi": "Gia đình ấy vẫn giữ những truyền thống xưa."}}
+{"k": "V-0331", "de": "beklauen", "vi": "ăn trộm của ai", "vd": {"de": "„Wen hat er denn beklaut?“", "vi": "„Thế nó ăn trộm của ai?“"}}
+{"k": "V-0332", "de": "beladen", "vi": "chất hàng lên", "vd": {"de": "Sie beladen den Lastwagen mit Kisten.", "vi": "Họ chất các thùng hàng lên xe tải."}}
+{"k": "V-0333", "de": "belagern", "vi": "bao vây", "vd": {"de": "Touristen belagern den kleinen Laden.", "vi": "Khách du lịch vây kín cửa hàng nhỏ."}}
+{"k": "V-0334", "de": "benutzen", "vi": "dùng, sử dụng", "vd": {"de": "Ich benutze jeden Tag mein Fahrrad.", "vi": "Ngày nào tôi cũng đi xe đạp."}}
+{"k": "V-0335", "de": "berichten", "vi": "kể lại, tường thuật", "vd": {"de": "Berichten Sie im Kurs von Ihren Erfahrungen.", "vi": "Hãy kể cho cả lớp nghe về trải nghiệm của mình."}}
+{"k": "V-0336", "de": "beruhigen", "vi": "làm cho bình tĩnh, trấn an", "vd": {"de": "Heike beruhigt das Pferd schnell.", "vi": "Heike nhanh chóng làm con ngựa bình tĩnh lại."}}
+{"k": "V-0337", "de": "berühren", "vi": "chạm vào; làm xúc động", "vd": {"de": "Berühre den Bildschirm nicht mit nassen Händen.", "vi": "Đừng chạm vào màn hình khi tay ướt."}}
+{"k": "V-0338", "de": "beschließen", "vi": "quyết định, thông qua", "vd": {"de": "Sie haben beschlossen, die Sitzung zu verschieben.", "vi": "Họ đã quyết định hoãn cuộc họp."}}
+{"k": "V-0339", "de": "beschriften", "vi": "ghi nhãn, ghi chú thích", "vd": {"de": "Beschriften Sie die Zeichnung.", "vi": "Hãy ghi chú thích vào hình vẽ."}}
+{"k": "V-0340", "de": "besitzen", "vi": "sở hữu", "vd": {"de": "Manche Familien besitzen einen Weinberg.", "vi": "Một số gia đình sở hữu vườn nho."}}
+{"k": "V-0341", "de": "betreten", "vi": "bước vào, đi vào", "vd": {"de": "Die Insel darf man nur mit Führung betreten.", "vi": "Chỉ được lên đảo khi có người hướng dẫn."}}
+{"k": "V-0342", "de": "bieten", "vi": "mang lại, cung cấp; đề nghị", "vd": {"de": "Der Park bietet 7000 Arbeitsplätze.", "vi": "Khu này tạo ra 7000 việc làm."}}
+{"k": "V-0343", "de": "bilden", "vi": "tạo thành, lập", "vd": {"de": "Bilden Sie Arbeitsgruppen.", "vi": "Hãy chia thành các nhóm làm việc."}}
+{"k": "V-0344", "de": "bitten", "vi": "xin, nhờ", "vd": {"de": "Ich bitte dich um Hilfe.", "vi": "Mình nhờ bạn giúp mình một việc."}}
+{"k": "V-0345", "de": "blinken", "vi": "bật xi nhan; nhấp nháy", "vd": {"de": "Er hat vergessen zu blinken.", "vi": "Anh ấy quên bật xi nhan."}}
+{"k": "V-0346", "de": "blühen", "vi": "nở hoa", "vd": {"de": "Gelbe Blumen blühen.", "vi": "Những bông hoa vàng đang nở."}}
+{"k": "V-0347", "de": "bremsen", "vi": "phanh", "vd": {"de": "Warum muss ein Autofahrer bremsen?", "vi": "Vì sao người lái xe phải phanh lại?"}}
+{"k": "V-0348", "de": "brennen", "vi": "cháy; (đèn) sáng", "vd": {"de": "Gestern Abend hat eine Lagerhalle gebrannt.", "vi": "Tối qua một nhà kho bị cháy."}}
+{"k": "V-0349", "de": "brüllen", "vi": "gầm, hét to", "vd": {"de": "Er brüllte laut.", "vi": "Anh ta hét rất to."}}
+{"k": "V-0350", "de": "chatten", "vi": "trò chuyện trên mạng", "vd": {"de": "Sie chattet gern im Internet.", "vi": "Cô ấy thích trò chuyện trên mạng."}}
+{"k": "V-0351", "de": "dazugeben", "vi": "cho thêm vào", "vd": {"de": "Zum Schluss die Sahne dazugeben.", "vi": "Cuối cùng cho kem tươi vào."}}
+{"k": "V-0352", "de": "dazukommen", "vi": "đến thêm, gia nhập", "vd": {"de": "Fast täglich kommen neue Mitglieder dazu.", "vi": "Gần như ngày nào cũng có thành viên mới gia nhập."}}
+{"k": "V-0353", "de": "dranbleiben", "vi": "giữ máy", "vd": {"de": "Bleiben Sie bitte dran.", "vi": "Xin anh/chị giữ máy ạ."}}
+{"k": "V-0354", "de": "drehen", "vi": "quay, xoay", "vd": {"de": "Die Windräder drehen sich.", "vi": "Các tua-bin gió đang quay."}}
+{"k": "V-0355", "de": "drücken", "vi": "bấm, ấn, đẩy", "vd": {"de": "Er drückt den Knopf.", "vi": "Anh ấy bấm nút."}}
+{"k": "V-0356", "de": "durchstellen", "vi": "nối máy", "vd": {"de": "Ich stelle Sie durch.", "vi": "Tôi nối máy cho anh/chị ạ."}}
+{"k": "V-0357", "de": "durchstreichen", "vi": "gạch bỏ", "vd": {"de": "Streichen Sie die unpassenden Wörter durch.", "vi": "Hãy gạch bỏ những từ không phù hợp."}}
+{"k": "V-0358", "de": "durchwehen", "vi": "thoảng khắp", "vd": {"de": "Kaffeeduft durchweht das Lokal.", "vi": "Hương cà phê thoảng khắp quán."}}
+{"k": "V-0359", "de": "duschen", "vi": "tắm vòi sen", "vd": {"de": "Ich dusche jeden Morgen.", "vi": "Sáng nào tôi cũng tắm."}}
+{"k": "V-0360", "de": "einbürgern", "vi": "nhập quốc tịch cho ai", "vd": {"de": "Sie möchte sich in Deutschland einbürgern lassen.", "vi": "Cô ấy muốn nhập quốc tịch Đức."}}
+{"k": "V-0361", "de": "einfahren", "vi": "đi vào (cảng, ga)", "vd": {"de": "Das Schiff fuhr in den Hafen ein.", "vi": "Con tàu cập cảng."}}
+{"k": "V-0362", "de": "einfallen", "vi": "nảy ra trong đầu, nhớ ra", "vd": {"de": "Mir fällt nichts ein.", "vi": "Tôi chẳng nghĩ ra được gì."}}
+{"k": "V-0363", "de": "eingeben", "vi": "nhập (dữ liệu)", "vd": {"de": "Sie gibt ihre Geheimzahl ein.", "vi": "Cô ấy nhập mã PIN."}}
+{"k": "V-0364", "de": "eingraben", "vi": "chôn, vùi", "vd": {"de": "Der Hund gräbt einen Knochen im Garten ein.", "vi": "Con chó chôn khúc xương trong vườn."}}
+{"k": "V-0365", "de": "einlegen", "vi": "cho vào, lắp vào", "vd": {"de": "Legen Sie die CD ein.", "vi": "Hãy cho đĩa CD vào."}}
+{"k": "V-0366", "de": "einnehmen", "vi": "uống (thuốc)", "vd": {"de": "Sie nimmt ihre Medikamente nach ärztlicher Anweisung ein.", "vi": "Cô ấy uống thuốc theo chỉ dẫn của bác sĩ."}}
+{"k": "V-0367", "de": "einrichten", "vi": "bày trí nội thất; thiết lập", "vd": {"de": "Das Café ist wie ein Wohnzimmer eingerichtet.", "vi": "Quán cà phê được bày trí như một phòng khách."}}
+{"k": "V-0368", "de": "einscannen", "vi": "quét (ảnh, tài liệu)", "vd": {"de": "Man kann Bilder einscannen und digital speichern.", "vi": "Có thể quét ảnh rồi lưu vào máy."}}
+{"k": "V-0369", "de": "einschließen", "vi": "bao gồm; nhốt", "vd": {"de": "Das Frühstück ist im Preis eingeschlossen.", "vi": "Giá đã bao gồm bữa sáng."}}
+{"k": "V-0370", "de": "einsetzen", "vi": "điền vào; sử dụng", "vd": {"de": "Setzen Sie die Adjektive ein.", "vi": "Hãy điền các tính từ vào chỗ trống."}}
+{"k": "V-0371", "de": "einwandern", "vi": "nhập cư", "vd": {"de": "Viele wanderten ein.", "vi": "Nhiều người đã nhập cư."}}
+{"k": "V-0372", "de": "einzahlen", "vi": "nộp tiền (vào tài khoản)", "vd": {"de": "Er zahlt das Geld auf das Konto ein.", "vi": "Anh ấy nộp tiền vào tài khoản."}}
+{"k": "V-0373", "de": "enden", "vi": "kết thúc", "vd": {"de": "Wie endet die Geschichte?", "vi": "Câu chuyện kết thúc thế nào?"}}
+{"k": "V-0374", "de": "entgegenlaufen", "vi": "chạy về phía ai", "vd": {"de": "Sie liefen ihnen entgegen.", "vi": "Họ chạy lại đón những người kia."}}
+{"k": "V-0375", "de": "entlassen", "vi": "thả; cho nghỉ việc; cho ra viện", "vd": {"de": "Er hat den Gefangenen entlassen.", "vi": "Anh ấy đã thả người tù."}}
+{"k": "V-0376", "de": "entschuldigen", "vi": "thứ lỗi; (sich) xin lỗi", "vd": {"de": "Entschuldige bitte!", "vi": "Xin lỗi bạn nhé!"}}
+{"k": "V-0377", "de": "entstehen", "vi": "hình thành, xuất hiện", "vd": {"de": "Hier ist ein neues Viertel entstanden.", "vi": "Ở đây đã mọc lên một khu phố mới."}}
+{"k": "V-0378", "de": "entwickeln", "vi": "phát triển", "vd": {"de": "Die Techniker haben eine neue App entwickelt.", "vi": "Các kỹ thuật viên đã phát triển một ứng dụng mới."}}
+{"k": "V-0379", "de": "erfahren", "vi": "được biết, hay tin", "vd": {"de": "Ich habe es gestern erfahren.", "vi": "Hôm qua tôi mới biết chuyện đó."}}
+{"k": "V-0380", "de": "erfinden", "vi": "phát minh", "vd": {"de": "Wer hat dieses Gerät erfunden?", "vi": "Ai đã phát minh ra thiết bị này?"}}
+{"k": "V-0381", "de": "erfüllen", "vi": "đáp ứng, thực hiện", "vd": {"de": "Muss ich besondere Voraussetzungen erfüllen?", "vi": "Tôi có phải đáp ứng điều kiện đặc biệt nào không?"}}
+{"k": "V-0382", "de": "erhalten", "vi": "nhận được", "vd": {"de": "Wir haben Ihren Brief erhalten.", "vi": "Chúng tôi đã nhận được thư của anh/chị."}}
+{"k": "V-0383", "de": "erholen", "vi": "(sich) nghỉ ngơi, hồi phục", "vd": {"de": "Hier kann man sich erholen.", "vi": "Ở đây có thể nghỉ ngơi thư giãn."}}
+{"k": "V-0384", "de": "erkennen", "vi": "nhận ra", "vd": {"de": "Man kann bei vielen Wörtern nicht mehr erkennen, aus welcher Sprache sie kommen.", "vi": "Với nhiều từ, người ta không còn nhận ra chúng đến từ ngôn ngữ nào nữa."}}
+{"k": "V-0385", "de": "erleben", "vi": "trải nghiệm, trải qua", "vd": {"de": "Wir haben auf der Reise etwas Wunderbares erlebt.", "vi": "Trong chuyến đi, chúng tôi đã trải qua một điều tuyệt vời."}}
+{"k": "V-0386", "de": "erledigen", "vi": "giải quyết, làm xong", "vd": {"de": "Er will noch einige Dinge erledigen.", "vi": "Anh ấy muốn làm xong thêm vài việc nữa."}}
+{"k": "V-0387", "de": "erschießen", "vi": "bắn chết", "vd": {"de": "Bei einem Raubüberfall wurde ein Mann erschossen.", "vi": "Một người đàn ông bị bắn chết trong một vụ cướp."}}
+{"k": "V-0388", "de": "erwarten", "vi": "mong đợi, dự kiến", "vd": {"de": "Man erwartet 12 000 Arbeitsplätze.", "vi": "Dự kiến sẽ có 12 000 việc làm."}}
+{"k": "V-0389", "de": "erwerben", "vi": "thu được, có được; mua", "vd": {"de": "Sie möchte mehr Berufserfahrung erwerben.", "vi": "Cô ấy muốn tích luỹ thêm kinh nghiệm nghề nghiệp."}}
+{"k": "V-0390", "de": "eröffnen", "vi": "khai trương, mở", "vd": {"de": "1990 hat er einen Imbiss eröffnet.", "vi": "Năm 1990 anh ấy mở một quán ăn nhanh."}}
+{"k": "V-0391", "de": "existieren", "vi": "tồn tại", "vd": {"de": "Das System existiert in drei Ländern.", "vi": "Hệ thống này có ở ba nước."}}
+{"k": "V-0392", "de": "festlegen", "vi": "quy định, ấn định", "vd": {"de": "Die Stadt legt Regeln fest.", "vi": "Thành phố đặt ra các quy định."}}
+{"k": "V-0393", "de": "fliehen", "vi": "chạy trốn", "vd": {"de": "Viele Menschen sind aus dem Kriegsgebiet geflohen.", "vi": "Nhiều người đã chạy khỏi vùng chiến sự."}}
+{"k": "V-0394", "de": "fließen", "vi": "chảy", "vd": {"de": "Der Fluss fließt langsam.", "vi": "Dòng sông chảy chậm."}}
+{"k": "V-0395", "de": "fordern", "vi": "đòi hỏi, yêu cầu", "vd": {"de": "Sie fordern eine Lösung.", "vi": "Họ đòi phải có giải pháp."}}
+{"k": "V-0396", "de": "formulieren", "vi": "diễn đạt, trình bày bằng lời", "vd": {"de": "Formulieren Sie Argumente.", "vi": "Hãy nêu các lập luận."}}
+{"k": "V-0397", "de": "fortsetzen", "vi": "tiếp tục", "vd": {"de": "Setzen Sie das Telefonat fort.", "vi": "Hãy tiếp tục cuộc điện thoại."}}
+{"k": "V-0398", "de": "freihaben", "vi": "được nghỉ", "vd": {"de": "Wenn ich freihabe, schlafe ich länger.", "vi": "Khi được nghỉ, tôi ngủ lâu hơn."}}
+{"k": "V-0399", "de": "frieren", "vi": "rét, bị lạnh; đóng băng", "vd": {"de": "Ich friere im Wind.", "vi": "Tôi rét run trong gió."}}
+{"k": "V-0400", "de": "fördern", "vi": "thúc đẩy, hỗ trợ", "vd": {"de": "Die Uni will Begegnungen fördern.", "vi": "Trường đại học muốn thúc đẩy giao lưu."}}
+{"k": "V-0401", "de": "führen", "vi": "dẫn dắt; điều hành; tiến hành", "vd": {"de": "Sie führt ein kleines Restaurant.", "vi": "Cô ấy điều hành một nhà hàng nhỏ."}}
+{"k": "V-0402", "de": "füllen", "vi": "làm đầy, rót đầy", "vd": {"de": "Füllen Sie das Glas mit Wasser.", "vi": "Hãy rót đầy nước vào cốc."}}
+{"k": "V-0403", "de": "gehören", "vi": "thuộc về", "vd": {"de": "Das Buch gehört mir.", "vi": "Quyển sách này là của tôi."}}
+{"k": "V-0404", "de": "genehmigen", "vi": "phê duyệt", "vd": {"de": "Mein Chef hat meinen Urlaubsantrag genehmigt.", "vi": "Sếp đã duyệt đơn xin nghỉ phép của tôi."}}
+{"k": "V-0405", "de": "genießen", "vi": "tận hưởng", "vd": {"de": "Wir haben den Urlaub genossen.", "vi": "Chúng tôi đã tận hưởng kỳ nghỉ."}}
+{"k": "V-0406", "de": "gestalten", "vi": "thiết kế, tổ chức", "vd": {"de": "Wir gestalten den neuen Garten gemeinsam.", "vi": "Chúng tôi cùng nhau thiết kế khu vườn mới."}}
+{"k": "V-0407", "de": "gießen", "vi": "tưới; rót", "vd": {"de": "Gieß mal die Blumen!", "vi": "Tưới hoa đi nhé!"}}
+{"k": "V-0408", "de": "gratulieren", "vi": "chúc mừng", "vd": {"de": "Meine Freunde haben mir gratuliert.", "vi": "Bạn bè đã chúc mừng tôi."}}
+{"k": "V-0409", "de": "grillen", "vi": "nướng (trên vỉ)", "vd": {"de": "Wir haben Würstchen gegrillt.", "vi": "Chúng tôi đã nướng xúc xích."}}
+{"k": "V-0410", "de": "gründen", "vi": "thành lập", "vd": {"de": "1990 gründete man einen Verein.", "vi": "Năm 1990 người ta lập một hội."}}
+{"k": "V-0411", "de": "handeln", "vi": "hành động; (sich … um) nói về, là về", "vd": {"de": "Worum handelt es sich bitte?", "vi": "Xin hỏi có việc gì ạ?"}}
+{"k": "V-0412", "de": "hassen", "vi": "ghét", "vd": {"de": "Sie hassten ihn nicht.", "vi": "Họ không ghét anh ấy."}}
+{"k": "V-0413", "de": "hauen", "vi": "chặt, đánh", "vd": {"de": "Er haut mit der Axt Holz klein.", "vi": "Anh ấy dùng rìu bổ củi."}}
+{"k": "V-0414", "de": "herausholen", "vi": "lấy ra", "vd": {"de": "Kannst du die Kiste aus dem Schrank herausholen?", "vi": "Bạn lấy cái hộp trong tủ ra được không?"}}
+{"k": "V-0415", "de": "herrschen", "vi": "cai trị; bao trùm", "vd": {"de": "Im Zimmer herrschte Stille.", "vi": "Trong phòng im phăng phắc."}}
+{"k": "V-0416", "de": "hindern", "vi": "cản trở, ngăn", "vd": {"de": "Ein Sturm hinderte ihn an der Weiterfahrt.", "vi": "Cơn bão khiến anh ấy không thể đi tiếp."}}
+{"k": "V-0417", "de": "hineingeben", "vi": "cho vào", "vd": {"de": "Gib das Gemüse in den Topf hinein.", "vi": "Cho rau vào nồi đi."}}
+{"k": "V-0418", "de": "hinterlassen", "vi": "để lại", "vd": {"de": "Das Französische hat im Deutschen deutliche Spuren hinterlassen.", "vi": "Tiếng Pháp đã để lại dấu ấn rõ rệt trong tiếng Đức."}}
+{"k": "V-0419", "de": "holen", "vi": "đi lấy", "vd": {"de": "Ilse geht eine Strickjacke holen.", "vi": "Ilse đi lấy áo len."}}
+{"k": "V-0420", "de": "hängen", "vi": "treo", "vd": {"de": "Das Bild hing an der Wand. / Ich hängte das Bild an die Wand.", "vi": "Bức tranh treo trên tường. / Tôi treo bức tranh lên tường."}}
+{"k": "V-0421", "de": "importieren", "vi": "nhập khẩu", "vd": {"de": "Viele Waren, die wir kaufen, sind importiert worden.", "vi": "Nhiều mặt hàng chúng ta mua là hàng nhập khẩu."}}
+{"k": "V-0422", "de": "interessieren", "vi": "làm ai quan tâm; (sich) quan tâm", "vd": {"de": "Die Kultur hat mich interessiert.", "vi": "Tôi từng quan tâm đến nền văn hoá đó."}}
+{"k": "V-0423", "de": "jubeln", "vi": "reo hò", "vd": {"de": "Alle jubeln.", "vi": "Mọi người đều reo hò."}}
+{"k": "V-0424", "de": "kapern", "vi": "cướp (tàu)", "vd": {"de": "Piraten kaperten ein Schiff.", "vi": "Hải tặc cướp một con tàu."}}
+{"k": "V-0425", "de": "klingen", "vi": "nghe (như thế nào)", "vd": {"de": "Deine Stimme klingt müde.", "vi": "Giọng bạn nghe mệt mỏi."}}
+{"k": "V-0426", "de": "konjugieren", "vi": "chia động từ", "vd": {"de": "Konjugieren Sie das Verb im Präsens.", "vi": "Hãy chia động từ ở thì Präsens."}}
+{"k": "V-0427", "de": "kopieren", "vi": "sao chép, phô tô", "vd": {"de": "Kopieren Sie das Programm.", "vi": "Hãy sao chép chương trình."}}
+{"k": "V-0428", "de": "krankschreiben", "vi": "cấp giấy nghỉ ốm", "vd": {"de": "Der Arzt schreibt sie krank.", "vi": "Bác sĩ cấp giấy nghỉ ốm cho cô ấy."}}
+{"k": "V-0429", "de": "kriegen", "vi": "nhận được, có được", "vd": {"de": "Er hat die Lehrstelle gekriegt.", "vi": "Anh ấy đã được nhận vào học nghề."}}
+{"k": "V-0430", "de": "kämpfen", "vi": "chiến đấu, đấu tranh", "vd": {"de": "Sie kämpfen für bessere Arbeitsbedingungen.", "vi": "Họ đấu tranh đòi điều kiện làm việc tốt hơn."}}
+{"k": "V-0431", "de": "kündigen", "vi": "báo nghỉ việc; chấm dứt hợp đồng", "vd": {"de": "Sie kündigte zum Monatsende.", "vi": "Cô ấy báo nghỉ việc từ cuối tháng."}}
+{"k": "V-0432", "de": "landen", "vi": "hạ cánh; rốt cuộc đến (đâu)", "vd": {"de": "Wir sind bei Maastricht gelandet.", "vi": "Rốt cuộc chúng tôi đến gần Maastricht."}}
+{"k": "V-0433", "de": "legen", "vi": "đặt nằm, để xuống", "vd": {"de": "Ich lege das Buch auf den Tisch.", "vi": "Tôi đặt quyển sách lên bàn."}}
+{"k": "V-0434", "de": "leisten", "vi": "đạt được, làm được; (Erste Hilfe) sơ cứu; (sich) đủ tiền mua", "vd": {"de": "Sie haben viel geleistet.", "vi": "Họ đã làm được rất nhiều."}}
+{"k": "V-0435", "de": "lieben", "vi": "yêu", "vd": {"de": "Ich liebe die einsame Landschaft.", "vi": "Tôi yêu phong cảnh hoang vắng ấy."}}
+{"k": "V-0436", "de": "liefern", "vi": "cung cấp, giao hàng", "vd": {"de": "Sie lieferten Gas für die Stadt.", "vi": "Họ cung cấp khí đốt cho thành phố."}}
+{"k": "V-0437", "de": "losgehen", "vi": "bắt đầu, lên đường", "vd": {"de": "Im September geht der neue Kurs los.", "vi": "Tháng chín khoá học mới bắt đầu."}}
+{"k": "V-0438", "de": "losschicken", "vi": "gửi đi", "vd": {"de": "Ich schicke das Paket morgen los.", "vi": "Ngày mai tôi gửi gói hàng đi."}}
+{"k": "V-0439", "de": "lossegeln", "vi": "giương buồm ra khơi", "vd": {"de": "Die Schiffe segelten los.", "vi": "Những con tàu giương buồm ra khơi."}}
+{"k": "V-0440", "de": "mailen", "vi": "gửi email", "vd": {"de": "Ich maile dir morgen.", "vi": "Mai mình gửi email cho bạn."}}
+{"k": "V-0441", "de": "malen", "vi": "vẽ, tô màu", "vd": {"de": "Das Kind malt.", "vi": "Đứa bé đang vẽ."}}
+{"k": "V-0442", "de": "melden", "vi": "báo, trình báo", "vd": {"de": "Sie müssen den Unfall der Versicherung melden.", "vi": "Anh/chị phải báo vụ tai nạn cho công ty bảo hiểm."}}
+{"k": "V-0443", "de": "merken", "vi": "nhận thấy; (sich) ghi nhớ", "vd": {"de": "Viele haben schon gemerkt, dass ich Deutsche bin.", "vi": "Nhiều người đã nhận ra tôi là người Đức."}}
+{"k": "V-0444", "de": "messen", "vi": "đo", "vd": {"de": "Sie haben die Steine gemessen.", "vi": "Họ đã đo các tảng đá."}}
+{"k": "V-0445", "de": "mieten", "vi": "thuê", "vd": {"de": "Ich miete eine Hütte.", "vi": "Tôi thuê một căn nhà gỗ nhỏ."}}
+{"k": "V-0446", "de": "mitarbeiten", "vi": "cùng làm, phụ giúp", "vd": {"de": "Du musst im Haushalt mitarbeiten.", "vi": "Con phải phụ giúp việc nhà."}}
+{"k": "V-0447", "de": "mitgehen", "vi": "đi cùng", "vd": {"de": "Wir gehen mit.", "vi": "Chúng tôi đi cùng."}}
+{"k": "V-0448", "de": "nutzen", "vi": "tận dụng, sử dụng", "vd": {"de": "Ich nutze die Wartezeit zum Lernen.", "vi": "Tôi tranh thủ lúc chờ để học."}}
+{"k": "V-0449", "de": "sich nähern", "vi": "đến gần", "vd": {"de": "Der Zug nähert sich dem Bahnhof.", "vi": "Tàu đang vào gần ga."}}
+{"k": "V-0450", "de": "protestieren", "vi": "phản đối", "vd": {"de": "Sie protestieren gegen den Lärm.", "vi": "Họ phản đối tiếng ồn."}}
+{"k": "V-0451", "de": "prüfen", "vi": "kiểm tra", "vd": {"de": "Der Arzt prüft die Medikamente.", "vi": "Bác sĩ kiểm tra thuốc."}}
+{"k": "V-0452", "de": "rasten", "vi": "dừng nghỉ (trên đường)", "vd": {"de": "Vögel rasten hier.", "vi": "Chim chóc dừng chân nghỉ ở đây."}}
+{"k": "V-0453", "de": "raten", "vi": "khuyên; đoán", "vd": {"de": "Raten Sie mal: Wer ist das?", "vi": "Đoán xem: đây là ai?"}}
+{"k": "V-0454", "de": "rausholen", "vi": "lấy ra", "vd": {"de": "Hol bitte den Grill raus!", "vi": "Lấy vỉ nướng ra giúp nhé!"}}
+{"k": "V-0455", "de": "raussuchen", "vi": "tìm ra, lục ra", "vd": {"de": "Dann kann ich gleich Ihren Versicherungsschein raussuchen.", "vi": "Vậy tôi tìm luôn giấy chứng nhận bảo hiểm của anh/chị."}}
+{"k": "V-0456", "de": "realisieren", "vi": "thực hiện", "vd": {"de": "Er konnte seinen Traum realisieren.", "vi": "Anh ấy đã thực hiện được ước mơ của mình."}}
+{"k": "V-0457", "de": "recherchieren", "vi": "tìm hiểu, tra cứu", "vd": {"de": "Er hat im Internet recherchiert.", "vi": "Anh ấy đã tra cứu trên mạng."}}
+{"k": "V-0458", "de": "reden", "vi": "nói chuyện", "vd": {"de": "Wir reden nach der Arbeit über unsere Pläne.", "vi": "Sau giờ làm chúng tôi nói chuyện về các dự định."}}
+{"k": "V-0459", "de": "regeln", "vi": "quy định", "vd": {"de": "Der Vertrag regelt die Dauer.", "vi": "Hợp đồng quy định thời hạn."}}
+{"k": "V-0460", "de": "regieren", "vi": "cầm quyền", "vd": {"de": "Diese Partei regiert seit Jahren.", "vi": "Đảng này cầm quyền đã nhiều năm."}}
+{"k": "V-0461", "de": "reinigen", "vi": "làm sạch", "vd": {"de": "Man reinigt die Straße.", "vi": "Người ta làm sạch đường phố."}}
+{"k": "V-0462", "de": "reiten", "vi": "cưỡi (ngựa)", "vd": {"de": "Sie reiten auf Pferden.", "vi": "Họ cưỡi ngựa."}}
+{"k": "V-0463", "de": "rekonstruieren", "vi": "dựng lại, tái hiện", "vd": {"de": "Rekonstruieren Sie den Ablauf des Geschehens.", "vi": "Hãy tái hiện lại diễn biến sự việc."}}
+{"k": "V-0464", "de": "reservieren", "vi": "đặt chỗ", "vd": {"de": "Er reserviert einen Logenplatz.", "vi": "Anh ấy đặt một chỗ ở lô riêng."}}
+{"k": "V-0465", "de": "retten", "vi": "cứu", "vd": {"de": "Er rettete seine Männer.", "vi": "Anh ấy đã cứu người của mình."}}
+{"k": "V-0466", "de": "sammeln", "vi": "sưu tầm, nhặt", "vd": {"de": "Die Kinder sammeln Muscheln am Strand.", "vi": "Bọn trẻ nhặt vỏ sò trên bãi biển."}}
+{"k": "V-0467", "de": "schaffen", "vi": "làm được, xoay xở được; tạo ra", "vd": {"de": "Wir müssen es schaffen.", "vi": "Chúng ta phải làm được."}}
+{"k": "V-0468", "de": "schalten", "vi": "sang số, chuyển", "vd": {"de": "Bergauf muss man manchmal in den ersten Gang schalten.", "vi": "Lên dốc đôi khi phải về số một."}}
+{"k": "V-0469", "de": "schenken", "vi": "tặng", "vd": {"de": "Die Töchter haben dem Vater einen Gutschein geschenkt.", "vi": "Các con gái đã tặng bố một phiếu quà tặng."}}
+{"k": "V-0470", "de": "schieben", "vi": "đẩy", "vd": {"de": "Sie schiebt die Karte in den Automaten.", "vi": "Cô ấy đút thẻ vào máy."}}
+{"k": "V-0471", "de": "schreien", "vi": "la hét", "vd": {"de": "Schreit nicht so laut!", "vi": "Các cậu đừng hét to thế!"}}
+{"k": "V-0472", "de": "schützen", "vi": "bảo vệ", "vd": {"de": "Deiche schützen das Land vor dem Meer.", "vi": "Đê bảo vệ đất liền khỏi nước biển."}}
+{"k": "V-0473", "de": "segeln", "vi": "đi thuyền buồm", "vd": {"de": "Sie segeln auf der Nordsee.", "vi": "Họ đi thuyền buồm trên Biển Bắc."}}
+{"k": "V-0474", "de": "senden", "vi": "gửi; phát sóng", "vd": {"de": "Senden Sie uns Ihre Unterlagen.", "vi": "Hãy gửi cho chúng tôi hồ sơ của anh/chị."}}
+{"k": "V-0475", "de": "servieren", "vi": "bưng ra, phục vụ (món)", "vd": {"de": "Sie servieren nach dem Essen Tee.", "vi": "Sau bữa ăn họ mời trà."}}
+{"k": "V-0476", "de": "setzen", "vi": "đặt; (sich) ngồi xuống", "vd": {"de": "Setz dich bitte auf diesen Stuhl.", "vi": "Mời bạn ngồi xuống chiếc ghế này."}}
+{"k": "V-0477", "de": "sich anziehen", "vi": "mặc quần áo", "vd": {"de": "Sie zieht sich elegant an.", "vi": "Cô ấy ăn mặc thanh lịch."}}
+{"k": "V-0478", "de": "sich aufhalten", "vi": "lưu lại, ở (đâu)", "vd": {"de": "Er hielt sich in Leipzig und Dresden auf.", "vi": "Anh ấy đã ở Leipzig và Dresden."}}
+{"k": "V-0479", "de": "sich aufregen", "vi": "bực mình, nổi nóng", "vd": {"de": "Sie regen sich darüber auf.", "vi": "Họ bực mình vì chuyện đó."}}
+{"k": "V-0480", "de": "sich ausdenken", "vi": "nghĩ ra", "vd": {"de": "Sie dachten sich etwas aus.", "vi": "Họ đã nghĩ ra một thứ."}}
+{"k": "V-0481", "de": "sich auskennen", "vi": "rành, thông thạo", "vd": {"de": "Er kennt sich im Watt aus.", "vi": "Anh ấy rất rành vùng bãi triều."}}
+{"k": "V-0482", "de": "sich ausziehen", "vi": "cởi quần áo, cởi (đồ) ra", "vd": {"de": "Zieh dir die Schuhe aus!", "vi": "Cởi giày ra đi!"}}
+{"k": "V-0483", "de": "sich bedanken", "vi": "cảm ơn", "vd": {"de": "Ich bedanke mich bei allen Kollegen.", "vi": "Tôi xin cảm ơn tất cả các đồng nghiệp."}}
+{"k": "V-0484", "de": "sich beeilen", "vi": "nhanh lên, vội", "vd": {"de": "Ich muss mich beeilen.", "vi": "Tôi phải nhanh lên mới được."}}
+{"k": "V-0485", "de": "sich befinden", "vi": "nằm ở, ở (đâu)", "vd": {"de": "Hier befindet sich die Nationalbibliothek.", "vi": "Thư viện Quốc gia nằm ở đây."}}
+{"k": "V-0486", "de": "sich beschweren", "vi": "phàn nàn", "vd": {"de": "Melanie beschwert sich bei ihrer Mutter.", "vi": "Melanie phàn nàn với mẹ."}}
+{"k": "V-0487", "de": "sich beschäftigen", "vi": "bận tâm, tìm hiểu, làm về", "vd": {"de": "Die Firma beschäftigt sich mit neuen Kommunikationstechnologien.", "vi": "Công ty này làm về các công nghệ truyền thông mới."}}
+{"k": "V-0488", "de": "sich beteiligen", "vi": "tham gia, góp phần", "vd": {"de": "Alle müssen sich beteiligen.", "vi": "Mọi người đều phải tham gia."}}
+{"k": "V-0489", "de": "sich bewegen", "vi": "cử động, vận động", "vd": {"de": "Beweg dich nicht!", "vi": "Đừng cử động!"}}
+{"k": "V-0490", "de": "sich bewerben", "vi": "nộp đơn ứng tuyển", "vd": {"de": "Sie bewirbt sich um eine Stelle.", "vi": "Cô ấy nộp đơn xin một vị trí làm việc."}}
+{"k": "V-0491", "de": "sich duschen", "vi": "tắm vòi sen", "vd": {"de": "Er duscht sich kalt.", "vi": "Anh ấy tắm nước lạnh."}}
+{"k": "V-0492", "de": "sich eingraben", "vi": "đào hang chui xuống", "vd": {"de": "Würmer graben sich im Sand ein.", "vi": "Giun chui xuống cát."}}
+{"k": "V-0493", "de": "sich engagieren", "vi": "tích cực tham gia, dấn thân", "vd": {"de": "Sie engagiert sich für den Umweltschutz.", "vi": "Cô ấy tích cực tham gia bảo vệ môi trường."}}
+{"k": "V-0494", "de": "sich entscheiden", "vi": "quyết định chọn", "vd": {"de": "Er entscheidet sich für das Modell Classic.", "vi": "Anh ấy quyết định chọn mẫu Classic."}}
+{"k": "V-0495", "de": "sich entspannen", "vi": "thư giãn", "vd": {"de": "Ich entspanne mich bei Musik.", "vi": "Tôi thư giãn bằng âm nhạc."}}
+{"k": "V-0496", "de": "sich erholen", "vi": "nghỉ ngơi, hồi phục", "vd": {"de": "Ich erhole mich im Urlaub.", "vi": "Tôi nghỉ ngơi lại sức trong kỳ nghỉ."}}
+{"k": "V-0497", "de": "sich erinnern", "vi": "nhớ lại, nhớ đến", "vd": {"de": "Ich erinnere mich gern an dich.", "vi": "Tôi luôn nhớ về bạn với nhiều kỷ niệm đẹp."}}
+{"k": "V-0498", "de": "sich freuen", "vi": "vui mừng; (auf) mong chờ", "vd": {"de": "Ich freue mich auf den Urlaub.", "vi": "Tôi đang háo hức chờ kỳ nghỉ."}}
+{"k": "V-0499", "de": "sich fühlen", "vi": "cảm thấy", "vd": {"de": "Ich fühle mich wohl.", "vi": "Tôi cảm thấy dễ chịu."}}
+{"k": "V-0500", "de": "sich gewöhnen", "vi": "quen với", "vd": {"de": "Ich gewöhne mich an das Schwyzerdütsch.", "vi": "Tôi đang quen dần với tiếng Đức Thuỵ Sĩ."}}
+{"k": "V-0501", "de": "sich interessieren", "vi": "quan tâm, thích", "vd": {"de": "Er interessiert sich für Musik.", "vi": "Anh ấy thích âm nhạc."}}
+{"k": "V-0502", "de": "sich kämmen", "vi": "chải đầu", "vd": {"de": "Ich kämme mir die Haare.", "vi": "Tôi chải tóc."}}
+{"k": "V-0503", "de": "sich kümmern", "vi": "chăm lo, trông nom", "vd": {"de": "Ich muss mich um meine Enkel kümmern.", "vi": "Tôi phải trông các cháu."}}
+{"k": "V-0504", "de": "sich lohnen", "vi": "đáng, bõ công", "vd": {"de": "Aber es hat sich gelohnt!", "vi": "Nhưng thật bõ công!"}}
+{"k": "V-0505", "de": "sich melden", "vi": "liên lạc, báo tin", "vd": {"de": "Melde dich bald!", "vi": "Sớm liên lạc nhé!"}}
+{"k": "V-0506", "de": "sich nennen", "vi": "tự gọi mình là", "vd": {"de": "So nannten sie sich „Likedeeler“.", "vi": "Vì thế họ tự gọi mình là „Likedeeler“."}}
+{"k": "V-0507", "de": "sich rasieren", "vi": "cạo râu", "vd": {"de": "Er rasiert sich jeden Morgen.", "vi": "Sáng nào anh ấy cũng cạo râu."}}
+{"k": "V-0508", "de": "sich schminken", "vi": "trang điểm", "vd": {"de": "Ich schminke mich nie.", "vi": "Tôi không bao giờ trang điểm."}}
+{"k": "V-0509", "de": "sich stellen", "vi": "đối mặt với", "vd": {"de": "Die Uni stellt sich den Herausforderungen Europas.", "vi": "Trường đại học đối mặt với những thách thức của châu Âu."}}
+{"k": "V-0510", "de": "sich treffen", "vi": "gặp nhau", "vd": {"de": "Wir treffen uns im Café.", "vi": "Chúng tôi gặp nhau ở quán cà phê."}}
+{"k": "V-0511", "de": "sich unterhalten", "vi": "trò chuyện", "vd": {"de": "Jetzt unterhalten sie sich noch.", "vi": "Bây giờ họ vẫn còn đang trò chuyện."}}
+{"k": "V-0512", "de": "sich verabschieden", "vi": "chào tạm biệt", "vd": {"de": "Er verabschiedet sich vom Arzt.", "vi": "Anh ấy chào tạm biệt bác sĩ."}}
+{"k": "V-0513", "de": "sich verstehen", "vi": "hoà hợp với nhau", "vd": {"de": "Wir verstehen uns nicht besonders gut.", "vi": "Chúng tôi không hợp nhau lắm."}}
+{"k": "V-0514", "de": "sich vorstellen", "vi": "hình dung, tưởng tượng", "vd": {"de": "Das kannst du dir vorstellen.", "vi": "Bạn hình dung được mà."}}
+{"k": "V-0515", "de": "sich waschen", "vi": "rửa (mặt, tay), tắm rửa", "vd": {"de": "Sie wäscht sich das Gesicht.", "vi": "Cô ấy rửa mặt."}}
+{"k": "V-0516", "de": "sich weiterbilden", "vi": "học thêm, nâng cao tay nghề", "vd": {"de": "Haben Sie sich weitergebildet?", "vi": "Anh/chị có học nâng cao gì không ạ?"}}
+{"k": "V-0517", "de": "sich wundern", "vi": "ngạc nhiên", "vd": {"de": "Ich wundere mich darüber.", "vi": "Tôi ngạc nhiên về điều đó."}}
+{"k": "V-0518", "de": "sich zurückziehen", "vi": "rút lui, rút xuống", "vd": {"de": "Das Meer zieht sich zurück.", "vi": "Biển đang rút xuống."}}
+{"k": "V-0519", "de": "sich ärgern", "vi": "bực mình", "vd": {"de": "Ärgere dich nicht über den Fehler!", "vi": "Đừng bực mình vì lỗi đó!"}}
+{"k": "V-0520", "de": "sorgen", "vi": "bảo đảm; lo cho", "vd": {"de": "Sie sorgt für die richtige Temperatur.", "vi": "Nó giữ cho nhiệt độ luôn phù hợp."}}
+{"k": "V-0521", "de": "sparen", "vi": "tiết kiệm, để dành", "vd": {"de": "Wer das Licht ausschaltet, kann Energie sparen.", "vi": "Ai tắt đèn thì tiết kiệm được điện."}}
+{"k": "V-0522", "de": "speichern", "vi": "lưu (dữ liệu)", "vd": {"de": "Speichern Sie die Datei.", "vi": "Hãy lưu tập tin."}}
+{"k": "V-0523", "de": "spülen", "vi": "rửa bát; tráng", "vd": {"de": "Die Töpfe muss ich selbst spülen.", "vi": "Nồi thì tôi phải tự rửa."}}
+{"k": "V-0524", "de": "spüren", "vi": "cảm nhận, cảm thấy", "vd": {"de": "Ich spüre den Sand unter meinen Füßen.", "vi": "Tôi cảm nhận được cát dưới chân mình."}}
+{"k": "V-0525", "de": "stammen", "vi": "xuất thân, bắt nguồn từ", "vd": {"de": "Aus welchem Land stammen die Leute?", "vi": "Những người đó đến từ nước nào?"}}
+{"k": "V-0526", "de": "starten", "vi": "khởi động, xuất phát", "vd": {"de": "Bevor ich starte, muss ich den Fahrersitz nach vorne schieben.", "vi": "Trước khi xuất phát, tôi phải đẩy ghế lái lên phía trước."}}
+{"k": "V-0527", "de": "stehlen", "vi": "lấy trộm", "vd": {"de": "Jemand hat Emil Geld gestohlen.", "vi": "Có ai đó đã lấy trộm tiền của Emil."}}
+{"k": "V-0528", "de": "stellen", "vi": "đặt đứng, để", "vd": {"de": "Stell die Flasche auf den Tisch!", "vi": "Đặt cái chai lên bàn đi!"}}
+{"k": "V-0529", "de": "stimmen", "vi": "đúng; bỏ phiếu", "vd": {"de": "Das stimmt doch gar nicht.", "vi": "Làm gì có chuyện đó."}}
+{"k": "V-0530", "de": "stoppen", "vi": "dừng lại", "vd": {"de": "Der Fahrer stoppt den Bus vor der Ampel.", "vi": "Tài xế dừng xe buýt trước đèn giao thông."}}
+{"k": "V-0531", "de": "streiten", "vi": "cãi nhau", "vd": {"de": "Melanie und Matthias streiten sich.", "vi": "Melanie và Matthias cãi nhau."}}
+{"k": "V-0532", "de": "stören", "vi": "làm phiền", "vd": {"de": "Stören die Touristen nicht?", "vi": "Khách du lịch không gây phiền à?"}}
+{"k": "V-0533", "de": "stürzen", "vi": "ngã; lật đổ; lao vào", "vd": {"de": "Er ist die Treppe hinuntergestürzt.", "vi": "Anh ấy ngã cầu thang."}}
+{"k": "V-0534", "de": "surfen", "vi": "lướt sóng; lướt mạng", "vd": {"de": "Man kann im Meer surfen.", "vi": "Có thể lướt sóng ngoài biển."}}
+{"k": "V-0535", "de": "tagen", "vi": "họp", "vd": {"de": "Der Ausschuss tagt morgen früh.", "vi": "Sáng sớm mai uỷ ban sẽ họp."}}
+{"k": "V-0536", "de": "tanken", "vi": "đổ xăng", "vd": {"de": "Der Mann tankt.", "vi": "Người đàn ông đang đổ xăng."}}
+{"k": "V-0537", "de": "tanzen", "vi": "nhảy, khiêu vũ", "vd": {"de": "Sie tanzen auf der Straße.", "vi": "Họ nhảy múa trên đường phố."}}
+{"k": "V-0538", "de": "tasten", "vi": "sờ, lần tìm", "vd": {"de": "Im Dunkeln tastet sie nach dem Lichtschalter.", "vi": "Trong bóng tối cô ấy lần tìm công tắc đèn."}}
+{"k": "V-0539", "de": "teilen", "vi": "chia, chia sẻ", "vd": {"de": "Sie teilten sich die Beute.", "vi": "Họ chia nhau của cướp được."}}
+{"k": "V-0540", "de": "tippen", "vi": "gõ (bàn phím)", "vd": {"de": "Ich tippe den Bericht am Computer.", "vi": "Tôi gõ báo cáo trên máy tính."}}
+{"k": "V-0541", "de": "treiben", "vi": "cuốn đi; chơi (thể thao)", "vd": {"de": "Der Wind hat uns weit getrieben.", "vi": "Gió đã cuốn chúng tôi đi rất xa."}}
+{"k": "V-0542", "de": "trennen", "vi": "tách ra, phân loại; (sich) chia tay", "vd": {"de": "Ich trenne meinen Müll.", "vi": "Tôi phân loại rác."}}
+{"k": "V-0543", "de": "träumen", "vi": "mơ", "vd": {"de": "Hat sie alles nur geträumt?", "vi": "Có phải cô ấy chỉ mơ thấy tất cả?"}}
+{"k": "V-0544", "de": "töten", "vi": "giết", "vd": {"de": "Giftiger Rauch kann töten.", "vi": "Khói độc có thể gây chết người."}}
+{"k": "V-0545", "de": "umbauen", "vi": "cải tạo, sửa lại (nhà)", "vd": {"de": "Man hat die Gasometer umgebaut.", "vi": "Người ta đã cải tạo các bể chứa khí đốt cũ."}}
+{"k": "V-0546", "de": "umfallen", "vi": "đổ, ngã lăn ra", "vd": {"de": "Der Stuhl ist umgefallen.", "vi": "Cái ghế bị đổ."}}
+{"k": "V-0547", "de": "umgehen", "vi": "đối xử, xử lý", "vd": {"de": "Wir müssen verantwortungsvoll mit der Natur umgehen.", "vi": "Chúng ta phải đối xử có trách nhiệm với thiên nhiên."}}
+{"k": "V-0548", "de": "umrühren", "vi": "khuấy", "vd": {"de": "Nicht umrühren!", "vi": "Không khuấy!"}}
+{"k": "V-0549", "de": "umschütten", "vi": "làm đổ (nước, rượu)", "vd": {"de": "Ich habe aus Versehen mein Glas Wein umgeschüttet.", "vi": "Tôi lỡ tay làm đổ ly rượu vang."}}
+{"k": "V-0550", "de": "untergehen", "vi": "(mặt trời) lặn; chìm", "vd": {"de": "Die Sonne ging unter.", "vi": "Mặt trời lặn."}}
+{"k": "V-0551", "de": "unternehmen", "vi": "làm gì đó, đi đâu chơi", "vd": {"de": "Wir wollen etwas unternehmen.", "vi": "Chúng tôi muốn đi đâu đó chơi."}}
+{"k": "V-0552", "de": "unterschreiben", "vi": "ký tên", "vd": {"de": "Der Azubi unterschreibt den Vertrag.", "vi": "Người học nghề ký hợp đồng."}}
+{"k": "V-0553", "de": "unterstreichen", "vi": "gạch chân", "vd": {"de": "Unterstreichen Sie die Elemente.", "vi": "Hãy gạch chân các thành phần đó."}}
+{"k": "V-0554", "de": "untersuchen", "vi": "khám; nghiên cứu, điều tra", "vd": {"de": "Der Arzt untersucht die Patientin.", "vi": "Bác sĩ khám cho nữ bệnh nhân."}}
+{"k": "V-0555", "de": "verbrennen", "vi": "đốt cháy, làm cháy", "vd": {"de": "Ich habe den Kuchen im Ofen verbrannt.", "vi": "Tôi làm cháy cái bánh trong lò rồi."}}
+{"k": "V-0556", "de": "verdienen", "vi": "kiếm (tiền); xứng đáng", "vd": {"de": "Sie verdient sehr gut.", "vi": "Cô ấy kiếm được rất khá."}}
+{"k": "V-0557", "de": "verdoppeln", "vi": "tăng gấp đôi", "vd": {"de": "Die Firma hat die Gebühren verdoppelt.", "vi": "Công ty đã tăng phí lên gấp đôi."}}
+{"k": "V-0558", "de": "verfolgen", "vi": "theo đuổi, bám theo; truy bức", "vd": {"de": "Emil verfolgt den Mann.", "vi": "Emil bám theo người đàn ông."}}
+{"k": "V-0559", "de": "verlangen", "vi": "đòi hỏi, yêu cầu", "vd": {"de": "Der Kunde verlangt sein Geld zurück.", "vi": "Khách hàng đòi lại tiền."}}
+{"k": "V-0560", "de": "verlassen", "vi": "rời khỏi", "vd": {"de": "Sie verlassen das Gebäude um 18 Uhr.", "vi": "Họ rời toà nhà lúc 18 giờ."}}
+{"k": "V-0561", "de": "verleihen", "vi": "trao tặng; cho mượn", "vd": {"de": "Der Verein verleiht den Orden.", "vi": "Hội trao tặng huân chương."}}
+{"k": "V-0562", "de": "vermenschlichen", "vi": "làm cho gần gũi, có tính người hơn", "vd": {"de": "Humor kann einen Politiker vermenschlichen.", "vi": "Sự hài hước có thể khiến một chính trị gia trở nên gần gũi hơn."}}
+{"k": "V-0563", "de": "verraten", "vi": "tiết lộ; phản bội", "vd": {"de": "Ich verrate das Passwort nicht.", "vi": "Tôi không tiết lộ mật khẩu."}}
+{"k": "V-0564", "de": "verschlafen", "vi": "ngủ quên, dậy muộn", "vd": {"de": "Adele hat verschlafen.", "vi": "Adele đã ngủ quên."}}
+{"k": "V-0565", "de": "verschmutzen", "vi": "làm ô nhiễm", "vd": {"de": "Autos verschmutzen die Luft.", "vi": "Ô tô làm ô nhiễm không khí."}}
+{"k": "V-0566", "de": "verschreiben", "vi": "kê đơn", "vd": {"de": "Der Arzt verschreibt dem Patienten ein Medikament.", "vi": "Bác sĩ kê thuốc cho bệnh nhân."}}
+{"k": "V-0567", "de": "verschwinden", "vi": "biến mất", "vd": {"de": "Mein Schlüssel ist verschwunden.", "vi": "Chìa khoá của tôi biến đâu mất rồi."}}
+{"k": "V-0568", "de": "versenden", "vi": "gửi đi", "vd": {"de": "Er hat das Paket gestern versendet.", "vi": "Hôm qua anh ấy đã gửi gói hàng."}}
+{"k": "V-0569", "de": "versichern", "vi": "bảo hiểm; cam đoan", "vd": {"de": "Sollte man sich wirklich gegen so vieles versichern?", "vi": "Có thật sự nên mua bảo hiểm cho nhiều thứ đến thế không?"}}
+{"k": "V-0570", "de": "versinken", "vi": "chìm", "vd": {"de": "Dörfer versanken im Meer.", "vi": "Nhiều ngôi làng đã chìm xuống biển."}}
+{"k": "V-0571", "de": "versorgen", "vi": "chăm sóc, cung cấp", "vd": {"de": "Die Rettungskräfte versorgen die Verletzten.", "vi": "Lực lượng cứu hộ chăm sóc những người bị thương."}}
+{"k": "V-0572", "de": "versprechen", "vi": "hứa", "vd": {"de": "Sie verspricht, pünktlich anzurufen.", "vi": "Cô ấy hứa sẽ gọi đúng giờ."}}
+{"k": "V-0573", "de": "verstecken", "vi": "giấu, trốn", "vd": {"de": "Johannes hat Süßigkeiten versteckt.", "vi": "Johannes đã giấu kẹo đi."}}
+{"k": "V-0574", "de": "versuchen", "vi": "thử, cố gắng", "vd": {"de": "Sie versucht, den Termin abzusagen.", "vi": "Cô ấy đang tìm cách huỷ cuộc hẹn."}}
+{"k": "V-0575", "de": "verteilen", "vi": "phân chia, phân phát", "vd": {"de": "Wir verteilen die Rollen.", "vi": "Chúng tôi phân vai."}}
+{"k": "V-0576", "de": "vertreten", "vi": "đại diện; bảo vệ (quan điểm); làm thay", "vd": {"de": "Welche Position vertreten Sie?", "vi": "Anh/chị giữ quan điểm nào?"}}
+{"k": "V-0577", "de": "verursachen", "vi": "gây ra", "vd": {"de": "Der Wind verursachte Sturmfluten.", "vi": "Gió đã gây ra triều cường."}}
+{"k": "V-0578", "de": "verurteilen", "vi": "kết án", "vd": {"de": "Das Gericht verurteilte den Angeklagten wegen Diebstahls.", "vi": "Toà án đã kết án bị cáo tội trộm cắp."}}
+{"k": "V-0579", "de": "verwenden", "vi": "sử dụng", "vd": {"de": "Die Bäcker haben Sirup verwendet.", "vi": "Các thợ làm bánh đã dùng xi-rô."}}
+{"k": "V-0580", "de": "verändern", "vi": "làm thay đổi", "vd": {"de": "Viele Sprachen haben die deutsche Sprache beeinflusst und verändert.", "vi": "Nhiều ngôn ngữ đã ảnh hưởng và làm thay đổi tiếng Đức."}}
+{"k": "V-0581", "de": "vorbeifahren", "vi": "lái xe ngang qua", "vd": {"de": "Man muss zur Seite fahren, damit der Krankenwagen vorbeifahren kann.", "vi": "Phải tấp vào lề để xe cứu thương đi qua."}}
+{"k": "V-0582", "de": "vorbeitanzen", "vi": "khiêu vũ lướt qua", "vd": {"de": "Die Paare tanzen an uns vorbei.", "vi": "Các đôi khiêu vũ lướt qua chúng tôi."}}
+{"k": "V-0583", "de": "vorkommen", "vi": "xuất hiện, có mặt; xảy ra", "vd": {"de": "Wie viele Personen kommen im Text vor?", "vi": "Có bao nhiêu nhân vật xuất hiện trong bài?"}}
+{"k": "V-0584", "de": "wandern", "vi": "đi bộ đường dài", "vd": {"de": "Man kann im Watt wandern.", "vi": "Có thể đi bộ trên bãi triều."}}
+{"k": "V-0585", "de": "wechseln", "vi": "đổi (tiền); thay", "vd": {"de": "Sie möchte Euro in Franken wechseln.", "vi": "Cô ấy muốn đổi euro sang franc."}}
+{"k": "V-0586", "de": "wegbringen", "vi": "mang đi chỗ khác", "vd": {"de": "Bring die Flaschen weg!", "vi": "Mang mấy cái chai đi đi!"}}
+{"k": "V-0587", "de": "wegräumen", "vi": "dọn đi", "vd": {"de": "Räumt bitte den Müll weg.", "vi": "Các bạn dọn rác đi nhé."}}
+{"k": "V-0588", "de": "wehen", "vi": "(gió) thổi; bay phấp phới", "vd": {"de": "Die Flagge weht über dem Tor.", "vi": "Lá cờ bay phấp phới trên cổng."}}
+{"k": "V-0589", "de": "weinen", "vi": "khóc", "vd": {"de": "Meine Schwester weint.", "vi": "Chị tôi đang khóc."}}
+{"k": "V-0590", "de": "weiterhelfen", "vi": "giúp thêm", "vd": {"de": "Kann ich Ihnen weiterhelfen?", "vi": "Tôi có thể giúp gì cho anh/chị ạ?"}}
+{"k": "V-0591", "de": "weiterreden", "vi": "nói tiếp", "vd": {"de": "Dann können wir weiterreden.", "vi": "Lúc đó chúng ta có thể nói tiếp."}}
+{"k": "V-0592", "de": "wenden", "vi": "lật, quay; (sich an) hỏi, nhờ đến", "vd": {"de": "Er wandte sich an die Rezeption.", "vi": "Anh ấy hỏi quầy lễ tân."}}
+{"k": "V-0593", "de": "wiedergeben", "vi": "trả lại; thuật lại", "vd": {"de": "Die Polizei gibt Emil sein Geld wieder.", "vi": "Cảnh sát trả lại tiền cho Emil."}}
+{"k": "V-0594", "de": "wirken", "vi": "có vẻ; có tác dụng", "vd": {"de": "Das Bild wirkt heiter.", "vi": "Bức tranh toát lên vẻ vui tươi."}}
+{"k": "V-0595", "de": "wählen", "vi": "bầu cử; chọn", "vd": {"de": "Sie geht am Sonntag wählen.", "vi": "Chủ nhật cô ấy đi bầu cử."}}
+{"k": "V-0596", "de": "wünschen", "vi": "chúc, mong muốn", "vd": {"de": "Ich wünsche dir viel Glück.", "vi": "Mình chúc bạn nhiều may mắn."}}
+{"k": "V-0597", "de": "zaubern", "vi": "làm phép, làm ảo thuật", "vd": {"de": "Es wäre schön, wenn man zaubern könnte!", "vi": "Giá mà biết làm phép thì hay biết mấy!"}}
+{"k": "V-0598", "de": "zeichnen", "vi": "vẽ (bằng nét)", "vd": {"de": "Ihr Mann will sie zeichnen.", "vi": "Chồng cô ấy muốn vẽ cô."}}
+{"k": "V-0599", "de": "zeigen", "vi": "chỉ, cho xem", "vd": {"de": "Das Bild zeigt einen Mann mit Hut.", "vi": "Bức tranh vẽ một người đàn ông đội mũ."}}
+{"k": "V-0600", "de": "zerstören", "vi": "phá huỷ", "vd": {"de": "Der Sturm hat viele Häuser zerstört.", "vi": "Cơn bão đã phá huỷ nhiều ngôi nhà."}}
+{"k": "V-0601", "de": "zubereiten", "vi": "chế biến, pha chế", "vd": {"de": "Wie bereitet man Tee zu?", "vi": "Pha trà như thế nào?"}}
+{"k": "V-0602", "de": "zumuten", "vi": "bắt ai chịu đựng", "vd": {"de": "Solche Arbeitsbedingungen kann man ihr nicht zumuten.", "vi": "Không thể bắt cô ấy làm việc trong điều kiện như thế."}}
+{"k": "V-0603", "de": "zurückfinden", "vi": "tìm được đường về, trở lại", "vd": {"de": "Nach einer Pause findest du langsam zu deinem Alltag zurück.", "vi": "Sau một thời gian nghỉ, bạn sẽ dần trở lại với cuộc sống thường ngày."}}
+{"k": "V-0604", "de": "zurückkehren", "vi": "trở về", "vd": {"de": "Viele Saarländer kehrten in ihre Heimat zurück.", "vi": "Nhiều người Saarland đã trở về quê hương."}}
+{"k": "V-0605", "de": "zurücklaufen", "vi": "chạy về, đi bộ về", "vd": {"de": "Die Eltern sind ins Haus zurückgelaufen.", "vi": "Bố mẹ đã chạy vào lại trong nhà."}}
+{"k": "V-0606", "de": "zurückziehen", "vi": "rút lại, rút về", "vd": {"de": "Das Meer zieht sich bei Ebbe zurück.", "vi": "Khi thuỷ triều xuống, nước biển rút ra xa."}}
+{"k": "V-0607", "de": "zusammensetzen", "vi": "lắp ghép", "vd": {"de": "Sie setzen die einzelnen Teile zusammen.", "vi": "Họ lắp ghép các bộ phận lại với nhau."}}
+{"k": "V-0608", "de": "zusammenstoßen", "vi": "đâm nhau, va chạm", "vd": {"de": "An der Kreuzung sind zwei Autos zusammengestoßen.", "vi": "Hai chiếc ô tô đã đâm nhau ở ngã tư."}}
+{"k": "V-0609", "de": "zuschreiben", "vi": "cho là (có)", "vd": {"de": "Man schreibt dem Tee eine beruhigende Wirkung zu.", "vi": "Người ta cho rằng loại trà này có tác dụng làm dịu."}}
+{"k": "V-0610", "de": "zusehen", "vi": "xem, đứng nhìn", "vd": {"de": "Die Kinder sehen dem Spiel zu.", "vi": "Bọn trẻ đang xem trận đấu."}}
+{"k": "V-0611", "de": "zuwandern", "vi": "nhập cư, chuyển đến", "vd": {"de": "In den letzten Jahren sind viele Menschen in die Region zugewandert.", "vi": "Những năm gần đây có nhiều người chuyển đến vùng này."}}
+{"k": "V-0612", "de": "zählen", "vi": "đếm; (zu) thuộc số", "vd": {"de": "Zu den Gästen zählen Politiker.", "vi": "Trong số khách mời có các chính trị gia."}}
+{"k": "V-0613", "de": "ändern", "vi": "thay đổi, sửa đổi", "vd": {"de": "Ändern Sie das Passwort.", "vi": "Hãy đổi mật khẩu."}}
+{"k": "V-0614", "de": "überfallen", "vi": "tấn công, cướp", "vd": {"de": "Die Räuber überfielen ein Geschäft.", "vi": "Bọn cướp đã tấn công một cửa hàng."}}
+{"k": "V-0615", "de": "überfluten", "vi": "làm ngập", "vd": {"de": "Das Meer überflutet die Insel.", "vi": "Biển nhấn chìm hòn đảo."}}
+{"k": "V-0616", "de": "übergeben", "vi": "bàn giao, trao", "vd": {"de": "Du kannst ihr die Aufgaben übergeben.", "vi": "Bạn có thể bàn giao công việc cho cô ấy."}}
+{"k": "V-0617", "de": "überholen", "vi": "vượt (xe)", "vd": {"de": "An dieser Stelle kannst du doch nicht überholen!", "vi": "Chỗ này sao mà vượt được!"}}
+{"k": "V-0618", "de": "überlegen", "vi": "suy nghĩ, cân nhắc", "vd": {"de": "Tomoko überlegt, was sie kochen soll.", "vi": "Tomoko đang nghĩ xem nên nấu món gì."}}
+{"k": "V-0619", "de": "übernachten", "vi": "ngủ lại qua đêm", "vd": {"de": "Der König übernachtete dort.", "vi": "Nhà vua đã nghỉ đêm ở đó."}}
+{"k": "V-0620", "de": "übernehmen", "vi": "đảm nhận, tiếp quản", "vd": {"de": "Übernehmen Sie eine Rolle.", "vi": "Hãy nhận một vai."}}
+{"k": "V-0621", "de": "überprüfen", "vi": "kiểm tra lại", "vd": {"de": "Überprüfen Sie, ob alle Fragen beantwortet sind.", "vi": "Hãy kiểm tra xem tất cả câu hỏi đã được trả lời chưa."}}
+{"k": "V-0622", "de": "überqueren", "vi": "băng qua", "vd": {"de": "Sie wollte die Straße am Zebrastreifen überqueren.", "vi": "Cô ấy định sang đường ở vạch kẻ cho người đi bộ."}}
+{"k": "V-0623", "de": "überreden", "vi": "thuyết phục, rủ rê", "vd": {"de": "Sie haben mich dazu überredet, mitzukommen.", "vi": "Họ đã rủ được tôi đi cùng."}}
+{"k": "V-0624", "de": "überschreiten", "vi": "vượt qua; vượt quá", "vd": {"de": "Sie überschreiten die Grenze.", "vi": "Họ vượt qua biên giới."}}
+{"k": "V-0625", "de": "übersehen", "vi": "bỏ sót, không nhìn thấy", "vd": {"de": "Ich habe ein Verkehrszeichen übersehen.", "vi": "Tôi đã không nhìn thấy một biển báo."}}
+{"k": "V-0626", "de": "überweisen", "vi": "chuyển khoản", "vd": {"de": "Ich habe das Geld überwiesen.", "vi": "Tôi đã chuyển khoản số tiền đó."}}
+{"k": "V-0627", "de": "abbilden", "vi": "thể hiện (trong ảnh), minh hoạ", "vd": {"de": "Das Foto bildet das alte Rathaus ab.", "vi": "Bức ảnh chụp toà thị chính cũ."}}
+{"k": "V-0628", "de": "abfragen", "vi": "kiểm tra miệng, hỏi bài", "vd": {"de": "Der Lehrer fragt die Vokabeln ab.", "vi": "Thầy giáo kiểm tra từ vựng."}}
+{"k": "V-0629", "de": "ablesen", "vi": "đọc (số trên đồng hồ)", "vd": {"de": "Der Techniker liest den Zählerstand ab.", "vi": "Kỹ thuật viên đọc số trên đồng hồ đo."}}
+{"k": "V-0630", "de": "abziehen", "vi": "trừ đi; rút ra", "vd": {"de": "Die Steuer wird direkt vom Gehalt abgezogen.", "vi": "Thuế được trừ thẳng vào lương."}}
+{"k": "V-0631", "de": "angreifen", "vi": "tấn công", "vd": {"de": "Der Hund griff den Briefträger an.", "vi": "Con chó tấn công người đưa thư."}}
+{"k": "V-0632", "de": "anhalten", "vi": "dừng lại", "vd": {"de": "Das Auto hält an.", "vi": "Chiếc ô tô dừng lại."}}
+{"k": "V-0633", "de": "annehmen", "vi": "cho rằng; nhận", "vd": {"de": "Ich nehme an, dass der Zug Verspätung hat.", "vi": "Tôi đoán là tàu bị trễ."}}
+{"k": "V-0634", "de": "anreisen", "vi": "đến nơi (sau chuyến đi)", "vd": {"de": "Die meisten Gäste reisen schon am Freitag an.", "vi": "Phần lớn khách đến ngay từ thứ sáu."}}
+{"k": "V-0635", "de": "anzeigen", "vi": "chỉ, hiển thị; tố cáo", "vd": {"de": "Das Thermometer zeigt zwanzig Grad an.", "vi": "Nhiệt kế chỉ hai mươi độ."}}
+{"k": "V-0636", "de": "anzünden", "vi": "thắp, châm lửa; phóng hoả", "vd": {"de": "Am Abend zünden wir die Kerzen auf dem Tisch an.", "vi": "Buổi tối chúng tôi thắp nến trên bàn."}}
+{"k": "V-0637", "de": "atmen", "vi": "thở", "vd": {"de": "Nach dem Lauf musste er erst einmal tief atmen.", "vi": "Chạy xong anh ấy phải hít thở sâu một lúc."}}
+{"k": "V-0638", "de": "auffallen", "vi": "nổi bật, làm ai chú ý", "vd": {"de": "Mir ist sofort aufgefallen, dass sie heute sehr müde aussieht.", "vi": "Tôi nhận ra ngay hôm nay trông cô ấy rất mệt."}}
+{"k": "V-0639", "de": "aufführen", "vi": "biểu diễn, công diễn", "vd": {"de": "Das Theater führt ein neues Stück auf.", "vi": "Nhà hát công diễn một vở kịch mới."}}
+{"k": "V-0640", "de": "aufrufen", "vi": "mở (trang web); kêu gọi", "vd": {"de": "Bitte rufen Sie unsere Webseite auf.", "vi": "Mời anh/chị truy cập trang web của chúng tôi."}}
+{"k": "V-0641", "de": "bedecken", "vi": "che phủ", "vd": {"de": "Im Winter bedeckt dichter Schnee die Felder.", "vi": "Mùa đông tuyết dày phủ kín cánh đồng."}}
+{"k": "V-0642", "de": "befragen", "vi": "hỏi, lấy ý kiến", "vd": {"de": "Die Polizei befragt die Zeugen zum Unfall.", "vi": "Cảnh sát hỏi các nhân chứng về vụ tai nạn."}}
+{"k": "V-0643", "de": "beichten", "vi": "thú nhận, xưng tội", "vd": {"de": "Er beichtete seinen Eltern, dass er die Prüfung nicht bestanden hat.", "vi": "Anh ấy thú nhận với bố mẹ là đã thi trượt."}}
+{"k": "V-0644", "de": "belegen", "vi": "phủ lên; chứng minh; đăng ký (môn học)", "vd": {"de": "Ich belege ein Brot mit Käse und Schinken.", "vi": "Tôi kẹp phô mai và giăm bông lên bánh mì."}}
+{"k": "V-0645", "de": "benachrichtigen", "vi": "thông báo", "vd": {"de": "Wir benachrichtigen Sie per E-Mail.", "vi": "Chúng tôi sẽ thông báo cho anh/chị qua email."}}
+{"k": "V-0646", "de": "bereiten", "vi": "gây ra; chuẩn bị", "vd": {"de": "Das Problem bereitet uns große Sorgen.", "vi": "Vấn đề này khiến chúng tôi rất lo lắng."}}
+{"k": "V-0647", "de": "besorgen", "vi": "mua về, kiếm", "vd": {"de": "Ich besorge noch schnell Getränke für die Party.", "vi": "Mình đi mua nhanh ít đồ uống cho bữa tiệc."}}
+{"k": "V-0648", "de": "bestrafen", "vi": "phạt", "vd": {"de": "Zu schnelles Fahren wird mit einem Bußgeld bestraft.", "vi": "Lái xe quá tốc độ bị phạt tiền."}}
+{"k": "V-0649", "de": "betrachten", "vi": "ngắm, xem xét; coi là", "vd": {"de": "Die Besucher betrachten das Gemälde im Museum.", "vi": "Khách tham quan ngắm bức tranh trong bảo tàng."}}
+{"k": "V-0650", "de": "betreffen", "vi": "liên quan đến", "vd": {"de": "Diese neue Regelung betrifft alle Studierenden.", "vi": "Quy định mới này liên quan đến mọi sinh viên."}}
+{"k": "V-0651", "de": "betreuen", "vi": "trông nom, chăm sóc", "vd": {"de": "Eine Tagesmutter betreut die Kinder am Nachmittag.", "vi": "Buổi chiều có cô trông trẻ chăm bọn trẻ."}}
+{"k": "V-0652", "de": "beurteilen", "vi": "đánh giá", "vd": {"de": "Der Lehrer beurteilt die Leistung der Schüler.", "vi": "Thầy giáo đánh giá kết quả học tập của học sinh."}}
+{"k": "V-0653", "de": "bluten", "vi": "chảy máu", "vd": {"de": "Er hat sich geschnitten und sein Finger blutet stark.", "vi": "Anh ấy bị đứt tay, ngón tay chảy nhiều máu."}}
+{"k": "V-0654", "de": "bombardieren", "vi": "ném bom", "vd": {"de": "Im Krieg wurden viele Städte schwer bombardiert.", "vi": "Trong chiến tranh, nhiều thành phố bị ném bom nặng nề."}}
+{"k": "V-0655", "de": "bügeln", "vi": "là, ủi (quần áo)", "vd": {"de": "Am Sonntagabend bügle ich meine Hemden für die Woche.", "vi": "Tối chủ nhật tôi là áo sơ mi cho cả tuần."}}
+{"k": "V-0656", "de": "dazuerfinden", "vi": "bịa thêm", "vd": {"de": "Er hat ein paar Details zu der Geschichte dazuerfunden.", "vi": "Anh ấy đã bịa thêm vài chi tiết cho câu chuyện."}}
+{"k": "V-0657", "de": "donnern", "vi": "sấm vang", "vd": {"de": "Es blitzt und donnert draußen sehr stark.", "vi": "Ngoài trời sấm chớp rất dữ dội."}}
+{"k": "V-0658", "de": "drucken", "vi": "in", "vd": {"de": "Dieses Magazin wird in einer Auflage von 50.000 Stück gedruckt.", "vi": "Tạp chí này được in 50.000 bản."}}
+{"k": "V-0659", "de": "duften", "vi": "toả hương thơm", "vd": {"de": "Im Frühling duften die Blumen im Garten wunderbar.", "vi": "Mùa xuân hoa trong vườn toả hương thơm ngát."}}
+{"k": "V-0660", "de": "dunkeln", "vi": "tối dần", "vd": {"de": "Im Winter dunkelt es schon gegen 17 Uhr.", "vi": "Mùa đông khoảng 17 giờ trời đã tối dần."}}
+{"k": "V-0661", "de": "einbrechen", "vi": "đột nhập; sập xuống", "vd": {"de": "Gestern Nacht wurde in das Juweliergeschäft eingebrochen.", "vi": "Đêm qua có kẻ đột nhập vào cửa hàng trang sức."}}
+{"k": "V-0662", "de": "einleiten", "vi": "mở đầu, khởi xướng", "vd": {"de": "Der Direktor leitete die Konferenz mit einer kurzen Rede ein.", "vi": "Giám đốc mở đầu hội nghị bằng một bài phát biểu ngắn."}}
+{"k": "V-0663", "de": "einschlagen", "vi": "đánh trúng, giáng xuống; đập vỡ", "vd": {"de": "Während des Gewitters schlug ein Blitz in den alten Baum ein.", "vi": "Trong cơn giông, sét đánh trúng cái cây cổ thụ."}}
+{"k": "V-0664", "de": "entgegenkommen", "vi": "đi về phía ai; nhượng bộ", "vd": {"de": "Der Verkäufer kam uns beim Preis etwas entgegen.", "vi": "Người bán đã bớt cho chúng tôi một chút."}}
+{"k": "V-0665", "de": "entkommen", "vi": "trốn thoát", "vd": {"de": "Der Dieb ist der Polizei entkommen.", "vi": "Tên trộm đã trốn thoát khỏi cảnh sát."}}
+{"k": "V-0666", "de": "erblicken", "vi": "nhìn thấy, trông thấy", "vd": {"de": "Nach stundenlanger Wanderung erblickten wir endlich die Hütte.", "vi": "Sau nhiều giờ đi bộ, cuối cùng chúng tôi cũng trông thấy căn nhà nghỉ."}}
+{"k": "V-0667", "de": "erbringen", "vi": "đạt được, hoàn thành (thành tích)", "vd": {"de": "Sie hat im Studium hervorragende Leistungen erbracht.", "vi": "Cô ấy đạt thành tích xuất sắc ở đại học."}}
+{"k": "V-0668", "de": "erfassen", "vi": "thu thập, ghi nhận; hiểu ra", "vd": {"de": "Der Computer erfasst alle Daten automatisch.", "vi": "Máy tính tự động thu thập mọi dữ liệu."}}
+{"k": "V-0669", "de": "ergreifen", "vi": "nắm lấy; tiến hành", "vd": {"de": "Die Regierung muss sofort Maßnahmen ergreifen.", "vi": "Chính phủ phải có biện pháp ngay lập tức."}}
+{"k": "V-0670", "de": "erhöhen", "vi": "tăng, nâng lên", "vd": {"de": "Der Vermieter möchte ab nächsten Monat die Miete erhöhen.", "vi": "Chủ nhà muốn tăng tiền thuê từ tháng sau."}}
+{"k": "V-0671", "de": "erleiden", "vi": "chịu, bị (thương tích, thiệt hại)", "vd": {"de": "Bei dem Unfall erlitt der Fahrer nur leichte Verletzungen.", "vi": "Trong vụ tai nạn, tài xế chỉ bị thương nhẹ."}}
+{"k": "V-0672", "de": "ernähren", "vi": "nuôi; (sich) ăn uống", "vd": {"de": "Man sollte sich gesund und abwechslungsreich ernähren.", "vi": "Nên ăn uống lành mạnh và đa dạng."}}
+{"k": "V-0673", "de": "erstellen", "vi": "lập ra, tạo ra", "vd": {"de": "Wir erstellen einen Plan für das nächste Jahr.", "vi": "Chúng tôi lập kế hoạch cho năm tới."}}
+{"k": "V-0674", "de": "ertragen", "vi": "chịu đựng", "vd": {"de": "Ich kann diese Hitze kaum noch ertragen.", "vi": "Tôi gần như không chịu nổi cái nóng này nữa."}}
+{"k": "V-0675", "de": "ertrinken", "vi": "chết đuối", "vd": {"de": "Wer nicht schwimmen kann, kann ertrinken.", "vi": "Ai không biết bơi có thể bị chết đuối."}}
+{"k": "V-0676", "de": "erwachen", "vi": "thức tỉnh, bừng dậy", "vd": {"de": "Im Frühling erwacht die Natur zu neuem Leben.", "vi": "Mùa xuân thiên nhiên bừng lên sức sống mới."}}
+{"k": "V-0677", "de": "erziehen", "vi": "nuôi dạy", "vd": {"de": "Es ist nicht immer leicht, Kinder richtig zu erziehen.", "vi": "Nuôi dạy con cho đúng không phải lúc nào cũng dễ."}}
+{"k": "V-0678", "de": "fangen", "vi": "bắt", "vd": {"de": "Die Katze fängt eine Maus.", "vi": "Con mèo bắt một con chuột."}}
+{"k": "V-0679", "de": "faxen", "vi": "gửi fax", "vd": {"de": "Ich faxe Ihnen das Dokument sofort.", "vi": "Tôi sẽ fax tài liệu cho anh/chị ngay."}}
+{"k": "V-0680", "de": "fegen", "vi": "quét (nhà)", "vd": {"de": "Die Frau fegt.", "vi": "Người phụ nữ đang quét nhà."}}
+{"k": "V-0681", "de": "filmen", "vi": "quay phim", "vd": {"de": "Wir filmen die Hochzeit unserer Freunde.", "vi": "Chúng tôi quay phim đám cưới của bạn bè."}}
+{"k": "V-0682", "de": "flattern", "vi": "bay phấp phới", "vd": {"de": "Die Fahnen flatterten im starken Wind.", "vi": "Những lá cờ bay phấp phới trong gió mạnh."}}
+{"k": "V-0683", "de": "flüstern", "vi": "thì thầm", "vd": {"de": "Im Lesesaal der Bibliothek darf man nur flüstern.", "vi": "Trong phòng đọc của thư viện chỉ được nói thì thầm."}}
+{"k": "V-0684", "de": "folgen", "vi": "đi theo", "vd": {"de": "Folgen Sie mir bitte!", "vi": "Mời anh/chị đi theo tôi!"}}
+{"k": "V-0685", "de": "funkeln", "vi": "lấp lánh", "vd": {"de": "In der klaren Nacht funkeln tausend Sterne am Himmel.", "vi": "Đêm trời quang, ngàn vì sao lấp lánh trên bầu trời."}}
+{"k": "V-0686", "de": "fällen", "vi": "đốn (cây); đưa ra (phán quyết)", "vd": {"de": "Der Förster muss den kranken Baum fällen.", "vi": "Người kiểm lâm phải đốn cái cây bị bệnh."}}
+{"k": "V-0687", "de": "garantieren", "vi": "bảo đảm", "vd": {"de": "Der Hersteller garantiert eine Haltbarkeit von fünf Jahren.", "vi": "Nhà sản xuất bảo đảm độ bền năm năm."}}
+{"k": "V-0688", "de": "gebrauchen", "vi": "dùng, cần dùng", "vd": {"de": "Dieses Werkzeug kann ich gut gebrauchen.", "vi": "Dụng cụ này rất có ích cho tôi."}}
+{"k": "V-0689", "de": "gelingen", "vi": "thành công", "vd": {"de": "Der Kuchen ist mir gut gelungen.", "vi": "Tôi làm cái bánh rất thành công."}}
+{"k": "V-0690", "de": "genügen", "vi": "đủ", "vd": {"de": "Ein kurzes „Danke“ genügt mir vollkommen.", "vi": "Một lời „cảm ơn“ ngắn gọn là quá đủ với tôi."}}
+{"k": "V-0691", "de": "geschehen", "vi": "xảy ra", "vd": {"de": "Was ist hier geschehen?", "vi": "Chuyện gì đã xảy ra ở đây?"}}
+{"k": "V-0692", "de": "heizen", "vi": "sưởi ấm", "vd": {"de": "Im Winter müssen wir das Wohnzimmer gut heizen.", "vi": "Mùa đông chúng tôi phải sưởi phòng khách thật ấm."}}
+{"k": "V-0693", "de": "herabdonnern", "vi": "ầm ầm đổ xuống", "vd": {"de": "Eine riesige Lawine donnerte den Berg herab.", "vi": "Một trận lở tuyết khổng lồ ầm ầm đổ xuống núi."}}
+{"k": "V-0694", "de": "herholen", "vi": "đi lấy mang lại đây", "vd": {"de": "Hol bitte schnell einen Stuhl her!", "vi": "Lấy nhanh giúp mình một cái ghế lại đây!"}}
+{"k": "V-0695", "de": "hinausspringen", "vi": "nhảy ra ngoài", "vd": {"de": "Die Kinder sprangen fröhlich in den Garten hinaus.", "vi": "Bọn trẻ vui vẻ nhảy ra vườn."}}
+{"k": "V-0696", "de": "hinbringen", "vi": "đưa đến đó", "vd": {"de": "Kannst du mich morgen früh zum Bahnhof hinbringen?", "vi": "Sáng mai bạn đưa mình ra ga được không?"}}
+{"k": "V-0697", "de": "hinterherfahren", "vi": "lái xe theo sau", "vd": {"de": "Die Polizei fuhr dem verdächtigen Wagen unauffällig hinterher.", "vi": "Cảnh sát kín đáo lái xe bám theo chiếc xe khả nghi."}}
+{"k": "V-0698", "de": "hinunterfahren", "vi": "đi xuống (bằng xe, thang máy)", "vd": {"de": "Wir fahren mit dem Aufzug in den Keller hinunter.", "vi": "Chúng tôi đi thang máy xuống tầng hầm."}}
+{"k": "V-0699", "de": "hinweisen", "vi": "lưu ý, chỉ ra", "vd": {"de": "Ich möchte Sie darauf hinweisen, dass Rauchen hier verboten ist.", "vi": "Tôi xin lưu ý anh/chị là ở đây cấm hút thuốc."}}
+{"k": "V-0700", "de": "improvisieren", "vi": "ứng biến", "vd": {"de": "Wenn das Rezept nicht klappt, müssen wir beim Kochen improvisieren.", "vi": "Nếu công thức không thành, chúng ta đành ứng biến khi nấu."}}
+{"k": "V-0701", "de": "interpretieren", "vi": "diễn giải, hiểu theo cách riêng", "vd": {"de": "Jeder Leser interpretiert das Gedicht anders.", "vi": "Mỗi người đọc hiểu bài thơ một cách khác nhau."}}
+{"k": "V-0702", "de": "jobben", "vi": "làm thêm", "vd": {"de": "Viele Studenten jobben am Wochenende.", "vi": "Nhiều sinh viên đi làm thêm cuối tuần."}}
+{"k": "V-0703", "de": "kaputtmachen", "vi": "làm hỏng", "vd": {"de": "Pass auf, dass du die Brille nicht kaputtmachst!", "vi": "Cẩn thận đừng làm hỏng cái kính!"}}
+{"k": "V-0704", "de": "kehren", "vi": "quét (tiếng vùng miền)", "vd": {"de": "Jeden Samstag kehrt er den Hof vor dem Haus.", "vi": "Thứ bảy nào ông ấy cũng quét sân trước nhà."}}
+{"k": "V-0705", "de": "klappen", "vi": "suôn sẻ, thành công", "vd": {"de": "Ich hoffe, dass mit deiner neuen Stelle alles gut klappt.", "vi": "Mình mong mọi việc ở chỗ làm mới của bạn đều suôn sẻ."}}
+{"k": "V-0706", "de": "kleben", "vi": "dán", "vd": {"de": "Ich klebe eine Briefmarke auf den Umschlag.", "vi": "Tôi dán tem lên phong bì."}}
+{"k": "V-0707", "de": "krachen", "vi": "kêu rắc, rơi đánh rầm", "vd": {"de": "Ein alter Ast krachte während des Sturms auf das Dach.", "vi": "Trong cơn bão, một cành cây già rơi rầm xuống mái nhà."}}
+{"k": "V-0708", "de": "kühlen", "vi": "làm lạnh", "vd": {"de": "Man muss die Getränke im Kühlschrank kühlen.", "vi": "Phải để đồ uống trong tủ lạnh cho mát."}}
+{"k": "V-0709", "de": "küssen", "vi": "hôn", "vd": {"de": "Zum Abschied küsste sie ihre Mutter auf die Wange.", "vi": "Lúc chia tay, cô ấy hôn lên má mẹ."}}
+{"k": "V-0710", "de": "leiden", "vi": "chịu đựng, khổ vì; bị (bệnh)", "vd": {"de": "Er leidet unter Stress.", "vi": "Anh ấy khổ sở vì căng thẳng."}}
+{"k": "V-0711", "de": "loben", "vi": "khen", "vd": {"de": "Die Chefin lobt das Team für die gute Arbeit.", "vi": "Sếp khen cả nhóm làm việc tốt."}}
+{"k": "V-0712", "de": "lächeln", "vi": "mỉm cười", "vd": {"de": "Sie lächelte freundlich, als sie uns begrüßte.", "vi": "Cô ấy mỉm cười thân thiện khi chào chúng tôi."}}
+{"k": "V-0713", "de": "meditieren", "vi": "thiền", "vd": {"de": "Er meditiert jeden Morgen zwanzig Minuten, um Stress abzubauen.", "vi": "Sáng nào anh ấy cũng thiền hai mươi phút để giảm căng thẳng."}}
+{"k": "V-0714", "de": "melken", "vi": "vắt sữa", "vd": {"de": "Früh am Morgen melkt der Bauer die Kühe.", "vi": "Sáng sớm bác nông dân vắt sữa bò."}}
+{"k": "V-0715", "de": "motivieren", "vi": "tạo động lực", "vd": {"de": "Ein guter Trainer weiß, wie er seine Mannschaft motiviert.", "vi": "Một huấn luyện viên giỏi biết cách tạo động lực cho đội mình."}}
+{"k": "V-0716", "de": "mähen", "vi": "cắt (cỏ)", "vd": {"de": "Am Wochenende muss ich unbedingt den Rasen mähen.", "vi": "Cuối tuần tôi nhất định phải cắt cỏ."}}
+{"k": "V-0717", "de": "niederschlagen", "vi": "đánh gục; đàn áp", "vd": {"de": "Die Polizei konnte den Aufstand niederschlagen.", "vi": "Cảnh sát đã dập tắt được cuộc nổi dậy."}}
+{"k": "V-0718", "de": "operieren", "vi": "phẫu thuật, mổ", "vd": {"de": "Der Patient muss sofort am Blinddarm operiert werden.", "vi": "Bệnh nhân phải mổ ruột thừa ngay."}}
+{"k": "V-0719", "de": "packen", "vi": "đóng gói, xếp (hành lý); túm lấy", "vd": {"de": "Hast du deinen Koffer für die Reise schon gepackt?", "vi": "Bạn đã xếp va li cho chuyến đi chưa?"}}
+{"k": "V-0720", "de": "parken", "vi": "đỗ xe", "vd": {"de": "In der Innenstadt darf man hier nicht parken.", "vi": "Trong trung tâm thành phố, chỗ này không được đỗ xe."}}
+{"k": "V-0721", "de": "pflegen", "vi": "chăm sóc (người); gìn giữ (truyền thống)", "vd": {"de": "Sie pflegt ihre kranke Großmutter zu Hause.", "vi": "Cô ấy chăm sóc bà đang ốm ở nhà."}}
+{"k": "V-0722", "de": "pilgern", "vi": "hành hương", "vd": {"de": "Jedes Jahr pilgern Tausende Menschen nach Santiago de Compostela.", "vi": "Mỗi năm hàng nghìn người hành hương đến Santiago de Compostela."}}
+{"k": "V-0723", "de": "platzen", "vi": "nổ, vỡ", "vd": {"de": "Auf der Autobahn ist uns plötzlich ein Reifen geplatzt.", "vi": "Trên đường cao tốc, một lốp xe của chúng tôi bỗng nổ."}}
+{"k": "V-0724", "de": "polieren", "vi": "đánh bóng", "vd": {"de": "Vor der Hochzeit poliert er seine Schuhe auf Hochglanz.", "vi": "Trước đám cưới, anh ấy đánh giày bóng loáng."}}
+{"k": "V-0725", "de": "poltern", "vi": "đi rầm rầm, gây tiếng ầm", "vd": {"de": "Jemand polterte laut die Treppe hinunter.", "vi": "Có ai đó chạy rầm rầm xuống cầu thang."}}
+{"k": "V-0726", "de": "porträtieren", "vi": "vẽ chân dung, khắc hoạ", "vd": {"de": "Der bekannte Maler hat viele berühmte Persönlichkeiten porträtiert.", "vi": "Hoạ sĩ nổi tiếng ấy đã vẽ chân dung nhiều nhân vật lừng danh."}}
+{"k": "V-0727", "de": "raufkommen", "vi": "lên trên này", "vd": {"de": "Komm doch kurz zu mir in den zweiten Stock rauf!", "vi": "Lên chỗ mình ở tầng hai một lát đi!"}}
+{"k": "V-0728", "de": "reagieren", "vi": "phản ứng", "vd": {"de": "Allergiker reagieren oft empfindlich auf Blütenpollen.", "vi": "Người bị dị ứng thường nhạy cảm với phấn hoa."}}
+{"k": "V-0729", "de": "reichen", "vi": "đủ; đưa cho", "vd": {"de": "Kannst du mir bitte mal das Salz reichen?", "vi": "Bạn đưa giúp mình lọ muối được không?"}}
+{"k": "V-0730", "de": "reifen", "vi": "chín, trưởng thành", "vd": {"de": "Im Spätsommer reifen die Äpfel an den Bäumen.", "vi": "Cuối hè táo chín trên cây."}}
+{"k": "V-0731", "de": "rollen", "vi": "lăn", "vd": {"de": "Der Ball rollte über die Straße.", "vi": "Quả bóng lăn qua đường."}}
+{"k": "V-0732", "de": "rumsitzen", "vi": "ngồi không, ngồi ì", "vd": {"de": "Sitz nicht den ganzen Tag nur faul rum!", "vi": "Đừng có ngồi lười cả ngày như thế!"}}
+{"k": "V-0733", "de": "runtergehen", "vi": "đi xuống, giảm", "vd": {"de": "Die Preise für Elektronik sind stark runtergegangen.", "vi": "Giá đồ điện tử đã giảm mạnh."}}
+{"k": "V-0734", "de": "rutschen", "vi": "trượt", "vd": {"de": "Auf Eis kann man leicht rutschen.", "vi": "Trên băng rất dễ bị trượt."}}
+{"k": "V-0735", "de": "rühren", "vi": "khuấy; làm xúc động", "vd": {"de": "Du musst die Suppe regelmäßig rühren.", "vi": "Bạn phải khuấy súp thường xuyên."}}
+{"k": "V-0736", "de": "schimpfen", "vi": "mắng, cằn nhằn", "vd": {"de": "Die Nachbarin schimpft oft über die lauten Kinder.", "vi": "Bà hàng xóm hay cằn nhằn về lũ trẻ ồn ào."}}
+{"k": "V-0737", "de": "schulen", "vi": "đào tạo", "vd": {"de": "Die Firma schult ihre neuen Mitarbeiter.", "vi": "Công ty đào tạo nhân viên mới."}}
+{"k": "V-0738", "de": "schweigen", "vi": "im lặng", "vd": {"de": "Als der Lehrer fragte, schwiegen alle Schüler.", "vi": "Khi thầy giáo hỏi, tất cả học sinh đều im lặng."}}
+{"k": "V-0739", "de": "schwärmen", "vi": "ca ngợi, mê mẩn; bay thành đàn", "vd": {"de": "Alle Gäste schwärmten von dem leckeren Essen.", "vi": "Khách nào cũng khen nức nở món ăn ngon."}}
+{"k": "V-0740", "de": "schätzen", "vi": "quý trọng; ước lượng", "vd": {"de": "Ich schätze Ihre Hilfe sehr.", "vi": "Tôi rất trân trọng sự giúp đỡ của anh/chị."}}
+{"k": "V-0741", "de": "sich ereignen", "vi": "xảy ra", "vd": {"de": "Auf der Autobahn hat sich ein schwerer Unfall ereignet.", "vi": "Một vụ tai nạn nghiêm trọng đã xảy ra trên đường cao tốc."}}
+{"k": "V-0742", "de": "sich erkälten", "vi": "bị cảm lạnh", "vd": {"de": "Zieh dir eine Mütze an, sonst erkältest du dich!", "vi": "Đội mũ vào, không là bị cảm đấy!"}}
+{"k": "V-0743", "de": "sich halten", "vi": "được duy trì, còn giữ được", "vd": {"de": "Diese alte Tradition hat sich bis heute gehalten.", "vi": "Truyền thống lâu đời này còn được giữ đến ngày nay."}}
+{"k": "V-0744", "de": "sich irren", "vi": "nhầm lẫn", "vd": {"de": "Entschuldigung, da habe ich mich wohl geirrt.", "vi": "Xin lỗi, chắc là tôi nhầm."}}
+{"k": "V-0745", "de": "sich verlassen", "vi": "tin cậy, trông cậy", "vd": {"de": "Du kannst dich auf mich verlassen.", "vi": "Bạn cứ trông cậy vào mình."}}
+{"k": "V-0746", "de": "sich verlieben", "vi": "phải lòng, yêu", "vd": {"de": "Er hat sich Hals über Kopf in seine Kollegin verliebt.", "vi": "Anh ấy yêu cô đồng nghiệp say như điếu đổ."}}
+{"k": "V-0747", "de": "sich weigern", "vi": "từ chối, không chịu", "vd": {"de": "Er weigert sich zu zahlen.", "vi": "Anh ta không chịu trả tiền."}}
+{"k": "V-0748", "de": "sichern", "vi": "bảo vệ; sao lưu", "vd": {"de": "Wir müssen die Daten regelmäßig sichern.", "vi": "Chúng ta phải sao lưu dữ liệu thường xuyên."}}
+{"k": "V-0749", "de": "siedeln", "vi": "định cư", "vd": {"de": "Die ersten Menschen siedelten schon vor Jahrtausenden an diesem Fluss.", "vi": "Những con người đầu tiên đã định cư bên dòng sông này từ hàng nghìn năm trước."}}
+{"k": "V-0750", "de": "sinken", "vi": "chìm; giảm", "vd": {"de": "Die Temperaturen sinken im Winter.", "vi": "Nhiệt độ giảm vào mùa đông."}}
+{"k": "V-0751", "de": "spazieren", "vi": "dạo bước", "vd": {"de": "Am Sonntagmorgen spazieren wir gern durch den Park.", "vi": "Sáng chủ nhật chúng tôi thích dạo trong công viên."}}
+{"k": "V-0752", "de": "staunen", "vi": "kinh ngạc, trầm trồ", "vd": {"de": "Die Touristen staunten über die gigantische Architektur.", "vi": "Khách du lịch trầm trồ trước công trình kiến trúc đồ sộ."}}
+{"k": "V-0753", "de": "stechen", "vi": "đốt, chích; đâm", "vd": {"de": "Mich hat gestern eine Mücke gestochen.", "vi": "Hôm qua tôi bị muỗi đốt."}}
+{"k": "V-0754", "de": "streiken", "vi": "đình công", "vd": {"de": "Morgen streiken die Busfahrer für höhere Löhne.", "vi": "Ngày mai tài xế xe buýt đình công đòi tăng lương."}}
+{"k": "V-0755", "de": "tauchen", "vi": "lặn", "vd": {"de": "Im Urlaub haben wir im Roten Meer getaucht.", "vi": "Trong kỳ nghỉ chúng tôi đã đi lặn ở Biển Đỏ."}}
+{"k": "V-0756", "de": "testen", "vi": "thử, kiểm tra", "vd": {"de": "Vor dem Kauf sollte man das Auto unbedingt testen.", "vi": "Trước khi mua nhất định phải chạy thử xe."}}
+{"k": "V-0757", "de": "treten", "vi": "bước vào; đá", "vd": {"de": "Er ist ins Zimmer getreten.", "vi": "Anh ấy đã bước vào phòng."}}
+{"k": "V-0758", "de": "umarmen", "vi": "ôm", "vd": {"de": "Zur Begrüßung umarmten sich die beiden Freundinnen herzlich.", "vi": "Hai cô bạn ôm nhau thật chặt khi gặp mặt."}}
+{"k": "V-0759", "de": "verarbeiten", "vi": "chế biến, xử lý; nguôi ngoai", "vd": {"de": "Die Fabrik verarbeitet frische Milch zu Käse.", "vi": "Nhà máy chế biến sữa tươi thành phô mai."}}
+{"k": "V-0760", "de": "verehren", "vi": "tôn kính, hâm mộ", "vd": {"de": "Viele Fans verehren den berühmten Musiker.", "vi": "Nhiều người hâm mộ người nhạc sĩ nổi tiếng ấy."}}
+{"k": "V-0761", "de": "verfügen", "vi": "có, có sẵn", "vd": {"de": "Sie verfügt über ausgezeichnete Deutschkenntnisse.", "vi": "Cô ấy có trình độ tiếng Đức xuất sắc."}}
+{"k": "V-0762", "de": "verhaften", "vi": "bắt giữ", "vd": {"de": "Die Polizei hat den Verdächtigen noch am Tatort verhaftet.", "vi": "Cảnh sát đã bắt nghi phạm ngay tại hiện trường."}}
+{"k": "V-0763", "de": "verlaufen", "vi": "diễn ra; (sich) lạc đường", "vd": {"de": "Die Operation ist zum Glück ohne Komplikationen verlaufen.", "vi": "May mắn là ca mổ diễn ra không có biến chứng."}}
+{"k": "V-0764", "de": "verlegen", "vi": "dời, chuyển; để thất lạc", "vd": {"de": "Wir müssen den Termin auf nächste Woche verlegen.", "vi": "Chúng ta phải dời cuộc hẹn sang tuần sau."}}
+{"k": "V-0765", "de": "verletzen", "vi": "làm bị thương; làm tổn thương", "vd": {"de": "Er hat sich beim Fußballspielen am Knie verletzt.", "vi": "Anh ấy bị thương ở đầu gối khi đá bóng."}}
+{"k": "V-0766", "de": "verlosen", "vi": "bốc thăm tặng", "vd": {"de": "Wir verlosen drei Freikarten für das Konzert.", "vi": "Chúng tôi bốc thăm tặng ba vé miễn phí xem hoà nhạc."}}
+{"k": "V-0767", "de": "vermitteln", "vi": "môi giới, giới thiệu; truyền đạt", "vd": {"de": "Das Arbeitsamt vermittelt Stellen an Arbeitssuchende.", "vi": "Sở lao động giới thiệu việc làm cho người tìm việc."}}
+{"k": "V-0768", "de": "verreisen", "vi": "đi xa, đi du lịch", "vd": {"de": "In den Sommerferien verreisen wir für zwei Wochen nach Italien.", "vi": "Kỳ nghỉ hè chúng tôi đi Ý hai tuần."}}
+{"k": "V-0769", "de": "verschicken", "vi": "gửi đi", "vd": {"de": "Wir verschicken die Einladungen per Post.", "vi": "Chúng tôi gửi giấy mời qua bưu điện."}}
+{"k": "V-0770", "de": "verständigen", "vi": "báo cho; (sich) hiểu nhau", "vd": {"de": "Bei einem Unfall muss man bei Bedarf die Polizei verständigen.", "vi": "Khi có tai nạn, nếu cần thì phải báo cảnh sát."}}
+{"k": "V-0771", "de": "verzehren", "vi": "ăn uống, dùng (món)", "vd": {"de": "Die Gäste haben das ganze Buffet verzehrt.", "vi": "Khách đã ăn hết sạch bàn tiệc tự chọn."}}
+{"k": "V-0772", "de": "vorspielen", "vi": "chơi, diễn (cho ai xem, nghe)", "vd": {"de": "Kannst du uns ein Lied auf dem Klavier vorspielen?", "vi": "Bạn chơi một bài trên đàn piano cho chúng mình nghe được không?"}}
+{"k": "V-0773", "de": "warnen", "vi": "cảnh báo", "vd": {"de": "Der Wetterbericht warnt vor starkem Sturm an der Küste.", "vi": "Dự báo thời tiết cảnh báo có bão mạnh ở vùng ven biển."}}
+{"k": "V-0774", "de": "widersprechen", "vi": "phản đối, nói ngược lại", "vd": {"de": "Ich muss Ihnen leider widersprechen.", "vi": "Rất tiếc là tôi không đồng ý với anh/chị."}}
+{"k": "V-0775", "de": "winken", "vi": "vẫy tay", "vd": {"de": "Sie winkte uns noch lange vom Bahnsteig aus.", "vi": "Cô ấy đứng trên sân ga vẫy chúng tôi mãi."}}
+{"k": "V-0776", "de": "wärmen", "vi": "sưởi ấm, làm ấm", "vd": {"de": "Ich wärme mir die Hände am Ofen.", "vi": "Tôi hơ tay bên lò sưởi cho ấm."}}
+{"k": "V-0777", "de": "zerschmettern", "vi": "đập tan", "vd": {"de": "Der Sturm zerschmetterte das kleine Boot an den Felsen.", "vi": "Cơn bão đập tan chiếc thuyền nhỏ vào vách đá."}}
+{"k": "V-0778", "de": "zusammenfallen", "vi": "trùng nhau; sụp đổ", "vd": {"de": "Leider fallen die beiden Termine zusammen.", "vi": "Tiếc là hai cuộc hẹn trùng nhau."}}
+{"k": "V-0779", "de": "zutreffen", "vi": "đúng, phù hợp", "vd": {"de": "Diese Beschreibung trifft genau auf ihn zu.", "vi": "Mô tả này đúng hệt anh ấy."}}
+{"k": "V-0780", "de": "zweifeln", "vi": "nghi ngờ", "vd": {"de": "Ich zweifle daran, ob das die richtige Entscheidung war.", "vi": "Tôi nghi ngờ không biết quyết định đó có đúng không."}}
+{"k": "V-0781", "de": "zwingen", "vi": "ép buộc", "vd": {"de": "Das schlechte Wetter zwang uns dazu, zu Hause zu bleiben.", "vi": "Thời tiết xấu buộc chúng tôi phải ở nhà."}}
+{"k": "V-0782", "de": "ärgern", "vi": "làm bực mình, trêu chọc", "vd": {"de": "Es ärgert mich, dass ich den Bus verpasst habe.", "vi": "Tôi bực mình vì đã lỡ xe buýt."}}
+{"k": "V-0783", "de": "überbrücken", "vi": "lấp (thời gian trống), khắc phục", "vd": {"de": "Wir überbrücken die Wartezeit mit einer Tasse Kaffee.", "vi": "Trong lúc chờ, chúng tôi uống một tách cà phê cho qua thời gian."}}
+{"k": "V-0784", "de": "übersetzen", "vi": "dịch", "vd": {"de": "Der Mann übersetzt das Buch.", "vi": "Người đàn ông dịch quyển sách."}}
+{"k": "V-0785", "de": "übertragen", "vi": "truyền (phát sóng); chuyển sang", "vd": {"de": "Das Fernsehen überträgt das Fußballspiel live.", "vi": "Truyền hình phát trực tiếp trận bóng đá."}}
+{"k": "V-0786", "de": "übertreiben", "vi": "phóng đại, làm quá", "vd": {"de": "Jetzt übertreib mal nicht, so schlimm war es gar nicht!", "vi": "Đừng có làm quá lên, có tệ đến thế đâu!"}}
+{"k": "V-0787", "de": "ableiten", "vi": "suy ra, rút ra", "vd": {"de": "Diese Regel lässt sich leicht aus den Beispielen ableiten.", "vi": "Có thể dễ dàng rút ra quy tắc này từ các ví dụ."}}
+{"k": "V-0788", "de": "abwickeln", "vi": "xử lý, tiến hành", "vd": {"de": "Die Bank wickelt die Zahlung schnell ab.", "vi": "Ngân hàng xử lý thanh toán nhanh chóng."}}
+{"k": "V-0789", "de": "abwägen", "vi": "cân nhắc", "vd": {"de": "Man muss alle Vor- und Nachteile sorgfältig abwägen.", "vi": "Phải cân nhắc kỹ mọi ưu điểm và nhược điểm."}}
+{"k": "V-0790", "de": "aktualisieren", "vi": "cập nhật", "vd": {"de": "Bitte aktualisieren Sie regelmäßig Ihr System.", "vi": "Vui lòng cập nhật hệ thống thường xuyên."}}
+{"k": "V-0791", "de": "analysieren", "vi": "phân tích", "vd": {"de": "Wissenschaftler analysieren die Daten der Studie.", "vi": "Các nhà khoa học phân tích dữ liệu của nghiên cứu."}}
+{"k": "V-0792", "de": "anführen", "vi": "đưa ra, viện dẫn; dẫn đầu", "vd": {"de": "Er führte gute Argumente für seinen Vorschlag an.", "vi": "Anh ấy đưa ra những lý lẽ thuyết phục cho đề xuất của mình."}}
+{"k": "V-0793", "de": "angehen", "vi": "liên quan đến; bắt tay giải quyết", "vd": {"de": "Das geht dich überhaupt nichts an!", "vi": "Chuyện đó chẳng liên quan gì đến bạn!"}}
+{"k": "V-0794", "de": "anpassen", "vi": "thích nghi; điều chỉnh", "vd": {"de": "Tiere können sich oft gut an neue Lebensräume anpassen.", "vi": "Động vật thường thích nghi tốt với môi trường sống mới."}}
+{"k": "V-0795", "de": "ansagen", "vi": "thông báo, giới thiệu", "vd": {"de": "Der Moderator sagt den nächsten Programmpunkt an.", "vi": "Người dẫn chương trình giới thiệu tiết mục tiếp theo."}}
+{"k": "V-0796", "de": "ansprechen", "vi": "bắt chuyện; đề cập; hấp dẫn", "vd": {"de": "Auf der Straße sprach mich ein Tourist nach dem Weg an.", "vi": "Trên phố, một du khách bắt chuyện hỏi đường tôi."}}
+{"k": "V-0797", "de": "anstellen", "vi": "tuyển dụng; bật lên; làm (chuyện gì)", "vd": {"de": "Die Firma hat zehn neue Mitarbeiter angestellt.", "vi": "Công ty đã tuyển mười nhân viên mới."}}
+{"k": "V-0798", "de": "anwenden", "vi": "áp dụng", "vd": {"de": "Man muss die gelernten Regeln in der Praxis anwenden.", "vi": "Phải áp dụng những quy tắc đã học vào thực tế."}}
+{"k": "V-0799", "de": "aufgreifen", "vi": "bàn đến, tiếp nhận (chủ đề)", "vd": {"de": "Die Medien haben das Problem sofort aufgegriffen.", "vi": "Báo chí đã lập tức đề cập đến vấn đề này."}}
+{"k": "V-0800", "de": "ausführen", "vi": "thực hiện; trình bày chi tiết; xuất khẩu", "vd": {"de": "Der Handwerker führt die Reparatur sorgfältig aus.", "vi": "Người thợ sửa chữa rất cẩn thận."}}
+{"k": "V-0801", "de": "aushandeln", "vi": "thương lượng (được)", "vd": {"de": "Beide Parteien haben einen fairen Kompromiss ausgehandelt.", "vi": "Hai bên đã thương lượng được một thoả hiệp công bằng."}}
+{"k": "V-0802", "de": "auslösen", "vi": "gây ra, khơi dậy", "vd": {"de": "Die Nachricht löste große Begeisterung aus.", "vi": "Tin này khiến mọi người vô cùng phấn khởi."}}
+{"k": "V-0803", "de": "austragen", "vi": "tổ chức (giải đấu); đưa, phát (báo)", "vd": {"de": "Die Stadt trägt die Weltmeisterschaft aus.", "vi": "Thành phố đăng cai giải vô địch thế giới."}}
+{"k": "V-0804", "de": "ausüben", "vi": "hành nghề; tác động", "vd": {"de": "Sie übt diesen Beruf schon seit über zwanzig Jahren aus.", "vi": "Cô ấy làm nghề này đã hơn hai mươi năm."}}
+{"k": "V-0805", "de": "bedenken", "vi": "cân nhắc, tính đến", "vd": {"de": "Man muss bedenken, dass das Projekt viel Zeit kostet.", "vi": "Phải tính đến việc dự án này tốn nhiều thời gian."}}
+{"k": "V-0806", "de": "befolgen", "vi": "làm theo, tuân theo", "vd": {"de": "Du solltest den Rat deines Arztes unbedingt befolgen.", "vi": "Bạn nhất định nên làm theo lời khuyên của bác sĩ."}}
+{"k": "V-0807", "de": "begegnen", "vi": "gặp, tình cờ gặp", "vd": {"de": "Ich bin ihm zufällig begegnet.", "vi": "Tôi đã tình cờ gặp anh ấy."}}
+{"k": "V-0808", "de": "begreifen", "vi": "hiểu ra", "vd": {"de": "Es dauerte lange, bis ich die Situation begriff.", "vi": "Mãi lâu sau tôi mới hiểu ra tình hình."}}
+{"k": "V-0809", "de": "benachteiligen", "vi": "đối xử bất công, làm thiệt thòi", "vd": {"de": "Niemand darf wegen seines Alters benachteiligt werden.", "vi": "Không ai được phép bị đối xử bất công vì tuổi tác."}}
+{"k": "V-0810", "de": "benennen", "vi": "gọi tên, nêu rõ", "vd": {"de": "Wir müssen die Ursachen klar benennen.", "vi": "Chúng ta phải nêu rõ các nguyên nhân."}}
+{"k": "V-0811", "de": "beschränken", "vi": "hạn chế, giới hạn", "vd": {"de": "Wir müssen unsere Ausgaben beschränken.", "vi": "Chúng ta phải hạn chế chi tiêu."}}
+{"k": "V-0812", "de": "besiegen", "vi": "đánh bại", "vd": {"de": "Unsere Mannschaft hat den Gegner klar besiegt.", "vi": "Đội chúng tôi đã thắng đối thủ một cách thuyết phục."}}
+{"k": "V-0813", "de": "besprechen", "vi": "bàn bạc", "vd": {"de": "Lass uns die Details morgen im Büro besprechen.", "vi": "Mai mình bàn chi tiết ở văn phòng nhé."}}
+{"k": "V-0814", "de": "bestätigen", "vi": "xác nhận", "vd": {"de": "Bitte bestätigen Sie den Termin schriftlich.", "vi": "Vui lòng xác nhận lịch hẹn bằng văn bản."}}
+{"k": "V-0815", "de": "bevorzugen", "vi": "ưa chuộng, ưu tiên", "vd": {"de": "Viele Kunden bevorzugen heute bargeldloses Bezahlen.", "vi": "Ngày nay nhiều khách hàng thích thanh toán không dùng tiền mặt."}}
+{"k": "V-0816", "de": "bewegen", "vi": "di chuyển; làm xúc động", "vd": {"de": "Der Film hat die Zuschauer tief bewegt.", "vi": "Bộ phim khiến khán giả vô cùng xúc động."}}
+{"k": "V-0817", "de": "bewerten", "vi": "đánh giá, chấm điểm", "vd": {"de": "Die Jury bewertet die Leistungen der Teilnehmer.", "vi": "Ban giám khảo chấm điểm phần thể hiện của các thí sinh."}}
+{"k": "V-0818", "de": "bewältigen", "vi": "vượt qua, giải quyết được", "vd": {"de": "Wir müssen diese Krise bewältigen.", "vi": "Chúng ta phải vượt qua cuộc khủng hoảng này."}}
+{"k": "V-0819", "de": "charakterisieren", "vi": "nêu đặc điểm, mô tả", "vd": {"de": "Wie würdest du den Stil dieses Künstlers charakterisieren?", "vi": "Bạn sẽ mô tả phong cách của nghệ sĩ này thế nào?"}}
+{"k": "V-0820", "de": "darlegen", "vi": "trình bày", "vd": {"de": "Sie legte ihre Gründe überzeugend dar.", "vi": "Cô ấy trình bày lý do của mình một cách thuyết phục."}}
+{"k": "V-0821", "de": "definieren", "vi": "định nghĩa", "vd": {"de": "Zuerst müssen wir die wichtigsten Begriffe definieren.", "vi": "Trước hết chúng ta phải định nghĩa các khái niệm quan trọng nhất."}}
+{"k": "V-0822", "de": "dienen", "vi": "dùng để, phục vụ", "vd": {"de": "Dieses Beispiel dient zur Veranschaulichung.", "vi": "Ví dụ này dùng để minh hoạ."}}
+{"k": "V-0823", "de": "dressieren", "vi": "huấn luyện (thú)", "vd": {"de": "Die Hunde werden für eine Vorführung dressiert.", "vi": "Những con chó được huấn luyện để biểu diễn."}}
+{"k": "V-0824", "de": "drohen", "vi": "đe doạ", "vd": {"de": "Er droht mir mit der Kündigung.", "vi": "Ông ấy doạ đuổi việc tôi."}}
+{"k": "V-0825", "de": "durchführen", "vi": "tiến hành, thực hiện", "vd": {"de": "Die Polizei führt heute Verkehrskontrollen durch.", "vi": "Hôm nay cảnh sát tiến hành kiểm tra giao thông."}}
+{"k": "V-0826", "de": "einbeziehen", "vi": "đưa vào, cho tham gia", "vd": {"de": "Bei dieser Entscheidung sollten wir alle Kollegen einbeziehen.", "vi": "Chúng ta nên để tất cả đồng nghiệp tham gia quyết định này."}}
+{"k": "V-0827", "de": "einhalten", "vi": "giữ đúng, tuân thủ", "vd": {"de": "Bitte halten Sie den vereinbarten Termin unbedingt ein.", "vi": "Xin anh/chị nhất định giữ đúng cuộc hẹn đã thoả thuận."}}
+{"k": "V-0828", "de": "einholen", "vi": "xin, lấy (thông tin); đuổi kịp", "vd": {"de": "Vor einer großen Investition sollte man verschiedene Angebote einholen.", "vi": "Trước một khoản đầu tư lớn nên lấy nhiều báo giá khác nhau."}}
+{"k": "V-0829", "de": "empfinden", "vi": "cảm thấy", "vd": {"de": "Viele Menschen empfinden den Straßenlärm als sehr störend.", "vi": "Nhiều người thấy tiếng ồn ngoài đường rất khó chịu."}}
+{"k": "V-0830", "de": "erarbeiten", "vi": "xây dựng, soạn ra", "vd": {"de": "Das Team erarbeitet gemeinsam ein neues Konzept.", "vi": "Cả nhóm cùng nhau xây dựng một ý tưởng mới."}}
+{"k": "V-0831", "de": "ergeben", "vi": "cho ra (kết quả), cho thấy", "vd": {"de": "Die Studie ergibt ein klares Bild.", "vi": "Nghiên cứu cho thấy một bức tranh rõ ràng."}}
+{"k": "V-0832", "de": "erläutern", "vi": "giải thích, làm rõ", "vd": {"de": "Der Lehrer erläutert die Grammatikregeln an der Tafel.", "vi": "Thầy giáo giảng các quy tắc ngữ pháp trên bảng."}}
+{"k": "V-0833", "de": "erraten", "vi": "đoán ra", "vd": {"de": "Du wirst nie erraten, wen ich heute getroffen habe!", "vi": "Bạn không bao giờ đoán được hôm nay mình đã gặp ai đâu!"}}
+{"k": "V-0834", "de": "erscheinen", "vi": "xuất hiện; được xuất bản", "vd": {"de": "Das Buch ist gestern erschienen.", "vi": "Quyển sách ra mắt hôm qua."}}
+{"k": "V-0835", "de": "erweitern", "vi": "mở rộng", "vd": {"de": "Ich möchte meinen Wortschatz erweitern.", "vi": "Tôi muốn mở rộng vốn từ của mình."}}
+{"k": "V-0836", "de": "erzielen", "vi": "đạt được; ghi (bàn)", "vd": {"de": "Durch das neue Training konnte sie große Fortschritte erzielen.", "vi": "Nhờ cách tập luyện mới, cô ấy đã tiến bộ rất nhiều."}}
+{"k": "V-0837", "de": "erörtern", "vi": "bàn luận kỹ", "vd": {"de": "Wir erörtern das Thema im Kurs.", "vi": "Chúng tôi bàn luận về chủ đề này trong lớp."}}
+{"k": "V-0838", "de": "faulenzen", "vi": "lười biếng, nằm dài", "vd": {"de": "Am Wochenende möchte ich einfach nur auf dem Sofa faulenzen.", "vi": "Cuối tuần tôi chỉ muốn nằm ườn trên ghế sofa."}}
+{"k": "V-0839", "de": "fortbilden", "vi": "bồi dưỡng, học nâng cao", "vd": {"de": "In diesem Beruf muss man sich regelmäßig fortbilden.", "vi": "Làm nghề này phải thường xuyên học nâng cao."}}
+{"k": "V-0840", "de": "fügen", "vi": "ghép; (sich) tuân theo, phục tùng", "vd": {"de": "Sie fügte die einzelnen Teile zu einem Bild.", "vi": "Cô ấy ghép từng mảnh thành một bức tranh."}}
+{"k": "V-0841", "de": "gestatten", "vi": "cho phép", "vd": {"de": "Rauchen ist hier nicht gestattet.", "vi": "Ở đây không được phép hút thuốc."}}
+{"k": "V-0842", "de": "gliedern", "vi": "chia, bố cục", "vd": {"de": "Der Vortrag gliedert sich in drei Teile.", "vi": "Bài thuyết trình gồm ba phần."}}
+{"k": "V-0843", "de": "heimkommen", "vi": "về nhà", "vd": {"de": "Gestern bin ich erst spät nach Mitternacht heimgekommen.", "vi": "Hôm qua quá nửa đêm khá lâu tôi mới về đến nhà."}}
+{"k": "V-0844", "de": "hervorheben", "vi": "nhấn mạnh, làm nổi bật", "vd": {"de": "Der Redner hob die Bedeutung der Bildung hervor.", "vi": "Diễn giả nhấn mạnh tầm quan trọng của giáo dục."}}
+{"k": "V-0845", "de": "hochschrauben", "vi": "đẩy lên cao", "vd": {"de": "Man sollte seine Erwartungen nicht zu hochschrauben.", "vi": "Không nên kỳ vọng quá cao."}}
+{"k": "V-0846", "de": "identifizieren", "vi": "nhận dạng, xác định danh tính", "vd": {"de": "Die Polizei konnte den Täter schnell identifizieren.", "vi": "Cảnh sát đã nhanh chóng xác định được thủ phạm."}}
+{"k": "V-0847", "de": "klonen", "vi": "nhân bản vô tính", "vd": {"de": "Wissenschaftler haben ein Schaf geklont.", "vi": "Các nhà khoa học đã nhân bản một con cừu."}}
+{"k": "V-0848", "de": "kommentieren", "vi": "bình luận", "vd": {"de": "Der Experte kommentiert die aktuellen Ereignisse.", "vi": "Chuyên gia bình luận về các sự kiện thời sự."}}
+{"k": "V-0849", "de": "kritisieren", "vi": "phê bình, chỉ trích", "vd": {"de": "Viele Bürger kritisieren die hohen Steuern.", "vi": "Nhiều người dân chỉ trích mức thuế cao."}}
+{"k": "V-0850", "de": "lindern", "vi": "làm dịu", "vd": {"de": "Ein heißer Tee kann die Halsschmerzen etwas lindern.", "vi": "Trà nóng có thể làm dịu bớt cơn đau họng."}}
+{"k": "V-0851", "de": "meiden", "vi": "tránh", "vd": {"de": "Man sollte Stress meiden.", "vi": "Nên tránh căng thẳng."}}
+{"k": "V-0852", "de": "mobilisieren", "vi": "huy động, vận động", "vd": {"de": "Die Partei versucht, ihre Wähler zu mobilisieren.", "vi": "Đảng này tìm cách vận động cử tri của mình."}}
+{"k": "V-0853", "de": "musizieren", "vi": "chơi nhạc", "vd": {"de": "In der Familie wird abends oft gemeinsam musiziert.", "vi": "Buổi tối cả gia đình thường chơi nhạc cùng nhau."}}
+{"k": "V-0854", "de": "plaudern", "vi": "tán gẫu, chuyện trò", "vd": {"de": "Bei einer Tasse Kaffee plauderten wir über alte Zeiten.", "vi": "Bên tách cà phê, chúng tôi chuyện trò về ngày xưa."}}
+{"k": "V-0855", "de": "rauschen", "vi": "rì rào, xào xạc", "vd": {"de": "Draußen rauscht der Wind in den Bäumen.", "vi": "Ngoài kia gió xào xạc trong vòm cây."}}
+{"k": "V-0856", "de": "reflektieren", "vi": "suy ngẫm, nhìn lại", "vd": {"de": "Man sollte sein eigenes Verhalten regelmäßig reflektieren.", "vi": "Nên thường xuyên nhìn lại cách cư xử của chính mình."}}
+{"k": "V-0857", "de": "reiben", "vi": "xoa, cọ; nạo", "vd": {"de": "Vor Kälte rieb er sich die Hände.", "vi": "Lạnh quá, anh ấy xoa hai tay vào nhau."}}
+{"k": "V-0858", "de": "resümieren", "vi": "tổng kết", "vd": {"de": "Am Ende des Meetings resümierte er die wichtigsten Punkte.", "vi": "Cuối buổi họp, anh ấy tổng kết những điểm quan trọng nhất."}}
+{"k": "V-0859", "de": "schlachten", "vi": "giết mổ", "vd": {"de": "Der Bauer schlachtet ein Schwein.", "vi": "Người nông dân mổ một con lợn."}}
+{"k": "V-0860", "de": "sich eignen", "vi": "phù hợp", "vd": {"de": "Dieses Wetter eignet sich ideal für eine Wanderung.", "vi": "Thời tiết này rất hợp để đi bộ đường dài."}}
+{"k": "V-0861", "de": "sich schämen", "vi": "xấu hổ", "vd": {"de": "Er schämte sich für seinen unhöflichen Kommentar.", "vi": "Anh ấy xấu hổ vì lời nhận xét khiếm nhã của mình."}}
+{"k": "V-0862", "de": "sich verhalten", "vi": "cư xử", "vd": {"de": "Er hat sich sehr höflich verhalten.", "vi": "Anh ấy đã cư xử rất lịch sự."}}
+{"k": "V-0863", "de": "sich wehren", "vi": "tự vệ, chống lại", "vd": {"de": "Die Bürger wehren sich gegen den Bau der neuen Straße.", "vi": "Người dân phản đối việc xây con đường mới."}}
+{"k": "V-0864", "de": "starren", "vi": "nhìn chằm chằm", "vd": {"de": "Er starrte gedankenverloren aus dem Fenster.", "vi": "Anh ấy thẫn thờ nhìn ra ngoài cửa sổ."}}
+{"k": "V-0865", "de": "streben", "vi": "phấn đấu, vươn tới", "vd": {"de": "Das Unternehmen strebt nach einer führenden Marktposition.", "vi": "Công ty phấn đấu giành vị trí dẫn đầu thị trường."}}
+{"k": "V-0866", "de": "streichen", "vi": "sơn; gạch bỏ; huỷ bỏ", "vd": {"de": "Wir müssen die Wände neu streichen.", "vi": "Chúng tôi phải sơn lại tường."}}
+{"k": "V-0867", "de": "stützen", "vi": "đỡ, chống; (sich auf) dựa vào", "vd": {"de": "Seine Theorie stützt sich auf jahrelange Forschung.", "vi": "Lý thuyết của ông ấy dựa trên nhiều năm nghiên cứu."}}
+{"k": "V-0868", "de": "unterscheiden", "vi": "phân biệt", "vd": {"de": "Man muss zwischen A und B unterscheiden.", "vi": "Phải phân biệt giữa A và B."}}
+{"k": "V-0869", "de": "variieren", "vi": "thay đổi, dao động", "vd": {"de": "Die Preise variieren je nach Saison stark.", "vi": "Giá cả dao động mạnh tuỳ theo mùa."}}
+{"k": "V-0870", "de": "verbergen", "vi": "che giấu", "vd": {"de": "Er verbirgt seine Gefühle.", "vi": "Anh ấy che giấu cảm xúc của mình."}}
+{"k": "V-0871", "de": "verdeutlichen", "vi": "làm rõ, minh hoạ", "vd": {"de": "Dieses Diagramm verdeutlicht die Entwicklung.", "vi": "Biểu đồ này minh hoạ rõ sự phát triển."}}
+{"k": "V-0872", "de": "verfassen", "vi": "viết, soạn thảo", "vd": {"de": "Sie hat einen interessanten Artikel über den Klimawandel verfasst.", "vi": "Cô ấy đã viết một bài báo thú vị về biến đổi khí hậu."}}
+{"k": "V-0873", "de": "verhandeln", "vi": "đàm phán", "vd": {"de": "Die Gewerkschaft verhandelt mit den Arbeitgebern über höhere Löhne.", "vi": "Công đoàn đàm phán với giới chủ về việc tăng lương."}}
+{"k": "V-0874", "de": "verknüpfen", "vi": "liên kết, kết hợp", "vd": {"de": "Man kann Theorie und Praxis gut miteinander verknüpfen.", "vi": "Có thể kết hợp tốt giữa lý thuyết và thực hành."}}
+{"k": "V-0875", "de": "verlängern", "vi": "gia hạn, kéo dài", "vd": {"de": "Ich muss nächste Woche meinen Reisepass verlängern lassen.", "vi": "Tuần sau tôi phải đi gia hạn hộ chiếu."}}
+{"k": "V-0876", "de": "verpflichten", "vi": "bắt buộc; (sich) cam kết", "vd": {"de": "Der Vertrag verpflichtet beide Seiten zur Zusammenarbeit.", "vi": "Hợp đồng buộc cả hai bên phải hợp tác."}}
+{"k": "V-0877", "de": "verschieben", "vi": "hoãn, dời", "vd": {"de": "Wir müssen das Treffen leider auf morgen verschieben.", "vi": "Tiếc là chúng tôi phải dời cuộc gặp sang ngày mai."}}
+{"k": "V-0878", "de": "verzeichnen", "vi": "ghi nhận", "vd": {"de": "Das Unternehmen verzeichnet einen Umsatzanstieg.", "vi": "Công ty ghi nhận doanh thu tăng."}}
+{"k": "V-0879", "de": "verzichten", "vi": "bỏ, nhịn, không dùng", "vd": {"de": "Ich verzichte heute auf Süßigkeiten.", "vi": "Hôm nay tôi không ăn đồ ngọt."}}
+{"k": "V-0880", "de": "visualisieren", "vi": "trực quan hoá", "vd": {"de": "Grafiken helfen dabei, komplexe Daten zu visualisieren.", "vi": "Biểu đồ giúp trực quan hoá dữ liệu phức tạp."}}
+{"k": "V-0881", "de": "weiterlernen", "vi": "học tiếp", "vd": {"de": "Auch nach dem Kurs möchte ich unbedingt Deutsch weiterlernen.", "vi": "Sau khoá học, tôi nhất định muốn học tiếp tiếng Đức."}}
+{"k": "V-0882", "de": "zerbrechen", "vi": "vỡ, làm vỡ", "vd": {"de": "Das Glas ist zerbrochen.", "vi": "Cái cốc vỡ rồi."}}
+{"k": "V-0883", "de": "zusammenführen", "vi": "kết nối, đưa lại gần nhau", "vd": {"de": "Das Projekt soll junge und ältere Menschen zusammenführen.", "vi": "Dự án nhằm kết nối người trẻ và người lớn tuổi."}}
+{"k": "V-0884", "de": "überdenken", "vi": "xem xét lại", "vd": {"de": "Ich muss meine Entscheidung noch einmal überdenken.", "vi": "Tôi phải suy nghĩ lại về quyết định của mình."}}
+{"k": "V-0885", "de": "überwinden", "vi": "vượt qua", "vd": {"de": "Sie hat ihre Angst überwunden.", "vi": "Cô ấy đã vượt qua nỗi sợ của mình."}}
+{"k": "V-0886", "de": "abhängen", "vi": "phụ thuộc vào", "vd": {"de": "Das hängt vom Wetter ab.", "vi": "Cái đó còn tuỳ thời tiết."}}
+{"k": "V-0887", "de": "hoffen", "vi": "hy vọng, mong", "vd": {"de": "Wir hoffen auf eine schnelle Antwort.", "vi": "Chúng tôi mong sớm nhận được câu trả lời."}}
+{"k": "V-0888", "de": "danken", "vi": "cảm ơn", "vd": {"de": "Ich danke Ihnen für Ihre Geduld.", "vi": "Cảm ơn anh/chị đã kiên nhẫn."}}
+{"k": "V-0889", "de": "sich entschließen", "vi": "quyết định (sau khi cân nhắc)", "vd": {"de": "Sie hat sich entschlossen, eine Ausbildung zu machen.", "vi": "Cô ấy đã quyết định đi học nghề."}}
+{"k": "V-0890", "de": "sich konzentrieren", "vi": "tập trung", "vd": {"de": "Ich kann mich bei dem Lärm nicht konzentrieren.", "vi": "Ồn thế này tôi không tập trung được."}}
+{"k": "V-0891", "de": "sich vorbereiten", "vi": "tự chuẩn bị", "vd": {"de": "Ich bereite mich auf das Vorstellungsgespräch vor.", "vi": "Tôi đang chuẩn bị cho buổi phỏng vấn xin việc."}}
+{"k": "V-0892", "de": "sich anpassen", "vi": "thích nghi", "vd": {"de": "Sie passt sich schnell an die neue Umgebung an.", "vi": "Cô ấy thích nghi nhanh với môi trường mới."}}
+{"k": "V-0893", "de": "sich informieren", "vi": "tìm hiểu thông tin", "vd": {"de": "Ich informiere mich über die Kosten.", "vi": "Tôi tìm hiểu về chi phí."}}
+{"k": "V-0894", "de": "sich austauschen", "vi": "trao đổi (kinh nghiệm, ý kiến)", "vd": {"de": "Wir tauschen uns über unsere Erfahrungen aus.", "vi": "Chúng tôi trao đổi kinh nghiệm với nhau."}}
+{"k": "V-0895", "de": "sich einigen", "vi": "thống nhất, đi đến thoả thuận", "vd": {"de": "Wir haben uns auf Freitag geeinigt.", "vi": "Chúng tôi đã thống nhất chọn thứ sáu."}}
+{"k": "V-0896", "de": "sich durchsetzen", "vi": "khẳng định mình, giành phần thắng", "vd": {"de": "Sie konnte sich im Team gut durchsetzen.", "vi": "Cô ấy đã khẳng định được mình trong nhóm."}}
+{"k": "V-0897", "de": "zurückgreifen", "vi": "dùng đến, dựa vào (cái có sẵn)", "vd": {"de": "Wir greifen auf vorhandene Materialien zurück.", "vi": "Chúng tôi dùng lại các tài liệu có sẵn."}}
+{"k": "V-0898", "de": "zusammenhängen", "vi": "liên quan với nhau", "vd": {"de": "Beide Probleme hängen miteinander zusammen.", "vi": "Hai vấn đề này có liên quan với nhau."}}
+{"k": "V-0899", "de": "neigen", "vi": "có xu hướng, hay", "vd": {"de": "Er neigt dazu, zu schnell zu entscheiden.", "vi": "Anh ấy hay quyết định quá nhanh."}}
+{"k": "V-0900", "de": "beitragen", "vi": "góp phần", "vd": {"de": "Regelmäßige Pausen tragen zur Konzentration bei.", "vi": "Nghỉ giải lao đều đặn giúp tập trung tốt hơn."}}
+{"k": "V-0901", "de": "überzeugen", "vi": "thuyết phục", "vd": {"de": "Die Ergebnisse haben mich von der Methode überzeugt.", "vi": "Kết quả đã thuyết phục tôi tin vào phương pháp này."}}
+{"k": "V-0902", "de": "sich aufteilen", "vi": "chia ra (thành nhóm)", "vd": {"de": "Die Gruppe teilt sich in drei kleine Teams auf.", "vi": "Nhóm chia thành ba đội nhỏ."}}
+{"k": "V-0903", "de": "bürgen", "vi": "bảo lãnh, đứng ra bảo đảm", "vd": {"de": "Ich bürge für den Mann.", "vi": "Tôi đứng ra bảo đảm cho người đàn ông đó."}}
+{"k": "V-0904", "de": "sich einschreiben", "vi": "ghi danh, đăng ký học", "vd": {"de": "Ich schreibe mich in den Kurs ein.", "vi": "Tôi ghi danh vào khoá học."}}
+{"k": "V-0905", "de": "sich fürchten", "vi": "sợ", "vd": {"de": "Viele ältere Menschen fürchten sich vor Einsamkeit.", "vi": "Nhiều người lớn tuổi sợ cô đơn."}}
+{"k": "V-0906", "de": "greifen", "vi": "với lấy, chọn", "vd": {"de": "Bei der Auswahl griff sie zu einem günstigeren Modell.", "vi": "Khi lựa chọn, cô ấy đã lấy một mẫu rẻ hơn."}}
+{"k": "V-0907", "de": "heben", "vi": "nâng, nhấc lên", "vd": {"de": "Die Mutter hebt das Baby aus dem Bett.", "vi": "Người mẹ bế em bé ra khỏi giường."}}
+{"k": "V-0908", "de": "klagen", "vi": "than phiền; kiện", "vd": {"de": "Der Mann klagt über das Wetter.", "vi": "Người đàn ông than phiền về thời tiết."}}
+{"k": "V-0909", "de": "klicken", "vi": "nhấp chuột", "vd": {"de": "Klicken Sie auf den Link in der E-Mail.", "vi": "Hãy nhấp vào đường link trong email."}}
+{"k": "V-0910", "de": "sich qualifizieren", "vi": "đủ điều kiện, giành quyền tham dự", "vd": {"de": "Der Mann qualifiziert sich für den Weltcup.", "vi": "Người đàn ông giành quyền dự World Cup."}}
+{"k": "V-0911", "de": "rechnen", "vi": "tính toán; (mit) tính đến, lường trước", "vd": {"de": "Im Herbst muss man immer mit Regen rechnen.", "vi": "Mùa thu lúc nào cũng phải tính đến chuyện trời mưa."}}
+{"k": "V-0912", "de": "stinken", "vi": "có mùi hôi", "vd": {"de": "Der Flur stinkt nach Rauch.", "vi": "Hành lang nồng nặc mùi khói."}}
+{"k": "V-0913", "de": "sich verwandeln", "vi": "biến thành", "vd": {"de": "Der Garten verwandelt sich im Frühling in ein Blütenmeer.", "vi": "Mùa xuân khu vườn biến thành một biển hoa."}}
+{"k": "V-0914", "de": "werben", "vi": "quảng cáo", "vd": {"de": "Man wirbt für das Auto.", "vi": "Người ta quảng cáo cho chiếc ô tô."}}
+{"k": "V-0915", "de": "zukommen", "vi": "đến gần, tiến lại", "vd": {"de": "Ein Mitarbeiter kam auf mich zu.", "vi": "Một nhân viên tiến lại chỗ tôi."}}
+{"k": "V-0916", "de": "basieren", "vi": "dựa trên", "vd": {"de": "Dieser Bericht basiert auf aktuellen Forschungsergebnissen.", "vi": "Báo cáo này dựa trên các kết quả nghiên cứu mới nhất."}}
+{"k": "V-0917", "de": "sich befreunden", "vi": "kết bạn", "vd": {"de": "Im Urlaub haben wir uns mit einer netten Familie befreundet.", "vi": "Trong kỳ nghỉ, chúng tôi đã kết bạn với một gia đình dễ mến."}}
+{"k": "V-0918", "de": "sich begeistern", "vi": "say mê", "vd": {"de": "Schon als Kind begeisterte er sich für Fußball.", "vi": "Từ bé anh ấy đã say mê bóng đá."}}
+{"k": "V-0919", "de": "sich beklagen", "vi": "than phiền", "vd": {"de": "Die Nachbarn beklagen sich über die laute Musik.", "vi": "Hàng xóm than phiền vì nhạc quá to."}}
+{"k": "V-0920", "de": "sich bemühen", "vi": "cố gắng, nỗ lực", "vd": {"de": "Die Firma bemüht sich intensiv um qualifizierte Fachkräfte.", "vi": "Công ty nỗ lực hết mình để tìm nhân lực có tay nghề."}}
+{"k": "V-0921", "de": "bewahren", "vi": "gìn giữ; bảo vệ khỏi", "vd": {"de": "Der Sicherheitsgurt bewahrt den Fahrer vor schweren Verletzungen.", "vi": "Dây an toàn bảo vệ người lái khỏi bị thương nặng."}}
+{"k": "V-0922", "de": "sich beziehen", "vi": "nói đến, dựa theo", "vd": {"de": "Ich beziehe mich auf unser gestriges Telefongespräch.", "vi": "Tôi muốn nói đến cuộc điện thoại hôm qua của chúng ta."}}
+{"k": "V-0923", "de": "eingehen", "vi": "đi sâu, bàn đến", "vd": {"de": "In seinem Vortrag ging der Professor ausführlich auf dieses Thema ein.", "vi": "Trong bài giảng, giáo sư đã đi sâu vào chủ đề này."}}
+{"k": "V-0924", "de": "eintreten", "vi": "đứng lên bảo vệ, ủng hộ; bước vào", "vd": {"de": "Sie tritt mutig für Gleichberechtigung ein.", "vi": "Cô ấy dũng cảm đấu tranh cho quyền bình đẳng."}}
+{"k": "V-0925", "de": "forschen", "vi": "nghiên cứu", "vd": {"de": "Wissenschaftler forschen nach neuen Medikamenten.", "vi": "Các nhà khoa học nghiên cứu tìm ra thuốc mới."}}
+{"k": "V-0926", "de": "sich sehnen", "vi": "khao khát, mong mỏi", "vd": {"de": "Nach dem langen Winter sehnen sich alle nach Sonne.", "vi": "Sau mùa đông dài, ai cũng mong có nắng."}}
+{"k": "V-0927", "de": "sich spezialisieren", "vi": "chuyên về", "vd": {"de": "Der Arzt hat sich auf Herzkrankheiten spezialisiert.", "vi": "Bác sĩ này chuyên về bệnh tim."}}
+{"k": "V-0928", "de": "trauern", "vi": "thương tiếc, để tang", "vd": {"de": "Die ganze Familie trauert um den verstorbenen Großvater.", "vi": "Cả gia đình thương tiếc người ông đã khuất."}}
+{"k": "V-0929", "de": "vertrauen", "vi": "tin tưởng", "vd": {"de": "In schwierigen Zeiten vertraue ich auf meine Familie.", "vi": "Những lúc khó khăn, tôi tin tưởng vào gia đình mình."}}
+{"k": "V-0930", "de": "sich ängstigen", "vi": "lo sợ", "vd": {"de": "Sie ängstigt sich vor der Zukunft.", "vi": "Cô ấy lo sợ về tương lai."}}
+{"k": "V-0931", "de": "appellieren", "vi": "kêu gọi", "vd": {"de": "Die Regierung appelliert an die Solidarität der Bevölkerung.", "vi": "Chính phủ kêu gọi tinh thần đoàn kết của người dân."}}
+{"k": "V-0932", "de": "plädieren", "vi": "lập luận ủng hộ, chủ trương", "vd": {"de": "Mehrere Wissenschaftler plädieren für einen Ausbau erneuerbarer Energien.", "vi": "Nhiều nhà khoa học ủng hộ việc mở rộng năng lượng tái tạo."}}
+{"k": "V-0933", "de": "resultieren", "vi": "bắt nguồn từ, do … mà ra", "vd": {"de": "Viele Missverständnisse resultieren aus mangelnder Kommunikation.", "vi": "Nhiều hiểu lầm bắt nguồn từ việc thiếu trao đổi."}}
+{"k": "V-0934", "de": "tendieren", "vi": "có xu hướng, nghiêng về", "vd": {"de": "Die Experten tendieren dazu, die Maßnahmen zu verschärfen.", "vi": "Các chuyên gia nghiêng về phía thắt chặt các biện pháp."}}
+{"k": "V-0935", "de": "beruhen", "vi": "dựa trên", "vd": {"de": "Die Entscheidung beruht auf verlässlichen Daten.", "vi": "Quyết định này dựa trên dữ liệu đáng tin cậy."}}

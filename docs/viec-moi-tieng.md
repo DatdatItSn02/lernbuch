@@ -48,13 +48,22 @@ Lên `main`, chạy `ghi` trên web thật: hỏi người dùng.
 
 **Đã kiểm.** `lernweb-thu` nhập toàn bộ dữ liệu thật hai lần (lần hai 0 tạo, 0 sửa). Quét 24 chương sau khi áp bản dịch: chữ còn lại đều là tiếng Đức, trừ một câu hỏi phát âm cố ý giữ từ tiếng Anh "church". Xem màn bài học, ngữ pháp, từ vựng ở điện thoại và máy tính.
 
-**Chưa có tiếng Việt** (giao diện tiếng Việt hiện bản tiếng Anh): bài học B1 đến C2, nghĩa của 935 động từ ở trang Động từ, câu luyện nói, bảng từ của bài đọc.
+**Chưa có tiếng Việt** (giao diện tiếng Việt hiện bản tiếng Anh): bài học B1 đến C2, câu luyện nói, bảng từ của bài đọc.
 
 ## Đã lên web thật 27/12/2026
 
 Bản `1cbd3ae` (người dùng đồng ý 11:33). Đã nhập đủ sáu gói, chạy thử trước, không lỗi: 77 thẻ sửa nghĩa tiếng Anh, 986 nghĩa tiếng Việt mới, 2.364 câu ví dụ có đủ hai tiếng, 159 mẹo mới, tên 72 chương, 6.910 mảnh dịch. `app:soat-cap`: A1 1.217/1.217 và A2 1.168/1.168 thẻ có nghĩa và câu ví dụ tiếng Việt, tiếng Anh; 24/24 chương có tên tiếng Việt. Đã xem ở vai khách: bài K05.S02 tiếng Anh, `/vi/grammatik` và bài K05B hai tiếng.
 
 Đọc báo cáo nhập: `git fetch origin ci-results` rồi `git show FETCH_HEAD:latest-nhap-lernweb-nhap-lernweb.txt` (bản sao repo chỉ theo một nhánh thì `origin/ci-results` là bản cũ).
+
+## Bước 6: 935 động từ (27/12, trên nhánh, chưa lên `main`)
+
+Trang Bảng động từ có tiếng Việt cho mọi động từ: nghĩa, câu ví dụ, ghi chú ngữ pháp, nghĩa của mẫu giới từ. Tìm được bằng nghĩa tiếng Việt, không cần dấu.
+
+- Nghĩa và câu ví dụ: `database/data/lernweb-vi/dong-tu.jsonl` (dạng file ở đầu lớp `DocDongTuVi`), gói `cum-tu` đọc và ghi vào `verbs.meanings.vi`, `verbs.extra.example.vi`. Trường `note` thay ghi chú tiếng Anh gốc (một chỗ gốc lẫn chữ Việt: `nehmen`).
+- Ghi chú và nghĩa mẫu giới từ: dịch theo chuỗi, `database/data/ban-dich/vi/dong-tu.jsonl` (329 mảnh; gói `ban-dich` nay 7.239 mảnh).
+- API `dong-tu`: `example` có thêm `vi`; `note`, `patterns[].meaning` theo tiếng giao diện. Bài ngữ pháp: `prev`, `next` có thêm `title_de`, `title_local`, nên link Bài trước, Bài sau ở trang công khai tiếng Việt là tên tiếng Việt.
+- **Trên web thật sau khi lên `main`:** `cum-tu` (935 động từ sửa) rồi `ban-dich` (329 mảnh mới).
 
 ## Cách nhập lại trên web thật (hỏi người dùng)
 

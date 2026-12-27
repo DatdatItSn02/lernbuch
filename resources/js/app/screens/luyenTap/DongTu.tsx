@@ -18,8 +18,10 @@ import { api, LoiApi } from '../../lib/api';
 import type { DongTuBang as DongTuApi } from '../../lib/baiTap';
 import { docCapXem, MOI_CAP, soCuaCap, type DangHoc } from '../../lib/capXem';
 import { tachTienTo } from '../../lib/dongTu';
+import { dichCau } from '../../lib/luyen';
 import { TEN_CAP, truyVan, type PhanTrang } from '../../lib/noiDung';
 import { rung } from '../../lib/rung';
+import { tiengDich } from '../../lib/soanMd';
 import { useTitle } from '../../lib/useTitle';
 import { useStore } from '../../state/store';
 import { so, t } from '../../i18n';
@@ -279,12 +281,14 @@ function ChiTiet({ v, tienTo }: { v: DongTuApi; tienTo: string | null }) {
     const c = v.conjugation;
     const mau = v.patterns ?? [];
     const viDu = v.example ?? (c?.example ? { de: c.example, en: null } : null);
+    const { langs } = useStore().settings;
+    const banDich = viDu ? dichCau({ translations: { ...(viDu.en ? { en: viDu.en } : {}), ...('vi' in viDu && viDu.vi ? { vi: viDu.vi } : {}) } }, langs) : null;
     const imp = (c?.imp ?? []).filter(Boolean);
     return (
         <div data-them-dong-tu className="grid gap-3">
             {viDu && (
                 <KhungViDu>
-                    <DongViDu chu={viDu.de} phu={viDu.en ? <span lang="en">{viDu.en}</span> : undefined}>
+                    <DongViDu chu={viDu.de} phu={banDich ? <span lang={banDich.tieng}>{banDich.chu}</span> : undefined}>
                         {viDu.de}
                     </DongViDu>
                 </KhungViDu>
@@ -304,7 +308,7 @@ function ChiTiet({ v, tienTo }: { v: DongTuApi; tienTo: string | null }) {
                             <b lang="de" className="text-gp-verb">
                                 {m.pattern}
                             </b>
-                            {m.meaning && <span lang="en">{` · ${m.meaning}`}</span>}
+                            {m.meaning && <span lang={tiengDich(m.meaning)}>{` · ${m.meaning}`}</span>}
                             {m.example && (
                                 <span lang="de" className="block">
                                     {m.example}
@@ -315,7 +319,7 @@ function ChiTiet({ v, tienTo }: { v: DongTuApi; tienTo: string | null }) {
                 </ul>
             )}
             {v.note && (
-                <p lang="en" className="text-ink-2">
+                <p lang={tiengDich(v.note)} className="text-ink-2">
                     {v.note}
                 </p>
             )}

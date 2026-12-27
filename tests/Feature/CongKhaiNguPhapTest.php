@@ -32,6 +32,14 @@ it('bài hiện đủ: mọi khối, bảng có th scope, hộp Nhắc lại, B�
         ->assertDontSee('data-mo-dau', false)->assertDontSee('Bản dịch máy, chưa duyệt.');
 });
 
+it('link Bài sau theo tiếng của trang: bài có tên tiếng Việt thì trang tiếng Việt dùng tên đó', function () {
+    hienDu('g-A1-22', true);
+    DB::table('grammar_lessons')->where('slug', 'g-A1-23')->update(['title' => 'K05C · Ordinal numbers', 'title_de' => null, 'title_en' => 'K05C · Ordinal numbers', 'title_vi' => 'K05C · Số thứ tự']);
+
+    $this->get('/vi/grammatik/g-A1-22')->assertOk()->assertSee('Số thứ tự')->assertDontSee('Ordinal numbers');
+    $this->get('/en/grammatik/g-A1-22')->assertOk()->assertSee('Ordinal numbers')->assertDontSee('Số thứ tự');
+});
+
 it('bài chưa hiện đủ: chỉ phần mở đầu, nội dung phần sau không có trong HTML ở cả hai tiếng; chỉ tên phần còn lại, nút vào đúng bài trong app', function (string $tieng, string $nut) {
     hienDu('g-A1-22', false);
     $html = (string) $this->get("/{$tieng}/grammatik/g-A1-22")->assertOk()->assertSee($nut)->assertSee('data-mo-dau', false)->getContent();

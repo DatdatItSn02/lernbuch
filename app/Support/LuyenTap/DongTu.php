@@ -3,6 +3,7 @@
 namespace App\Support\LuyenTap;
 
 use App\Support\AmThanh;
+use App\Support\BanDichAnh;
 use App\Support\NoiDung;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
@@ -178,18 +179,29 @@ final class DongTu
         usort($khop, fn (array $a, array $b) => [$a['key'], $a['inf']] <=> [$b['key'], $b['inf']]);
         $ids = array_column(array_slice($khop, ($trang - 1) * self::MOI_TRANG, self::MOI_TRANG), 'id');
         $dong = $ids === [] ? collect() : self::cacDongTu()->whereIn('id', $ids)->get()->keyBy('id');
+        $dich = BanDichAnh::nap($dong->flatMap(function (stdClass $v): array {
+            $them = self::themDongTu($v->extra);
+
+            return [$them['note'], ...array_column($them['patterns'], 'meaning')];
+        }));
 
         return [
-            'verbs' => array_values(array_map(fn (int $id) => self::mot($dong[$id]), array_filter($ids, fn (int $id) => isset($dong[$id])))),
+            'verbs' => array_values(array_map(fn (int $id) => self::mot($dong[$id], $dich), array_filter($ids, fn (int $id) => isset($dong[$id])))),
             'total' => count($khop),
         ];
     }
 
-    /** @return array<string, mixed> */
-    public static function mot(stdClass $v): array
+    /**
+     * @param  BanDichAnh  $dich  bản dịch của ghi chú và nghĩa mẫu giới từ (dữ liệu gốc bằng tiếng Anh) theo tiếng giao diện
+     * @return array<string, mixed>
+     */
+    public static function mot(stdClass $v, BanDichAnh $dich): array
     {
         $chia = $v->conjugation !== null ? json_decode((string) $v->conjugation, true) : null;
         $nghia = $v->meanings !== null ? json_decode((string) $v->meanings, true) : null;
+        $them = self::themDongTu($v->extra ?? null);
+        $them['note'] = $dich->chu($them['note']);
+        $them['patterns'] = array_map(fn (array $m) => isset($m['meaning']) ? [...$m, 'meaning' => (string) $dich->chu($m['meaning'])] : $m, $them['patterns']);
 
         return [
             'id' => (int) $v->id,
@@ -205,21 +217,22 @@ final class DongTu
             'meanings' => (object) (is_array($nghia) ? array_filter($nghia, 'is_string') : []),
             'conjugation' => is_array($chia) ? $chia : null,
             'card_id' => $v->card_id !== null ? (int) $v->card_id : null,
-            ...self::themDongTu($v->extra ?? null),
+            ...$them,
         ];
     }
 
     /**
      * Đức–Anh đợt 11: câu ví dụ, ghi chú ngữ pháp, mẫu giới từ trong verbs.extra; null hay hỏng thì giá trị mặc định.
      *
-     * @return array{example: array{de: string, en: string|null}|null, note: string|null, patterns: list<array<string, string>>}
+     * @return array{example: array{de: string, en: string|null, vi?: string}|null, note: string|null, patterns: list<array<string, string>>}
      */
     public static function themDongTu(mixed $extra): array
     {
         $x = is_string($extra) ? json_decode($extra, true) : null;
         $x = is_array($x) ? $x : [];
         $vd = is_array($x['example'] ?? null) && is_string($x['example']['de'] ?? null) && $x['example']['de'] !== ''
-            ? ['de' => $x['example']['de'], 'en' => is_string($x['example']['en'] ?? null) ? $x['example']['en'] : null] : null;
+            ? ['de' => $x['example']['de'], 'en' => is_string($x['example']['en'] ?? null) ? $x['example']['en'] : null,
+                ...(is_string($x['example']['vi'] ?? null) ? ['vi' => $x['example']['vi']] : [])] : null;
         $mau = [];
 
         foreach (is_array($x['patterns'] ?? null) ? $x['patterns'] : [] as $m) {

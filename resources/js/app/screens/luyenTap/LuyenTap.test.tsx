@@ -373,6 +373,23 @@ describe('Bảng động từ', () => {
         expect(screen.getAllByRole('button', { expanded: true })).toHaveLength(1);
     });
 
+    it('câu ví dụ có bản dịch hai tiếng: chỉ hiện tiếng đang bật; ghi chú và nghĩa của mẫu tiếng Việt có lang vi', async () => {
+        const co = {
+            ...DONG_TU[1],
+            example: { de: 'Ich backe einen Kuchen.', en: 'I bake a cake.', vi: 'Tôi nướng một cái bánh.' },
+            note: 'Động từ mạnh trong tiếng Đức cũ.',
+            patterns: [{ pattern: 'backen für + Akk', meaning: 'nướng bánh cho ai' }],
+        };
+        giaApi({ 'GET /api/v1/dong-tu': () => ({ json: { data: [co], meta: { page: 1, per_page: 80, total: 1, pages: 1 } } }) });
+        renderApp('/dong-tu');
+        fireEvent.click(await screen.findByRole('button', { name: /backen/ }));
+        const them = document.querySelector<HTMLElement>('[data-them-dong-tu]')!;
+        expect(within(them).getByText('Tôi nướng một cái bánh.').getAttribute('lang')).toBe('vi');
+        expect(within(them).queryByText('I bake a cake.')).toBeNull();
+        expect(within(them).getByText('Động từ mạnh trong tiếng Đức cũ.').getAttribute('lang')).toBe('vi');
+        expect(within(them).getByText(/nướng bánh cho ai/).getAttribute('lang')).toBe('vi');
+    });
+
     it('đợt 27i: máy chủ mở sẵn trình độ đang học; đổi cấp bằng phiếu; tìm thì tìm mọi cấp và nói cấp của từng động từ; tiền tố có màu ở mọi dạng', async () => {
         const levels = [{ level: 1, total: 276 }, { level: 2, total: 353 }];
         const goi = giaApi({

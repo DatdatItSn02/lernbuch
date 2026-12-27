@@ -32,7 +32,7 @@ return [
         // Đức–Anh đợt 10 (docs/viec-de-en-dot-10.md mục 6): nghĩa reference của Wortschatz V6
         'tu-chu-de' => ['doc' => 6509, 'bo_trung' => 21, 'chu_de_nho' => 195],
         // Đức–Anh đợt 11 (docs/viec-de-en-dot-11.md mục 6)
-        'cum-tu' => ['cau' => 856, 'chu_de_cau' => 41, 'dong_tu' => 935, 'dong_tu_noi_the' => 613, 'mau' => 225, 'the_nhan_mau' => 121, 'mau_khong_noi_the' => 109, 'sua_tu' => 3],
+        'cum-tu' => ['cau' => 856, 'chu_de_cau' => 41, 'dong_tu' => 935, 'dong_tu_vi' => 935, 'dong_tu_vi_du_vi' => 935, 'dong_tu_noi_the' => 613, 'mau' => 225, 'the_nhan_mau' => 121, 'mau_khong_noi_the' => 109, 'sua_tu' => 3],
         // Hoàn thiện A1, A2 chặng 3
         'tu-vi' => ['dong' => 2385, 'cau' => 2347, 'cau_co_san' => 72, 'meo' => 733, 'the_khop' => 2385],
         'khoa-hoc' => [
@@ -54,6 +54,6 @@ return [
             'khoi_noi_bai_nghe' => 288,
         ],
         // docs/viec-moi-tieng.md bước 4, 5: số mảnh có bản dịch
-        'ban-dich' => ['manh_vi' => 6910],
+        'ban-dich' => ['manh_vi' => 7239],
     ],
 ];
