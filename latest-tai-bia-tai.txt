@@ -1,9 +1,9 @@
 workflow: tai-bia  job: tai  status: success
-commit: ca5a9eac4dcc762aeba8bbb341b79dcb5036461e  ref: thu/anh-nghe-thuat  run: 52036858391
+commit: 4dc0621954552e6e6549e13e580c3294fe82cd86  ref: thu/anh-nghe-thuat  run: 52038250122
 
-✔ ch-16
+✔ ch-20
 KẾT QUẢ: 1 ảnh bìa, 0 lỗi
 
 ----- cuối log -----
-✔ ch-16
+✔ ch-20
 KẾT QUẢ: 1 ảnh bìa, 0 lỗi

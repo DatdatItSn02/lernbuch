@@ -1,15 +1,15 @@
 [
  {
-  "ten": "ch-16",
+  "ten": "ch-20",
   "rong": 1200,
   "cao": 800,
   "focus": [
-   50,
-   100
+   56,
+   50
   ],
-  "alt_vi": "Người đàn ông mặc vest bước về phía toà nhà lớn",
-  "alt_en": "A man in a suit walking towards a large building",
-  "nguon": "https://commons.wikimedia.org/wiki/File:Businessman_crossing_street_(Unsplash).jpg",
+  "alt_vi": "Cô gái giơ tay giữa đồng cỏ lúc hoàng hôn",
+  "alt_en": "A woman raising her arms in a meadow at sunset",
+  "nguon": "https://commons.wikimedia.org/wiki/File:Woman_yoga_pose_sunrise_(Unsplash).jpg",
   "giay_phep": "CC0"
  }
 ]
