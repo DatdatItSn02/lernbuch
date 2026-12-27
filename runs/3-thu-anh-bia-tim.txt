@@ -1,0 +1,10 @@
+workflow: thu-anh-bia  job: tim  status: success
+commit: 0ea6c3e0ffd754019eeb2d60d73f8c3e4244fcda  ref: thu/anh-nghe-thuat  run: 52061398888
+
+KẾT QUẢ: 34 ảnh trong kho, 3 chủ đề, 24 ô
+
+----- cuối log -----
+đã tải 34 ảnh nhỏ, 7 giây
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  CLIP 0/34
+KẾT QUẢ: 34 ảnh trong kho, 3 chủ đề, 24 ô

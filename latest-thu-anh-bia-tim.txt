@@ -1,37 +1,10 @@
 workflow: thu-anh-bia  job: tim  status: success
-commit: b4445567ddc1348010b5427870ab2bcd1240ac29  ref: thu/anh-nghe-thuat  run: 52057669548
+commit: 0ea6c3e0ffd754019eeb2d60d73f8c3e4244fcda  ref: thu/anh-nghe-thuat  run: 52061398888
 
-KẾT QUẢ: 1709 ảnh trong kho, 100 chủ đề, 800 ô
+KẾT QUẢ: 34 ảnh trong kho, 3 chủ đề, 24 ô
 
 ----- cuối log -----
-60/1200: 122 ảnh, 5 giây
-120/1200: 179 ảnh, 10 giây
-180/1200: 290 ảnh, 26 giây
-240/1200: 411 ảnh, 44 giây
-300/1200: 526 ảnh, 49 giây
-360/1200: 660 ảnh, 64 giây
-420/1200: 749 ảnh, 103 giây
-480/1200: 887 ảnh, 109 giây
-540/1200: 992 ảnh, 113 giây
-600/1200: 1112 ảnh, 132 giây
-660/1200: 1167 ảnh, 168 giây
-720/1200: 1223 ảnh, 174 giây
-780/1200: 1257 ảnh, 178 giây
-840/1200: 1350 ảnh, 225 giây
-900/1200: 1434 ảnh, 230 giây
-960/1200: 1512 ảnh, 235 giây
-1020/1200: 1545 ảnh, 283 giây
-1080/1200: 1604 ảnh, 288 giây
-1140/1200: 1674 ảnh, 293 giây
-1200/1200: 1709 ảnh, 310 giây
-đã tải 1709 ảnh nhỏ, 568 giây
+đã tải 34 ảnh nhỏ, 7 giây
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-  CLIP 0/1709
-  CLIP 240/1709
-  CLIP 480/1709
-  CLIP 720/1709
-  CLIP 960/1709
-  CLIP 1200/1709
-  CLIP 1440/1709
-  CLIP 1680/1709
-KẾT QUẢ: 1709 ảnh trong kho, 100 chủ đề, 800 ô
+  CLIP 0/34
+KẾT QUẢ: 34 ảnh trong kho, 3 chủ đề, 24 ô
