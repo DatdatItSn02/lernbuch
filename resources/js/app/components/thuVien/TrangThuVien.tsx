@@ -40,6 +40,8 @@ export type BaiThuVien = {
     xong: boolean;
     /** Kết quả hiện cuối dòng ("16/20"). */
     ketQua?: string | null;
+    /** Điểm theo tỉ lệ 0 đến 1; dưới 0,6 thì không có dấu tích xanh (ô kết quả của kiểu riêng). */
+    tiLe?: number | null;
     /** Kết quả thành lời, cho trình đọc màn hình. */
     docKetQua?: string | null;
     /** Cấp, độ dài…: hiện khi rê chuột, và cho trình đọc màn hình. */

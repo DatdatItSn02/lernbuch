@@ -879,5 +879,5 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - API danh sách có thêm: `/doc` `code`, `teaser` (trọn câu, tối đa 220 ký tự; **bài thuộc Premium trả rỗng**), `/viet` `preview` (không bao giờ có đáp án), `/noi` `points`, `/de-luyen` `modules` (số phút từng phần thi, lấy từ `DinhDangThi`).
 - Đề luyện viết tên dạng "… · Schreiben 01" thì `tachSo()` đổi thành tờ đề có số; tên khác khuôn thì vẫn là dòng chữ.
 - Phần vẽ minh hoạ trên thẻ là `aria-hidden`; tên bài, cấp, độ dài, kết quả nằm trong tên của link nên test và trình đọc dùng như cũ.
-- **Ảnh của bài đọc:** `ls-<cấp>-<số>` theo mã bài (`lesen-a1-01` → `ls-a1-01`, `biaBaiDoc()` ở `lib/bia.ts`), 100 ảnh CC0 từ Wikimedia Commons, tìm và chọn như ảnh chủ đề. Nhập thêm bài đọc thì thêm ảnh cùng quy tắc tên; chưa có thì ô sọc có số.
+- **Ảnh của bài đọc:** `ls-<cấp>-<số>` theo **cấp hiện trên web** (`biaBaiDoc()` ở `lib/bia.ts` đổi từ mã bài; bẫy: mười bài cuối cấp B1 có mã `lesen-b2-01` đến `-10`, bảy bài B2 là `lesen-b2-11` đến `-17`), 100 ảnh CC0 từ Wikimedia Commons, tìm và chọn như ảnh chủ đề. Nhập thêm bài đọc thì thêm ảnh cùng quy tắc tên; chưa có thì ô sọc có số.
 - Ảnh trang Đề luyện đổi từ `lt-de` (phòng thi) sang `lt-thi` (bàn học trước kệ sách): dùng ở trang Đề luyện, bìa đề thi, Bộ đề nói, ô Prüfung của trang Kỹ năng.

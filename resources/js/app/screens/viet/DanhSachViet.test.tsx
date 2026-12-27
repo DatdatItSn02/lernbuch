@@ -69,6 +69,17 @@ describe('Bài viết: danh sách', () => {
         expect(within(dau).getByText('Datum')).toBeTruthy();
     });
 
+    it('điểm từ 60% có dấu tích xanh; điểm thấp chỉ có số, không tích', async () => {
+        giaNoiDung({ 'GET /api/v1/viet': ds([de(1, 'Null', { attempts: 1, last: { score: 0, max: 5 } }), de(2, 'Sát', { attempts: 1, last: { score: 3, max: 5 } }), de(3, 'Chưa')]) });
+        renderApp('/viet');
+        const vung = await screen.findByRole('region', { name: 'Bài viết' });
+        const o = (id: number) => vung.querySelector<HTMLElement>(`a[href="/viet/${id}"] [data-ket-qua]`);
+        expect([o(1)?.dataset.ketQua, o(1)?.textContent, o(1)?.parentElement?.querySelector('svg')]).toEqual(['thap', '0/5', null]);
+        expect(o(2)?.dataset.ketQua).toBe('dat');
+        expect(o(2)?.parentElement?.querySelector('svg')).toBeTruthy();
+        expect(o(3)).toBeNull();
+    });
+
     it('số dòng kẻ theo độ dài phải viết', () => {
         expect([20, 30, 40, 80, 150, 230, 350].map(soDongKe)).toEqual([2, 2, 2, 3, 4, 5, 5]);
     });

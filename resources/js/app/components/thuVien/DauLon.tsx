@@ -46,16 +46,20 @@ export function TenBai({ b, doc, className = '' }: { b: BaiThuVien; doc?: string
     );
 }
 
-/** Kết quả của một bài: dấu tích và điểm, hay ổ khoá; chưa làm thì không có gì. */
+/** Từ tỉ lệ này trở lên mới là kết quả tốt, cùng mức đạt của đề thi. */
+const DAT_TU = 0.6;
+
+/** Kết quả của một bài: dấu tích và điểm, hay ổ khoá; điểm còn thấp thì chỉ có số trên nền trung tính (xanh là làm đúng). Chưa làm thì không có gì. */
 export function DauKetQua({ b, className = '' }: { b: BaiThuVien; className?: string }) {
     if (!b.xong && !b.khoa) return null;
+    const thap = b.xong && !!b.ketQua && b.tiLe != null && b.tiLe < DAT_TU;
     return (
         <span
             aria-hidden="true"
-            className={`inline-flex h-7 min-w-7 shrink-0 items-center justify-center gap-1 rounded-[8px] px-1.5 text-label font-bold tabular-nums ${b.xong ? 'bg-gp-meo-nen text-success-ink' : 'bg-sheet text-ink-2'} ${className}`}
+            className={`inline-flex h-7 min-w-7 shrink-0 items-center justify-center gap-1 rounded-[8px] px-1.5 text-label font-bold tabular-nums ${b.xong && !thap ? 'bg-gp-meo-nen text-success-ink' : thap ? 'bg-sunken text-ink' : 'bg-sheet text-ink-2'} ${className}`}
         >
-            {b.xong ? <Check size={16} strokeWidth={3} /> : <Lock size={16} />}
-            {b.xong && b.ketQua && <span data-ket-qua="dat">{b.ketQua}</span>}
+            {!b.xong ? <Lock size={16} /> : !thap && <Check size={16} strokeWidth={3} />}
+            {b.xong && b.ketQua && <span data-ket-qua={thap ? 'thap' : 'dat'}>{b.ketQua}</span>}
         </span>
     );
 }

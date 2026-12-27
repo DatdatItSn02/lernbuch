@@ -147,6 +147,7 @@ export function DanhSachNoi() {
                 level: d.level,
                 khoa: d.locked === true,
                 xong: d.last !== null,
+                tiLe: d.last ? d.last.overall / 100 : null,
                 ketQua: d.last ? t('thuVien.diem', { x: so(d.last.overall), n: so(100) }) : null,
                 docKetQua: d.last ? t('baiNoi.daNoi', { n: d.attempts, x: so(d.last.overall) }) : null,
                 phu: [d.level, giayDe(d)].filter(Boolean).join(' · '),

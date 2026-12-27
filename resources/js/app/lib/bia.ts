@@ -235,8 +235,22 @@ const THEO_TEN = new Map(CAC_BIA.map((b) => [b.ten, b]));
 /** Ảnh bìa theo tên; không có thì null. */
 export const bia = (ten: string): Bia | null => THEO_TEN.get(ten) ?? null;
 
-/** Ảnh riêng của một bài đọc theo mã của bài (lesen-a1-01 → ls-a1-01); bài chưa có ảnh thì null. */
-export const biaBaiDoc = (ma: string | null | undefined): Bia | null => (ma ? bia(ma.replace(/^lesen-/, 'ls-')) : null);
+/** Số bài mang mã lesen-b1-*, và số bài cấp B1 mang mã lesen-b2-* (01 đến 10). */
+const MA_B1 = 29;
+const B1_TRONG_B2 = 10;
+
+/**
+ * Ảnh riêng của một bài đọc theo mã của bài (lesen-a1-01 → ls-a1-01); bài chưa có ảnh thì null. Ảnh đánh số theo cấp hiện trên web, còn
+ * mã của mười bài cuối cấp B1 trong dữ liệu lại là lesen-b2-01 đến lesen-b2-10, nên hai cấp này phải đổi số.
+ */
+export function biaBaiDoc(ma: string | null | undefined): Bia | null {
+    const m = /^lesen-([abc][12])-(\d{2})$/.exec(ma ?? '');
+    if (!m) return null;
+    const so = Number(m[2]);
+    if (m[1] === 'b1') return so <= MA_B1 ? bia(`ls-b1-${m[2]}`) : null;
+    if (m[1] === 'b2') return so <= B1_TRONG_B2 ? bia(`ls-b1-${MA_B1 + so}`) : bia(`ls-b2-${String(so - B1_TRONG_B2).padStart(2, '0')}`);
+    return bia(`ls-${m[1]}-${m[2]}`);
+}
 
 /** Bìa của chủ đề vừa theo slug dữ liệu Đức–Anh (lw-k01-hallo → ch-01, lw-t07-essen-und-trinken → cd-t07). */
 export function biaChuDeVua(slug: string): Bia | null {

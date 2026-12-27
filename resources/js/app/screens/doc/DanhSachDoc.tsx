@@ -83,6 +83,7 @@ export function DanhSachDoc() {
                 level: b.level,
                 khoa: b.locked === true,
                 xong: b.read || b.quiz !== null,
+                tiLe: b.quiz ? b.quiz.correct / b.quiz.total : null,
                 ketQua: b.quiz ? t('thuVien.diem', { x: so(b.quiz.correct), n: so(b.quiz.total) }) : null,
                 docKetQua: b.quiz ? t('doc.diem', { x: so(b.quiz.correct), n: so(b.quiz.total) }) : b.read ? t('doc.daDoc') : null,
                 phu: dongPhu(b),

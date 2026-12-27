@@ -80,6 +80,7 @@ export function DanhSachViet() {
                 nhom: tenNhom(d),
                 khoa: d.locked === true,
                 xong: d.last !== null,
+                tiLe: d.last ? d.last.score / d.last.max : null,
                 ketQua: d.last ? t('thuVien.diem', { x: so(d.last.score), n: so(d.last.max) }) : null,
                 docKetQua: d.last ? t('baiViet.daNop', { n: d.attempts, x: so(d.last.score), m: so(d.last.max) }) : null,
                 phu: [d.level, tenKieu(d)].filter(Boolean).join(' · '),

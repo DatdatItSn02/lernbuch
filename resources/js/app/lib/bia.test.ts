@@ -56,15 +56,16 @@ describe('ảnh bìa', () => {
         expect(new Set(tep.map((a) => a.nguon)).size).toBe(tep.length);
     });
 
-    it('mỗi bài đọc Đức–Anh một ảnh riêng theo mã; bài khác không có ảnh', () => {
-        for (const [cap, n] of [['a1', 20], ['a2', 34], ['b1', 39], ['b2', 7]] as const) {
-            for (let i = 1; i <= n; i++) {
-                const so = String(i).padStart(2, '0');
-                expect(biaBaiDoc(`lesen-${cap}-${so}`)?.ten).toBe(`ls-${cap}-${so}`);
-            }
-        }
-        expect(CAC_BIA.filter((b) => b.ten.startsWith('ls-'))).toHaveLength(100);
-        expect(['lesen-a1-21', 'lesen-mau', 'ls', '', null, undefined].map(biaBaiDoc)).toEqual([null, null, null, null, null, null]);
+    it('mỗi bài đọc Đức–Anh một ảnh riêng theo mã thật trong dữ liệu; bài khác không có ảnh', () => {
+        // Mã trên web thật: a1 01–20, a2 01–34, b1 01–29, b2 01–17
+        const ma = ([['a1', 20], ['a2', 34], ['b1', 29], ['b2', 17]] as const).flatMap(([cap, n]) => Array.from({ length: n }, (_, i) => `lesen-${cap}-${String(i + 1).padStart(2, '0')}`));
+        const ten = ma.map((m) => biaBaiDoc(m)?.ten);
+        expect(ten).not.toContain(undefined);
+        expect(new Set(ten)).toEqual(new Set(CAC_BIA.map((b) => b.ten).filter((t) => t.startsWith('ls-'))));
+        expect(new Set(ten).size).toBe(100);
+        // Mit dem Ballon unterwegs, Lästig aber nützlich (cấp B1, mã b2), Leben hoch über der Stadt, Mehrsprachig aufwachsen (cấp B2)
+        expect(['lesen-b2-01', 'lesen-b2-10', 'lesen-b2-11', 'lesen-b2-17'].map((m) => biaBaiDoc(m)?.ten)).toEqual(['ls-b1-30', 'ls-b1-39', 'ls-b2-01', 'ls-b2-07']);
+        expect(['lesen-a1-21', 'lesen-b1-30', 'lesen-b2-18', 'lesen-mau', 'ls', '', null, undefined].map(biaBaiDoc)).toEqual(Array(8).fill(null));
     });
 
     it('slug lạ, bộ thẻ, null: không có ảnh, không lỗi', () => {
