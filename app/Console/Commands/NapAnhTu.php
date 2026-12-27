@@ -5,8 +5,10 @@ namespace App\Console\Commands;
 use App\Support\AnhTu\KhoAnhTu;
 use App\Support\NoiDung;
 use Illuminate\Console\Command;
+use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Sleep;
 use RuntimeException;
 use Throwable;
 
@@ -26,6 +28,9 @@ class NapAnhTu extends Command
     protected $description = 'Gắn ảnh chụp thật cho thẻ từ từ file JSON đã duyệt';
 
     public const TEN_TRINH_GUI = 'Lernbuch/1.0 (+https://lernbuch.alwaysdata.net)';
+
+    /** @var array{url?: string, noi_dung?: string} ảnh tải gần nhất */
+    private array $vuaTai = [];
 
     public function handle(): int
     {
@@ -72,7 +77,7 @@ class NapAnhTu extends Command
             try {
                 $nguon = ($muc['nguon'] ?? 'wikimedia') === 'pixabay' ? 'pixabay' : 'wikimedia';
                 $tam = is_array($muc['tam'] ?? null) ? array_values($muc['tam']) : [50, 50];
-                $kq = KhoAnhTu::nhan(self::tai((string) $muc['url']), $nguonId[$nguon], self::ghiChu($muc, $nguon), $tam);
+                $kq = KhoAnhTu::nhan($this->tai((string) $muc['url']), $nguonId[$nguon], self::ghiChu($muc, $nguon), $tam);
                 $cu = (string) $the->image;
                 DB::table('cards')->where('id', $the->id)->update(['image' => KhoAnhTu::TIEN_TO.$kq['ma'], 'image_quality' => 2, 'updated_at' => time()]);
 
@@ -152,17 +157,30 @@ class NapAnhTu extends Command
         ], fn ($x) => is_string($x) && trim($x) !== ''));
     }
 
-    private static function tai(string $url): string
+    private function tai(string $url): string
     {
         if (preg_match('#^https?://#i', $url) === 1) {
-            // Wikimedia từ chối yêu cầu không ghi rõ tên trình gửi
-            $tl = Http::withUserAgent(self::TEN_TRINH_GUI)->timeout(30)->retry(2, 500, throw: false)->get($url);
+            if (($this->vuaTai['url'] ?? null) === $url) {
+                return $this->vuaTai['noi_dung']; // các thẻ cùng một từ xếp liền nhau và dùng chung ảnh: không tải lại
+            }
+
+            for ($lan = 1; ; $lan++) {
+                // Wikimedia từ chối yêu cầu không ghi rõ tên trình gửi, và trả 429 khi tải dồn: nghỉ giữa hai lần tải, chờ theo Retry-After
+                Sleep::for((int) config('anh_tu.nghi_ms'))->milliseconds();
+                $tl = Http::withUserAgent(self::TEN_TRINH_GUI)->timeout(30)->retry(2, 500, fn ($e) => ! $e instanceof RequestException || $e->response->serverError(), throw: false)->get($url);
+
+                if ($tl->status() !== 429 || $lan >= 4) {
+                    break;
+                }
+
+                Sleep::for(max(5, min(120, (int) $tl->header('Retry-After'))))->seconds();
+            }
 
             if (! $tl->successful()) {
                 throw new RuntimeException("tải ảnh lỗi (HTTP {$tl->status()})");
             }
 
-            return $tl->body();
+            return ($this->vuaTai = ['url' => $url, 'noi_dung' => $tl->body()])['noi_dung'];
         }
 
         $duong = base_path(ltrim($url, '/'));

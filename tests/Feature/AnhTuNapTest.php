@@ -4,6 +4,7 @@ use App\Support\AnhTu\KhoAnhTu;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Sleep;
 use Illuminate\Support\Str;
 
 // Ảnh chụp thật cho thẻ từ: lệnh app:nap-anh-tu (docs/ke-hoach-anh-tu-vung.md).
@@ -12,6 +13,7 @@ beforeEach(function () {
     Storage::fake(KhoAnhTu::O);
     Http::preventStrayRequests();
     KhoAnhTu::$gdThu = null;
+    Sleep::fake();
 });
 
 function theAnhTu(string $khoa, array $doi = []): int
@@ -116,6 +118,35 @@ it('hai thẻ cùng một ảnh: một file, một dòng sổ', function () {
 
     expect(DB::table('cards')->whereIn('card_key', ['lw-v-00001-1', 'lw-v-00002-1'])->pluck('image')->unique()->count())->toBe(1)
         ->and(DB::table('media_assets')->where('kind', 'image')->count())->toBe(1);
+});
+
+it('hai thẻ liền nhau cùng một địa chỉ ảnh: chỉ tải một lần', function () {
+    Http::fake(['anh.example/a.jpg' => Http::response(file_get_contents(base_path('tests/fixtures/anh-ngay/rong-1920.jpg')))]);
+    theAnhTu('lw-v-00001-1');
+    theAnhTu('lw-s-00002-1');
+
+    $this->artisan('app:nap-anh-tu', ['file' => fileAnhTu([
+        mucAnhTu(['url' => 'https://anh.example/a.jpg']), mucAnhTu(['card_key' => 'lw-s-00002-1', 'url' => 'https://anh.example/a.jpg']),
+    ])])->assertSuccessful()->expectsOutputToContain('Gắn 2');
+
+    Http::assertSentCount(1);
+});
+
+it('nguồn ảnh bảo chờ (429): chờ theo Retry-After rồi tải lại; vẫn 429 sau bốn lần thì bỏ qua mục đó', function () {
+    $anh = file_get_contents(base_path('tests/fixtures/anh-ngay/rong-1920.jpg'));
+    Http::fake([
+        'anh.example/cho.jpg' => Http::sequence()->push('chờ', 429, ['Retry-After' => '30'])->push($anh),
+        'anh.example/chan.jpg' => Http::response('chờ', 429),
+    ]);
+    theAnhTu('k-cho');
+    theAnhTu('k-chan');
+
+    $this->artisan('app:nap-anh-tu', ['file' => fileAnhTu([
+        mucAnhTu(['card_key' => 'k-cho', 'url' => 'https://anh.example/cho.jpg']), mucAnhTu(['card_key' => 'k-chan', 'url' => 'https://anh.example/chan.jpg']),
+    ])])->assertSuccessful()->expectsOutputToContain('Gắn 1, đã có ảnh 0, bỏ qua 1')->expectsOutputToContain('HTTP 429');
+
+    Sleep::assertSlept(fn ($nghi) => (int) $nghi->totalSeconds === 30, 1);
+    Http::assertSentCount(6);
 });
 
 it('mục hỏng bị bỏ qua, mục khác vẫn vào, mã thoát 0: giấy phép buộc ghi tên, thẻ không có, 404, không phải ảnh, thẻ của người dùng, thẻ đã xoá', function () {

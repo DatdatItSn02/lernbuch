@@ -2,8 +2,10 @@
 
 // Ảnh chụp thật cho thẻ từ (docs/ke-hoach-anh-tu-vung.md): ảnh Wikimedia CC0 / phạm vi công cộng, không hiện nguồn cho người học.
 return [
-    // Tổng dung lượng các file ảnh thẻ (MB); máy chủ alwaysdata Free có 1 GB cho mọi thứ, ảnh mỗi ngày đã có trần 200 MB riêng
-    'tran_mb' => 100,
+    // Tổng dung lượng các file ảnh thẻ (MB): khoảng 60 KB một ảnh, nên chứa được chừng 5.000 ảnh
+    'tran_mb' => 300,
+    // Nghỉ giữa hai lần tải ảnh từ web (mili giây): Wikimedia chặn khi tải dồn
+    'nghi_ms' => 400,
     // File tải về tối đa (KB), trước khi thu nhỏ
     'file_toi_da_kb' => 8192,
     // Mọi ảnh cắt về cùng một khung để màn học không nhảy (người dùng 21/12): ảnh thẻ 4:3, 640 x 480; ảnh nhỏ cho danh sách
