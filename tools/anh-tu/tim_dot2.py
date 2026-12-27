@@ -24,6 +24,7 @@ CACH = (('{q} insource:"unsplash.com" filetype:bitmap', 3, 30),
 KHO_DEP = ("unsplash", "pexels", "pixabay")
 TOI_DA = 4
 O_W, O_H, NHAN, COT, HANG = 176, 132, 92, 2, 12
+VE_W, VE_H, VE_COT, VE_HANG, VE_O = 140, 105, 2, 15, 5  # tờ của bước ve: 30 từ, 5 ứng viên
 
 
 def hoi(gsr: str, gioi_han: int) -> list[dict]:
@@ -104,7 +105,36 @@ def ve(ds: list[dict], duong: Path) -> None:
     to.save(duong, quality=80)
 
 
+def ve_san(ds: list[dict], duong: Path) -> None:
+    """Vẽ tờ duyệt từ danh sách đã có địa chỉ ảnh (khớp từ chỉ mục), không tìm nữa."""
+    rong = NHAN + VE_W * VE_O
+    to = Image.new("RGB", (rong * VE_COT, VE_H * VE_HANG), "white")
+    b = ImageDraw.Draw(to)
+    f = "/usr/share/fonts/truetype/dejavu/DejaVuSans"
+    dam, nho = ImageFont.truetype(f + "-Bold.ttf", 20), ImageFont.truetype(f + ".ttf", 12)
+    for j, t in enumerate(ds):
+        x, y = (j // VE_HANG) * rong, (j % VE_HANG) * VE_H
+        b.text((x + 3, y + 2), str(t["n"]), fill="black", font=dam)
+        for k, dong in enumerate([t["de"][m:m + 13] for m in range(0, min(len(t["de"]), 39), 13)] + [t["q"][m:m + 13] for m in range(0, min(len(t["q"]), 26), 13)]):
+            b.text((x + 3, y + 26 + k * 14), dong, fill="#333", font=nho)
+        for k, u in enumerate(t["ung_vien"][:VE_O]):
+            a = tai(u["anh"])
+            if a:
+                to.paste(ImageOps.fit(a, (VE_W - 2, VE_H - 2)), (x + NHAN + k * VE_W, y))
+            time.sleep(0.1)
+    to.save(duong, quality=82)
+
+
 def main() -> None:
+    if sys.argv[1] == "ve":  # ve <thư mục ra> <danh sách.json> <k/n>
+        ra, ds, (k, n) = Path(sys.argv[2]), json.loads(Path(sys.argv[3]).read_text()), (int(x) for x in sys.argv[4].split("/"))
+        ra.mkdir(parents=True, exist_ok=True)
+        moi_to = VE_COT * VE_HANG
+        for i in range(0, len(ds), moi_to):
+            if i // moi_to % n == k - 1:
+                ve_san(ds[i:i + moi_to], ra / f"to-{i // moi_to + 1:03}.jpg")
+                print(f"tờ {i // moi_to + 1}", flush=True)
+        return
     ra, k, n = Path(sys.argv[1]), *(int(x) for x in sys.argv[3].split("/"))
     ra.mkdir(parents=True, exist_ok=True)
     ds = json.loads(Path(sys.argv[2]).read_text())
