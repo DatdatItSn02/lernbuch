@@ -1,0 +1,20 @@
+workflow: nhap-lernweb  job: nhap-lernweb  status: success
+commit: 1cbd3ae367854a0aa39e5c177f5bc5cc380652e5  ref: main  run: 52060632648
+
+
+----- cuối log -----
+Chép raw_v7 từ work/raw-lernweb (276ac15, 7763805 byte)
+Có 92 file trong raw_v7
+== app:nhap-lernweb khoa-hoc (chay-thu, nháp: khong), bản 20261227050034-1cbd3ae
+Gói khoa-hoc: /home/lernbuch/lernbuch/shared/lernweb/lo-trinh/raw_v7
+Đọc được: chuong 72 · cap A1 12 · bai_ngu_phap 216 · sua_cau 130 · sua_bo_bai 16 · phan 577 · khoi goals 216 · khoi vocab 216 · khoi dialog 216 · khoi grammar 216 · khoi exercises 432 · bo 720 · bo_co_ngu_canh 152 · bo_co_loi_thoai 72 · cau mc 6.419 · cau_tu_cham 2.200 · cau fill 4.994 · cau order 574 · cau open 1.487 · khoi reading 72 · khoi listening 72 · khoi script 72 · khoi writing 72 · khoi speaking 72 · cau_an 5 · sua_doan 27 · cap A2 12 · cap B1 12 · khoi text 135 · cap B2 12 · cap C1 12 · cap C2 12
+Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
+Chạy thử xong, chưa ghi gì. Thêm --ghi để ghi vào database.
+== app:soat-cap
+== A1
+  Thẻ từ: tong 1.217 · nghia_vi 785 · nghia_en 1.217 · co_vi_du 1.217 · vi_du_vi 784 · vi_du_en 1.217 · cau_thieu_vi 1.389 · cau_thieu_en 743 · danh_tu 619 · co_meo 309 · co_anh 260 · danh_tu_chua_anh 359
+  Khoá học: chuong 12 · chuong_ten_vi 0 · phan 96 · khoi 276 · bo 120 · cau 1.523 · khoi_bo_trong không · khoi_khong_noi_dung không · mo_cho_free không
+== A2
+  Thẻ từ: tong 1.168 · nghia_vi 614 · nghia_en 1.168 · co_vi_du 1.168 · vi_du_vi 610 · vi_du_en 1.168 · cau_thieu_vi 1.305 · cau_thieu_en 596 · danh_tu 604 · co_meo 265 · co_anh 0 · danh_tu_chua_anh 604
+  Khoá học: chuong 12 · chuong_ten_vi 0 · phan 97 · khoi 276 · bo 120 · cau 1.919 · khoi_bo_trong không · khoi_khong_noi_dung không · mo_cho_free không
+Sau khi chạy: /up của web thật trả 200
