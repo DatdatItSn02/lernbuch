@@ -1,18 +1,18 @@
 {
- "ghi_chu": "Ảnh bìa đã chọn (giao diện L, đợt 11): lt-* là ô kỹ năng ở Luyện tập, kNN là bìa chủ đề vừa (chương K01..K72). Fable xem và chọn 19/12 từ ci-results:anh-bia-tim/. Workflow tai-bia tải, thu nhỏ (1200 và 600px) và ghi vào ci-results:anh-bia/. 21/12 thêm xong (ảnh đỉnh núi cho màn Xong phiên, đợt 12). 26/12 thay xong (người đứng trên đỉnh núi) bằng dinh-nui theo ý người dùng; tên file mới để trình duyệt không hiện lại ảnh cũ đã lưu; thêm bản 1920px cho khối cuối trang giới thiệu, rộng hết màn hình.",
+ "ghi_chu": "Ảnh bìa đã chọn: lt-* là ô kỹ năng ở Luyện tập, ch-NN là bìa chương KNN của lộ trình, cd-* là bìa chủ đề ngoài lộ trình (t: Wortschatz nach Themen, p: Redemittel, g: Wörter mit Präpositionen, x1..x6: Extra vocabulary A1..C2), k04 là ảnh bánh cuộn của trang giới thiệu. Workflow tai-bia tải, thu nhỏ (1200 và 600px) và ghi vào ci-results:anh-bia/. 27/12/2026: 108 ảnh nghệ thuật mới cho chủ đề (người dùng: \"tìm lại các hình ảnh cho chủ đề. yêu cầu nghệ thuật\"), tìm bằng tools/anh-ngay/tim_bia_dep.py ở nhánh thu/anh-nghe-thuat, xem từng ảnh bằng mắt. 26/12 dinh-nui thay ảnh người đứng trên đỉnh núi, có thêm bản 1920px. Đổi ảnh thì đặt tên file mới để máy đã mở web không hiện lại ảnh cũ.",
  "anh": [
   {
-   "ten": "ch-16",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Businessman_crossing_street_%28Unsplash%29.jpg/1920px-Businessman_crossing_street_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "trang": "https://commons.wikimedia.org/wiki/File:Businessman_crossing_street_(Unsplash).jpg",
-   "tieu_de": "File:Businessman crossing street (Unsplash).jpg",
+   "ten": "ch-20",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Woman_yoga_pose_sunrise_%28Unsplash%29.jpg/1920px-Woman_yoga_pose_sunrise_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Woman_yoga_pose_sunrise_(Unsplash).jpg",
+   "tieu_de": "File:Woman yoga pose sunrise (Unsplash).jpg",
    "giay_phep": "CC0",
    "focus": [
-    50,
-    100
+    56,
+    50
    ],
-   "alt_vi": "Người đàn ông mặc vest bước về phía toà nhà lớn",
-   "alt_en": "A man in a suit walking towards a large building"
+   "alt_vi": "Cô gái giơ tay giữa đồng cỏ lúc hoàng hôn",
+   "alt_en": "A woman raising her arms in a meadow at sunset"
   }
  ]
 }
