@@ -28,7 +28,7 @@ jobs:
           python3 -m pip install -q pillow
           set -- $VIEC
           echo "VIEC_TEN=$1" >> "$GITHUB_ENV"
-          python3 tools/anh-tu/tim_pixabay.py "$1" /tmp/ra "$2" 2>&1 | tee /tmp/thu-anh-pixabay.log
+          python3 tools/anh-tu/tim_pixabay_dot2.py "$1" /tmp/ra "$2" 1/1 2>&1 | tee /tmp/thu-anh-pixabay.log
       - name: Ghi kết quả vào nhánh ci-results
         if: always()
         env:

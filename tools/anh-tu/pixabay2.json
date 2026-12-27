@@ -1,0 +1,2802 @@
+[
+{
+"n": 5,
+"de": "Italien",
+"q": "colosseum"
+},
+{
+"n": 8,
+"de": "Polen",
+"q": "krakow"
+},
+{
+"n": 18,
+"de": "das Formular",
+"q": "form pen"
+},
+{
+"n": 20,
+"de": "die Hausnummer",
+"q": "house number"
+},
+{
+"n": 26,
+"de": "der Sohn",
+"q": "father son"
+},
+{
+"n": 28,
+"de": "der Freund",
+"q": "male friends"
+},
+{
+"n": 30,
+"de": "das Foto",
+"q": "photo prints polaroid"
+},
+{
+"n": 31,
+"de": "die Lehrerin",
+"q": "woman teacher"
+},
+{
+"n": 32,
+"de": "der Student",
+"q": "student man"
+},
+{
+"n": 33,
+"de": "die Studentin",
+"q": "student woman library"
+},
+{
+"n": 36,
+"de": "der Krankenpfleger",
+"q": "male nurse"
+},
+{
+"n": 37,
+"de": "die Köchin",
+"q": "woman chef kitchen"
+},
+{
+"n": 38,
+"de": "die Verkäuferin",
+"q": "saleswoman shop"
+},
+{
+"n": 39,
+"de": "die Elektrikerin",
+"q": "woman electrician"
+},
+{
+"n": 41,
+"de": "die Informatikerin",
+"q": "woman programmer"
+},
+{
+"n": 43,
+"de": "die Ingenieurin",
+"q": "woman engineer helmet"
+},
+{
+"n": 45,
+"de": "die Friseurin",
+"q": "hairdresser woman"
+},
+{
+"n": 50,
+"de": "das Bild",
+"q": "picture frame wall"
+},
+{
+"n": 52,
+"de": "der Cent",
+"q": "cent coins"
+},
+{
+"n": 53,
+"de": "der Einkaufszettel",
+"q": "shopping list"
+},
+{
+"n": 60,
+"de": "der Kartoffelsalat",
+"q": "potato salad"
+},
+{
+"n": 62,
+"de": "die Rechnung",
+"q": "restaurant bill"
+},
+{
+"n": 63,
+"de": "das Trinkgeld",
+"q": "tip coins"
+},
+{
+"n": 69,
+"de": "die Pause",
+"q": "coffee break"
+},
+{
+"n": 71,
+"de": "die Einladung",
+"q": "invitation card"
+},
+{
+"n": 77,
+"de": "der Test",
+"q": "exam paper"
+},
+{
+"n": 78,
+"de": "der Eingang",
+"q": "entrance door"
+},
+{
+"n": 81,
+"de": "das Kinderzimmer",
+"q": "children room"
+},
+{
+"n": 82,
+"de": "der Aufzug",
+"q": "elevator"
+},
+{
+"n": 85,
+"de": "die Post",
+"q": "post office"
+},
+{
+"n": 86,
+"de": "die Bank",
+"q": "bank building"
+},
+{
+"n": 87,
+"de": "der Platz",
+"q": "market square town"
+},
+{
+"n": 88,
+"de": "der Parkplatz",
+"q": "parking cars"
+},
+{
+"n": 92,
+"de": "die Fahrkarte",
+"q": "train ticket"
+},
+{
+"n": 93,
+"de": "der Fahrplan",
+"q": "departure board station"
+},
+{
+"n": 94,
+"de": "die Abfahrt",
+"q": "train station"
+},
+{
+"n": 97,
+"de": "der Kunde",
+"q": "customer store"
+},
+{
+"n": 98,
+"de": "die Umkleidekabine",
+"q": "fitting room"
+},
+{
+"n": 99,
+"de": "das Sonderangebot",
+"q": "sale"
+},
+{
+"n": 100,
+"de": "die Quittung",
+"q": "receipt"
+},
+{
+"n": 102,
+"de": "die Nase",
+"q": "nose"
+},
+{
+"n": 103,
+"de": "der Zahn",
+"q": "teeth smile"
+},
+{
+"n": 104,
+"de": "der Hals",
+"q": "neck"
+},
+{
+"n": 105,
+"de": "der Rücken",
+"q": "back woman"
+},
+{
+"n": 111,
+"de": "der Husten",
+"q": "cough"
+},
+{
+"n": 114,
+"de": "die Praxis",
+"q": "doctor office"
+},
+{
+"n": 115,
+"de": "der Patient",
+"q": "hospital patient"
+},
+{
+"n": 116,
+"de": "das Rezept",
+"q": "medical prescription"
+},
+{
+"n": 117,
+"de": "der Apotheker",
+"q": "pharmacist"
+},
+{
+"n": 118,
+"de": "der Hustensaft",
+"q": "cough syrup spoon"
+},
+{
+"n": 123,
+"de": "die Temperatur",
+"q": "thermometer"
+},
+{
+"n": 132,
+"de": "das Einzelzimmer",
+"q": "hotel single bed"
+},
+{
+"n": 134,
+"de": "der Gast",
+"q": "guests dinner"
+},
+{
+"n": 136,
+"de": "der Kollege",
+"q": "colleagues office"
+},
+{
+"n": 137,
+"de": "der Taxifahrer",
+"q": "taxi driver"
+},
+{
+"n": 138,
+"de": "die Sekretärin",
+"q": "secretary"
+},
+{
+"n": 139,
+"de": "der Journalist",
+"q": "journalist microphone"
+},
+{
+"n": 140,
+"de": "die Prüfung",
+"q": "exam students"
+},
+{
+"n": 141,
+"de": "die Liste",
+"q": "checklist"
+},
+{
+"n": 142,
+"de": "der Sprachkurs",
+"q": "classroom adults"
+},
+{
+"n": 150,
+"de": "der Schinken",
+"q": "ham"
+},
+{
+"n": 151,
+"de": "das Kaffeehaus",
+"q": "vienna coffee house"
+},
+{
+"n": 160,
+"de": "das Interview",
+"q": "interview microphone"
+},
+{
+"n": 161,
+"de": "die Notiz",
+"q": "sticky notes"
+},
+{
+"n": 163,
+"de": "alt",
+"q": "old man"
+},
+{
+"n": 164,
+"de": "jung",
+"q": "young woman"
+},
+{
+"n": 180,
+"de": "grau",
+"q": "grey stone wall"
+},
+{
+"n": 183,
+"de": "kaufen",
+"q": "shopping bags"
+},
+{
+"n": 187,
+"de": "lecker",
+"q": "delicious food"
+},
+{
+"n": 191,
+"de": "gesund",
+"q": "healthy food"
+},
+{
+"n": 195,
+"de": "aufstehen",
+"q": "waking up bed"
+},
+{
+"n": 196,
+"de": "duschen",
+"q": "taking shower"
+},
+{
+"n": 198,
+"de": "einkaufen",
+"q": "supermarket shopping"
+},
+{
+"n": 201,
+"de": "aufräumen",
+"q": "cleaning room"
+},
+{
+"n": 212,
+"de": "warten",
+"q": "waiting station"
+},
+{
+"n": 213,
+"de": "telefonieren",
+"q": "woman phone"
+},
+{
+"n": 214,
+"de": "verboten",
+"q": "no entry sign"
+},
+{
+"n": 216,
+"de": "laut",
+"q": "megaphone"
+},
+{
+"n": 220,
+"de": "öffnen",
+"q": "open door"
+},
+{
+"n": 230,
+"de": "umziehen",
+"q": "moving boxes"
+},
+{
+"n": 233,
+"de": "einsteigen",
+"q": "train door"
+},
+{
+"n": 241,
+"de": "anprobieren",
+"q": "woman trying clothes"
+},
+{
+"n": 245,
+"de": "krank",
+"q": "sick bed"
+},
+{
+"n": 253,
+"de": "regnen",
+"q": "rain"
+},
+{
+"n": 261,
+"de": "nass",
+"q": "wet dog"
+},
+{
+"n": 266,
+"de": "langweilig",
+"q": "bored"
+},
+{
+"n": 267,
+"de": "anstrengend",
+"q": "climbing mountain"
+},
+{
+"n": 280,
+"de": "präsentieren",
+"q": "presentation speaker"
+},
+{
+"n": 282,
+"de": "der Umzugswagen",
+"q": "moving truck"
+},
+{
+"n": 283,
+"de": "der Karton",
+"q": "cardboard box"
+},
+{
+"n": 284,
+"de": "die Kiste",
+"q": "wooden crate"
+},
+{
+"n": 287,
+"de": "der Mietvertrag",
+"q": "contract signing"
+},
+{
+"n": 288,
+"de": "das Geschirr",
+"q": "dishes plates"
+},
+{
+"n": 294,
+"de": "die Mülltonne",
+"q": "garbage bins"
+},
+{
+"n": 295,
+"de": "der Glascontainer",
+"q": "glass recycling container"
+},
+{
+"n": 297,
+"de": "der Lärm",
+"q": "noise"
+},
+{
+"n": 300,
+"de": "der Staubsauger",
+"q": "vacuum cleaner"
+},
+{
+"n": 304,
+"de": "die Mülltrennung",
+"q": "waste separation bins"
+},
+{
+"n": 306,
+"de": "der Zettel",
+"q": "note paper"
+},
+{
+"n": 307,
+"de": "das Lotto",
+"q": "lottery"
+},
+{
+"n": 308,
+"de": "die Steckdose",
+"q": "power socket"
+},
+{
+"n": 313,
+"de": "die Leiter",
+"q": "ladder"
+},
+{
+"n": 316,
+"de": "die Schraube",
+"q": "screws"
+},
+{
+"n": 318,
+"de": "der Rahmen",
+"q": "picture frame"
+},
+{
+"n": 320,
+"de": "der Haken",
+"q": "hook"
+},
+{
+"n": 321,
+"de": "die Kommode",
+"q": "chest of drawers"
+},
+{
+"n": 324,
+"de": "der Schalter",
+"q": "light switch"
+},
+{
+"n": 325,
+"de": "das Kabel",
+"q": "cable"
+},
+{
+"n": 326,
+"de": "das WLAN",
+"q": "wifi"
+},
+{
+"n": 327,
+"de": "das Möbelhaus",
+"q": "furniture store"
+},
+{
+"n": 328,
+"de": "der Baumarkt",
+"q": "hardware store"
+},
+{
+"n": 331,
+"de": "der Dachboden",
+"q": "attic"
+},
+{
+"n": 334,
+"de": "der Mülleimer",
+"q": "trash can"
+},
+{
+"n": 336,
+"de": "der Handwerker",
+"q": "craftsman"
+},
+{
+"n": 339,
+"de": "die Badewanne",
+"q": "bathtub"
+},
+{
+"n": 343,
+"de": "das Menü",
+"q": "restaurant menu"
+},
+{
+"n": 344,
+"de": "die Kellnerin",
+"q": "waitress"
+},
+{
+"n": 346,
+"de": "das Messer",
+"q": "knife kitchen"
+},
+{
+"n": 349,
+"de": "die Serviette",
+"q": "napkin"
+},
+{
+"n": 350,
+"de": "die Scheibe",
+"q": "bread slice"
+},
+{
+"n": 351,
+"de": "der Bund",
+"q": "asparagus"
+},
+{
+"n": 354,
+"de": "die Tischdecke",
+"q": "tablecloth"
+},
+{
+"n": 358,
+"de": "der Esslöffel",
+"q": "tablespoon"
+},
+{
+"n": 360,
+"de": "die Pfanne",
+"q": "frying pan"
+},
+{
+"n": 363,
+"de": "der Backofen",
+"q": "oven"
+},
+{
+"n": 364,
+"de": "der Deckel",
+"q": "pot lid"
+},
+{
+"n": 365,
+"de": "der Teig",
+"q": "dough"
+},
+{
+"n": 369,
+"de": "der Essig",
+"q": "vinegar bottle"
+},
+{
+"n": 376,
+"de": "der Lebenslauf",
+"q": "resume"
+},
+{
+"n": 377,
+"de": "das Vorstellungsgespräch",
+"q": "job interview"
+},
+{
+"n": 378,
+"de": "der Führerschein",
+"q": "driver license"
+},
+{
+"n": 381,
+"de": "das Fitnessstudio",
+"q": "gym"
+},
+{
+"n": 383,
+"de": "der Trainer",
+"q": "coach football"
+},
+{
+"n": 389,
+"de": "der Muskel",
+"q": "muscle arm"
+},
+{
+"n": 393,
+"de": "der Hausarzt",
+"q": "doctor"
+},
+{
+"n": 395,
+"de": "die Impfung",
+"q": "vaccination"
+},
+{
+"n": 396,
+"de": "der Blutdruck",
+"q": "blood pressure"
+},
+{
+"n": 398,
+"de": "das Pflaster",
+"q": "adhesive bandage"
+},
+{
+"n": 399,
+"de": "der Verband",
+"q": "bandage"
+},
+{
+"n": 407,
+"de": "die Lehrerin",
+"q": "teacher blackboard"
+},
+{
+"n": 409,
+"de": "das Referat",
+"q": "student presentation"
+},
+{
+"n": 410,
+"de": "der Schulhof",
+"q": "schoolyard"
+},
+{
+"n": 411,
+"de": "die Mathematik",
+"q": "mathematics"
+},
+{
+"n": 414,
+"de": "die Geografie",
+"q": "globe map"
+},
+{
+"n": 419,
+"de": "das Album",
+"q": "photo album"
+},
+{
+"n": 420,
+"de": "das Ziel",
+"q": "target"
+},
+{
+"n": 422,
+"de": "der Gutschein",
+"q": "voucher gift"
+},
+{
+"n": 424,
+"de": "das Geschenkpapier",
+"q": "wrapping paper"
+},
+{
+"n": 429,
+"de": "das Armband",
+"q": "bracelet"
+},
+{
+"n": 431,
+"de": "das Parfüm",
+"q": "perfume"
+},
+{
+"n": 434,
+"de": "das Kochbuch",
+"q": "cookbook"
+},
+{
+"n": 447,
+"de": "der Glühwein",
+"q": "mulled wine"
+},
+{
+"n": 453,
+"de": "die Briefmarke",
+"q": "postage stamp"
+},
+{
+"n": 462,
+"de": "der Zoo",
+"q": "zoo"
+},
+{
+"n": 464,
+"de": "das Hallenbad",
+"q": "indoor swimming pool"
+},
+{
+"n": 466,
+"de": "der Radweg",
+"q": "bike lane"
+},
+{
+"n": 474,
+"de": "die Geldbörse",
+"q": "purse"
+},
+{
+"n": 475,
+"de": "der Reißverschluss",
+"q": "zipper"
+},
+{
+"n": 482,
+"de": "die Baumwolle",
+"q": "cotton"
+},
+{
+"n": 487,
+"de": "der Akku",
+"q": "battery"
+},
+{
+"n": 493,
+"de": "das Navi",
+"q": "car navigation"
+},
+{
+"n": 501,
+"de": "der Fahrkartenautomat",
+"q": "ticket machine"
+},
+{
+"n": 504,
+"de": "der Regionalzug",
+"q": "regional train"
+},
+{
+"n": 505,
+"de": "der ICE",
+"q": "high speed train"
+},
+{
+"n": 509,
+"de": "das Handgepäck",
+"q": "hand luggage"
+},
+{
+"n": 514,
+"de": "die Panne",
+"q": "car breakdown"
+},
+{
+"n": 522,
+"de": "das Päckchen",
+"q": "parcel"
+},
+{
+"n": 523,
+"de": "der Briefträger",
+"q": "mailman"
+},
+{
+"n": 524,
+"de": "die Kopie",
+"q": "copier"
+},
+{
+"n": 527,
+"de": "die Oma",
+"q": "grandmother"
+},
+{
+"n": 528,
+"de": "der Abschied",
+"q": "goodbye"
+},
+{
+"n": 543,
+"de": "einpacken",
+"q": "packing"
+},
+{
+"n": 544,
+"de": "klingeln",
+"q": "door bell"
+},
+{
+"n": 545,
+"de": "streichen",
+"q": "painting wall roller"
+},
+{
+"n": 546,
+"de": "heben",
+"q": "weightlifting"
+},
+{
+"n": 548,
+"de": "putzen",
+"q": "cleaning cloth"
+},
+{
+"n": 549,
+"de": "sauber",
+"q": "clean kitchen"
+},
+{
+"n": 550,
+"de": "abwaschen",
+"q": "washing dishes"
+},
+{
+"n": 552,
+"de": "gießen",
+"q": "watering plants"
+},
+{
+"n": 553,
+"de": "klopfen",
+"q": "knocking door"
+},
+{
+"n": 555,
+"de": "weinen",
+"q": "crying child"
+},
+{
+"n": 557,
+"de": "wütend",
+"q": "angry"
+},
+{
+"n": 560,
+"de": "gewinnen",
+"q": "trophy winner"
+},
+{
+"n": 563,
+"de": "schieben",
+"q": "pushing shopping cart"
+},
+{
+"n": 564,
+"de": "ziehen",
+"q": "pulling rope"
+},
+{
+"n": 565,
+"de": "zusammenbauen",
+"q": "assembling furniture"
+},
+{
+"n": 570,
+"de": "voll",
+"q": "full glass"
+},
+{
+"n": 579,
+"de": "schälen",
+"q": "peeling"
+},
+{
+"n": 583,
+"de": "servieren",
+"q": "waiter serving"
+},
+{
+"n": 584,
+"de": "unterschreiben",
+"q": "signing document"
+},
+{
+"n": 585,
+"de": "gestresst",
+"q": "stress"
+},
+{
+"n": 589,
+"de": "schwitzen",
+"q": "sweat"
+},
+{
+"n": 591,
+"de": "messen",
+"q": "measuring tape"
+},
+{
+"n": 621,
+"de": "sammeln",
+"q": "collecting mushrooms"
+},
+{
+"n": 622,
+"de": "bauen",
+"q": "building blocks"
+},
+{
+"n": 624,
+"de": "werfen",
+"q": "throwing ball"
+},
+{
+"n": 632,
+"de": "die Einbauküche",
+"q": "fitted kitchen"
+},
+{
+"n": 634,
+"de": "das Dachgeschoss",
+"q": "attic apartment"
+},
+{
+"n": 635,
+"de": "die Terrasse",
+"q": "terrace"
+},
+{
+"n": 636,
+"de": "der Grundriss",
+"q": "floor plan"
+},
+{
+"n": 638,
+"de": "die Tiefgarage",
+"q": "underground parking"
+},
+{
+"n": 639,
+"de": "der Kinderwagen",
+"q": "baby stroller"
+},
+{
+"n": 640,
+"de": "das Altpapier",
+"q": "waste paper"
+},
+{
+"n": 644,
+"de": "die Journalistin",
+"q": "reporter woman"
+},
+{
+"n": 647,
+"de": "der Chat",
+"q": "smartphone chat"
+},
+{
+"n": 649,
+"de": "der Geselle",
+"q": "carpenter"
+},
+{
+"n": 650,
+"de": "der Druck",
+"q": "pressure gauge"
+},
+{
+"n": 654,
+"de": "der Notausgang",
+"q": "emergency exit"
+},
+{
+"n": 655,
+"de": "der Feuerlöscher",
+"q": "fire extinguisher"
+},
+{
+"n": 662,
+"de": "die LED-Lampe",
+"q": "led lamp"
+},
+{
+"n": 663,
+"de": "das Recycling",
+"q": "recycling"
+},
+{
+"n": 669,
+"de": "die Abgase",
+"q": "exhaust pipe"
+},
+{
+"n": 671,
+"de": "das Elektroauto",
+"q": "electric car charging"
+},
+{
+"n": 676,
+"de": "die Grünfläche",
+"q": "green park"
+},
+{
+"n": 678,
+"de": "das Lastenrad",
+"q": "cargo bike"
+},
+{
+"n": 680,
+"de": "das Turnier",
+"q": "chess tournament"
+},
+{
+"n": 681,
+"de": "der Wettkampf",
+"q": "race competition"
+},
+{
+"n": 688,
+"de": "das Tischtennis",
+"q": "table tennis"
+},
+{
+"n": 690,
+"de": "die Spende",
+"q": "donation"
+},
+{
+"n": 691,
+"de": "die Senioren",
+"q": "senior citizens"
+},
+{
+"n": 692,
+"de": "der Rettungsdienst",
+"q": "ambulance"
+},
+{
+"n": 698,
+"de": "das Röntgenbild",
+"q": "x-ray"
+},
+{
+"n": 701,
+"de": "die Physiotherapie",
+"q": "physiotherapy"
+},
+{
+"n": 702,
+"de": "der Nacken",
+"q": "neck back"
+},
+{
+"n": 704,
+"de": "das Fett",
+"q": "butter"
+},
+{
+"n": 706,
+"de": "das Vollkornbrot",
+"q": "whole grain bread"
+},
+{
+"n": 708,
+"de": "die Balance",
+"q": "balance stones"
+},
+{
+"n": 710,
+"de": "die Sauna",
+"q": "sauna"
+},
+{
+"n": 711,
+"de": "die Radtour",
+"q": "bicycle tour"
+},
+{
+"n": 713,
+"de": "die Ware",
+"q": "supermarket shelf"
+},
+{
+"n": 715,
+"de": "das Ladegerät",
+"q": "phone charger"
+},
+{
+"n": 722,
+"de": "die Rezeption",
+"q": "hotel reception"
+},
+{
+"n": 724,
+"de": "die Landung",
+"q": "airplane landing"
+},
+{
+"n": 725,
+"de": "der Abflug",
+"q": "airplane takeoff"
+},
+{
+"n": 726,
+"de": "die Bordkarte",
+"q": "boarding pass"
+},
+{
+"n": 732,
+"de": "die Gebrauchsanweisung",
+"q": "instructions"
+},
+{
+"n": 738,
+"de": "der Fingerabdruck",
+"q": "fingerprint"
+},
+{
+"n": 739,
+"de": "der Enkel",
+"q": "grandfather child"
+},
+{
+"n": 745,
+"de": "die Videokonferenz",
+"q": "video conference"
+},
+{
+"n": 755,
+"de": "die Kita",
+"q": "kindergarten"
+},
+{
+"n": 758,
+"de": "das Diagramm",
+"q": "chart diagram"
+},
+{
+"n": 759,
+"de": "der Vortrag",
+"q": "lecture"
+},
+{
+"n": 760,
+"de": "die Sekunde",
+"q": "stopwatch"
+},
+{
+"n": 762,
+"de": "der Podcast",
+"q": "podcast"
+},
+{
+"n": 772,
+"de": "der Maler",
+"q": "house painter"
+},
+{
+"n": 774,
+"de": "der Künstler",
+"q": "painter man"
+},
+{
+"n": 775,
+"de": "die Künstlerin",
+"q": "painter woman"
+},
+{
+"n": 778,
+"de": "der Polizist",
+"q": "policeman"
+},
+{
+"n": 779,
+"de": "die Polizistin",
+"q": "policewoman"
+},
+{
+"n": 782,
+"de": "die Pflegerin",
+"q": "nurse"
+},
+{
+"n": 784,
+"de": "die Zeichnung",
+"q": "pencil drawing"
+},
+{
+"n": 786,
+"de": "der Schauspieler",
+"q": "actor theatre"
+},
+{
+"n": 788,
+"de": "das Gehirn",
+"q": "brain"
+},
+{
+"n": 793,
+"de": "der Wohnwagen",
+"q": "caravan trailer"
+},
+{
+"n": 794,
+"de": "der Kindersitz",
+"q": "child car seat"
+},
+{
+"n": 797,
+"de": "der Kofferraum",
+"q": "car trunk open"
+},
+{
+"n": 807,
+"de": "die Warnweste",
+"q": "reflective vest"
+},
+{
+"n": 809,
+"de": "das Fahrradschloss",
+"q": "bicycle lock"
+},
+{
+"n": 813,
+"de": "das Pedal",
+"q": "bicycle pedal"
+},
+{
+"n": 814,
+"de": "der Motorradfahrer / die Motorradfahrerin",
+"q": "motorcyclist"
+},
+{
+"n": 816,
+"de": "der Roller",
+"q": "kick scooter"
+},
+{
+"n": 818,
+"de": "der Fährhafen",
+"q": "ferry terminal"
+},
+{
+"n": 821,
+"de": "das Rettungsboot",
+"q": "lifeboat"
+},
+{
+"n": 823,
+"de": "der Kapitän",
+"q": "ship captain"
+},
+{
+"n": 826,
+"de": "die Schwimmweste",
+"q": "life jacket"
+},
+{
+"n": 827,
+"de": "die Boje",
+"q": "buoy sea"
+},
+{
+"n": 829,
+"de": "der Rettungsring",
+"q": "lifebuoy ring"
+},
+{
+"n": 831,
+"de": "das Schlauchboot",
+"q": "inflatable boat"
+},
+{
+"n": 842,
+"de": "das Einzelhaus",
+"q": "house"
+},
+{
+"n": 843,
+"de": "der Bauernhof",
+"q": "farm house"
+},
+{
+"n": 845,
+"de": "der Stecker",
+"q": "electric plug"
+},
+{
+"n": 846,
+"de": "die Veranda",
+"q": "porch"
+},
+{
+"n": 850,
+"de": "der Deckenventilator",
+"q": "ceiling fan"
+},
+{
+"n": 852,
+"de": "der Holzofen",
+"q": "wood stove fire"
+},
+{
+"n": 855,
+"de": "das Schlafsofa",
+"q": "sofa bed"
+},
+{
+"n": 863,
+"de": "die Rührschüssel",
+"q": "mixing bowl"
+},
+{
+"n": 865,
+"de": "die Reibe",
+"q": "grater"
+},
+{
+"n": 866,
+"de": "das Nudelholz",
+"q": "rolling pin"
+},
+{
+"n": 868,
+"de": "das Sieb",
+"q": "colander"
+},
+{
+"n": 869,
+"de": "der Korkenzieher",
+"q": "corkscrew"
+},
+{
+"n": 870,
+"de": "das Küchenmesser",
+"q": "kitchen knife"
+},
+{
+"n": 874,
+"de": "der Schneebesen",
+"q": "whisk"
+},
+{
+"n": 876,
+"de": "der Holzlöffel",
+"q": "wooden spoon"
+},
+{
+"n": 877,
+"de": "der Mikrowellenherd",
+"q": "microwave oven"
+},
+{
+"n": 880,
+"de": "die Sektflöte",
+"q": "champagne flute"
+},
+{
+"n": 881,
+"de": "die Pfeffermühle",
+"q": "pepper mill"
+},
+{
+"n": 882,
+"de": "der Salzstreuer",
+"q": "salt shaker"
+},
+{
+"n": 885,
+"de": "das Einzelbett",
+"q": "single bed"
+},
+{
+"n": 889,
+"de": "das Etagenbett",
+"q": "bunk bed"
+},
+{
+"n": 890,
+"de": "der Föhn",
+"q": "hair dryer"
+},
+{
+"n": 893,
+"de": "die Nachttischlampe",
+"q": "bedside lamp"
+},
+{
+"n": 894,
+"de": "die Matratze",
+"q": "mattress"
+},
+{
+"n": 895,
+"de": "das Badetuch",
+"q": "bath towels"
+},
+{
+"n": 898,
+"de": "die Rolle Toilettenpapier",
+"q": "toilet paper"
+},
+{
+"n": 899,
+"de": "der Kompost",
+"q": "compost"
+},
+{
+"n": 901,
+"de": "das Blumenbeet",
+"q": "flowerbed"
+},
+{
+"n": 902,
+"de": "der Gärtner / die Gärtnerin",
+"q": "gardener"
+},
+{
+"n": 904,
+"de": "die Gießkanne",
+"q": "watering can"
+},
+{
+"n": 905,
+"de": "der Gartenschlauch",
+"q": "garden hose"
+},
+{
+"n": 909,
+"de": "das Gartenhaus",
+"q": "garden shed"
+},
+{
+"n": 910,
+"de": "der Schubkarren",
+"q": "wheelbarrow"
+},
+{
+"n": 911,
+"de": "der Spaten",
+"q": "spade digging"
+},
+{
+"n": 916,
+"de": "das Vogelhäuschen",
+"q": "birdhouse"
+},
+{
+"n": 921,
+"de": "die Geschirrspülmaschine",
+"q": "dishwasher"
+},
+{
+"n": 922,
+"de": "das Bügeleisen",
+"q": "iron clothes"
+},
+{
+"n": 929,
+"de": "der Couscous",
+"q": "couscous"
+},
+{
+"n": 931,
+"de": "das Ketchup",
+"q": "ketchup"
+},
+{
+"n": 932,
+"de": "die Orangenmarmelade",
+"q": "orange marmalade"
+},
+{
+"n": 933,
+"de": "die Mayonnaise",
+"q": "mayonnaise"
+},
+{
+"n": 937,
+"de": "der Kartoffelchip",
+"q": "potato chips"
+},
+{
+"n": 943,
+"de": "die Stachelbeere",
+"q": "gooseberries"
+},
+{
+"n": 948,
+"de": "die Passionsfrucht",
+"q": "passion fruit"
+},
+{
+"n": 949,
+"de": "die schwarze Johannisbeere",
+"q": "blackcurrant"
+},
+{
+"n": 950,
+"de": "die Kiwi",
+"q": "kiwi fruit"
+},
+{
+"n": 951,
+"de": "der Pfirsich",
+"q": "peach"
+},
+{
+"n": 956,
+"de": "die rote Johannisbeere",
+"q": "red currants"
+},
+{
+"n": 959,
+"de": "der Blumenkohl",
+"q": "cauliflower"
+},
+{
+"n": 960,
+"de": "der Blattsalat",
+"q": "lettuce"
+},
+{
+"n": 962,
+"de": "der Sellerie",
+"q": "celery"
+},
+{
+"n": 965,
+"de": "die Rote Bete",
+"q": "beetroot"
+},
+{
+"n": 968,
+"de": "der Brokkoli",
+"q": "broccoli"
+},
+{
+"n": 975,
+"de": "der Lauch",
+"q": "leek"
+},
+{
+"n": 976,
+"de": "die Makrele",
+"q": "mackerel fish"
+},
+{
+"n": 977,
+"de": "die Forelle",
+"q": "trout"
+},
+{
+"n": 979,
+"de": "der Thunfisch",
+"q": "tuna"
+},
+{
+"n": 980,
+"de": "die Sardine",
+"q": "sardines"
+},
+{
+"n": 981,
+"de": "die Venusmuschel",
+"q": "clams"
+},
+{
+"n": 989,
+"de": "der Tintenfisch",
+"q": "squid"
+},
+{
+"n": 995,
+"de": "der Speck",
+"q": "bacon"
+},
+{
+"n": 997,
+"de": "das Rippchen",
+"q": "ribs barbecue"
+},
+{
+"n": 999,
+"de": "der Bäcker / die Bäckerin",
+"q": "baker"
+},
+{
+"n": 1002,
+"de": "die Obsttorte",
+"q": "fruit tart"
+},
+{
+"n": 1005,
+"de": "der Apfelstrudel",
+"q": "apple strudel"
+},
+{
+"n": 1007,
+"de": "die Schwarzwälder Kirschtorte",
+"q": "black forest cake"
+},
+{
+"n": 1012,
+"de": "der Stollen",
+"q": "stollen christmas"
+},
+{
+"n": 1014,
+"de": "die Sojamilch",
+"q": "soy milk"
+},
+{
+"n": 1015,
+"de": "das Lätzchen",
+"q": "baby bib"
+},
+{
+"n": 1020,
+"de": "der Sportwagen",
+"q": "stroller"
+},
+{
+"n": 1021,
+"de": "die Seide",
+"q": "silk fabric"
+},
+{
+"n": 1024,
+"de": "der Bademantel",
+"q": "bathrobe"
+},
+{
+"n": 1025,
+"de": "die Latzhose",
+"q": "dungarees"
+},
+{
+"n": 1026,
+"de": "der Schlafanzug",
+"q": "pajamas"
+},
+{
+"n": 1029,
+"de": "die Krawatte",
+"q": "necktie"
+},
+{
+"n": 1031,
+"de": "die Regenjacke",
+"q": "raincoat"
+},
+{
+"n": 1034,
+"de": "der Hosenträger",
+"q": "suspenders"
+},
+{
+"n": 1042,
+"de": "der Werkzeugkasten",
+"q": "toolbox"
+},
+{
+"n": 1045,
+"de": "der Farbroller",
+"q": "paint roller"
+},
+{
+"n": 1047,
+"de": "die Zange",
+"q": "pliers"
+},
+{
+"n": 1050,
+"de": "der Schraubenzieher",
+"q": "screwdriver"
+},
+{
+"n": 1053,
+"de": "die Wasserwaage",
+"q": "spirit level"
+},
+{
+"n": 1060,
+"de": "das Rührei",
+"q": "scrambled eggs"
+},
+{
+"n": 1065,
+"de": "die Bratkartoffel",
+"q": "roasted potatoes"
+},
+{
+"n": 1068,
+"de": "der Kartoffelbrei",
+"q": "mashed potatoes"
+},
+{
+"n": 1070,
+"de": "die Erbsensuppe",
+"q": "pea soup"
+},
+{
+"n": 1071,
+"de": "der Kartoffelpuffer",
+"q": "potato pancakes"
+},
+{
+"n": 1076,
+"de": "der Kebab",
+"q": "kebab"
+},
+{
+"n": 1077,
+"de": "die Currywurst",
+"q": "currywurst"
+},
+{
+"n": 1079,
+"de": "der Wrap",
+"q": "wrap tortilla"
+},
+{
+"n": 1080,
+"de": "der Campingkocher",
+"q": "camping stove"
+},
+{
+"n": 1081,
+"de": "der Campingstuhl",
+"q": "camping chair"
+},
+{
+"n": 1084,
+"de": "der Schlafsack",
+"q": "sleeping bag"
+},
+{
+"n": 1089,
+"de": "der Wasserball",
+"q": "beach ball"
+},
+{
+"n": 1094,
+"de": "die Sandburg",
+"q": "sandcastle"
+},
+{
+"n": 1100,
+"de": "die CD",
+"q": "cd disc"
+},
+{
+"n": 1106,
+"de": "die Klarinette",
+"q": "clarinet"
+},
+{
+"n": 1109,
+"de": "die Flöte",
+"q": "flute"
+},
+{
+"n": 1110,
+"de": "die Harfe",
+"q": "harp"
+},
+{
+"n": 1112,
+"de": "die Mundharmonika",
+"q": "harmonica"
+},
+{
+"n": 1115,
+"de": "die Posaune",
+"q": "trombone"
+},
+{
+"n": 1119,
+"de": "das Xylofon",
+"q": "xylophone"
+},
+{
+"n": 1120,
+"de": "der Dirigent / die Dirigentin",
+"q": "orchestra conductor"
+},
+{
+"n": 1122,
+"de": "der Sänger / die Sängerin",
+"q": "singer microphone"
+},
+{
+"n": 1123,
+"de": "das Kreuzworträtsel",
+"q": "crossword puzzle"
+},
+{
+"n": 1126,
+"de": "das Backgammon",
+"q": "backgammon"
+},
+{
+"n": 1135,
+"de": "die Stickerei",
+"q": "embroidery"
+},
+{
+"n": 1138,
+"de": "die Staffelei",
+"q": "easel"
+},
+{
+"n": 1146,
+"de": "die Sicherheitsnadel",
+"q": "safety pin"
+},
+{
+"n": 1149,
+"de": "die Medaille",
+"q": "medal"
+},
+{
+"n": 1152,
+"de": "die Trophäe",
+"q": "trophy"
+},
+{
+"n": 1153,
+"de": "der Fußballschuh",
+"q": "football boots"
+},
+{
+"n": 1164,
+"de": "der Tennisschläger",
+"q": "tennis racket"
+},
+{
+"n": 1170,
+"de": "die Schwimmbrille",
+"q": "swimming goggles"
+},
+{
+"n": 1171,
+"de": "der Rettungsschwimmer / die Rettungsschwimmerin",
+"q": "lifeguard"
+},
+{
+"n": 1186,
+"de": "die Lawine",
+"q": "avalanche"
+},
+{
+"n": 1205,
+"de": "das Bogenschießen",
+"q": "archery"
+},
+{
+"n": 1209,
+"de": "das Hockey",
+"q": "field hockey"
+},
+{
+"n": 1227,
+"de": "der Kanarienvogel",
+"q": "canary bird"
+},
+{
+"n": 1229,
+"de": "das Meerschweinchen",
+"q": "guinea pig"
+},
+{
+"n": 1230,
+"de": "der Hamster",
+"q": "hamster"
+},
+{
+"n": 1238,
+"de": "der Truthahn",
+"q": "turkey bird"
+},
+{
+"n": 1240,
+"de": "der Käfig",
+"q": "bird cage"
+},
+{
+"n": 1241,
+"de": "das Halsband",
+"q": "dog collar"
+},
+{
+"n": 1242,
+"de": "die Hundehütte",
+"q": "dog house"
+},
+{
+"n": 1248,
+"de": "der Gecko",
+"q": "gecko"
+},
+{
+"n": 1251,
+"de": "der Salamander",
+"q": "salamander"
+},
+{
+"n": 1256,
+"de": "der Dachs",
+"q": "badger"
+},
+{
+"n": 1257,
+"de": "die Fledermaus",
+"q": "bat animal"
+},
+{
+"n": 1258,
+"de": "das Wildschwein",
+"q": "wild boar"
+},
+{
+"n": 1260,
+"de": "der Hase",
+"q": "hare"
+},
+{
+"n": 1262,
+"de": "der Maulwurf",
+"q": "mole animal"
+},
+{
+"n": 1265,
+"de": "der Wolf",
+"q": "wolf"
+},
+{
+"n": 1266,
+"de": "der Bär",
+"q": "bear"
+},
+{
+"n": 1267,
+"de": "das Dromedar",
+"q": "dromedary"
+},
+{
+"n": 1268,
+"de": "der Schimpanse",
+"q": "chimpanzee"
+},
+{
+"n": 1276,
+"de": "das Nashorn",
+"q": "rhinoceros"
+},
+{
+"n": 1278,
+"de": "die Amsel",
+"q": "blackbird"
+},
+{
+"n": 1293,
+"de": "die Taube",
+"q": "white dove"
+},
+{
+"n": 1296,
+"de": "das Rotkehlchen",
+"q": "robin bird"
+},
+{
+"n": 1298,
+"de": "der Storch",
+"q": "stork"
+},
+{
+"n": 1308,
+"de": "der Regenwurm",
+"q": "earthworm"
+},
+{
+"n": 1309,
+"de": "die Fliege",
+"q": "housefly"
+},
+{
+"n": 1313,
+"de": "die Motte",
+"q": "moth"
+},
+{
+"n": 1317,
+"de": "die Wespe",
+"q": "wasp"
+},
+{
+"n": 1318,
+"de": "die Koralle",
+"q": "coral"
+},
+{
+"n": 1322,
+"de": "der Seehund",
+"q": "seal animal"
+},
+{
+"n": 1337,
+"de": "das Edelweiß",
+"q": "edelweiss"
+},
+{
+"n": 1338,
+"de": "die Hyazinthe",
+"q": "hyacinth"
+},
+{
+"n": 1339,
+"de": "die Iris",
+"q": "iris flower"
+},
+{
+"n": 1341,
+"de": "das Maiglöckchen",
+"q": "lily of the valley"
+},
+{
+"n": 1348,
+"de": "das Veilchen",
+"q": "violets"
+},
+{
+"n": 1358,
+"de": "der Schlamm",
+"q": "mud"
+},
+{
+"n": 1385,
+"de": "der Wintermantel",
+"q": "winter coat"
+},
+{
+"n": 1395,
+"de": "die Aktentasche",
+"q": "briefcase"
+},
+{
+"n": 1400,
+"de": "die Sonnencreme",
+"q": "sunscreen beach"
+},
+{
+"n": 1406,
+"de": "der Fußabtreter",
+"q": "doormat"
+},
+{
+"n": 1407,
+"de": "das Einfamilienhaus",
+"q": "detached house"
+},
+{
+"n": 1412,
+"de": "der Ventilator",
+"q": "fan"
+},
+{
+"n": 1413,
+"de": "der Bilderrahmen",
+"q": "picture frames"
+},
+{
+"n": 1420,
+"de": "der Mixer",
+"q": "blender smoothie"
+},
+{
+"n": 1421,
+"de": "der Wasserkocher",
+"q": "electric kettle"
+},
+{
+"n": 1423,
+"de": "der Küchenwecker",
+"q": "kitchen timer"
+},
+{
+"n": 1427,
+"de": "die Sanduhr",
+"q": "hourglass"
+},
+{
+"n": 1430,
+"de": "die Thermoskanne®",
+"q": "thermos"
+},
+{
+"n": 1431,
+"de": "der Trichter",
+"q": "funnel"
+},
+{
+"n": 1436,
+"de": "die Puppe",
+"q": "doll"
+},
+{
+"n": 1438,
+"de": "das Kuscheltier",
+"q": "stuffed animal"
+},
+{
+"n": 1445,
+"de": "der Duschkopf",
+"q": "shower head"
+},
+{
+"n": 1447,
+"de": "die Bürste",
+"q": "brush"
+},
+{
+"n": 1448,
+"de": "die Sprühflasche",
+"q": "spray bottle"
+},
+{
+"n": 1449,
+"de": "das Taschenmesser",
+"q": "pocket knife"
+},
+{
+"n": 1460,
+"de": "der Gemüsegarten",
+"q": "vegetable garden"
+},
+{
+"n": 1461,
+"de": "die Küchenkräuter",
+"q": "kitchen herbs pots"
+},
+{
+"n": 1472,
+"de": "der Feta",
+"q": "feta cheese"
+},
+{
+"n": 1473,
+"de": "die Eierschale",
+"q": "eggshell"
+},
+{
+"n": 1477,
+"de": "der geriebene Käse",
+"q": "grated cheese"
+},
+{
+"n": 1478,
+"de": "der Gouda",
+"q": "gouda cheese"
+},
+{
+"n": 1479,
+"de": "der Champignon",
+"q": "champignon mushrooms"
+},
+{
+"n": 1480,
+"de": "der Steinpilz",
+"q": "porcini mushroom"
+},
+{
+"n": 1483,
+"de": "der Kohlrabi",
+"q": "kohlrabi"
+},
+{
+"n": 1484,
+"de": "der Rhabarber",
+"q": "rhubarb"
+},
+{
+"n": 1485,
+"de": "der Fenchel",
+"q": "fennel"
+},
+{
+"n": 1489,
+"de": "die Frühlingszwiebel",
+"q": "spring onions"
+},
+{
+"n": 1492,
+"de": "der Rotkohl",
+"q": "red cabbage"
+},
+{
+"n": 1498,
+"de": "die Kichererbse",
+"q": "chickpeas"
+},
+{
+"n": 1500,
+"de": "die rote Linse",
+"q": "red lentils"
+},
+{
+"n": 1501,
+"de": "die Holunderbeere",
+"q": "elderberries"
+},
+{
+"n": 1502,
+"de": "die Preiselbeere",
+"q": "cranberries"
+},
+{
+"n": 1505,
+"de": "die Quitte",
+"q": "quince"
+},
+{
+"n": 1507,
+"de": "die Litschi",
+"q": "lychee"
+},
+{
+"n": 1508,
+"de": "die Feige",
+"q": "figs"
+},
+{
+"n": 1509,
+"de": "die Papaya",
+"q": "papaya"
+},
+{
+"n": 1514,
+"de": "die Clementine",
+"q": "clementine"
+},
+{
+"n": 1516,
+"de": "die Blutorange",
+"q": "blood orange"
+},
+{
+"n": 1520,
+"de": "die Erdnuss",
+"q": "peanuts"
+},
+{
+"n": 1522,
+"de": "die Rosine",
+"q": "raisins"
+},
+{
+"n": 1523,
+"de": "die Dattel",
+"q": "dates fruit"
+},
+{
+"n": 1525,
+"de": "der Nussknacker",
+"q": "nutcracker"
+},
+{
+"n": 1527,
+"de": "der Salbei",
+"q": "sage herb"
+},
+{
+"n": 1528,
+"de": "die Minze",
+"q": "mint leaves"
+},
+{
+"n": 1529,
+"de": "der Rosmarin",
+"q": "rosemary"
+},
+{
+"n": 1536,
+"de": "der Sternanis",
+"q": "star anise"
+},
+{
+"n": 1538,
+"de": "die Zimtrinde",
+"q": "cinnamon sticks"
+},
+{
+"n": 1539,
+"de": "die Kurkuma",
+"q": "turmeric"
+},
+{
+"n": 1540,
+"de": "das Currypulver",
+"q": "curry powder"
+},
+{
+"n": 1542,
+"de": "die Muskatnuss",
+"q": "nutmeg"
+},
+{
+"n": 1543,
+"de": "der Ingwer",
+"q": "ginger root"
+},
+{
+"n": 1544,
+"de": "die Sojasoße",
+"q": "soy sauce"
+},
+{
+"n": 1545,
+"de": "die / das Quinoa",
+"q": "quinoa"
+},
+{
+"n": 1546,
+"de": "der Hafer",
+"q": "oats"
+},
+{
+"n": 1549,
+"de": "die Spaghetti",
+"q": "spaghetti"
+},
+{
+"n": 1553,
+"de": "das Sauerteigbrot",
+"q": "sourdough bread"
+},
+{
+"n": 1554,
+"de": "der flüssige Honig",
+"q": "honey dipping"
+},
+{
+"n": 1556,
+"de": "die Erdnussbutter",
+"q": "peanut butter"
+},
+{
+"n": 1568,
+"de": "der Obstsalat",
+"q": "fruit salad"
+},
+{
+"n": 1572,
+"de": "der Milchshake",
+"q": "milkshake"
+},
+{
+"n": 1575,
+"de": "der / die Latte macchiato",
+"q": "latte macchiato"
+},
+{
+"n": 1590,
+"de": "der Haferbrei",
+"q": "porridge"
+},
+{
+"n": 1591,
+"de": "der Fruchtshake",
+"q": "smoothie"
+},
+{
+"n": 1593,
+"de": "das Gummibärchen",
+"q": "gummy bears"
+},
+{
+"n": 1597,
+"de": "die Zartbitterschokolade",
+"q": "dark chocolate"
+},
+{
+"n": 1601,
+"de": "der / das Hot Dog",
+"q": "hot dog"
+},
+{
+"n": 1603,
+"de": "die Lasagne",
+"q": "lasagna"
+},
+{
+"n": 1604,
+"de": "das Brathähnchen",
+"q": "roast chicken"
+},
+{
+"n": 1628,
+"de": "die Speiche",
+"q": "bicycle spokes"
+},
+{
+"n": 1629,
+"de": "das Zahnrad",
+"q": "gears cogwheel"
+},
+{
+"n": 1633,
+"de": "das Elektrofahrrad",
+"q": "electric bicycle"
+},
+{
+"n": 1635,
+"de": "der Müllwagen",
+"q": "garbage truck"
+},
+{
+"n": 1637,
+"de": "der Anhänger",
+"q": "trailer"
+},
+{
+"n": 1641,
+"de": "der Gabelstapler",
+"q": "forklift"
+},
+{
+"n": 1648,
+"de": "das Triebwerk",
+"q": "jet engine"
+},
+{
+"n": 1650,
+"de": "die Flugbegleiterin",
+"q": "flight attendant"
+},
+{
+"n": 1651,
+"de": "der Sicherheitsgurt",
+"q": "seat belt"
+},
+{
+"n": 1655,
+"de": "der Rollkoffer",
+"q": "suitcase wheels"
+},
+{
+"n": 1656,
+"de": "das Gepäckband",
+"q": "baggage carousel"
+},
+{
+"n": 1658,
+"de": "das Motorboot",
+"q": "motorboat"
+},
+{
+"n": 1659,
+"de": "der Katamaran",
+"q": "catamaran"
+},
+{
+"n": 1680,
+"de": "das Frühstücksbuffet",
+"q": "breakfast buffet"
+},
+{
+"n": 1687,
+"de": "der Spielzeugladen",
+"q": "toy store"
+},
+{
+"n": 1688,
+"de": "der Friseursalon",
+"q": "hair salon"
+},
+{
+"n": 1696,
+"de": "die Stadtmauer",
+"q": "city wall"
+},
+{
+"n": 1704,
+"de": "das Klettergerüst",
+"q": "climbing frame playground"
+},
+{
+"n": 1706,
+"de": "die Rutsche",
+"q": "slide playground"
+},
+{
+"n": 1710,
+"de": "das Reagenzglas",
+"q": "test tube"
+},
+{
+"n": 1712,
+"de": "das Mikroskop",
+"q": "microscope"
+},
+{
+"n": 1718,
+"de": "das Trampolin",
+"q": "trampoline"
+},
+{
+"n": 1719,
+"de": "der Bürostuhl",
+"q": "office chair"
+},
+{
+"n": 1720,
+"de": "die Pinnwand",
+"q": "pinboard"
+},
+{
+"n": 1721,
+"de": "der Terminkalender",
+"q": "planner diary"
+},
+{
+"n": 1723,
+"de": "der Radiergummi",
+"q": "eraser"
+},
+{
+"n": 1724,
+"de": "die Büroklammer",
+"q": "paper clips"
+},
+{
+"n": 1725,
+"de": "die Reißzwecke",
+"q": "push pins"
+},
+{
+"n": 1726,
+"de": "der Tacker",
+"q": "stapler"
+},
+{
+"n": 1727,
+"de": "der Ordner",
+"q": "binder folders"
+},
+{
+"n": 1731,
+"de": "die Visitenkarte",
+"q": "business card"
+},
+{
+"n": 1733,
+"de": "der Beachvolleyball",
+"q": "beach volleyball"
+},
+{
+"n": 1734,
+"de": "der Tischtennistisch",
+"q": "table tennis table"
+},
+{
+"n": 1735,
+"de": "der Tischtennisschläger",
+"q": "table tennis paddle"
+},
+{
+"n": 1737,
+"de": "der Schwimmring",
+"q": "swim ring"
+},
+{
+"n": 1746,
+"de": "die Angelrute",
+"q": "fishing rod"
+},
+{
+"n": 1747,
+"de": "der Angelhaken",
+"q": "fish hook"
+},
+{
+"n": 1754,
+"de": "das Hufeisen",
+"q": "horseshoe"
+},
+{
+"n": 1755,
+"de": "der Galopp",
+"q": "galloping horse"
+},
+{
+"n": 1763,
+"de": "der Eiskunstlauf",
+"q": "figure skating"
+},
+{
+"n": 1773,
+"de": "der Zauberkünstler",
+"q": "magician"
+},
+{
+"n": 1781,
+"de": "der Dudelsack",
+"q": "bagpipes"
+},
+{
+"n": 1790,
+"de": "die Modelleisenbahn",
+"q": "model railway"
+},
+{
+"n": 1791,
+"de": "das Origami",
+"q": "origami"
+},
+{
+"n": 1799,
+"de": "die Nähnadel",
+"q": "needle thread"
+},
+{
+"n": 1814,
+"de": "der Wanderschuh",
+"q": "hiking shoes"
+},
+{
+"n": 1823,
+"de": "das Raumschiff",
+"q": "space shuttle"
+},
+{
+"n": 1828,
+"de": "der Satellit",
+"q": "satellite"
+},
+{
+"n": 1845,
+"de": "der Tornado",
+"q": "tornado"
+},
+{
+"n": 1847,
+"de": "der Marmor",
+"q": "marble"
+},
+{
+"n": 1849,
+"de": "der Rubin",
+"q": "ruby"
+},
+{
+"n": 1851,
+"de": "der Bernstein",
+"q": "amber"
+},
+{
+"n": 1863,
+"de": "der Klee",
+"q": "clover"
+},
+{
+"n": 1867,
+"de": "der Dorn",
+"q": "thorns"
+},
+{
+"n": 1876,
+"de": "die Geranie",
+"q": "geranium"
+},
+{
+"n": 1896,
+"de": "das Walross",
+"q": "walrus"
+},
+{
+"n": 1904,
+"de": "die Schwalbe",
+"q": "swallow bird"
+},
+{
+"n": 1909,
+"de": "der Kakadu",
+"q": "cockatoo"
+},
+{
+"n": 1910,
+"de": "das Chamäleon",
+"q": "chameleon"
+},
+{
+"n": 1914,
+"de": "das Seepferdchen",
+"q": "seahorse"
+},
+{
+"n": 1915,
+"de": "die Hummel",
+"q": "bumblebee"
+},
+{
+"n": 1919,
+"de": "der Skorpion",
+"q": "scorpion"
+},
+{
+"n": 1925,
+"de": "der Landwirt",
+"q": "farmer"
+},
+{
+"n": 1927,
+"de": "der Rollator",
+"q": "rollator"
+},
+{
+"n": 1936,
+"de": "das Gemälde",
+"q": "painting gallery"
+},
+{
+"n": 1942,
+"de": "der Richter",
+"q": "judge"
+},
+{
+"n": 1945,
+"de": "die Ladesäule",
+"q": "electric charging station"
+}
+]
