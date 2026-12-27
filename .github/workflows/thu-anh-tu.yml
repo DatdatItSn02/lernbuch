@@ -30,7 +30,7 @@ jobs:
         run: |
           set -o pipefail
           python3 -m pip install -q pillow
-          python3 tools/anh-tu/chi_muc.py do /tmp/ra 2>\&1 | tee /tmp/thu-anh-tu.log
+          python3 tools/anh-tu/chi_muc.py do /tmp/ra 2>&1 | tee /tmp/thu-anh-tu.log
       - name: Ghi kết quả vào nhánh ci-results
         if: always()
         env:
