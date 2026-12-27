@@ -1,5 +1,5 @@
 workflow: lernweb-thu  job: nhap  status: success
-commit: 1cbd3ae367854a0aa39e5c177f5bc5cc380652e5  ref: work/moi-tieng  run: 52031510888
+commit: d64614972930e702cd78351f06e5238daf02527d  ref: work/moi-tieng  run: 52063292218
 
 ✔ Đạt với các gói đã chạy
 ✔ Đạt với các gói đã chạy
@@ -11,8 +11,8 @@ commit: 1cbd3ae367854a0aa39e5c177f5bc5cc380652e5  ref: work/moi-tieng  run: 5203
 
 ----- cuối log -----
 raw_v7 từ work/raw-lernweb 276ac15: 92 file
-  2027_07_06_000001_cho_nhan_tu_tren_anh ......................... 9.96ms DONE
-  2027_07_13_000001_loi_giai_thich_ai ........................... 30.35ms DONE
+  2027_07_06_000001_cho_nhan_tu_tren_anh ......................... 7.80ms DONE
+  2027_07_13_000001_loi_giai_thich_ai ........................... 23.87ms DONE
 
 
    INFO  Seeding database.  
@@ -66,7 +66,7 @@ Thư mục gốc: /home/runner/work/_temp/lernweb
 
 == cum-tu ==
 Gói cum-tu: /home/runner/work/_temp/lernweb/lo-trinh/raw_v7/phrase/lernweb_de_en.json
-Đọc được: cau 856 · kind phrase 774 · kind qa 52 · kind pattern 30 · chu_de_cau 41 · mau 225 · mau verb 181 · mau adjective 33 · mau noun 11 · chu_de_mau 10 · sua_tu 3 · dong_tu 935 · dong_tu cap A1 276 · dong_tu_tach 289 · dong_tu_bat_quy_tac 341 · dong_tu_sein 118 · dong_tu_co_ghi_chu 557 · dong_tu_noi_the 613 · dong_tu_chua_noi_the 322 · dong_tu cap A2 353 · dong_tu cap B1 181 · dong_tu cap B2 121 · dong_tu cap C1 4 · the_nhan_mau 121 · mau_khong_noi_the 109 · dong_tu_bo_sung 0 · dong_tu_da_xoa 0
+Đọc được: cau 856 · kind phrase 774 · kind qa 52 · kind pattern 30 · chu_de_cau 41 · mau 225 · mau verb 181 · mau adjective 33 · mau noun 11 · chu_de_mau 10 · sua_tu 3 · dong_tu_vi_du_vi 935 · dong_tu 935 · dong_tu cap A1 276 · dong_tu_vi 935 · dong_tu_tach 289 · dong_tu_bat_quy_tac 341 · dong_tu_sein 118 · dong_tu_co_ghi_chu 557 · dong_tu_noi_the 613 · dong_tu_chua_noi_the 322 · dong_tu cap A2 353 · dong_tu cap B1 181 · dong_tu cap B2 121 · dong_tu cap C1 4 · the_nhan_mau 121 · mau_khong_noi_the 109 · dong_tu_bo_sung 0 · dong_tu_da_xoa 0
 Nguồn: lernweb-phrasen (vừa tạo, quyền dùng allowed)
 Nguồn: Dữ liệu: phrase 2.2.1
 Đã ghi vào database:
@@ -135,7 +135,7 @@ Nguồn: Dữ liệu: wortschatz V6 6.3.1
 
 == cum-tu ==
 Gói cum-tu: /home/runner/work/_temp/lernweb/lo-trinh/raw_v7/phrase/lernweb_de_en.json
-Đọc được: cau 856 · kind phrase 774 · kind qa 52 · kind pattern 30 · chu_de_cau 41 · mau 225 · mau verb 181 · mau adjective 33 · mau noun 11 · chu_de_mau 10 · sua_tu 3 · dong_tu 935 · dong_tu cap A1 276 · dong_tu_tach 289 · dong_tu_bat_quy_tac 341 · dong_tu_sein 118 · dong_tu_co_ghi_chu 557 · dong_tu_noi_the 613 · dong_tu_chua_noi_the 322 · dong_tu cap A2 353 · dong_tu cap B1 181 · dong_tu cap B2 121 · dong_tu cap C1 4 · the_nhan_mau 121 · mau_khong_noi_the 109 · dong_tu_bo_sung 0 · dong_tu_da_xoa 0
+Đọc được: cau 856 · kind phrase 774 · kind qa 52 · kind pattern 30 · chu_de_cau 41 · mau 225 · mau verb 181 · mau adjective 33 · mau noun 11 · chu_de_mau 10 · sua_tu 3 · dong_tu_vi_du_vi 935 · dong_tu 935 · dong_tu cap A1 276 · dong_tu_vi 935 · dong_tu_tach 289 · dong_tu_bat_quy_tac 341 · dong_tu_sein 118 · dong_tu_co_ghi_chu 557 · dong_tu_noi_the 613 · dong_tu_chua_noi_the 322 · dong_tu cap A2 353 · dong_tu cap B1 181 · dong_tu cap B2 121 · dong_tu cap C1 4 · the_nhan_mau 121 · mau_khong_noi_the 109 · dong_tu_bo_sung 0 · dong_tu_da_xoa 0
 Nguồn: lernweb-phrasen (đã có, quyền dùng allowed)
 Nguồn: Dữ liệu: phrase 2.2.1
 Đã ghi vào database:
@@ -197,9 +197,9 @@ Cảnh báo: Bài nghe đọc bằng giọng có sẵn của máy người học
 
 == ban-dich ==
 Gói ban-dich: /home/runner/work/lernbuch/lernbuch/database/data/ban-dich (trong mã nguồn; không đọc /home/runner/work/_temp/lernweb)
-Đọc được: manh_vi 6.910
+Đọc được: manh_vi 7.239
 Đã ghi vào database:
-  Bản dịch tiếng Việt của nội dung tiếng Anh: mới 6.910, sửa 0, giữ nguyên 0
+  Bản dịch tiếng Việt của nội dung tiếng Anh: mới 7.239, sửa 0, giữ nguyên 0
 
 == Tóm tắt ==
 +-----------+---------+-----+----------+-------+------+------+------+
@@ -214,7 +214,7 @@ Gói ban-dich: /home/runner/work/lernbuch/lernbuch/database/data/ban-dich (trong
 | viet      | thiếu   | 0   | 0        | 0     | 0    | 0    |      |
 | noi       | thiếu   | 0   | 0        | 0     | 0    | 0    |      |
 | nghe      | xong    | 0   | 1        | 3617  | 360  | 0    |      |
-| ban-dich  | xong    | 0   | 0        | 6910  | 0    | 0    |      |
+| ban-dich  | xong    | 0   | 0        | 7239  | 0    | 0    |      |
 +-----------+---------+-----+----------+-------+------+------+------+
 Gói thiếu file hoặc chưa đủ điều kiện: doc, viet, noi
 ✔ Đạt với các gói đã chạy
@@ -249,7 +249,7 @@ Nguồn: Dữ liệu: wortschatz V6 6.3.1
 
 == cum-tu ==
 Gói cum-tu: /home/runner/work/_temp/lernweb/lo-trinh/raw_v7/phrase/lernweb_de_en.json
-Đọc được: cau 856 · kind phrase 774 · kind qa 52 · kind pattern 30 · chu_de_cau 41 · mau 225 · mau verb 181 · mau adjective 33 · mau noun 11 · chu_de_mau 10 · sua_tu 3 · dong_tu 935 · dong_tu cap A1 276 · dong_tu_tach 289 · dong_tu_bat_quy_tac 341 · dong_tu_sein 118 · dong_tu_co_ghi_chu 557 · dong_tu_noi_the 613 · dong_tu_chua_noi_the 322 · dong_tu cap A2 353 · dong_tu cap B1 181 · dong_tu cap B2 121 · dong_tu cap C1 4 · the_nhan_mau 121 · mau_khong_noi_the 109 · dong_tu_bo_sung 0 · dong_tu_da_xoa 0
+Đọc được: cau 856 · kind phrase 774 · kind qa 52 · kind pattern 30 · chu_de_cau 41 · mau 225 · mau verb 181 · mau adjective 33 · mau noun 11 · chu_de_mau 10 · sua_tu 3 · dong_tu_vi_du_vi 935 · dong_tu 935 · dong_tu cap A1 276 · dong_tu_vi 935 · dong_tu_tach 289 · dong_tu_bat_quy_tac 341 · dong_tu_sein 118 · dong_tu_co_ghi_chu 557 · dong_tu_noi_the 613 · dong_tu_chua_noi_the 322 · dong_tu cap A2 353 · dong_tu cap B1 181 · dong_tu cap B2 121 · dong_tu cap C1 4 · the_nhan_mau 121 · mau_khong_noi_the 109 · dong_tu_bo_sung 0 · dong_tu_da_xoa 0
 Nguồn: lernweb-phrasen (đã có, quyền dùng allowed)
 Nguồn: Dữ liệu: phrase 2.2.1
 Đã ghi vào database:
@@ -311,9 +311,9 @@ Cảnh báo: Bài nghe đọc bằng giọng có sẵn của máy người học
 
 == ban-dich ==
 Gói ban-dich: /home/runner/work/lernbuch/lernbuch/database/data/ban-dich (trong mã nguồn; không đọc /home/runner/work/_temp/lernweb)
-Đọc được: manh_vi 6.910
+Đọc được: manh_vi 7.239
 Đã ghi vào database:
-  Bản dịch tiếng Việt của nội dung tiếng Anh: mới 0, sửa 0, giữ nguyên 6.910
+  Bản dịch tiếng Việt của nội dung tiếng Anh: mới 0, sửa 0, giữ nguyên 7.239
 
 == Tóm tắt ==
 +-----------+---------+-----+----------+-----+-----+-------+------+
@@ -328,7 +328,7 @@ Gói ban-dich: /home/runner/work/lernbuch/lernbuch/database/data/ban-dich (trong
 | viet      | thiếu   | 0   | 0        | 0   | 0   | 0     |      |
 | noi       | thiếu   | 0   | 0        | 0   | 0   | 0     |      |
 | nghe      | xong    | 0   | 1        | 0   | 0   | 3977  |      |
-| ban-dich  | xong    | 0   | 0        | 0   | 0   | 6910  |      |
+| ban-dich  | xong    | 0   | 0        | 0   | 0   | 7239  |      |
 +-----------+---------+-----+----------+-----+-----+-------+------+
 Gói thiếu file hoặc chưa đủ điều kiện: doc, viet, noi
 ✔ Đạt với các gói đã chạy
