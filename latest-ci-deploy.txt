@@ -1,8 +1,8 @@
 workflow: ci  job: deploy  status: success
-commit: 35ac96e932de194604aa08ba1ffe9f3c2fed0f3f  ref: main  run: 52095000065
+commit: 71dea0c2d93e079985446e8b3624c2c7b921f04c  ref: main  run: 52102232473
 
-✔ Web đã chạy bản 20261227104926-35ac96e sau khoảng 0 giây
-✔ /up trả 200 (20261227104926-35ac96e)
+✔ Web đã chạy bản 20261227115611-71dea0c sau khoảng 0 giây
+✔ /up trả 200 (20261227115611-71dea0c)
 
 ----- cuối log -----
 tcake/php-cors (v1.4.0)
@@ -295,7 +295,7 @@ Generating optimized autoload files
 85 packages you are using are looking for funding.
 Use the `composer fund` command to find out more!
 
-added 305 packages in 7s
+added 305 packages in 3s
 
 > build
 > vite build
@@ -358,55 +358,55 @@ public/build/assets/trang-chu-dQm2NIGE.css                                     2
 public/build/assets/app-DyXSNbSB.css                                          158.91 kB │ gzip:  27.73 kB
 public/build/assets/theme-CQgohZUd.css                                        726.74 kB │ gzip:  73.76 kB
 public/build/assets/app-BvRk9kiK.js                                             0.00 kB │ gzip:   0.02 kB
-public/build/assets/chevron-left-DrjmxFwJ.js                                    0.16 kB │ gzip:   0.16 kB
-public/build/assets/book-open-B3cDFQDk.js                                       0.32 kB │ gzip:   0.24 kB
-public/build/assets/duongVe-D7AsxyEe.js                                         0.66 kB │ gzip:   0.43 kB
-public/build/assets/OAnh-DDodmSTG.js                                            0.75 kB │ gzip:   0.53 kB
-public/build/assets/BoDeNoi-77qQUIoj.js                                         0.88 kB │ gzip:   0.48 kB
-public/build/assets/nghe-BkNnm_jn.js                                            0.96 kB │ gzip:   0.52 kB
-public/build/assets/BangDiemL-Cm2-9FJ3.js                                       1.09 kB │ gzip:   0.49 kB
-public/build/assets/TroGiup-DH0CfdX0.js                                         1.20 kB │ gzip:   0.59 kB
-public/build/assets/chung-tujef3Iz.js                                           1.24 kB │ gzip:   0.71 kB
-public/build/assets/NgheHieu-D9e2G2y0.js                                        2.48 kB │ gzip:   1.24 kB
-public/build/assets/YeuCau-CuzPu8Fs.js                                          2.90 kB │ gzip:   1.35 kB
-public/build/assets/LienHe-D4UjBCpJ.js                                          3.63 kB │ gzip:   1.52 kB
-public/build/assets/NhomDocTheo-D-8cMYOc.js                                     3.97 kB │ gzip:   1.65 kB
-public/build/assets/DocTheo-_hReRdDq.js                                         4.20 kB │ gzip:   1.97 kB
-public/build/assets/LoiThoai-D85zGK7a.js                                        4.43 kB │ gzip:   2.03 kB
-public/build/assets/XemBaiHocAi-B9bRdMTM.js                                     4.57 kB │ gzip:   1.71 kB
-public/build/assets/CuocTroChuyen-1fyXRS49.js                                   4.63 kB │ gzip:   1.73 kB
+public/build/assets/chevron-left-Dd93SXvH.js                                    0.16 kB │ gzip:   0.16 kB
+public/build/assets/book-open-B6xrlR-f.js                                       0.32 kB │ gzip:   0.24 kB
+public/build/assets/duongVe-iPLP_LWa.js                                         0.66 kB │ gzip:   0.43 kB
+public/build/assets/OAnh-DKPS-N3x.js                                            0.75 kB │ gzip:   0.53 kB
+public/build/assets/BoDeNoi-v2gE9Pl_.js                                         0.88 kB │ gzip:   0.48 kB
+public/build/assets/nghe-CSaicza6.js                                            0.96 kB │ gzip:   0.52 kB
+public/build/assets/BangDiemL-D_rS-A1k.js                                       1.09 kB │ gzip:   0.49 kB
+public/build/assets/TroGiup-TMG18SaZ.js                                         1.20 kB │ gzip:   0.59 kB
+public/build/assets/chung-BgnyPz-N.js                                           1.24 kB │ gzip:   0.71 kB
+public/build/assets/NgheHieu-CatI3fdn.js                                        2.48 kB │ gzip:   1.24 kB
+public/build/assets/YeuCau-PLI1RylV.js                                          2.90 kB │ gzip:   1.35 kB
+public/build/assets/LienHe-Ct1uO4H8.js                                          3.63 kB │ gzip:   1.52 kB
+public/build/assets/NhomDocTheo-uwgGyQVc.js                                     3.97 kB │ gzip:   1.65 kB
+public/build/assets/DocTheo-Bvm_q4kF.js                                         4.20 kB │ gzip:   1.97 kB
+public/build/assets/LoiThoai-CM5yo88v.js                                        4.43 kB │ gzip:   2.03 kB
+public/build/assets/XemBaiHocAi-BNNkbdu4.js                                     4.57 kB │ gzip:   1.71 kB
+public/build/assets/CuocTroChuyen-C6X57_GO.js                                   4.63 kB │ gzip:   1.73 kB
 public/build/assets/trang-chu-BBTcVWVk.js                                       5.05 kB │ gzip:   2.03 kB
-public/build/assets/TuVungBaiNghe-Cnpc1MCz.js                                   6.21 kB │ gzip:   2.24 kB
-public/build/assets/KhoiGhiAm-CPGWaQfA.js                                       9.41 kB │ gzip:   3.44 kB
-public/build/assets/HoiAi-D2z9-LWl.js                                           9.84 kB │ gzip:   3.27 kB
-public/build/assets/BoDeNoiChiTiet-CEXLMdf-.js                                 10.48 kB │ gzip:   3.38 kB
-public/build/assets/docDong-DXwfjQ2j.js                                        13.74 kB │ gzip:   6.66 kB
-public/build/assets/TrinhThi-B8syBHdy.js                                       20.49 kB │ gzip:   7.42 kB
-public/build/assets/BaiViet-cfOn26il.js                                        20.79 kB │ gzip:   5.58 kB
-public/build/assets/BaiNoi-TBhUU3-d.js                                         22.83 kB │ gzip:   6.03 kB
-public/build/assets/Shell-CNuFGEK3.js                                          49.14 kB │ gzip:  16.22 kB
+public/build/assets/TuVungBaiNghe-C2hVI67p.js                                   6.21 kB │ gzip:   2.24 kB
+public/build/assets/KhoiGhiAm-K5NTSGwV.js                                       9.41 kB │ gzip:   3.44 kB
+public/build/assets/HoiAi-D-5OL-w9.js                                           9.84 kB │ gzip:   3.26 kB
+public/build/assets/BoDeNoiChiTiet-BcdsnyGH.js                                 10.48 kB │ gzip:   3.38 kB
+public/build/assets/docDong-Dzsk3CEt.js                                        13.74 kB │ gzip:   6.66 kB
+public/build/assets/TrinhThi-C9DlkZTs.js                                       20.49 kB │ gzip:   7.42 kB
+public/build/assets/BaiViet-BYIT4lQj.js                                        20.79 kB │ gzip:   5.58 kB
+public/build/assets/BaiNoi-CZibENFU.js                                         22.83 kB │ gzip:   6.03 kB
+public/build/assets/Shell-zoTBhgML.js                                          49.14 kB │ gzip:  16.22 kB
 public/build/assets/en-CRePEv7v.js                                             91.85 kB │ gzip:  32.56 kB
-public/build/assets/useTitle-CQMO-FmL.js                                      195.43 kB │ gzip:  66.98 kB
-public/build/assets/main-BNJxAHJp.js                                          957.51 kB │ gzip: 272.66 kB
+public/build/assets/useTitle-TAPVA8VG.js                                      195.64 kB │ gzip:  67.09 kB
+public/build/assets/main-BCmwUONo.js                                          957.74 kB │ gzip: 272.72 kB
 
 [33m[plugin builtin:vite-reporter] 
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 1.74s[39m
+[32m✓ built in 1.27s[39m
 APP_URL='https://35-198-247-83.sslip.io'
 DB_HOST='127.0.0.1'
 MAIL_MAILER='log'
--rw-r--r-- 1 runner runner 70M Dec 27 10:49 /tmp/20261227104926-35ac96e.tgz
+-rw-r--r-- 1 runner runner 70M Dec 27 11:56 /tmp/20261227115611-71dea0c.tgz
 Trước deploy: /up trả 200
-Bản đang chạy: 20261227050034-1cbd3ae
-Dung lượng: 163M	releases/20261227001452-ac0464a
+Bản đang chạy: 20261227104926-35ac96e
 Dung lượng: 164M	releases/20261227050034-1cbd3ae
+Dung lượng: 200M	releases/20261227104926-35ac96e
 Dung lượng: 1.3G	shared
 Dung lượng: 32K	.
 Nhịp trong 10 phút qua: 10/10 (cần ít nhất 9).
-== Giải nén 20261227104926-35ac96e
+== Giải nén 20261227115611-71dea0c
 == Cập nhật .env (giữ APP_KEY cũ)
 == Sao lưu database (khi có migration mới, giữ 7 bản)
 Không có migration mới, không sao lưu
@@ -422,14 +422,14 @@ Không có migration mới, không sao lưu
 
    INFO  Caching framework bootstrap, configuration, and metadata.  
 
-  config ........................................................ 47.98ms DONE
-  events ......................................................... 2.13ms DONE
-  routes ........................................................ 68.88ms DONE
-  views ........................................................ 375.59ms DONE
-  blade-icons .................................................... 3.34ms DONE
-  filament ....................................................... 4.57ms DONE
+  config ........................................................ 39.66ms DONE
+  events ......................................................... 1.97ms DONE
+  routes ........................................................ 62.21ms DONE
+  views ........................................................ 378.68ms DONE
+  blade-icons .................................................... 2.97ms DONE
+  filament ....................................................... 4.62ms DONE
 
-== Đổi current sang 20261227104926-35ac96e
+== Đổi current sang 20261227115611-71dea0c
 
    INFO  Broadcasting queue restart signal.  
 
@@ -440,6 +440,6 @@ Cả thư mục nhà: 1.7G
 Database: 82.8M (126 bảng)
 Nội dung: 16064 thẻ, 510 chủ đề nhỏ, 216 bài ngữ pháp, 16474 câu bài tập, 935 động từ, 57190 file audio
 Sao lưu: 5 bản, 37.7 MB
-Xong: 20261227104926-35ac96e
-✔ Web đã chạy bản 20261227104926-35ac96e sau khoảng 0 giây
-✔ /up trả 200 (20261227104926-35ac96e)
+Xong: 20261227115611-71dea0c
+✔ Web đã chạy bản 20261227115611-71dea0c sau khoảng 0 giây
+✔ /up trả 200 (20261227115611-71dea0c)
