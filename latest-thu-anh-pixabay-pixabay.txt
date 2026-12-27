@@ -1,29 +1,7 @@
 workflow: thu-anh-pixabay  job: pixabay  status: success
-commit: 02d65e05bcdee30b5b2147a865c61b48d6aa0acb  ref: thu/anh-tu-vung  run: 52140796770
+commit: 5fb51fb579a6442ceca54ccac7fc02461639053d  ref: thu/anh-tu-vung  run: 52143119176
 
-KẾT QUẢ {"da_chon": 444, "tai_duoc": 422}
+KẾT QUẢ {"da_chon": 22, "tai_duoc": 22}
 
 ----- cuối log -----
-  không tải được 4381728: HTTPError
-  không tải được 2201050: HTTPError
-  không tải được 609084: HTTPError
-  không tải được 2263942: HTTPError
-  không tải được 4916174: HTTPError
-  không tải được 4480232: HTTPError
-  không tải được 1080602: HTTPError
-  không tải được 6582990: HTTPError
-  không tải được 2430853: HTTPError
-  không tải được 2786156: HTTPError
-  không tải được 2456038: HTTPError
-  không tải được 3328779: HTTPError
-  không tải được 1845546: HTTPError
-  không tải được 3411110: HTTPError
-  không tải được 1037378: HTTPError
-  không tải được 1078163: HTTPError
-  không tải được 9170226: HTTPError
-  không tải được 1721633: HTTPError
-  không tải được 8367924: HTTPError
-  không tải được 3844990: HTTPError
-  không tải được 4367047: HTTPError
-  không tải được 1191945: HTTPError
-KẾT QUẢ {"da_chon": 444, "tai_duoc": 422}
+KẾT QUẢ {"da_chon": 22, "tai_duoc": 22}
