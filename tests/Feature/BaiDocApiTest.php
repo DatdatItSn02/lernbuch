@@ -41,6 +41,10 @@ it('đoạn mở đầu: trọn câu trong 220 ký tự; câu quá dài thì c�
     $cau = 'Heute ist ein schöner Tag im Park und wir gehen spazieren. ';
     $m = BaiDoc::moDau(str_repeat($cau, 8));
     expect($m)->toBe(trim(str_repeat($cau, 3)))->and(mb_strlen($m))->toBeLessThanOrEqual(BaiDoc::MO_DAU_TOI_DA);
+    // Tiêu đề phụ của bài nhập: câu hỏi giữ chữ, tên mục bỏ cả dòng, không bao giờ lộ ký hiệu
+    expect(BaiDoc::moDau("## Was sind Ihre Aufgaben?\n\nIch wohne im Turm."))->toBe('Was sind Ihre Aufgaben? Ich wohne im Turm.')
+        ->and(BaiDoc::moDau("## Am See\r\n\r\nTom schwimmt.\n\n## Wer kommt?\r\nMia kommt."))->toBe('Tom schwimmt. Wer kommt? Mia kommt.')
+        ->and(BaiDoc::moDau('Platz #1 im Kino.'))->toBe('Platz #1 im Kino.');
     // Lời thoại: dấu câu nằm trong ngoặc kép
     expect(BaiDoc::moDau('„Willkommen im Venedig des Nordens und an der schönen Elbe!“ sagte er '.str_repeat('und lachte laut ', 20)))
         ->toBe('„Willkommen im Venedig des Nordens und an der schönen Elbe!“');

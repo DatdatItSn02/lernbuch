@@ -250,6 +250,8 @@ final class BaiDoc
     /** Vài câu đầu của bài, trọn câu, tối đa MO_DAU_TOI_DA ký tự; câu đầu đã dài hơn thì cắt ở ranh giới từ và có dấu ba chấm. */
     public static function moDau(string $than): string
     {
+        // Tiêu đề phụ ("## …"): câu hỏi thì là một phần của lời văn, giữ chữ và bỏ ký hiệu; tên mục không có dấu câu thì bỏ cả dòng
+        $than = (string) preg_replace(['/^[ \t]*#+[ \t]+(.*[.!?…])[ \t]*\r?$/mu', '/^[ \t]*#+[ \t].*$/mu'], ['$1', ''], $than);
         $chu = trim((string) preg_replace('/\s+/u', ' ', $than));
 
         if (mb_strlen($chu) <= self::MO_DAU_TOI_DA) {
