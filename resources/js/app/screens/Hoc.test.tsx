@@ -493,7 +493,7 @@ describe('Xong phiên (đợt 12)', () => {
         expect(document.activeElement).toBe(h1);
         const mung = document.querySelector('[data-mung]') as HTMLElement;
         expect(mung.dataset.mung).toBe('thuong');
-        expect(mung.querySelector('img')?.getAttribute('src')).toBe('/anh/bia/k01-600.jpg');
+        expect(mung.querySelector('img')?.getAttribute('src')).toBe('/anh/bia/ch-01-600.jpg');
         expect(within(mung).getByText('Woher kommst du?').getAttribute('lang')).toBe('de');
         // 2 thẻ mới trong phiên: thanh chạy từ 4 lên 6 từ
         expect((await screen.findByRole('img', { name: 'Woher kommst du?: 6/10 từ, thêm 2' })).getAttribute('data-tien-do-xong')).not.toBeNull();

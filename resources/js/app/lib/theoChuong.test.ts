@@ -37,7 +37,7 @@ describe('bài nghe theo chương', () => {
             ['A1-khac', '+', 'Khác', false, 'A1', '3/3', false],
             ['A2-khac', '+', 'Khác', false, 'A2', '0/10', false],
         ]);
-        expect(ds[0].bia?.ten).toBe('k01');
+        expect(ds[0].bia?.ten).toBe('ch-01');
         expect(ds[0].bai.map((x) => [x.chu, x.ten])).toEqual([
             ['A', 'Guten Tag!'],
             ['B', 'Woher kommst du?'],

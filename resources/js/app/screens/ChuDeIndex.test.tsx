@@ -381,15 +381,15 @@ describe('Chủ đề: bìa', () => {
             {
                 slug: 'a',
                 name: 'A2',
-                parents: [muc('lw-k12-x', [{ slug: 'a1' }], 'Zwölf'), muc('lw-k13-y', [{ slug: 'a2' }], 'Dreizehn'), muc('lw-x-a2', [{ slug: 'a3' }], 'Extra vocabulary A2')],
+                parents: [muc('lw-k12-x', [{ slug: 'a1' }], 'Zwölf'), muc('lw-k99-y', [{ slug: 'a2' }], 'Neu'), muc('lw-x-a2', [{ slug: 'a3' }], 'Extra vocabulary A2')],
             },
         ]);
         await moTrang();
         const o = within(dai()).getAllByRole('button');
-        expect(o.map((b) => b.getAttribute('aria-label'))).toEqual(['12. Zwölf', '13. Dreizehn', '+. Extra vocabulary A2']);
-        expect(o.map((b) => b.querySelector<HTMLElement>('[data-bia]')?.dataset.bia)).toEqual(['anh', 'soc', 'soc']);
-        expect(o[0].querySelector('img')?.getAttribute('srcset')).toContain('/anh/bia/k12-600.jpg');
-        expect(o[1].textContent).toBe('13');
+        expect(o.map((b) => b.getAttribute('aria-label'))).toEqual(['12. Zwölf', '99. Neu', '+. Extra vocabulary A2']);
+        expect(o.map((b) => b.querySelector<HTMLElement>('[data-bia]')?.dataset.bia)).toEqual(['anh', 'soc', 'anh']);
+        expect(o[0].querySelector('img')?.getAttribute('srcset')).toContain('/anh/bia/ch-12-600.jpg');
+        expect(o[1].textContent).toBe('99');
         // Ảnh chỉ để trang trí
         expect(o[0].querySelector('img')?.getAttribute('alt')).toBe('');
     });

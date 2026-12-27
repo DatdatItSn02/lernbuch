@@ -122,11 +122,11 @@ describe('Hôm nay L: khối Học bài mới', () => {
     });
 
     it('chương chưa có ảnh bìa thì hiện số chương; dữ liệu cũ thiếu vị trí bài thì chỉ ghi số chương', async () => {
-        mo({ doi: khoa({ chapter: 'K23', section: 'S01', title_de: 'Digitalisierung', title_en: null }) });
+        mo({ doi: khoa({ chapter: 'K99', section: 'S01', title_de: 'Digitalisierung', title_en: null }) });
         const k = await screen.findByRole('region', { name: 'Học bài mới' });
         expect(k.querySelector('img')).toBeNull();
-        expect(within(k).getByText('23')).toBeTruthy();
-        expect(within(k).getByText('Chương 23')).toBeTruthy();
+        expect(within(k).getByText('99')).toBeTruthy();
+        expect(within(k).getByText('Chương 99')).toBeTruthy();
         expect(within(k).queryByRole('img')).toBeNull();
     });
 

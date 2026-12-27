@@ -18,7 +18,7 @@ describe('MungXong', () => {
         const rung = vi.fn();
         vi.stubGlobal('navigator', { ...navigator, vibrate: rung });
         const dong = vi.fn();
-        const { unmount } = ve(<MungXong bia={bia('k01')} tua="Xong phiên" phu="Hallo!" langPhu="de" dong={{ onClick: dong }} tenDong="Đóng" />);
+        const { unmount } = ve(<MungXong bia={bia('ch-01')} tua="Xong phiên" phu="Hallo!" langPhu="de" dong={{ onClick: dong }} tenDong="Đóng" />);
         expect(document.activeElement).toBe(screen.getByRole('heading', { level: 1, name: 'Xong phiên' }));
         const giay = document.querySelector('[data-giay]')!;
         expect(giay.getAttribute('aria-hidden')).toBe('true');
@@ -30,14 +30,14 @@ describe('MungXong', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Đóng' }));
         expect(dong).toHaveBeenCalledTimes(1);
         unmount();
-        ve(<MungXong bia={bia('k01')} tua="Xong chủ đề!" kieu="lon" dong={{ to: '/chu-de' }} tenDong="Đóng" />);
+        ve(<MungXong bia={bia('ch-01')} tua="Xong chủ đề!" kieu="lon" dong={{ to: '/chu-de' }} tenDong="Đóng" />);
         expect(document.querySelectorAll('[data-giay] i')).toHaveLength(64);
         expect(rung).toHaveBeenLastCalledWith([12, 60, 12, 60, 24]);
         expect(screen.getByRole('link', { name: 'Đóng' }).getAttribute('href')).toBe('/chu-de');
     });
 
     it('đợt 27i: tên và dòng phụ nằm dưới dải ảnh, không đè lên ảnh', () => {
-        ve(<MungXong bia={bia('k01')} tua="Xong phiên" phu="Hallo!" langPhu="de" dong={{ onClick: () => {} }} tenDong="Đóng" />);
+        ve(<MungXong bia={bia('ch-01')} tua="Xong phiên" phu="Hallo!" langPhu="de" dong={{ onClick: () => {} }} tenDong="Đóng" />);
         const anh = document.querySelector('[data-mung-anh]')!;
         expect(anh.querySelector('img')).toBeTruthy();
         expect(anh.textContent).toBe('');
@@ -58,7 +58,7 @@ describe('MungXong', () => {
         const { unmount } = ve(<MungXong bia={null} tua="Xong" dong={{ onClick: () => {} }} tenDong="Đóng" />);
         expect(document.querySelector('[data-mung] img')).toBeNull();
         unmount();
-        ve(<MungXong bia={bia('k02')} tua="Xong" dong={{ onClick: () => {} }} tenDong="Đóng" />);
+        ve(<MungXong bia={bia('ch-02')} tua="Xong" dong={{ onClick: () => {} }} tenDong="Đóng" />);
         fireEvent.error(document.querySelector('[data-mung] img')!);
         expect(document.querySelector('[data-mung] img')).toBeNull();
         expect(screen.getByRole('heading', { level: 1, name: 'Xong' })).toBeTruthy();

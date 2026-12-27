@@ -126,7 +126,7 @@ export function DaiChuong({ ds, k, onChon }: { ds: MucXem[]; k: number; onChon: 
                     {m.bia && (
                         <span
                             aria-hidden="true"
-                            className={`absolute top-2.5 left-2.5 grid h-7.5 min-w-7.5 place-items-center rounded-[8px] px-2 font-display font-extrabold tabular-nums ${xongMuc(m) ? 'bg-gp-meo-nen text-success-ink' : 'bg-paper text-ink'}`}
+                            className={`absolute top-2.5 left-2.5 grid h-7.5 min-w-7.5 place-items-center rounded-[8px] px-2 font-display font-extrabold tabular-nums shadow-[0_1px_5px_rgb(15_18_28/0.3)] ${xongMuc(m) ? 'bg-gp-meo-nen text-success-ink' : 'bg-paper text-ink'}`}
                         >
                             {m.nhan}
                         </span>

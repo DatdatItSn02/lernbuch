@@ -138,7 +138,7 @@ export function XemChuong({ ds, viTri, laChuong, thamSo, dem, rong, children, cu
                         {muc.bia && n > 1 && (
                             <span
                                 aria-hidden="true"
-                                className={`absolute top-3.5 left-3.5 grid h-9 min-w-9 place-items-center rounded-[10px] px-2 font-display text-title font-extrabold tabular-nums max-[56rem]:hidden ${
+                                className={`absolute top-3.5 left-3.5 grid h-9 min-w-9 place-items-center rounded-[10px] px-2 font-display text-title font-extrabold tabular-nums shadow-[0_1px_5px_rgb(15_18_28/0.3)] max-[56rem]:hidden ${
                                     xongMuc(muc) ? 'bg-gp-meo-nen text-success-ink' : 'bg-paper text-ink'
                                 }`}
                             >

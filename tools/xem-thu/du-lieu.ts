@@ -332,7 +332,7 @@ const tuGia = (id: number, front: string, vi: string, d: object = {}) => {
     return { id, collection: 'vocab', front, article, word: article ? front.slice(4) : front, gender: null, pos: article ? 'noun' : 'verb', forms: null, level: 'A1', image: null, meanings: { vi, en: 'in English' }, audio: null, starred: false, box: 0, ...d };
 };
 const TU_BUERO = [
-    tuGia(1, 'der Schreibtisch', 'bàn làm việc', { box: 4, image_thumb: '/anh/bia/k03-600.jpg' }), tuGia(2, 'der Computer', 'máy tính', { box: 5, image_thumb: '/anh/bia/k12-600.jpg' }), tuGia(3, 'die Besprechung', 'cuộc họp', { box: 2 }),
+    tuGia(1, 'der Schreibtisch', 'bàn làm việc', { box: 4, image_thumb: '/anh/bia/ch-03-600.jpg' }), tuGia(2, 'der Computer', 'máy tính', { box: 5, image_thumb: '/anh/bia/ch-12-600.jpg' }), tuGia(3, 'die Besprechung', 'cuộc họp', { box: 2 }),
     tuGia(4, 'das Büro', 'văn phòng', { box: 3 }), tuGia(5, 'schreiben', 'viết', { box: 1, image_thumb: '/anh/bia/lt-viet-600.jpg' }), tuGia(6, 'der Kollege', 'đồng nghiệp (nam)'), tuGia(7, 'die Kollegin', 'đồng nghiệp (nữ)'), tuGia(8, 'anrufen', 'gọi điện'),
     tuGia(9, 'der Termin', 'cuộc hẹn'), tuGia(10, 'die Geschäftsführungsbesprechung', 'cuộc họp ban giám đốc, có từ ghép dài để thử chỗ xuống dòng'), tuGia(11, 'das Papier', 'giấy'), tuGia(12, 'drucken', 'in ấn'),
 ];
@@ -356,7 +356,7 @@ Object.assign(API, {
 
 // Tra từ, Sổ tay, Câu sai, Bộ thẻ, phiên học thẻ (đợt 27i)
 const KHO_TRA = [
-    tuGia(1, 'der Tisch', 'cái bàn', { forms: 'die Tische', image_url: '/anh/bia/k07-600.jpg', image_thumb: '/anh/bia/k07-600.jpg', box: 3, starred: true, gender: 'm' }), tuGia(2, 'der Schreibtisch', 'bàn làm việc', { box: 4, image_thumb: '/anh/bia/k03-600.jpg' }),
+    tuGia(1, 'der Tisch', 'cái bàn', { forms: 'die Tische', image_url: '/anh/bia/ch-07-600.jpg', image_thumb: '/anh/bia/ch-07-600.jpg', box: 3, starred: true, gender: 'm' }), tuGia(2, 'der Schreibtisch', 'bàn làm việc', { box: 4, image_thumb: '/anh/bia/ch-03-600.jpg' }),
     tuGia(3, 'den Tisch decken', 'dọn bàn ăn', { pos: 'phrase', article: null, word: 'den Tisch decken' }), tuGia(4, 'der Nachttisch', 'tủ đầu giường'), tuGia(5, 'die Tischdecke', 'khăn trải bàn', { box: 1 }), tuGia(6, 'tischlern', 'làm nghề mộc'),
     tuGia(7, 'Könnten wir bitte einen Tisch für vier Personen am Fenster bekommen?', 'Cho chúng tôi một bàn bốn người cạnh cửa sổ được không?', { pos: 'sentence', register: 'formal', article: null }), tuGia(8, 'die Tischreservierungsbestätigung', 'giấy xác nhận đặt bàn'),
 ];
@@ -457,7 +457,7 @@ Object.assign(API, {
 Object.assign(API, API_THI);
 
 const ELTERN = {
-    front: 'die Eltern', article: 'die', word: 'Eltern', gender: null, level: 'A1', meanings: { vi: 'bố mẹ', en: 'parents' }, image_url: '/anh/bia/k02-600.jpg',
+    front: 'die Eltern', article: 'die', word: 'Eltern', gender: null, level: 'A1', meanings: { vi: 'bố mẹ', en: 'parents' }, image_url: '/anh/bia/ch-02-600.jpg',
     topic: { slug: 'x', name: 'Meine Familie — My family' }, extra: { ipa: 'ˈɛltɐn', ipa_source: 'wiktionary', collocations: ['bei den Eltern wohnen'] },
     examples: [
         { id: 31, sentence: 'Meine Eltern leben in Vietnam.', translations: { en: 'My parents live in Vietnam.' } }, { id: 32, sentence: 'Meine Eltern wohnen nicht weit weg.', translations: { en: "My parents don't live far away." } },
@@ -542,7 +542,7 @@ export const BIEN_THE: Record<string, () => Record<string, Muc>> = {
             ...tuGia(id, front, vi ?? '', { forms }), meanings: { ...(vi ? { vi } : {}), en }, example: { sentence: de, translations: vi ? { vi: dich } : { en: dich } }, topic: chuDe, due_at: null, ...(gender_tip ? { gender_tip } : {}), ...d,
         });
         const cards = [
-            the(1, 'die Hausnummer', 'số nhà', 'house number', 'die Hausnummern', 'Welche Hausnummer hat das Restaurant?', 'Nhà hàng ở số nhà bao nhiêu?', { kind: 'compound', first: 'Haus', last: 'Nummer' }, { ipa: 'ˈhaʊ̯sˌnʊmɐ', image_url: '/anh/bia/k07-600.jpg' }),
+            the(1, 'die Hausnummer', 'số nhà', 'house number', 'die Hausnummern', 'Welche Hausnummer hat das Restaurant?', 'Nhà hàng ở số nhà bao nhiêu?', { kind: 'compound', first: 'Haus', last: 'Nummer' }, { ipa: 'ˈhaʊ̯sˌnʊmɐ', image_url: '/anh/bia/ch-07-600.jpg' }),
             the(2, 'der Name', 'tên', 'name', 'die Namen', 'Mein Name ist Linh.', 'Tên mình là Linh.', { kind: 'exception', ending: '-e', usual: 'die' }, { ipa: 'ˈnaːmə' }),
             the(3, 'das Vorstellungsgespräch', 'buổi phỏng vấn', 'job interview', 'die Vorstellungsgespräche', 'Morgen habe ich ein Vorstellungsgespräch.', 'Mai mình có buổi phỏng vấn.', { kind: 'compound', first: 'Vorstellungs', last: 'Gespräch' }),
             the(4, 'der Montag', 'thứ Hai', 'Monday', 'die Montage', 'Am Montag beginnt der Kurs.', 'Thứ Hai khóa học bắt đầu.', { kind: 'group', group: 'time' }),

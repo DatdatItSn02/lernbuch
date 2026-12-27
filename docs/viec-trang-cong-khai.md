@@ -86,4 +86,4 @@ node design/mau/trang-cong-khai/xuat.mjs http://127.0.0.1:8001 /home/claude/thu-
 
 - Người dùng duyệt 27/12 06:54 ("đưa lên main"). **Lên `main` và web thật 27/12, bản `ac0464a`** (run 52027894876: php, web, deploy đều đạt; `giam-sat` 4/4).
 - Đã xem trên web thật ở vai khách, chỉ xem (1536 px, tiếng Anh): lộ trình sáu bậc, không còn mã K; trang ngữ pháp có ô tìm, tám chủ đề; bảng giá không còn người bán ở cả hai tiếng; bốn ô Luyện nhanh cùng một hàng.
-- **Chờ người dùng quyết:** quyền lợi `levels` của gói Free trên web thật mở tới B2 (dữ liệu mẫu trong repo chỉ có A1), nên bậc thang của thẻ Free sáng bốn bậc, còn câu `gia.noiDungFree` ghi cố định "Mọi bài cấp A1 và các bài mẫu". Hoặc đặt lại cấp của gói Free trong trang quản trị, hoặc cho câu chữ đi theo `levels`.
+- Gói Free: người dùng 27/12 07:20 chọn mở tới B2 (đúng như web thật đang đặt); chữ ở trang giá nay đi theo cấp gói đang mở, xem mục cuối của `docs/huong-dan-lam-viec.md`.

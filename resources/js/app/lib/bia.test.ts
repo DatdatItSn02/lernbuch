@@ -28,36 +28,35 @@ describe('ảnh bìa', () => {
         expect(dung.filter(([, ten]) => bia(ten) === null)).toEqual([]);
     });
 
-    it('bia theo tên; chủ đề vừa theo slug', () => {
+    it('bia theo tên; mỗi chương K01 đến K72 một ảnh riêng, theo slug chủ đề vừa, chủ đề nhỏ và mã chương', () => {
         expect(bia('lt-doc')?.ten).toBe('lt-doc');
-        expect(bia('khong-co')).toBeNull();
-        expect(biaChuDeVua('lw-k01-hallo')?.ten).toBe('k01');
-        expect(biaChuDeVua('lw-k12-arbeit-lernen')?.ten).toBe('k12');
-        expect(biaChuDeVua('lw-k13-neu-in-der-nachbarschaft')).toBeNull();
-        expect(biaChuDeVua('lw-x-a1')).toBeNull();
-        expect(biaChuDeVua('banh-va-tiem-banh')).toBeNull();
-    });
-
-    it('đợt 27g: chủ đề ngoài lộ trình mượn ảnh hợp nghĩa đang có; chủ đề không có ảnh hợp thì để trống', () => {
-        expect(biaChuDeVua('lw-t05-essen-und-trinken')?.ten).toBe('k05');
-        expect(biaChuDeVua('lw-t05a-obst')).toBeNull();
-        expect(biaChuDeVua('lw-p2-meinung')?.ten).toBe('lt-noi');
-        expect(biaChuDeVua('lw-g-verben')?.ten).toBe('lt-ngu-phap');
-        expect(biaChuDeVua('lw-t04-x')).toBeNull();
-        expect(biaChuDeVua('lw-g-khong-co')).toBeNull();
-        // Mọi ảnh được mượn đều có thật
-        for (const s of ['t01', 't02', 't03', 't05', 't06', 't07', 't09', 't11', 't12', 't13', 't14', 't16', 't17', 't19', 't20', 't21', 't27', 'p1', 'p2', 'p3', 'g-verben', 'g-adjektive', 'g-nomen'])
-            expect([s, biaChuDeVua(`lw-${s}-x`)?.ten]).toEqual([s, expect.any(String)]);
-    });
-
-    it('đợt 12: bìa theo chủ đề nhỏ và mã chương', () => {
-        expect(biaTheoChuDe('lw-k01b-woher-kommst-du')?.ten).toBe('k01');
-        expect(biaTheoChuDe('lw-k01-hallo')?.ten).toBe('k01');
-        expect(biaTheoChuDe('bo-12')).toBeNull();
-        expect(biaTheoChuDe(null)).toBeNull();
-        expect(biaTheoChuDe('lw-k40a-abc')).toBeNull();
-        expect(biaChuong('K01')?.ten).toBe('k01');
-        expect(biaChuong('K13')).toBeNull();
         expect(bia('dinh-nui')?.ten).toBe('dinh-nui');
+        expect(bia('khong-co')).toBeNull();
+        for (let i = 1; i <= 72; i++) {
+            const so = String(i).padStart(2, '0');
+            expect([biaChuDeVua(`lw-k${so}-ten`)?.ten, biaTheoChuDe(`lw-k${so}b-ten`)?.ten, biaChuong(`K${so}`)?.ten]).toEqual([`ch-${so}`, `ch-${so}`, `ch-${so}`]);
+        }
+        expect([biaChuong('K73'), biaChuDeVua('lw-k73-x')]).toEqual([null, null]);
+    });
+
+    it('chủ đề ngoài lộ trình cũng có ảnh riêng: mọi mục đang có trong dữ liệu; không ảnh nào dùng hai lần', () => {
+        const muc = [
+            ...['01', '02', '03', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '29', '30'].map((n) => `lw-t${n}-ten`),
+            'lw-p1-alltag-und-themen', 'lw-p2-feste-wendungen', 'lw-p3-diskutieren-und-schreiben',
+            'lw-g-verben', 'lw-g-adjektive', 'lw-g-nomen',
+            'lw-x-a1', 'lw-x-a2', 'lw-x-b1', 'lw-x-b2', 'lw-x-c1', 'lw-x-c2',
+        ];
+        const ten = muc.map((s) => biaChuDeVua(s)?.ten);
+        expect(muc.filter((_, i) => ten[i] === undefined)).toEqual([]);
+        expect(new Set(ten).size).toBe(muc.length);
+        expect([biaTheoChuDe('lw-t07-obst')?.ten, biaTheoChuDe('lw-g-verben-a1')?.ten, biaTheoChuDe('lw-x-c2')?.ten]).toEqual(['cd-t07', 'cd-gv', 'cd-x6']);
+        // Mọi ảnh cd-* đều có chủ đề dùng tới
+        expect(CAC_BIA.map((b) => b.ten).filter((t) => t.startsWith('cd-') && !ten.includes(t))).toEqual([]);
+        // Không hai mục nào trỏ tới cùng một ảnh gốc
+        expect(new Set(tep.map((a) => a.nguon)).size).toBe(tep.length);
+    });
+
+    it('slug lạ, bộ thẻ, null: không có ảnh, không lỗi', () => {
+        for (const s of [null, '', 'bo-12', 'banh-va-tiem-banh', 'lw-t04-x', 'lw-t05a-obst', 'lw-g-khong-co', 'lw-x-d1', 'lw-x-a3', 'lw-p-greetings', 'lw-a1']) expect([s, biaTheoChuDe(s)]).toEqual([s, null]);
     });
 });

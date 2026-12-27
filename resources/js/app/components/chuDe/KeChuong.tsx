@@ -5,7 +5,7 @@ import { BiaLon } from './BiaLon';
 /**
  * Kệ chương (máy tính, làm lại 26/12): mọi chương của một nhóm thành ô ảnh, bấm thì chương đó lên khung xem ở trên. Ô nào cũng là
  * ảnh bìa có số, tên ở dưới; chương đang xem có viền đậm quanh ảnh và ô số nền đậm. Tiến độ chỉ vẽ khi đã học dở (chương chưa học
- * không có thanh rỗng), học hết thì có dấu tích, bị khoá thì có ổ khoá.
+ * không có thanh rỗng), học hết thì có dấu tích, bị khoá thì có ổ khoá. Ô số có viền hay bóng để tách khỏi ảnh cùng màu (27/12).
  */
 export function KeChuong({ ds, k, onChon, doc }: { ds: MucXem[]; k: number; onChon: (k: number) => void; doc: (m: MucXem) => string }) {
     return (
@@ -28,7 +28,7 @@ export function KeChuong({ ds, k, onChon, doc }: { ds: MucXem[]; k: number; onCh
                                     <span
                                         aria-hidden="true"
                                         className={`absolute top-2 left-2 grid h-7 min-w-7 place-items-center rounded-[8px] px-1.5 font-display text-label font-extrabold tabular-nums ${
-                                            nay ? 'bg-ink text-paper' : xong ? 'bg-gp-meo-nen text-success-ink' : 'bg-paper text-ink'
+                                            nay ? 'bg-ink text-paper shadow-[0_0_0_1.5px_var(--color-paper)]' : `shadow-[0_1px_5px_rgb(15_18_28/0.3)] ${xong ? 'bg-gp-meo-nen text-success-ink' : 'bg-paper text-ink'}`
                                         }`}
                                     >
                                         {m.nhan}

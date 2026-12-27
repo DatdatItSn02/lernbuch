@@ -18,7 +18,7 @@ describe('AnhPhu', () => {
         expect(thuong.getAttribute('srcset')).toBe('/anh/bia/lt-doc-600.jpg 600w, /anh/bia/lt-doc-1200.jpg 1200w');
         expect(thuong.style.objectPosition).toBe('50% 60%');
         expect([thuong.getAttribute('loading'), thuong.getAttribute('fetchpriority')]).toEqual(['lazy', null]);
-        const dau = ve('k01', { uuTien: true });
+        const dau = ve('ch-01', { uuTien: true });
         expect([dau.getAttribute('loading'), dau.getAttribute('fetchpriority')]).toEqual(['eager', 'high']);
     });
 
@@ -28,12 +28,12 @@ describe('AnhPhu', () => {
         fireEvent.load(img);
         expect(img.className).toContain('opacity-100');
         document.documentElement.dataset.motion = 'reduce';
-        expect(ve('k02').className).toContain('opacity-100');
+        expect(ve('ch-02').className).toContain('opacity-100');
     });
 
     it('lỗi tải: gọi onLoi để nơi gọi đổi sang dạng khác', () => {
         const onLoi = vi.fn();
-        fireEvent.error(ve('k01', { onLoi }));
+        fireEvent.error(ve('ch-01', { onLoi }));
         expect(onLoi).toHaveBeenCalledOnce();
     });
 

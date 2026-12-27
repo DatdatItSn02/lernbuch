@@ -35,12 +35,12 @@ describe('ThanhDoan', () => {
 
 describe('AnhBia', () => {
     it('có ảnh: ảnh trang trí, tải chậm, đúng điểm giữ; chưa có ảnh: ô mang số', () => {
-        const { container, rerender } = render(<AnhBia b={bia('k02')} chu={2} />);
+        const { container, rerender } = render(<AnhBia b={bia('ch-02')} chu={2} />);
         const anh = container.querySelector('img')!;
         expect(anh.getAttribute('alt')).toBe('');
         expect(anh.getAttribute('loading')).toBe('lazy');
-        expect(anh.getAttribute('src')).toContain('k02-600.jpg');
-        expect(anh.style.objectPosition).toBe('40% 45%');
+        expect(anh.getAttribute('src')).toContain('ch-02-600.jpg');
+        expect(anh.style.objectPosition).toBe('100% 100%');
         expect(container.textContent).toBe('');
         rerender(<AnhBia b={null} chu={13} />);
         expect(container.querySelector('img')).toBeNull();
