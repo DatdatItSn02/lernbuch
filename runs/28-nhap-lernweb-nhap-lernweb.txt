@@ -1,0 +1,28 @@
+workflow: nhap-lernweb  job: nhap-lernweb  status: success
+commit: 1cbd3ae367854a0aa39e5c177f5bc5cc380652e5  ref: main  run: 52060883202
+
+
+----- cuối log -----
+Chép raw_v7 từ work/raw-lernweb (276ac15, 7763805 byte)
+Có 92 file trong raw_v7
+== app:nhap-lernweb tu-vung (ghi, nháp: khong), bản 20261227050034-1cbd3ae
+Gói tu-vung: /home/lernbuch/lernbuch/shared/lernweb/lo-trinh/raw_v7
+Bản ghi đọc được: 8.495, chủ đề nhỏ: 264
+  theo cấp: A1 1.208 · A2 1.144 · B1 1.294 · B2 1.531 · C1 1.679 · C2 1.639
+  khác: vi_du 9.037 · co_ipa 4.829 · co_ghi_chu 2.380 · so_nhieu full_form 3.967 · so_nhieu normally_singular 1.283 · so_nhieu plural_entry 103 · sua_tu 77
+Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
+Nguồn: wiktionary-de (đã có, quyền dùng allowed)
+Nguồn: Dữ liệu: wortschatz V6 6.3.1
+Đã ghi vào database:
+  Chủ đề: cấp: mới 0, sửa 0, giữ nguyên 6
+  Chủ đề: chương, gói từ thêm: mới 0, sửa 78, giữ nguyên 0
+  Chủ đề: bài: mới 0, sửa 264, giữ nguyên 0
+  Thẻ: mới 0, sửa 77, giữ nguyên 8.418
+== app:soat-cap
+== A1
+  Thẻ từ: tong 1.217 · nghia_vi 785 · nghia_en 1.217 · co_vi_du 1.217 · vi_du_vi 784 · vi_du_en 1.217 · cau_thieu_vi 1.389 · cau_thieu_en 743 · danh_tu 619 · co_meo 309 · co_anh 260 · danh_tu_chua_anh 359
+  Khoá học: chuong 12 · chuong_ten_vi 0 · phan 96 · khoi 276 · bo 120 · cau 1.523 · khoi_bo_trong không · khoi_khong_noi_dung không · mo_cho_free không
+== A2
+  Thẻ từ: tong 1.168 · nghia_vi 614 · nghia_en 1.168 · co_vi_du 1.168 · vi_du_vi 610 · vi_du_en 1.168 · cau_thieu_vi 1.305 · cau_thieu_en 596 · danh_tu 604 · co_meo 265 · co_anh 0 · danh_tu_chua_anh 604
+  Khoá học: chuong 12 · chuong_ten_vi 0 · phan 97 · khoi 276 · bo 120 · cau 1.919 · khoi_bo_trong không · khoi_khong_noi_dung không · mo_cho_free không
+Sau khi chạy: /up của web thật trả 200
