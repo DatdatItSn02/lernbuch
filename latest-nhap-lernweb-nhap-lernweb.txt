@@ -1,15 +1,12 @@
 workflow: nhap-lernweb  job: nhap-lernweb  status: success
-commit: 1cbd3ae367854a0aa39e5c177f5bc5cc380652e5  ref: main  run: 52060412724
+commit: 1cbd3ae367854a0aa39e5c177f5bc5cc380652e5  ref: main  run: 52060535214
 
 
 ----- cuối log -----
-Chép raw_v7 từ work/raw-lernweb (276ac15, 7763805 byte)
-Có 92 file trong raw_v7
-== app:nhap-lernweb cum-tu (chay-thu, nháp: khong), bản 20261227050034-1cbd3ae
-Gói cum-tu: /home/lernbuch/lernbuch/shared/lernweb/lo-trinh/raw_v7/phrase/lernweb_de_en.json
-Đọc được: cau 856 · kind phrase 774 · kind qa 52 · kind pattern 30 · chu_de_cau 41 · mau 225 · mau verb 181 · mau adjective 33 · mau noun 11 · chu_de_mau 10 · sua_tu 3 · dong_tu 935 · dong_tu cap A1 276 · dong_tu_tach 289 · dong_tu_bat_quy_tac 341 · dong_tu_sein 118 · dong_tu_co_ghi_chu 557 · dong_tu_noi_the 613 · dong_tu_chua_noi_the 322 · dong_tu cap A2 353 · dong_tu cap B1 181 · dong_tu cap B2 121 · dong_tu cap C1 4 · the_nhan_mau 121 · mau_khong_noi_the 109
-Nguồn: lernweb-phrasen (đã có, quyền dùng allowed)
-Nguồn: Dữ liệu: phrase 2.2.1
+== app:nhap-lernweb tu-vi (chay-thu, nháp: khong), bản 20261227050034-1cbd3ae
+Gói tu-vi: /home/lernbuch/lernbuch/releases/20261227050034-1cbd3ae/database/data/lernweb-vi (trong mã nguồn; không đọc /home/lernbuch/lernbuch/shared/lernweb/lo-trinh)
+Đọc được: dong 2.385 · cau 2.347 · cau_co_san 72 · meo 733 · the_khop 2.385 · nghia_vi sẽ tạo 986 · nghia_vi sẽ sửa 0 · vi_du_vi sẽ tạo 4 · vi_du_vi sẽ sửa 2.288 · meo_giong sẽ tạo 159 · meo_giong sẽ sửa 0 · vi_du_co_san sẽ tạo 0 · vi_du_co_san sẽ sửa 72
+Nguồn: lernbuch-tu-vi (đã có, quyền dùng allowed)
 Chạy thử xong, chưa ghi gì. Thêm --ghi để ghi vào database.
 == app:soat-cap
 == A1
