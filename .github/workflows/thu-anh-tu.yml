@@ -13,7 +13,7 @@ permissions:
   contents: write   # chỉ để ghi kết quả vào nhánh ci-results
 
 env:
-  LO: dot2
+  LO: chimuc
 
 jobs:
   tim:
@@ -23,14 +23,14 @@ jobs:
       fail-fast: false
       max-parallel: 3   # Wikimedia trả 429 khi gọi dồn; máy tự chờ theo Retry-After
       matrix:
-        phan: [1, 2, 3, 4, 5, 6]
+        phan: [1]
     steps:
       - uses: actions/checkout@v4
       - name: Tìm ảnh
         run: |
           set -o pipefail
           python3 -m pip install -q pillow
-          python3 tools/anh-tu/tim_dot2.py /tmp/ra tools/anh-tu/${LO}.json ${{ matrix.phan }}/6 2>&1 | tee /tmp/thu-anh-tu.log
+          python3 tools/anh-tu/chi_muc.py do /tmp/ra 2>\&1 | tee /tmp/thu-anh-tu.log
       - name: Ghi kết quả vào nhánh ci-results
         if: always()
         env:
