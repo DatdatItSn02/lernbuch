@@ -1,0 +1,66 @@
+workflow: ci  job: web  status: cancelled
+commit: cb70368b974e49c42e94f7206716dede0e21bc4f  ref: work/may-ao  run: 52038479418
+
+✔ Kiểm kiểu TypeScript
+✔ ESLint
+✔ npm audit (lỗ hổng mức cao của gói chạy trên trình duyệt)
+
+----- cuối log -----
+::group::Kiểm kiểu TypeScript
+✔ Kiểm kiểu TypeScript
+::endgroup::
+::group::ESLint
+✔ ESLint
+::endgroup::
+::group::npm audit (lỗ hổng mức cao của gói chạy trên trình duyệt)
+found 0 vulnerabilities
+✔ npm audit (lỗ hổng mức cao của gói chạy trên trình duyệt)
+::endgroup::
+::group::Vitest
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.1 [39m[90m/home/runner/work/lernbuch/lernbuch[39m
+
+ [32m✓[39m resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx [2m([22m[2m36 tests[22m[2m)[22m[33m 2700[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/luyenTap/LuyenTap.test.tsx [2m([22m[2m24 tests[22m[2m)[22m[33m 4112[2mms[22m[39m
+   [32m✓[39m Ngữ pháp [2m(3)[22m
+     [33m[2m✓[22m[39m trang bài: tiêu đề tiếng Đức, mục lục khi có hơn 2 phần, luyện tập bài này, các khối nội dung, bài sau[33m 437[2mms[22m[39m
+   [32m✓[39m Bài tập [2m(11)[22m
+     [33m[2m✓[22m[39m Kỹ năng (27/12/2026): bốn ô Luyện nhanh nằm một hàng, cả khi có câu sai; Câu sai là dòng riêng bên dưới[33m 309[2mms[22m[39m
+   [32m✓[39m Bảng động từ [2m(3)[22m
+     [33m[2m✓[22m[39m đợt 27i: máy chủ mở sẵn trình độ đang học; đổi cấp bằng phiếu; tìm thì tìm mọi cấp và nói cấp của từng động từ; tiền tố có màu ở mọi dạng[33m 361[2mms[22m[39m
+     [33m[2m✓[22m[39m danh sách; mở bảng chia; tìm, lọc động từ tách; hiện thêm trang sau[33m 404[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/thi/TrinhThi.test.tsx [2m([22m[2m25 tests[22m[2m)[22m[33m 5282[2mms[22m[39m
+   [32m✓[39m Trình thi: đi hết một đề [2m(2)[22m
+     [33m[2m✓[22m[39m từ trang bìa tới kết quả: bốn phần thi, nộp từng phần, không có AI thì tự chấm Viết và Nói[33m 1354[2mms[22m[39m
+   [32m✓[39m Trình thi: đề luyện Viết theo chứng chỉ có viết lại câu (đề 12) [2m(3)[22m
+     [33m[2m✓[22m[39m không có AI: tự kiểm câu viết lại rồi tự chấm bài tự do, hai bước liền nhau; rời đi giữa chừng rồi quay lại vẫn còn ô đã đánh dấu[33m 320[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/khoaHoc/KhoaHoc.test.tsx [2m([22m[2m30 tests[22m[2m)[22m[33m 3751[2mms[22m[39m
+   [32m✓[39m Lộ trình (đợt 27: chặng đang học, giai đoạn, chương) [2m(15)[22m
+     [33m[2m✓[22m[39m mở thẳng chặng đang học: tên chặng, thanh các chương; không còn dãy A1 … C2, không chữ tả số chương số giờ, không lọc chủ đề[33m 353[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/caiDat/CaiDat.test.tsx [2m([22m[2m42 tests[22m[2m)[22m[33m 6089[2mms[22m[39m
+   [32m✓[39m Cài đặt: phần tài khoản [2m(8)[22m
+     [33m[2m✓[22m[39m chọn mục tiêu, cấp muốn đạt và trình độ cho AI: gửi lên tài khoản, báo đã lưu[33m 373[2mms[22m[39m
+     [33m[2m✓[22m[39m tên để trống thì báo ngay, không gửi; máy chủ từ chối thì hiện lỗi của máy chủ[33m 405[2mms[22m[39m
+   [32m✓[39m Cài đặt: danh sách nhóm [2m(7)[22m
+     [33m[2m✓[22m[39m nhắc học: đang tắt, hay qua cả hai kênh[33m 316[2mms[22m[39m
+   [32m✓[39m Cài đặt: giao diện theo máy [2m(2)[22m
+     [33m[2m✓[22m[39m chọn Theo máy: theo bản sáng tối của máy, đổi ngay khi máy đổi, gửi lên tài khoản là auto[33m 487[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/Hoc.test.tsx [2m([22m[2m33 tests[22m[2m)[22m[33m 4024[2mms[22m[39m
+   [32m✓[39m Học: phiên flashcard từ máy chủ [2m(22)[22m
+     [33m[2m✓[22m[39m xong phiên: gửi hết lượt chấm, hỏi máy chủ còn gì, mời Học thêm[33m 456[2mms[22m[39m
+     [33m[2m✓[22m[39m còn thẻ ôn mà hết từ mới thì mời Ôn tiếp; thẻ Quên quay lại tối đa 2 lần nhưng chỉ lượt đầu được gửi[33m 374[2mms[22m[39m
+   [32m✓[39m Xong phiên (đợt 12) [2m(3)[22m
+     [33m[2m✓[22m[39m ảnh bìa theo chương, tên chủ đề ngắn, thẻ tiến độ chủ đề, chuỗi bảy ngày; huy hiệu mới đang ẩn (đợt 27); nút Đóng thoát[33m 374[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/anhNgay.test.ts [2m([22m[2m34 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ChuDeIndex.test.tsx [2m([22m[2m28 tests[22m[2m)[22m[33m 3686[2mms[22m[39m
+   [32m✓[39m Chủ đề: mở sẵn đúng chỗ [2m(5)[22m
+     [33m[2m✓[22m[39m mở chương đang học theo lộ trình (máy chủ trả current), không đổi địa chỉ; tiêu đề trang chỉ cho trình đọc màn hình[33m 392[2mms[22m[39m
+     [33m[2m✓[22m[39m link cũ ?nhom=&muc= mở đúng chương; chỉ có ?muc= cũng được; muc lạ hay nhom lạ thì theo lộ trình[33m 353[2mms[22m[39m
+   [32m✓[39m Chủ đề: đổi chương [2m(7)[22m
+     [33m[2m✓[22m[39m Chương sau, Chương trước: đổi tên, danh sách và thanh vị trí; hết đầu thì nút tắt; ngừng đổi thì địa chỉ mới ghi, không thêm bước lịch sử[33m 878[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/offline.test.ts [2m([22m[2m24 tests[22m[2m)[22m[32m 171[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/de/DeLuyen.test.tsx [2m([22m[2m26 tests[22m[2m)[22m[33m 4530[2mms[22m[39m
+   [32m✓[39m Trang bìa của đề: chưa làm [2m(5)[22m
+     [33m[2m✓[22m[39m tên đề tách hai dòng, mỗi phần thi một dòng kèm số phút, cả đề và ngưỡng đạt, luật làm bài; Bắt đầu thì vào phòng thi[33m 384[2mms[22m[39m
+   [32m✓[39m Trang bìa của đề: phần Nghe và giọng đọc của máy [2m(3)[22m
+     [33m[2m✓[22m[39m trình duyệt không có giọng đọc nào: thử loa cũng mở phiếu hướng dẫn[33m 1600[2mms[22m[39m
