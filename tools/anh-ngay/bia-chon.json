@@ -1,6 +1,375 @@
 {
- "ghi_chu": "Ảnh bìa đã chọn: lt-* là ô kỹ năng ở Luyện tập, ch-NN là bìa chương KNN của lộ trình, cd-* là bìa chủ đề ngoài lộ trình (t: Wortschatz nach Themen, p: Redemittel, g: Wörter mit Präpositionen, x1..x6: Extra vocabulary A1..C2), k04 là ảnh bánh cuộn của trang giới thiệu. Workflow tai-bia tải, thu nhỏ (1200 và 600px) và ghi vào ci-results:anh-bia/. 27/12/2026: 108 ảnh nghệ thuật mới cho chủ đề (người dùng: \"tìm lại các hình ảnh cho chủ đề. yêu cầu nghệ thuật\"), tìm bằng tools/anh-ngay/tim_bia_dep.py ở nhánh thu/anh-nghe-thuat, xem từng ảnh bằng mắt. 26/12 dinh-nui thay ảnh người đứng trên đỉnh núi, có thêm bản 1920px. Đổi ảnh thì đặt tên file mới để máy đã mở web không hiện lại ảnh cũ.",
+ "ghi_chu": "Ảnh bìa đã chọn: lt-* là ô kỹ năng ở Luyện tập, ch-NN là bìa chương KNN của lộ trình, cd-* là bìa chủ đề ngoài lộ trình (t: Wortschatz nach Themen, p: Redemittel, g: Wörter mit Präpositionen, x1..x6: Extra vocabulary A1..C2), k04 là ảnh bánh cuộn của trang giới thiệu. Workflow tai-bia tải, thu nhỏ (1200 và 600px) và ghi vào ci-results:anh-bia/. 27/12/2026: 108 ảnh nghệ thuật mới cho chủ đề (người dùng: \"tìm lại các hình ảnh cho chủ đề. yêu cầu nghệ thuật\"), tìm bằng tools/anh-ngay/tim_bia_dep.py ở nhánh thu/anh-nghe-thuat, xem từng ảnh bằng mắt. 26/12 dinh-nui thay ảnh người đứng trên đỉnh núi, có thêm bản 1920px. Đổi ảnh thì đặt tên file mới để máy đã mở web không hiện lại ảnh cũ. 27/12: ls-<cấp>-<số> là ảnh của từng bài đọc (mã lesen-<cấp>-<số>), 100 ảnh CC0, tìm và chọn cùng cách.",
  "anh": [
+  {
+   "ten": "lt-nghe",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Alphacolor_13_2016_%28Unsplash%29.jpg/1920px-Alphacolor_13_2016_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Alphacolor_13_2016_(Unsplash).jpg",
+   "tieu_de": "File:Alphacolor 13 2016 (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    55,
+    55
+   ],
+   "alt_vi": "Một chiếc tai nghe đặt trên bàn",
+   "alt_en": "Headphones lying on a table"
+  },
+  {
+   "ten": "lt-doc",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Open_book_%28Unsplash%29.jpg/1920px-Open_book_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Open_book_(Unsplash).jpg",
+   "tieu_de": "File:Open book (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    60
+   ],
+   "alt_vi": "Một cuốn sách mở trên bàn",
+   "alt_en": "An open book on a table"
+  },
+  {
+   "ten": "lt-viet",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Writing_with_a_fountain_pen_%28Unsplash%29.jpg/1920px-Writing_with_a_fountain_pen_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Writing_with_a_fountain_pen_(Unsplash).jpg",
+   "tieu_de": "File:Writing with a fountain pen (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    55,
+    50
+   ],
+   "alt_vi": "Ngòi bút máy đang viết trên giấy",
+   "alt_en": "A fountain pen writing on paper"
+  },
+  {
+   "ten": "lt-noi",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Pexels-photo-1181717.jpg/1920px-Pexels-photo-1181717.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Pexels-photo-1181717.jpg",
+   "tieu_de": "File:Pexels-photo-1181717.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    45
+   ],
+   "alt_vi": "Hai người ngồi nói chuyện bên cửa sổ",
+   "alt_en": "Two people talking at a table by a window"
+  },
+  {
+   "ten": "lt-de",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Exam_hall.jpg/1920px-Exam_hall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Exam_hall.jpg",
+   "tieu_de": "File:Exam hall.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    60
+   ],
+   "alt_vi": "Một phòng thi có nhiều dãy bàn ghế",
+   "alt_en": "An exam hall with rows of desks"
+  },
+  {
+   "ten": "lt-ngu-phap",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Typography_%28Unsplash%29.jpg/1920px-Typography_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Typography_(Unsplash).jpg",
+   "tieu_de": "File:Typography (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    45,
+    50
+   ],
+   "alt_vi": "Một hàng phím chữ cái A, B, C",
+   "alt_en": "A row of letter keys A, B, C"
+  },
+  {
+   "ten": "lt-bai-tap",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/MPEI_main_building_interior_details_2015-02_10.jpg/1920px-MPEI_main_building_interior_details_2015-02_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:MPEI_main_building_interior_details_2015-02_10.jpg",
+   "tieu_de": "File:MPEI main building interior details 2015-02 10.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    55,
+    50
+   ],
+   "alt_vi": "Một lớp học có bảng đen",
+   "alt_en": "A classroom with a blackboard"
+  },
+  {
+   "ten": "k04",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Pexels-photo-351962.jpg/1920px-Pexels-photo-351962.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Pexels-photo-351962.jpg",
+   "tieu_de": "File:Pexels-photo-351962.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    55
+   ],
+   "alt_vi": "Một đĩa bánh cuộn quế",
+   "alt_en": "A plate of cinnamon rolls"
+  },
+  {
+   "ten": "dinh-nui",
+   "url": "https://images.unsplash.com/photo-1759816671674-b0d233903533?fm=jpg&q=85&w=2600",
+   "trang": "https://unsplash.com/photos/_yoyrunJZho",
+   "tieu_de": "Mountain ridge emerging from clouds at sunrise (Pascal Debrunner)",
+   "giay_phep": "Unsplash License",
+   "focus": [
+    36,
+    20
+   ],
+   "cac_rong": [
+    1920,
+    1200,
+    600
+   ],
+   "alt_vi": "Đỉnh núi nhô lên khỏi biển mây trong nắng vàng",
+   "alt_en": "A mountain peak above a sea of clouds in golden light"
+  },
+  {
+   "ten": "ch-01",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Orange_sunset_celebration_%28Unsplash%29.jpg/1920px-Orange_sunset_celebration_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Orange_sunset_celebration_(Unsplash).jpg",
+   "tieu_de": "File:Orange sunset celebration (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    56,
+    0
+   ],
+   "alt_vi": "Bóng ba người bạn giơ tay chào trong hoàng hôn",
+   "alt_en": "Three friends waving in silhouette at sunset"
+  },
+  {
+   "ten": "ch-02",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/WavesLess_%28Unsplash%29.jpg/1920px-WavesLess_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:WavesLess_(Unsplash).jpg",
+   "tieu_de": "File:WavesLess (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    100,
+    100
+   ],
+   "alt_vi": "Bóng một gia đình câu cá bên hồ",
+   "alt_en": "A family fishing by a lake in silhouette"
+  },
+  {
+   "ten": "ch-03",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/A_visit_to_Sun_Studios_%28Unsplash%29.jpg/1920px-A_visit_to_Sun_Studios_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:A_visit_to_Sun_Studios_(Unsplash).jpg",
+   "tieu_de": "File:A visit to Sun Studios (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    80,
+    50
+   ],
+   "alt_vi": "Căn phòng cũ đầy nắng với quạt, tivi và chậu cây",
+   "alt_en": "An old sunlit room with a fan, a television and plants"
+  },
+  {
+   "ten": "ch-04",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Dinner_at_a_bistro_%28Unsplash%29.jpg/1920px-Dinner_at_a_bistro_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Dinner_at_a_bistro_(Unsplash).jpg",
+   "tieu_de": "File:Dinner at a bistro (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    82
+   ],
+   "alt_vi": "Bàn ăn bày sẵn trong nắng sớm",
+   "alt_en": "A laid table in the morning sun"
+  },
+  {
+   "ten": "ch-05",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Rooftop_%28Unsplash_xQWLtlQb7L0%29.jpg/1920px-Rooftop_%28Unsplash_xQWLtlQb7L0%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Rooftop_(Unsplash_xQWLtlQb7L0).jpg",
+   "tieu_de": "File:Rooftop (Unsplash xQWLtlQb7L0).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    65,
+    18
+   ],
+   "alt_vi": "Mặt trời mọc trên thành phố nhìn từ sân thượng",
+   "alt_en": "Sunrise over a city seen from a terrace"
+  },
+  {
+   "ten": "ch-06",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Ocean_Beach%2C_San_Francisco%2C_United_States_%28Unsplash%29.jpg/1920px-Ocean_Beach%2C_San_Francisco%2C_United_States_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Ocean_Beach,_San_Francisco,_United_States_(Unsplash).jpg",
+   "tieu_de": "File:Ocean Beach, San Francisco, United States (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    44,
+    100
+   ],
+   "alt_vi": "Nhóm bạn quây quanh đống lửa trên bãi biển lúc chiều tối",
+   "alt_en": "Friends around a fire on the beach at dusk"
+  },
+  {
+   "ten": "ch-07",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/City_silhouette_at_night.jpg/1920px-City_silhouette_at_night.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:City_silhouette_at_night.jpg",
+   "tieu_de": "File:City silhouette at night.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    95,
+    50
+   ],
+   "alt_vi": "Những ô cửa sổ sáng đèn lúc trời sẩm tối",
+   "alt_en": "Lit windows at dusk"
+  },
+  {
+   "ten": "ch-08",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/At_the_back_of_a_train_%28Unsplash%29.jpg/1920px-At_the_back_of_a_train_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:At_the_back_of_a_train_(Unsplash).jpg",
+   "tieu_de": "File:At the back of a train (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    5,
+    82
+   ],
+   "alt_vi": "Một người ngồi trên toa tàu điện cũ",
+   "alt_en": "A passenger in an old tram carriage"
+  },
+  {
+   "ten": "ch-09",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Marketplace_at_Night_-_Aruba_%28Unsplash%29.jpg/1920px-Marketplace_at_Night_-_Aruba_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Marketplace_at_Night_-_Aruba_(Unsplash).jpg",
+   "tieu_de": "File:Marketplace at Night - Aruba (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Quầy túi và quần áo rực rỡ ở chợ đêm",
+   "alt_en": "A colourful stall at a night market"
+  },
+  {
+   "ten": "ch-10",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Yoga_Uyuni_Salt_Flat_%28Unsplash%29.jpg/1920px-Yoga_Uyuni_Salt_Flat_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Yoga_Uyuni_Salt_Flat_(Unsplash).jpg",
+   "tieu_de": "File:Yoga Uyuni Salt Flat (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    65,
+    100
+   ],
+   "alt_vi": "Người tập yoga in bóng trên mặt nước lúc hoàng hôn",
+   "alt_en": "Yoga by the water at sunset"
+  },
+  {
+   "ten": "ch-11",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Sunset_over_beach_%28Unsplash%29.jpg/1920px-Sunset_over_beach_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Sunset_over_beach_(Unsplash).jpg",
+   "tieu_de": "File:Sunset over beach (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    65,
+    18
+   ],
+   "alt_vi": "Mặt trời trên sóng biển xanh ngọc",
+   "alt_en": "The sun above turquoise waves"
+  },
+  {
+   "ten": "ch-12",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/S%C3%A3o_Paulo_window_woman_%28Unsplash%29.jpg/1920px-S%C3%A3o_Paulo_window_woman_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:S%C3%A3o_Paulo_window_woman_(Unsplash).jpg",
+   "tieu_de": "File:São Paulo window woman (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    68,
+    50
+   ],
+   "alt_vi": "Người ngồi đọc sách dưới khung cửa sổ lớn",
+   "alt_en": "Someone reading below a large window"
+  },
+  {
+   "ten": "ch-13",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Sighi%C8%99oara%2C_Romania_%28Unsplash_IZZKKL0uBs%29.jpg/1920px-Sighi%C8%99oara%2C_Romania_%28Unsplash_IZZKKL0uBs%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Sighi%C8%99oara,_Romania_(Unsplash_IZZKKL0uBs).jpg",
+   "tieu_de": "File:Sighișoara, Romania (Unsplash IZZKKL0uBs).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Con phố lát đá với những ngôi nhà nhiều màu",
+   "alt_en": "A cobbled street of colourful houses"
+  },
+  {
+   "ten": "ch-14",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Cozy_Den_%28Unsplash%29.jpg/1920px-Cozy_Den_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Cozy_Den_(Unsplash).jpg",
+   "tieu_de": "File:Cozy Den (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    86,
+    100
+   ],
+   "alt_vi": "Quyển sách mở và tách trà bên lò sưởi",
+   "alt_en": "An open book and a cup by the fireplace"
+  },
+  {
+   "ten": "ch-15",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Preparing_the_dinner_%28Unsplash_qkcR-gjt3_g%29.jpg/1920px-Preparing_the_dinner_%28Unsplash_qkcR-gjt3_g%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Preparing_the_dinner_(Unsplash_qkcR-gjt3_g).jpg",
+   "tieu_de": "File:Preparing the dinner (Unsplash qkcR-gjt3 g).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    35,
+    50
+   ],
+   "alt_vi": "Bàn tiệc dài với hoa tulip",
+   "alt_en": "A long table set with tulips"
+  },
+  {
+   "ten": "ch-16",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Businessman_crossing_street_%28Unsplash%29.jpg/1920px-Businessman_crossing_street_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Businessman_crossing_street_(Unsplash).jpg",
+   "tieu_de": "File:Businessman crossing street (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    100
+   ],
+   "alt_vi": "Người đàn ông mặc vest bước về phía toà nhà lớn",
+   "alt_en": "A man in a suit walking towards a large building"
+  },
+  {
+   "ten": "ch-17",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Rowing_into_the_sunset_%28Unsplash%29.jpg/1920px-Rowing_into_the_sunset_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Rowing_into_the_sunset_(Unsplash).jpg",
+   "tieu_de": "File:Rowing into the sunset (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    65,
+    50
+   ],
+   "alt_vi": "Người chèo kayak trên mặt hồ hồng",
+   "alt_en": "A kayaker on a pink lake"
+  },
+  {
+   "ten": "ch-18",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Austin_Schmid_2015-08-09_%28Unsplash%29.jpg/1920px-Austin_Schmid_2015-08-09_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Austin_Schmid_2015-08-09_(Unsplash).jpg",
+   "tieu_de": "File:Austin Schmid 2015-08-09 (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    96,
+    50
+   ],
+   "alt_vi": "Bóng một đứa trẻ trên xích đu lúc chiều tối",
+   "alt_en": "A child on a swing at dusk"
+  },
+  {
+   "ten": "ch-19",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Sheffield%2C_United_Kingdom_%28Unsplash_wd3Y2YgdjPk%29.jpg/1920px-Sheffield%2C_United_Kingdom_%28Unsplash_wd3Y2YgdjPk%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Sheffield,_United_Kingdom_(Unsplash_wd3Y2YgdjPk).jpg",
+   "tieu_de": "File:Sheffield, United Kingdom (Unsplash wd3Y2YgdjPk).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Que pháo bông cháy sáng trong tay",
+   "alt_en": "A sparkler burning in a hand"
+  },
   {
    "ten": "ch-20",
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Woman_yoga_pose_sunrise_%28Unsplash%29.jpg/1920px-Woman_yoga_pose_sunrise_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -9,10 +378,2454 @@
    "giay_phep": "CC0",
    "focus": [
     56,
-    50
+    0
    ],
    "alt_vi": "Cô gái giơ tay giữa đồng cỏ lúc hoàng hôn",
    "alt_en": "A woman raising her arms in a meadow at sunset"
+  },
+  {
+   "ten": "ch-21",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Bike_with_window_and_ivy_%28Unsplash%29.jpg/1920px-Bike_with_window_and_ivy_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Bike_with_window_and_ivy_(Unsplash).jpg",
+   "tieu_de": "File:Bike with window and ivy (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    75
+   ],
+   "alt_vi": "Chiếc xe đạp trước ô cửa sổ sáng đèn",
+   "alt_en": "A bicycle in front of a lit window"
+  },
+  {
+   "ten": "ch-22",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Mihai_Surdu_2016_%28Unsplash%29.jpg/1920px-Mihai_Surdu_2016_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Mihai_Surdu_2016_(Unsplash).jpg",
+   "tieu_de": "File:Mihai Surdu 2016 (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    80,
+    18
+   ],
+   "alt_vi": "Bóng người ngồi bên cửa sổ tàu",
+   "alt_en": "A traveller by a train window"
+  },
+  {
+   "ten": "ch-23",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Cherepovets_intersection_at_dawn_%28Unsplash%29.jpg/1920px-Cherepovets_intersection_at_dawn_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Cherepovets_intersection_at_dawn_(Unsplash).jpg",
+   "tieu_de": "File:Cherepovets intersection at dawn (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    65,
+    50
+   ],
+   "alt_vi": "Toà nhà gạch đỏ có tháp đồng hồ ở góc phố",
+   "alt_en": "A red brick building with a clock tower"
+  },
+  {
+   "ten": "ch-24",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Henry_M._Jackson_Visitor_Center_%28Unsplash%29.jpg/1920px-Henry_M._Jackson_Visitor_Center_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Henry_M._Jackson_Visitor_Center_(Unsplash).jpg",
+   "tieu_de": "File:Henry M. Jackson Visitor Center (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    56,
+    82
+   ],
+   "alt_vi": "Con đường trắng uốn qua sườn đồi đỏ rực",
+   "alt_en": "A white path winding through red hills"
+  },
+  {
+   "ten": "ch-25",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Nowhere_%28Unsplash%29.jpg/1920px-Nowhere_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Nowhere_(Unsplash).jpg",
+   "tieu_de": "File:Nowhere (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    65,
+    100
+   ],
+   "alt_vi": "Đứa trẻ chạy qua chiếc ghế dài trong sương",
+   "alt_en": "A child running past a bench in the fog"
+  },
+  {
+   "ten": "ch-26",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Taormina_BW_2025-04-27_10-49-17.jpg/1920px-Taormina_BW_2025-04-27_10-49-17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Taormina_BW_2025-04-27_10-49-17.jpg",
+   "tieu_de": "File:Taormina BW 2025-04-27 10-49-17.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    35,
+    50
+   ],
+   "alt_vi": "Ban công đầy cây trên bức tường hồng",
+   "alt_en": "A green balcony on a pink wall"
+  },
+  {
+   "ten": "ch-27",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Retro_TV_on_suburban_road_%28Unsplash%29.jpg/1920px-Retro_TV_on_suburban_road_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Retro_TV_on_suburban_road_(Unsplash).jpg",
+   "tieu_de": "File:Retro TV on suburban road (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    56,
+    100
+   ],
+   "alt_vi": "Chiếc tivi cũ giữa con phố đêm",
+   "alt_en": "An old television on a street at night"
+  },
+  {
+   "ten": "ch-28",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Down_the_rabbit_hole-_%28Unsplash%29.jpg/1920px-Down_the_rabbit_hole-_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Down_the_rabbit_hole-_(Unsplash).jpg",
+   "tieu_de": "File:Down the rabbit hole- (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    78
+   ],
+   "alt_vi": "Một người đứng nhỏ bé giữa những toà cao ốc sáng đèn",
+   "alt_en": "A small figure among lit office towers"
+  },
+  {
+   "ten": "ch-29",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Sunset_below_Patras_windmill_%28Unsplash%29.jpg/1920px-Sunset_below_Patras_windmill_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Sunset_below_Patras_windmill_(Unsplash).jpg",
+   "tieu_de": "File:Sunset below Patras windmill (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    35,
+    0
+   ],
+   "alt_vi": "Tua-bin gió trên đỉnh đồi lúc bình minh",
+   "alt_en": "A wind turbine on a hill at sunrise"
+  },
+  {
+   "ten": "ch-30",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Monte_Gordo%2C_Portugal_%28Unsplash%29.jpg/1920px-Monte_Gordo%2C_Portugal_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Monte_Gordo,_Portugal_(Unsplash).jpg",
+   "tieu_de": "File:Monte Gordo, Portugal (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    14,
+    37
+   ],
+   "alt_vi": "Bóng một nhóm người trên bãi biển",
+   "alt_en": "A group of people on the beach"
+  },
+  {
+   "ten": "ch-31",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Man_near_a_green_waterfall_%28Unsplash%29.jpg/1920px-Man_near_a_green_waterfall_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Man_near_a_green_waterfall_(Unsplash).jpg",
+   "tieu_de": "File:Man near a green waterfall (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    100
+   ],
+   "alt_vi": "Người đứng trước thác nước giữa rừng xanh",
+   "alt_en": "Someone facing a waterfall in a green forest"
+  },
+  {
+   "ten": "ch-32",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Passing_through_%28Unsplash%29.jpg/1920px-Passing_through_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Passing_through_(Unsplash).jpg",
+   "tieu_de": "File:Passing through (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    80,
+    18
+   ],
+   "alt_vi": "Bên trong một trung tâm thương mại hiện đại",
+   "alt_en": "Inside a modern shopping centre"
+  },
+  {
+   "ten": "ch-33",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Glowing_Paper_Lanterns_%28Unsplash%29.jpg/1920px-Glowing_Paper_Lanterns_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Glowing_Paper_Lanterns_(Unsplash).jpg",
+   "tieu_de": "File:Glowing Paper Lanterns (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    80,
+    100
+   ],
+   "alt_vi": "Bàn tay thả đèn hoa đăng",
+   "alt_en": "A hand lighting paper lanterns"
+  },
+  {
+   "ten": "ch-34",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/High_Trestle_Trail_Bridge%2C_Madrid%2C_Iowa%2C_United_States_%28Unsplash_F9o7u-CnDJk%29.jpg/1920px-High_Trestle_Trail_Bridge%2C_Madrid%2C_Iowa%2C_United_States_%28Unsplash_F9o7u-CnDJk%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:High_Trestle_Trail_Bridge,_Madrid,_Iowa,_United_States_(Unsplash_F9o7u-CnDJk).jpg",
+   "tieu_de": "File:High Trestle Trail Bridge, Madrid, Iowa, United States (Unsplash F9o7u-CnDJk).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    44,
+    100
+   ],
+   "alt_vi": "Cây cầu với những khung đèn xanh nối nhau",
+   "alt_en": "A bridge of glowing blue frames"
+  },
+  {
+   "ten": "ch-35",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Neuschwanstein_Castle_2024.jpg/1920px-Neuschwanstein_Castle_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Neuschwanstein_Castle_2024.jpg",
+   "tieu_de": "File:Neuschwanstein Castle 2024.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    26,
+    50
+   ],
+   "alt_vi": "Lâu đài Neuschwanstein bên sườn núi",
+   "alt_en": "Neuschwanstein Castle on the mountainside"
+  },
+  {
+   "ten": "ch-36",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Bridge_Over_Calm_Waters_%28Unsplash%29.jpg/1920px-Bridge_Over_Calm_Waters_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Bridge_Over_Calm_Waters_(Unsplash).jpg",
+   "tieu_de": "File:Bridge Over Calm Waters (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    35,
+    15
+   ],
+   "alt_vi": "Cây cầu treo vươn qua biển sương",
+   "alt_en": "A suspension bridge above a sea of fog"
+  },
+  {
+   "ten": "ch-37",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/The_John_Rylands_Library_Study_Area_%2849404417646%29.jpg/1920px-The_John_Rylands_Library_Study_Area_%2849404417646%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:The_John_Rylands_Library_Study_Area_(49404417646).jpg",
+   "tieu_de": "File:The John Rylands Library Study Area (49404417646).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Góc thư viện cổ dưới ánh đèn",
+   "alt_en": "A corner of an old library by lamplight"
+  },
+  {
+   "ten": "ch-38",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Skybridge_between_rooftops_%28Unsplash%29.jpg/1920px-Skybridge_between_rooftops_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Skybridge_between_rooftops_(Unsplash).jpg",
+   "tieu_de": "File:Skybridge between rooftops (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Bầu trời giữa những toà nhà cao vút",
+   "alt_en": "The sky between towering buildings"
+  },
+  {
+   "ten": "ch-39",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Night_sky_radio_towers.jpg/1920px-Night_sky_radio_towers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Night_sky_radio_towers.jpg",
+   "tieu_de": "File:Night sky radio towers.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    100,
+    50
+   ],
+   "alt_vi": "Tháp phát sóng dưới dải ngân hà",
+   "alt_en": "A radio tower under the Milky Way"
+  },
+  {
+   "ten": "ch-40",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Verdant_mossy_trees_%28Unsplash%29.jpg/1920px-Verdant_mossy_trees_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Verdant_mossy_trees_(Unsplash).jpg",
+   "tieu_de": "File:Verdant mossy trees (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Khu rừng phủ rêu xanh",
+   "alt_en": "A forest covered in moss"
+  },
+  {
+   "ten": "ch-41",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Rest_on_seaside_bench_%28Unsplash%29.jpg/1920px-Rest_on_seaside_bench_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Rest_on_seaside_bench_(Unsplash).jpg",
+   "tieu_de": "File:Rest on seaside bench (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    100
+   ],
+   "alt_vi": "Hai ông bà ngồi trên ghế dài nhìn ra biển",
+   "alt_en": "An elderly couple on a bench by the sea"
+  },
+  {
+   "ten": "ch-42",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/New_York_skyline_with_light_trails_%28Unsplash%29.jpg/1920px-New_York_skyline_with_light_trails_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:New_York_skyline_with_light_trails_(Unsplash).jpg",
+   "tieu_de": "File:New York skyline with light trails (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    80,
+    82
+   ],
+   "alt_vi": "Vệt đèn xe trên cầu lúc trời sẩm tối",
+   "alt_en": "Light trails on a bridge at dusk"
+  },
+  {
+   "ten": "ch-43",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Shipping_containers_in_a_port_%28Unsplash%29.jpg/1920px-Shipping_containers_in_a_port_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Shipping_containers_in_a_port_(Unsplash).jpg",
+   "tieu_de": "File:Shipping containers in a port (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Những dãy container nhìn từ trên cao",
+   "alt_en": "Rows of containers from above"
+  },
+  {
+   "ten": "ch-44",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Bearded_guitar_concert_%28Unsplash%29.jpg/1920px-Bearded_guitar_concert_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Bearded_guitar_concert_(Unsplash).jpg",
+   "tieu_de": "File:Bearded guitar concert (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    18
+   ],
+   "alt_vi": "Nhạc công trên sân khấu trong ánh đèn vàng",
+   "alt_en": "A musician in golden stage light"
+  },
+  {
+   "ten": "ch-45",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Birds_in_the_Trap_Sing_McKnight_%28Unsplash%29.jpg/1920px-Birds_in_the_Trap_Sing_McKnight_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Birds_in_the_Trap_Sing_McKnight_(Unsplash).jpg",
+   "tieu_de": "File:Birds in the Trap Sing McKnight (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    28,
+    50
+   ],
+   "alt_vi": "Đàn chim bay trên thành phố lúc trời tối",
+   "alt_en": "A flock of birds above a city at nightfall"
+  },
+  {
+   "ten": "ch-46",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Observatory_sky_and_stars_%28Unsplash%29.jpg/1920px-Observatory_sky_and_stars_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Observatory_sky_and_stars_(Unsplash).jpg",
+   "tieu_de": "File:Observatory sky and stars (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    100,
+    100
+   ],
+   "alt_vi": "Đài thiên văn dưới trời đêm xanh",
+   "alt_en": "An observatory under a blue night sky"
+  },
+  {
+   "ten": "ch-47",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Walking_on_water_%28Unsplash%29.jpg/1920px-Walking_on_water_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Walking_on_water_(Unsplash).jpg",
+   "tieu_de": "File:Walking on water (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    0,
+    0
+   ],
+   "alt_vi": "Hai người trên xích đu giữa mặt nước",
+   "alt_en": "A couple on a swing above the water"
+  },
+  {
+   "ten": "ch-48",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Woman_standing_on_a_rock_near_Villa_de_Leyva%2C_Colombia_%28Unsplash%29.jpg/1920px-Woman_standing_on_a_rock_near_Villa_de_Leyva%2C_Colombia_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Woman_standing_on_a_rock_near_Villa_de_Leyva,_Colombia_(Unsplash).jpg",
+   "tieu_de": "File:Woman standing on a rock near Villa de Leyva, Colombia (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    82
+   ],
+   "alt_vi": "Người dang tay trên đỉnh một tảng đá",
+   "alt_en": "Someone with open arms on top of a rock"
+  },
+  {
+   "ten": "ch-49",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Astronomical_clock_unsplash.jpg/1920px-Astronomical_clock_unsplash.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Astronomical_clock_unsplash.jpg",
+   "tieu_de": "File:Astronomical clock unsplash.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Đồng hồ thiên văn cổ ở Praha",
+   "alt_en": "The astronomical clock in Prague"
+  },
+  {
+   "ten": "ch-50",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Man_in_field_setting_sun_%28Unsplash%29.jpg/1920px-Man_in_field_setting_sun_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Man_in_field_setting_sun_(Unsplash).jpg",
+   "tieu_de": "File:Man in field setting sun (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    100
+   ],
+   "alt_vi": "Một người giữa cánh đồng dưới trời tím",
+   "alt_en": "Someone in a field under a purple sky"
+  },
+  {
+   "ten": "ch-51",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Reichstag_%28building%29_architecture_from_west_-_Berlin%2C_Germany_-_DSC09654.JPG/1920px-Reichstag_%28building%29_architecture_from_west_-_Berlin%2C_Germany_-_DSC09654.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Reichstag_(building)_architecture_from_west_-_Berlin,_Germany_-_DSC09654.JPG",
+   "tieu_de": "File:Reichstag (building) architecture from west - Berlin, Germany - DSC09654.JPG",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Toà nhà Reichstag trong nắng chiều",
+   "alt_en": "The Reichstag building in evening sun"
+  },
+  {
+   "ten": "ch-52",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Dawid_Zawi%C5%82a_2017-04-11_%28Unsplash%29.jpg/1920px-Dawid_Zawi%C5%82a_2017-04-11_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Dawid_Zawi%C5%82a_2017-04-11_(Unsplash).jpg",
+   "tieu_de": "File:Dawid Zawiła 2017-04-11 (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    0,
+    82
+   ],
+   "alt_vi": "Hai người trò chuyện trên cầu gỗ lúc hoàng hôn",
+   "alt_en": "Two people talking on a jetty at sunset"
+  },
+  {
+   "ten": "ch-53",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Chicago_Skyline_%28Unsplash%29.jpg/1920px-Chicago_Skyline_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Chicago_Skyline_(Unsplash).jpg",
+   "tieu_de": "File:Chicago Skyline (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    18
+   ],
+   "alt_vi": "Những toà cao ốc trong mây",
+   "alt_en": "Skyscrapers in the clouds"
+  },
+  {
+   "ten": "ch-54",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Lost_in_light_circles_%21_%28Unsplash%29.jpg/1920px-Lost_in_light_circles_%21_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Lost_in_light_circles_!_(Unsplash).jpg",
+   "tieu_de": "File:Lost in light circles ! (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    80,
+    50
+   ],
+   "alt_vi": "Người đứng trong vòng sáng bên bờ nước",
+   "alt_en": "A figure inside a ring of light by the water"
+  },
+  {
+   "ten": "ch-55",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Reading_room_of_the_Biblioth%C3%A8que_Sainte-Genevi%C3%A8ve_in_2016.jpg/1920px-Reading_room_of_the_Biblioth%C3%A8que_Sainte-Genevi%C3%A8ve_in_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Reading_room_of_the_Biblioth%C3%A8que_Sainte-Genevi%C3%A8ve_in_2016.jpg",
+   "tieu_de": "File:Reading room of the Bibliothèque Sainte-Geneviève in 2016.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Phòng đọc lớn dưới mái vòm sắt",
+   "alt_en": "A grand reading room under iron arches"
+  },
+  {
+   "ten": "ch-56",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/People_descending_from_the_Lion_of_Waterloo%2C_Braine-l%27Alleud%2C_2025.jpg/1920px-People_descending_from_the_Lion_of_Waterloo%2C_Braine-l%27Alleud%2C_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:People_descending_from_the_Lion_of_Waterloo,_Braine-l%27Alleud,_2025.jpg",
+   "tieu_de": "File:People descending from the Lion of Waterloo, Braine-l'Alleud, 2025.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Hàng người nối nhau trên sườn đồi",
+   "alt_en": "People in a line on a grassy slope"
+  },
+  {
+   "ten": "ch-57",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Vintage_watch_and_typewriter_%28Unsplash%29.jpg/1920px-Vintage_watch_and_typewriter_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Vintage_watch_and_typewriter_(Unsplash).jpg",
+   "tieu_de": "File:Vintage watch and typewriter (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    100
+   ],
+   "alt_vi": "Bàn phím máy chữ cổ dưới ánh đèn",
+   "alt_en": "The keys of an old typewriter"
+  },
+  {
+   "ten": "ch-58",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Noom_Peerapong_2015_%28Unsplash%29.jpg/1920px-Noom_Peerapong_2015_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Noom_Peerapong_2015_(Unsplash).jpg",
+   "tieu_de": "File:Noom Peerapong 2015 (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    35,
+    50
+   ],
+   "alt_vi": "Máy chiếu phim với hai cuộn phim",
+   "alt_en": "A film projector with two reels"
+  },
+  {
+   "ten": "ch-59",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Saint_Peter%27s_Basilica%2C_Sant%27Angelo_bridge%2C_by_night%2C_Rome%2C_Italy.jpg/1920px-Saint_Peter%27s_Basilica%2C_Sant%27Angelo_bridge%2C_by_night%2C_Rome%2C_Italy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Saint_Peter%27s_Basilica,_Sant%27Angelo_bridge,_by_night,_Rome,_Italy.jpg",
+   "tieu_de": "File:Saint Peter's Basilica, Sant'Angelo bridge, by night, Rome, Italy.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    80,
+    50
+   ],
+   "alt_vi": "Cây cầu cổ và mái vòm in bóng xuống sông đêm",
+   "alt_en": "An old bridge and a dome reflected in the river"
+  },
+  {
+   "ten": "ch-60",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Walking_The_Haiku_Stairs_follow_%40kalenemsley_on_ig_%28Unsplash%29.jpg/1920px-Walking_The_Haiku_Stairs_follow_%40kalenemsley_on_ig_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Walking_The_Haiku_Stairs_follow_@kalenemsley_on_ig_(Unsplash).jpg",
+   "tieu_de": "File:Walking The Haiku Stairs follow @kalenemsley on ig (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Bậc thang lên đỉnh núi xanh",
+   "alt_en": "Steps leading up a green ridge"
+  },
+  {
+   "ten": "ch-61",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Venice%2C_Italy_%28Unsplash_2o3HrdMUkJg%29.jpg/1920px-Venice%2C_Italy_%28Unsplash_2o3HrdMUkJg%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Venice,_Italy_(Unsplash_2o3HrdMUkJg).jpg",
+   "tieu_de": "File:Venice, Italy (Unsplash 2o3HrdMUkJg).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Người phụ nữ đội mũ giữa những bóng mờ",
+   "alt_en": "A woman in a hat among blurred figures"
+  },
+  {
+   "ten": "ch-62",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Cathedral_architecture_%28Unsplash%29.jpg/1920px-Cathedral_architecture_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Cathedral_architecture_(Unsplash).jpg",
+   "tieu_de": "File:Cathedral architecture (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Vòm nhà thờ trong ánh vàng và xanh",
+   "alt_en": "A cathedral vault in gold and blue light"
+  },
+  {
+   "ten": "ch-63",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/The_city_awakes_%28Unsplash%29.jpg/1920px-The_city_awakes_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:The_city_awakes_(Unsplash).jpg",
+   "tieu_de": "File:The city awakes (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    35,
+    50
+   ],
+   "alt_vi": "Kênh Lớn ở Venezia dưới mây chiều",
+   "alt_en": "The Grand Canal in Venice under evening clouds"
+  },
+  {
+   "ten": "ch-64",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Javier_Garc%C3%ADa_2017-05-11_%28Unsplash%29.jpg/1920px-Javier_Garc%C3%ADa_2017-05-11_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Javier_Garc%C3%ADa_2017-05-11_(Unsplash).jpg",
+   "tieu_de": "File:Javier García 2017-05-11 (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    0
+   ],
+   "alt_vi": "Tia lửa toả sáng trên những bậc thang",
+   "alt_en": "Sparks flying above a staircase"
+  },
+  {
+   "ten": "ch-65",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Casa_Mila%2C_Barcelona%2C_Spain_%28Unsplash%29.jpg/1920px-Casa_Mila%2C_Barcelona%2C_Spain_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Casa_Mila,_Barcelona,_Spain_(Unsplash).jpg",
+   "tieu_de": "File:Casa Mila, Barcelona, Spain (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    65,
+    18
+   ],
+   "alt_vi": "Ánh sáng tràn xuống từ khoảng trời giữa toà nhà tròn",
+   "alt_en": "Light pouring into a round courtyard"
+  },
+  {
+   "ten": "ch-66",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/20191213_rice_paddy_field-8.jpg/1920px-20191213_rice_paddy_field-8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:20191213_rice_paddy_field-8.jpg",
+   "tieu_de": "File:20191213 rice paddy field-8.jpg",
+   "giay_phep": "Public domain",
+   "focus": [
+    56,
+    18
+   ],
+   "alt_vi": "Chòi lá bên ruộng nước trong sương",
+   "alt_en": "A hut beside flooded fields in the mist"
+  },
+  {
+   "ten": "ch-67",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Density_1_%28Unsplash%29.jpg/1920px-Density_1_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Density_1_(Unsplash).jpg",
+   "tieu_de": "File:Density 1 (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Rừng cao ốc về đêm",
+   "alt_en": "A dense city at night"
+  },
+  {
+   "ten": "ch-68",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Perth_Royal_Show_light_trails_%28Unsplash%29.jpg/1920px-Perth_Royal_Show_light_trails_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Perth_Royal_Show_light_trails_(Unsplash).jpg",
+   "tieu_de": "File:Perth Royal Show light trails (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    65,
+    18
+   ],
+   "alt_vi": "Đèn màu của khu trò chơi về đêm",
+   "alt_en": "Fairground lights at night"
+  },
+  {
+   "ten": "ch-69",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Electricity_pylons_at_sunset_in_Quebec_City.jpg/1920px-Electricity_pylons_at_sunset_in_Quebec_City.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Electricity_pylons_at_sunset_in_Quebec_City.jpg",
+   "tieu_de": "File:Electricity pylons at sunset in Quebec City.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    20,
+    0
+   ],
+   "alt_vi": "Cột điện cao thế trên đồng tuyết hồng",
+   "alt_en": "Power lines above a pink snowy field"
+  },
+  {
+   "ten": "ch-70",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Hot_Air_Balloon_over_Lake.jpg/1920px-Hot_Air_Balloon_over_Lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Hot_Air_Balloon_over_Lake.jpg",
+   "tieu_de": "File:Hot Air Balloon over Lake.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    26,
+    50
+   ],
+   "alt_vi": "Khinh khí cầu in bóng xuống mặt hồ",
+   "alt_en": "A hot air balloon mirrored in a lake"
+  },
+  {
+   "ten": "ch-71",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Aziz_Acharki_2017-06-05_%28Unsplash%29.jpg/1920px-Aziz_Acharki_2017-06-05_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Aziz_Acharki_2017-06-05_(Unsplash).jpg",
+   "tieu_de": "File:Aziz Acharki 2017-06-05 (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    35,
+    50
+   ],
+   "alt_vi": "Bóng cô gái đọc sách lúc hoàng hôn",
+   "alt_en": "A girl reading a book at sunset"
+  },
+  {
+   "ten": "ch-72",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Starscape%40TonyGroveLake.jpg/1920px-Starscape%40TonyGroveLake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Starscape@TonyGroveLake.jpg",
+   "tieu_de": "File:Starscape@TonyGroveLake.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Một người đứng dưới dải ngân hà",
+   "alt_en": "Someone standing under the Milky Way"
+  },
+  {
+   "ten": "cd-t01",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Pink_sunset_couple_%28Unsplash%29.jpg/1920px-Pink_sunset_couple_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Pink_sunset_couple_(Unsplash).jpg",
+   "tieu_de": "File:Pink sunset couple (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    44,
+    100
+   ],
+   "alt_vi": "Hai người trò chuyện dưới tán cây lúc hoàng hôn",
+   "alt_en": "Two people talking under a tree at sunset"
+  },
+  {
+   "ten": "cd-t02",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Girls_head_silhouette_at_sunset_%2830281989666%29.jpg/1920px-Girls_head_silhouette_at_sunset_%2830281989666%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Girls_head_silhouette_at_sunset_(30281989666).jpg",
+   "tieu_de": "File:Girls head silhouette at sunset (30281989666).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    18
+   ],
+   "alt_vi": "Bóng nghiêng của một cô gái trên nền trời chiều",
+   "alt_en": "A woman's profile against the evening sky"
+  },
+  {
+   "ten": "cd-t03",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Sunsetting_Beach_%28Unsplash%29.jpg/1920px-Sunsetting_Beach_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Sunsetting_Beach_(Unsplash).jpg",
+   "tieu_de": "File:Sunsetting Beach (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    100,
+    50
+   ],
+   "alt_vi": "Gia đình đi dạo trên bãi biển lúc chiều",
+   "alt_en": "A family strolling along the beach"
+  },
+  {
+   "ten": "cd-t05",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/A_woman_looking_out_the_window_%28Unsplash%29.jpg/1920px-A_woman_looking_out_the_window_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:A_woman_looking_out_the_window_(Unsplash).jpg",
+   "tieu_de": "File:A woman looking out the window (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Người đứng bên cửa sổ đầy nắng",
+   "alt_en": "Someone by a sunny window"
+  },
+  {
+   "ten": "cd-t06",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Grovemade_2017-04-13_%28Unsplash_vfIx29EsLHA%29.jpg/1920px-Grovemade_2017-04-13_%28Unsplash_vfIx29EsLHA%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Grovemade_2017-04-13_(Unsplash_vfIx29EsLHA).jpg",
+   "tieu_de": "File:Grovemade 2017-04-13 (Unsplash vfIx29EsLHA).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    82
+   ],
+   "alt_vi": "Phòng ăn sáng với bàn đã dọn",
+   "alt_en": "A bright dining room with a laid table"
+  },
+  {
+   "ten": "cd-t07",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Glowing_bazaar_at_night_%28Unsplash%29.jpg/1920px-Glowing_bazaar_at_night_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Glowing_bazaar_at_night_(Unsplash).jpg",
+   "tieu_de": "File:Glowing bazaar at night (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    95,
+    100
+   ],
+   "alt_vi": "Chợ ẩm thực nghi ngút khói lúc chiều tối",
+   "alt_en": "A smoky food market at dusk"
+  },
+  {
+   "ten": "cd-t08",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Christmas_lights_and_lamps_%28Unsplash%29.jpg/1920px-Christmas_lights_and_lamps_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Christmas_lights_and_lamps_(Unsplash).jpg",
+   "tieu_de": "File:Christmas lights and lamps (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Cửa hàng treo đầy đèn và sao",
+   "alt_en": "A shop full of lights and stars"
+  },
+  {
+   "ten": "cd-t09",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Bobines_fil_Rouffignac.jpg/1920px-Bobines_fil_Rouffignac.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Bobines_fil_Rouffignac.jpg",
+   "tieu_de": "File:Bobines fil Rouffignac.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Những cuộn chỉ nhiều màu",
+   "alt_en": "Balls of colourful yarn"
+  },
+  {
+   "ten": "cd-t10",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Lake_Dunmore_%28Unsplash%29.jpg/1920px-Lake_Dunmore_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Lake_Dunmore_(Unsplash).jpg",
+   "tieu_de": "File:Lake Dunmore (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    54,
+    50
+   ],
+   "alt_vi": "Người bơi sải trên mặt hồ tối",
+   "alt_en": "A swimmer in a dark lake"
+  },
+  {
+   "ten": "cd-t11",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Sunset_on_plane_%28Unsplash%29.jpg/1920px-Sunset_on_plane_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Sunset_on_plane_(Unsplash).jpg",
+   "tieu_de": "File:Sunset on plane (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    65,
+    50
+   ],
+   "alt_vi": "Cánh máy bay trước mặt trời lặn",
+   "alt_en": "An aeroplane wing against the setting sun"
+  },
+  {
+   "ten": "cd-t12",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Railway_in_Slovenski_Javornik_2013.jpg/1920px-Railway_in_Slovenski_Javornik_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Railway_in_Slovenski_Javornik_2013.jpg",
+   "tieu_de": "File:Railway in Slovenski Javornik 2013.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    65,
+    40
+   ],
+   "alt_vi": "Đường ray chạy về phía mặt trời lặn",
+   "alt_en": "Railway tracks towards the sunset"
+  },
+  {
+   "ten": "cd-t13",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/JJ_Thompson_2016_%28Unsplash%29.jpg/1920px-JJ_Thompson_2016_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:JJ_Thompson_2016_(Unsplash).jpg",
+   "tieu_de": "File:JJ Thompson 2016 (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    100
+   ],
+   "alt_vi": "Chiếc bàn học và quả táo trong bóng tối",
+   "alt_en": "A school desk and an apple in the dark"
+  },
+  {
+   "ten": "cd-t14",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Clark_Young_2016_%28Unsplash%29.jpg/1920px-Clark_Young_2016_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Clark_Young_2016_(Unsplash).jpg",
+   "tieu_de": "File:Clark Young 2016 (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    80,
+    50
+   ],
+   "alt_vi": "Người thợ trong xưởng đầy dụng cụ",
+   "alt_en": "A craftsman in a workshop full of tools"
+  },
+  {
+   "ten": "cd-t15",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Best_City_in_the_World_%28Unsplash%29.jpg/1920px-Best_City_in_the_World_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Best_City_in_the_World_(Unsplash).jpg",
+   "tieu_de": "File:Best City in the World (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    18
+   ],
+   "alt_vi": "Khu tài chính bên sông lúc chiều",
+   "alt_en": "A financial district by the river at dusk"
+  },
+  {
+   "ten": "cd-t16",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Sunset_catch.jpg/1920px-Sunset_catch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Sunset_catch.jpg",
+   "tieu_de": "File:Sunset catch.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    80,
+    50
+   ],
+   "alt_vi": "Người câu cá bên sông lúc mặt trời lặn",
+   "alt_en": "A fisherman by the river at sunset"
+  },
+  {
+   "ten": "cd-t17",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Torquay_beach_surfers_%28Unsplash%29.jpg/1920px-Torquay_beach_surfers_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Torquay_beach_surfers_(Unsplash).jpg",
+   "tieu_de": "File:Torquay beach surfers (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    65,
+    82
+   ],
+   "alt_vi": "Hai người lướt sóng đi trên bãi biển",
+   "alt_en": "Two surfers walking on the beach"
+  },
+  {
+   "ten": "cd-t18",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Don_Quijote_de_la_Mancha_en_el_Teatro_Teresa_Carre%C3%B1o%2C_Caracas%2C_Venezuela_3.jpg/1920px-Don_Quijote_de_la_Mancha_en_el_Teatro_Teresa_Carre%C3%B1o%2C_Caracas%2C_Venezuela_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Don_Quijote_de_la_Mancha_en_el_Teatro_Teresa_Carre%C3%B1o,_Caracas,_Venezuela_3.jpg",
+   "tieu_de": "File:Don Quijote de la Mancha en el Teatro Teresa Carreño, Caracas, Venezuela 3.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    27,
+    50
+   ],
+   "alt_vi": "Vũ công ba lê trên sân khấu tối",
+   "alt_en": "A ballerina on a dark stage"
+  },
+  {
+   "ten": "cd-t19",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Hooded_man_on_bench_%28Unsplash%29.jpg/1920px-Hooded_man_on_bench_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Hooded_man_on_bench_(Unsplash).jpg",
+   "tieu_de": "File:Hooded man on bench (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    74,
+    18
+   ],
+   "alt_vi": "Người đọc báo trên ghế dài về đêm",
+   "alt_en": "Someone reading on a bench at night"
+  },
+  {
+   "ten": "cd-t20",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Neon_streets_%28Unsplash%29.jpg/1920px-Neon_streets_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Neon_streets_(Unsplash).jpg",
+   "tieu_de": "File:Neon streets (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Ngã tư đêm nhìn từ trên cao như một bảng mạch",
+   "alt_en": "A night crossing from above like a circuit board"
+  },
+  {
+   "ten": "cd-t21",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Idyllic_landscape_with_a_waterfall_%28Unsplash%29.jpg/1920px-Idyllic_landscape_with_a_waterfall_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Idyllic_landscape_with_a_waterfall_(Unsplash).jpg",
+   "tieu_de": "File:Idyllic landscape with a waterfall (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    88,
+    50
+   ],
+   "alt_vi": "Thác nước giữa đồng cỏ xanh",
+   "alt_en": "A waterfall in a green valley"
+  },
+  {
+   "ten": "cd-t22",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/ISS-44_pass_through_Aurora_australis.jpg/1920px-ISS-44_pass_through_Aurora_australis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:ISS-44_pass_through_Aurora_australis.jpg",
+   "tieu_de": "File:ISS-44 pass through Aurora australis.jpg",
+   "giay_phep": "Public domain",
+   "focus": [
+    35,
+    18
+   ],
+   "alt_vi": "Cực quang nhìn từ trạm vũ trụ",
+   "alt_en": "The aurora seen from the space station"
+  },
+  {
+   "ten": "cd-t23",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Hungarian_Parliament_Building_2023-9.jpg/1920px-Hungarian_Parliament_Building_2023-9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Hungarian_Parliament_Building_2023-9.jpg",
+   "tieu_de": "File:Hungarian Parliament Building 2023-9.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Toà nhà quốc hội Hungary về đêm",
+   "alt_en": "The Hungarian Parliament at night"
+  },
+  {
+   "ten": "cd-t29",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Centrum_Galerie_Dresden_%28Unsplash_JrekhvT7NBo%29.jpg/1920px-Centrum_Galerie_Dresden_%28Unsplash_JrekhvT7NBo%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Centrum_Galerie_Dresden_(Unsplash_JrekhvT7NBo).jpg",
+   "tieu_de": "File:Centrum Galerie Dresden (Unsplash JrekhvT7NBo).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    65,
+    50
+   ],
+   "alt_vi": "Những khối hình lặp lại trên mặt tiền",
+   "alt_en": "Repeating shapes on a facade"
+  },
+  {
+   "ten": "cd-t30",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Boston_firetruck_parked_on_a_street_at_night_%28Unsplash%29.jpg/1920px-Boston_firetruck_parked_on_a_street_at_night_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Boston_firetruck_parked_on_a_street_at_night_(Unsplash).jpg",
+   "tieu_de": "File:Boston firetruck parked on a street at night (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Xe cứu hộ sáng đèn trong phố đêm",
+   "alt_en": "An emergency vehicle in a night street"
+  },
+  {
+   "ten": "cd-p1",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/New_Delhi%2C_India_%28Unsplash_BppxrV1fo4s%29.jpg/1920px-New_Delhi%2C_India_%28Unsplash_BppxrV1fo4s%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:New_Delhi,_India_(Unsplash_BppxrV1fo4s).jpg",
+   "tieu_de": "File:New Delhi, India (Unsplash BppxrV1fo4s).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Hai bàn tay trao nhau tách cà phê",
+   "alt_en": "Two hands passing a cup of coffee"
+  },
+  {
+   "ten": "cd-p2",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Peetschsee_2021-06-17_06.jpg/1920px-Peetschsee_2021-06-17_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Peetschsee_2021-06-17_06.jpg",
+   "tieu_de": "File:Peetschsee 2021-06-17 06.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Những chồng đá cân bằng trên mặt hồ",
+   "alt_en": "Balanced stones on a lake"
+  },
+  {
+   "ten": "cd-p3",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Playing_guitars_on_the_beach_at_dusk_%28Unsplash%29.jpg/1920px-Playing_guitars_on_the_beach_at_dusk_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Playing_guitars_on_the_beach_at_dusk_(Unsplash).jpg",
+   "tieu_de": "File:Playing guitars on the beach at dusk (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    86,
+    100
+   ],
+   "alt_vi": "Hai người ngồi đối diện nhau lúc hoàng hôn",
+   "alt_en": "Two people facing each other at sunset"
+  },
+  {
+   "ten": "cd-gv",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Midnight_stroll_%28Unsplash%29.jpg/1920px-Midnight_stroll_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Midnight_stroll_(Unsplash).jpg",
+   "tieu_de": "File:Midnight stroll (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Cây cầu treo sáng đèn trong đêm",
+   "alt_en": "A suspension bridge lit at night"
+  },
+  {
+   "ten": "cd-ga",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/River_Kayak.jpg/1920px-River_Kayak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:River_Kayak.jpg",
+   "tieu_de": "File:River Kayak.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    35,
+    50
+   ],
+   "alt_vi": "Thuyền kayak bên hàng cây đỏ",
+   "alt_en": "A kayak beside red trees"
+  },
+  {
+   "ten": "cd-gn",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Lone_Cypress_%28Unsplash%29.jpg/1920px-Lone_Cypress_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Lone_Cypress_(Unsplash).jpg",
+   "tieu_de": "File:Lone Cypress (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    26
+   ],
+   "alt_vi": "Cây bách đơn độc trên mỏm đá",
+   "alt_en": "A lone cypress on a rock"
+  },
+  {
+   "ten": "cd-x1",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Good_morning_Flowers_%28Unsplash%29.jpg/1920px-Good_morning_Flowers_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Good_morning_Flowers_(Unsplash).jpg",
+   "tieu_de": "File:Good morning Flowers (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    35,
+    50
+   ],
+   "alt_vi": "Đồng hoa dại có hoa anh túc",
+   "alt_en": "A meadow with poppies"
+  },
+  {
+   "ten": "cd-x2",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Floating_maple_leaves_%28Unsplash%29.jpg/1920px-Floating_maple_leaves_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Floating_maple_leaves_(Unsplash).jpg",
+   "tieu_de": "File:Floating maple leaves (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    26,
+    100
+   ],
+   "alt_vi": "Chiếc lá trôi trên mặt nước",
+   "alt_en": "Leaves floating on water"
+  },
+  {
+   "ten": "cd-x3",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Marshall_Beach_Sunset_%286753666737%29.jpg/1920px-Marshall_Beach_Sunset_%286753666737%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Marshall_Beach_Sunset_(6753666737).jpg",
+   "tieu_de": "File:Marshall Beach Sunset (6753666737).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Sóng êm trên bãi đá dưới trời hồng",
+   "alt_en": "Soft waves under a pink sky"
+  },
+  {
+   "ten": "cd-x4",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Colorful_lupine_towers_%28Unsplash%29.jpg/1920px-Colorful_lupine_towers_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Colorful_lupine_towers_(Unsplash).jpg",
+   "tieu_de": "File:Colorful lupine towers (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Cánh đồng hoa lupin tím",
+   "alt_en": "A field of purple lupins"
+  },
+  {
+   "ten": "cd-x5",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Red_Berries_In_Winter_%28Unsplash%29.jpg/1920px-Red_Berries_In_Winter_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Red_Berries_In_Winter_(Unsplash).jpg",
+   "tieu_de": "File:Red Berries In Winter (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    80,
+    50
+   ],
+   "alt_vi": "Quả đỏ phủ sương giá",
+   "alt_en": "Red berries in the frost"
+  },
+  {
+   "ten": "cd-x6",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Stars_in_a_lake_%28Unsplash%29.jpg/1920px-Stars_in_a_lake_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Stars_in_a_lake_(Unsplash).jpg",
+   "tieu_de": "File:Stars in a lake (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    65,
+    50
+   ],
+   "alt_vi": "Dải ngân hà trên mặt hồ",
+   "alt_en": "The Milky Way above a lake"
+  },
+  {
+   "ten": "ls-a1-01",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Old_people_conversing_%28Unsplash%29.jpg/1920px-Old_people_conversing_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Old_people_conversing_(Unsplash).jpg",
+   "tieu_de": "File:Old people conversing (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    61,
+    50
+   ],
+   "alt_vi": "Hai cụ ông trò chuyện trước bức tường màu đất",
+   "alt_en": "Two old men talking by an earth-coloured wall"
+  },
+  {
+   "ten": "ls-a1-02",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/%D0%A3%D0%BB%D0%B8%D1%86%D0%B0_%D0%90%D0%B4%D0%BC%D0%B8%D1%80%D0%B0%D0%BB%D0%B0_%D0%A4%D0%BE%D0%BA%D0%B8%D0%BD%D0%B0%2C_%D0%B1%D1%8B%D0%B2%D1%88%D0%B5%D0%B5_%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D0%B9%D0%B1%D1%83%D1%81%D0%BD%D0%BE%D0%B5_%D0%BA%D0%BE%D0%BB%D1%8C%D1%86%D0%BE.jpg/1920px-%D0%A3%D0%BB%D0%B8%D1%86%D0%B0_%D0%90%D0%B4%D0%BC%D0%B8%D1%80%D0%B0%D0%BB%D0%B0_%D0%A4%D0%BE%D0%BA%D0%B8%D0%BD%D0%B0%2C_%D0%B1%D1%8B%D0%B2%D1%88%D0%B5%D0%B5_%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D0%B9%D0%B1%D1%83%D1%81%D0%BD%D0%BE%D0%B5_%D0%BA%D0%BE%D0%BB%D1%8C%D1%86%D0%BE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:%D0%A3%D0%BB%D0%B8%D1%86%D0%B0_%D0%90%D0%B4%D0%BC%D0%B8%D1%80%D0%B0%D0%BB%D0%B0_%D0%A4%D0%BE%D0%BA%D0%B8%D0%BD%D0%B0,_%D0%B1%D1%8B%D0%B2%D1%88%D0%B5%D0%B5_%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D0%B9%D0%B1%D1%83%D1%81%D0%BD%D0%BE%D0%B5_%D0%BA%D0%BE%D0%BB%D1%8C%D1%86%D0%BE.jpg",
+   "tieu_de": "File:Улица Адмирала Фокина, бывшее троллейбусное кольцо.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    73,
+    100
+   ],
+   "alt_vi": "Quán ăn ngoài trời dưới dây đèn buổi tối",
+   "alt_en": "Eating outdoors under string lights at night"
+  },
+  {
+   "ten": "ls-a1-03",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Leather_chairs_in_meeting_room_%28Unsplash%29.jpg/1920px-Leather_chairs_in_meeting_room_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Leather_chairs_in_meeting_room_(Unsplash).jpg",
+   "tieu_de": "File:Leather chairs in meeting room (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    100
+   ],
+   "alt_vi": "Căn phòng sáng có nhiều bàn ghế",
+   "alt_en": "A bright room with tables and chairs"
+  },
+  {
+   "ten": "ls-a1-04",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Antique_and_second-hand_furniture_shop_at_Avenida_S%C3%A3o_Jo%C3%A3o_2115%2C_S%C3%A3o_Paulo.jpg/1920px-Antique_and_second-hand_furniture_shop_at_Avenida_S%C3%A3o_Jo%C3%A3o_2115%2C_S%C3%A3o_Paulo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Antique_and_second-hand_furniture_shop_at_Avenida_S%C3%A3o_Jo%C3%A3o_2115,_S%C3%A3o_Paulo.jpg",
+   "tieu_de": "File:Antique and second-hand furniture shop at Avenida São João 2115, São Paulo.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    100
+   ],
+   "alt_vi": "Ghế và tủ cũ chất đầy trước tiệm đồ cũ",
+   "alt_en": "Old chairs and cupboards piled up at a second-hand shop"
+  },
+  {
+   "ten": "ls-a1-05",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Copenhagen%2C_Denmark_%28Unsplash_qulu3WJcZ5M%29.jpg/1920px-Copenhagen%2C_Denmark_%28Unsplash_qulu3WJcZ5M%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Copenhagen,_Denmark_(Unsplash_qulu3WJcZ5M).jpg",
+   "tieu_de": "File:Copenhagen, Denmark (Unsplash qulu3WJcZ5M).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    78,
+    88
+   ],
+   "alt_vi": "Các ô cửa sổ sáng đèn vàng, đỏ trong đêm",
+   "alt_en": "Windows glowing orange and red at night"
+  },
+  {
+   "ten": "ls-a1-06",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Rain_drops_%28Unsplash%29.jpg/1920px-Rain_drops_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Rain_drops_(Unsplash).jpg",
+   "tieu_de": "File:Rain drops (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    100
+   ],
+   "alt_vi": "Mưa rơi trên mặt nước",
+   "alt_en": "Rain falling on water"
+  },
+  {
+   "ten": "ls-a1-07",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Bucharest_park_benches_%28Unsplash%29.jpg/1920px-Bucharest_park_benches_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Bucharest_park_benches_(Unsplash).jpg",
+   "tieu_de": "File:Bucharest park benches (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    20,
+    100
+   ],
+   "alt_vi": "Ghế đá phủ lá vàng mùa thu",
+   "alt_en": "A bench among autumn leaves"
+  },
+  {
+   "ten": "ls-a1-08",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Cellar_Hietasaari_Oulu_20120108.JPG/1920px-Cellar_Hietasaari_Oulu_20120108.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Cellar_Hietasaari_Oulu_20120108.JPG",
+   "tieu_de": "File:Cellar Hietasaari Oulu 20120108.JPG",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    76
+   ],
+   "alt_vi": "Căn nhà gỗ đỏ giữa rừng tuyết",
+   "alt_en": "A red cabin in a snowy forest"
+  },
+  {
+   "ten": "ls-a1-09",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Arnside%2C_United_Kingdom_%28Unsplash%29.jpg/1920px-Arnside%2C_United_Kingdom_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Arnside,_United_Kingdom_(Unsplash).jpg",
+   "tieu_de": "File:Arnside, United Kingdom (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Hai chú chó chạy trong nước",
+   "alt_en": "Two dogs running through water"
+  },
+  {
+   "ten": "ls-a1-10",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Eisenzahnstra%C3%9Fe_Berlin-Wilmersdorf_with_snow_at_night_2025-01-05_06.jpg/1920px-Eisenzahnstra%C3%9Fe_Berlin-Wilmersdorf_with_snow_at_night_2025-01-05_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Eisenzahnstra%C3%9Fe_Berlin-Wilmersdorf_with_snow_at_night_2025-01-05_06.jpg",
+   "tieu_de": "File:Eisenzahnstraße Berlin-Wilmersdorf with snow at night 2025-01-05 06.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    95,
+    50
+   ],
+   "alt_vi": "Lối đi phủ tuyết dưới ánh đèn đường",
+   "alt_en": "A snowy path under a street lamp"
+  },
+  {
+   "ten": "ls-a1-11",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Angelina_Litvin_2015-08-31_%28Unsplash_YL7Y9uZ5O98%29.jpg/1920px-Angelina_Litvin_2015-08-31_%28Unsplash_YL7Y9uZ5O98%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Angelina_Litvin_2015-08-31_(Unsplash_YL7Y9uZ5O98).jpg",
+   "tieu_de": "File:Angelina Litvin 2015-08-31 (Unsplash YL7Y9uZ5O98).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Áo, giày, máy ảnh xếp sẵn trên sàn",
+   "alt_en": "A shirt, shoes and a camera laid out on the floor"
+  },
+  {
+   "ten": "ls-a1-12",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Budapest_Apartment_%28Unsplash%29.jpg/1920px-Budapest_Apartment_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Budapest_Apartment_(Unsplash).jpg",
+   "tieu_de": "File:Budapest Apartment (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    82
+   ],
+   "alt_vi": "Căn hộ loft tường gạch",
+   "alt_en": "A loft with a brick wall"
+  },
+  {
+   "ten": "ls-a1-13",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Chicago_Lights_%28Unsplash%29.jpg/1920px-Chicago_Lights_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Chicago_Lights_(Unsplash).jpg",
+   "tieu_de": "File:Chicago Lights (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    100
+   ],
+   "alt_vi": "Thành phố lên đèn nhìn từ trên cao",
+   "alt_en": "A city lighting up, seen from above"
+  },
+  {
+   "ten": "ls-a1-14",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/New_Home_%28Unsplash%29.jpg/1920px-New_Home_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:New_Home_(Unsplash).jpg",
+   "tieu_de": "File:New Home (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    35,
+    82
+   ],
+   "alt_vi": "Bàn ăn cạnh cửa sổ rèm trắng",
+   "alt_en": "A table by a window with white curtains"
+  },
+  {
+   "ten": "ls-a1-15",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Cafe_in_Paris_-_001.jpg/1920px-Cafe_in_Paris_-_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Cafe_in_Paris_-_001.jpg",
+   "tieu_de": "File:Cafe in Paris - 001.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    65,
+    100
+   ],
+   "alt_vi": "Bàn ghế quán ăn ngoài phố buổi tối",
+   "alt_en": "Tables outside a tavern in the evening"
+  },
+  {
+   "ten": "ls-a1-16",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Prague%2C_Czech_Republic_%28Unsplash_fZv8eSA7gkc%29.jpg/1920px-Prague%2C_Czech_Republic_%28Unsplash_fZv8eSA7gkc%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Prague,_Czech_Republic_(Unsplash_fZv8eSA7gkc).jpg",
+   "tieu_de": "File:Prague, Czech Republic (Unsplash fZv8eSA7gkc).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    59,
+    82
+   ],
+   "alt_vi": "Người ngồi ngắm mái nhà thành phố lúc hoàng hôn",
+   "alt_en": "Someone looking over the rooftops at sunset"
+  },
+  {
+   "ten": "ls-a1-17",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Railway_station_silhouettes_%28Unsplash%29.jpg/1920px-Railway_station_silhouettes_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Railway_station_silhouettes_(Unsplash).jpg",
+   "tieu_de": "File:Railway station silhouettes (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    82
+   ],
+   "alt_vi": "Nhà ga vòm sắt trong ánh nắng cuối ngày",
+   "alt_en": "An iron station hall in the last light"
+  },
+  {
+   "ten": "ls-a1-18",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Backpacker_at_sunset_%28Unsplash%29.jpg/1920px-Backpacker_at_sunset_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Backpacker_at_sunset_(Unsplash).jpg",
+   "tieu_de": "File:Backpacker at sunset (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    95,
+    50
+   ],
+   "alt_vi": "Bóng người mở ba lô trước trời chiều",
+   "alt_en": "A traveller opening his bag against the evening sky"
+  },
+  {
+   "ten": "ls-a1-19",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Underground_Rail_Auckland_%28Unsplash%29.jpg/1920px-Underground_Rail_Auckland_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Underground_Rail_Auckland_(Unsplash).jpg",
+   "tieu_de": "File:Underground Rail Auckland (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    83
+   ],
+   "alt_vi": "Sân ga trong đêm mưa",
+   "alt_en": "A station platform on a rainy night"
+  },
+  {
+   "ten": "ls-a1-20",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Outside_near_railway_station_%28Unsplash%29.jpg/1920px-Outside_near_railway_station_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Outside_near_railway_station_(Unsplash).jpg",
+   "tieu_de": "File:Outside near railway station (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    65,
+    100
+   ],
+   "alt_vi": "Vạch vàng chạy dọc sân ga vắng",
+   "alt_en": "A yellow line along an empty platform"
+  },
+  {
+   "ten": "ls-a2-01",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Coffee%2C_notebooks_and_pen_%28Unsplash%29.jpg/1920px-Coffee%2C_notebooks_and_pen_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Coffee,_notebooks_and_pen_(Unsplash).jpg",
+   "tieu_de": "File:Coffee, notebooks and pen (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    44,
+    82
+   ],
+   "alt_vi": "Tờ giấy trắng cạnh tách cà phê",
+   "alt_en": "Blank paper beside a cup of coffee"
+  },
+  {
+   "ten": "ls-a2-02",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Living_room_with_a_stone_fireplace_in_a_country_house_on_the_%C3%8Ele_d%27Orl%C3%A9ans_01.jpg/1920px-Living_room_with_a_stone_fireplace_in_a_country_house_on_the_%C3%8Ele_d%27Orl%C3%A9ans_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Living_room_with_a_stone_fireplace_in_a_country_house_on_the_%C3%8Ele_d%27Orl%C3%A9ans_01.jpg",
+   "tieu_de": "File:Living room with a stone fireplace in a country house on the Île d'Orléans 01.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    100
+   ],
+   "alt_vi": "Phòng khách nhiều màu với ghế nhung",
+   "alt_en": "A colourful living room with velvet seats"
+  },
+  {
+   "ten": "ls-a2-03",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Light_bulb_and_keys_on_table.jpg/1920px-Light_bulb_and_keys_on_table.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Light_bulb_and_keys_on_table.jpg",
+   "tieu_de": "File:Light bulb and keys on table.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    80,
+    82
+   ],
+   "alt_vi": "Bóng đèn sáng cạnh chùm chìa khoá cũ",
+   "alt_en": "A glowing bulb beside old keys"
+  },
+  {
+   "ten": "ls-a2-04",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Treasure_hunt_map_%28Unsplash%29.jpg/1920px-Treasure_hunt_map_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Treasure_hunt_map_(Unsplash).jpg",
+   "tieu_de": "File:Treasure hunt map (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    35,
+    50
+   ],
+   "alt_vi": "Tấm bản đồ kho báu cũ trong tay",
+   "alt_en": "An old treasure map in someone's hands"
+  },
+  {
+   "ten": "ls-a2-05",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Fishing_boats_of_Essaouira_-_Morocco.jpg/1920px-Fishing_boats_of_Essaouira_-_Morocco.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Fishing_boats_of_Essaouira_-_Morocco.jpg",
+   "tieu_de": "File:Fishing boats of Essaouira - Morocco.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    100
+   ],
+   "alt_vi": "Những con thuyền gỗ xanh ở bến cá",
+   "alt_en": "Blue wooden boats in a fishing harbour"
+  },
+  {
+   "ten": "ls-a2-06",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Macro_rotary_phone_%28Unsplash%29.jpg/1920px-Macro_rotary_phone_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Macro_rotary_phone_(Unsplash).jpg",
+   "tieu_de": "File:Macro rotary phone (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    96,
+    50
+   ],
+   "alt_vi": "Điện thoại quay số cũ",
+   "alt_en": "An old rotary telephone"
+  },
+  {
+   "ten": "ls-a2-07",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Illuminated_offices_in_Moscow_%28Unsplash%29.jpg/1920px-Illuminated_offices_in_Moscow_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Illuminated_offices_in_Moscow_(Unsplash).jpg",
+   "tieu_de": "File:Illuminated offices in Moscow (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Cửa sổ sáng đèn hồng trong đêm",
+   "alt_en": "Windows glowing pink at night"
+  },
+  {
+   "ten": "ls-a2-08",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Silhouettes_on_a_dark_stage_%28Unsplash%29.jpg/1920px-Silhouettes_on_a_dark_stage_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Silhouettes_on_a_dark_stage_(Unsplash).jpg",
+   "tieu_de": "File:Silhouettes on a dark stage (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    0,
+    100
+   ],
+   "alt_vi": "Bóng người chơi ghi ta trên sân khấu",
+   "alt_en": "A guitarist in silhouette on stage"
+  },
+  {
+   "ten": "ls-a2-09",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Vladimir%2C_Russia_%28Unsplash_MPdpfOeV3wE%29.jpg/1920px-Vladimir%2C_Russia_%28Unsplash_MPdpfOeV3wE%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Vladimir,_Russia_(Unsplash_MPdpfOeV3wE).jpg",
+   "tieu_de": "File:Vladimir, Russia (Unsplash MPdpfOeV3wE).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Trời và phố soi trong vũng nước",
+   "alt_en": "Sky and street mirrored in a puddle"
+  },
+  {
+   "ten": "ls-a2-10",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Levis_across_the_St_Lawrence_River_at_sunset.jpg/1920px-Levis_across_the_St_Lawrence_River_at_sunset.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Levis_across_the_St_Lawrence_River_at_sunset.jpg",
+   "tieu_de": "File:Levis across the St Lawrence River at sunset.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    37,
+    100
+   ],
+   "alt_vi": "Con tàu rời bến lúc hoàng hôn",
+   "alt_en": "A ship leaving at sunset"
+  },
+  {
+   "ten": "ls-a2-11",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Dancing_drops_%28Unsplash%29.jpg/1920px-Dancing_drops_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Dancing_drops_(Unsplash).jpg",
+   "tieu_de": "File:Dancing drops (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Bong bóng xà phòng trên trời xanh",
+   "alt_en": "Soap bubbles in a blue sky"
+  },
+  {
+   "ten": "ls-a2-12",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Mittelberg%2C_Austria_%28Unsplash%29.jpg/1920px-Mittelberg%2C_Austria_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Mittelberg,_Austria_(Unsplash).jpg",
+   "tieu_de": "File:Mittelberg, Austria (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    20,
+    100
+   ],
+   "alt_vi": "Nhà thờ nhỏ dưới chân núi mù sương",
+   "alt_en": "A small church below misty mountains"
+  },
+  {
+   "ten": "ls-a2-13",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Herastrau_park_leaves_%28Unsplash%29.jpg/1920px-Herastrau_park_leaves_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Herastrau_park_leaves_(Unsplash).jpg",
+   "tieu_de": "File:Herastrau park leaves (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    0,
+    83
+   ],
+   "alt_vi": "Người đứng bên hồ dưới tán lá vàng",
+   "alt_en": "Someone by a lake under golden leaves"
+  },
+  {
+   "ten": "ls-a2-14",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Overzicht_tentoonstelling_Mode_in_Bloei%2C_HA-0030803.jpg/1920px-Overzicht_tentoonstelling_Mode_in_Bloei%2C_HA-0030803.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Overzicht_tentoonstelling_Mode_in_Bloei,_HA-0030803.jpg",
+   "tieu_de": "File:Overzicht tentoonstelling Mode in Bloei, HA-0030803.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    100
+   ],
+   "alt_vi": "Trang phục dưới ánh đèn sân khấu",
+   "alt_en": "Costumes under stage lights"
+  },
+  {
+   "ten": "ls-a2-15",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Man_on_a_bench_by_the_river_with_a_bicycle%2C_Quebec_City.jpg/1920px-Man_on_a_bench_by_the_river_with_a_bicycle%2C_Quebec_City.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Man_on_a_bench_by_the_river_with_a_bicycle,_Quebec_City.jpg",
+   "tieu_de": "File:Man on a bench by the river with a bicycle, Quebec City.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    35,
+    100
+   ],
+   "alt_vi": "Người ngồi bên sông cạnh chiếc xe đạp",
+   "alt_en": "Someone on a riverside bench with a bicycle"
+  },
+  {
+   "ten": "ls-a2-16",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Hippodrom_Zelt_Oktoberfest.jpg/1920px-Hippodrom_Zelt_Oktoberfest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Hippodrom_Zelt_Oktoberfest.jpg",
+   "tieu_de": "File:Hippodrom Zelt Oktoberfest.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    18
+   ],
+   "alt_vi": "Lều bia trang trí nhiều màu",
+   "alt_en": "A colourful beer tent"
+  },
+  {
+   "ten": "ls-a2-17",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Oktoberfest-bjs181003-04.jpg/1920px-Oktoberfest-bjs181003-04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Oktoberfest-bjs181003-04.jpg",
+   "tieu_de": "File:Oktoberfest-bjs181003-04.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    65,
+    82
+   ],
+   "alt_vi": "Hội chợ lớn nhìn từ trên cao lúc chiều tối",
+   "alt_en": "A big fair seen from above at dusk"
+  },
+  {
+   "ten": "ls-a2-18",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Evening_at_National_Harbor_%28Unsplash%29.jpg/1920px-Evening_at_National_Harbor_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Evening_at_National_Harbor_(Unsplash).jpg",
+   "tieu_de": "File:Evening at National Harbor (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    0,
+    50
+   ],
+   "alt_vi": "Vòng đu quay bên biển lúc hoàng hôn",
+   "alt_en": "A Ferris wheel by the sea at sunset"
+  },
+  {
+   "ten": "ls-a2-19",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Rosebank%2C_Johannesburg%2C_South_Africa_%28Unsplash%29.jpg/1920px-Rosebank%2C_Johannesburg%2C_South_Africa_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Rosebank,_Johannesburg,_South_Africa_(Unsplash).jpg",
+   "tieu_de": "File:Rosebank, Johannesburg, South Africa (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    80,
+    50
+   ],
+   "alt_vi": "Đồng hồ báo thức trong phòng tối",
+   "alt_en": "An alarm clock in a dark room"
+  },
+  {
+   "ten": "ls-a2-20",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Coffee_shop_entrance_in_Leiden_%28Unsplash%29.jpg/1920px-Coffee_shop_entrance_in_Leiden_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Coffee_shop_entrance_in_Leiden_(Unsplash).jpg",
+   "tieu_de": "File:Coffee shop entrance in Leiden (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    100
+   ],
+   "alt_vi": "Ghế gấp màu cam trước quán cà phê",
+   "alt_en": "Orange folding chairs outside a café"
+  },
+  {
+   "ten": "ls-a2-21",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Bad_Pyrmont%2C_Deutschland_%28Unsplash_CoD2Q92UaEg%29.jpg/1920px-Bad_Pyrmont%2C_Deutschland_%28Unsplash_CoD2Q92UaEg%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Bad_Pyrmont,_Deutschland_(Unsplash_CoD2Q92UaEg).jpg",
+   "tieu_de": "File:Bad Pyrmont, Deutschland (Unsplash CoD2Q92UaEg).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    26,
+    100
+   ],
+   "alt_vi": "Lối mòn đỏ lá trong sương",
+   "alt_en": "A path of red leaves in the mist"
+  },
+  {
+   "ten": "ls-a2-22",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Christmas_Tabletop_%28Unsplash%29.jpg/1920px-Christmas_Tabletop_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Christmas_Tabletop_(Unsplash).jpg",
+   "tieu_de": "File:Christmas Tabletop (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    0
+   ],
+   "alt_vi": "Bánh quy hình trái tim và quế",
+   "alt_en": "Heart-shaped cookies and cinnamon"
+  },
+  {
+   "ten": "ls-a2-23",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/World_Changing_Couple_%28part_3%29_%28Unsplash%29.jpg/1920px-World_Changing_Couple_%28part_3%29_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:World_Changing_Couple_(part_3)_(Unsplash).jpg",
+   "tieu_de": "File:World Changing Couple (part 3) (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    82
+   ],
+   "alt_vi": "Bóng đôi tình nhân trước mặt trời",
+   "alt_en": "A couple in silhouette against the sun"
+  },
+  {
+   "ten": "ls-a2-24",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Fresh_Ingredients_%28Unsplash%29.jpg/1920px-Fresh_Ingredients_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Fresh_Ingredients_(Unsplash).jpg",
+   "tieu_de": "File:Fresh Ingredients (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    82
+   ],
+   "alt_vi": "Tỏi, hành và rau thơm",
+   "alt_en": "Garlic, onions and herbs"
+  },
+  {
+   "ten": "ls-a2-25",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Saskatoon_Farmers%27_Market_%28Unsplash%29.jpg/1920px-Saskatoon_Farmers%27_Market_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Saskatoon_Farmers%27_Market_(Unsplash).jpg",
+   "tieu_de": "File:Saskatoon Farmers' Market (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Ớt chuông đỏ tươi",
+   "alt_en": "Bright red peppers"
+  },
+  {
+   "ten": "ls-a2-26",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Fresh_Tomato_Sauce_%28Unsplash%29.jpg/1920px-Fresh_Tomato_Sauce_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Fresh_Tomato_Sauce_(Unsplash).jpg",
+   "tieu_de": "File:Fresh Tomato Sauce (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    95,
+    82
+   ],
+   "alt_vi": "Hũ sốt đỏ giữa hạt ớt",
+   "alt_en": "A jar of red sauce among chilli flakes"
+  },
+  {
+   "ten": "ls-a2-27",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Brigitte_Tohm_2016-05-10_%28Unsplash%29.jpg/1920px-Brigitte_Tohm_2016-05-10_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Brigitte_Tohm_2016-05-10_(Unsplash).jpg",
+   "tieu_de": "File:Brigitte Tohm 2016-05-10 (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    80,
+    50
+   ],
+   "alt_vi": "Hoa mẫu đơn cạnh quyển sách mở",
+   "alt_en": "Peonies beside an open book"
+  },
+  {
+   "ten": "ls-a2-28",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Mari_Pi_2015_%28Unsplash%29.jpg/1920px-Mari_Pi_2015_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Mari_Pi_2015_(Unsplash).jpg",
+   "tieu_de": "File:Mari Pi 2015 (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    2,
+    100
+   ],
+   "alt_vi": "Bút chì màu còn vỏ cây",
+   "alt_en": "Coloured pencils with bark"
+  },
+  {
+   "ten": "ls-a2-29",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Woman_reading_a_book_on_lap_%28Unsplash%29.jpg/1920px-Woman_reading_a_book_on_lap_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Woman_reading_a_book_on_lap_(Unsplash).jpg",
+   "tieu_de": "File:Woman reading a book on lap (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    65,
+    18
+   ],
+   "alt_vi": "Bàn tay trên quyển sách mở",
+   "alt_en": "A hand on an open book"
+  },
+  {
+   "ten": "ls-a2-30",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Lost_in_the_clouds_%28Unsplash%29.jpg/1920px-Lost_in_the_clouds_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Lost_in_the_clouds_(Unsplash).jpg",
+   "tieu_de": "File:Lost in the clouds (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Mây giông trên mặt hồ",
+   "alt_en": "Storm clouds over a lake"
+  },
+  {
+   "ten": "ls-a2-31",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Crepuscular_rays_in_a_dramatic_sky_are_radiating_sunbeams%2C_originating_from_the_Sun_behind_a_layer_of_clouds_during_the_twilight_period._Photo_by_Sebastian_Pichler%2C_2015-05-31_%28Unsplash%29.jpg/1920px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Crepuscular_rays_in_a_dramatic_sky_are_radiating_sunbeams,_originating_from_the_Sun_behind_a_layer_of_clouds_during_the_twilight_period._Photo_by_Sebastian_Pichler,_2015-05-31_(Unsplash).jpg",
+   "tieu_de": "File:Crepuscular rays in a dramatic sky are radiating sunbeams, originating from the Sun behind a layer of clouds during the twilight period. Photo by Sebastian Pichler, 2015-05-31 (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    100
+   ],
+   "alt_vi": "Nắng rọi qua mây xuống cánh đồng",
+   "alt_en": "Sunbeams breaking through clouds"
+  },
+  {
+   "ten": "ls-a2-32",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Fall_Fashion_%28Unsplash%29.jpg/1920px-Fall_Fashion_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Fall_Fashion_(Unsplash).jpg",
+   "tieu_de": "File:Fall Fashion (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    80,
+    82
+   ],
+   "alt_vi": "Người ngồi một mình trên bờ tường, chân đung đưa",
+   "alt_en": "Someone sitting alone on a wall"
+  },
+  {
+   "ten": "ls-a2-33",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Mailboxes_-_A_Numbers_Game_%28Unsplash%29.jpg/1920px-Mailboxes_-_A_Numbers_Game_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Mailboxes_-_A_Numbers_Game_(Unsplash).jpg",
+   "tieu_de": "File:Mailboxes - A Numbers Game (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    100
+   ],
+   "alt_vi": "Dãy hộp thư trước bức tường xanh",
+   "alt_en": "A row of mailboxes on a green wall"
+  },
+  {
+   "ten": "ls-a2-34",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/The_Vernon_Coffee%2C_Woollahra%2C_Australia_%28Unsplash%29.jpg/1920px-The_Vernon_Coffee%2C_Woollahra%2C_Australia_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:The_Vernon_Coffee,_Woollahra,_Australia_(Unsplash).jpg",
+   "tieu_de": "File:The Vernon Coffee, Woollahra, Australia (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    65,
+    100
+   ],
+   "alt_vi": "Tách cà phê bên cửa sổ",
+   "alt_en": "A cup of coffee by the window"
+  },
+  {
+   "ten": "ls-b1-01",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/A_beautiful_road_with_leaves_falling.jpg/1920px-A_beautiful_road_with_leaves_falling.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:A_beautiful_road_with_leaves_falling.jpg",
+   "tieu_de": "File:A beautiful road with leaves falling.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    100
+   ],
+   "alt_vi": "Con đường rợp lá đỏ mùa thu",
+   "alt_en": "A path through red autumn trees"
+  },
+  {
+   "ten": "ls-b1-02",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/The_Ugliest_Cake_in_the_World_%28Unsplash%29.jpg/1920px-The_Ugliest_Cake_in_the_World_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:The_Ugliest_Cake_in_the_World_(Unsplash).jpg",
+   "tieu_de": "File:The Ugliest Cake in the World (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    74,
+    50
+   ],
+   "alt_vi": "Đĩa bánh cao chân giữa bát đĩa",
+   "alt_en": "A cake stand among dishes"
+  },
+  {
+   "ten": "ls-b1-03",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Vineyard_during_sunset_%28Unsplash%29.jpg/1920px-Vineyard_during_sunset_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Vineyard_during_sunset_(Unsplash).jpg",
+   "tieu_de": "File:Vineyard during sunset (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    100
+   ],
+   "alt_vi": "Vườn nho lúc hoàng hôn",
+   "alt_en": "A vineyard at sunset"
+  },
+  {
+   "ten": "ls-b1-04",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Around_Teltowkanal_in_Kleinmachnow_2021-02-24_03.jpg/1920px-Around_Teltowkanal_in_Kleinmachnow_2021-02-24_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Around_Teltowkanal_in_Kleinmachnow_2021-02-24_03.jpg",
+   "tieu_de": "File:Around Teltowkanal in Kleinmachnow 2021-02-24 03.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    44,
+    82
+   ],
+   "alt_vi": "Cánh cửa hầm đá trong rừng",
+   "alt_en": "A stone cellar door in the woods"
+  },
+  {
+   "ten": "ls-b1-05",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Inside_Roseville_Tunnel_-_April_21_2011_-_IMG_1790.JPG/1920px-Inside_Roseville_Tunnel_-_April_21_2011_-_IMG_1790.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Inside_Roseville_Tunnel_-_April_21_2011_-_IMG_1790.JPG",
+   "tieu_de": "File:Inside Roseville Tunnel - April 21 2011 - IMG 1790.JPG",
+   "giay_phep": "CC0",
+   "focus": [
+    35,
+    100
+   ],
+   "alt_vi": "Ánh sáng cuối đường hầm",
+   "alt_en": "Light at the end of a tunnel"
+  },
+  {
+   "ten": "ls-b1-06",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Cola_and_flowers_%28Unsplash%29.jpg/1920px-Cola_and_flowers_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Cola_and_flowers_(Unsplash).jpg",
+   "tieu_de": "File:Cola and flowers (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    35,
+    50
+   ],
+   "alt_vi": "Ly nước trên bàn gỗ đỏ trong quán",
+   "alt_en": "A drink on a red wooden table"
+  },
+  {
+   "ten": "ls-b1-07",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Hike_in_the_green_mountains_%28Unsplash%29.jpg/1920px-Hike_in_the_green_mountains_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Hike_in_the_green_mountains_(Unsplash).jpg",
+   "tieu_de": "File:Hike in the green mountains (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    35,
+    82
+   ],
+   "alt_vi": "Đường mòn giữa núi xanh",
+   "alt_en": "A trail through green mountains"
+  },
+  {
+   "ten": "ls-b1-08",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Edward_VII_Memorial_Clock_Tower%2C_West_Parade%2C_Bexhill_%28inside%29_%282%29.jpg/1920px-Edward_VII_Memorial_Clock_Tower%2C_West_Parade%2C_Bexhill_%28inside%29_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Edward_VII_Memorial_Clock_Tower,_West_Parade,_Bexhill_(inside)_(2).jpg",
+   "tieu_de": "File:Edward VII Memorial Clock Tower, West Parade, Bexhill (inside) (2).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Bánh răng của chiếc đồng hồ tháp",
+   "alt_en": "The gears of a tower clock"
+  },
+  {
+   "ten": "ls-b1-09",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Old_pocket_watch_%28Unsplash_UIUgYu9bENU%29.jpg/1920px-Old_pocket_watch_%28Unsplash_UIUgYu9bENU%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Old_pocket_watch_(Unsplash_UIUgYu9bENU).jpg",
+   "tieu_de": "File:Old pocket watch (Unsplash UIUgYu9bENU).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    44,
+    100
+   ],
+   "alt_vi": "Chiếc đồng hồ quả quýt",
+   "alt_en": "A pocket watch"
+  },
+  {
+   "ten": "ls-b1-10",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Rustic_Cafe_Table_%28Unsplash%29.jpg/1920px-Rustic_Cafe_Table_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Rustic_Cafe_Table_(Unsplash).jpg",
+   "tieu_de": "File:Rustic Cafe Table (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    94
+   ],
+   "alt_vi": "Bữa ăn trên đĩa gỗ",
+   "alt_en": "A meal on wooden plates"
+  },
+  {
+   "ten": "ls-b1-11",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Reading_mail_at_night_%28Unsplash%29.jpg/1920px-Reading_mail_at_night_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Reading_mail_at_night_(Unsplash).jpg",
+   "tieu_de": "File:Reading mail at night (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    65,
+    50
+   ],
+   "alt_vi": "Màn hình máy tính sáng trong đêm",
+   "alt_en": "A laptop glowing in the dark"
+  },
+  {
+   "ten": "ls-b1-12",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/All_decked_up_%28Unsplash%29.jpg/1920px-All_decked_up_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:All_decked_up_(Unsplash).jpg",
+   "tieu_de": "File:All decked up (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    18
+   ],
+   "alt_vi": "Hai ma nơ canh sau tủ kính",
+   "alt_en": "Two mannequins behind glass"
+  },
+  {
+   "ten": "ls-b1-13",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Glass-covered_facade_%28Unsplash%29.jpg/1920px-Glass-covered_facade_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Glass-covered_facade_(Unsplash).jpg",
+   "tieu_de": "File:Glass-covered facade (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    82
+   ],
+   "alt_vi": "Toà nhà kính trên nền trời xanh",
+   "alt_en": "A glass building against a blue sky"
+  },
+  {
+   "ten": "ls-b1-14",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Nighttime_Traffic_1_%28Unsplash%29.jpg/1920px-Nighttime_Traffic_1_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Nighttime_Traffic_1_(Unsplash).jpg",
+   "tieu_de": "File:Nighttime Traffic 1 (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    82
+   ],
+   "alt_vi": "Vệt đèn xe trên phố đêm",
+   "alt_en": "Light trails on a street at night"
+  },
+  {
+   "ten": "ls-b1-15",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Went_up_the_Wrong_Elevator_%28Unsplash%29.jpg/1920px-Went_up_the_Wrong_Elevator_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Went_up_the_Wrong_Elevator_(Unsplash).jpg",
+   "tieu_de": "File:Went up the Wrong Elevator (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    65,
+    50
+   ],
+   "alt_vi": "Bóng người ngồi bên cửa sổ nhìn xuống thành phố",
+   "alt_en": "Someone at a window above the city"
+  },
+  {
+   "ten": "ls-b1-16",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Stalls_-_Cologne_Christmas_markets_-_DSC09721.jpg/1920px-Stalls_-_Cologne_Christmas_markets_-_DSC09721.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Stalls_-_Cologne_Christmas_markets_-_DSC09721.jpg",
+   "tieu_de": "File:Stalls - Cologne Christmas markets - DSC09721.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    82
+   ],
+   "alt_vi": "Gian hàng chợ Giáng sinh",
+   "alt_en": "Stalls at a Christmas market"
+  },
+  {
+   "ten": "ls-b1-17",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/2K_Life_%28Unsplash%29.jpg/1920px-2K_Life_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:2K_Life_(Unsplash).jpg",
+   "tieu_de": "File:2K Life (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    20,
+    82
+   ],
+   "alt_vi": "Người xem phim trong phòng tối đèn màu",
+   "alt_en": "Someone watching a film in a room with coloured light"
+  },
+  {
+   "ten": "ls-b1-18",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Forest_Away_Path.jpg/1920px-Forest_Away_Path.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Forest_Away_Path.jpg",
+   "tieu_de": "File:Forest Away Path.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    100
+   ],
+   "alt_vi": "Lối bậc gỗ trong rừng đầy nắng",
+   "alt_en": "Steps through a sunlit forest"
+  },
+  {
+   "ten": "ls-b1-19",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Rhinella_granulosa_in_Venezuela.jpg/1920px-Rhinella_granulosa_in_Venezuela.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Rhinella_granulosa_in_Venezuela.jpg",
+   "tieu_de": "File:Rhinella granulosa in Venezuela.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    67,
+    50
+   ],
+   "alt_vi": "Con cóc giữa những hòn đá",
+   "alt_en": "A toad among stones"
+  },
+  {
+   "ten": "ls-b1-20",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Nature_guide_walking_with_children_through_Molsbergen%2C_Groot-Molsbroek%2C_Lokeren%2C_2025.jpg/1920px-Nature_guide_walking_with_children_through_Molsbergen%2C_Groot-Molsbroek%2C_Lokeren%2C_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Nature_guide_walking_with_children_through_Molsbergen,_Groot-Molsbroek,_Lokeren,_2025.jpg",
+   "tieu_de": "File:Nature guide walking with children through Molsbergen, Groot-Molsbroek, Lokeren, 2025.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    56,
+    82
+   ],
+   "alt_vi": "Người lớn dắt trẻ đi trong rừng dương xỉ",
+   "alt_en": "An adult leading children through ferns"
+  },
+  {
+   "ten": "ls-b1-21",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Bird_in_Hand_%28Unsplash%29.jpg/1920px-Bird_in_Hand_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Bird_in_Hand_(Unsplash).jpg",
+   "tieu_de": "File:Bird in Hand (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    82
+   ],
+   "alt_vi": "Chú chim nhỏ đậu trên bàn tay",
+   "alt_en": "A small bird on an open hand"
+  },
+  {
+   "ten": "ls-b1-22",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Bird_On_A_Perch_%28Unsplash%29.jpg/1920px-Bird_On_A_Perch_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Bird_On_A_Perch_(Unsplash).jpg",
+   "tieu_de": "File:Bird On A Perch (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    5,
+    18
+   ],
+   "alt_vi": "Con quạ gáy xám trên lan can",
+   "alt_en": "A jackdaw on a railing"
+  },
+  {
+   "ten": "ls-b1-23",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Water_reflection_%28Unsplash%29.jpg/1920px-Water_reflection_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Water_reflection_(Unsplash).jpg",
+   "tieu_de": "File:Water reflection (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Một người giữa mặt nước mênh mông",
+   "alt_en": "One person in a wide expanse of water"
+  },
+  {
+   "ten": "ls-b1-24",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/3_fly_%28Unsplash%29.jpg/1920px-3_fly_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:3_fly_(Unsplash).jpg",
+   "tieu_de": "File:3 fly (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Những con vẹt xanh trong lồng",
+   "alt_en": "Green parrots in a cage"
+  },
+  {
+   "ten": "ls-b1-25",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/C_R_O_W_S_%28Unsplash%29.jpg/1920px-C_R_O_W_S_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:C_R_O_W_S_(Unsplash).jpg",
+   "tieu_de": "File:C R O W S (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    95,
+    82
+   ],
+   "alt_vi": "Hai con chim trên hai thân cây",
+   "alt_en": "Two birds on two tree trunks"
+  },
+  {
+   "ten": "ls-b1-26",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Kamen_Atanassov_2017_%28Unsplash%29.jpg/1920px-Kamen_Atanassov_2017_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Kamen_Atanassov_2017_(Unsplash).jpg",
+   "tieu_de": "File:Kamen Atanassov 2017 (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    63,
+    50
+   ],
+   "alt_vi": "Dãy nhà chim bằng gỗ trên cỏ",
+   "alt_en": "Wooden bird houses on the grass"
+  },
+  {
+   "ten": "ls-b1-27",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Green_frog_surfacing_pond_%28Unsplash%29.jpg/1920px-Green_frog_surfacing_pond_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Green_frog_surfacing_pond_(Unsplash).jpg",
+   "tieu_de": "File:Green frog surfacing pond (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    44,
+    82
+   ],
+   "alt_vi": "Con ếch ló đầu trên mặt nước",
+   "alt_en": "A frog looking out of the water"
+  },
+  {
+   "ten": "ls-b1-28",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Bird_At_Sunset_%28Unsplash%29.jpg/1920px-Bird_At_Sunset_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Bird_At_Sunset_(Unsplash).jpg",
+   "tieu_de": "File:Bird At Sunset (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    80,
+    82
+   ],
+   "alt_vi": "Bóng con chim trên cành",
+   "alt_en": "A bird in silhouette on a branch"
+  },
+  {
+   "ten": "ls-b1-29",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Young_seagull_flying_with_its_wings_open.jpg/1920px-Young_seagull_flying_with_its_wings_open.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Young_seagull_flying_with_its_wings_open.jpg",
+   "tieu_de": "File:Young seagull flying with its wings open.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Con chim dang cánh trên trời",
+   "alt_en": "A bird spreading its wings in the sky"
+  },
+  {
+   "ten": "ls-b1-30",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Hot_Air_Balloon_At_Dusk_%28Unsplash%29.jpg/1920px-Hot_Air_Balloon_At_Dusk_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Hot_Air_Balloon_At_Dusk_(Unsplash).jpg",
+   "tieu_de": "File:Hot Air Balloon At Dusk (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    0,
+    100
+   ],
+   "alt_vi": "Khinh khí cầu lúc rạng sáng",
+   "alt_en": "A hot-air balloon at dawn"
+  },
+  {
+   "ten": "ls-b1-31",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Clothing_drying_on_bamboo_pole_%28Unsplash%29.jpg/1920px-Clothing_drying_on_bamboo_pole_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Clothing_drying_on_bamboo_pole_(Unsplash).jpg",
+   "tieu_de": "File:Clothing drying on bamboo pole (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    65,
+    82
+   ],
+   "alt_vi": "Khăn phơi trên dây",
+   "alt_en": "Cloths drying on a line"
+  },
+  {
+   "ten": "ls-b1-32",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/FIKA_Cafe%2C_Toronto%2C_Canada_%28Unsplash%29.jpg/1920px-FIKA_Cafe%2C_Toronto%2C_Canada_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:FIKA_Cafe,_Toronto,_Canada_(Unsplash).jpg",
+   "tieu_de": "File:FIKA Cafe, Toronto, Canada (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Những trang sách mở phủ kín tường",
+   "alt_en": "Open books covering a wall"
+  },
+  {
+   "ten": "ls-b1-33",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Kelly_Jean_2016_%28Unsplash%29.jpg/1920px-Kelly_Jean_2016_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Kelly_Jean_2016_(Unsplash).jpg",
+   "tieu_de": "File:Kelly Jean 2016 (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    20,
+    100
+   ],
+   "alt_vi": "Hai chiếc ghế nhìn ra biển",
+   "alt_en": "Two chairs facing the sea"
+  },
+  {
+   "ten": "ls-b1-34",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Wine_bottle_in_front_of_telephone_booth_Bundesallee_Berlin-Friedenau_at_new_year_2023_01.jpg/1920px-Wine_bottle_in_front_of_telephone_booth_Bundesallee_Berlin-Friedenau_at_new_year_2023_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Wine_bottle_in_front_of_telephone_booth_Bundesallee_Berlin-Friedenau_at_new_year_2023_01.jpg",
+   "tieu_de": "File:Wine bottle in front of telephone booth Bundesallee Berlin-Friedenau at new year 2023 01.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    86,
+    100
+   ],
+   "alt_vi": "Vỏ chai bỏ lại trên phố đêm",
+   "alt_en": "A bottle left on the street at night"
+  },
+  {
+   "ten": "ls-b1-35",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Berlin%2C_Germany_%28Unsplash_ZSh_LigA14k%29.jpg/1920px-Berlin%2C_Germany_%28Unsplash_ZSh_LigA14k%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Berlin,_Germany_(Unsplash_ZSh_LigA14k).jpg",
+   "tieu_de": "File:Berlin, Germany (Unsplash ZSh LigA14k).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Bóng cổng Brandenburg dưới trời mây",
+   "alt_en": "The Brandenburg Gate in silhouette"
+  },
+  {
+   "ten": "ls-b1-36",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Go%C3%9Flerstra%C3%9Fe_Berlin-Friedenau_with_snow_at_night_2025-01-05_02.jpg/1920px-Go%C3%9Flerstra%C3%9Fe_Berlin-Friedenau_with_snow_at_night_2025-01-05_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Go%C3%9Flerstra%C3%9Fe_Berlin-Friedenau_with_snow_at_night_2025-01-05_02.jpg",
+   "tieu_de": "File:Goßlerstraße Berlin-Friedenau with snow at night 2025-01-05 02.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    100
+   ],
+   "alt_vi": "Khu phố Berlin phủ tuyết ban đêm",
+   "alt_en": "A Berlin street under snow at night"
+  },
+  {
+   "ten": "ls-b1-37",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Clark_Young_2016-09-30_%28Unsplash_ueZXMrZFFKQ%29.jpg/1920px-Clark_Young_2016-09-30_%28Unsplash_ueZXMrZFFKQ%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Clark_Young_2016-09-30_(Unsplash_ueZXMrZFFKQ).jpg",
+   "tieu_de": "File:Clark Young 2016-09-30 (Unsplash ueZXMrZFFKQ).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    95,
+    100
+   ],
+   "alt_vi": "Xe đẩy vàng trước siêu thị buổi tối",
+   "alt_en": "Yellow trolleys outside a supermarket at night"
+  },
+  {
+   "ten": "ls-b1-38",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Window_Front_at_Night_374889.jpg/1920px-Window_Front_at_Night_374889.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Window_Front_at_Night_374889.jpg",
+   "tieu_de": "File:Window Front at Night 374889.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Trăm ô cửa sổ sáng đèn của khu nhà",
+   "alt_en": "Hundreds of lit windows in an apartment block"
+  },
+  {
+   "ten": "ls-b1-39",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Feldwespe%2C_Dohne_%28Juli_2024%29.jpg/1920px-Feldwespe%2C_Dohne_%28Juli_2024%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Feldwespe,_Dohne_(Juli_2024).jpg",
+   "tieu_de": "File:Feldwespe, Dohne (Juli 2024).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    80,
+    82
+   ],
+   "alt_vi": "Con ong bắp cày trên bông hoa vàng",
+   "alt_en": "A wasp on a yellow flower"
+  },
+  {
+   "ten": "ls-b2-01",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Kuala_Lumpur_Skyline_at_dusk.jpg/1920px-Kuala_Lumpur_Skyline_at_dusk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Skyline_at_dusk.jpg",
+   "tieu_de": "File:Kuala Lumpur Skyline at dusk.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    82
+   ],
+   "alt_vi": "Thành phố nhà cao tầng lúc chiều tà",
+   "alt_en": "A city of towers at dusk"
+  },
+  {
+   "ten": "ls-b2-02",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Old_Man_of_Storr%2C_Portree%2C_United_Kingdom_%28Unsplash_xv4L_bb0Z_8%29.jpg/1920px-Old_Man_of_Storr%2C_Portree%2C_United_Kingdom_%28Unsplash_xv4L_bb0Z_8%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Old_Man_of_Storr,_Portree,_United_Kingdom_(Unsplash_xv4L_bb0Z_8).jpg",
+   "tieu_de": "File:Old Man of Storr, Portree, United Kingdom (Unsplash xv4L bb0Z 8).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Vách đá nhọn và người đi bộ",
+   "alt_en": "A rock spire and a hiker"
+  },
+  {
+   "ten": "ls-b2-03",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Guitarist_in_the_spotlight_%28Unsplash%29.jpg/1920px-Guitarist_in_the_spotlight_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Guitarist_in_the_spotlight_(Unsplash).jpg",
+   "tieu_de": "File:Guitarist in the spotlight (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    80,
+    100
+   ],
+   "alt_vi": "Một luồng đèn trên sân khấu tối",
+   "alt_en": "One spotlight on a dark stage"
+  },
+  {
+   "ten": "ls-b2-04",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Dronefoto_af_Marselisborg_Lystb%C3%A5dehavn.jpg/1920px-Dronefoto_af_Marselisborg_Lystb%C3%A5dehavn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Dronefoto_af_Marselisborg_Lystb%C3%A5dehavn.jpg",
+   "tieu_de": "File:Dronefoto af Marselisborg Lystbådehavn.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    82
+   ],
+   "alt_vi": "Bến cảng nhìn từ trên cao",
+   "alt_en": "A harbour seen from above"
+  },
+  {
+   "ten": "ls-b2-05",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Santi_Andrea_Apostolo_e_Vito_Martire_%28Barcellona_Pozzo_di_Gotto%29_06_01_2025_64.jpg/1920px-Santi_Andrea_Apostolo_e_Vito_Martire_%28Barcellona_Pozzo_di_Gotto%29_06_01_2025_64.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Santi_Andrea_Apostolo_e_Vito_Martire_(Barcellona_Pozzo_di_Gotto)_06_01_2025_64.jpg",
+   "tieu_de": "File:Santi Andrea Apostolo e Vito Martire (Barcellona Pozzo di Gotto) 06 01 2025 64.jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    50,
+    50
+   ],
+   "alt_vi": "Các ông ngồi quây quần trong quán",
+   "alt_en": "Men gathered round a table in a pub"
+  },
+  {
+   "ten": "ls-b2-06",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Brandon_Day_2016_%28Unsplash%29.jpg/1920px-Brandon_Day_2016_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Brandon_Day_2016_(Unsplash).jpg",
+   "tieu_de": "File:Brandon Day 2016 (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    65,
+    82
+   ],
+   "alt_vi": "Chú chó ngước nhìn trong bóng tối",
+   "alt_en": "A dog looking up in the dark"
+  },
+  {
+   "ten": "ls-b2-07",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Child_in_tutu._%28Unsplash%29.jpg/1920px-Child_in_tutu._%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "trang": "https://commons.wikimedia.org/wiki/File:Child_in_tutu._(Unsplash).jpg",
+   "tieu_de": "File:Child in tutu. (Unsplash).jpg",
+   "giay_phep": "CC0",
+   "focus": [
+    80,
+    50
+   ],
+   "alt_vi": "Bé gái mặc váy bước trên cỏ",
+   "alt_en": "A little girl walking on the grass"
   }
  ]
 }
