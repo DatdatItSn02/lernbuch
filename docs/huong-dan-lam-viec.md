@@ -871,3 +871,13 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 - `focus` trong `bia-chon.json` là `object-position`, không phải tâm vật: tính từ tâm vật và bề rộng khung vuông, vì ô nhỏ (Lộ trình, Hôm nay) cắt vuông.
 - Ô số trên ảnh có bóng nhẹ, ô của mục đang xem có viền sáng: ảnh mới có tấm rất sáng và rất tối nên ô số không viền thì lẫn vào ảnh.
 - **Chữ của gói Free** đi theo quyền lợi `levels` của gói, không ghi cố định A1 nữa: `GiaGoi::khoangCap` (trang giá), `khoangCap`, `chuNoiDungFree` ở `lib/goi.ts` (bảng Gói, khối "thuộc gói Premium"). `[1,2,3,4]` ra "A1 đến B2", cấp rời nhau thì kể từng cấp, không cấp nào thì "Các bài mẫu". Web thật đang đặt Free mở tới B2; đổi trong trang quản trị thì ảnh bậc thang và chữ tự đổi.
+
+**Năm trang của Kỹ năng, mỗi trang một kiểu riêng (27/12, người dùng 11:32; thiết kế ở `DESIGN.md` dòng "Sửa 27/12 lần hai")**
+
+- `TrangThuVien` nhận thêm `rieng` (`KieuRieng`: `khoiDau`, `ve`, `luoi`) và `xuong`. Có `rieng` thì khối đầu chiếm cả bề ngang và mỗi bài vẽ theo `ve`; không có thì vẫn là khuôn hai cột cũ (Bộ đề nói, Sổ tay, Nghe ở cấp chỉ có bài lẻ…). Lọc, chia nhóm, cấp, trạng thái tải và lỗi vẫn do khuôn lo, đừng viết lại ở từng trang.
+- Mảnh dùng chung: `components/thuVien/DauLon.tsx` (`DauLon`, `NutLon`, `TenBai`, `DauKetQua`, `XuongDauLon`), `Song.tsx` (dải sóng), `screens/viet/ToGiay.tsx` (`ToGiay`, `MatGiay`).
+- API danh sách có thêm: `/doc` `code`, `teaser` (trọn câu, tối đa 220 ký tự; **bài thuộc Premium trả rỗng**), `/viet` `preview` (không bao giờ có đáp án), `/noi` `points`, `/de-luyen` `modules` (số phút từng phần thi, lấy từ `DinhDangThi`).
+- Đề luyện viết tên dạng "… · Schreiben 01" thì `tachSo()` đổi thành tờ đề có số; tên khác khuôn thì vẫn là dòng chữ.
+- Phần vẽ minh hoạ trên thẻ là `aria-hidden`; tên bài, cấp, độ dài, kết quả nằm trong tên của link nên test và trình đọc dùng như cũ.
+- **Ảnh của bài đọc:** `ls-<cấp>-<số>` theo mã bài (`lesen-a1-01` → `ls-a1-01`, `biaBaiDoc()` ở `lib/bia.ts`), 100 ảnh CC0 từ Wikimedia Commons, tìm và chọn như ảnh chủ đề. Nhập thêm bài đọc thì thêm ảnh cùng quy tắc tên; chưa có thì ô sọc có số.
+- Ảnh trang Đề luyện đổi từ `lt-de` (phòng thi) sang `lt-thi` (bàn học trước kệ sách): dùng ở trang Đề luyện, bìa đề thi, Bộ đề nói, ô Prüfung của trang Kỹ năng.

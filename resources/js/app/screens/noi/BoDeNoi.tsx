@@ -15,7 +15,7 @@ export default function BoDeNoi() {
             ten={t('boDeNoi.tieuDe')}
             ve="/noi"
             tenVe={t('baiNoi.tieuDe')}
-            anh="lt-de"
+            anh="lt-thi"
             tai={tai}
             ds={(tai.duLieu?.data ?? []).map((b) => ({
                 id: b.code,

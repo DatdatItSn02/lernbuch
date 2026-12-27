@@ -64,7 +64,7 @@ export function OThiThu() {
                     <ArrowRight size={18} aria-hidden="true" />
                 </span>
             </span>
-            <KhungAnh anh="lt-de" sizes="12rem" className="h-full" />
+            <KhungAnh anh="lt-thi" sizes="12rem" className="h-full" />
         </Link>
     );
 }

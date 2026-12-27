@@ -20,7 +20,7 @@ export const tenTeil = (p: PhanThi) => (p.teil && p.ten ? `${p.teil} · ${p.ten}
 
 /** Ảnh nhỏ hay dải ảnh của một kỹ năng; ảnh lỗi thì chỉ còn nền. */
 export function AnhKyNang({ kyNang, sizes, className }: { kyNang: KyNang | 'de'; sizes: string; className: string }) {
-    const b = bia(kyNang === 'de' ? 'lt-de' : ANH_KY_NANG[kyNang]);
+    const b = bia(kyNang === 'de' ? 'lt-thi' : ANH_KY_NANG[kyNang]);
     const [loi, setLoi] = useState(false);
     return (
         <span aria-hidden="true" className={`relative block overflow-hidden bg-sunken ${className}`} style={b ? { backgroundColor: b.mau } : undefined}>

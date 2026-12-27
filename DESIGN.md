@@ -272,6 +272,13 @@ Kèm theo, từ các góp ý trước của người dùng: không hình tròn; 
   - **Bảng giá:** hai gói cạnh nhau, các điều xếp cùng thứ tự để đọc ngang; gói chính là khối mực, giá màu mơ, nút màu mơ duy nhất của trang; mọi so sánh chi tiết gập lại.
   - **Chữ trên ảnh của ngày tự mang nền tối của nó.** Menu trang giới thiệu có vệt tối riêng (đo trên 91 ảnh: từ 5:1), không trông vào ảnh có tối hay không.
   - **Hàng ô nhỏ thì đủ một hàng.** Luyện nhanh ở trang Kỹ năng: số cột theo số ô; ô có nghĩa khác (Câu sai) là một dòng riêng bên dưới chứ không phải ô thứ năm.
+- Sửa 27/12 lần hai (người dùng 11:32: từng trang trong Kỹ năng "chưa đẹp", muốn "gọn gàng bắt mắt thu hút"): năm trang dùng chung một khuôn nên giống hệt nhau và không cho biết bài bên trong là gì. Nay mỗi kỹ năng có một "vật" riêng, cùng một khối đầu (`DauLon`: ảnh lớn, vật nền đặc đặt chờm lên ảnh, trên vật là bài nên làm lúc này và nút màu mơ duy nhất):
+  - **Đọc: tủ truyện.** Mỗi bài một ảnh và tên; khối đầu cho đọc thử vài câu mở đầu, chữ mờ dần.
+  - **Viết: tờ giấy gấp góc.** Biểu mẫu là ô kẻ từng chữ như tờ khai (không giống ô nhập của web), thư là các ý và dòng kẻ (bài càng dài càng nhiều dòng), viết lại câu là câu gốc và từ tô bút dạ. Đã nộp thì có nét mực xanh.
+  - **Nói: lời nói** (góc dưới trái nhọn) với dải sóng âm và gợi ý; Đọc theo, Bộ đề nói là hai ô nền tối.
+  - **Đề luyện: tờ đề** số lớn; khối đầu có dải các phần thi, phần dài thì ô rộng; đề có phần thi làm riêng (B1) là bảng bộ đề × phần thi, tên phần và số phút chỉ ghi một lần.
+  - **Nghe:** giữ khung chương và kệ ảnh, tiến độ của mỗi bài là dải sóng âm.
+  - Thứ gì giống nhau ở mọi ô (số phút, số từ, dàn ý dùng chung) thì ghi một lần ở khối đầu hay đầu cột, không lặp trên từng ô; trình đọc màn hình vẫn nghe đủ.
 
 - Nghĩa của màu, chốt thêm ở đợt 27i: đúng là `success-ink` trên `gp-meo-nen`, sai là `danger-ink` trên `danger-tint`, gần đúng là `gp-chu-y` trên `gp-chu-y-nen`, giống nhau ở mọi chế độ luyện và bài tập, luôn kèm dấu tích hoặc dấu nhân. Bốn nút chấm thẻ: Quên đỏ, Khó cam, Tốt xanh lá nền đặc (nút hay bấm nhất), Dễ xanh dương. Thanh tiến độ luôn là `nhan-strong` trên `line`. Ghi chú riêng của người học nằm trên nền `gp-nho-nen`.
 - Mẹo giống từ (26/12, `components/theTu/MeoGiong.tsx`): một dòng nền `gp-meo-nen` có bóng đèn, chữ mực, `der`, `die`, `das` tô đúng màu giống; nằm giữa nghĩa và câu ví dụ, chỉ hiện sau khi lật thẻ hay trả lời (và ở trang thẻ từ), mỗi thẻ một câu ngắn. Thẻ không có mẹo thì không có dòng, không để chỗ trống. Nghĩa ở mặt sau thẻ: một nghĩa chính chữ lớn, tiếng khác nhỏ hơn bên dưới, giống nhau ở Flashcard, bước Từ vựng của trình học và trang thẻ.

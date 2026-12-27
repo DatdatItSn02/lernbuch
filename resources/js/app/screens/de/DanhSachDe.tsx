@@ -102,7 +102,7 @@ function ThuVien({ ds, cap, cacCap, onSangCap }: { ds: DeTomTat[]; cap: string; 
 
     return (
         <>
-            <DauLon anh={bia('lt-de')}>
+            <DauLon anh={bia('lt-thi')}>
                 <div className="rounded-lg border border-line bg-sheet p-4 shadow-raised md:p-7">
                     {tiep >= 0 ? <ToDe d={chinh[tiep]} /> : <HetBai ds={baiChinh} cap={cap} cacCap={cacCap} onSangCap={onSangCap} />}
                 </div>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import tep from '../../../../public/anh/bia/bia.json';
-import { bia, biaChuDeVua, biaChuong, biaTheoChuDe, CAC_BIA } from './bia';
+import { bia, biaBaiDoc, biaChuDeVua, biaChuong, biaTheoChuDe, CAC_BIA } from './bia';
 
 // Chỉ lấy tên file (không nạp ảnh): kiểm mỗi ảnh có đủ hai cỡ trong public/anh/bia/
 const CAC_FILE = Object.keys(import.meta.glob('../../../../public/anh/bia/*.jpg', { query: '?url' })).map((p) => p.split('/').pop());
@@ -54,6 +54,17 @@ describe('ảnh bìa', () => {
         expect(CAC_BIA.map((b) => b.ten).filter((t) => t.startsWith('cd-') && !ten.includes(t))).toEqual([]);
         // Không hai mục nào trỏ tới cùng một ảnh gốc
         expect(new Set(tep.map((a) => a.nguon)).size).toBe(tep.length);
+    });
+
+    it('mỗi bài đọc Đức–Anh một ảnh riêng theo mã; bài khác không có ảnh', () => {
+        for (const [cap, n] of [['a1', 20], ['a2', 34], ['b1', 39], ['b2', 7]] as const) {
+            for (let i = 1; i <= n; i++) {
+                const so = String(i).padStart(2, '0');
+                expect(biaBaiDoc(`lesen-${cap}-${so}`)?.ten).toBe(`ls-${cap}-${so}`);
+            }
+        }
+        expect(CAC_BIA.filter((b) => b.ten.startsWith('ls-'))).toHaveLength(100);
+        expect(['lesen-a1-21', 'lesen-mau', 'ls', '', null, undefined].map(biaBaiDoc)).toEqual([null, null, null, null, null, null]);
     });
 
     it('slug lạ, bộ thẻ, null: không có ảnh, không lỗi', () => {
