@@ -44,12 +44,18 @@ Lên `main`, chạy `ghi` trên web thật: hỏi người dùng.
 
 **Bẫy.** Dòng "… — tiếng Anh" không có bản dịch của cả dòng thì chỉ phần sau gạch cuối được dịch: dòng tiếng Anh có hai gạch sẽ thành nửa Anh nửa Việt. Dịch một dòng thì gắn khoá là cả dòng. Đầu cột của bảng từ phải giữ "Deutsch", bảng hội thoại giữ "Wer" (app nhận ra bảng bằng hai chữ đó); nhãn giống viết đủ "giống đực", "giống cái", "giống trung" thì mới có màu.
 
-**Trang ngữ pháp công khai** (`/vi/ngu-phap`): tên bài A1, A2 thành tiếng Việt, nên ô tìm, tám chủ đề (`MucLucNguPhap::CHU_DE`, `DONG_NGHIA`) và chỗ bỏ ghi chú soạn bài (`ThanBai::boGhiChu`) nhận thêm chữ Việt; đã so từng ý của 72 tên bài, bản Việt vào đúng các chủ đề như bản Anh. Đặt tên bài mới thì so lại.
+**Trang ngữ pháp công khai** (`/vi/grammatik`): tên bài A1, A2 thành tiếng Việt, nên ô tìm, tám chủ đề (`MucLucNguPhap::CHU_DE`, `DONG_NGHIA`) và chỗ bỏ ghi chú soạn bài (`ThanBai::boGhiChu`) nhận thêm chữ Việt; đã so từng ý của 72 tên bài, bản Việt vào đúng các chủ đề như bản Anh. Đặt tên bài mới thì so lại.
 
 **Đã kiểm.** `lernweb-thu` nhập toàn bộ dữ liệu thật hai lần (lần hai 0 tạo, 0 sửa). Quét 24 chương sau khi áp bản dịch: chữ còn lại đều là tiếng Đức, trừ một câu hỏi phát âm cố ý giữ từ tiếng Anh "church". Xem màn bài học, ngữ pháp, từ vựng ở điện thoại và máy tính.
 
 **Chưa có tiếng Việt** (giao diện tiếng Việt hiện bản tiếng Anh): bài học B1 đến C2, nghĩa của 935 động từ ở trang Động từ, câu luyện nói, bảng từ của bài đọc.
 
-## Chạy trên web thật (sau khi lên `main`, hỏi người dùng)
+## Đã lên web thật 27/12/2026
+
+Bản `1cbd3ae` (người dùng đồng ý 11:33). Đã nhập đủ sáu gói, chạy thử trước, không lỗi: 77 thẻ sửa nghĩa tiếng Anh, 986 nghĩa tiếng Việt mới, 2.364 câu ví dụ có đủ hai tiếng, 159 mẹo mới, tên 72 chương, 6.910 mảnh dịch. `app:soat-cap`: A1 1.217/1.217 và A2 1.168/1.168 thẻ có nghĩa và câu ví dụ tiếng Việt, tiếng Anh; 24/24 chương có tên tiếng Việt. Đã xem ở vai khách: bài K05.S02 tiếng Anh, `/vi/grammatik` và bài K05B hai tiếng.
+
+Đọc báo cáo nhập: `git fetch origin ci-results` rồi `git show FETCH_HEAD:latest-nhap-lernweb-nhap-lernweb.txt` (bản sao repo chỉ theo một nhánh thì `origin/ci-results` là bản cũ).
+
+## Cách nhập lại trên web thật (hỏi người dùng)
 
 `nhap-lernweb` lần lượt `tu-vung`, `tu-chu-de`, `cum-tu`, `tu-vi`, `khoa-hoc`, `ban-dich`, mỗi gói `chay-thu` rồi `ghi`.
