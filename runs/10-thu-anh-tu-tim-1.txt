@@ -1,0 +1,38 @@
+workflow: thu-anh-tu  job: tim-1  status: success
+commit: 3e711b49b16d4e63076f989741eea9a8b7536c56  ref: thu/anh-tu-vung  run: 52118016232
+
+
+----- cuối log -----
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+1. die Stadt (city skyline): 4 [50/50→4]
+22. die Mutter (mother child): 4 [50/50→4]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+337. der Wasserhahn (faucet): 4 [50/50→4]
+345. die Gabel (fork): 4 [50/50→4]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+362. die Schüssel (bowl): 4 [50/50→4]
+372. die Zitrone (lemon): 4 [50/50→4]
+387. das Tennis (tennis): 4 [50/50→4]
+393. der Hausarzt (doctor): 4 [50/50→4]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+403. der Pass (passport): 4 [50/50→4]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+431. das Parfüm (perfume): 4 [50/50→4]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+434. das Kochbuch (cookbook): 4 [50/50→4]
+440. das Ehepaar (elderly couple): 4 [27/27→4]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+940. die Kirsche (cherries): 4 [50/50→4]
+1118. die Geige (violin): 4 [50/50→4]
+1274. der Löwe (lion): 4 [50/50→4]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+1712. das Mikroskop (microscope): 4 [50/50→4]
