@@ -52,16 +52,16 @@
   "giay_phep": "CC0"
  },
  {
-  "ten": "lt-de",
+  "ten": "lt-thi",
   "rong": 1200,
-  "cao": 817,
+  "cao": 800,
   "focus": [
    50,
-   60
+   70
   ],
-  "alt_vi": "Một phòng thi có nhiều dãy bàn ghế",
-  "alt_en": "An exam hall with rows of desks",
-  "nguon": "https://commons.wikimedia.org/wiki/File:Exam_hall.jpg",
+  "alt_vi": "Bàn học trước kệ sách dưới ánh đèn ấm",
+  "alt_en": "Desks in front of a bookshelf in warm light",
+  "nguon": "https://commons.wikimedia.org/wiki/File:Reading_room_(Unsplash).jpg",
   "giay_phep": "CC0"
  },
  {

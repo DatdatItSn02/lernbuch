@@ -1,11 +1,11 @@
 workflow: tai-bia  job: tai  status: success
-commit: 5a5e632f6ce83c9cea263424fe1e58c0ab7edf6c  ref: thu/anh-nghe-thuat  run: 52061592920
+commit: 9e2f93e97731561b932ec0928ea0f7d342e9b707  ref: thu/anh-nghe-thuat  run: 52062244544
 
 ✔ lt-nghe
 ✔ lt-doc
 ✔ lt-viet
 ✔ lt-noi
-✔ lt-de
+✔ lt-thi
 ✔ lt-ngu-phap
 ✔ lt-bai-tap
 ✔ k04
@@ -225,7 +225,7 @@ KẾT QUẢ: 217 ảnh bìa, 0 lỗi
 ✔ lt-doc
 ✔ lt-viet
 ✔ lt-noi
-✔ lt-de
+✔ lt-thi
 ✔ lt-ngu-phap
 ✔ lt-bai-tap
 ✔ k04
