@@ -1,0 +1,565 @@
+workflow: thu-anh-pixabay  job: pixabay  status: success
+commit: 74570cb366d2775650f59f0f949fd5c2c4445e30  ref: thu/anh-tu-vung  run: 52137890070
+
+
+----- cuối log -----
+5. Italien (colosseum): 4
+8. Polen (krakow): 4
+18. das Formular (form pen): 4
+20. die Hausnummer (house number): 4
+26. der Sohn (father son): 4
+28. der Freund (male friends): 4
+30. das Foto (photo prints polaroid): 4
+31. die Lehrerin (woman teacher): 4
+32. der Student (student man): 4
+33. die Studentin (student woman library): 4
+36. der Krankenpfleger (male nurse): 4
+37. die Köchin (woman chef kitchen): 4
+38. die Verkäuferin (saleswoman shop): 4
+39. die Elektrikerin (woman electrician): 4
+41. die Informatikerin (woman programmer): 4
+43. die Ingenieurin (woman engineer helmet): 4
+45. die Friseurin (hairdresser woman): 4
+50. das Bild (picture frame wall): 4
+52. der Cent (cent coins): 4
+53. der Einkaufszettel (shopping list): 4
+60. der Kartoffelsalat (potato salad): 4
+62. die Rechnung (restaurant bill): 4
+63. das Trinkgeld (tip coins): 4
+69. die Pause (coffee break): 4
+71. die Einladung (invitation card): 4
+77. der Test (exam paper): 4
+78. der Eingang (entrance door): 4
+81. das Kinderzimmer (children room): 4
+82. der Aufzug (elevator): 4
+85. die Post (post office): 4
+86. die Bank (bank building): 4
+87. der Platz (market square town): 4
+88. der Parkplatz (parking cars): 4
+92. die Fahrkarte (train ticket): 4
+93. der Fahrplan (departure board station): 4
+94. die Abfahrt (train station): 4
+97. der Kunde (customer store): 4
+98. die Umkleidekabine (fitting room): 4
+99. das Sonderangebot (sale): 4
+100. die Quittung (receipt): 4
+102. die Nase (nose): 4
+103. der Zahn (teeth smile): 4
+104. der Hals (neck): 4
+105. der Rücken (back woman): 4
+111. der Husten (cough): 4
+114. die Praxis (doctor office): 4
+115. der Patient (hospital patient): 4
+116. das Rezept (medical prescription): 4
+117. der Apotheker (pharmacist): 4
+118. der Hustensaft (cough syrup spoon): 4
+123. die Temperatur (thermometer): 4
+132. das Einzelzimmer (hotel single bed): 4
+134. der Gast (guests dinner): 4
+136. der Kollege (colleagues office): 4
+137. der Taxifahrer (taxi driver): 4
+138. die Sekretärin (secretary): 4
+139. der Journalist (journalist microphone): 4
+140. die Prüfung (exam students): 4
+141. die Liste (checklist): 4
+142. der Sprachkurs (classroom adults): 4
+150. der Schinken (ham): 4
+151. das Kaffeehaus (vienna coffee house): 4
+160. das Interview (interview microphone): 4
+161. die Notiz (sticky notes): 4
+163. alt (old man): 4
+164. jung (young woman): 4
+180. grau (grey stone wall): 4
+183. kaufen (shopping bags): 4
+187. lecker (delicious food): 4
+191. gesund (healthy food): 4
+195. aufstehen (waking up bed): 4
+196. duschen (taking shower): 4
+198. einkaufen (supermarket shopping): 4
+201. aufräumen (cleaning room): 4
+212. warten (waiting station): 4
+213. telefonieren (woman phone): 4
+214. verboten (no entry sign): 4
+216. laut (megaphone): 4
+220. öffnen (open door): 4
+230. umziehen (moving boxes): 4
+233. einsteigen (train door): 4
+241. anprobieren (woman trying clothes): 4
+245. krank (sick bed): 4
+253. regnen (rain): 4
+261. nass (wet dog): 4
+266. langweilig (bored): 4
+267. anstrengend (climbing mountain): 4
+280. präsentieren (presentation speaker): 4
+282. der Umzugswagen (moving truck): 4
+283. der Karton (cardboard box): 4
+284. die Kiste (wooden crate): 4
+287. der Mietvertrag (contract signing): 4
+288. das Geschirr (dishes plates): 4
+294. die Mülltonne (garbage bins): 4
+295. der Glascontainer (glass recycling container): 4
+297. der Lärm (noise): 4
+300. der Staubsauger (vacuum cleaner): 4
+304. die Mülltrennung (waste separation bins): 4
+306. der Zettel (note paper): 4
+307. das Lotto (lottery): 4
+308. die Steckdose (power socket): 4
+313. die Leiter (ladder): 4
+316. die Schraube (screws): 4
+318. der Rahmen (picture frame): 4
+320. der Haken (hook): 4
+321. die Kommode (chest of drawers): 4
+324. der Schalter (light switch): 4
+325. das Kabel (cable): 4
+326. das WLAN (wifi): 4
+327. das Möbelhaus (furniture store): 4
+328. der Baumarkt (hardware store): 4
+331. der Dachboden (attic): 4
+334. der Mülleimer (trash can): 4
+336. der Handwerker (craftsman): 4
+339. die Badewanne (bathtub): 4
+343. das Menü (restaurant menu): 4
+344. die Kellnerin (waitress): 4
+346. das Messer (knife kitchen): 4
+349. die Serviette (napkin): 4
+350. die Scheibe (bread slice): 4
+351. der Bund (asparagus): 4
+354. die Tischdecke (tablecloth): 4
+358. der Esslöffel (tablespoon): 4
+360. die Pfanne (frying pan): 4
+363. der Backofen (oven): 4
+364. der Deckel (pot lid): 4
+365. der Teig (dough): 4
+369. der Essig (vinegar bottle): 4
+376. der Lebenslauf (resume): 4
+377. das Vorstellungsgespräch (job interview): 4
+378. der Führerschein (driver license): 4
+381. das Fitnessstudio (gym): 4
+383. der Trainer (coach football): 4
+389. der Muskel (muscle arm): 4
+393. der Hausarzt (doctor): 4
+395. die Impfung (vaccination): 4
+396. der Blutdruck (blood pressure): 0
+398. das Pflaster (adhesive bandage): 4
+399. der Verband (bandage): 4
+407. die Lehrerin (teacher blackboard): 4
+409. das Referat (student presentation): 4
+410. der Schulhof (schoolyard): 4
+411. die Mathematik (mathematics): 4
+414. die Geografie (globe map): 4
+419. das Album (photo album): 4
+420. das Ziel (target): 4
+422. der Gutschein (voucher gift): 4
+424. das Geschenkpapier (wrapping paper): 4
+429. das Armband (bracelet): 4
+431. das Parfüm (perfume): 4
+434. das Kochbuch (cookbook): 4
+447. der Glühwein (mulled wine): 4
+453. die Briefmarke (postage stamp): 4
+462. der Zoo (zoo): 4
+464. das Hallenbad (indoor swimming pool): 4
+466. der Radweg (bike lane): 4
+474. die Geldbörse (purse): 4
+475. der Reißverschluss (zipper): 4
+482. die Baumwolle (cotton): 4
+487. der Akku (battery): 4
+493. das Navi (car navigation): 4
+501. der Fahrkartenautomat (ticket machine): 4
+504. der Regionalzug (regional train): 4
+505. der ICE (high speed train): 4
+509. das Handgepäck (hand luggage): 4
+514. die Panne (car breakdown): 4
+522. das Päckchen (parcel): 4
+523. der Briefträger (mailman): 4
+524. die Kopie (copier): 4
+527. die Oma (grandmother): 4
+528. der Abschied (goodbye): 4
+543. einpacken (packing): 4
+544. klingeln (door bell): 4
+545. streichen (painting wall roller): 4
+546. heben (weightlifting): 4
+548. putzen (cleaning cloth): 4
+549. sauber (clean kitchen): 4
+550. abwaschen (washing dishes): 4
+552. gießen (watering plants): 4
+553. klopfen (knocking door): 4
+555. weinen (crying child): 4
+557. wütend (angry): 4
+560. gewinnen (trophy winner): 4
+563. schieben (pushing shopping cart): 4
+564. ziehen (pulling rope): 4
+565. zusammenbauen (assembling furniture): 4
+570. voll (full glass): 4
+579. schälen (peeling): 4
+583. servieren (waiter serving): 4
+584. unterschreiben (signing document): 4
+585. gestresst (stress): 4
+589. schwitzen (sweat): 4
+591. messen (measuring tape): 4
+621. sammeln (collecting mushrooms): 4
+622. bauen (building blocks): 4
+624. werfen (throwing ball): 4
+632. die Einbauküche (fitted kitchen): 4
+634. das Dachgeschoss (attic apartment): 4
+635. die Terrasse (terrace): 4
+636. der Grundriss (floor plan): 4
+638. die Tiefgarage (underground parking): 4
+639. der Kinderwagen (baby stroller): 4
+640. das Altpapier (waste paper): 4
+644. die Journalistin (reporter woman): 4
+647. der Chat (smartphone chat): 4
+649. der Geselle (carpenter): 4
+650. der Druck (pressure gauge): 4
+654. der Notausgang (emergency exit): 4
+655. der Feuerlöscher (fire extinguisher): 4
+662. die LED-Lampe (led lamp): 4
+663. das Recycling (recycling): 4
+669. die Abgase (exhaust pipe): 4
+671. das Elektroauto (electric car charging): 4
+676. die Grünfläche (green park): 4
+678. das Lastenrad (cargo bike): 4
+680. das Turnier (chess tournament): 4
+681. der Wettkampf (race competition): 4
+688. das Tischtennis (table tennis): 4
+690. die Spende (donation): 4
+691. die Senioren (senior citizens): 4
+692. der Rettungsdienst (ambulance): 4
+698. das Röntgenbild (x-ray): 4
+701. die Physiotherapie (physiotherapy): 4
+702. der Nacken (neck back): 4
+704. das Fett (butter): 4
+706. das Vollkornbrot (whole grain bread): 4
+708. die Balance (balance stones): 4
+710. die Sauna (sauna): 4
+711. die Radtour (bicycle tour): 4
+713. die Ware (supermarket shelf): 4
+715. das Ladegerät (phone charger): 4
+722. die Rezeption (hotel reception): 4
+724. die Landung (airplane landing): 4
+725. der Abflug (airplane takeoff): 4
+726. die Bordkarte (boarding pass): 4
+732. die Gebrauchsanweisung (instructions): 4
+738. der Fingerabdruck (fingerprint): 4
+739. der Enkel (grandfather child): 4
+745. die Videokonferenz (video conference): 4
+755. die Kita (kindergarten): 4
+758. das Diagramm (chart diagram): 4
+759. der Vortrag (lecture): 4
+760. die Sekunde (stopwatch): 4
+762. der Podcast (podcast): 4
+772. der Maler (house painter): 4
+774. der Künstler (painter man): 4
+775. die Künstlerin (painter woman): 4
+778. der Polizist (policeman): 4
+779. die Polizistin (policewoman): 4
+782. die Pflegerin (nurse): 4
+784. die Zeichnung (pencil drawing): 4
+786. der Schauspieler (actor theatre): 4
+788. das Gehirn (brain): 4
+793. der Wohnwagen (caravan trailer): 4
+794. der Kindersitz (child car seat): 4
+797. der Kofferraum (car trunk open): 4
+807. die Warnweste (reflective vest): 4
+809. das Fahrradschloss (bicycle lock): 4
+813. das Pedal (bicycle pedal): 4
+814. der Motorradfahrer / die Motorradfahrerin (motorcyclist): 4
+816. der Roller (kick scooter): 4
+818. der Fährhafen (ferry terminal): 4
+821. das Rettungsboot (lifeboat): 4
+823. der Kapitän (ship captain): 4
+826. die Schwimmweste (life jacket): 4
+827. die Boje (buoy sea): 4
+829. der Rettungsring (lifebuoy ring): 4
+831. das Schlauchboot (inflatable boat): 4
+842. das Einzelhaus (house): 4
+843. der Bauernhof (farm house): 4
+845. der Stecker (electric plug): 4
+846. die Veranda (porch): 4
+850. der Deckenventilator (ceiling fan): 4
+852. der Holzofen (wood stove fire): 4
+855. das Schlafsofa (sofa bed): 4
+863. die Rührschüssel (mixing bowl): 4
+865. die Reibe (grater): 4
+866. das Nudelholz (rolling pin): 4
+868. das Sieb (colander): 4
+869. der Korkenzieher (corkscrew): 4
+870. das Küchenmesser (kitchen knife): 4
+874. der Schneebesen (whisk): 4
+876. der Holzlöffel (wooden spoon): 4
+877. der Mikrowellenherd (microwave oven): 4
+880. die Sektflöte (champagne flute): 4
+881. die Pfeffermühle (pepper mill): 4
+882. der Salzstreuer (salt shaker): 4
+885. das Einzelbett (single bed): 4
+889. das Etagenbett (bunk bed): 4
+890. der Föhn (hair dryer): 4
+893. die Nachttischlampe (bedside lamp): 4
+894. die Matratze (mattress): 4
+895. das Badetuch (bath towels): 4
+898. die Rolle Toilettenpapier (toilet paper): 4
+899. der Kompost (compost): 4
+901. das Blumenbeet (flowerbed): 4
+902. der Gärtner / die Gärtnerin (gardener): 4
+904. die Gießkanne (watering can): 4
+905. der Gartenschlauch (garden hose): 4
+909. das Gartenhaus (garden shed): 4
+910. der Schubkarren (wheelbarrow): 4
+911. der Spaten (spade digging): 4
+916. das Vogelhäuschen (birdhouse): 4
+921. die Geschirrspülmaschine (dishwasher): 4
+922. das Bügeleisen (iron clothes): 4
+929. der Couscous (couscous): 4
+931. das Ketchup (ketchup): 4
+932. die Orangenmarmelade (orange marmalade): 4
+933. die Mayonnaise (mayonnaise): 4
+937. der Kartoffelchip (potato chips): 4
+943. die Stachelbeere (gooseberries): 4
+948. die Passionsfrucht (passion fruit): 4
+949. die schwarze Johannisbeere (blackcurrant): 4
+950. die Kiwi (kiwi fruit): 4
+951. der Pfirsich (peach): 4
+956. die rote Johannisbeere (red currants): 4
+959. der Blumenkohl (cauliflower): 4
+960. der Blattsalat (lettuce): 4
+962. der Sellerie (celery): 4
+965. die Rote Bete (beetroot): 4
+968. der Brokkoli (broccoli): 4
+975. der Lauch (leek): 4
+976. die Makrele (mackerel fish): 4
+977. die Forelle (trout): 4
+979. der Thunfisch (tuna): 4
+980. die Sardine (sardines): 4
+981. die Venusmuschel (clams): 4
+989. der Tintenfisch (squid): 4
+995. der Speck (bacon): 4
+997. das Rippchen (ribs barbecue): 4
+999. der Bäcker / die Bäckerin (baker): 4
+1002. die Obsttorte (fruit tart): 4
+1005. der Apfelstrudel (apple strudel): 4
+1007. die Schwarzwälder Kirschtorte (black forest cake): 4
+1012. der Stollen (stollen christmas): 4
+1014. die Sojamilch (soy milk): 4
+1015. das Lätzchen (baby bib): 4
+1020. der Sportwagen (stroller): 4
+1021. die Seide (silk fabric): 4
+1024. der Bademantel (bathrobe): 4
+1025. die Latzhose (dungarees): 4
+1026. der Schlafanzug (pajamas): 4
+1029. die Krawatte (necktie): 4
+1031. die Regenjacke (raincoat): 4
+1034. der Hosenträger (suspenders): 4
+1042. der Werkzeugkasten (toolbox): 4
+1045. der Farbroller (paint roller): 4
+1047. die Zange (pliers): 4
+1050. der Schraubenzieher (screwdriver): 4
+1053. die Wasserwaage (spirit level): 4
+1060. das Rührei (scrambled eggs): 4
+1065. die Bratkartoffel (roasted potatoes): 4
+1068. der Kartoffelbrei (mashed potatoes): 4
+1070. die Erbsensuppe (pea soup): 4
+1071. der Kartoffelpuffer (potato pancakes): 4
+1076. der Kebab (kebab): 4
+1077. die Currywurst (currywurst): 4
+1079. der Wrap (wrap tortilla): 4
+1080. der Campingkocher (camping stove): 4
+1081. der Campingstuhl (camping chair): 4
+1084. der Schlafsack (sleeping bag): 4
+1089. der Wasserball (beach ball): 4
+1094. die Sandburg (sandcastle): 4
+1100. die CD (cd disc): 4
+1106. die Klarinette (clarinet): 4
+1109. die Flöte (flute): 4
+1110. die Harfe (harp): 4
+1112. die Mundharmonika (harmonica): 4
+1115. die Posaune (trombone): 4
+1119. das Xylofon (xylophone): 4
+1120. der Dirigent / die Dirigentin (orchestra conductor): 4
+1122. der Sänger / die Sängerin (singer microphone): 4
+1123. das Kreuzworträtsel (crossword puzzle): 4
+1126. das Backgammon (backgammon): 4
+1135. die Stickerei (embroidery): 4
+1138. die Staffelei (easel): 4
+1146. die Sicherheitsnadel (safety pin): 4
+1149. die Medaille (medal): 4
+1152. die Trophäe (trophy): 4
+1153. der Fußballschuh (football boots): 4
+1164. der Tennisschläger (tennis racket): 4
+1170. die Schwimmbrille (swimming goggles): 4
+1171. der Rettungsschwimmer / die Rettungsschwimmerin (lifeguard): 4
+1186. die Lawine (avalanche): 4
+1205. das Bogenschießen (archery): 4
+1209. das Hockey (field hockey): 4
+1227. der Kanarienvogel (canary bird): 4
+1229. das Meerschweinchen (guinea pig): 4
+1230. der Hamster (hamster): 4
+1238. der Truthahn (turkey bird): 4
+1240. der Käfig (bird cage): 4
+1241. das Halsband (dog collar): 4
+1242. die Hundehütte (dog house): 4
+1248. der Gecko (gecko): 4
+1251. der Salamander (salamander): 4
+1256. der Dachs (badger): 4
+1257. die Fledermaus (bat animal): 4
+1258. das Wildschwein (wild boar): 4
+1260. der Hase (hare): 4
+1262. der Maulwurf (mole animal): 4
+1265. der Wolf (wolf): 4
+1266. der Bär (bear): 4
+1267. das Dromedar (dromedary): 4
+1268. der Schimpanse (chimpanzee): 4
+1276. das Nashorn (rhinoceros): 4
+1278. die Amsel (blackbird): 4
+1293. die Taube (white dove): 4
+1296. das Rotkehlchen (robin bird): 4
+1298. der Storch (stork): 4
+1308. der Regenwurm (earthworm): 4
+1309. die Fliege (housefly): 4
+1313. die Motte (moth): 4
+1317. die Wespe (wasp): 4
+1318. die Koralle (coral): 4
+1322. der Seehund (seal animal): 4
+1337. das Edelweiß (edelweiss): 4
+1338. die Hyazinthe (hyacinth): 4
+1339. die Iris (iris flower): 4
+1341. das Maiglöckchen (lily of the valley): 4
+1348. das Veilchen (violets): 4
+1358. der Schlamm (mud): 4
+1385. der Wintermantel (winter coat): 4
+1395. die Aktentasche (briefcase): 4
+1400. die Sonnencreme (sunscreen beach): 4
+1406. der Fußabtreter (doormat): 4
+1407. das Einfamilienhaus (detached house): 4
+1412. der Ventilator (fan): 4
+1413. der Bilderrahmen (picture frames): 4
+1420. der Mixer (blender smoothie): 4
+1421. der Wasserkocher (electric kettle): 4
+1423. der Küchenwecker (kitchen timer): 4
+1427. die Sanduhr (hourglass): 4
+1430. die Thermoskanne® (thermos): 4
+1431. der Trichter (funnel): 4
+1436. die Puppe (doll): 4
+1438. das Kuscheltier (stuffed animal): 4
+1445. der Duschkopf (shower head): 4
+1447. die Bürste (brush): 4
+1448. die Sprühflasche (spray bottle): 4
+1449. das Taschenmesser (pocket knife): 4
+1460. der Gemüsegarten (vegetable garden): 4
+1461. die Küchenkräuter (kitchen herbs pots): 4
+1472. der Feta (feta cheese): 4
+1473. die Eierschale (eggshell): 4
+1477. der geriebene Käse (grated cheese): 4
+1478. der Gouda (gouda cheese): 4
+1479. der Champignon (champignon mushrooms): 4
+1480. der Steinpilz (porcini mushroom): 4
+1483. der Kohlrabi (kohlrabi): 4
+1484. der Rhabarber (rhubarb): 4
+1485. der Fenchel (fennel): 4
+1489. die Frühlingszwiebel (spring onions): 4
+1492. der Rotkohl (red cabbage): 4
+1498. die Kichererbse (chickpeas): 4
+1500. die rote Linse (red lentils): 4
+1501. die Holunderbeere (elderberries): 4
+1502. die Preiselbeere (cranberries): 4
+1505. die Quitte (quince): 4
+1507. die Litschi (lychee): 4
+1508. die Feige (figs): 4
+1509. die Papaya (papaya): 4
+1514. die Clementine (clementine): 4
+1516. die Blutorange (blood orange): 3
+1520. die Erdnuss (peanuts): 4
+1522. die Rosine (raisins): 4
+1523. die Dattel (dates fruit): 4
+1525. der Nussknacker (nutcracker): 4
+1527. der Salbei (sage herb): 4
+1528. die Minze (mint leaves): 4
+1529. der Rosmarin (rosemary): 4
+1536. der Sternanis (star anise): 4
+1538. die Zimtrinde (cinnamon sticks): 4
+1539. die Kurkuma (turmeric): 4
+1540. das Currypulver (curry powder): 4
+1542. die Muskatnuss (nutmeg): 4
+1543. der Ingwer (ginger root): 4
+1544. die Sojasoße (soy sauce): 4
+1545. die / das Quinoa (quinoa): 4
+1546. der Hafer (oats): 4
+1549. die Spaghetti (spaghetti): 4
+1553. das Sauerteigbrot (sourdough bread): 4
+1554. der flüssige Honig (honey dipping): 4
+1556. die Erdnussbutter (peanut butter): 4
+1568. der Obstsalat (fruit salad): 4
+1572. der Milchshake (milkshake): 4
+1575. der / die Latte macchiato (latte macchiato): 4
+1590. der Haferbrei (porridge): 4
+1591. der Fruchtshake (smoothie): 4
+1593. das Gummibärchen (gummy bears): 4
+1597. die Zartbitterschokolade (dark chocolate): 4
+1601. der / das Hot Dog (hot dog): 4
+1603. die Lasagne (lasagna): 4
+1604. das Brathähnchen (roast chicken): 4
+1628. die Speiche (bicycle spokes): 4
+1629. das Zahnrad (gears cogwheel): 4
+1633. das Elektrofahrrad (electric bicycle): 4
+1635. der Müllwagen (garbage truck): 4
+1637. der Anhänger (trailer): 4
+1641. der Gabelstapler (forklift): 4
+1648. das Triebwerk (jet engine): 4
+1650. die Flugbegleiterin (flight attendant): 4
+1651. der Sicherheitsgurt (seat belt): 4
+1655. der Rollkoffer (suitcase wheels): 4
+1656. das Gepäckband (baggage carousel): 4
+1658. das Motorboot (motorboat): 4
+1659. der Katamaran (catamaran): 4
+1680. das Frühstücksbuffet (breakfast buffet): 4
+1687. der Spielzeugladen (toy store): 4
+1688. der Friseursalon (hair salon): 4
+1696. die Stadtmauer (city wall): 4
+1704. das Klettergerüst (climbing frame playground): 4
+1706. die Rutsche (slide playground): 4
+1710. das Reagenzglas (test tube): 4
+1712. das Mikroskop (microscope): 4
+1718. das Trampolin (trampoline): 4
+1719. der Bürostuhl (office chair): 4
+1720. die Pinnwand (pinboard): 4
+1721. der Terminkalender (planner diary): 4
+1723. der Radiergummi (eraser): 4
+1724. die Büroklammer (paper clips): 4
+1725. die Reißzwecke (push pins): 4
+1726. der Tacker (stapler): 4
+1727. der Ordner (binder folders): 4
+1731. die Visitenkarte (business card): 4
+1733. der Beachvolleyball (beach volleyball): 4
+1734. der Tischtennistisch (table tennis table): 4
+1735. der Tischtennisschläger (table tennis paddle): 4
+1737. der Schwimmring (swim ring): 4
+1746. die Angelrute (fishing rod): 4
+1747. der Angelhaken (fish hook): 4
+1754. das Hufeisen (horseshoe): 4
+1755. der Galopp (galloping horse): 4
+1763. der Eiskunstlauf (figure skating): 4
+1773. der Zauberkünstler (magician): 4
+1781. der Dudelsack (bagpipes): 4
+1790. die Modelleisenbahn (model railway): 4
+1791. das Origami (origami): 4
+1799. die Nähnadel (needle thread): 4
+1814. der Wanderschuh (hiking shoes): 4
+1823. das Raumschiff (space shuttle): 4
+1828. der Satellit (satellite): 4
+1845. der Tornado (tornado): 4
+1847. der Marmor (marble): 4
+1849. der Rubin (ruby): 4
+1851. der Bernstein (amber): 4
+1863. der Klee (clover): 4
+1867. der Dorn (thorns): 4
+1876. die Geranie (geranium): 4
+1896. das Walross (walrus): 4
+1904. die Schwalbe (swallow bird): 4
+1909. der Kakadu (cockatoo): 4
+1910. das Chamäleon (chameleon): 4
+1914. das Seepferdchen (seahorse): 4
+1915. die Hummel (bumblebee): 4
+1919. der Skorpion (scorpion): 4
+1925. der Landwirt (farmer): 4
+1927. der Rollator (rollator): 4
+1936. das Gemälde (painting gallery): 4
+1942. der Richter (judge): 4
+1945. die Ladesäule (electric charging station): 4
