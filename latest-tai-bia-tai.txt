@@ -1,5 +1,5 @@
-workflow: tai-bia  job: tai  status: cancelled
-commit: cb70368b974e49c42e94f7206716dede0e21bc4f  ref: work/may-ao  run: 52038479439
+workflow: tai-bia  job: tai  status: success
+commit: b25b43c507b8925b3312817345b261e710d15fd3  ref: work/may-ao  run: 52038714370
 
 ✔ lt-nghe
 ✔ lt-doc
@@ -112,6 +112,13 @@ commit: cb70368b974e49c42e94f7206716dede0e21bc4f  ref: work/may-ao  run: 5203847
 ✔ cd-gv
 ✔ cd-ga
 ✔ cd-gn
+✔ cd-x1
+✔ cd-x2
+✔ cd-x3
+✔ cd-x4
+✔ cd-x5
+✔ cd-x6
+KẾT QUẢ: 117 ảnh bìa, 0 lỗi
 
 ----- cuối log -----
 ✔ lt-nghe
@@ -225,3 +232,10 @@ commit: cb70368b974e49c42e94f7206716dede0e21bc4f  ref: work/may-ao  run: 5203847
 ✔ cd-gv
 ✔ cd-ga
 ✔ cd-gn
+✔ cd-x1
+✔ cd-x2
+✔ cd-x3
+✔ cd-x4
+✔ cd-x5
+✔ cd-x6
+KẾT QUẢ: 117 ảnh bìa, 0 lỗi
