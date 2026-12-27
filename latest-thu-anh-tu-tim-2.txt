@@ -1,113 +1,341 @@
 workflow: thu-anh-tu  job: tim-2  status: success
-commit: 2c1e55cecbbc0a219ba22b7b9eeccf429efb2fcb  ref: thu/anh-tu-vung  run: 50728667696
+commit: 22cafb61489bf2da158193a72865450968bfc2ab  ref: thu/anh-tu-vung  run: 52113655694
 
-KẾT QUẢ {"so_tu": 102, "W": 3, "W_tu_do": 3, "C": 14, "O": 0, "it_nhat_mot_tu_do": 15, "openverse_bi_chan": false}
 
 ----- cuối log -----
-  1. die Packung: W0 C2 O0
-  2. die Tüte: W0 C1 O0
-  3. der Supermarkt: W0 C2 O0
-  4. die Bäckerei: W1 C2 O0
-  5. die Kasse: W0 C1 O0
-  6. das Frühstück: W0 C1 O0
-  7. die Marmelade: W0 C1 O0
-  8. der Honig: W1 C0 O0
-  9. das Müsli: W0 C1 O0
- 10. die Schokolade: W0 C3 O0
- 11. der Kuchen: W0 C3 O0
- 12. das Eis: W0 C0 O0
- 13. die Suppe: W1 C4 O0
- 14. die Pizza: W0 C2 O0
- 15. die Pommes: W0 C3 O0
- 16. der Kakao: W0 C1 O0
-  lỗi www.wikidata.org: HTTP Error 429: Too Many Requests
-  www.wikidata.org giới hạn yêu cầu ẩn danh: bỏ nguồn này
-  lỗi commons.wikimedia.org: HTTP Error 429: Too Many Requests
-  commons.wikimedia.org giới hạn yêu cầu ẩn danh: bỏ nguồn này
- 17. die Limonade: W0 C0 O0
- 18. das Café: W0 C0 O0
- 19. die Speisekarte: W0 C0 O0
- 20. der Nachtisch: W0 C0 O0
- 21. das Schnitzel: W0 C0 O0
- 22. die Bratwurst: W0 C0 O0
- 23. der Kartoffelsalat: W0 C0 O0
- 24. die Tomatensuppe: W0 C0 O0
- 25. der Apfelkuchen: W0 C0 O0
- 26. die Torte: W0 C0 O0
- 27. der Apfelsaft: W0 C0 O0
- 28. das Mineralwasser: W0 C0 O0
- 29. die Tasse: W0 C0 O0
- 30. das Glas: W0 C0 O0
- 31. das Bett: W0 C0 O0
- 32. der Bus: W0 C0 O0
- 33. der Zug: W0 C0 O0
- 34. der Kalender: W0 C0 O0
- 35. der Geburtstag: W0 C0 O0
- 36. die Party: W0 C0 O0
- 37. das Kino: W0 C0 O0
- 38. das Konzert: W0 C0 O0
- 39. der Park: W0 C0 O0
- 40. das Schwimmbad: W0 C0 O0
- 41. das Museum: W0 C0 O0
- 42. die Gitarre: W0 C0 O0
- 43. das Klavier: W0 C0 O0
- 44. der Fußball: W0 C0 O0
- 45. das Theater: W0 C0 O0
- 46. der Garten: W0 C0 O0
- 47. das Wohnzimmer: W0 C0 O0
- 48. das Schlafzimmer: W0 C0 O0
- 49. das Kinderzimmer: W0 C0 O0
- 50. die Küche: W0 C0 O0
- 51. das Bad: W0 C0 O0
- 52. die Toilette: W0 C0 O0
- 53. der Flur: W0 C0 O0
- 54. der Balkon: W0 C0 O0
- 55. der Keller: W0 C0 O0
- 56. das Erdgeschoss: W0 C0 O0
- 57. der Stock: W0 C0 O0
- 58. der Aufzug: W0 C0 O0
- 59. die Möbel: W0 C0 O0
- 60. das Sofa: W0 C0 O0
- 61. der Sessel: W0 C0 O0
- 62. der Herd: W0 C0 O0
- 63. der Kühlschrank: W0 C0 O0
- 64. die Waschmaschine: W0 C0 O0
- 65. der Fernseher: W0 C0 O0
- 66. der Teppich: W0 C0 O0
- 67. der Spiegel: W0 C0 O0
- 68. die Dusche: W0 C0 O0
- 69. die Wand: W0 C0 O0
- 70. der Boden: W0 C0 O0
- 71. das Licht: W0 C0 O0
- 72. der Müll: W0 C0 O0
- 73. die Tonne: W0 C0 O0
- 74. der Bahnhof: W0 C0 O0
- 75. die Post: W0 C0 O0
- 76. die Bank: W0 C0 O0
- 77. die Apotheke: W0 C0 O0
- 78. das Rathaus: W0 C0 O0
- 79. die Kirche: W0 C0 O0
- 80. das Hotel: W0 C0 O0
- 81. die Bibliothek: W0 C0 O0
- 82. der Markt: W0 C0 O0
- 83. der Parkplatz: W0 C0 O0
- 84. das Geschäft: W0 C0 O0
- 85. die Brücke: W0 C0 O0
- 86. der Fluss: W0 C0 O0
- 87. der Berg: W0 C0 O0
- 88. das Dorf: W0 C0 O0
- 89. die Ampel: W0 C0 O0
- 90. die Kreuzung: W0 C0 O0
- 91. die Haltestelle: W0 C0 O0
- 92. der Weg: W0 C0 O0
- 93. das Auto: W0 C0 O0
- 94. das Fahrrad: W0 C0 O0
- 95. das Motorrad: W0 C0 O0
- 96. die Straßenbahn: W0 C0 O0
- 97. die U-Bahn: W0 C0 O0
- 98. die S-Bahn: W0 C0 O0
- 99. die Bahn: W0 C0 O0
-100. das Flugzeug: W0 C0 O0
-101. der Flughafen: W0 C0 O0
-102. das Taxi: W0 C0 O0
-KẾT QUẢ {"so_tu": 102, "W": 3, "W_tu_do": 3, "C": 14, "O": 0, "it_nhat_mot_tu_do": 15, "openverse_bi_chan": false}
+337. der Wasserhahn: 0
+338. das Waschbecken: 1
+339. die Badewanne: 0
+340. der Schimmel: 0
+341. das Hauptgericht: 0
+342. die Nachspeise: 0
+343. das Menü: 0
+344. die Kellnerin: 2
+345. die Gabel: 0
+346. das Messer: 0
+347. der Teller: 2
+348. das Besteck: 2
+349. die Serviette: 0
+350. die Scheibe: 2
+351. der Bund: 2
+352. der Becher: 0
+353. der Blumenstrauß: 0
+354. die Tischdecke: 4
+355. die Kerze: 2
+356. das Gewürz: 2
+357. die Zutat: 2
+358. der Esslöffel: 0
+359. der Teelöffel: 0
+360. die Pfanne: 2
+361. der Topf: 0
+362. die Schüssel: 0
+363. der Backofen: 2
+364. der Deckel: 0
+365. der Teig: 0
+366. die Soße: 1
+367. das Mehl: 3
+368. das Öl: 0
+369. der Essig: 0
+370. der Knoblauch: 2
+371. die Nudel: 2
+372. die Zitrone: 0
+373. die Paprika: 4
+374. der Pilz: 2
+375. die Nuss: 0
+376. der Lebenslauf: 0
+377. das Vorstellungsgespräch: 0
+378. der Führerschein: 0
+379. das Team: 0
+380. der Chef: 0
+381. das Fitnessstudio: 4
+382. das Training: 0
+383. der Trainer: 0
+384. die Mannschaft: 0
+385. die Gymnastik: 0
+386. das Yoga: 1
+387. das Tennis: 0
+388. der Basketball: 2
+389. der Muskel: 2
+390. die Entspannung: 0
+391. die Ernährung: 0
+392. die Matte: 2
+393. der Hausarzt: 0
+394. die Spritze: 3
+395. die Impfung: 0
+396. der Blutdruck: 1
+397. das Gewicht: 0
+398. das Pflaster: 0
+399. der Verband: 0
+400. die Schulter: 0
+401. die Kopfschmerzen: 0
+402. die Warteschlange: 2
+403. der Pass: 0
+404. der Reisepass: 0
+405. die Hitze: 0
+406. die Klasse: 0
+407. die Lehrerin: 2
+408. die Schülerin: 0
+409. das Referat: 0
+410. der Schulhof: 0
+411. die Mathematik: 2
+412. die Biologie: 2
+413. die Chemie: 0
+414. die Geografie: 0
+415. die Kindheit: 2
+416. der/die Jugendliche: 4
+417. das Spielzeug: 4
+418. die Erinnerung: 0
+419. das Album: 1
+420. das Ziel: 0
+421. der Erfolg: 2
+422. der Gutschein: 2
+423. die Verpackung: 2
+424. das Geschenkpapier: 2
+425. die Schleife: 1
+426. der Schmuck: 1
+427. der Ring: 3
+428. die Kette: 3
+429. das Armband: 0
+430. die Ohrringe: 1
+431. das Parfüm: 0
+432. die Pralinen: 0
+433. die Handschuhe: 2
+434. das Kochbuch: 0
+435. das Puzzle: 0
+436. die Ausstellung: 0
+437. der Sekt: 3
+438. die Hochzeit: 2
+439. das Paar: 2
+440. das Ehepaar: 0
+441. das Silvester: 2
+442. Weihnachten: 2
+443. Ostern: 0
+444. der Karneval: 2
+445. das Oktoberfest: 1
+446. der Weihnachtsmarkt: 2
+447. der Glühwein: 0
+448. das Feuerwerk: 0
+449. der Stern: 4
+450. das Mondneujahr: 2
+451. der Umschlag: 2
+452. die Dekoration: 0
+453. die Briefmarke: 0
+454. die Umarmung: 0
+455. der Kuss: 0
+456. die Geburt: 0
+457. der Pilot: 0
+458. das Geld: 2
+459. die Langeweile: 0
+460. die Wanderung: 0
+461. der Wald: 0
+462. der Zoo: 0
+463. das Freibad: 2
+464. das Hallenbad: 2
+465. die Fahrradtour: 0
+466. der Radweg: 0
+467. die Disco: 0
+468. der Flohmarkt: 0
+469. das Sandwich: 0
+470. die Kneipe: 0
+471. die Großstadt: 0
+472. die Handtasche: 2
+473. die Brieftasche: 0
+474. die Geldbörse: 2
+475. der Reißverschluss: 2
+476. der Stoff: 3
+477. das Holz: 2
+478. das Metall: 0
+479. das Plastik: 1
+480. das Leder: 2
+481. die Wolle: 0
+482. die Baumwolle: 2
+483. der Laptop: 2
+484. das Tablet: 0
+485. die Kamera: 0
+486. die Kopfhörer: 2
+487. der Akku: 2
+488. der Speicher: 1
+489. das Radio: 0
+490. die Zeitschrift: 0
+491. der Roman: 2
+492. der Stadtplan: 2
+493. das Navi: 0
+494. der Wegweiser: 2
+495. der Fußgänger: 4
+496. die Unterführung: 0
+497. der Kreisverkehr: 2
+498. die Stadtrundfahrt: 2
+499. der Campingplatz: 0
+500. das Zelt: 0
+501. der Fahrkartenautomat: 0
+502. der Bahnsteig: 0
+503. der Fahrgast: 2
+504. der Regionalzug: 0
+505. der ICE: 0
+506. der Sitzplatz: 0
+507. der Fernbus: 0
+508. der Flug: 0
+509. das Handgepäck: 2
+510. die Tankstelle: 0
+511. das Benzin: 0
+512. die Autobahn: 4
+513. der Stau: 2
+514. die Panne: 0
+515. das Parkhaus: 2
+516. das Verkehrsschild: 0
+517. die Geschwindigkeit: 4
+518. der Reifen: 2
+519. der Geldautomat: 0
+520. die Kreditkarte: 2
+521. das Bargeld: 2
+522. das Päckchen: 2
+523. der Briefträger: 0
+524. die Kopie: 0
+525. die Unterschrift: 0
+526. die Freundschaft: 2
+527. die Oma: 0
+528. der Abschied: 2
+529. die Luft: 2
+530. die Maschine: 0
+531. der Anzug: 2
+532. das Haustier: 2
+533. das Tier: 0
+534. der Baum: 1
+535. das Gespräch: 0
+536. der Anruf: 2
+537. das Smartphone: 2
+538. der Verkehr: 0
+539. das Lebensmittel: 0
+540. die Zahl: 2
+541. die Freude: 2
+542. Europa: 2
+543. einpacken: 0
+544. klingeln: 0
+545. streichen: 0
+546. heben: 0
+547. drücken: 2
+548. putzen: 0
+549. sauber: 1
+550. abwaschen: 0
+551. aufhängen: 2
+552. gießen: 0
+553. klopfen: 2
+554. lachen: 0
+555. weinen: 0
+556. überrascht: 0
+557. wütend: 0
+558. traurig: 0
+559. neugierig: 0
+560. gewinnen: 2
+561. bohren: 2
+562. liefern: 1
+563. schieben: 0
+564. ziehen: 0
+565. zusammenbauen: 2
+566. schmal: 0
+567. breit: 4
+568. leicht: 0
+569. zerbrechlich: 2
+570. voll: 2
+571. tropfen: 0
+572. roh: 0
+573. knusprig: 0
+574. gebraten: 4
+575. gekocht: 1
+576. nachschenken: 3
+577. decken: 3
+578. schneiden: 0
+579. schälen: 0
+580. braten: 2
+581. rühren: 2
+582. würzen: 0
+583. servieren: 2
+584. unterschreiben: 2
+585. gestresst: 0
+586. erschöpft: 2
+587. trainieren: 3
+588. spazieren: 0
+589. schwitzen: 1
+590. wiegen: 1
+591. messen: 4
+592. einnehmen: 0
+593. träumen: 0
+594. rechnen: 0
+595. wachsen: 2
+596. basteln: 0
+597. malen: 4
+598. zeichnen: 1
+599. verpacken: 2
+600. dekorieren: 2
+601. zuhören: 2
+602. schreiben: 4
+603. sparen: 2
+604. rund: 0
+605. schmutzig: 0
+606. gestreift: 1
+607. kariert: 2
+608. gemustert: 0
+609. golden: 0
+610. silbern: 1
+611. lila: 3
+612. stark: 2
+613. ausleihen: 2
+614. reparieren: 2
+615. klicken: 0
+616. tanken: 0
+617. verliebt: 4
+618. glücklich: 0
+619. einsam: 0
+620. genießen: 0
+621. sammeln: 0
+622. bauen: 0
+623. schützen: 1
+624. werfen: 4
+625. die Kleinstadt: 2
+626. die Schultüte: 0
+627. das Märchen: 4
+628. das Tagebuch: 1
+629. der Blitz: 2
+630. der Sturm: 0
+631. die Überschwemmung: 0
+632. die Einbauküche: 0
+633. der Altbau: 2
+634. das Dachgeschoss: 0
+635. die Terrasse: 4
+636. der Grundriss: 3
+637. der Zähler: 0
+638. die Tiefgarage: 2
+639. der Kinderwagen: 0
+640. das Altpapier: 0
+641. die Baustelle: 0
+642. der Grill: 0
+643. das Magazin: 0
+644. die Journalistin: 2
+645. der Leser: 0
+646. der Zuschauer: 2
+647. der Chat: 0
+648. die Buchhandlung: 1
+649. der Geselle: 0
+650. der Druck: 2
+651. das Homeoffice: 2
+652. die Sitzung: 2
+653. die Schutzkleidung: 1
+654. der Notausgang: 1
+655. der Feuerlöscher: 2
+656. die Energie: 0
+657. die Solaranlage: 0
+658. die Windkraft: 2
+659. das Kraftwerk: 1
+660. die Kohle: 2
+661. die Atomkraft: 2
+662. die LED-Lampe: 0
+663. das Recycling: 2
+664. das Altglas: 0
+665. der Container: 0
+666. der Abfall: 2
+667. die Plastiktüte: 4
+668. die Einwegflasche: 2
+669. die Abgase: 0
+670. die Luftverschmutzung: 0
+671. das Elektroauto: 0
+672. der Gletscher: 0
