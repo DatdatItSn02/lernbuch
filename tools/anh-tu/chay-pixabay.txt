@@ -1,2 +1,2 @@
 # <tim|tai> <danh sách>: đợt 2 chạy bằng tim_pixabay_dot2.py
-tim tools/anh-tu/pixabay2.json
+tai tools/anh-tu/chon-pixabay-dot2.json
