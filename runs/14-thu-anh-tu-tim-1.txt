@@ -1,0 +1,40 @@
+workflow: thu-anh-tu  job: tim-1  status: success
+commit: 14c0765ebc165f7514bc8c35b54a1842327ee178  ref: thu/anh-tu-vung  run: 52134718044
+
+KẾT QUẢ Pexels 291
+KẾT QUẢ Pexels-Cc-zero 466
+KẾT QUẢ LibreShot 0
+KẾT QUẢ StockSnap 0
+KẾT QUẢ PublicDomainPictures.net 0
+KẾT QUẢ Pixabay 6144
+KẾT QUẢ Unsplash 30897
+
+----- cuối log -----
+Pexels: 50 file
+KẾT QUẢ Pexels 291
+Pexels-Cc-zero: 50 file
+KẾT QUẢ Pexels-Cc-zero 466
+LibreShot: 0 file
+KẾT QUẢ LibreShot 0
+StockSnap: 0 file
+KẾT QUẢ StockSnap 0
+PublicDomainPictures.net: 0 file
+KẾT QUẢ PublicDomainPictures.net 0
+Pixabay: 50 file
+Pixabay: 2550 file
+Pixabay: 5050 file
+KẾT QUẢ Pixabay 6144
+Unsplash: 50 file
+Unsplash: 2550 file
+Unsplash: 5050 file
+Unsplash: 7550 file
+Unsplash: 10050 file
+Unsplash: 12550 file
+Unsplash: 15050 file
+Unsplash: 17550 file
+Unsplash: 20050 file
+Unsplash: 22550 file
+Unsplash: 25050 file
+Unsplash: 27550 file
+Unsplash: 30050 file
+KẾT QUẢ Unsplash 30897
