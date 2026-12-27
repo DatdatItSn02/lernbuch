@@ -83,7 +83,7 @@ test("đề luyện Viết A1 theo chứng chỉ ở chế độ thi: AI chấm 
         .filter({ hasText: "Luyện viết theo chứng chỉ" })
         .click();
     await page
-        .getByRole("link", { name: /^Schreiben 1, A1/ })
+        .getByRole("link", { name: /^Schreiben 1\s*, A1/ })
         .click();
 
     // Trang bìa (đợt 26): một phần thi nên không lặp "Cả đề … phút"; đề không có ngưỡng đạt riêng; không có phần Nghe
