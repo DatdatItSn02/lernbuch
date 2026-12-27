@@ -1,2 +1,3 @@
 # <tim|tai> <danh sách>: đợt 2 chạy bằng tim_pixabay_dot2.py
 tai tools/anh-tu/chon-pixabay-dot2.json
+# lần 2: ảnh không còn bản 1280px

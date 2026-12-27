@@ -11,6 +11,7 @@ import json
 import os
 import sys
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -59,8 +60,15 @@ def main() -> None:
         h = (goi(khoa, {"id": c["id"]}).get("hits") or [None])[0]
         time.sleep(0.8)
         try:
-            with urllib.request.urlopen(urllib.request.Request(h["largeImageURL"], headers={"User-Agent": UA}), timeout=60) as r:
-                a = ImageOps.exif_transpose(Image.open(io.BytesIO(r.read()))).convert("RGB")
+            for u in (h["largeImageURL"], h["webformatURL"].replace("_640.", "_960."), h["webformatURL"]):  # có ảnh không còn bản 1280px
+                try:
+                    with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=60) as r:
+                        a = ImageOps.exif_transpose(Image.open(io.BytesIO(r.read()))).convert("RGB")
+                    break
+                except urllib.error.HTTPError as e:
+                    print(f"  {c['id']}: {e.code}", flush=True)
+                    if u == h["webformatURL"]:
+                        raise
         except Exception as e:  # noqa: BLE001 - ảnh đã gỡ hay mạng hỏng: bỏ ảnh đó
             print(f"  không tải được {c['id']}: {type(e).__name__}", flush=True)
             continue
