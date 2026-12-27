@@ -58,4 +58,11 @@ it('mẫu của mỗi chủ đề là biểu thức hợp lệ, khớp ý của 
     ['adjektiv', ['Adjective endings — the complete overview', 'Without an article — typical in ads'], ['Sending a card', 'Verbs with stem ending in -t or -d']],
     ['praeposition', ['mit + dative = by (vehicle)', 'um – am – von … bis', 'Präpositionen mit Genitiv'], ['What the flat has: haben + accusative']],
     ['konjunktiv', ['Unreal wenn-clauses', 'als ob + Konjunktiv II', 'Irreale Bedingung', 'Wishes'], ['Passive Präteritum: wurde + Partizip II']],
+    // Tên bài tiếng Việt của A1, A2 (docs/viec-moi-tieng.md)
+    ['kasus', ['Động từ đi với cách 3', 'Hai câu hỏi — hai cách', 'Tổng quan mạo từ và các cách'], ['Khuyên người khác: ba cách', 'So sánh các cách đi lại']],
+    ['wortstellung', ['Vị trí của động từ', 'nicht đứng ở đâu?', 'Thứ tự các tân ngữ'], ['Động từ chỉ vị trí']],
+    ['nebensatz', ['Mệnh đề quan hệ (Nominativ)'], ['Câu mệnh lệnh']],
+    ['adjektiv', ['Tính từ đứng trước danh từ', 'Sau ein / kein / mein — cách 1 và cách 4', 'So sánh hơn trước danh từ'], ['sein + tính từ']],
+    ['praeposition', ['seit + cách 3 = từ (lúc nào đến nay)', 'Giới từ đi với cách 4', 'Dạng rút gọn'], ['Căn hộ có gì: haben + cách 4']],
+    ['konjunktiv', ['Mệnh đề wenn không có thật'], ['Mệnh đề wenn']],
 ]);

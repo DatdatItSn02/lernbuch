@@ -9,6 +9,9 @@ namespace App\Support\CongKhai;
  */
 final class ThanBai
 {
+    /** Ghi chú soạn bài, bản gốc và bản dịch tiếng Việt (database/data/ban-dich/vi). */
+    private const GHI_CHU = 'book extension|recognise|phần mở rộng|chỉ cần hiểu';
+
     /** Tên bài, tiêu đề phần: bỏ ghi chú soạn bài, chỗ dẫn sang chương khác ("(K22B)", "from K20") và dấu câu thừa ở cuối. */
     public static function boMa(string $ten): string
     {
@@ -20,7 +23,7 @@ final class ThanBai
     /** Thân bài markdown: bỏ ghi chú soạn bài, kể cả khi nó đứng một mình ở đầu đoạn ("[book extension]. In notices …"). */
     public static function boGhiChu(string $md): string
     {
-        return (string) preg_replace(['/^\[(?:book extension|recognise)\]\.?[ \t]*/mu', '/[ \t]*\[(?:book extension|recognise)\]/u'], '', $md);
+        return (string) preg_replace(['/^\[(?:'.self::GHI_CHU.')\]\.?[ \t]*/mu', '/[ \t]*\[(?:'.self::GHI_CHU.')\]/u'], '', $md);
     }
 
     /**

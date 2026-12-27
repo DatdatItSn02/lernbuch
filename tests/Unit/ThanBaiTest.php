@@ -19,6 +19,7 @@ it('tên bài, tiêu đề phần: bỏ ghi chú soạn bài, chỗ dẫn sang c
 
 it('thân bài: bỏ ghi chú soạn bài ở đầu đoạn và giữa câu, giữ link và dấu ngoặc vuông khác', function () {
     expect(ThanBai::boGhiChu("[book extension]. In notices the **action** is important.\n\ngegen [recognise] 8 Uhr"))->toBe("In notices the **action** is important.\n\ngegen 8 Uhr")
+        ->and(ThanBai::boGhiChu("[phần mở rộng]. Trong thông báo …\n\n*Dativ* [phần mở rộng] | dem"))->toBe("Trong thông báo …\n\n*Dativ* | dem")
         ->and(ThanBai::boGhiChu('| gegen [recognise] | Akkusativ |'))->toBe('| gegen | Akkusativ |')
         ->and(ThanBai::boGhiChu('Ich heiße [Name]. [Duden](https://www.duden.de)'))->toBe('Ich heiße [Name]. [Duden](https://www.duden.de)')
         ->and(ThanBai::boGhiChu(''))->toBe('');

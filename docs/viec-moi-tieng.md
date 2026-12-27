@@ -44,6 +44,8 @@ Lên `main`, chạy `ghi` trên web thật: hỏi người dùng.
 
 **Bẫy.** Dòng "… — tiếng Anh" không có bản dịch của cả dòng thì chỉ phần sau gạch cuối được dịch: dòng tiếng Anh có hai gạch sẽ thành nửa Anh nửa Việt. Dịch một dòng thì gắn khoá là cả dòng. Đầu cột của bảng từ phải giữ "Deutsch", bảng hội thoại giữ "Wer" (app nhận ra bảng bằng hai chữ đó); nhãn giống viết đủ "giống đực", "giống cái", "giống trung" thì mới có màu.
 
+**Trang ngữ pháp công khai** (`/vi/ngu-phap`): tên bài A1, A2 thành tiếng Việt, nên ô tìm, tám chủ đề (`MucLucNguPhap::CHU_DE`, `DONG_NGHIA`) và chỗ bỏ ghi chú soạn bài (`ThanBai::boGhiChu`) nhận thêm chữ Việt; đã so từng ý của 72 tên bài, bản Việt vào đúng các chủ đề như bản Anh. Đặt tên bài mới thì so lại.
+
 **Đã kiểm.** `lernweb-thu` nhập toàn bộ dữ liệu thật hai lần (lần hai 0 tạo, 0 sửa). Quét 24 chương sau khi áp bản dịch: chữ còn lại đều là tiếng Đức, trừ một câu hỏi phát âm cố ý giữ từ tiếng Anh "church". Xem màn bài học, ngữ pháp, từ vựng ở điện thoại và máy tính.
 
 **Chưa có tiếng Việt** (giao diện tiếng Việt hiện bản tiếng Anh): bài học B1 đến C2, nghĩa của 935 động từ ở trang Động từ, câu luyện nói, bảng từ của bài đọc.
