@@ -1,0 +1,37 @@
+name: thu-anh-bia
+
+# Tìm ảnh nghệ thuật cho bìa từng chủ đề (tools/anh-ngay/tim_bia_dep.py, danh sách ở chu-de-bia.txt). Kết quả ghi vào nhánh
+# ci-results, thư mục anh-bia-dep/. Chỉ chạy trên nhánh thử thu/anh-nghe-thuat (không kéo theo CI chính).
+on:
+  push:
+    branches: ['thu/anh-nghe-thuat']
+    paths: ['tools/anh-ngay/tim_bia_dep.py', 'tools/anh-ngay/chu-de-bia.txt', '.github/workflows/thu-anh-bia.yml']
+
+concurrency:
+  group: thu-anh-bia
+  cancel-in-progress: true
+
+permissions:
+  contents: write   # chỉ để ghi kết quả vào nhánh ci-results
+
+jobs:
+  tim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cài công cụ
+        run: |
+          python3 -m pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          python3 -m pip install -q open_clip_torch pillow scipy numpy
+      - name: Tìm, chấm và vẽ tờ xem
+        run: |
+          set -o pipefail
+          python3 tools/anh-ngay/tim_bia_dep.py /tmp/anh-bia-dep 16 2>&1 | tee /tmp/tim-bia-dep.log
+      - name: Ghi kết quả vào nhánh ci-results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_FILES: /tmp/anh-bia-dep
+          REPORT_FILES_TO: anh-bia-dep
+        run: bash .github/scripts/report.sh tim "${{ job.status }}" /tmp/tim-bia-dep.log

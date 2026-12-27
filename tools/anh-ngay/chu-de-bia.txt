@@ -1,0 +1,108 @@
+k01|friends meeting and greeting outdoors in warm sunset light|friends sunset;people silhouettes sunset;friends walking;group friends field
+k02|silhouette of a family with children walking at sunset|family silhouette;family beach;father child;mother child walk
+k03|soft window light and shadows on everyday things in a quiet room|window light room;shadow wall;desk morning light;light shadow interior
+k04|a cozy cafe or breakfast in beautiful morning light|cafe light;coffee morning;restaurant evening;breakfast sunlight
+k05|sunrise over a city, a clock tower in golden light|clock tower;station clock;sunrise city;morning sun window
+k06|friends around a campfire at night, a ferris wheel at dusk|campfire;ferris wheel;friends lake;amusement park night
+k07|houses with warm lit windows at dusk|house night;houses evening;colorful houses;cottage
+k08|a tram or bus in a city street at dusk with lights|tram;street night;street rain;city crossing
+k09|a shopping street or market with warm lights in the evening|shop window;arcade shopping;market night;colorful fabric
+k10|silhouette of a person doing yoga or running at sunrise|yoga;runner sunrise;running silhouette;swimmer
+k11|a beach holiday at sunset, dramatic weather over the sea|beach sunset;umbrella rain;rainbow;lightning
+k12|a person studying or working by a window in beautiful light|library reading;workshop;working window;studying
+k13|a charming old town street in evening light|old town street;alley;neighborhood autumn;street lanterns
+k14|a cozy home, warm light behind a window on a rainy evening|candle window;fireplace;cozy;living room light
+k15|a festive long dinner table outdoors with string lights|dinner table;string lights;garden party;candles table
+k16|workers silhouettes, sparks, construction cranes at sunset|construction workers;welding sparks;cranes sunset;factory worker
+k17|a cyclist or rower at sunrise, sport in nature|cyclist sunset;rowing;mountain bike;trail running
+k18|a child on a swing at sunset, childhood memories|child playing sunset;swing;playground;child running field
+k19|sparklers, balloons and festive lights at night|sparkler;balloons;christmas lights;lanterns night
+k20|dandelion seeds in golden light, dreaming on a weekend|dandelion;hammock;girl field sunset;floating lanterns
+k21|a nostalgic arrangement of personal things in moody light|suitcase;bookshelf;bicycle wall;guitar light
+k22|view from a train or airplane window, travel at golden hour|train window;airplane window;railway station;road trip
+k23|historic grand building with columns in evening light|columns building;letters mail;mailbox;city hall evening
+k24|a winding path through a landscape, a journey|winding road;forest path;footprints sand;railway tracks
+k25|an empty bench in autumn fog, memories|bench autumn;bench fog;old photographs;footprints snow
+k26|apartment windows and balconies in evening light|balconies;apartment windows;rooftops;courtyard
+k27|reading news, city screens glowing at night|newspaper;times square night;vintage radio;old television
+k28|silhouette of a person walking through a modern glass building|walking stairs silhouette;businessman;corridor light;glass building people
+k29|wind turbines in a misty sunrise landscape|wind turbines;forest aerial;iceberg;rainforest mist
+k30|a team together, silhouettes playing football at sunset|football silhouette;rowing team;kayaks;hikers group
+k31|a morning swim in a mountain lake, healthy life in nature|swimming lake;hiker sunrise;meditation;morning run
+k32|a grand shopping mall architecture with light|shopping mall;escalator;supermarket;neon sign
+k33|hot air balloons over a landscape, lanterns in an asian old town|hot air balloons;temple sunrise;Hoi An lanterns;market morocco
+k34|futuristic architecture and glowing lights|futuristic architecture;light tunnel;modern architecture night;light painting
+k35|an old castle in fog, history|castle fog;ruins sunset;old bridge;castle
+k36|a bridge leading into the fog, next steps|suspension bridge;bridge fog;stairs light;wooden bridge forest
+k37|a beautiful old library full of books|old library;books light;library hall;bookshop
+k38|looking up at skyscrapers in dramatic light|skyscrapers looking up;skyscraper clouds;office night;spiral staircase
+k39|radio tower or antennas under a starry evening sky|radio tower;antenna sunset;telescope dish;satellite
+k40|sun rays in a green forest, sustainability|sun rays forest;moss forest;solar panels;green forest stream
+k41|an elderly couple sitting together looking at the sea|elderly couple;old couple bench;old man bench;old hands
+k42|a city from above at blue hour with light trails|city aerial night;light trails;metro station;bicycles street
+k43|a container port with cranes at sunset|container port;harbor cranes;cargo ship;financial district
+k44|an opera house or theatre glowing in the dark, music on stage|opera house;theatre stage;piano;concert hall
+k45|a flock of birds crossing the evening sky above a city|flock birds;migratory birds;birds sunset;parliament evening
+k46|an observatory or radio telescope under the milky way|observatory;radio telescope;milky way telescope;laboratory
+k47|silhouette of a couple by the sea at sunset|couple silhouette;couple beach;holding hands;couple walking
+k48|a climber or hiker on a mountain ridge in the clouds|mountain ridge hiker;climber;ridge clouds;mountaineer
+k49|star trails, the passage of time, an old clock mechanism|star trails;old clock;hourglass;pocket watch
+k50|a lonely person in a vast misty landscape, emotions|person alone fog;woman window;alone sea;person silhouette lake
+k51|monumental columns with strong light and shadow, justice|columns;courthouse;parliament night;stone arches
+k52|chess pieces in dramatic light, two silhouettes talking|chess;meeting silhouette;people talking window;conference room view
+k53|skyscrapers rising above the fog, global economy|skyscrapers fog;city skyline night;shanghai;hong kong night
+k54|abstract glowing light lines, artificial intelligence|fiber optic;abstract light;robot;light bokeh dark
+k55|a grand university reading room with light|reading room;university building;lecture hall;study library
+k56|crowd of people as silhouettes with long shadows seen from above|crowd above;people shadows;pedestrians aerial;crosswalk people
+k57|a typewriter or microphone in moody light|microphone;typewriter;telephone booth;vintage telephone
+k58|a cinema or film projector light in the dark|cinema;film projector;movie theater;art gallery
+k59|a historic european square at blue hour|brandenburg gate;prague bridge;colosseum;european square night
+k60|a door or stairs opening to bright light|open door light;stairs sky;arch light;tunnel light end
+k61|reflections of people and city lights in a window, identity|reflection window city;reflection puddle;silhouette city window;mirror reflection
+k62|light falling into an old cathedral or palace hall|cathedral interior;palace hall;church light;museum hall
+k63|gondolas in venice at sunrise, white village by the sea|venice;santorini;camel desert;gondola
+k64|a steel factory glowing at night|steelworks;factory night;industrial night;athlete track
+k65|a spiral library staircase, light and knowledge|spiral stairs;chalkboard;book light;school corridor
+k66|rice terraces with water reflecting the sky|rice terraces;rice field;cracked earth;tractor sunset
+k67|a highway at night with streams of light from above|highway night;highway aerial;traffic bridge;street poverty
+k68|neon lights of an arcade at night|arcade games;neon lights;neon city;cyberpunk
+k69|a rocket launch at night, power lines against sunset|rocket launch;power lines sunset;cooling tower;fusion
+k70|colorful umbrellas or balloons floating in the sky, playful|colorful umbrellas;balloons sky;paper boats;confetti
+k71|old books by candlelight, a writer's desk by the window|old books;writing desk;candle book;book window
+k72|a person on a summit under the milky way|milky way person;summit night;stars hiker;tent stars
+t01|a telephone box glowing at night, people talking|red telephone box;people talking cafe;phone night;letter
+t02|a face in silhouette against an evening sky|profile silhouette;woman silhouette sunset;man silhouette;person backlit
+t03|a family walking on a beach in golden light|family walking;children beach sunset;grandparents;family sunset field
+t05|morning light through curtains, a new day|curtains light;morning bed;sunrise window;alarm morning
+t06|a warm kitchen or living room flooded with sunlight|kitchen light;interior sunlight;armchair window;stairs house
+t07|fruit market in beautiful light, a bakery in the morning|fruit market;bakery;vineyard;olive oil bread
+t08|a covered market hall or shopping passage with glowing lights|market hall;galleria milan;shopping street night;bazaar
+t09|clothes drying in the wind in sunlight, colorful textiles|laundry line;textiles colorful;hats;fashion street
+t10|a dancer or athlete in motion, light on the body|ballet dancer;dancer;stretching;athlete silhouette
+t11|an airplane wing above clouds at sunset, traveller with backpack|airplane wing;backpacker;suitcase airport;sailing boat sunset
+t12|a train crossing a viaduct in the mountains|train viaduct;railway bridge;highway light trails;subway
+t13|an empty classroom with sunlight|classroom;school desk;students campus;graduation
+t14|hands of a craftsman at work in warm light|craftsman;carpenter;blacksmith;pottery
+t15|financial district skyline at dusk reflecting in the river|frankfurt skyline;bank building;coins;city river skyline
+t16|people playing guitar at the campfire, fishing at dawn|fishing sunrise;guitar player;kite;photographer sunset
+t17|a surfer on a wave at sunset, a skier in powder snow|surfer sunset;skier;stadium;climbing silhouette
+t18|an orchestra or ballet on a dark stage with light|orchestra;violin;theater curtain;stage light
+t19|newspaper stand or television tower at night|tv tower;newspaper stand;camera film crew;berlin tv tower
+t20|a laptop glowing in the dark, circuit board like a city|circuit board;server;laptop night;led lights
+t21|a waterfall in a green valley|waterfall;meadow flowers;autumn forest lake;mountain river
+t22|laboratory glass with colored light, a galaxy|laboratory glass;galaxy nebula;microscope;science experiment
+t23|the glass dome of a parliament at night|reichstag;glass dome;town hall;government building night
+t29|repeating geometric patterns in architecture, numbers|geometric architecture;pattern facade;abacus;measuring
+t30|a fire engine or ambulance lights at night in the rain|firefighter;fire station;post office;hospital corridor
+p1|people sitting in a street cafe in evening light|street cafe;terrace evening;people park sunset;picnic
+p2|stepping stones across a stream|stepping stones;old key;knots rope;stone path water
+p3|a pen and paper by the window in soft light|letter writing;notebook window;handwriting;discussion silhouettes
+gv|gears and connections, a net of bridges|gears;bridge cables;spider web dew;railway junction
+ga|colorful autumn leaves or painted colors|autumn leaves color;paint colors;tulip field;color powder
+gn|stones balanced on a beach at sunset|stacked stones;pebbles;stone arch;wooden boats
+x1|wildflowers in a meadow in morning light|wildflowers;poppy field;daisies;meadow morning
+x2|colorful leaves floating on water|leaves water;autumn leaf;lily pond;raindrops leaf
+x3|sea shells and waves on sand at sunrise|shells beach;sand ripples;waves sand;starfish
+x4|a field of lavender or tulips in rows|lavender;tulips;sunflowers;cherry blossom
+x5|frost crystals and winter light on branches|frost branches;ice crystals;winter berries;snow light
+x6|deep night sky full of stars above a lake|night sky lake;stars;aurora lake;moon night
