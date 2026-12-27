@@ -48,6 +48,20 @@ describe('Bài đọc: danh sách', () => {
         expect(screen.getByRole('link', { name: /^Zu, .*Thuộc gói Premium$/ })).toBeTruthy();
     });
 
+    it('khối đầu cho đọc thử vài câu mở đầu; bài không có đoạn mở đầu thì chỉ có tên và nút', async () => {
+        giaNoiDung({ 'GET /api/v1/doc': ds([bai(1, 'Im Park', { code: 'lesen-a1-01', teaser: 'Heute scheint die Sonne.' })]) });
+        const { unmount } = renderApp('/doc');
+        const thu = await screen.findByText('Heute scheint die Sonne.');
+        expect(thu.getAttribute('lang')).toBe('de');
+        unmount();
+        giaNoiDung({ 'GET /api/v1/doc': ds([bai(1, 'Im Park', { code: null, teaser: '' })]) });
+        renderApp('/doc');
+        await screen.findByRole('link', { name: 'Đọc bài này: Im Park' });
+        expect(document.querySelector('[data-doc-thu]')).toBeNull();
+        // Bài chưa có ảnh riêng: ô có số thứ tự thay cho ảnh
+        expect(within(await vung()).getByRole('listitem').querySelector('[data-bia="soc"]')?.textContent).toBe('1');
+    });
+
     it('mở sẵn trình độ đang học theo lộ trình; danh sách không có cấp đó thì cấp gần nhất phía dưới', async () => {
         giaNoiDung({ 'GET /api/v1/doc': ds(HAI_CAP, { level: 2, chapter: 'K14' }) });
         const { unmount } = renderApp('/doc');

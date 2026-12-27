@@ -20,7 +20,7 @@ test('đề A1 ở chế độ thi, không có AI: bốn phần thi, tải lại
 
     await page.goto('/app/de-luyen');
     const ho = page.getByRole('region', { name: 'Goethe-Format A1' });
-    await expect(ho.getByText('80 phút', { exact: true })).toBeVisible();
+    await expect(page.locator('[data-khoi-tiep]').getByText('80 phút', { exact: true })).toBeVisible();
     await ho.getByRole('link', { name: /Übungstest 1/ }).click();
 
     // Trang bìa: tên đề hai dòng, bốn phần thi kèm số phút, ngưỡng đạt, luật làm bài, thử loa, một nút bắt đầu

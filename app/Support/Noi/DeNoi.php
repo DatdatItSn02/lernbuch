@@ -67,7 +67,7 @@ final class DeNoi
     public static function danhSach(User $user): array
     {
         $de = DeThi::boKhoiThuVien(self::thuVien())->orderByRaw('level IS NULL')->orderBy('level')->orderBy('sort')->orderBy('id')
-            ->limit(self::DANH_SACH_TOI_DA)->get(['id', 'title', 'level', 'max_seconds', 'kind', 'min_seconds', 'long_seconds']);
+            ->limit(self::DANH_SACH_TOI_DA)->get(['id', 'title', 'level', 'max_seconds', 'kind', 'min_seconds', 'long_seconds', 'points']);
         $ids = $de->pluck('id')->all();
         $luot = $ids === [] ? collect() : DB::table('speaking_attempts')->where('user_id', $user->id)->where('status', 'ok')
             ->whereIn('task_id', $ids)->orderByDesc('id')->get(['task_id', 'overall_score'])->groupBy('task_id');
@@ -79,6 +79,8 @@ final class DeNoi
             return [
                 'id' => (int) $d->id, 'title' => (string) $d->title, 'level' => BaiDoc::cap($d->level), 'max_seconds' => (int) $d->max_seconds,
                 'kind' => (string) $d->kind, 'seconds' => $d->kind === 'long' ? [(int) $d->min_seconds, (int) $d->long_seconds] : null,
+                // Trang Nói (27/12): các gợi ý hiện dưới chủ đề
+                'points' => self::cacY($d),
                 'attempts' => $cua === null ? 0 : $cua->count(),
                 'last' => $moi === null ? null : ['overall' => (int) $moi->overall_score],
             ];

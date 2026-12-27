@@ -20,7 +20,9 @@ class BaiDocController extends Controller
         $user = $this->nguoiDung($request);
 
         return response()->json([
-            'data' => KhoaNoiDung::choDanhSach($user, 'read', BaiDoc::thuVien(), BaiDoc::danhSach($user)),
+            // Bài thuộc gói Premium: không đưa đoạn mở đầu
+            'data' => array_map(fn (array $b) => isset($b['locked']) ? [...$b, 'teaser' => ''] : $b,
+                KhoaNoiDung::choDanhSach($user, 'read', BaiDoc::thuVien(), BaiDoc::danhSach($user))),
             'meta' => ['current' => KhoaHocChuong::dangHoc($user)],
         ]);
     }

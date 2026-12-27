@@ -235,7 +235,7 @@ final class DeViet
     public static function danhSach(User $user): array
     {
         $de = DeThi::boKhoiThuVien(self::thuVien())->orderByRaw('level IS NULL')->orderBy('level')->orderBy('sort')->orderBy('id')
-            ->limit(self::DANH_SACH_TOI_DA)->get(['id', 'title', 'level', 'min_words', 'max_words', 'kind']);
+            ->limit(self::DANH_SACH_TOI_DA)->get(['id', 'title', 'level', 'min_words', 'max_words', 'kind', 'points', 'items']);
         $ids = $de->pluck('id')->all();
         $bai = $ids === [] ? collect() : DB::table('writing_submissions')->where('user_id', $user->id)->where('kind', 'exam_writing')
             ->whereIn('task_id', $ids)->orderByDesc('id')->get(['task_id', 'score', 'score_max', 'score_exact'])->groupBy('task_id');
@@ -247,10 +247,30 @@ final class DeViet
             return [
                 'id' => (int) $d->id, 'title' => (string) $d->title, 'level' => BaiDoc::cap($d->level), 'min_words' => (int) $d->min_words,
                 'max_words' => $d->max_words !== null ? (int) $d->max_words : null, 'kind' => (string) $d->kind,
+                // Trang Viết (27/12): tờ giấy của đề cho thấy phải viết gì
+                'preview' => self::xemTruoc($d),
                 'attempts' => $cua === null ? 0 : $cua->count(),
                 'last' => $moi === null ? null : ['score' => $moi->score_exact !== null ? ChamBaiViet::so($moi->score_exact) : (int) $moi->score, 'max' => (int) $moi->score_max],
             ];
         })->values()->all();
+    }
+
+    /**
+     * Những gì hiện trên tờ giấy của đề ở danh sách: đề tự do là các ý cần viết, biểu mẫu là nhãn các ô, viết lại câu là câu đầu và từ
+     * cho sẵn. Không có đáp án hay bài mẫu.
+     *
+     * @return list<string>
+     */
+    public static function xemTruoc(stdClass $de): array
+    {
+        $o = self::cacO($de);
+        $ra = match ((string) $de->kind) {
+            'form' => array_map(fn (array $x) => (string) ($x['label'] ?? ''), $o),
+            'rewrite' => [(string) ($o[0]['sentence'] ?? ''), (string) ($o[0]['keyword'] ?? '')],
+            default => self::cacY($de),
+        };
+
+        return array_values(array_filter(array_map('trim', $ra), fn (string $x) => $x !== ''));
     }
 
     /** @return array<string, mixed> */

@@ -2,6 +2,7 @@
 import { fireEvent, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { tenKieu } from './DanhSachViet';
+import { soDongKe } from './ToGiay';
 import { giaNoiDung } from '../../../test/noiDungGia';
 import { renderApp } from '../../../test/render';
 
@@ -37,6 +38,39 @@ describe('Bài viết: danh sách', () => {
         fireEvent.click(screen.getByRole('button', { name: 'A2, đổi trình độ' }));
         fireEvent.click(within(screen.getByRole('dialog', { name: 'Trình độ' })).getByRole('button', { name: /^A1/ }));
         expect([...vung.querySelectorAll('a [lang="de"]')].map((x) => x.textContent)).toEqual(['Eins']);
+    });
+
+    it('mỗi đề là một tờ giấy cho thấy phải viết gì; chia nhóm theo việc phải làm; đã nộp thì có nét chữ', async () => {
+        giaNoiDung({
+            'GET /api/v1/viet': ds([
+                de(1, 'Anmeldung', { kind: 'form', preview: ['Vorname', 'Wohnort', 'Kurs', 'Datum'], last: { score: 4, max: 5 }, attempts: 1 }),
+                de(2, 'Bibliothek', { kind: 'form', preview: ['Vorname', 'Wohnort', 'Kurs', 'Datum'] }),
+                de(3, 'Einladung', { kind: 'free', min_words: 80, preview: ['gratulieren', 'zusagen'] }),
+                de(4, 'Umwelt', { kind: 'rewrite', preview: ['Es regnet.', 'Regen'] }),
+            ]),
+        });
+        renderApp('/viet');
+        const vung = await screen.findByRole('region', { name: 'Bài viết' });
+        expect(within(vung).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['Điền biểu mẫu', 'Thư và bài luận', 'Viết lại câu']);
+        const to = (id: number) => vung.querySelector<HTMLElement>(`a[href="/viet/${id}"] [data-giay]`)!;
+        expect([to(1), to(2), to(3), to(4)].map((x) => x.dataset.giay)).toEqual(['form', 'form', 'free', 'rewrite']);
+        // Tờ nhỏ chỉ là hình: chừa chỗ cho điểm, và trình đọc màn hình bỏ qua
+        expect(to(1).textContent).toBe('VornameWohnort');
+        expect(to(2).textContent).toBe('VornameWohnortKurs');
+        expect(to(1).querySelectorAll('i')).toHaveLength(2);
+        expect(to(2).querySelector('i')).toBeNull();
+        expect(to(3).querySelector('[data-ke]')?.getAttribute('data-ke')).toBe('3');
+        expect(to(4).textContent).toBe('Es regnet.Regen');
+        expect(to(2).getAttribute('aria-hidden')).toBe('true');
+        // Khối đầu: đề đầu tiên chưa viết, đủ mọi ô và đọc được
+        const dau = document.querySelector<HTMLElement>('[data-khoi-tiep]')!;
+        expect(within(dau).getByRole('heading', { level: 2, name: 'Bibliothek' })).toBeTruthy();
+        expect(dau.querySelector('[data-giay]')?.getAttribute('aria-hidden')).toBeNull();
+        expect(within(dau).getByText('Datum')).toBeTruthy();
+    });
+
+    it('số dòng kẻ theo độ dài phải viết', () => {
+        expect([20, 30, 40, 80, 150, 230, 350].map(soDongKe)).toEqual([2, 2, 2, 3, 4, 5, 5]);
     });
 
     it('chưa có đề thì có câu báo', async () => {

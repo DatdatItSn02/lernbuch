@@ -481,6 +481,8 @@ final class LamDe
                 'id' => (int) $de->id, 'title' => (string) $de->title,
                 'level' => $de->level !== null ? (NoiDung::CAP[(int) $de->level] ?? null) : null,
                 'minutes' => (int) $de->minutes, 'parts' => count($phan), 'skills' => DeLuyen::kyNang($phan),
+                // Trang Đề thi thử (27/12): dải các phần thi theo số phút
+                'modules' => array_map(fn (array $m) => ['skill' => $m['skill'], 'minutes' => $m['minutes']], DinhDangThi::cua($de, $phan)['modules']),
                 'attempts' => $xong->count(),
                 'best' => $tot !== null ? ['percent' => (int) $tot->percent, 'passed' => $tot->passed !== null ? (bool) $tot->passed : null] : null,
                 'doing' => $cua->contains(fn ($l) => $l->status === 'doing'),

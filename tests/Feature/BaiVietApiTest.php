@@ -37,9 +37,20 @@ it('danh sách: chỉ đề đã xuất bản; xếp theo cấp (chưa xếp c�
 
     $ds = $this->getJson('/api/v1/viet')->assertOk()->json('data');
     expect(array_column($ds, 'id'))->toBe([$a1, $a2, $b, $c])
-        ->and($ds[0])->toBe(['id' => $a1, 'title' => 'A1', 'level' => 'A1', 'min_words' => 40, 'max_words' => null, 'kind' => 'free', 'attempts' => 2, 'last' => ['score' => 18, 'max' => 20]])
+        ->and($ds[0])->toBe(['id' => $a1, 'title' => 'A1', 'level' => 'A1', 'min_words' => 40, 'max_words' => null, 'kind' => 'free',
+            'preview' => ['Warum schreiben Sie?', 'Wann ist die Party?'], 'attempts' => 2, 'last' => ['score' => 18, 'max' => 20]])
         ->and($ds[2]['attempts'])->toBe(0)->and($ds[2]['last'])->toBeNull()
         ->and($ds[3]['level'])->toBeNull();
+});
+
+it('tờ giấy của đề ở danh sách: biểu mẫu là nhãn các ô, viết lại câu là câu đầu và từ cho sẵn, không lộ đáp án', function () {
+    taoDeViet(['title' => 'Form', 'kind' => 'form', 'sort' => 1, 'points' => null, 'sample' => 'Costa', 'items' => json_encode([['id' => '1', 'label' => 'Familienname', 'key' => 'Costa'], ['id' => '2', 'label' => ' '], ['id' => '3', 'label' => 'Wohnort', 'key' => 'Köln']])]);
+    taoDeViet(['title' => 'Um', 'kind' => 'rewrite', 'sort' => 2, 'points' => null, 'items' => json_encode([['id' => '1', 'sentence' => 'Es regnet.', 'keyword' => 'Regen', 'sample' => 'Der Regen fällt.'], ['id' => '2', 'sentence' => 'Zwei.', 'keyword' => 'b', 'sample' => 'c']])]);
+    taoDeViet(['title' => 'Trống', 'sort' => 3, 'points' => null, 'items' => null]);
+
+    $tl = $this->getJson('/api/v1/viet')->assertOk();
+    expect(array_column($tl->json('data'), 'preview'))->toBe([['Familienname', 'Wohnort'], ['Es regnet.', 'Regen'], []])
+        ->and($tl->getContent())->not->toContain('Costa')->not->toContain('Der Regen');
 });
 
 it('đề nháp, đã ẩn, đã xoá: không có trong danh sách và 404 ở cả ba route có {id}', function () {

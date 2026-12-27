@@ -14,6 +14,8 @@ export type DeTomTat = {
     minutes: number;
     parts: number;
     skills: KyNang[];
+    /** 27/12: các phần thi theo thứ tự; minutes null khi cả đề dùng chung một đồng hồ. */
+    modules?: { skill: KyNang; minutes: number | null }[];
     attempts: number;
     /** Đức–Anh đợt 8: passed null khi đề theo chứng chỉ không có ngưỡng. */
     best: { percent: number; passed: boolean | null } | null;

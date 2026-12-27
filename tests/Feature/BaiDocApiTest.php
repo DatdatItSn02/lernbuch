@@ -29,9 +29,24 @@ it('danh sách: chỉ bài đã xuất bản; xếp theo cấp (chưa xếp cấ
 
     $ds = $this->getJson('/api/v1/doc')->assertOk()->json('data');
     expect(array_column($ds, 'id'))->toBe([$a1, $a2, $b, $c])
-        ->and($ds[0])->toBe(['id' => $a1, 'title' => 'A1', 'kind' => 'news', 'level' => 'A1', 'words' => BaiDoc::soTu(THAN_BAI_DOC), 'questions' => 1, 'read' => true, 'quiz' => ['correct' => 1, 'total' => 1]])
+        ->and($ds[0])->toBe(['id' => $a1, 'title' => 'A1', 'kind' => 'news', 'level' => 'A1', 'words' => BaiDoc::soTu(THAN_BAI_DOC), 'questions' => 1, 'read' => true, 'quiz' => ['correct' => 1, 'total' => 1],
+            'code' => null, 'teaser' => BaiDoc::moDau(THAN_BAI_DOC)])
         ->and($ds[2])->toMatchArray(['level' => 'A2', 'read' => false, 'quiz' => null, 'questions' => 0])
         ->and($ds[3]['level'])->toBeNull();
+});
+
+it('đoạn mở đầu: trọn câu trong 220 ký tự; câu quá dài thì cắt ở ranh giới từ; bài ngắn giữ nguyên', function () {
+    expect(BaiDoc::moDau("Kurz.\n\nUnd  gut."))->toBe('Kurz. Und gut.')
+        ->and(BaiDoc::moDau(''))->toBe('');
+    $cau = 'Heute ist ein schöner Tag im Park und wir gehen spazieren. ';
+    $m = BaiDoc::moDau(str_repeat($cau, 8));
+    expect($m)->toBe(trim(str_repeat($cau, 3)))->and(mb_strlen($m))->toBeLessThanOrEqual(BaiDoc::MO_DAU_TOI_DA);
+    // Lời thoại: dấu câu nằm trong ngoặc kép
+    expect(BaiDoc::moDau('„Willkommen im Venedig des Nordens und an der schönen Elbe!“ sagte er '.str_repeat('und lachte laut ', 20)))
+        ->toBe('„Willkommen im Venedig des Nordens und an der schönen Elbe!“');
+    // Một câu dài không dấu câu
+    $dai = BaiDoc::moDau(str_repeat('Straßenbahnhaltestelle ', 30));
+    expect($dai)->toEndWith('Straßenbahnhaltestelle …')->and(mb_strlen($dai))->toBeLessThanOrEqual(BaiDoc::MO_DAU_TOI_DA + 2);
 });
 
 it('bài nháp, đã ẩn, đã xoá: không có trong danh sách và 404 ở cả ba route có {id}', function () {

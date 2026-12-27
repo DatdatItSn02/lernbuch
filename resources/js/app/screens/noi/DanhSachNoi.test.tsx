@@ -23,6 +23,15 @@ describe('Bài nói: danh sách', () => {
         expect(screen.queryByRole('link', { name: 'Đọc theo' })).toBeNull();
     });
 
+    it('gợi ý của đề hiện ở khối đầu và dưới chủ đề; dàn ý dùng chung cho nhiều đề thì không lặp lại trên thẻ', async () => {
+        const chung = ['Thema und Aufbau', 'Abschluss'];
+        giaNoiDung({ 'GET /api/v1/noi': ds([de(1, 'Mein Alltag', { points: ['aufstehen', 'Frühstück'] }), de(2, 'Kochen', { points: chung }), de(3, 'Fahrrad', { points: chung }), de(4, 'Ohne', { points: [] })]) });
+        renderApp('/noi');
+        const vung = await screen.findByRole('region', { name: 'Bài nói' });
+        expect([...vung.querySelectorAll('[data-goi-y]')].map((x) => x.textContent)).toEqual(['aufstehen, Frühstück']);
+        expect([...document.querySelectorAll('[data-khoi-tiep] [data-goi-y] li')].map((x) => x.textContent)).toEqual(['aufstehen', 'Frühstück']);
+    });
+
     it('có câu đọc theo, bộ đề nói thì có lối vào ở dưới khối đầu', async () => {
         giaNoiDung({ 'GET /api/v1/noi': () => ({ json: { data: [de(1, 'Eins')], extra: { sentences: true, sets: true } } }) });
         renderApp('/noi');

@@ -19,6 +19,9 @@ export type BaiDocTomTat = {
     questions: number;
     read: boolean;
     quiz: DiemDoc | null;
+    /** 27/12: mã nhập, để chọn ảnh của bài; vài câu đầu để đọc thử (rỗng khi bài bị khoá). */
+    code?: string | null;
+    teaser?: string;
 };
 
 export type NguonDoc = { name: string; license: string | null; attribution: string | null; url: string | null };

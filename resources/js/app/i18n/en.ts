@@ -248,6 +248,8 @@ export const en: TuDien = {
         nopLoi: 'Could not submit. Try again.',
         khongDungAi: 'This task is checked instantly and uses no AI credits.',
         theoThang: 'On the exam scale: {x} ({a}–{b} points)',
+        // 27/12: tên nhóm đề ở danh sách
+        kieuTuDo: 'Letters and essays',
     },
     doc: {
         cauThu: 'Question {i}/{n}',
@@ -1358,6 +1360,8 @@ export const en: TuDien = {
         canAiKhai: 'AI grades free writing and speaking once you have entered your date of birth and agreed to AI use (asked once, right in that part). Until then you grade them yourself with the sample answer.',
         // 25/12: cuối kết quả một phần Đọc mở từ đề: về đề đang làm, không rẽ sang thư viện
         veDeThi: 'Go to the test overview',
+        // 27/12: số phút của từng phần thi, chỗ hẹp
+        phutNgan: '{n} min',
     },
     tuChamDe: {
         tieuDe: 'Grade yourself',

@@ -12,7 +12,7 @@ import { KhungXuong, Xuong } from '../KhungXuong';
 import { LoiTai } from '../TaiNoiDung';
 import { ChonCapXem } from './ChonCapXem';
 import { DauThuVien } from './DauThuVien';
-import { KhoiTiep } from './KhoiTiep';
+import { KhoiTiep, ThanhTienDo } from './KhoiTiep';
 
 /** Nhiều bài hơn chừng này thì dòng thấp lại, và có hai cột từ máy tính bảng. */
 const NHIEU = 6;
@@ -46,6 +46,12 @@ export type BaiThuVien = {
     phu: string;
 };
 
+/** Vẽ một bài theo kiểu riêng của kỹ năng (27/12): trả về phần trong <li>. doc: phần đọc thêm sau tên. */
+export type VeBai = (b: BaiThuVien, o: { stt: number; tiep: boolean; doc?: string; tu: string }) => ReactNode;
+
+/** Kiểu riêng của một kỹ năng: khối đầu chiếm cả bề ngang, danh sách nằm dưới; không đưa thì là khuôn chung hai cột. */
+export type KieuRieng = { khoiDau: (p: { ds: BaiThuVien[]; i: number; hetBai: ReactNode; tu: string }) => ReactNode; ve: VeBai; luoi: string };
+
 type Props = {
     ten: string;
     /** Tiêu đề của danh sách; mặc định "Tất cả bài". */
@@ -67,9 +73,12 @@ type Props = {
     /** Hàng ô lọc trên danh sách, tính theo các bài của cấp đang xem (cấp không có gì để lọc thì trả null); hop: bài có khớp không. */
     loc?: (ds: BaiThuVien[]) => ReactNode;
     hop?: (id: BaiThuVien['id']) => boolean;
+    rieng?: KieuRieng;
+    /** Khung chờ đúng hình của kiểu riêng. */
+    xuong?: ReactNode;
 };
 
-export function TrangThuVien({ ten, tenDs, ve, tenVe, anh, tai, ds, nut, trong, canMang, khongKhop, them, loc, hop }: Props) {
+export function TrangThuVien({ ten, tenDs, ve, tenVe, anh, tai, ds, nut, trong, canMang, khongKhop, them, loc, hop, rieng, xuong }: Props) {
     const { duLieu, loi, taiLai } = tai;
     const dangHoc = duLieu?.meta?.current;
     const cacCap = cacCapCo(ds);
@@ -87,21 +96,31 @@ export function TrangThuVien({ ten, tenDs, ve, tenVe, anh, tai, ds, nut, trong, 
                         {loi.ma === 'mat_mang' && <p className="mt-1 text-ink-2">{canMang}</p>}
                     </LoiTai>
                 ) : (
-                    <XuongThuVien />
+                    (xuong ?? <XuongThuVien />)
                 )
             ) : ds.length === 0 ? (
                 <p className="mt-6 text-ink-2">{trong}</p>
             ) : (
-                <ThanThuVien ten={ten} tenDs={tenDs} anh={anh} ds={cuaCap} nut={nut} cap={cap} cacCap={cacCap} onSangCap={datCap} them={them} loc={loc} hop={hop} khongKhop={khongKhop ?? trong} />
+                <ThanThuVien ten={ten} tenDs={tenDs} anh={anh} ds={cuaCap} nut={nut} cap={cap} cacCap={cacCap} onSangCap={datCap} them={them} loc={loc} hop={hop} khongKhop={khongKhop ?? trong} rieng={rieng} />
             )}
         </div>
     );
 }
 
-type PropsThan = Pick<Props, 'ten' | 'tenDs' | 'anh' | 'ds' | 'nut' | 'them' | 'loc' | 'hop'> & { cap: string; cacCap: string[]; onSangCap: (cap: string) => void; khongKhop: string };
+type PropsThan = Pick<Props, 'ten' | 'tenDs' | 'anh' | 'ds' | 'nut' | 'them' | 'loc' | 'hop' | 'rieng'> & { cap: string; cacCap: string[]; onSangCap: (cap: string) => void; khongKhop: string };
 
 /** Thân trang: khối đầu và các nút ở cột trái, danh sách ở cột phải (điện thoại: từ trên xuống). ds: bài của cấp đang xem. */
-export function ThanThuVien({ ten, tenDs, anh, ds, nut, cap, cacCap, onSangCap, them, loc, hop, khongKhop }: PropsThan) {
+export function ThanThuVien({ ten, tenDs, anh, ds, nut, cap, cacCap, onSangCap, them, loc, hop, khongKhop, rieng }: PropsThan) {
+    const tu = useDuongNay();
+    if (rieng) {
+        return (
+            <>
+                {rieng.khoiDau({ ds, i: baiTiep(ds), hetBai: <HetBai ds={ds} cap={cap} cacCap={cacCap} onSangCap={onSangCap} />, tu })}
+                {them}
+                <DanhSach ten={ten} tenDs={tenDs} ds={ds} theoCap={cap === '' && cacCap.length > 1} loc={loc} hop={hop} khongKhop={khongKhop} rieng={rieng} />
+            </>
+        );
+    }
     return (
         <div className={HAI_COT}>
             <div className={COT_TRAI}>
@@ -114,7 +133,7 @@ export function ThanThuVien({ ten, tenDs, anh, ds, nut, cap, cacCap, onSangCap, 
 }
 
 /** Bài nên làm lúc này: bài đầu tiên chưa làm và mở được; -1 là không còn. */
-const baiTiep = (ds: BaiThuVien[]) => ds.findIndex((b) => !b.xong && !b.khoa);
+export const baiTiep = (ds: BaiThuVien[]) => ds.findIndex((b) => !b.xong && !b.khoa);
 
 type PropsKhoiDau = {
     anh: string;
@@ -134,9 +153,6 @@ export function KhoiDau({ anh, ds, nut, cap, cacCap, onSangCap, tiep: i = baiTie
     // Bài mang theo đường của trang này (kèm ?cap=): nút quay lại của bài về đúng trình độ đang xem
     const tu = useDuongNay();
     const xong = ds.map((b) => b.xong);
-    const capKe = cap ? cacCap.find((c) => soCuaCap(c) > soCuaCap(cap)) : undefined;
-    const conKhoa = ds.some((b) => b.khoa && !b.xong);
-    const lopNut = 'mt-3.5 flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-nhan px-4 font-bold text-on-nhan transition-colors duration-200 hover:bg-nhan-strong';
     return (
         <KhoiTiep
             anh={anh}
@@ -144,6 +160,18 @@ export function KhoiDau({ anh, ds, nut, cap, cacCap, onSangCap, tiep: i = baiTie
             tiep={i >= 0 ? { i, ten: ds[i].ten, lang: ds[i].lang ?? 'de', to: ds[i].to, nut, state: { tu } } : null}
             nhanTienDo={(nhanTienDo ?? ((x, n) => t('thuVien.tienDo', { x, n })))(so(xong.filter(Boolean).length), so(ds.length))}
         >
+            <HetBai ds={ds} cap={cap} cacCap={cacCap} onSangCap={onSangCap} />
+        </KhoiTiep>
+    );
+}
+
+/** Không còn bài nào làm được ở đây: mời sang cấp kế, hay báo phần còn lại thuộc Premium. */
+export function HetBai({ ds, cap, cacCap, onSangCap }: Pick<PropsKhoiDau, 'ds' | 'cap' | 'cacCap' | 'onSangCap'>) {
+    const capKe = cap ? cacCap.find((c) => soCuaCap(c) > soCuaCap(cap)) : undefined;
+    const conKhoa = ds.some((b) => b.khoa && !b.xong);
+    const lopNut = 'mt-3.5 flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-nhan px-4 font-bold text-on-nhan transition-colors duration-200 hover:bg-nhan-strong';
+    return (
+        <>
             <p className="mt-3.5 font-display text-title leading-tight font-bold">{conKhoa ? t('thuVien.conKhoa') : cap ? t('thuVien.hetCap', { cap }) : t('thuVien.hetBai')}</p>
             {conKhoa ? (
                 <Link to="/goi" className={lopNut}>
@@ -157,11 +185,14 @@ export function KhoiDau({ anh, ds, nut, cap, cacCap, onSangCap, tiep: i = baiTie
                     </button>
                 )
             )}
-        </KhoiTiep>
+        </>
     );
 }
 
-function DanhSach({ ten, tenDs, ds, theoCap, loc, hop, khongKhop }: { ten: string; tenDs?: string; ds: BaiThuVien[]; theoCap: boolean; loc?: Props['loc']; hop?: Props['hop']; khongKhop: string }) {
+/** Phần đọc thêm sau tên bài cho trình đọc màn hình. */
+const docCua = (b: BaiThuVien) => [b.phu, b.docKetQua, b.khoa ? t('goi.khoa') : null].filter(Boolean).join(', ') || undefined;
+
+function DanhSach({ ten, tenDs, ds, theoCap, loc, hop, khongKhop, rieng }: { ten: string; tenDs?: string; ds: BaiThuVien[]; theoCap: boolean; loc?: Props['loc']; hop?: Props['hop']; khongKhop: string; rieng?: KieuRieng }) {
     const id = useId();
     const tu = useDuongNay();
     const daLam = ds.filter((b) => b.xong).length;
@@ -177,10 +208,15 @@ function DanhSach({ ten, tenDs, ds, theoCap, loc, hop, khongKhop }: { ten: strin
         : cacNhom.map((ten) => ({ ten, ds: coSo.filter(({ b }) => (b.nhom ?? null) === ten) }))
     ).filter((x) => x.ds.length > 0);
     return (
-        <section aria-label={ten} className="min-w-0">
-            <div className="flex min-h-8 items-baseline justify-between gap-3">
+        <section aria-label={ten} className={`min-w-0 ${rieng ? 'mt-7 min-[56rem]:mt-9' : ''}`}>
+            <div className={`flex min-h-8 justify-between gap-3 ${rieng ? 'items-center' : 'items-baseline'}`}>
                 <h2 className="text-title leading-tight font-bold">{(!chia && cacNhom[0]) || (tenDs ?? t('thuVien.tatCa'))}</h2>
-                <span aria-hidden="true" className="shrink-0 text-label font-bold text-ink-2 tabular-nums">
+                {rieng && (
+                    <div className="ml-1 max-w-72 min-w-0 flex-1">
+                        <ThanhTienDo xong={ds.map((b) => b.xong)} chon={tiep >= 0 ? tiep : undefined} nhan={t('thuVien.tienDo', { x: so(daLam), n: so(ds.length) })} />
+                    </div>
+                )}
+                <span aria-hidden="true" className={`shrink-0 text-label font-bold text-ink-2 tabular-nums ${rieng ? 'mr-auto' : ''}`}>
                     {t('thuVien.vong', { x: so(daLam), n: so(ds.length) })}
                 </span>
             </div>
@@ -197,15 +233,19 @@ function DanhSach({ ten, tenDs, ds, theoCap, loc, hop, khongKhop }: { ten: strin
                                 {x.ten ?? t('thuVien.khac')}
                             </h3>
                         )}
-                        <ul aria-labelledby={chia ? `${id}-${x.ds[0].b.id}` : undefined} className={`lb-doi grid gap-1.5 ${chia ? '' : 'mt-3'} ${nhieu ? 'md:grid-cols-2' : ''}`}>
-                            {x.ds.map(({ b, stt }) => (
+                        <ul aria-labelledby={chia ? `${id}-${x.ds[0].b.id}` : undefined} className={`lb-doi grid ${chia ? '' : 'mt-3'} ${rieng ? rieng.luoi : `gap-1.5 ${nhieu ? 'md:grid-cols-2' : ''}`}`}>
+                            {x.ds.map(({ b, stt }) => rieng ? (
+                                <li key={b.id} className="min-w-0">
+                                    {rieng.ve(b, { stt, tiep: b === ds[tiep], doc: docCua(b), tu })}
+                                </li>
+                            ) : (
                                 <DongMuc
                                     key={b.id}
                                     chu={b.hinh ?? stt}
                                     ten={b.ten}
                                     langTen={b.lang ?? 'de'}
                                     title={b.phu || undefined}
-                                    doc={[b.phu, b.docKetQua, b.khoa ? t('goi.khoa') : null].filter(Boolean).join(', ') || undefined}
+                                    doc={docCua(b)}
                                     to={b.to}
                                     state={{ tu }}
                                     kieu={b.khoa ? 'khoa' : b.xong ? 'xong' : b === ds[tiep] ? 'dang' : 'thuong'}

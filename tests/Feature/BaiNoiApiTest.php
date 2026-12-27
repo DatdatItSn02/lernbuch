@@ -39,7 +39,8 @@ it('danh sách: chỉ đề đã xuất bản; xếp theo cấp, thứ tự, mã
 
     $ds = $this->getJson('/api/v1/noi')->assertOk()->json('data');
     expect(array_column($ds, 'id'))->toBe([$a, $b, $c])
-        ->and($ds[0])->toBe(['id' => $a, 'title' => 'A', 'level' => 'A1', 'max_seconds' => 30, 'kind' => 'short', 'seconds' => null, 'attempts' => 2, 'last' => ['overall' => 85]])
+        ->and($ds[0])->toBe(['id' => $a, 'title' => 'A', 'level' => 'A1', 'max_seconds' => 30, 'kind' => 'short', 'seconds' => null,
+            'points' => ['Wie heißen Sie?', 'Woher kommen Sie?'], 'attempts' => 2, 'last' => ['overall' => 85]])
         ->and($ds[1]['attempts'])->toBe(0)->and($ds[1]['last'])->toBeNull()->and($ds[1]['max_seconds'])->toBe(20);
 });
 

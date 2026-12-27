@@ -10,7 +10,9 @@ export type KieuDe = 'free' | 'form' | 'rewrite';
 
 export type DeVietTomTat = {
     /** G4 tuần 2: thuộc gói Premium (chỉ có khi khoá). */
-    locked?: true; id: number; title: string; level: string | null; min_words: number; max_words?: number | null; kind?: KieuDe; attempts: number; last: { score: number; max: number } | null };
+    locked?: true; id: number; title: string; level: string | null; min_words: number; max_words?: number | null; kind?: KieuDe; attempts: number; last: { score: number; max: number } | null;
+    /** 27/12: những gì hiện trên tờ giấy của đề: các ý, nhãn các ô, hay câu đầu và từ cho sẵn. */
+    preview?: string[] };
 
 export type TieuChi = { code: string; name: string; max: number; desc: string };
 

@@ -134,6 +134,9 @@ const THEO_TEN = new Map(CAC_BIA.map((b) => [b.ten, b]));
 /** Ảnh bìa theo tên; không có thì null. */
 export const bia = (ten: string): Bia | null => THEO_TEN.get(ten) ?? null;
 
+/** Ảnh riêng của một bài đọc theo mã của bài (lesen-a1-01 → ls-a1-01); bài chưa có ảnh thì null. */
+export const biaBaiDoc = (ma: string | null | undefined): Bia | null => (ma ? bia(ma.replace(/^lesen-/, 'ls-')) : null);
+
 /** Bìa của chủ đề vừa theo slug dữ liệu Đức–Anh (lw-k01-hallo → ch-01, lw-t07-essen-und-trinken → cd-t07). */
 export function biaChuDeVua(slug: string): Bia | null {
     return biaTheoChuDe(slug);

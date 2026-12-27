@@ -1,6 +1,10 @@
 import { useState } from 'react';
+import { Link } from 'react-router';
 import { DayLoc, NhomLoc } from '../../components/DayLoc';
-import { TrangThuVien } from '../../components/thuVien/TrangThuVien';
+import { DauKetQua, DauLon, NutLon, TenBai, XuongDauLon } from '../../components/thuVien/DauLon';
+import { BiaLon } from '../../components/chuDe/BiaLon';
+import { TrangThuVien, type KieuRieng } from '../../components/thuVien/TrangThuVien';
+import { bia, biaBaiDoc } from '../../lib/bia';
 import type { DangHoc } from '../../lib/capXem';
 import type { BaiDocTomTat, KieuBaiDoc } from '../../lib/doc';
 import { useApi } from '../../lib/useApi';
@@ -16,12 +20,55 @@ export function dongPhu(b: Pick<BaiDocTomTat, 'level' | 'kind' | 'words'>): stri
     return [b.level, tenKieu(b.kind), t('doc.soTu', { n: b.words })].filter(Boolean).join(' · ');
 }
 
-/** Bài đọc (G5 tuần 5, giao diện đợt 27i): bài của trình độ đang học, bài nên đọc tiếp ở đầu. Cấp có cả truyện và tin thì có hàng lọc kiểu. */
+const LUOI = 'grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 md:gap-x-4 min-[56rem]:grid-cols-4 min-[56rem]:gap-x-5 min-[56rem]:gap-y-7';
+
+/** Kiểu riêng của trang Đọc (27/12): tủ truyện, mỗi bài một ảnh; khối đầu cho đọc thử vài câu mở đầu, chữ mờ dần để muốn đọc tiếp. */
+function tuTruyen(cua: Map<number | string, BaiDocTomTat>): KieuRieng {
+    return {
+        luoi: LUOI,
+        khoiDau: ({ ds, i, hetBai, tu }) => {
+            const b = i >= 0 ? cua.get(ds[i].id) : undefined;
+            return (
+                <DauLon anh={biaBaiDoc(b?.code) ?? bia('lt-doc')}>
+                    <div className="rounded-lg border border-line bg-sheet p-4 shadow-raised md:p-7">
+                        {b ? (
+                            <>
+                                <h2 lang="de" className="font-display text-headline leading-tight font-bold break-words hyphens-auto min-[56rem]:text-[calc(2rem*var(--type-scale))]">
+                                    {b.title}
+                                </h2>
+                                {b.teaser && (
+                                    <p lang="de" data-doc-thu className="mt-2.5 max-h-[6.2em] overflow-hidden leading-relaxed text-ink-2 [mask-image:linear-gradient(#000_40%,transparent)] md:max-h-[8.1em]">
+                                        {b.teaser}
+                                    </p>
+                                )}
+                                <NutLon to={ds[i].to} chu={t('thuVien.docBai')} nhan={`${t('thuVien.docBai')}: ${b.title}`} tu={tu} />
+                            </>
+                        ) : (
+                            hetBai
+                        )}
+                    </div>
+                </DauLon>
+            );
+        },
+        ve: (b, { stt, doc, tu }) => (
+            <Link to={b.to} state={{ tu }} title={b.phu || undefined} className="group/bai block rounded-md outline-offset-4">
+                <span className="relative block aspect-[4/3] overflow-hidden rounded-md shadow-sheet transition-[translate,box-shadow] duration-300 ease-out group-hover/bai:-translate-y-1 group-hover/bai:shadow-raised motion-reduce:transition-none">
+                    <BiaLon b={biaBaiDoc(cua.get(b.id)?.code)} nhan={String(stt)} sizes="(min-width: 56rem) 17rem, (min-width: 48rem) 33vw, 50vw" mo={b.khoa} />
+                    <DauKetQua b={b} className="absolute top-2 right-2 shadow-[0_1px_5px_rgb(15_18_28/0.3)]" />
+                </span>
+                <TenBai b={b} doc={doc} className="mt-2" />
+            </Link>
+        ),
+    };
+}
+
+/** Bài đọc (G5 tuần 5, giao diện 27/12): bài của trình độ đang học, bài nên đọc tiếp ở đầu. Cấp có cả truyện và tin thì có hàng lọc kiểu. */
 export function DanhSachDoc() {
     useTitle(t('doc.tieuDe'));
     const tai = useApi<{ data: BaiDocTomTat[]; meta?: { current?: DangHoc | null } }>('/doc');
     const [kieu, setKieu] = useState<'' | KieuBaiDoc>('');
     const ds = tai.duLieu?.data ?? [];
+    const theoMa = new Map<number | string, BaiDocTomTat>(ds.map((b) => [b.id, b]));
     const kieuCua = new Map<number | string, KieuBaiDoc>(ds.map((b) => [b.id, b.kind]));
 
     return (
@@ -41,6 +88,8 @@ export function DanhSachDoc() {
                 phu: dongPhu(b),
             }))}
             nut={t('thuVien.docBai')}
+            rieng={tuTruyen(theoMa)}
+            xuong={<XuongDauLon luoi={LUOI} cao="aspect-[4/3]" />}
             trong={t('doc.trong')}
             canMang={t('doc.canMang')}
             khongKhop={t('doc.khongKhop')}

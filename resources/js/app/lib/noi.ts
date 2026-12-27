@@ -10,7 +10,9 @@ export type CheDoNoi = 'azure' | 'browser' | 'off';
 
 export type DeNoiTomTat = {
     /** G4 tuần 2: thuộc gói Premium (chỉ có khi khoá). */
-    locked?: true; id: number; title: string; level: string | null; max_seconds: number; kind?: 'short' | 'long'; seconds?: [number, number] | null; attempts: number; last: { overall: number } | null };
+    locked?: true; id: number; title: string; level: string | null; max_seconds: number; kind?: 'short' | 'long'; seconds?: [number, number] | null; attempts: number; last: { overall: number } | null;
+    /** 27/12: các gợi ý của đề. */
+    points?: string[] };
 
 export type LuotNoiTomTat = { id: number; attempt: number; created_at: number; overall: number };
 

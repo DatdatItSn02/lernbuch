@@ -245,6 +245,8 @@ export const vi = {
         nopLoi: 'Chưa nộp được, thử lại.',
         khongDungAi: 'Đề này chấm ngay, không dùng lượt AI.',
         theoThang: 'Theo thang của kỳ thi: {x} ({a}–{b} điểm)',
+        // 27/12: tên nhóm đề ở danh sách
+        kieuTuDo: 'Thư và bài luận',
     },
     doc: {
         cauThu: 'Câu {i}/{n}',
@@ -1356,6 +1358,8 @@ export const vi = {
         canAiKhai: 'AI chấm phần viết tự do và phần Nói sau khi bạn khai ngày sinh và đồng ý dùng AI (hỏi một lần, ngay ở phần đó). Chưa khai thì bạn tự chấm theo bài mẫu.',
         // 25/12: cuối kết quả một phần Đọc mở từ đề: về đề đang làm, không rẽ sang thư viện
         veDeThi: 'Về đề thi',
+        // 27/12: số phút của từng phần thi, chỗ hẹp
+        phutNgan: '{n} phút',
     },
     tuChamDe: {
         tieuDe: 'Tự chấm',

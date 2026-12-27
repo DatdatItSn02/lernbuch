@@ -35,6 +35,9 @@ final class BaiDoc
 
     public const DANH_SACH_TOI_DA = 300;
 
+    /** Độ dài đoạn mở đầu ở danh sách. */
+    public const MO_DAU_TOI_DA = 220;
+
     public const KIEU = ['story' => 'Truyện', 'news' => 'Tin viết lại'];
 
     public const QUYEN_DUOC = ['allowed', 'licensed'];
@@ -223,7 +226,8 @@ final class BaiDoc
     public static function danhSach(User $user): array
     {
         $bai = DeThi::boKhoiThuVien(self::thuVien())->orderByRaw('level IS NULL')->orderBy('level')->orderBy('sort')->orderBy('id')
-            ->limit(self::DANH_SACH_TOI_DA)->get(['id', 'title', 'kind', 'level', 'word_count']);
+            ->limit(self::DANH_SACH_TOI_DA)->select(['id', 'code', 'title', 'kind', 'level', 'word_count'])
+            ->selectRaw('SUBSTRING(body, 1, ?) AS dau', [self::MO_DAU_TOI_DA * 3])->get();
         $ids = $bai->pluck('id')->all();
         $soCau = $ids === [] ? collect() : DB::table('reading_questions')->whereIn('text_id', $ids)->where('status', 'published')
             ->whereNull('deleted_at')->where('type', '!=', 'open')->groupBy('text_id')->selectRaw('text_id, COUNT(*) AS n')->pluck('n', 'text_id');
@@ -236,8 +240,30 @@ final class BaiDoc
                 'id' => (int) $b->id, 'title' => (string) $b->title, 'kind' => (string) $b->kind, 'level' => self::cap($b->level),
                 'words' => (int) $b->word_count, 'questions' => (int) ($soCau[$b->id] ?? 0),
                 'read' => $td !== null && $td->read_at !== null, 'quiz' => self::diem($td),
+                // Trang Đọc (27/12): mã để chọn ảnh của bài (lib/bia.ts), vài câu đầu để người học đọc thử trước khi mở
+                'code' => $b->code !== null ? (string) $b->code : null,
+                'teaser' => self::moDau((string) $b->dau),
             ];
         })->values()->all();
+    }
+
+    /** Vài câu đầu của bài, trọn câu, tối đa MO_DAU_TOI_DA ký tự; câu đầu đã dài hơn thì cắt ở ranh giới từ và có dấu ba chấm. */
+    public static function moDau(string $than): string
+    {
+        $chu = trim((string) preg_replace('/\s+/u', ' ', $than));
+
+        if (mb_strlen($chu) <= self::MO_DAU_TOI_DA) {
+            return $chu;
+        }
+
+        $cat = mb_substr($chu, 0, self::MO_DAU_TOI_DA);
+
+        // Hết câu là dấu . ! ? … (kèm ngoặc kép đóng) rồi tới khoảng trắng
+        if (preg_match('/^.{40,}[.!?…][“”"»]?(?=\s)/u', $cat.' ', $m) === 1) {
+            return trim($m[0]);
+        }
+
+        return rtrim((string) preg_replace('/\s+\S*$/u', '', $cat), ' ,;:–-').' …';
     }
 
     /** @return array<string, mixed> */

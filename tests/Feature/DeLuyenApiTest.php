@@ -43,7 +43,10 @@ it('danh sách: xếp theo cấp (chưa xếp cấp cuối), sort; parts và ski
     $ds = $this->getJson('/api/v1/de-luyen')->json('data');
     expect(array_column($ds, 'id'))->toBe([$this->de, $a1Sau, $b1, $khongCap])
         ->and($ds[0])->toBe(['id' => $this->de, 'title' => 'Übungstest A1', 'level' => 'A1', 'minutes' => 20, 'parts' => 4,
-            'skills' => ['read', 'listen', 'write', 'speak'], 'attempts' => 0, 'best' => null, 'doing' => false]);
+            'skills' => ['read', 'listen', 'write', 'speak'],
+            'modules' => array_map(fn (string $k) => ['skill' => $k, 'minutes' => null], ['read', 'listen', 'write', 'speak']), 'attempts' => 0, 'best' => null, 'doing' => false])
+        // Đề một kỹ năng: phần thi đó chiếm cả số phút của đề
+        ->and($ds[1]['modules'])->toBe([['skill' => 'speak', 'minutes' => $ds[1]['minutes']]]);
 
     // Bài đọc bị ẩn, bài nghe mất câu hỏi: hai phần đó biến mất
     DB::table('reading_texts')->where('id', $this->doc)->update(['status' => 'archived']);
