@@ -18,20 +18,41 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 sys.path.insert(0, str(Path(__file__).parent))
 from tim_tu import COMMONS, UA, la_anh_chup, lay, ung_vien_commons  # noqa: E402
 
-CACH = (('{q} insource:"unsplash.com" filetype:bitmap', 2), ('{q} insource:"pexels.com" filetype:bitmap', 1),
-        ('{q} insource:"pixabay.com" filetype:bitmap', 2), ('{q} filetype:bitmap haswbstatement:P275=Q6938433', 2), ('{q} filetype:bitmap', 2))
+CACH = (('{q} insource:"unsplash.com" filetype:bitmap', 2, 30), ('{q} insource:"pexels.com" filetype:bitmap', 1, 20),
+        ('{q} insource:"pixabay.com" filetype:bitmap', 2, 20), ('{q} filetype:bitmap haswbstatement:P275=Q6938433', 2, 50),
+        ('{q} filetype:bitmap incategory:"CC-Zero"', 2, 30), ('{q} filetype:bitmap', 2, 50))
 TOI_DA = 4
 O_W, O_H, NHAN, COT, HANG = 176, 132, 92, 2, 12
 
 
-def tim(q: str) -> list[dict]:
-    ra, co = [], set()
-    for cach, moi in CACH:
-        kq = lay(COMMONS, {"action": "query", "generator": "search", "gsrnamespace": 6, "gsrlimit": 30, "gsrsearch": cach.format(q=q),
-                           "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 330, "format": "json",
-                           "formatversion": 2})
-        so = 0
-        for tr in sorted(kq.get("query", {}).get("pages", []), key=lambda p: p.get("index", 0)):
+def hoi(gsr: str, gioi_han: int) -> list[dict]:
+    """Một lượt tìm: gộp đủ các phần trả tiếp (imageinfo trả từng đợt), chờ khi API báo lỗi trong thân trả lời (trả 200 kèm error)."""
+    goc = {"action": "query", "generator": "search", "gsrnamespace": 6, "gsrlimit": gioi_han, "gsrsearch": gsr, "prop": "imageinfo",
+           "iiprop": "url|size|mime|extmetadata", "iiextmetadatafilter": "LicenseShortName|AttributionRequired|Artist", "iiurlwidth": 330,
+           "format": "json", "formatversion": 2}
+    trang: dict[str, dict] = {}
+    tiep: dict = {}
+    for lan in range(8):
+        kq = lay(COMMONS, {**goc, **tiep})
+        if "error" in kq:
+            print(f"  API báo lỗi: {kq['error'].get('code')} {str(kq['error'].get('info'))[:120]}", flush=True)
+            time.sleep(10 * (lan + 1))
+            continue
+        for tr in kq.get("query", {}).get("pages", []):
+            cu = trang.setdefault(tr["title"], tr)
+            if tr.get("imageinfo"):
+                cu["imageinfo"] = tr["imageinfo"]
+        tiep = {k: v for k, v in kq.get("continue", {}).items() if not k.startswith("gsr")}
+        if not any(k.startswith("ii") for k in tiep):
+            break
+    return sorted(trang.values(), key=lambda p: p.get("index", 0))
+
+
+def tim(q: str) -> tuple[list[dict], str]:
+    ra, co, nhat_ky = [], set(), []
+    for cach, moi, gioi_han in CACH:
+        so, ds = 0, hoi(cach.format(q=q), gioi_han)
+        for tr in ds:
             ii = (tr.get("imageinfo") or [None])[0]
             if not ii or tr["title"] in co or not la_anh_chup(tr["title"], ii.get("mime")) or ii.get("width", 0) < 1000 or ii.get("height", 0) < 600:
                 continue
@@ -43,10 +64,11 @@ def tim(q: str) -> list[dict]:
             so += 1
             if so >= moi or len(ra) >= TOI_DA:
                 break
+        nhat_ky.append(f"{len(ds)}/{sum(bool(t.get('imageinfo')) for t in ds)}→{so}")
         if len(ra) >= TOI_DA:
             break
         time.sleep(0.2)
-    return ra
+    return ra, " ".join(nhat_ky)
 
 
 def tai(url: str) -> Image.Image | None:
@@ -88,8 +110,8 @@ def main() -> None:
     for i in range(0, len(ds), COT * HANG):
         lo = ds[i:i + COT * HANG]
         for t in lo:
-            t["ung_vien"] = tim(t["q"])
-            print(f"{t['n']}. {t['de']}: {len(t['ung_vien'])}", flush=True)
+            t["ung_vien"], nk = tim(t["q"])
+            print(f"{t['n']}. {t['de']} ({t['q']}): {len(t['ung_vien'])} [{nk}]", flush=True)
         ve(lo, ra / f"to-{(lo[0]['n'] - 1) // (COT * HANG) + 1:03}.jpg")
         (ra / f"ket-qua-{k}.json").write_text(json.dumps(ds[:i + COT * HANG], ensure_ascii=False))
 
