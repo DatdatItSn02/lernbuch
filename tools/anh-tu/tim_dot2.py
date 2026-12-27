@@ -18,8 +18,9 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 sys.path.insert(0, str(Path(__file__).parent))
 from tim_tu import COMMONS, UA, la_anh_chup, lay, ung_vien_commons  # noqa: E402
 
-# Ít lượt tìm nhất có thể: kho tìm kiếm của Commons hay báo quá tải. Lượt đầu lấy 50 ảnh CC0 rồi xếp ảnh gốc Unsplash, Pexels, Pixabay lên trước
-CACH = (('{q} filetype:bitmap haswbstatement:P275=Q6938433', 4, 50), ('{q} insource:"unsplash.com" filetype:bitmap', 3, 30), ('{q} filetype:bitmap', 2, 50))
+# Ít lượt tìm nhất có thể: kho tìm kiếm của Commons hay báo quá tải. Ảnh gốc Unsplash trước, rồi ảnh CC0 không phải hiện vật bảo tàng
+CACH = (('{q} insource:"unsplash.com" filetype:bitmap', 3, 30),
+        ('{q} -museum -engraving -drawing -print filetype:bitmap haswbstatement:P275=Q6938433', 3, 50), ('{q} -museum filetype:bitmap', 1, 50))
 KHO_DEP = ("unsplash", "pexels", "pixabay")
 TOI_DA = 4
 O_W, O_H, NHAN, COT, HANG = 176, 132, 92, 2, 12
@@ -67,7 +68,7 @@ def tim(q: str) -> tuple[list[dict], str]:
             if so >= moi or len(ra) >= TOI_DA:
                 break
         nhat_ky.append(f"{len(ds)}/{sum(bool(t.get('imageinfo')) for t in ds)}→{so}")
-        if len(ra) >= TOI_DA:
+        if len(ra) >= TOI_DA - 1:
             break
         time.sleep(0.2)
     return ra, " ".join(nhat_ky)
