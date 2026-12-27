@@ -119,6 +119,19 @@ it('nút của gói miễn phí: đang xem thử hay đã đăng nhập thì và
     expect($nut())->toBe([route('app'), 'Học miễn phí']);
 });
 
+it('chữ của gói miễn phí đi theo cấp gói đang mở, cả hai tiếng; không mở cấp nào thì chỉ còn các bài mẫu', function () {
+    $free = DB::table('plans')->where('code', 'free')->value('id');
+    $dat = fn (array $cap) => DB::table('plan_entitlements')->where(['plan_id' => $free, 'entitlement_code' => 'levels'])->update(['value' => json_encode($cap)]);
+
+    foreach ([[[1], 'Mọi bài cấp A1 và các bài mẫu'], [[1, 2, 3, 4], 'Mọi bài cấp A1 đến B2 và các bài mẫu'], [[1, 3], 'Mọi bài cấp A1, B1 và các bài mẫu'], [[], 'Các bài mẫu']] as [$cap, $chu]) {
+        $dat($cap);
+        // Trên thẻ gói và ở hàng Nội dung của bảng đủ
+        expect(substr_count(trangGia(), $chu))->toBe(2);
+    }
+    $dat([1, 2, 3, 4]);
+    $this->get('/en/preise')->assertOk()->assertSee('All A1 to B2 lessons and sample lessons')->assertDontSee('All A1 lessons');
+});
+
 it('bậc thang của hai gói: các cấp đang có chương, sáng tới cấp gói mở, ảnh có thật; chưa có chương thì đủ sáu', function () {
     $bac = function (string $the): array {
         preg_match_all('/<span class="lb-bac-mot"([^>]*)>/', $the, $m);

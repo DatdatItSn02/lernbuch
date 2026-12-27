@@ -2,6 +2,8 @@
 
 namespace App\Support\Goi;
 
+use App\Support\TrangChu;
+
 /**
  * Trang giá công khai: giá mỗi tháng, "Tiết kiệm n%", kỳ chọn sẵn và các điều ghi trên thẻ của mỗi gói. Ba phép tính đầu cùng cách
  * với resources/js/app/lib/giaGoi.ts (màn Gói của app).
@@ -66,6 +68,24 @@ final class GiaGoi
         usort($xep, fn (array $a, array $b) => $a['price'] / self::soThang($a) <=> $b['price'] / self::soThang($b));
 
         return $xep === [] ? ($ds[0]['code'] ?? null) : $xep[count($xep) >= 3 ? 1 : 0]['code'];
+    }
+
+    /**
+     * Các cấp một gói mở, thành chữ: [1] là "A1", [1, 2, 3, 4] là "A1 đến B2" ($den là chữ nối của tiếng giao diện), các cấp không
+     * liền nhau thì kể từng cấp; không cấp nào thì rỗng. Cùng luật với khoangCap của lib/goi.ts.
+     *
+     * @param  list<int>  $cac
+     */
+    public static function khoangCap(array $cac, string $den): string
+    {
+        $cac = array_values(array_unique(array_filter($cac, fn (int $c) => TrangChu::tenCap($c) !== '')));
+        sort($cac);
+
+        if (count($cac) < 2 || $cac[count($cac) - 1] - $cac[0] !== count($cac) - 1) {
+            return implode(', ', array_map(TrangChu::tenCap(...), $cac));
+        }
+
+        return TrangChu::tenCap($cac[0]).' '.$den.' '.TrangChu::tenCap($cac[count($cac) - 1]);
     }
 
     /**

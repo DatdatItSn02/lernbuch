@@ -29,12 +29,16 @@
     $capMo = fn (?array $goi) => array_map('intval', is_array($goi['entitlements']['levels'] ?? null) ? $goi['entitlements']['levels'] : []);
     $capTen = fn (?array $goi, int $khong) => TrangChu::tenCap($capMo($goi) === [] ? $khong : max($capMo($goi)));
 
+    // Gói miễn phí mở cấp nào thì ghi cấp đó (người dùng 27/12: Free mở tới B2), không ghi cố định A1
+    $capFree = GiaGoi::khoangCap($capMo($free), __('gia.capDen'));
+    $chuFree = $capFree === '' ? __('gia.chiBaiMau') : __('gia.noiDungFree', ['cap' => $capFree]);
+
     // Các điều của một gói, hai gói cùng thứ tự để đọc ngang được
-    $chuDieu = function (array $x): string {
+    $chuDieu = function (array $x) use ($chuFree): string {
         [$ma, $n] = $x;
 
         return match (true) {
-            $ma === 'noiDungFree' => __('gia.noiDungFree'),
+            $ma === 'noiDungFree' => $chuFree,
             $ma === 'noiDung' => __('gia.dieuNoiDung', ['cap' => TrangChu::tenCap($n)]),
             $ma === 'offline' => __('gia.ql.offline'),
             $n < 0 => __("gia.dieu.{$ma}VoHan"),
@@ -50,7 +54,7 @@
     };
     $nhomHang = [
         __('gia.nhomHoc') => [
-            'noiDung' => fn (array $q, bool $p) => __($p ? 'gia.noiDungPremium' : 'gia.noiDungFree'),
+            'noiDung' => fn (array $q, bool $p) => $p ? __('gia.noiDungPremium') : $chuFree,
             'modes' => fn (array $q) => is_array($q['modes'] ?? null) ? (string) count($q['modes']) : '0',
             'offline' => fn (array $q) => __(($q['offline'] ?? false) === true ? 'gia.co' : 'gia.khong'),
             'custom_decks' => null, 'dictation_links' => null, 'exam_prep' => null,

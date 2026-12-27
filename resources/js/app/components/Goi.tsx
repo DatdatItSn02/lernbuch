@@ -5,7 +5,7 @@ import { t, type Khoa } from '../i18n';
 import type { LoiApi } from '../lib/api';
 import { bia, duongBia } from '../lib/bia';
 import { giaThangThapNhat } from '../lib/giaGoi';
-import { gioMoi, laFree, LOAI_KHOA, MA_HAN_MUC, type BangGoi } from '../lib/goi';
+import { gioMoi, khoangCap, laFree, LOAI_KHOA, MA_HAN_MUC, type BangGoi } from '../lib/goi';
 import { useApi } from '../lib/useApi';
 import { giaTien } from '../lib/tien';
 import { useTaiKhoan } from '../state/taiKhoan';
@@ -31,6 +31,9 @@ export function CanGoi({ kind, className = '' }: { kind: string; className?: str
     const loai = (LOAI_KHOA as readonly string[]).includes(kind) ? kind : 'khac';
     const { duLieu } = useApi<{ data: BangGoi }>('/goi');
     const gia = duLieu ? giaThangThapNhat(duLieu.data.offers ?? []) : null;
+    const { toi } = useTaiKhoan();
+    // Gói Free mở cấp nào: theo bảng gói; chưa tải xong thì theo gói của chính người này (khối này chỉ hiện với người gói Free)
+    const cap = khoangCap(duLieu?.data.compare?.free.entitlements.levels ?? toi?.plan?.entitlements.levels);
     const b = bia('dinh-nui');
     return (
         <div role="status" data-can-goi className={`py-8 ${className}`}>
@@ -45,7 +48,7 @@ export function CanGoi({ kind, className = '' }: { kind: string; className?: str
                     {t('goi.tuMoiThang', { gia: giaTien(gia) })}
                 </p>
             )}
-            <p className="mt-1 text-ink-2">{t('goi.canGiaiThich')}</p>
+            {cap !== '' && <p className="mt-1 text-ink-2">{t('goi.canGiaiThich', { cap })}</p>}
             <Link to={`/goi?vi=${encodeURIComponent(loai === 'khac' ? '' : loai)}`} className={NUT_NHAN}>
                 {t('goi.xemGoi')}
             </Link>

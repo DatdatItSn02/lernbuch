@@ -44,7 +44,7 @@ export function giaThangThapNhat(ds: GoiBan[]): number | null {
 }
 
 export type DieuThem =
-    | { loai: 'noiDung'; capMax: number }
+    | { loai: 'noiDung'; capMax: number; free: number[] }
     | { loai: 'modes'; prem: number; free: number }
     | { loai: 'offline' }
     | { loai: 'gioiHan'; free: [number, number, number] }
@@ -57,7 +57,7 @@ const capMax = (q: QuyenLoiGoi) => (Array.isArray(q.levels) && q.levels.length >
 /** Tối đa năm điều Premium hơn Free; mục hai gói bằng nhau thì bỏ. */
 export function namDieu(free: QuyenLoiGoi, prem: QuyenLoiGoi): DieuThem[] {
     const ds: DieuThem[] = [];
-    if (capMax(prem) > capMax(free)) ds.push({ loai: 'noiDung', capMax: capMax(prem) });
+    if (capMax(prem) > capMax(free)) ds.push({ loai: 'noiDung', capMax: capMax(prem), free: Array.isArray(free.levels) ? free.levels : [] });
     if (soCheDo(prem) > soCheDo(free)) ds.push({ loai: 'modes', prem: soCheDo(prem), free: soCheDo(free) });
     if (prem.offline === true && free.offline !== true) ds.push({ loai: 'offline' });
     const ba = ['custom_decks', 'dictation_links', 'exam_prep'] as const;

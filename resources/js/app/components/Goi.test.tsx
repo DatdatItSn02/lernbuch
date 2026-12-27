@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import { LoiApi } from '../lib/api';
-import { coCheDo, coOffline, laFree, MA_HAN_MUC } from '../lib/goi';
+import { chuNoiDungFree, coCheDo, coOffline, khoangCap, laFree, MA_HAN_MUC } from '../lib/goi';
 import { StoreProvider } from '../state/store';
 import { TaiKhoanProvider, useTaiKhoan } from '../state/taiKhoan';
 import { giaApi, toiMau } from '../../test/fakeApi';
@@ -79,6 +79,25 @@ describe('DauKhoa, CanGoi, LoiTai', () => {
         );
         expect(screen.getByText('Nội dung này thuộc gói Premium.')).toBeTruthy();
         expect(screen.getByRole('link', { name: 'Xem gói Premium' }).getAttribute('href')).toBe('/goi?vi=');
+    });
+
+    it('khoangCap: các cấp liền nhau thành "A1 đến B2", rời nhau thì kể từng cấp; thiếu hay hỏng thì rỗng, chỉ còn các bài mẫu', () => {
+        expect([khoangCap([1]), khoangCap([4, 2, 1, 3, 3]), khoangCap([1, 3]), khoangCap([1, 2, 3, 4, 5, 6])]).toEqual(['A1', 'A1 đến B2', 'A1, B1', 'A1 đến C2']);
+        expect([khoangCap([]), khoangCap(undefined), khoangCap('1'), khoangCap([0, 9, '2'])]).toEqual(['', '', '', '']);
+        expect([chuNoiDungFree({ levels: [1, 2, 3, 4] }), chuNoiDungFree({})]).toEqual(['Mọi bài cấp A1 đến B2 và các bài mẫu', 'Các bài mẫu']);
+    });
+
+    it('CanGoi: câu về gói Free đi theo cấp gói đang mở; chưa biết thì không ghi câu đó', async () => {
+        const { unmount } = render(
+            <MemoryRouter>
+                <CanGoi kind="read" />
+            </MemoryRouter>,
+        );
+        expect(screen.queryByText(/Gói Free học được/)).toBeNull();
+        unmount();
+        const free = toiFree();
+        await moVoi({ ...free, plan: { ...free.plan!, entitlements: { ...free.plan!.entitlements, levels: [1, 2, 3, 4] } } }, <CanGoi kind="read" />);
+        expect(await screen.findByText('Gói Free học được mọi bài cấp A1 đến B2 và các bài mẫu.')).toBeTruthy();
     });
 
     it('LoiTai với can_goi vẽ CanGoi, không có nút Thử lại; lỗi khác vẫn có nút', () => {

@@ -12,7 +12,7 @@ import { LoiApi } from '../lib/api';
 import { bia } from '../lib/bia';
 import { apiDon } from '../lib/don';
 import { giaThang, kyMacDinh, namDieu, tietKiem, type DieuThem } from '../lib/giaGoi';
-import { ngayTat, type BangGoi, type GoiBan } from '../lib/goi';
+import { khoangCap, ngayTat, type BangGoi, type GoiBan } from '../lib/goi';
 import { tenCap } from '../lib/noiDung';
 import { useApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
@@ -131,7 +131,7 @@ function chuDieu(x: DieuThem): { chinh: string; free?: string } {
         case 'noiDung':
             return {
                 chinh: t('goi.dieuNoiDung', { cap: tenCap(x.capMax) }),
-                free: t('goi.dieuNoiDungFree'),
+                free: khoangCap(x.free) === '' ? undefined : t('goi.dieuNoiDungFree', { cap: khoangCap(x.free) }),
             };
         case 'modes':
             return {

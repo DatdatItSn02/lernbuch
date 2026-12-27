@@ -9,7 +9,7 @@ import { tGhep } from '../i18n/ghep';
 import { LoiApi } from '../lib/api';
 import { apiDon } from '../lib/don';
 import { laGiaoDienL } from '../lib/giaoDien';
-import { LOAI_KHOA, MA_HAN_MUC, ngayTat, type BangGoi, type DonTomTat, type GoiBan, type QuyenLoiGoi } from '../lib/goi';
+import { chuNoiDungFree, LOAI_KHOA, MA_HAN_MUC, ngayTat, type BangGoi, type DonTomTat, type GoiBan, type QuyenLoiGoi } from '../lib/goi';
 import { useApi } from '../lib/useApi';
 import { useTitle } from '../lib/useTitle';
 import { useTaiKhoan } from '../state/taiKhoan';
@@ -35,7 +35,7 @@ function oSo(v: unknown, moiNgay: boolean): string {
 /** 12 hàng của bảng, theo thứ tự cố định; không có hàng levels, sample_topics. */
 function cacHang(): { ma: string; ten: string; o: (q: QuyenLoiGoi, laPrem: boolean) => string }[] {
     return [
-        { ma: 'noiDung', ten: t('goi.ql.noiDung'), o: (_q, laPrem) => t(laPrem ? 'goi.noiDungPremium' : 'goi.noiDungFree') },
+        { ma: 'noiDung', ten: t('goi.ql.noiDung'), o: (q, laPrem) => (laPrem ? t('goi.noiDungPremium') : chuNoiDungFree(q)) },
         { ma: 'modes', ten: t('goi.ql.modes'), o: (q) => t('goi.soCheDo', { n: Array.isArray(q.modes) ? q.modes.length : 0 }) },
         { ma: 'offline', ten: t('goi.ql.offline'), o: (q) => t(q.offline === true ? 'goi.co' : 'goi.khong') },
         ...QUYEN_LOI_SO.map((ma) => ({ ma, ten: t(`goi.ql.${ma}`), o: (q: QuyenLoiGoi) => oSo(q[ma], false) })),
