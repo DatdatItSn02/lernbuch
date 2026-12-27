@@ -1,0 +1,42 @@
+workflow: thu-anh-bia  job: tim  status: success
+commit: 188296e2906b114dfbc0f52700fef00c40479d53  ref: thu/anh-nghe-thuat  run: 52031118522
+
+KẾT QUẢ: 2749 ảnh trong kho, 108 chủ đề, 1728 ô
+
+----- cuối log -----
+60/1296: 93 ảnh, 6 giây
+120/1296: 210 ảnh, 11 giây
+180/1296: 347 ảnh, 19 giây
+240/1296: 476 ảnh, 58 giây
+300/1296: 612 ảnh, 63 giây
+360/1296: 829 ảnh, 70 giây
+420/1296: 1001 ảnh, 117 giây
+480/1296: 1114 ảnh, 122 giây
+540/1296: 1197 ảnh, 126 giây
+600/1296: 1427 ảnh, 144 giây
+660/1296: 1531 ảnh, 181 giây
+720/1296: 1691 ảnh, 187 giây
+780/1296: 1801 ảnh, 192 giây
+840/1296: 1890 ảnh, 245 giây
+900/1296: 1963 ảnh, 245 giây
+960/1296: 2030 ảnh, 251 giây
+1020/1296: 2189 ảnh, 297 giây
+1080/1296: 2317 ảnh, 302 giây
+1140/1296: 2489 ảnh, 308 giây
+1200/1296: 2585 ảnh, 312 giây
+1260/1296: 2695 ảnh, 359 giây
+đã tải 2749 ảnh nhỏ, 753 giây
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  CLIP 0/2749
+  CLIP 240/2749
+  CLIP 480/2749
+  CLIP 720/2749
+  CLIP 960/2749
+  CLIP 1200/2749
+  CLIP 1440/2749
+  CLIP 1680/2749
+  CLIP 1920/2749
+  CLIP 2160/2749
+  CLIP 2400/2749
+  CLIP 2640/2749
+KẾT QUẢ: 2749 ảnh trong kho, 108 chủ đề, 1728 ô
