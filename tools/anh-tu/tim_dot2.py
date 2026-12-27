@@ -18,9 +18,9 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 sys.path.insert(0, str(Path(__file__).parent))
 from tim_tu import COMMONS, UA, la_anh_chup, lay, ung_vien_commons  # noqa: E402
 
-CACH = (('{q} insource:"unsplash.com" filetype:bitmap', 2, 30), ('{q} insource:"pexels.com" filetype:bitmap', 1, 20),
-        ('{q} insource:"pixabay.com" filetype:bitmap', 2, 20), ('{q} filetype:bitmap haswbstatement:P275=Q6938433', 2, 50),
-        ('{q} filetype:bitmap incategory:"CC-Zero"', 2, 30), ('{q} filetype:bitmap', 2, 50))
+# Ít lượt tìm nhất có thể: kho tìm kiếm của Commons hay báo quá tải. Lượt đầu lấy 50 ảnh CC0 rồi xếp ảnh gốc Unsplash, Pexels, Pixabay lên trước
+CACH = (('{q} filetype:bitmap haswbstatement:P275=Q6938433', 4, 50), ('{q} insource:"unsplash.com" filetype:bitmap', 3, 30), ('{q} filetype:bitmap', 2, 50))
+KHO_DEP = ("unsplash", "pexels", "pixabay")
 TOI_DA = 4
 O_W, O_H, NHAN, COT, HANG = 176, 132, 92, 2, 12
 
@@ -28,7 +28,7 @@ O_W, O_H, NHAN, COT, HANG = 176, 132, 92, 2, 12
 def hoi(gsr: str, gioi_han: int) -> list[dict]:
     """Một lượt tìm: gộp đủ các phần trả tiếp (imageinfo trả từng đợt), chờ khi API báo lỗi trong thân trả lời (trả 200 kèm error)."""
     goc = {"action": "query", "generator": "search", "gsrnamespace": 6, "gsrlimit": gioi_han, "gsrsearch": gsr, "prop": "imageinfo",
-           "iiprop": "url|size|mime|extmetadata", "iiextmetadatafilter": "LicenseShortName|AttributionRequired|Artist", "iiurlwidth": 330,
+           "iiprop": "url|size|mime|extmetadata", "iiextmetadatafilter": "LicenseShortName|AttributionRequired|Artist|Credit", "iiurlwidth": 330,
            "format": "json", "formatversion": 2}
     trang: dict[str, dict] = {}
     tiep: dict = {}
@@ -36,7 +36,7 @@ def hoi(gsr: str, gioi_han: int) -> list[dict]:
         kq = lay(COMMONS, {**goc, **tiep})
         if "error" in kq:
             print(f"  API báo lỗi: {kq['error'].get('code')} {str(kq['error'].get('info'))[:120]}", flush=True)
-            time.sleep(10 * (lan + 1))
+            time.sleep(4 * (lan + 1))
             continue
         for tr in kq.get("query", {}).get("pages", []):
             cu = trang.setdefault(tr["title"], tr)
@@ -52,6 +52,8 @@ def tim(q: str) -> tuple[list[dict], str]:
     ra, co, nhat_ky = [], set(), []
     for cach, moi, gioi_han in CACH:
         so, ds = 0, hoi(cach.format(q=q), gioi_han)
+        dep = [t for t in ds if any(k in (t["title"] + json.dumps(t.get("imageinfo") or "")).lower() for k in KHO_DEP)][:3]
+        ds = dep + [t for t in ds if t not in dep]
         for tr in ds:
             ii = (tr.get("imageinfo") or [None])[0]
             if not ii or tr["title"] in co or not la_anh_chup(tr["title"], ii.get("mime")) or ii.get("width", 0) < 1000 or ii.get("height", 0) < 600:
