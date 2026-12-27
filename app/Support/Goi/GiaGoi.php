@@ -81,7 +81,7 @@ final class GiaGoi
         $cac = array_values(array_unique(array_filter($cac, fn (int $c) => TrangChu::tenCap($c) !== '')));
         sort($cac);
 
-        if (count($cac) < 2 || $cac[count($cac) - 1] - $cac[0] !== count($cac) - 1) {
+        if (count($cac) < 2 || count($cac) - 1 !== $cac[count($cac) - 1] - $cac[0]) {
             return implode(', ', array_map(TrangChu::tenCap(...), $cac));
         }
 
