@@ -13,7 +13,7 @@ permissions:
   contents: write   # chỉ để ghi kết quả vào nhánh ci-results
 
 env:
-  LO: ve1
+  LO: kiem
 
 jobs:
   tim:
@@ -23,14 +23,14 @@ jobs:
       fail-fast: false
       max-parallel: 3   # Wikimedia trả 429 khi gọi dồn; máy tự chờ theo Retry-After
       matrix:
-        phan: [1, 2, 3]
+        phan: [1]
     steps:
       - uses: actions/checkout@v4
       - name: Tìm ảnh
         run: |
           set -o pipefail
           python3 -m pip install -q pillow
-          python3 tools/anh-tu/tim_dot2.py ve /tmp/ra tools/anh-tu/ve1.json ${{ matrix.phan }}/3 2>&1 | tee /tmp/thu-anh-tu.log
+          python3 tools/anh-tu/kiem.py /tmp/ra tools/anh-tu/kiem.json 2>&1 | tee /tmp/thu-anh-tu.log
       - name: Ghi kết quả vào nhánh ci-results
         if: always()
         env:
