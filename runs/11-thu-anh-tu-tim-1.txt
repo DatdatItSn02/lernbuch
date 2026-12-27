@@ -1,0 +1,473 @@
+workflow: thu-anh-tu  job: tim-1  status: cancelled
+commit: 178ed433892b58626fd0016df50e2c43a18e1222  ref: thu/anh-tu-vung  run: 52118526805
+
+
+----- cuối log -----
+too busy. Please try again later.
+137. der Taxifahrer (taxi driver): 4 [2/2→2 50/50→2]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+138. die Sekretärin (secretary office): 3 [0/0→0 50/50→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+139. der Journalist (journalist microphone): 3 [0/0→0 50/50→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+140. die Prüfung (students exam): 3 [0/0→0 18/18→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+141. die Liste (checklist): 4 [3/3→2 50/50→2]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+142. der Sprachkurs (adult language class): 1 [0/0→0 0/0→0 50/50→1]
+143. die Leute (people crowd street): 3 [15/15→3]
+144. das Studio (recording studio): 3 [3/3→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+145. das Fest (party celebration): 4 [2/2→2 50/50→2]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+146. das Glück (four leaf clover): 3 [0/0→0 9/9→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+147. die Gruppe (group people): 3 [30/30→3]
+148. die Natur (nature landscape): 3 [30/30→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+149. die Welt (globe world): 4 [1/1→1 50/50→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+150. der Schinken (ham): 3 [7/7→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+151. das Kaffeehaus (vienna coffee house): 3 [1/1→1 3/3→2]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+152. der Biergarten (beer garden): 3 [0/0→0 50/50→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+153. die Heizung (radiator heating): 3 [0/0→0 44/44→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+154. die Garage (garage): 3 [30/30→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+155. das Gepäck (luggage airport): 3 [0/0→0 50/50→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+156. die Kunst (art museum painting): 3 [3/3→2 0/0→0 3/3→1]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+157. die Bewegung (stretching exercise): 3 [0/0→0 16/16→3]
+158. das Computerspiel (video game controller): 3 [3/3→3]
+159. das Plakat (poster wall): 3 [5/5→3]
+160. das Interview (interview microphone): 3 [0/0→0 50/50→3]
+161. die Notiz (sticky notes): 4 [1/1→1 50/50→3]
+162. sprechen (people talking): 3 [17/17→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+163. alt (old man): 3 [30/30→3]
+164. jung (young woman): 3 [30/30→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+165. verheiratet (wedding rings): 3 [10/10→3]
+166. arbeiten (man working laptop): 3 [13/13→3]
+167. kochen (cooking kitchen): 3 [3/3→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+168. tanzen (dancing): 3 [30/30→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+169. schwimmen (swimming): 3 [30/30→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+170. lesen (reading book): 3 [30/30→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+171. fotografieren (photographer): 3 [30/30→3]
+172. reisen (traveler backpack): 3 [0/0→0 2/2→2 46/46→1]
+173. rot (red apple): 3 [29/29→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+174. blau (blue door): 3 [16/16→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+175. gelb (yellow wall): 3 [20/20→3]
+176. grün (green leaf): 3 [30/30→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+177. schwarz (black cat): 3 [30/30→3]
+178. weiß (white flower): 3 [30/30→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+179. braun (brown leather): 3 [30/30→3]
+180. grau (grey stone wall): 3 [0/0→0 28/28→3]
+181. orange (orange fruit): 3 [17/17→3]
+182. rosa (pink flowers): 3 [30/30→3]
+183. kaufen (shopping bags): 3 [4/4→3]
+184. essen (eating): 3 [30/30→3]
+185. trinken (drinking water): 3 [13/13→3]
+186. frühstücken (breakfast): 3 [30/30→3]
+187. lecker (delicious food): 4 [1/1→1 50/50→3]
+188. süß (sweets candy): 4 [2/2→2 50/50→2]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+189. scharf (chili pepper): 3 [11/11→3]
+190. frisch (fresh vegetables market): 3 [3/3→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+191. gesund (healthy food): 3 [16/16→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+192. vegetarisch (vegetarian food): 3 [4/4→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+193. bezahlen (paying card): 3 [0/0→0 29/29→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+194. bar (cash money): 3 [1/1→0 50/50→3]
+195. aufstehen (waking up bed): 3 [0/0→0 4/4→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+196. duschen (taking shower): 4 [2/2→2 28/28→2]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+197. lernen (studying desk): 3 [0/0→0 26/26→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+198. einkaufen (supermarket shopping): 4 [1/1→1 50/50→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+199. fernsehen (watching tv): 3 [0/0→0 42/42→3]
+200. anrufen (phone call): 4 [2/2→2 50/50→2]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+201. aufräumen (cleaning room): 4 [2/2→2 50/50→2]
+202. fahren (driving car): 3 [30/30→3]
+203. schlafen (sleeping bed): 3 [9/9→3]
+204. gehen (walking): 3 [30/30→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+205. feiern (birthday celebration): 3 [0/0→0 50/50→3]
+206. geöffnet (open sign): 3 [30/30→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+207. geschlossen (closed sign): 4 [1/1→1 50/50→3]
+208. spielen (children playing): 3 [15/15→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+209. singen (singing): 3 [17/17→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+210. wandern (hiking mountains): 3 [30/30→3]
+211. joggen (jogging): 3 [6/6→3]
+212. warten (waiting station): 3 [14/14→3]
+213. telefonieren (woman telephone): 3 [4/4→3]
+214. verboten (no entry sign): 4 [2/2→2 50/50→2]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+215. leise (finger lips quiet): 0 [0/0→0 0/0→0 8/8→0]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+216. laut (megaphone): 3 [0/0→0 50/50→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+217. rauchen (smoking cigarette): 3 [0/0→0 50/50→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+218. parken (parked car): 3 [30/30→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+219. helfen (helping elderly): 3 [0/0→0 22/22→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+220. öffnen (opening door hand): 3 [0/0→0 40/40→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+221. langsam (snail): 3 [6/6→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+222. gemütlich (cozy blanket fireplace): 0 [0/0→0 0/0→0 0/0→0]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+223. bequem (armchair comfortable): 2 [0/0→0 1/1→1 29/29→1]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+224. modern (modern interior): 3 [17/17→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+225. stehen (standing man): 3 [30/30→3]
+226. liegen (lying grass): 3 [14/14→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+227. hängen (hanging clothes hanger): 2 [0/0→0 2/2→1 50/50→1]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+228. sitzen (sitting bench): 3 [30/30→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+229. suchen (magnifying glass): 3 [8/8→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+230. umziehen (moving boxes): 3 [0/0→0 40/40→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+231. waschen (washing hands): 3 [0/0→0 50/50→3]
+232. überqueren (crossing street zebra): 3 [9/9→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+233. einsteigen (boarding train): 3 [0/0→0 42/42→3]
+234. fliegen (bird flying): 3 [14/14→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+235. laufen (running): 3 [30/30→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+236. elegant (elegant suit): 3 [13/13→3]
+237. warm (warm sweater scarf): 2 [0/0→0 1/1→1 14/14→1]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+238. bunt (colorful umbrellas): 4 [2/2→2 13/13→2]
+239. bunt (colorful houses): 3 [7/7→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+240. schauen (binoculars): 3 [14/14→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+241. anprobieren (woman trying clothes): 1 [0/0→0 0/0→0 50/50→1]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+242. tragen (carrying box): 3 [0/0→0 50/50→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+243. schenken (giving gift): 4 [2/2→2 50/50→2]
+244. verkaufen (market seller): 4 [1/1→1 50/50→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+245. krank (sick woman bed): 3 [0/0→0 4/4→3]
+246. müde (tired yawning): 4 [2/2→2 6/6→2]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+247. fit (fitness woman): 4 [2/2→2 16/16→2]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+248. wehtun (headache): 3 [0/0→0 50/50→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+249. untersuchen (doctor stethoscope patient): 3 [0/0→0 2/2→2 30/30→1]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+250. gefährlich (danger sign): 4 [2/2→2 50/50→2]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+251. rufen (shouting): 2 [1/1→1 0/0→0 50/50→1]
+252. ungesund (fast food burger): 3 [19/19→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+253. regnen (rain): 3 [30/30→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+254. schneien (snowing): 3 [30/30→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+255. scheinen (sun sky): 3 [30/30→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+256. sonnig (sunny meadow): 3 [5/5→3]
+257. windig (windy hair): 3 [4/4→3]
+258. bewölkt (cloudy sky): 3 [30/30→3]
+259. heiß (hot desert): 3 [23/23→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+260. kalt (ice cold winter): 3 [0/0→0 43/43→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+261. nass (wet dog): 3 [0/0→0 4/4→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+262. trocken (dry cracked earth): 3 [1/1→1 3/3→2]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+263. blühen (cherry blossom): 3 [30/30→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+264. fliegen (airplane flying sky): 3 [0/0→0 12/12→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+265. packen (packing suitcase): 2 [1/1→1 1/1→0 28/28→1]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+266. langweilig (bored): 4 [1/1→1 50/50→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+267. anstrengend (climbing mountain exhausting): 1 [0/0→0 1/1→0 15/15→1]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+268. kaputt (broken glass): 4 [2/2→2 50/50→2]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+269. studieren (university library student): 4 [1/1→1 50/50→3]
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
+  API báo lỗi: cirrussearch-too-busy-error Search is currently too busy. Please try again later.
