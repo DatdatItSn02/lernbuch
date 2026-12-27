@@ -202,3 +202,22 @@ it('url ảnh của thẻ: p-… ra /anh-tu/<mã>.jpg, mã OpenMoji thì null', 
         ->and(KhoAnhTu::url('p-abc', true))->toBe(Storage::disk(KhoAnhTu::O)->url('abc-v.jpg'))
         ->and(config('filesystems.disks.anh-tu.url'))->toBe('/anh-tu');
 });
+
+it('file dữ liệu thật: mỗi thẻ một mục, giấy phép được nhận, ảnh Pixabay có file trong repo, ảnh Wikimedia là địa chỉ của Wikimedia', function () {
+    $ds = json_decode((string) file_get_contents(base_path('database/data/anh-tu.json')), true);
+    expect(count($ds))->toBeGreaterThan(2000)->and(array_unique(array_column($ds, 'card_key')))->toHaveCount(count($ds));
+    $loi = [];
+
+    foreach ($ds as $m) {
+        $pixabay = ($m['nguon'] ?? 'wikimedia') === 'pixabay';
+        $duoc = $pixabay
+            ? preg_match('#^database/data/anh-tu/pixabay-\d+\.jpg$#', $m['url']) === 1 && is_file(base_path($m['url']))
+            : preg_match('#^https://(thumb|upload)\.wikimedia\.org/wikipedia/commons/#', $m['url']) === 1;
+
+        if (! $duoc || ! KhoAnhTu::giayPhepDuoc($m['giay_phep']) || trim($m['trang'] ?? '') === '') {
+            $loi[] = "{$m['card_key']} {$m['de']}";
+        }
+    }
+
+    expect($loi)->toBe([]);
+});
