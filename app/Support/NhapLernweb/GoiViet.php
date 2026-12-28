@@ -191,11 +191,12 @@ final class GoiViet
         }, $de), ['points', 'criteria', 'items'], 'de_viet', $xuatBan, true);
 
         $boId = [];
+        $viet = TenTiengViet::doc();
         $bo = array_map(fn (array $b) => [
-            'lang' => NoiDung::LANG, 'base_lang' => 'en', 'slug' => $b['slug'], 'title' => $b['title'], 'title_en' => $b['title_en'],
+            'lang' => NoiDung::LANG, 'base_lang' => 'en', 'slug' => $b['slug'], 'title' => $viet->ten($b['title']), 'title_en' => $b['title_en'],
             'section' => 'level', 'level' => $b['level'], 'grammar_lesson_id' => null, 'topic_id' => null, 'description' => null,
             'group_name' => $b['group_name'], 'group_name_en' => $b['group_name_en'], 'item_count' => $b['item_count'], 'access_tier' => 2,
-            'status' => 'draft', 'source_id' => $nguonId, 'sort' => $b['sort'], 'needs_base_lang' => 'en', 'session_size' => ChuyenDeViet::PHIEN,
+            'status' => 'draft', 'source_id' => $nguonId, 'sort' => $b['sort'], 'needs_base_lang' => null, 'session_size' => ChuyenDeViet::PHIEN,
             'context' => null, 'script' => null,
         ], $dich['bo']);
 

@@ -40,7 +40,7 @@ it('chạy thử: đếm, không ghi dòng nào', function () {
         ->and(DB::table('rubrics')->count())->toBe(0)->and(DB::table('writing_tasks')->where('code', 'like', 'schreiben-%')->count())->toBe(0);
 });
 
-it('ghi: bảng, đề xuất bản nối bảng, bộ dịch chỉ cho giao diện tiếng Anh; người học nộp đề biểu mẫu đủ điểm', function () {
+it('ghi: bảng, đề xuất bản nối bảng, bộ dịch cho mọi giao diện, tên đọc được; người học nộp đề biểu mẫu đủ điểm', function () {
     $bc = nhapVietLw(['--ghi' => true]);
     expect($bc['da_ghi'])->toBeTrue()->and($bc['ghi']['de_viet']['tao'])->toBe(4)->and($bc['ghi']['cau_dich']['tao'])->toBe(6);
 
@@ -51,7 +51,7 @@ it('ghi: bảng, đề xuất bản nối bảng, bộ dịch chỉ cho giao di�
         ->and((int) $de->source_id)->toBe((int) DB::table('content_sources')->where('code', 'lernweb-schreiben')->value('id'));
 
     $bo = DB::table('exercise_sets')->where('slug', 'lw-tr-a1-01')->first();
-    expect($bo)->toMatchObject(['needs_base_lang' => 'en', 'base_lang' => 'en', 'session_size' => 10, 'status' => 'published', 'item_count' => 3])
+    expect($bo)->toMatchObject(['needs_base_lang' => null, 'title_en' => 'Family life', 'group_name' => 'Dịch sang tiếng Đức · A1', 'base_lang' => 'en', 'session_size' => 10, 'status' => 'published', 'item_count' => 3])
         ->and(json_decode((string) DB::table('exercises')->where('sig', 'lw:TR-A1-001')->value('extra'), true))->toMatchArray(['self' => true]);
 
     $this->actingAs(User::factory()->create());

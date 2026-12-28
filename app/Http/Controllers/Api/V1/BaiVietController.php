@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Support\Ai\ChuNhap;
+use App\Support\BanDichAnh;
 use App\Support\De\LamDe;
 use App\Support\Goi\KhoaNoiDung;
 use App\Support\KhoaHocChuong;
@@ -33,7 +34,7 @@ class BaiVietController extends Controller
     {
         $user = $this->nguoiDung($request);
 
-        return response()->json(['data' => DeViet::chiTiet($user, DeViet::lay((int) $id))]);
+        return response()->json(['data' => BanDichAnh::cay(DeViet::chiTiet($user, DeViet::lay((int) $id)), ['desc'])]);
     }
 
     public function bai(Request $request, string $id, string $bai): JsonResponse
@@ -43,7 +44,7 @@ class BaiVietController extends Controller
         $dong = DB::table('writing_submissions')->where('id', (int) $bai)->where('user_id', $user->id)
             ->where('task_id', $de->id)->where('kind', 'exam_writing')->first() ?? abort(404);
 
-        return response()->json(['data' => ChamBaiViet::baiNop($dong)]);
+        return response()->json(['data' => BanDichAnh::cay(ChamBaiViet::baiNop($dong), ['desc'])]);
     }
 
     public function nop(Request $request, string $id): JsonResponse
@@ -62,7 +63,7 @@ class BaiVietController extends Controller
             ])),
             default => ChamBaiViet::nop($user, $de, ['text' => ChuNhap::sach((string) $request->validate(['text' => ChuNhap::luat(DeViet::BAI_TOI_DA), ...LamDe::LUAT])['text'])]),
         };
-        $bai = $kq['bai'];
+        $bai = BanDichAnh::cay($kq['bai'], ['desc']);
         $thi = LamDe::ghiNeuCo($request, $user, 'write', (int) $de->id, $bai['score'] / max(1, $bai['max']),
             ['submission_id' => $bai['id'], 'score' => $bai['score'], 'max' => $bai['max']]);
         $ra = ['data' => $bai, 'meta' => $kq['meta'], 'quota' => ChamBaiViet::luot($user)];

@@ -11,6 +11,7 @@ use RuntimeException;
  * mảnh chữ (xem BanDichAnh), ba dạng:
  *   {"en": "…", "vi": "…"}               chữ trơn, chữ của một dòng markdown, cả hàng của bảng ("a | b | c")
  *   {"de": "…", "en": "…", "vi": "…"}    câu tiếng Đức kèm bản tiếng Anh (hội thoại): bản dịch theo cả hai câu, vì "How are you?" của du và của Sie khác nhau
+ *   {"de": "…", "en": "note", "vi": "…"} ghi chú tiếng Đức của thẻ từ (BanDichAnh::ghiChu); vi là cả dòng sẽ hiện, "zu Fuß gehen = đi bộ"
  * Khoá thứ hai mang tên thư mục (vi). Hàm thuần, không đụng database.
  *
  * @phpstan-type DongBanDich array{goc: string, dich: string, tep: string}

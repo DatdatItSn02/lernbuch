@@ -6,7 +6,7 @@ use RuntimeException;
 
 /**
  * Sửa thẻ từ và thẻ mẫu giới từ của Lernweb (docs/viec-moi-tieng.md bước 2 và 3): database/data/lernweb-tu-sua.json đè lên thẻ do gói
- * tu-vung, cum-tu đọc được, trước khi ghi; dữ liệu gốc giữ nguyên. Khoá là mã thẻ, giá trị:
+ * tu-vung, tu-chu-de, cum-tu đọc được, trước khi ghi; dữ liệu gốc giữ nguyên. Khoá là mã thẻ, giá trị:
  *   de    mặt trước của thẻ trong dữ liệu gốc: khác thì bỏ qua dòng đó (mẫu thử dùng lại mã thì không bị đụng)
  *   en    nghĩa tiếng Anh mới (tuỳ chọn)
  *   note  ghi chú dùng từ mới (tuỳ chọn)
@@ -104,8 +104,8 @@ final class SuaTu
     {
         $chu = fn (mixed $v, int $dai): bool => is_string($v) && trim($v) === $v && $v !== '' && mb_strlen($v) <= $dai;
 
-        if (preg_match('/^lw-(?:[vx]-\d+-\d+|g-\d+)$/', $k) !== 1) {
-            return 'không phải mã thẻ từ hay thẻ mẫu (lw-v-…, lw-x-…, lw-g-…)';
+        if (preg_match('/^lw-(?:[vx]-\d+-\d+|g-\d+|s-[0-9a-f]{20})$/', $k) !== 1) {
+            return 'không phải mã thẻ từ hay thẻ mẫu (lw-v-…, lw-x-…, lw-g-…, lw-s-…)';
         }
 
         if (! is_array($s) || ! $chu($s['de'] ?? null, 500)) {

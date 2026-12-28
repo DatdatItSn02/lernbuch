@@ -16,6 +16,7 @@ import {
 } from "../../lib/docTheo";
 import { coMicro } from "../../lib/ghiAm";
 import type { KetQuaDat } from "../../lib/phatAm";
+import { tiengDich } from "../../lib/soanMd";
 import { useApi } from "../../lib/useApi";
 import { useTitle } from "../../lib/useTitle";
 import { so, t } from "../../i18n";
@@ -107,7 +108,7 @@ function Nhom({ d }: { d: ChiTietNhomDocTheo }) {
                     <NutVe tren="canh" macDinh="/noi/doc-theo" nhan={t('docTheo.tieuDe')} />
                 }
             >
-                <h1 lang="en" className="text-headline font-bold">
+                <h1 lang={tiengDich(d.topic)} className="text-headline font-bold">
                     {d.topic}
                 </h1>
                 <p className="mt-1 text-label text-on-box/80 tabular-nums">
@@ -150,7 +151,7 @@ function Nhom({ d }: { d: ChiTietNhomDocTheo }) {
                     <p lang="de" className="text-title font-bold break-words">
                         {c.text}
                     </p>
-                    <p lang="en" className="mt-1 text-ink-2">
+                    <p lang={tiengDich(c.en)} className="mt-1 text-ink-2">
                         {c.en}
                     </p>
                     <p className="mt-1 text-label text-ink-2">

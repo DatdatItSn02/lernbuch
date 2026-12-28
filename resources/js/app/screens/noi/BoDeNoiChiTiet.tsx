@@ -7,6 +7,7 @@ import { Sheet } from "../../components/Shell";
 import { DangTai, LoiTai } from "../../components/TaiNoiDung";
 import { coMicro } from "../../lib/ghiAm";
 import { apiNoi, chuBaiMau, type BangThiNoi, type BoDeChiTiet, type KetQuaTuCham, type PhanBoDe, type TongTuCham } from "../../lib/noi";
+import { tiengDich } from "../../lib/soanMd";
 import { useApi } from "../../lib/useApi";
 import { useTitle } from "../../lib/useTitle";
 import { so, t, type Khoa } from "../../i18n";
@@ -294,7 +295,7 @@ function KetQuaTuChamBo({
                 {t("boDeNoi.ketQuaTuCham")}
             </h2>
             {bang.guide && (
-                <p lang="en" className="mt-2 max-w-prose text-ink-2">
+                <p lang={tiengDich(bang.guide)} className="mt-2 max-w-prose text-ink-2">
                     {bang.guide}
                 </p>
             )}
@@ -314,7 +315,7 @@ function KetQuaTuChamBo({
             </p>
             <p className="mt-1 text-label text-ink-2">{t("deLuyen.luyenTapThoi")}</p>
             {bang.pass_rule && (
-                <p lang="en" className="mt-2 max-w-prose text-label text-ink-2">
+                <p lang={tiengDich(bang.pass_rule)} className="mt-2 max-w-prose text-label text-ink-2">
                     {bang.pass_rule}
                 </p>
             )}

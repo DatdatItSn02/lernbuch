@@ -30,11 +30,11 @@ return [
         // sua_tu: số thẻ được sửa theo database/data/lernweb-tu-sua.json (docs/viec-moi-tieng.md)
         'tu-vung' => ['doc' => 8495, 'sua_tu' => 77],
         // Đức–Anh đợt 10 (docs/viec-de-en-dot-10.md mục 6): nghĩa reference của Wortschatz V6
-        'tu-chu-de' => ['doc' => 6509, 'bo_trung' => 21, 'chu_de_nho' => 195],
+        'tu-chu-de' => ['doc' => 6509, 'bo_trung' => 21, 'chu_de_nho' => 195, 'sua_tu' => 1],
         // Đức–Anh đợt 11 (docs/viec-de-en-dot-11.md mục 6)
         'cum-tu' => ['cau' => 856, 'chu_de_cau' => 41, 'dong_tu' => 935, 'dong_tu_vi' => 935, 'dong_tu_vi_du_vi' => 935, 'dong_tu_noi_the' => 613, 'mau' => 225, 'the_nhan_mau' => 121, 'mau_khong_noi_the' => 109, 'sua_tu' => 3],
         // Hoàn thiện A1, A2 chặng 3
-        'tu-vi' => ['dong' => 2385, 'cau' => 2347, 'cau_co_san' => 72, 'meo' => 733, 'the_khop' => 2385],
+        'tu-vi' => ['dong' => 16064, 'cau' => 2347, 'cau_co_san' => 16163, 'meo' => 733, 'the_khop' => 16064],
         'khoa-hoc' => [
             'chuong' => 72, 'phan' => 577, 'bai_ngu_phap' => 216, 'bo' => 720, 'bo_co_ngu_canh' => 152, 'bo_co_loi_thoai' => 72,
             'cau_tu_cham' => 2200, 'tong:cau ' => 13474,
@@ -54,6 +54,6 @@ return [
             'khoi_noi_bai_nghe' => 288,
         ],
         // docs/viec-moi-tieng.md bước 4, 5: số mảnh có bản dịch
-        'ban-dich' => ['manh_vi' => 7239],
+        'ban-dich' => ['manh_vi' => 34326],
     ],
 ];

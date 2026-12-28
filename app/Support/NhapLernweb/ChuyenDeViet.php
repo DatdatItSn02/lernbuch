@@ -260,9 +260,11 @@ final class ChuyenDeViet
             $so = $soTheoCap[$cap] = ($soTheoCap[$cap] ?? 0) + 1;
             $tenCap = (string) array_search($cap, self::CAP, true);
             $slug = sprintf('lw-tr-%s-%02d', strtolower($tenCap), $so);
-            $ten = mb_substr(trim($chuDe) !== '' ? trim($chuDe) : "Übersetzen {$tenCap} {$so}", 0, 200);
+            // Dữ liệu gốc ghi chủ đề bằng mã ("daily_actions"): người học thấy tên đọc được ("Daily actions")
+            $doc = str_replace('_', ' ', trim($chuDe));
+            $ten = mb_substr($doc !== '' ? mb_strtoupper(mb_substr($doc, 0, 1)).mb_substr($doc, 1) : "Übersetzen {$tenCap} {$so}", 0, 200);
             $bo[] = [
-                'slug' => $slug, 'title' => $ten, 'title_en' => $ten, 'level' => $cap, 'group_name' => "Übersetzen · {$tenCap}",
+                'slug' => $slug, 'title' => $ten, 'title_en' => $ten, 'level' => $cap, 'group_name' => "Dịch sang tiếng Đức · {$tenCap}",
                 'group_name_en' => "Translate into German · {$tenCap}", 'item_count' => count($ds), 'sort' => 200000 + $cap * 100 + $so,
             ];
 

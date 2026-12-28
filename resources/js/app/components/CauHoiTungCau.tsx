@@ -5,7 +5,9 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent, ty
 import { DaiKetQua } from '../screens/hoc/chung';
 import { LoiApi } from '../lib/api';
 import { O_GO_DUC, useAnDieuHuong, useNutNhap } from '../lib/banPhim';
+import { chuLuaChon } from '../lib/baiTap';
 import type { CauHoiDoc, DiemDoc, KetQuaCauDoc, TraLoiDoc } from '../lib/doc';
+import { tiengDich } from '../lib/soanMd';
 import type { Khoa } from '../i18n';
 import { so, t } from '../i18n';
 import { CauBamDuoc } from './CauBamDuoc';
@@ -323,7 +325,7 @@ function LuaChon({ q, chon, kq, ten, nhan, onChon }: { q: CauHoiDoc; chon: strin
                         >
                             {Icon ? <Icon size={16} strokeWidth={3} /> : String.fromCharCode(65 + i)}
                         </span>
-                        {q.type === 'tfn' ? <span>{t(NHAN_TFN[o] ?? 'doc.tfnKhongCo')}</span> : <span lang={q.opt_lang ?? 'de'}>{o}</span>}
+                        {q.type === 'tfn' ? <span>{t(NHAN_TFN[o] ?? 'doc.tfnKhongCo')}</span> : <span lang={q.options_text ? undefined : (q.opt_lang ?? 'de')}>{chuLuaChon(q, o)}</span>}
                     </label>
                 );
             })}
@@ -370,7 +372,7 @@ function GiaiThichCau({ kq, xem, dapAn = false }: { kq: KetQuaCauDoc; xem?: (cau
             {kq.note && (
                 <p>
                     <span className="text-label text-ink-2">{t('doc.ghiChu')} </span>
-                    <span lang="en">{kq.note}</span>
+                    <span lang={tiengDich(kq.note)}>{kq.note}</span>
                 </p>
             )}
             {kq.evidence && (

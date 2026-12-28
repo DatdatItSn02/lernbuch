@@ -9,6 +9,7 @@ import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { LoiApi } from '../../lib/api';
 import { bia, biaBaiDoc } from '../../lib/bia';
 import { apiDoc, type BaiDocChiTiet, type MucTuDoc } from '../../lib/doc';
+import { tiengDich } from '../../lib/soanMd';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
 import { so, t } from '../../i18n';
@@ -105,7 +106,7 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
             </h1>
             {bai.objective && (
                 <p className="mt-1.5 text-label leading-snug text-on-box/80">
-                    {t('doc.mucTieu')} <span lang="en">{bai.objective}</span>
+                    {t('doc.mucTieu')} <span lang={tiengDich(bai.objective)}>{bai.objective}</span>
                 </p>
             )}
             {bai.intro && !daGo && <p className="mt-2 text-on-box/80">{bai.intro}</p>}
@@ -234,7 +235,7 @@ function BangTu({ ds }: { ds: MucTuDoc[] }) {
                             <td lang="de" className={`py-1 pr-3 align-top break-words ${m.focus ? 'font-bold' : ''}`}>
                                 {m.de}
                             </td>
-                            <td lang="en" className="py-1 pr-3 align-top break-words">
+                            <td lang={tiengDich(m.en)} className="py-1 pr-3 align-top break-words">
                                 {m.en}
                             </td>
                             <td lang="de" className="py-1 align-top break-words text-ink-2">

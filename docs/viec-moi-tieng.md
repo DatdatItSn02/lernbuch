@@ -48,7 +48,7 @@ Lên `main`, chạy `ghi` trên web thật: hỏi người dùng.
 
 **Đã kiểm.** `lernweb-thu` nhập toàn bộ dữ liệu thật hai lần (lần hai 0 tạo, 0 sửa). Quét 24 chương sau khi áp bản dịch: chữ còn lại đều là tiếng Đức, trừ một câu hỏi phát âm cố ý giữ từ tiếng Anh "church". Xem màn bài học, ngữ pháp, từ vựng ở điện thoại và máy tính.
 
-**Chưa có tiếng Việt** (giao diện tiếng Việt hiện bản tiếng Anh): bài học B1 đến C2, câu luyện nói, bảng từ của bài đọc.
+Phần khi đó chưa có tiếng Việt (bài học B1 đến C2, câu luyện nói, bảng từ của bài đọc): xem bước 7.
 
 ## Đã lên web thật 27/12/2026
 
@@ -56,7 +56,7 @@ Bản `1cbd3ae` (người dùng đồng ý 11:33). Đã nhập đủ sáu gói, 
 
 Đọc báo cáo nhập: `git fetch origin ci-results` rồi `git show FETCH_HEAD:latest-nhap-lernweb-nhap-lernweb.txt` (bản sao repo chỉ theo một nhánh thì `origin/ci-results` là bản cũ).
 
-## Bước 6: 935 động từ (27/12, trên nhánh, chưa lên `main`)
+## Bước 6: 935 động từ (lên `main` 28/12, bản `7ad5fdba`; gói `cum-tu`, `ban-dich` trên web thật chờ người dùng đồng ý `ghi`)
 
 Trang Bảng động từ có tiếng Việt cho mọi động từ: nghĩa, câu ví dụ, ghi chú ngữ pháp, nghĩa của mẫu giới từ. Tìm được bằng nghĩa tiếng Việt, không cần dấu.
 
@@ -65,6 +65,33 @@ Trang Bảng động từ có tiếng Việt cho mọi động từ: nghĩa, câ
 - API `dong-tu`: `example` có thêm `vi`; `note`, `patterns[].meaning` theo tiếng giao diện. Bài ngữ pháp: `prev`, `next` có thêm `title_de`, `title_local`, nên link Bài trước, Bài sau ở trang công khai tiếng Việt là tên tiếng Việt.
 - **Trên web thật sau khi lên `main`:** `cum-tu` (935 động từ sửa) rồi `ban-dich` (329 mảnh mới).
 
+## Bước 7: phần còn lại của dữ liệu (người dùng 28/12 10:21: dịch hết câu và từ tiếng Đức còn thiếu, tự nhiên như người bản xứ)
+
+**7a, Nói, Viết, Đọc** (xong 28/12 trên nhánh):
+
+- Dữ liệu: `database/data/ban-dich/vi/{noi,dich-cau,noi-viet-doc,tu-doc,tu-doc-chon}.jsonl`: 7.000 câu đọc theo, 3.000 câu dịch, 4.178 từ trong bảng từ của 100 bài đọc, mục tiêu, bài mẫu, ghi chú, chủ đề, mô tả mức điểm.
+- `BanDichAnh::cay($mang, $truong)`: dịch các trường chữ của mảng sắp trả cho app, ở mọi tầng, một truy vấn; trường `en` cạnh `de` hay `text` dịch theo cặp. Controller của Đọc, Viết, Nói, Câu đọc theo, Bộ đề nói gọi hàm này.
+- Câu từ vựng của bài đọc (lựa chọn viết bằng tiếng Anh) có `options_text`; máy chủ vẫn chấm theo chữ gốc. Hai lựa chọn dịch ra giống nhau thì hiện chữ gốc (cả ở bài tập khoá học).
+- Bộ dịch sang tiếng Đức hiện ở mọi giao diện (`needs_base_lang` trống; trước chỉ giao diện tiếng Anh); tên bộ hết là mã (`daily_actions` thành "Daily actions", "Việc thường ngày").
+- Trên web thật: `ban-dich` trước, rồi `viet`.
+
+**7b, thẻ từ B1 đến C2** (xong 28/12 trên nhánh): `database/data/lernweb-vi/tu-*.jsonl` nay có nghĩa và một câu ví dụ tiếng Việt cho cả 16.064 thẻ (từ của khoá học, từ theo chủ đề, mẫu câu, mẫu giới từ), gói `tu-vi`.
+
+**7c, ghi chú cách dùng trên thẻ B1 đến C2** (xong 28/12 trên nhánh): 1.076 ghi chú ở `the-b1-c2.jsonl`. Khoá là cặp chữ gốc và chữ `note` (`{"de": "chữ gốc", "en": "note", "vi": "…"}`, `BanDichAnh::GHI_CHU`), vì ghi chú có khi trùng chữ với một nghĩa hay một câu.
+
+**7d, bài học B1 đến C2** (K25 đến K72, xong 28/12 trên nhánh):
+
+- `khoa-k25…k72.jsonl` (mục tiêu, hội thoại, giải thích ngữ pháp, đề bài), `khoa-b-them.jsonl` (dòng sót khi quét lại), `bang-tu-b.jsonl` (5.460 hàng của bảng từ vựng, nghĩa lấy từ 7b nên bảng và thẻ khớp nhau), `ten-bai-a.jsonl`, `ten-bai-b.jsonl` (tên bài ngữ pháp). Gói `ban-dich` nay 34.326 mảnh.
+- Từ B2, nhiều đoạn (văn hoá, phát âm, ngữ pháp C1, C2) viết hẳn bằng tiếng Đức ở bản gốc: giữ tiếng Đức ở mọi giao diện, chỉ dịch chữ tiếng Anh chú trong ngoặc.
+- Ghi chú soạn bài viết đúng hai mẫu `[phần mở rộng]`, `[chỉ cần hiểu]`: trang công khai bỏ hai mẫu này (`ThanBai::GHI_CHU`).
+- `MucLucNguPhap::CHU_DE`, `DONG_NGHIA` thêm chữ Việt của tên bài B1; so từng ý của 144 tên bài có chữ Anh, bản Anh và bản Việt vào cùng chủ đề.
+
+**Đã kiểm.** Nhập `ban-dich`, `khoa-hoc` ở máy thử không lỗi; quét mọi chuỗi của 72 chương sau khi áp bản dịch: không còn dòng tiếng Anh; đếm trong database: 16.064 thẻ, 18.513 câu ví dụ, 935 động từ đều có tiếng Việt. Bài ngữ pháp không có `title_vi` là bài đặt tên hẳn bằng tiếng Đức.
+
+**Sửa một câu tiếng Đức sai** của dữ liệu gốc ("Im Tierhandlung" thành "In der Tierhandlung", thẻ `lw-s-c8dc…`): `lernweb-tu-sua.json` nay sửa được cả thẻ của gói `tu-chu-de`.
+
+**Trên web thật sau khi lên `main`:** `tu-chu-de` (một câu), `cum-tu`, `tu-vi`, `khoa-hoc` (tên bài), `ban-dich`, `viet`.
+
 ## Cách nhập lại trên web thật (hỏi người dùng)
 
-`nhap-lernweb` lần lượt `tu-vung`, `tu-chu-de`, `cum-tu`, `tu-vi`, `khoa-hoc`, `ban-dich`, mỗi gói `chay-thu` rồi `ghi`.
+`nhap-lernweb` lần lượt `tu-vung`, `tu-chu-de`, `cum-tu`, `tu-vi`, `khoa-hoc`, `ban-dich`, `viet`, mỗi gói `chay-thu` rồi `ghi`.

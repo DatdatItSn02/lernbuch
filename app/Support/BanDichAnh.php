@@ -25,6 +25,9 @@ final class BanDichAnh
 
     private const GACH = ' — ';
 
+    /** Phần thứ hai trong khoá của ghi chú tiếng Đức ở thẻ từ (ghiChu). */
+    public const GHI_CHU = 'note';
+
     /** @param  array<string, array{text: string, da_duyet: bool}>  $ban  KhoBanDich::khoa → bản dịch */
     public function __construct(private readonly array $ban) {}
 
@@ -134,6 +137,72 @@ final class BanDichAnh
     public function cap(string $de, ?string $en): ?string
     {
         return $en === null || $this->ban === [] ? $en : ($this->tim(self::khoaCap($de, $en)) ?? $this->mot($en));
+    }
+
+    /**
+     * Dịch các trường chữ của một mảng sắp trả cho app, ở mọi tầng, một truy vấn: trường tên nằm trong $truong là chữ trơn; trường 'en' nằm
+     * cạnh câu tiếng Đức ('de' hay 'text') là cặp (câu đọc theo, bảng từ của bài đọc, bài mẫu). Chữ chưa có bản dịch giữ nguyên.
+     *
+     * @param  array<array-key, mixed>  $d
+     * @param  list<string>  $truong
+     * @return array<array-key, mixed>
+     */
+    public static function cay(array $d, array $truong): array
+    {
+        if (! self::bat()) {
+            return $d;
+        }
+
+        $chuoi = [];
+        self::duyet($d, $truong, function (string $s, ?string $de) use (&$chuoi): string {
+            array_push($chuoi, $s, ...($de !== null ? [self::khoaCap($de, $s)] : []));
+
+            return $s;
+        });
+        $dich = self::nap($chuoi);
+
+        return self::duyet($d, $truong, fn (string $s, ?string $de): string => (string) ($de !== null ? $dich->cap($de, $s) : $dich->chu($s)));
+    }
+
+    /**
+     * @param  array<array-key, mixed>  $d
+     * @param  list<string>  $truong
+     * @param  callable(string, string|null): string  $lam
+     * @return array<array-key, mixed>
+     */
+    private static function duyet(array $d, array $truong, callable $lam): array
+    {
+        $de = $d['de'] ?? $d['text'] ?? null;
+
+        foreach ($d as $k => $v) {
+            if (is_array($v)) {
+                $d[$k] = self::duyet($v, $truong, $lam);
+            } elseif (is_string($v) && $v !== '' && $k === 'en' && is_string($de)) {
+                $d[$k] = $lam($v, $de);
+            } elseif (is_string($v) && $v !== '' && is_string($k) && in_array($k, $truong, true)) {
+                $d[$k] = $lam($v, null);
+            }
+        }
+
+        return $d;
+    }
+
+    /**
+     * Ghi chú cách dùng của thẻ, từng phần như cum(). Ghi chú viết bằng tiếng Đức ("zu Fuß gehen") có bản dịch riêng, khoá là cặp với chữ
+     * "note", để cùng chữ đó trong bài học và bài tập không bị thay theo.
+     */
+    public function ghiChu(?string $s): ?string
+    {
+        return $s === null || $this->ban === [] ? $s
+            : implode(' · ', array_map(fn (string $p): string => $this->tim(self::khoaCap($p, self::GHI_CHU)) ?? $this->mot($p), explode(' · ', $s)));
+    }
+
+    /** Các mảnh cần cho ghiChu(). @return list<string> */
+    public static function phanGhiChu(?string $s): array
+    {
+        $phan = self::phan($s);
+
+        return [...$phan, ...array_map(fn (string $p): string => self::khoaCap($p, self::GHI_CHU), $phan)];
     }
 
     /** Các mảnh cần cho cum(). @return list<string> */

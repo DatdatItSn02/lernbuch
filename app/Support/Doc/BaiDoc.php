@@ -6,6 +6,7 @@ use App\Http\Middleware\KhachXemThu;
 use App\Models\ContentSource;
 use App\Models\ReadingQuestion;
 use App\Models\User;
+use App\Support\BanDichAnh;
 use App\Support\De\DeThi;
 use App\Support\NoiDung;
 use Illuminate\Database\Query\Builder;
@@ -273,6 +274,9 @@ final class BaiDoc
     {
         $nguon = $b->source_id !== null ? DB::table('content_sources')->where('id', $b->source_id)->first() : null;
         $td = DB::table('reading_progress')->where('user_id', $user->id)->where('text_id', $b->id)->first();
+        $bangTu = json_decode((string) ($b->glossary ?? '[]'), true) ?: [];
+        $cauHoi = self::cauHoi((int) $b->id)->get(['id', 'kind', 'type', 'question', 'answer', 'distractors', 'items', 'extra']);
+        $hien = self::luaChonDich($cauHoi, $bangTu);
 
         return [
             'id' => (int) $b->id, 'code' => ($b->code ?? null) !== null ? (string) $b->code : null, 'title' => (string) $b->title, 'kind' => (string) $b->kind, 'level' => self::cap($b->level),
@@ -285,9 +289,9 @@ final class BaiDoc
             // Đức–Anh đợt 4: chỉ có khi bài có (bài cũ không đổi JSON)
             ...(($b->objective ?? null) !== null ? ['objective' => (string) $b->objective] : []),
             ...(($b->minutes ?? null) !== null ? ['minutes' => (int) $b->minutes] : []),
-            ...(($b->glossary ?? null) !== null ? ['glossary' => json_decode((string) $b->glossary, true) ?: []] : []),
-            'questions' => self::cauHoi((int) $b->id)->get(['id', 'kind', 'type', 'question', 'answer', 'distractors', 'items', 'extra'])
-                ->map(function (stdClass $q) {
+            ...(($b->glossary ?? null) !== null ? ['glossary' => $bangTu] : []),
+            'questions' => $cauHoi
+                ->map(function (stdClass $q) use ($hien) {
                     $loai = self::dang($q);
                     $e = self::extra($q);
 
@@ -300,11 +304,52 @@ final class BaiDoc
                             'criteria' => array_values(array_map('strval', is_array($e['criteria'] ?? null) ? $e['criteria'] : [])),
                         ] : []),
                         ...(is_string($e['opt_lang'] ?? null) ? ['opt_lang' => $e['opt_lang']] : []),
+                        ...(isset($hien[(int) $q->id]) ? ['options_text' => $hien[(int) $q->id]] : []),
                     ];
                 })
                 ->values()->all(),
             'read' => $td !== null && $td->read_at !== null, 'quiz' => self::diem($td),
         ];
+    }
+
+    /**
+     * Chữ để hiện của các lựa chọn viết bằng tiếng Anh ở câu từ vựng (extra.opt_lang en), theo tiếng giao diện: mã câu → danh sách cùng thứ tự
+     * với options; máy chủ vẫn chấm theo chữ gốc. Từ của bài lấy bản dịch theo cả từ tiếng Đức, từ mượn của bài khác theo chữ tiếng Anh. Có lựa
+     * chọn chưa dịch được, hay hai lựa chọn dịch ra giống nhau (câu hỏi thành có hai đáp án), thì câu đó không có trong kết quả.
+     *
+     * @param  Collection<int, stdClass>  $cauHoi
+     * @param  array<mixed>  $bangTu
+     * @return array<int, list<string>>
+     */
+    private static function luaChonDich(Collection $cauHoi, array $bangTu): array
+    {
+        $cau = BanDichAnh::bat() ? $cauHoi->filter(fn (stdClass $q) => (self::extra($q)['opt_lang'] ?? null) === 'en') : collect();
+
+        if ($cau->isEmpty()) {
+            return [];
+        }
+
+        $luaChon = $cau->mapWithKeys(fn (stdClass $q) => [(int) $q->id => self::luaChonDang($q)])->all();
+        $duc = [];
+
+        foreach ($bangTu as $t) {
+            if (is_array($t) && is_string($t['de'] ?? null) && is_string($t['en'] ?? null)) {
+                $duc[$t['en']] ??= $t['de'];
+            }
+        }
+
+        $dich = BanDichAnh::nap([...array_map(BanDichAnh::khoaCap(...), array_values($duc), array_map(strval(...), array_keys($duc))), ...array_merge(...array_values($luaChon))]);
+        $ra = [];
+
+        foreach ($luaChon as $id => $ds) {
+            $hien = array_map(fn (string $o) => (string) (isset($duc[$o]) ? $dich->cap($duc[$o], $o) : $dich->chu($o)), $ds);
+
+            if (array_filter($hien, fn (string $h, int $i) => $h === $ds[$i], ARRAY_FILTER_USE_BOTH) === [] && count(array_unique($hien)) === count($hien)) {
+                $ra[$id] = $hien;
+            }
+        }
+
+        return $ra;
     }
 
     public static function datDaDoc(User $user, int $baiId, bool $doc): bool

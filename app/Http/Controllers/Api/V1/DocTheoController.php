@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Support\BanDichAnh;
 use App\Support\KhoaHocChuong;
 use App\Support\Noi\DocTheo;
 use Illuminate\Http\JsonResponse;
@@ -15,12 +16,12 @@ class DocTheoController extends Controller
     {
         $user = $this->nguoiDung($request);
 
-        return response()->json(['data' => DocTheo::danhSach($user), 'meta' => ['current' => KhoaHocChuong::dangHoc($user)]]);
+        return response()->json(['data' => BanDichAnh::cay(DocTheo::danhSach($user), ['topic']), 'meta' => ['current' => KhoaHocChuong::dangHoc($user)]]);
     }
 
     public function show(Request $request, string $nhom): JsonResponse
     {
-        return response()->json(['data' => DocTheo::nhom($this->nguoiDung($request), $nhom)]);
+        return response()->json(['data' => BanDichAnh::cay(DocTheo::nhom($this->nguoiDung($request), $nhom), ['topic'])]);
     }
 
     /** Người học tự đánh dấu câu đã đạt (đợt 18e, khi máy không chấm được). */

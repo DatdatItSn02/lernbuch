@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Support\BanDichAnh;
 use App\Support\De\LamDe;
 use App\Support\Doc\BaiDoc;
 use App\Support\Goi\KhoaNoiDung;
@@ -31,7 +32,7 @@ class BaiDocController extends Controller
     {
         $user = $this->nguoiDung($request);
 
-        return response()->json(['data' => BaiDoc::chiTiet($user, BaiDoc::lay((int) $id))]);
+        return response()->json(['data' => BanDichAnh::cay(BaiDoc::chiTiet($user, BaiDoc::lay((int) $id)), ['objective'])]);
     }
 
     public function daDoc(Request $request, string $id): JsonResponse
@@ -48,7 +49,7 @@ class BaiDocController extends Controller
     {
         $bai = BaiDoc::lay((int) $id);
 
-        return response()->json(['data' => BaiDoc::kiemCau(BaiDoc::cauDeCham((int) $bai->id), $request->all())]);
+        return response()->json(['data' => BanDichAnh::cay(BaiDoc::kiemCau(BaiDoc::cauDeCham((int) $bai->id), $request->all()), ['note'])]);
     }
 
     public function traLoi(Request $request, string $id): JsonResponse
@@ -56,7 +57,7 @@ class BaiDocController extends Controller
         $user = $this->nguoiDung($request);
         $bai = BaiDoc::lay((int) $id);
         $request->validate(['answers' => ['required', 'array', 'max:'.BaiDoc::TRA_LOI_TOI_DA], ...LamDe::LUAT]);
-        $kq = BaiDoc::cham($user, (int) $bai->id, $request->input('answers'));
+        $kq = BanDichAnh::cay(BaiDoc::cham($user, (int) $bai->id, $request->input('answers')), ['note']);
         $de = LamDe::ghiNeuCo($request, $user, 'read', (int) $bai->id, $kq['correct'] / max(1, $kq['total']),
             ['correct' => $kq['correct'], 'total' => $kq['total']]);
 

@@ -19,17 +19,17 @@ final class MucLucNguPhap
 
     /**
      * Tám chủ đề ở đầu trang, xếp như người mới gặp: mã trên địa chỉ => mẫu so với từng ý của tên bài (chữ thường, không dấu).
-     * Tên bài có bài tiếng Anh, có bài tiếng Đức; ở trang tiếng Việt bài A1, A2 có tên tiếng Việt (docs/viec-moi-tieng.md), nên mẫu gồm cả ba.
+     * Tên bài có bài tiếng Anh, có bài tiếng Đức; ở trang tiếng Việt bài A1 đến B1 có tên tiếng Việt (docs/viec-moi-tieng.md), nên mẫu gồm cả ba.
      */
     public const CHU_DE = [
-        'artikel' => '/\bartikel|\barticles?\b|\bgenus\b|\bgenders?\b|\bmao tu\b|\bgiong\b/',
+        'artikel' => '/\bartikel|\barticles?\b|\bgenus\b|\bgenders?\b|\bmao tu\b|\bgiong\b(?! nhau| va khac)/',
         'kasus' => '/akkusativ|accusative|dativ|genitiv|\bkasus\b|\bcases\b|\bcach [1-4]\b|mao tu va cac cach|(cau hoi|nhan xung) - (hai|ba) cach$/',
-        'wortstellung' => '/word order|wortstellung|satzbau|satzstellung|satzglied|\bverb position|position 1\b|vorfeld|mittelfeld|nachfeld|drei felder|(verb|sentence) frame|satzklammer|where does nicht|order of the objects|position of sich|trat tu tu|vi tri cua (dong tu|sich)|vi tri 1\b|nicht dung o dau|thu tu cac tan ngu/',
-        'nebensatz' => '/nebensa|subordinate|\bclauses?\b|\bweil\b|\bdass\b|\bobwohl\b|\bnachdem\b|\bdamit\b|\bindem\b|\bsodass\b|\bfalls\b|relativ|konjunktion|konditionalsatz|folgesa|cau phu|\bmenh de\b/',
+        'wortstellung' => '/word order|wortstellung|satzbau|satzstellung|satzglied|\bverb position|position 1\b|vorfeld|mittelfeld|nachfeld|drei felder|(verb|sentence) frame|satzklammer|where does nicht|order of the objects|position of sich|trat tu tu|vi tri cua (dong tu|sich)|vi tri 1\b|nicht dung o dau|thu tu cac tan ngu|khung cau/',
+        'nebensatz' => '/nebensa|subordinate|\bclauses?\b|\bweil\b|\bdass\b|\bobwohl\b|\bnachdem\b|\bdamit\b|\bindem\b|\bsodass\b|\bfalls\b|relativ|konjunktion|konditionalsatz|folgesa|cau phu|\bmenh de\b|dai tu quan he/',
         'vergangenheit' => '/(perfekt|perfect)(?!.infinitiv)|prateritum|\bpast\b|vergangen|forming the partizip|partizip ii - useful|erzahltempora|qua khu|cach tao partizip|partizip ii - cac dang/',
-        'adjektiv' => '/adjective (before|endings)|adjektivdeklination|adjektive als nomen|adjectives used as nouns|adjektive nach|after (der|ein) \/|without an article -|before a noun|partizipialattribut|vor dem nomen|duoi tinh tu|tinh tu dung truoc danh tu|^sau (der|ein) \/|so sanh (hon|nhat) truoc danh tu/',
+        'adjektiv' => '/adjective (before|endings)|adjektivdeklination|adjektive als nomen|adjectives used as nouns|adjektive nach|after (der|ein) \/|without an article -|before a noun|partizipialattribut|vor dem nomen|duoi tinh tu|^sau (der|ein) \/|truoc danh tu|tinh tu dung nhu danh tu/',
         'praeposition' => '/preposition|praposition|\b(in|zu|mit|von|bei|seit|gegen|fur|aus|nach) \+ (dativ|accusative|akkusativ|cach [234]\b)|contractions|\bdang rut gon\b|um - am - von|gioi tu/',
-        'konjunktiv' => '/konjunktiv|unreal|irreal|\bals ob\b|^wishes$|^wunsche$|\bkhong co that\b/',
+        'konjunktiv' => '/konjunktiv|unreal|irreal|\bals ob\b|^wishes$|^wunsche$|\bkhong co that\b|^mong uoc$/',
     ];
 
     /** Chữ người học hay gõ (không dấu, chữ thường) => mẫu tương ứng trong tên bài, vì tên bài phần lớn là tiếng Anh hay tiếng Đức. */
@@ -39,8 +39,8 @@ final class MucLucNguPhap
         'dative' => '/dativ|\bcach 3\b/', 'cach 3' => '/dativ|\bcach 3\b/', 'accusative' => '/akkusativ|accusative|\bcach 4\b/', 'akkusativ' => '/akkusativ|accusative|\bcach 4\b/', 'cach 4' => '/akkusativ|accusative|\bcach 4\b/', 'genitive' => '/genitiv|\bcach 2\b/', 'cach 2' => '/genitiv|\bcach 2\b/',
         'trat tu tu' => self::CHU_DE['wortstellung'], 'trat tu cau' => self::CHU_DE['wortstellung'], 'word order' => self::CHU_DE['wortstellung'], 'wortstellung' => self::CHU_DE['wortstellung'],
         'cau phu' => self::CHU_DE['nebensatz'], 'menh de phu' => self::CHU_DE['nebensatz'], 'nebensatz' => self::CHU_DE['nebensatz'], 'nebensatze' => self::CHU_DE['nebensatz'],
-        'menh de quan he' => '/relativ|menh de quan he/', 'dai tu quan he' => '/relativ|menh de quan he/', 'relativsatz' => '/relativ|menh de quan he/', 'relativsatze' => '/relativ|menh de quan he/',
-        'qua khu' => self::CHU_DE['vergangenheit'], 'past' => self::CHU_DE['vergangenheit'], 'past tense' => self::CHU_DE['vergangenheit'], 'perfect' => '/perfekt|perfect/', 'perfekt' => '/perfekt|perfect/',
+        'menh de quan he' => '/relativ|(menh de|dai tu) quan he/', 'dai tu quan he' => '/relativ|(menh de|dai tu) quan he/', 'relativsatz' => '/relativ|(menh de|dai tu) quan he/', 'relativsatze' => '/relativ|(menh de|dai tu) quan he/',
+        'qua khu' => self::CHU_DE['vergangenheit'], 'past' => self::CHU_DE['vergangenheit'], 'past tense' => self::CHU_DE['vergangenheit'], 'perfect' => '/perfekt|perfect|hoan thanh/', 'perfekt' => '/perfekt|perfect|hoan thanh/',
         'tuong lai' => '/futur|zukunft|tuong lai/', 'future' => '/futur|zukunft|tuong lai/',
         'tinh tu' => '/adje[ck]tiv|\btinh tu\b/', 'adjective' => '/adje[ck]tiv|\btinh tu\b/', 'adjectives' => '/adje[ck]tiv|\btinh tu\b/', 'adjektiv' => '/adje[ck]tiv|\btinh tu\b/', 'duoi tinh tu' => self::CHU_DE['adjektiv'], 'adjektivdeklination' => self::CHU_DE['adjektiv'],
         'gioi tu' => self::CHU_DE['praeposition'], 'preposition' => self::CHU_DE['praeposition'], 'prepositions' => self::CHU_DE['praeposition'], 'praposition' => self::CHU_DE['praeposition'], 'prapositionen' => self::CHU_DE['praeposition'],
@@ -50,9 +50,9 @@ final class MucLucNguPhap
         'dong tu khuyet thieu' => '/modal|khuyet thieu/', 'modal' => '/modal|khuyet thieu/', 'modalverb' => '/modal|khuyet thieu/', 'modalverben' => '/modal|khuyet thieu/',
         'dong tu tach' => '/separable|trennbar|vorsilbe|dong tu tach/', 'separable' => '/separable|trennbar|vorsilbe|dong tu tach/', 'trennbare verben' => '/separable|trennbar|vorsilbe|dong tu tach/',
         'phan than' => '/reflexiv|phan than/', 'reflexive' => '/reflexiv|phan than/', 'so nhieu' => '/plural|so nhieu/', 'menh lenh' => '/imperativ|menh lenh/', 'imperative' => '/imperativ|menh lenh/',
-        'cau dieu kien' => '/\bwenn\b|konditional|bedingung|condition|\bfalls\b/', 'conditional' => '/\bwenn\b|konditional|bedingung|condition|\bfalls\b/',
+        'cau dieu kien' => '/\bwenn\b|konditional|bedingung|condition|\bfalls\b|dieu kien/', 'conditional' => '/\bwenn\b|konditional|bedingung|condition|\bfalls\b|dieu kien/',
         'cau hoi' => '/question|frage|cau hoi|tu hoi/', 'dai tu' => '/pronoun|pronomen|dai tu/', 'pronoun' => '/pronoun|pronomen|dai tu/', 'pronouns' => '/pronoun|pronomen|dai tu/',
-        'tu noi' => '/konnektor|connector|konjunktion/', 'lien tu' => '/konnektor|connector|konjunktion/', 'so dem' => '/\bnumbers?\b|zahlen|^so \d|\bdoc so\b|\bso thu tu\b|\bcon so\b/', 'numbers' => '/\bnumbers?\b|zahlen|^so \d|\bdoc so\b|\bso thu tu\b|\bcon so\b/',
+        'tu noi' => '/konnektor|connector|konjunktion|tu noi/', 'lien tu' => '/konnektor|connector|konjunktion|tu noi/', 'so dem' => '/\bnumbers?\b|zahlen|^so \d|\bdoc so\b|\bso thu tu\b|\bcon so\b/', 'numbers' => '/\bnumbers?\b|zahlen|^so \d|\bdoc so\b|\bso thu tu\b|\bcon so\b/',
         'cau gian tiep' => '/indirekt|redewiedergabe|reported|konjunktiv i\b/', 'reported speech' => '/indirekt|redewiedergabe|reported|konjunktiv i\b/',
     ];
 

@@ -1,0 +1,856 @@
+{"k": "lw-p-0001", "de": "Hallo!", "vi": "Xin chào!", "cau": [{"de": "Hallo, ich bin Max.", "vi": "Xin chào, mình là Max."}]}
+{"k": "lw-p-0002", "de": "Guten Morgen!", "vi": "Chào buổi sáng!", "cau": [{"de": "Guten Morgen, Anna!", "vi": "Chào buổi sáng Anna!"}]}
+{"k": "lw-p-0003", "de": "Guten Tag!", "vi": "Xin chào! (ban ngày)", "cau": [{"de": "Guten Tag, Frau Weber!", "vi": "Xin chào chị Weber!"}]}
+{"k": "lw-p-0004", "de": "Guten Abend!", "vi": "Chào buổi tối!", "cau": [{"de": "Guten Abend, Herr Bauer!", "vi": "Chào buổi tối ông Bauer!"}]}
+{"k": "lw-p-0005", "de": "Auf Wiedersehen!", "vi": "Tạm biệt! (lịch sự)", "cau": [{"de": "Auf Wiedersehen, Frau Müller!", "vi": "Tạm biệt chị Müller!"}]}
+{"k": "lw-p-0006", "de": "Tschüss!", "vi": "Tạm biệt! (thân mật)", "cau": [{"de": "Tschüss, bis morgen!", "vi": "Chào nhé, hẹn gặp bạn ngày mai!"}]}
+{"k": "lw-p-0007", "de": "Wiedersehen!", "vi": "Tạm biệt! (nói ngắn, ít trang trọng hơn)", "cau": [{"de": "Wiedersehen, Herr Müller!", "vi": "Tạm biệt ông Müller!"}]}
+{"k": "lw-p-0008", "de": "Grüß Gott!", "vi": "Xin chào! (miền Nam nước Đức, Áo)", "cau": [{"de": "Grüß Gott, Frau Huber!", "vi": "Xin chào chị Huber!"}]}
+{"k": "lw-p-0009", "de": "Wie geht’s? (→ gehen)", "vi": "Bạn khoẻ không?", "cau": [{"de": "Hallo, wie geht’s?", "vi": "Chào bạn, bạn khoẻ không?"}]}
+{"k": "lw-p-0010", "de": "es geht (→ gehen)", "vi": "Cũng tạm ổn.", "cau": [{"de": "Wie geht’s? – Danke, es geht.", "vi": "Bạn khoẻ không? – Cảm ơn, cũng tạm."}]}
+{"k": "lw-p-0011", "de": "danke", "vi": "cảm ơn", "cau": [{"de": "Danke, gut!", "vi": "Cảm ơn, mình khoẻ!"}]}
+{"k": "lw-p-0012", "de": "danke schön", "vi": "cảm ơn nhiều", "cau": [{"de": "Danke schön!", "vi": "Cảm ơn nhiều!"}]}
+{"k": "lw-p-0013", "de": "Vielen Dank!", "vi": "Cảm ơn nhiều!", "cau": [{"de": "Vielen Dank für das Geschenk!", "vi": "Cảm ơn bạn nhiều vì món quà!"}]}
+{"k": "lw-p-0014", "de": "bitte", "vi": "làm ơn; không có gì", "cau": [{"de": "Einen Kaffee, bitte.", "vi": "Cho tôi một ly cà phê ạ."}]}
+{"k": "lw-p-0015", "de": "bitte schön", "vi": "của anh/chị đây; không có gì", "cau": [{"de": "Bitte schön! – Danke!", "vi": "Của bạn đây! – Cảm ơn!"}]}
+{"k": "lw-p-0016", "de": "bitte sehr", "vi": "của anh/chị đây; không có gì ạ", "cau": [{"de": "Bitte sehr, hier ist Ihr Tee.", "vi": "Trà của anh/chị đây ạ."}]}
+{"k": "lw-p-0017", "de": "Entschuldigung!", "vi": "Xin lỗi!; Xin lỗi, cho tôi hỏi", "cau": [{"de": "Entschuldigung, wo ist die Bank?", "vi": "Xin lỗi, ngân hàng ở đâu ạ?"}]}
+{"k": "lw-p-0018", "de": "Wie bitte?", "vi": "Xin lỗi, gì cơ ạ?", "cau": [{"de": "Wie bitte? Ich verstehe nicht.", "vi": "Xin lỗi, gì cơ ạ? Tôi không hiểu."}]}
+{"k": "lw-p-0019", "de": "alles klar", "vi": "được rồi, rõ rồi", "cau": [{"de": "Alles klar, bis morgen!", "vi": "Được rồi, hẹn gặp bạn ngày mai!"}]}
+{"k": "lw-p-0020", "de": "gleichfalls", "vi": "bạn cũng vậy nhé", "cau": [{"de": "Danke, gleichfalls!", "vi": "Cảm ơn, bạn cũng thế nhé!"}]}
+{"k": "lw-p-0021", "de": "ja (Antwort)", "vi": "vâng, đúng, có", "cau": [{"de": "Ja, das ist richtig.", "vi": "Vâng, đúng rồi."}]}
+{"k": "lw-p-0022", "de": "Na?", "vi": "Này!; Sao rồi?", "cau": [{"de": "Na, wie geht’s?", "vi": "Này, dạo này thế nào?"}]}
+{"k": "lw-p-0023", "de": "na gut", "vi": "thôi được", "cau": [{"de": "Na gut, ich komme mit.", "vi": "Thôi được, mình đi cùng."}]}
+{"k": "lw-p-0024", "de": "na ja", "vi": "à thì, cũng tạm", "cau": [{"de": "Na ja, es geht.", "vi": "À thì, cũng tạm."}]}
+{"k": "lw-p-0025", "de": "nein (Antwort)", "vi": "không", "cau": [{"de": "Nein, danke.", "vi": "Không, cảm ơn."}]}
+{"k": "lw-p-0026", "de": "Platz nehmen", "vi": "ngồi xuống", "cau": [{"de": "Nehmen Sie bitte Platz.", "vi": "Mời anh/chị ngồi."}]}
+{"k": "lw-p-0027", "de": "tja", "vi": "ừm… (ngập ngừng)", "cau": [{"de": "Tja, ich weiß nicht.", "vi": "Ừm, tôi không biết."}]}
+{"k": "lw-p-0028", "de": "Wie geht es Ihnen?", "vi": "Anh/chị có khoẻ không? (lịch sự)", "cau": [{"de": "Danke, gut. Und Ihnen?", "vi": "Cảm ơn, tôi khoẻ. Còn anh/chị?"}]}
+{"k": "lw-p-0029", "de": "Wie geht es dir?", "vi": "Bạn khoẻ không? (thân mật)", "cau": [{"de": "Danke, gut. Und dir?", "vi": "Cảm ơn, mình khoẻ. Còn bạn?"}]}
+{"k": "lw-p-0030", "de": "Nicht so gut.", "vi": "Không khoẻ lắm.", "cau": [{"de": "Wie geht's dir? – Nicht so gut, ich bin erkältet.", "vi": "Bạn khoẻ không? – Không khoẻ lắm, mình bị cảm."}]}
+{"k": "lw-p-0031", "de": "Freut mich!", "vi": "Rất vui được gặp bạn!", "cau": [{"de": "Ich bin Lina. – Freut mich, ich heiße Paul.", "vi": "Mình là Lina. – Rất vui được gặp bạn, mình tên là Paul."}]}
+{"k": "lw-p-0032", "de": "Schön, Sie zu sehen!", "vi": "Rất vui được gặp anh/chị! (lịch sự)", "cau": [{"de": "Guten Tag, Frau Koch! Schön, Sie zu sehen!", "vi": "Chào chị Koch! Rất vui được gặp chị!"}]}
+{"k": "lw-p-0033", "de": "Ich heiße ...", "vi": "Tôi tên là …", "cau": [{"de": "Ich heiße Anna.", "vi": "Tôi tên là Anna."}]}
+{"k": "lw-p-0034", "de": "Mein Name ist ...", "vi": "Tên tôi là … (hơi trang trọng)", "cau": [{"de": "Mein Name ist Hansen.", "vi": "Tên tôi là Hansen."}]}
+{"k": "lw-p-0035", "de": "Wie heißen Sie?", "vi": "Anh/chị tên là gì? (lịch sự)", "cau": [{"de": "Ich heiße Meier.", "vi": "Tôi tên là Meier."}]}
+{"k": "lw-p-0036", "de": "Wie heißt du?", "vi": "Bạn tên là gì? (thân mật)", "cau": [{"de": "Ich heiße Tim.", "vi": "Mình tên là Tim."}]}
+{"k": "lw-p-0037", "de": "Woher kommen Sie?", "vi": "Anh/chị đến từ đâu?", "cau": [{"de": "Ich komme aus Vietnam.", "vi": "Mình đến từ Việt Nam."}]}
+{"k": "lw-p-0038", "de": "Wo wohnen Sie?", "vi": "Anh/chị sống ở đâu?", "cau": [{"de": "Ich wohne in Berlin.", "vi": "Tôi sống ở Berlin."}]}
+{"k": "lw-p-0039", "de": "Wie alt bist du?", "vi": "Bạn bao nhiêu tuổi?", "cau": [{"de": "Ich bin zehn Jahre alt.", "vi": "Mình mười tuổi."}]}
+{"k": "lw-p-0040", "de": "Sprechen Sie Deutsch?", "vi": "Anh/chị có nói tiếng Đức không?", "cau": [{"de": "Ja, ein bisschen.", "vi": "Có, một chút ạ."}]}
+{"k": "lw-p-0041", "de": "Ich verstehe nicht.", "vi": "Tôi không hiểu.", "cau": [{"de": "Ich verstehe nicht, was du meinst.", "vi": "Mình không hiểu ý bạn."}]}
+{"k": "lw-p-0042", "de": "Noch einmal, bitte!", "vi": "Xin nhắc lại lần nữa ạ!", "cau": [{"de": "Noch einmal, bitte! Ich habe das Wort nicht verstanden.", "vi": "Xin nhắc lại lần nữa ạ! Tôi chưa hiểu từ đó."}]}
+{"k": "lw-p-0043", "de": "Langsamer, bitte!", "vi": "Nói chậm hơn giúp tôi ạ!", "cau": [{"de": "Langsamer, bitte! Ich lerne erst seit einem Monat Deutsch.", "vi": "Nói chậm hơn giúp tôi ạ! Tôi mới học tiếng Đức được một tháng."}]}
+{"k": "lw-p-0044", "de": "Wie sagt man das auf Deutsch?", "vi": "Cái đó tiếng Đức nói thế nào?", "cau": [{"de": "Man sagt \"Danke\".", "vi": "Người ta nói là “Danke”."}]}
+{"k": "lw-p-0045", "de": "Was bedeutet das?", "vi": "Cái đó nghĩa là gì?", "cau": [{"de": "Das bedeutet: Hier darf man nicht parken.", "vi": "Nghĩa là: ở đây không được đỗ xe."}]}
+{"k": "lw-p-0046", "de": "Wie schreibt man das?", "vi": "Từ đó viết thế nào?", "cau": [{"de": "Mit \"d\", \"a\", \"n\", \"k\", \"e\".", "vi": "Viết là “d”, “a”, “n”, “k”, “e”."}]}
+{"k": "lw-p-0047", "de": "Buchstabieren Sie bitte!", "vi": "Anh/chị đánh vần giúp ạ!", "cau": [{"de": "Buchstabieren Sie bitte Ihren Nachnamen.", "vi": "Anh/chị đánh vần họ của mình giúp tôi ạ."}]}
+{"k": "lw-p-0048", "de": "Bis später!", "vi": "Hẹn gặp lại!", "cau": [{"de": "Ich muss jetzt los. Bis später!", "vi": "Mình phải đi đây. Hẹn gặp lại!"}]}
+{"k": "lw-p-0049", "de": "Bis morgen!", "vi": "Hẹn mai gặp!", "cau": [{"de": "Dann sehen wir uns im Kurs. Bis morgen!", "vi": "Vậy gặp nhau ở lớp nhé. Hẹn gặp bạn ngày mai!"}]}
+{"k": "lw-p-0050", "de": "Bis bald!", "vi": "Hẹn sớm gặp lại!", "cau": [{"de": "Pass gut auf dich auf. Bis bald!", "vi": "Giữ gìn sức khoẻ nhé. Hẹn sớm gặp lại!"}]}
+{"k": "lw-p-0051", "de": "Gute Nacht!", "vi": "Chúc ngủ ngon!", "cau": [{"de": "Ich gehe jetzt schlafen. Gute Nacht!", "vi": "Mình đi ngủ đây. Chúc ngủ ngon!"}]}
+{"k": "lw-p-0052", "de": "Schönen Tag noch!", "vi": "Chúc một ngày tốt lành!", "cau": [{"de": "Danke für Ihren Einkauf. Schönen Tag noch!", "vi": "Cảm ơn anh/chị đã mua hàng. Chúc một ngày tốt lành!"}]}
+{"k": "lw-p-0053", "de": "Schönes Wochenende!", "vi": "Chúc cuối tuần vui vẻ!", "cau": [{"de": "Wir sehen uns am Montag. Schönes Wochenende!", "vi": "Thứ Hai gặp nhau nhé. Chúc cuối tuần vui vẻ!"}]}
+{"k": "lw-p-0054", "de": "Guten Appetit!", "vi": "Chúc ngon miệng!", "cau": [{"de": "Das Essen ist fertig. Guten Appetit!", "vi": "Đồ ăn xong rồi. Chúc ngon miệng!"}]}
+{"k": "lw-p-0055", "de": "Gesundheit!", "vi": "Sức khoẻ nhé! (nói khi ai đó hắt hơi)", "cau": [{"de": "Hatschi! – Gesundheit!", "vi": "Hắt xì! – Chúc sức khoẻ!"}]}
+{"k": "lw-p-0056", "de": "Willkommen!", "vi": "Chào mừng!", "cau": [{"de": "Herzlich willkommen in unserem Team!", "vi": "Chào mừng bạn đến với nhóm chúng tôi!"}]}
+{"k": "lw-p-0057", "de": "Viel Glück!", "vi": "Chúc may mắn!", "cau": [{"de": "Morgen ist deine Prüfung? Viel Glück!", "vi": "Mai bạn thi à? Chúc may mắn!"}]}
+{"k": "lw-p-0058", "de": "Viel Spaß!", "vi": "Chúc vui vẻ nhé!", "cau": [{"de": "Viel Spaß auf dem Konzert!", "vi": "Chúc bạn đi xem hoà nhạc vui vẻ!"}]}
+{"k": "lw-p-0059", "de": "Gute Reise! / Gute Fahrt!", "vi": "Đi đường vui vẻ nhé!", "cau": [{"de": "Gute Fahrt und ruf mich an, wenn du da bist!", "vi": "Đi đường bình an nhé, đến nơi thì gọi cho mình!"}]}
+{"k": "lw-p-0060", "de": "Gute Besserung!", "vi": "Chúc mau khoẻ!", "cau": [{"de": "Du bist krank? Gute Besserung!", "vi": "Bạn ốm à? Mau khoẻ nhé!"}]}
+{"k": "lw-p-0061", "de": "Alles Gute!", "vi": "Chúc mọi điều tốt đẹp!", "cau": [{"de": "Alles Gute für deinen neuen Job!", "vi": "Chúc bạn mọi điều tốt đẹp ở công việc mới!"}]}
+{"k": "lw-p-0062", "de": "Herzlichen Glückwunsch! / Gratulation!", "vi": "Chúc mừng nhé!", "cau": [{"de": "Du hast die Prüfung bestanden? Herzlichen Glückwunsch!", "vi": "Bạn thi đỗ rồi à? Chúc mừng nhé!"}]}
+{"k": "lw-p-0063", "de": "Kein Problem!", "vi": "Không sao đâu!", "cau": [{"de": "Kannst du kurz warten? – Kein Problem!", "vi": "Bạn đợi một chút được không? – Không vấn đề gì!"}]}
+{"k": "lw-p-0064", "de": "Nichts zu danken!", "vi": "Có gì đâu!", "cau": [{"de": "Danke für die Hilfe! – Nichts zu danken!", "vi": "Cảm ơn bạn đã giúp! – Có gì đâu!"}]}
+{"k": "lw-p-0065", "de": "Vielen Dank für Ihre Hilfe!", "vi": "Cảm ơn anh/chị nhiều vì đã giúp đỡ!", "cau": [{"de": "Vielen Dank für Ihre Hilfe beim Ausfüllen des Formulars.", "vi": "Cảm ơn anh/chị nhiều vì đã giúp tôi điền biểu mẫu."}]}
+{"k": "lw-p-0066", "de": "Das ist nett von Ihnen.", "vi": "Anh/chị tử tế quá.", "cau": [{"de": "Sie können gern hier warten. – Das ist nett von Ihnen.", "vi": "Anh/chị cứ đợi ở đây ạ. – Anh/chị tử tế quá."}]}
+{"k": "lw-p-0067", "de": "die ganze Familie", "vi": "cả nhà", "cau": [{"de": "Die ganze Familie kommt.", "vi": "Cả nhà cùng đến."}]}
+{"k": "lw-p-0068", "de": "geboren (sein)", "vi": "sinh ra", "cau": [{"de": "Ich bin 1990 geboren.", "vi": "Tôi sinh năm 1990."}]}
+{"k": "lw-p-0069", "de": "zu zweit", "vi": "hai người với nhau, theo cặp", "cau": [{"de": "Arbeiten Sie zu zweit.", "vi": "Anh/chị hãy làm việc theo cặp."}]}
+{"k": "lw-p-0070", "de": "Das ist mein/meine ...", "vi": "Đây là … của tôi (giới thiệu người)", "cau": [{"de": "Das ist meine Mutter.", "vi": "Đây là mẹ tôi."}]}
+{"k": "lw-p-0071", "de": "Darf ich vorstellen?", "vi": "Cho phép tôi giới thiệu", "cau": [{"de": "Darf ich vorstellen? Das ist meine Kollegin Jana.", "vi": "Cho phép tôi giới thiệu: đây là đồng nghiệp của tôi, Jana."}]}
+{"k": "lw-p-0072", "de": "Das ist mein Freund Tom.", "vi": "Đây là Tom, bạn tôi.", "cau": [{"de": "Das ist mein Freund Tom. Wir kennen uns schon lange.", "vi": "Đây là Tom, bạn tôi. Chúng tôi quen nhau lâu rồi."}]}
+{"k": "lw-p-0073", "de": "Hast du Geschwister?", "vi": "Bạn có anh chị em không?", "cau": [{"de": "Ja, ich habe einen Bruder und eine Schwester.", "vi": "Có, mình có một anh trai và một chị gái."}]}
+{"k": "lw-p-0074", "de": "Wie viele Kinder haben Sie?", "vi": "Anh/chị có mấy con?", "cau": [{"de": "Ich habe zwei Kinder.", "vi": "Tôi có hai con."}]}
+{"k": "lw-p-0075", "de": "Sind Sie verheiratet?", "vi": "Anh/chị kết hôn chưa?", "cau": [{"de": "Ja, ich bin verheiratet.", "vi": "Rồi, tôi đã kết hôn."}]}
+{"k": "lw-p-0076", "de": "Ich bin ... (verheiratet / ledig)", "vi": "Tôi … (đã kết hôn / còn độc thân)", "cau": [{"de": "Ich bin ledig.", "vi": "Mình còn độc thân."}]}
+{"k": "lw-p-0077", "de": "Meine Familie ist (groß / klein).", "vi": "Gia đình tôi (đông / ít người).", "cau": [{"de": "Meine Familie ist groß.", "vi": "Gia đình tôi đông người."}]}
+{"k": "lw-p-0078", "de": "Ich habe einen Bruder / eine Schwester.", "vi": "Tôi có một anh trai / một chị gái.", "cau": [{"de": "Ich habe eine Schwester.", "vi": "Tôi có một chị gái."}]}
+{"k": "lw-p-0079", "de": "Wir sind zu viert.", "vi": "Chúng tôi có bốn người.", "cau": [{"de": "Wir sind zu viert. Haben Sie noch einen Tisch frei?", "vi": "Chúng tôi có bốn người. Anh/chị còn bàn trống không ạ?"}]}
+{"k": "lw-p-0080", "de": "Wer ist das?", "vi": "Ai đó?", "cau": [{"de": "Das ist meine Tante.", "vi": "Đó là dì tôi."}]}
+{"k": "lw-p-0081", "de": "... ist mein Nachbar / meine Nachbarin.", "vi": "… là hàng xóm của tôi.", "cau": [{"de": "Frau Huber ist meine Nachbarin.", "vi": "Chị Huber là hàng xóm của tôi."}]}
+{"k": "lw-p-0082", "de": "... Jahre lang", "vi": "suốt … năm", "cau": [{"de": "Er hat zehn Jahre lang hier gewohnt.", "vi": "Anh ấy đã sống ở đây suốt mười năm."}]}
+{"k": "lw-p-0083", "de": "am Montag", "vi": "vào thứ Hai", "cau": [{"de": "Am Montag habe ich Unterricht.", "vi": "Thứ Hai tôi có giờ học."}]}
+{"k": "lw-p-0084", "de": "es ist (Uhrzeit)", "vi": "bây giờ là … giờ", "cau": [{"de": "Es ist halb neun.", "vi": "Bây giờ là tám rưỡi."}]}
+{"k": "lw-p-0085", "de": "im Jahr 2000", "vi": "vào năm 2000", "cau": [{"de": "Im Jahr 2000 war ich in Berlin.", "vi": "Năm 2000 tôi ở Berlin."}]}
+{"k": "lw-p-0086", "de": "im Moment", "vi": "hiện giờ", "cau": [{"de": "Im Moment habe ich keine Zeit.", "vi": "Hiện giờ tôi không có thời gian."}]}
+{"k": "lw-p-0087", "de": "jeden Tag", "vi": "mỗi ngày", "cau": [{"de": "Ich lerne jeden Tag Deutsch.", "vi": "Ngày nào tôi cũng học tiếng Đức."}]}
+{"k": "lw-p-0088", "de": "letzte Woche", "vi": "tuần trước", "cau": [{"de": "Letzte Woche war ich krank.", "vi": "Tuần trước mình bị ốm."}]}
+{"k": "lw-p-0089", "de": "letztes Jahr", "vi": "năm ngoái", "cau": [{"de": "Letztes Jahr war ich in Berlin.", "vi": "Năm ngoái tôi ở Berlin."}]}
+{"k": "lw-p-0090", "de": "schon einmal", "vi": "đã từng", "cau": [{"de": "Waren Sie schon einmal in Berlin?", "vi": "Anh/chị đã từng đến Berlin chưa?"}]}
+{"k": "lw-p-0091", "de": "um ... Uhr", "vi": "lúc … giờ", "cau": [{"de": "Ich stehe um 7 Uhr auf.", "vi": "Tôi dậy lúc 7 giờ."}]}
+{"k": "lw-p-0092", "de": "um wie viel Uhr", "vi": "lúc mấy giờ", "cau": [{"de": "Um wie viel Uhr beginnt der Film?", "vi": "Phim bắt đầu lúc mấy giờ?"}]}
+{"k": "lw-p-0093", "de": "Viertel vor / nach (drei)", "vi": "kém / quá mười lăm phút (ba giờ)", "cau": [{"de": "Der Zug fährt um Viertel vor drei ab.", "vi": "Tàu khởi hành lúc ba giờ kém mười lăm."}]}
+{"k": "lw-p-0094", "de": "von ... bis", "vi": "từ … đến", "cau": [{"de": "Ich arbeite von 8 bis 16 Uhr.", "vi": "Tôi làm việc từ 8 đến 16 giờ."}]}
+{"k": "lw-p-0095", "de": "wie früher", "vi": "như trước đây", "cau": [{"de": "Alles ist wie früher.", "vi": "Mọi thứ vẫn như trước đây."}]}
+{"k": "lw-p-0096", "de": "wie immer", "vi": "như mọi khi", "cau": [{"de": "Er ist wie immer müde.", "vi": "Anh ấy mệt như mọi khi."}]}
+{"k": "lw-p-0097", "de": "Wie viel Uhr ist es?", "vi": "Bây giờ là mấy giờ?", "cau": [{"de": "Es ist Viertel nach drei.", "vi": "Bây giờ là ba giờ mười lăm."}]}
+{"k": "lw-p-0098", "de": "Wie spät ist es?", "vi": "Mấy giờ rồi?", "cau": [{"de": "Es ist halb drei.", "vi": "Bây giờ là hai rưỡi."}]}
+{"k": "lw-p-0099", "de": "Es ist halb drei.", "vi": "Bây giờ là hai rưỡi. (2:30)", "cau": [{"de": "Es ist halb drei. Der Kurs beginnt in zehn Minuten.", "vi": "Bây giờ là hai rưỡi. Mười phút nữa khoá học bắt đầu."}]}
+{"k": "lw-p-0100", "de": "Es ist Viertel nach acht.", "vi": "Bây giờ là tám giờ mười lăm.", "cau": [{"de": "Es ist Viertel nach acht. Ich muss los.", "vi": "Tám giờ mười lăm rồi. Tôi phải đi đây."}]}
+{"k": "lw-p-0101", "de": "Es ist Viertel vor acht.", "vi": "Bây giờ là tám giờ kém mười lăm.", "cau": [{"de": "Es ist Viertel vor acht. Der Laden öffnet gleich.", "vi": "Bây giờ là tám giờ kém mười lăm. Cửa hàng sắp mở cửa."}]}
+{"k": "lw-p-0102", "de": "Es ist fünf vor zwölf.", "vi": "Bây giờ là mười hai giờ kém năm.", "cau": [{"de": "Es ist fünf vor zwölf. Gleich beginnt die Mittagspause.", "vi": "Mười hai giờ kém năm rồi. Sắp đến giờ nghỉ trưa."}]}
+{"k": "lw-p-0103", "de": "Um wie viel Uhr beginnt der Kurs?", "vi": "Khoá học bắt đầu lúc mấy giờ?", "cau": [{"de": "Um neun Uhr.", "vi": "Lúc chín giờ."}]}
+{"k": "lw-p-0104", "de": "Welcher Tag ist heute?", "vi": "Hôm nay là thứ mấy?", "cau": [{"de": "Heute ist Montag.", "vi": "Hôm nay là thứ Hai."}]}
+{"k": "lw-p-0105", "de": "Welches Datum haben wir heute?", "vi": "Hôm nay là ngày bao nhiêu?", "cau": [{"de": "Heute ist der fünfte November.", "vi": "Hôm nay là ngày mùng năm tháng Mười Một."}]}
+{"k": "lw-p-0106", "de": "Wann hast du Geburtstag?", "vi": "Sinh nhật bạn khi nào?", "cau": [{"de": "Ich habe im Mai Geburtstag.", "vi": "Sinh nhật mình vào tháng Năm."}]}
+{"k": "lw-p-0107", "de": "Ich habe am ersten Mai Geburtstag.", "vi": "Sinh nhật mình là ngày mùng một tháng Năm.", "cau": [{"de": "Ich habe am ersten Mai Geburtstag. Wann hast du Geburtstag?", "vi": "Sinh nhật mình là ngày mùng một tháng Năm. Còn sinh nhật bạn khi nào?"}]}
+{"k": "lw-p-0108", "de": "Am Montag / Am Wochenende ...", "vi": "Vào thứ Hai / Vào cuối tuần …", "cau": [{"de": "Am Wochenende schlafe ich lange.", "vi": "Cuối tuần tôi ngủ nướng."}]}
+{"k": "lw-p-0109", "de": "Im Januar / im Sommer ...", "vi": "Vào tháng Một / vào mùa hè …", "cau": [{"de": "Im Sommer fahre ich ans Meer.", "vi": "Mùa hè tôi đi biển."}]}
+{"k": "lw-p-0110", "de": "Heute ist es warm.", "vi": "Hôm nay trời ấm.", "cau": [{"de": "Heute ist es warm. Ich brauche keine Jacke.", "vi": "Hôm nay trời ấm. Tôi không cần áo khoác."}]}
+{"k": "lw-p-0111", "de": "vor einer Woche", "vi": "một tuần trước", "cau": [{"de": "Ich bin vor einer Woche nach Köln gezogen.", "vi": "Tôi chuyển đến Köln một tuần trước."}]}
+{"k": "lw-p-0112", "de": "in einer Woche", "vi": "một tuần nữa", "cau": [{"de": "In einer Woche beginnen die Ferien.", "vi": "Một tuần nữa là bắt đầu kỳ nghỉ."}]}
+{"k": "lw-p-0113", "de": "jeden Morgen", "vi": "mỗi buổi sáng", "cau": [{"de": "Ich trinke jeden Morgen einen Kaffee.", "vi": "Sáng nào tôi cũng uống một ly cà phê."}]}
+{"k": "lw-p-0114", "de": "zweimal in der Woche", "vi": "hai lần một tuần", "cau": [{"de": "Wir haben zweimal in der Woche Deutschunterricht.", "vi": "Mỗi tuần chúng tôi học tiếng Đức hai buổi."}]}
+{"k": "lw-p-0115", "de": "Wie viel / Was kostet das?", "vi": "Cái đó bao nhiêu tiền?", "cau": [{"de": "Das kostet zehn Euro.", "vi": "Cái đó giá mười euro."}]}
+{"k": "lw-p-0116", "de": "Wie ist das Wetter?", "vi": "Thời tiết thế nào?", "cau": [{"de": "Es ist sonnig.", "vi": "Trời nắng."}]}
+{"k": "lw-p-0117", "de": "Es regnet.", "vi": "Trời đang mưa.", "cau": [{"de": "Es regnet. Nimm einen Schirm mit!", "vi": "Trời đang mưa. Mang ô theo nhé!"}]}
+{"k": "lw-p-0118", "de": "Es schneit.", "vi": "Tuyết đang rơi.", "cau": [{"de": "Es schneit seit heute Morgen.", "vi": "Tuyết rơi từ sáng nay."}]}
+{"k": "lw-p-0119", "de": "Die Sonne scheint.", "vi": "Trời nắng.", "cau": [{"de": "Die Sonne scheint. Gehen wir raus?", "vi": "Trời nắng rồi. Mình ra ngoài nhé?"}]}
+{"k": "lw-p-0120", "de": "Es ist heiß / kalt / warm / kühl.", "vi": "Trời nóng / lạnh / ấm / mát.", "cau": [{"de": "Es ist heute kühl, aber gestern war es heiß.", "vi": "Hôm nay trời mát, nhưng hôm qua thì nóng."}]}
+{"k": "lw-p-0121", "de": "Es sind zehn Grad.", "vi": "Trời mười độ.", "cau": [{"de": "Draußen sind es zehn Grad.", "vi": "Ngoài trời mười độ."}]}
+{"k": "lw-p-0122", "de": "Morgen wird es ... (regnen / schneien).", "vi": "Ngày mai trời sẽ … (mưa / có tuyết).", "cau": [{"de": "Morgen wird es regnen.", "vi": "Ngày mai trời sẽ mưa."}]}
+{"k": "lw-p-0123", "de": "Bei Regen bleibe ich zu Hause.", "vi": "Trời mưa thì tôi ở nhà.", "cau": [{"de": "Bei Regen bleibe ich lieber zu Hause.", "vi": "Trời mưa thì tôi thích ở nhà hơn."}]}
+{"k": "lw-p-0124", "de": "Hast du ein Haustier?", "vi": "Bạn có nuôi thú cưng không?", "cau": [{"de": "Ja, ich habe einen Hund.", "vi": "Có, mình nuôi một con chó."}]}
+{"k": "lw-p-0125", "de": "Mein Hund / Meine Katze heißt ...", "vi": "Con chó / con mèo của tôi tên là …", "cau": [{"de": "Mein Hund heißt Rex.", "vi": "Con chó của tôi tên là Rex."}]}
+{"k": "lw-p-0126", "de": "Der Hund spielt im Garten.", "vi": "Con chó chơi trong vườn.", "cau": [{"de": "Der Hund spielt mit einem Ball im Garten.", "vi": "Con chó chơi bóng trong vườn."}]}
+{"k": "lw-p-0127", "de": "Die Katze schläft auf dem Sofa.", "vi": "Con mèo ngủ trên ghế sofa.", "cau": [{"de": "Die Katze schläft schon den ganzen Nachmittag auf dem Sofa.", "vi": "Con mèo ngủ trên ghế sofa suốt cả buổi chiều."}]}
+{"k": "lw-p-0128", "de": "Ich habe Angst vor Hunden.", "vi": "Tôi sợ chó.", "cau": [{"de": "Ich habe Angst vor großen Hunden.", "vi": "Tôi sợ chó to."}]}
+{"k": "lw-p-0129", "de": "Essen machen", "vi": "nấu ăn", "cau": [{"de": "Wer macht heute das Essen?", "vi": "Hôm nay ai nấu ăn?"}]}
+{"k": "lw-p-0130", "de": "Hunger haben", "vi": "đói", "cau": [{"de": "Hast du Hunger?", "vi": "Bạn có đói không?"}]}
+{"k": "lw-p-0131", "de": "ich hätte gern (→ haben)", "vi": "cho tôi …, tôi muốn … (lịch sự)", "cau": [{"de": "Ich hätte gern einen Tee.", "vi": "Cho tôi một ly trà ạ."}]}
+{"k": "lw-p-0132", "de": "klein schneiden", "vi": "thái nhỏ", "cau": [{"de": "Schneiden Sie die Zwiebel klein.", "vi": "Anh/chị thái nhỏ hành tây."}]}
+{"k": "lw-p-0133", "de": "zu Abend essen", "vi": "ăn tối", "cau": [{"de": "Wir essen um 19 Uhr zu Abend.", "vi": "Chúng tôi ăn tối lúc 19 giờ."}]}
+{"k": "lw-p-0134", "de": "zu Mittag essen", "vi": "ăn trưa", "cau": [{"de": "Wir essen um 12 Uhr zu Mittag.", "vi": "Chúng tôi ăn trưa lúc 12 giờ."}]}
+{"k": "lw-p-0135", "de": "Ich habe Hunger / Durst.", "vi": "Tôi đói / khát.", "cau": [{"de": "Ich habe Hunger und brauche etwas zu essen.", "vi": "Tôi đói và cần ăn gì đó."}]}
+{"k": "lw-p-0136", "de": "Ich möchte ...", "vi": "Tôi muốn …", "cau": [{"de": "Ich möchte einen Kaffee, bitte.", "vi": "Cho tôi một ly cà phê ạ."}]}
+{"k": "lw-p-0137", "de": "Ich esse gern ... / Ich trinke gern ...", "vi": "Tôi thích ăn … / Tôi thích uống …", "cau": [{"de": "Ich esse gern Pizza.", "vi": "Tôi thích ăn pizza."}]}
+{"k": "lw-p-0138", "de": "Ich esse nicht gern ...", "vi": "Tôi không thích ăn …", "cau": [{"de": "Ich esse nicht gern Fisch.", "vi": "Tôi không thích ăn cá."}]}
+{"k": "lw-p-0139", "de": "Was möchten Sie trinken?", "vi": "Anh/chị muốn uống gì ạ?", "cau": [{"de": "Ein Wasser, bitte.", "vi": "Cho tôi một ly nước ạ."}]}
+{"k": "lw-p-0140", "de": "Was essen Sie gern?", "vi": "Anh/chị thích ăn gì?", "cau": [{"de": "Ich esse gern Reis.", "vi": "Tôi thích ăn cơm."}]}
+{"k": "lw-p-0141", "de": "Die Speisekarte, bitte!", "vi": "Cho tôi xem thực đơn ạ!", "cau": [{"de": "Die Speisekarte, bitte! – Natürlich, hier ist sie.", "vi": "Cho tôi xem thực đơn ạ! – Vâng, thực đơn đây ạ."}]}
+{"k": "lw-p-0142", "de": "Ich nehme die Suppe.", "vi": "Tôi lấy món súp.", "cau": [{"de": "Ich nehme die Suppe und ein Glas Wasser.", "vi": "Tôi lấy món súp và một ly nước."}]}
+{"k": "lw-p-0143", "de": "Zahlen, bitte! / Die Rechnung, bitte!", "vi": "Cho tôi tính tiền ạ!", "cau": [{"de": "Die Rechnung, bitte! – Kommt sofort.", "vi": "Cho tôi xin hoá đơn ạ! – Có ngay ạ."}]}
+{"k": "lw-p-0144", "de": "Zusammen oder getrennt?", "vi": "Trả chung hay riêng ạ?", "cau": [{"de": "Zahlen Sie zusammen oder getrennt? – Getrennt, bitte.", "vi": "Anh/chị trả chung hay riêng ạ? – Trả riêng ạ."}]}
+{"k": "lw-p-0145", "de": "Stimmt so!", "vi": "Không cần thối lại ạ!", "cau": [{"de": "Das macht 18 Euro. – Hier sind 20. Stimmt so!", "vi": "Hết 18 euro ạ. – 20 đây ạ. Không cần thối lại!"}]}
+{"k": "lw-p-0146", "de": "Das schmeckt gut.", "vi": "Món này ngon.", "cau": [{"de": "Das schmeckt richtig gut! Hast du das selbst gekocht?", "vi": "Ngon thật đấy! Bạn tự nấu à?"}]}
+{"k": "lw-p-0147", "de": "Das schmeckt mir nicht.", "vi": "Tôi thấy không ngon.", "cau": [{"de": "Das schmeckt mir nicht. Es ist zu salzig.", "vi": "Tôi thấy không ngon. Mặn quá."}]}
+{"k": "lw-p-0148", "de": "Haben Sie einen Tisch für zwei Personen?", "vi": "Anh/chị còn bàn cho hai người không ạ?", "cau": [{"de": "Ja, kommen Sie bitte mit.", "vi": "Còn ạ, mời anh/chị đi theo tôi."}]}
+{"k": "lw-p-0149", "de": "Einen Tisch für vier Personen, bitte.", "vi": "Cho tôi một bàn bốn người ạ.", "cau": [{"de": "Einen Tisch für vier Personen, bitte. – Haben Sie reserviert?", "vi": "Cho tôi một bàn bốn người ạ. – Anh/chị có đặt trước không ạ?"}]}
+{"k": "lw-p-0150", "de": "Ich bin Vegetarier / Vegetarierin.", "vi": "Tôi ăn chay.", "cau": [{"de": "Ich bin Vegetarierin. Haben Sie etwas ohne Fleisch?", "vi": "Tôi ăn chay. Anh/chị có món nào không thịt không ạ?"}]}
+{"k": "lw-p-0151", "de": "Noch einen Kaffee, bitte!", "vi": "Cho tôi thêm một ly cà phê ạ!", "cau": [{"de": "Noch einen Kaffee, bitte! – Sehr gern.", "vi": "Cho tôi thêm một ly cà phê ạ! – Vâng, có ngay ạ."}]}
+{"k": "lw-p-0152", "de": "Ich koche heute Abend.", "vi": "Tối nay tôi nấu ăn.", "cau": [{"de": "Ich koche heute Abend Nudeln. Möchtest du mitessen?", "vi": "Tối nay mình nấu mì. Bạn ăn cùng không?"}]}
+{"k": "lw-p-0153", "de": "Mahlzeit!", "vi": "Chúc ngon miệng! (nói vào bữa trưa)", "cau": [{"de": "Mahlzeit! – Danke, dir auch!", "vi": "Chúc ngon miệng! – Cảm ơn, bạn cũng thế nhé!"}]}
+{"k": "lw-p-0154", "de": "etwas anderes", "vi": "cái khác, thứ khác", "cau": [{"de": "Ich möchte etwas anderes.", "vi": "Tôi muốn cái khác."}]}
+{"k": "lw-p-0155", "de": "Wie viel kostet das zusammen?", "vi": "Tất cả hết bao nhiêu ạ?", "cau": [{"de": "Das macht zwölf Euro.", "vi": "Hết mười hai euro ạ."}]}
+{"k": "lw-p-0156", "de": "Das ist zu teuer.", "vi": "Cái đó đắt quá.", "cau": [{"de": "Das ist mir zu teuer. Haben Sie etwas Günstigeres?", "vi": "Đắt quá với tôi. Anh/chị có cái nào rẻ hơn không ạ?"}]}
+{"k": "lw-p-0157", "de": "Das ist billig.", "vi": "Cái đó rẻ.", "cau": [{"de": "Das ist aber billig! Ist die Jacke im Angebot?", "vi": "Rẻ thế! Cái áo khoác đang khuyến mãi à?"}]}
+{"k": "lw-p-0158", "de": "Haben Sie das auch in Blau?", "vi": "Cái này có màu xanh không ạ?", "cau": [{"de": "Haben Sie das auch in Blau? – Ja, einen Moment.", "vi": "Cái này có màu xanh không ạ? – Có, đợi tôi một chút."}]}
+{"k": "lw-p-0159", "de": "Ich suche ein Geschenk.", "vi": "Tôi đang tìm một món quà.", "cau": [{"de": "Ich suche ein Geschenk für meine Schwester.", "vi": "Tôi đang tìm một món quà cho em gái."}]}
+{"k": "lw-p-0160", "de": "Ich nehme das.", "vi": "Tôi lấy cái này.", "cau": [{"de": "Das gefällt mir. Ich nehme das.", "vi": "Tôi thích cái này. Tôi lấy cái này."}]}
+{"k": "lw-p-0161", "de": "Kann ich mit Karte zahlen?", "vi": "Tôi trả bằng thẻ được không ạ?", "cau": [{"de": "Kann ich mit Karte zahlen? – Ja, natürlich.", "vi": "Tôi trả bằng thẻ được không ạ? – Vâng, được ạ."}]}
+{"k": "lw-p-0162", "de": "Nur bar, bitte.", "vi": "Chỉ nhận tiền mặt ạ.", "cau": [{"de": "Kann ich mit Karte zahlen? – Nur bar, bitte.", "vi": "Tôi trả bằng thẻ được không ạ? – Chỉ nhận tiền mặt ạ."}]}
+{"k": "lw-p-0163", "de": "Wo ist die Kasse?", "vi": "Quầy thanh toán ở đâu ạ?", "cau": [{"de": "Dort hinten.", "vi": "Ở đằng sau kia ạ."}]}
+{"k": "lw-p-0164", "de": "Brauchen Sie eine Tüte?", "vi": "Anh/chị có cần túi không ạ?", "cau": [{"de": "Brauchen Sie eine Tüte? – Nein, danke.", "vi": "Anh/chị có cần túi không ạ? – Không, cảm ơn."}]}
+{"k": "lw-p-0165", "de": "Sonst noch etwas?", "vi": "Còn gì nữa không ạ?", "cau": [{"de": "Sonst noch etwas? – Ja, zwei Brötchen, bitte.", "vi": "Còn gì nữa không ạ? – Có, cho tôi hai cái bánh mì nhỏ ạ."}]}
+{"k": "lw-p-0166", "de": "Das ist alles, danke.", "vi": "Thế thôi ạ, cảm ơn.", "cau": [{"de": "Das ist alles, danke. – Dann macht das 12 Euro.", "vi": "Thế thôi ạ, cảm ơn. – Vậy hết 12 euro ạ."}]}
+{"k": "lw-p-0167", "de": "Ich möchte ein Kilo Äpfel.", "vi": "Cho tôi một ki-lô táo ạ.", "cau": [{"de": "Ich möchte ein Kilo Äpfel und zwei Birnen.", "vi": "Cho tôi một ki-lô táo và hai quả lê ạ."}]}
+{"k": "lw-p-0168", "de": "Haben Sie Angebote?", "vi": "Anh/chị có hàng khuyến mãi không ạ?", "cau": [{"de": "Haben Sie diese Woche besondere Angebote?", "vi": "Tuần này anh/chị có khuyến mãi gì đặc biệt không ạ?"}]}
+{"k": "lw-p-0169", "de": "Ich brauche Hilfe.", "vi": "Tôi cần giúp đỡ.", "cau": [{"de": "Entschuldigung, ich brauche Hilfe. Wo finde ich die Kasse?", "vi": "Xin lỗi, tôi cần giúp ạ. Quầy thanh toán ở đâu ạ?"}]}
+{"k": "lw-p-0170", "de": "Ich möchte ... umtauschen.", "vi": "Tôi muốn đổi …", "cau": [{"de": "Ich möchte die Hose umtauschen.", "vi": "Tôi muốn đổi cái quần."}]}
+{"k": "lw-p-0171", "de": "Welche Größe haben Sie?", "vi": "Anh/chị mặc cỡ nào?", "cau": [{"de": "Größe 38.", "vi": "Cỡ 38 ạ."}]}
+{"k": "lw-p-0172", "de": "Kann ich das anprobieren?", "vi": "Tôi mặc thử được không?", "cau": [{"de": "Kann ich das anprobieren? – Ja, die Kabine ist dort.", "vi": "Tôi thử cái này được không ạ? – Được ạ, phòng thử đồ ở kia."}]}
+{"k": "lw-p-0173", "de": "Das steht dir gut.", "vi": "Cái đó hợp với bạn lắm.", "cau": [{"de": "Der Mantel steht dir richtig gut.", "vi": "Cái áo khoác dài này rất hợp với bạn."}]}
+{"k": "lw-p-0174", "de": "Das passt mir nicht.", "vi": "Cái này tôi mặc không vừa.", "cau": [{"de": "Die Hose passt mir nicht. Sie ist zu eng.", "vi": "Cái quần này tôi mặc không vừa. Nó chật quá."}]}
+{"k": "lw-p-0175", "de": "Es ist zu groß / zu klein.", "vi": "Nó rộng quá / nhỏ quá.", "cau": [{"de": "Das Hemd ist zu groß. Haben Sie eine kleinere Größe?", "vi": "Cái áo sơ mi rộng quá. Anh/chị có cỡ nhỏ hơn không ạ?"}]}
+{"k": "lw-p-0176", "de": "Meine Lieblingsfarbe ist Blau.", "vi": "Màu tôi thích nhất là xanh dương.", "cau": [{"de": "Meine Lieblingsfarbe ist Blau. Und deine?", "vi": "Màu mình thích nhất là xanh dương. Còn bạn?"}]}
+{"k": "lw-p-0177", "de": "Ich trage gern Jeans.", "vi": "Tôi thích mặc quần jeans.", "cau": [{"de": "Ich trage gern Jeans, weil sie bequem sind.", "vi": "Tôi thích mặc quần jeans vì nó thoải mái."}]}
+{"k": "lw-p-0178", "de": "Im Winter brauche ich eine Jacke.", "vi": "Mùa đông tôi cần áo khoác.", "cau": [{"de": "Im Winter brauche ich eine warme Jacke.", "vi": "Mùa đông tôi cần một cái áo khoác ấm."}]}
+{"k": "lw-p-0179", "de": "das Bett machen / Betten machen", "vi": "dọn giường", "cau": [{"de": "Ich mache jeden Morgen das Bett.", "vi": "Sáng nào tôi cũng dọn giường."}]}
+{"k": "lw-p-0180", "de": "zu Hause (sein)", "vi": "(ở) nhà", "cau": [{"de": "Ich bin heute zu Hause.", "vi": "Hôm nay tôi ở nhà."}]}
+{"k": "lw-p-0181", "de": "Wo wohnst du?", "vi": "Bạn sống ở đâu?", "cau": [{"de": "Ich wohne in einer Wohnung in Köln.", "vi": "Mình sống ở một căn hộ ở Köln."}]}
+{"k": "lw-p-0182", "de": "Ich wohne in einem Haus / einer Wohnung.", "vi": "Tôi sống ở nhà riêng / căn hộ.", "cau": [{"de": "Ich wohne in einer Wohnung.", "vi": "Tôi sống ở căn hộ."}]}
+{"k": "lw-p-0183", "de": "Die Wohnung hat ... Zimmer.", "vi": "Căn hộ có … phòng.", "cau": [{"de": "Die Wohnung hat drei Zimmer.", "vi": "Căn hộ có ba phòng."}]}
+{"k": "lw-p-0184", "de": "Wie viel kostet die Miete?", "vi": "Tiền thuê nhà bao nhiêu?", "cau": [{"de": "Die Miete beträgt 600 Euro im Monat.", "vi": "Tiền thuê là 600 euro một tháng."}]}
+{"k": "lw-p-0185", "de": "Ist die Wohnung noch frei?", "vi": "Căn hộ còn trống không ạ?", "cau": [{"de": "Ja, Sie können sie morgen sehen.", "vi": "Còn ạ, ngày mai anh/chị có thể đến xem."}]}
+{"k": "lw-p-0186", "de": "Ich suche eine Wohnung.", "vi": "Tôi đang tìm một căn hộ.", "cau": [{"de": "Ich suche eine Wohnung in der Nähe vom Bahnhof.", "vi": "Tôi đang tìm một căn hộ gần nhà ga."}]}
+{"k": "lw-p-0187", "de": "Die Wohnung liegt im Zentrum.", "vi": "Căn hộ nằm ở trung tâm.", "cau": [{"de": "Die Wohnung liegt im Zentrum, direkt am Marktplatz.", "vi": "Căn hộ nằm ở trung tâm, ngay cạnh quảng trường chợ."}]}
+{"k": "lw-p-0188", "de": "Die Küche ist klein, aber schön.", "vi": "Bếp nhỏ nhưng đẹp.", "cau": [{"de": "Die Küche ist klein, aber schön hell.", "vi": "Bếp nhỏ nhưng sáng sủa."}]}
+{"k": "lw-p-0189", "de": "Ich ziehe nächste Woche um.", "vi": "Tuần sau tôi chuyển nhà.", "cau": [{"de": "Ich ziehe nächste Woche um. Kannst du mir helfen?", "vi": "Tuần sau mình chuyển nhà. Bạn giúp mình được không?"}]}
+{"k": "lw-p-0190", "de": "Machen Sie bitte das Fenster zu!", "vi": "Anh/chị đóng cửa sổ giúp tôi ạ!", "cau": [{"de": "Machen Sie bitte das Fenster zu! Es ist kalt.", "vi": "Anh/chị đóng cửa sổ giúp tôi ạ! Lạnh quá."}]}
+{"k": "lw-p-0191", "de": "Das Licht geht nicht.", "vi": "Đèn không sáng.", "cau": [{"de": "Das Licht im Bad geht nicht.", "vi": "Đèn trong phòng tắm không sáng."}]}
+{"k": "lw-p-0192", "de": "Die Heizung ist kaputt.", "vi": "Hệ thống sưởi bị hỏng.", "cau": [{"de": "Die Heizung ist kaputt. Können Sie jemanden schicken?", "vi": "Hệ thống sưởi bị hỏng. Anh/chị cử người đến được không ạ?"}]}
+{"k": "lw-p-0193", "de": "am Stadtrand", "vi": "ở rìa thành phố", "cau": [{"de": "Sie wohnen am Stadtrand.", "vi": "Họ sống ở rìa thành phố."}]}
+{"k": "lw-p-0194", "de": "im Zentrum (von)", "vi": "ở trung tâm (của)", "cau": [{"de": "Das Hotel ist im Zentrum.", "vi": "Khách sạn ở trung tâm."}]}
+{"k": "lw-p-0195", "de": "Wo ist der Bahnhof?", "vi": "Nhà ga ở đâu ạ?", "cau": [{"de": "Geradeaus und dann links.", "vi": "Đi thẳng rồi rẽ trái ạ."}]}
+{"k": "lw-p-0196", "de": "Wie komme ich zum Bahnhof?", "vi": "Ra nhà ga đi đường nào ạ?", "cau": [{"de": "Gehen Sie geradeaus.", "vi": "Anh/chị cứ đi thẳng."}]}
+{"k": "lw-p-0197", "de": "Gibt es hier eine Bank?", "vi": "Ở đây có ngân hàng không ạ?", "cau": [{"de": "Ja, dort rechts.", "vi": "Có ạ, ở bên phải kia."}]}
+{"k": "lw-p-0198", "de": "Gehen Sie geradeaus.", "vi": "Anh/chị cứ đi thẳng.", "cau": [{"de": "Gehen Sie geradeaus bis zur Ampel.", "vi": "Anh/chị đi thẳng đến đèn giao thông."}]}
+{"k": "lw-p-0199", "de": "Gehen Sie nach links / nach rechts.", "vi": "Anh/chị rẽ trái / rẽ phải.", "cau": [{"de": "Gehen Sie an der Kreuzung nach links.", "vi": "Đến ngã tư thì anh/chị rẽ trái."}]}
+{"k": "lw-p-0200", "de": "Die erste Straße links.", "vi": "Đường đầu tiên bên trái.", "cau": [{"de": "Nehmen Sie die erste Straße links.", "vi": "Anh/chị rẽ vào đường đầu tiên bên trái."}]}
+{"k": "lw-p-0201", "de": "Es ist nicht weit.", "vi": "Không xa đâu ạ.", "cau": [{"de": "Es ist nicht weit. Sie brauchen etwa fünf Minuten.", "vi": "Không xa đâu ạ. Đi khoảng năm phút thôi."}]}
+{"k": "lw-p-0202", "de": "Es ist gleich um die Ecke.", "vi": "Ngay góc phố thôi ạ.", "cau": [{"de": "Die Apotheke ist gleich um die Ecke.", "vi": "Hiệu thuốc ở ngay góc phố."}]}
+{"k": "lw-p-0203", "de": "Es ist neben der Post.", "vi": "Ở cạnh bưu điện.", "cau": [{"de": "Das Café ist neben der Post.", "vi": "Quán cà phê ở cạnh bưu điện."}]}
+{"k": "lw-p-0204", "de": "Es ist gegenüber vom Bahnhof.", "vi": "Nó ở đối diện nhà ga.", "cau": [{"de": "Das Hotel ist gegenüber vom Bahnhof.", "vi": "Khách sạn ở đối diện nhà ga."}]}
+{"k": "lw-p-0205", "de": "Ich bin fremd hier.", "vi": "Tôi không phải người ở đây.", "cau": [{"de": "Entschuldigung, ich bin fremd hier. Wo ist der Bahnhof?", "vi": "Xin lỗi, tôi không phải người ở đây. Nhà ga ở đâu ạ?"}]}
+{"k": "lw-p-0206", "de": "Können Sie mir bitte helfen?", "vi": "Anh/chị giúp tôi được không ạ?", "cau": [{"de": "Ja, gern.", "vi": "Vâng, sẵn lòng ạ."}]}
+{"k": "lw-p-0207", "de": "Entschuldigung, wo finde ich ...?", "vi": "Xin lỗi, … ở đâu ạ?", "cau": [{"de": "Entschuldigung, wo finde ich die nächste Apotheke?", "vi": "Xin lỗi, hiệu thuốc gần nhất ở đâu ạ?"}]}
+{"k": "lw-p-0208", "de": "Auf dem Stadtplan sehe ich das nicht.", "vi": "Tôi không thấy trên bản đồ thành phố.", "cau": [{"de": "Auf dem Stadtplan sehe ich das nicht. Können Sie es mir zeigen?", "vi": "Tôi không thấy trên bản đồ. Anh/chị chỉ cho tôi được không ạ?"}]}
+{"k": "lw-p-0209", "de": "(Fahr-)Rad fahren", "vi": "đi xe đạp", "cau": [{"de": "Ich fahre gern Fahrrad.", "vi": "Tôi thích đi xe đạp."}]}
+{"k": "lw-p-0210", "de": "nach Hause (fahren)", "vi": "(đi) về nhà", "cau": [{"de": "Ich fahre nach Hause.", "vi": "Tôi về nhà."}]}
+{"k": "lw-p-0211", "de": "Urlaub machen", "vi": "đi nghỉ", "cau": [{"de": "Wir machen im Sommer Urlaub.", "vi": "Mùa hè chúng tôi đi nghỉ."}]}
+{"k": "lw-p-0212", "de": "von ... nach", "vi": "từ … đến (địa điểm)", "cau": [{"de": "Der Zug fährt von Berlin nach Wien.", "vi": "Tàu chạy từ Berlin đến Viên."}]}
+{"k": "lw-p-0213", "de": "zu Fuß gehen", "vi": "đi bộ", "cau": [{"de": "Ich gehe zu Fuß zur Arbeit.", "vi": "Tôi đi bộ đi làm."}]}
+{"k": "lw-p-0214", "de": "Wann fährt der nächste Zug nach Berlin?", "vi": "Khi nào có chuyến tàu tiếp theo đi Berlin ạ?", "cau": [{"de": "Um 10 Uhr 15.", "vi": "Lúc 10 giờ 15."}]}
+{"k": "lw-p-0215", "de": "Von welchem Gleis fährt der Zug?", "vi": "Tàu khởi hành ở đường ray số mấy ạ?", "cau": [{"de": "Von Gleis 5.", "vi": "Ở đường ray số 5."}]}
+{"k": "lw-p-0216", "de": "Eine Fahrkarte nach München, bitte.", "vi": "Cho tôi một vé đi München ạ.", "cau": [{"de": "Eine Fahrkarte nach München, bitte. – Für heute?", "vi": "Cho tôi một vé đi München ạ. – Đi hôm nay ạ?"}]}
+{"k": "lw-p-0217", "de": "Einfach oder hin und zurück?", "vi": "Một chiều hay khứ hồi ạ?", "cau": [{"de": "Einfach oder hin und zurück? – Nur einfach, bitte.", "vi": "Một chiều hay khứ hồi ạ? – Một chiều thôi ạ."}]}
+{"k": "lw-p-0218", "de": "Hin und zurück, bitte.", "vi": "Cho tôi vé khứ hồi ạ.", "cau": [{"de": "Hin und zurück, bitte. Ich fahre morgen wieder nach Hause.", "vi": "Cho tôi vé khứ hồi ạ. Ngày mai tôi lại về nhà."}]}
+{"k": "lw-p-0219", "de": "Erste oder zweite Klasse?", "vi": "Hạng nhất hay hạng hai ạ?", "cau": [{"de": "Erste oder zweite Klasse? – Zweite Klasse, bitte.", "vi": "Hạng nhất hay hạng hai ạ? – Hạng hai ạ."}]}
+{"k": "lw-p-0220", "de": "Der Zug hat Verspätung.", "vi": "Tàu bị trễ.", "cau": [{"de": "Der Zug hat zwanzig Minuten Verspätung.", "vi": "Tàu bị trễ hai mươi phút."}]}
+{"k": "lw-p-0221", "de": "Ich muss umsteigen.", "vi": "Tôi phải đổi tàu.", "cau": [{"de": "Ich muss in Hannover umsteigen.", "vi": "Tôi phải đổi tàu ở Hannover."}]}
+{"k": "lw-p-0222", "de": "Wo muss ich aussteigen?", "vi": "Tôi phải xuống ở đâu ạ?", "cau": [{"de": "Wo muss ich aussteigen? – An der nächsten Haltestelle.", "vi": "Tôi phải xuống ở đâu ạ? – Ở trạm tiếp theo."}]}
+{"k": "lw-p-0223", "de": "Fährt dieser Bus zum Bahnhof?", "vi": "Xe buýt này có đến nhà ga không ạ?", "cau": [{"de": "Ja, Sie müssen an der dritten Haltestelle aussteigen.", "vi": "Có ạ, anh/chị xuống ở trạm thứ ba."}]}
+{"k": "lw-p-0224", "de": "Ich fahre mit dem Zug.", "vi": "Tôi đi tàu hoả.", "cau": [{"de": "Ich fahre lieber mit dem Zug als mit dem Auto.", "vi": "Tôi thích đi tàu hoả hơn đi ô tô."}]}
+{"k": "lw-p-0225", "de": "Ich fahre mit dem Fahrrad zur Arbeit.", "vi": "Tôi đi làm bằng xe đạp.", "cau": [{"de": "Bei schönem Wetter fahre ich mit dem Fahrrad zur Arbeit.", "vi": "Trời đẹp thì tôi đi làm bằng xe đạp."}]}
+{"k": "lw-p-0226", "de": "Ich gehe zu Fuß.", "vi": "Tôi đi bộ.", "cau": [{"de": "Der Supermarkt ist nah. Ich gehe zu Fuß.", "vi": "Siêu thị ở gần. Tôi đi bộ."}]}
+{"k": "lw-p-0227", "de": "Ich möchte ein Hotelzimmer reservieren.", "vi": "Tôi muốn đặt phòng khách sạn.", "cau": [{"de": "Ich möchte ein Hotelzimmer für zwei Personen reservieren.", "vi": "Tôi muốn đặt phòng khách sạn cho hai người."}]}
+{"k": "lw-p-0228", "de": "Haben Sie ein Zimmer frei?", "vi": "Anh/chị còn phòng trống không ạ?", "cau": [{"de": "Ja, ein Einzelzimmer oder ein Doppelzimmer?", "vi": "Còn ạ, phòng đơn hay phòng đôi ạ?"}]}
+{"k": "lw-p-0229", "de": "Wir haben ein Zimmer für zwei Nächte gebucht.", "vi": "Chúng tôi đã đặt một phòng cho hai đêm.", "cau": [{"de": "Wir haben ein Zimmer für zwei Nächte gebucht.", "vi": "Chúng tôi đã đặt một phòng cho hai đêm."}]}
+{"k": "lw-p-0230", "de": "Ich mache Urlaub in Österreich.", "vi": "Tôi đi nghỉ ở Áo.", "cau": [{"de": "Diesen Sommer mache ich Urlaub in Österreich.", "vi": "Hè này tôi đi nghỉ ở Áo."}]}
+{"k": "lw-p-0231", "de": "Pause machen", "vi": "nghỉ giải lao", "cau": [{"de": "Jetzt machen wir Pause.", "vi": "Bây giờ chúng ta nghỉ giải lao."}]}
+{"k": "lw-p-0232", "de": "Was sind Sie von Beruf?", "vi": "Anh/chị làm nghề gì?", "cau": [{"de": "Ich bin Lehrer.", "vi": "Tôi là giáo viên."}]}
+{"k": "lw-p-0233", "de": "Ich arbeite als ...", "vi": "Tôi làm nghề …", "cau": [{"de": "Ich arbeite als Verkäuferin.", "vi": "Tôi làm nghề bán hàng."}]}
+{"k": "lw-p-0234", "de": "Ich arbeite bei ...", "vi": "Tôi làm việc ở (công ty) …", "cau": [{"de": "Ich arbeite bei Siemens.", "vi": "Tôi làm việc ở Siemens."}]}
+{"k": "lw-p-0235", "de": "Ich bin Student / Studentin.", "vi": "Tôi là sinh viên.", "cau": [{"de": "Ich bin Studentin und studiere Biologie.", "vi": "Tôi là sinh viên ngành sinh học."}]}
+{"k": "lw-p-0236", "de": "Ich habe keine Arbeit.", "vi": "Tôi không có việc làm.", "cau": [{"de": "Ich habe zurzeit keine Arbeit, aber ich suche eine Stelle.", "vi": "Hiện tôi không có việc làm nhưng đang tìm việc."}]}
+{"k": "lw-p-0237", "de": "Ich suche eine Stelle.", "vi": "Tôi đang tìm việc.", "cau": [{"de": "Ich suche eine Stelle als Verkäuferin.", "vi": "Tôi đang tìm việc bán hàng."}]}
+{"k": "lw-p-0238", "de": "Ich arbeite von Montag bis Freitag.", "vi": "Tôi làm việc từ thứ Hai đến thứ Sáu.", "cau": [{"de": "Ich arbeite von Montag bis Freitag in einer Bäckerei.", "vi": "Tôi làm việc từ thứ Hai đến thứ Sáu ở một tiệm bánh mì."}]}
+{"k": "lw-p-0239", "de": "Ich arbeite acht Stunden pro Tag.", "vi": "Tôi làm việc tám tiếng một ngày.", "cau": [{"de": "Ich arbeite acht Stunden pro Tag.", "vi": "Tôi làm việc tám tiếng một ngày."}]}
+{"k": "lw-p-0240", "de": "Die Arbeit macht mir Spaß.", "vi": "Tôi thích công việc của mình.", "cau": [{"de": "Die Arbeit macht mir Spaß, und das Team ist nett.", "vi": "Tôi thích công việc của mình, đồng nghiệp cũng dễ mến."}]}
+{"k": "lw-p-0241", "de": "Ich habe einen Termin um zehn Uhr.", "vi": "Tôi có hẹn lúc mười giờ.", "cau": [{"de": "Ich habe einen Termin um zehn Uhr. Danach habe ich Zeit.", "vi": "Tôi có hẹn lúc mười giờ. Sau đó thì tôi rảnh."}]}
+{"k": "lw-p-0242", "de": "Ich habe heute frei.", "vi": "Hôm nay tôi được nghỉ.", "cau": [{"de": "Ich habe heute frei. Wollen wir etwas unternehmen?", "vi": "Hôm nay mình được nghỉ. Mình đi đâu chơi nhé?"}]}
+{"k": "lw-p-0243", "de": "Ich bewerbe mich als Kellner.", "vi": "Tôi ứng tuyển làm phục vụ bàn.", "cau": [{"de": "Ich bewerbe mich als Kellner in einem Restaurant.", "vi": "Tôi ứng tuyển làm phục vụ bàn ở một nhà hàng."}]}
+{"k": "lw-p-0244", "de": "Abitur machen", "vi": "thi tốt nghiệp trung học (Abitur)", "cau": [{"de": "Ich mache nächstes Jahr Abitur.", "vi": "Sang năm tôi thi Abitur."}]}
+{"k": "lw-p-0245", "de": "auf Deutsch", "vi": "bằng tiếng Đức", "cau": [{"de": "Sagen Sie das auf Deutsch.", "vi": "Anh/chị nói câu đó bằng tiếng Đức đi ạ."}]}
+{"k": "lw-p-0246", "de": "das heißt (d. h.)", "vi": "nghĩa là, tức là", "cau": [{"de": "Das heißt, er kommt nicht.", "vi": "Nghĩa là anh ấy không đến."}]}
+{"k": "lw-p-0247", "de": "in die Schule gehen", "vi": "đi học (phổ thông)", "cau": [{"de": "Meine Tochter geht in die Schule.", "vi": "Con gái tôi đi học."}]}
+{"k": "lw-p-0248", "de": "z. B. (= zum Beispiel)", "vi": "ví dụ", "cau": [{"de": "Ich mag Obst, z. B. Äpfel.", "vi": "Tôi thích trái cây, ví dụ như táo."}]}
+{"k": "lw-p-0249", "de": "Was lernst du?", "vi": "Bạn đang học gì?", "cau": [{"de": "Ich lerne Deutsch.", "vi": "Mình đang học tiếng Đức."}]}
+{"k": "lw-p-0250", "de": "Ich lerne seit einem Jahr Deutsch.", "vi": "Tôi học tiếng Đức được một năm rồi.", "cau": [{"de": "Ich lerne seit einem Jahr Deutsch und besuche einen Abendkurs.", "vi": "Tôi học tiếng Đức được một năm rồi và đang theo một lớp buổi tối."}]}
+{"k": "lw-p-0251", "de": "Ich habe eine Frage.", "vi": "Tôi có một câu hỏi.", "cau": [{"de": "Ich habe eine Frage zu Aufgabe drei.", "vi": "Tôi có một câu hỏi về bài số ba."}]}
+{"k": "lw-p-0252", "de": "Ich habe das nicht verstanden.", "vi": "Tôi chưa hiểu chỗ đó.", "cau": [{"de": "Tut mir leid, ich habe das nicht verstanden.", "vi": "Xin lỗi, tôi chưa hiểu chỗ đó."}]}
+{"k": "lw-p-0253", "de": "Bitte lesen Sie den Text!", "vi": "Anh/chị đọc bài nhé!", "cau": [{"de": "Bitte lesen Sie den Text und beantworten Sie die Fragen.", "vi": "Anh/chị đọc bài và trả lời câu hỏi nhé."}]}
+{"k": "lw-p-0254", "de": "Schreiben Sie bitte Ihren Namen!", "vi": "Anh/chị viết tên của mình nhé!", "cau": [{"de": "Schreiben Sie bitte Ihren Namen oben auf das Blatt.", "vi": "Anh/chị viết tên của mình lên đầu trang nhé."}]}
+{"k": "lw-p-0255", "de": "Hören Sie zu!", "vi": "Anh/chị lắng nghe nhé!", "cau": [{"de": "Hören Sie zu und markieren Sie die richtige Antwort.", "vi": "Anh/chị lắng nghe và đánh dấu câu trả lời đúng nhé."}]}
+{"k": "lw-p-0256", "de": "Ergänzen Sie die Sätze!", "vi": "Anh/chị điền vào câu nhé!", "cau": [{"de": "Ergänzen Sie die Sätze mit den passenden Verben.", "vi": "Anh/chị điền động từ phù hợp vào câu nhé."}]}
+{"k": "lw-p-0257", "de": "Kreuzen Sie an!", "vi": "Anh/chị đánh dấu vào ô đúng nhé!", "cau": [{"de": "Kreuzen Sie die richtige Antwort an.", "vi": "Đánh dấu vào câu trả lời đúng."}]}
+{"k": "lw-p-0258", "de": "Sprechen Sie nach!", "vi": "Anh/chị nhắc lại theo nhé!", "cau": [{"de": "Hören Sie zuerst zu und sprechen Sie dann nach.", "vi": "Anh/chị nghe trước, sau đó nhắc lại theo nhé."}]}
+{"k": "lw-p-0259", "de": "Machen Sie die Übung!", "vi": "Anh/chị làm bài tập nhé!", "cau": [{"de": "Machen Sie die Übung bitte zu zweit.", "vi": "Anh/chị làm bài tập theo cặp nhé."}]}
+{"k": "lw-p-0260", "de": "Das ist richtig / falsch.", "vi": "Đúng rồi. / Sai rồi.", "cau": [{"de": "Das ist falsch. Versuch es noch einmal.", "vi": "Sai rồi. Bạn thử lại lần nữa đi."}]}
+{"k": "lw-p-0261", "de": "Wir haben morgen eine Prüfung.", "vi": "Ngày mai chúng ta có bài thi.", "cau": [{"de": "Wir haben morgen eine Prüfung. Ich muss noch lernen.", "vi": "Ngày mai chúng ta có bài thi. Mình còn phải học."}]}
+{"k": "lw-p-0262", "de": "Die Hausaufgaben sind schwer.", "vi": "Bài tập về nhà khó.", "cau": [{"de": "Die Hausaufgaben sind heute ziemlich schwer.", "vi": "Bài tập về nhà hôm nay khá khó."}]}
+{"k": "lw-p-0263", "de": "Ich lerne jeden Tag Vokabeln.", "vi": "Ngày nào tôi cũng học từ vựng.", "cau": [{"de": "Ich lerne jeden Tag zehn neue Vokabeln.", "vi": "Ngày nào tôi cũng học mười từ mới."}]}
+{"k": "lw-p-0264", "de": "krank werden", "vi": "bị ốm", "cau": [{"de": "Er ist krank geworden.", "vi": "Anh ấy bị ốm rồi."}]}
+{"k": "lw-p-0265", "de": "Was fehlt Ihnen?", "vi": "Anh/chị bị làm sao ạ?", "cau": [{"de": "Ich habe Kopfschmerzen.", "vi": "Tôi bị đau đầu."}]}
+{"k": "lw-p-0266", "de": "Ich habe ... (Kopfschmerzen / Bauchschmerzen / Fieber).", "vi": "Tôi bị … (đau đầu / đau bụng / sốt).", "cau": [{"de": "Ich habe Fieber.", "vi": "Tôi bị sốt."}]}
+{"k": "lw-p-0267", "de": "Mir tut der Kopf weh.", "vi": "Tôi bị đau đầu.", "cau": [{"de": "Mir tut seit gestern der Kopf weh.", "vi": "Tôi bị đau đầu từ hôm qua."}]}
+{"k": "lw-p-0268", "de": "Mein Bein tut weh.", "vi": "Tôi bị đau chân.", "cau": [{"de": "Mein Bein tut beim Gehen weh.", "vi": "Khi đi bộ tôi bị đau chân."}]}
+{"k": "lw-p-0269", "de": "Ich bin krank.", "vi": "Tôi bị ốm.", "cau": [{"de": "Ich bin krank und bleibe heute zu Hause.", "vi": "Tôi bị ốm nên hôm nay ở nhà."}]}
+{"k": "lw-p-0270", "de": "Ich habe Husten und Schnupfen.", "vi": "Tôi bị ho và sổ mũi.", "cau": [{"de": "Ich habe Husten und Schnupfen, aber kein Fieber.", "vi": "Tôi bị ho và sổ mũi nhưng không sốt."}]}
+{"k": "lw-p-0271", "de": "Ich brauche einen Arzt.", "vi": "Tôi cần gặp bác sĩ.", "cau": [{"de": "Ich brauche einen Arzt. Können Sie mir helfen?", "vi": "Tôi cần gặp bác sĩ. Anh/chị giúp tôi được không ạ?"}]}
+{"k": "lw-p-0272", "de": "Ich möchte einen Termin beim Arzt.", "vi": "Tôi muốn đặt lịch khám bác sĩ.", "cau": [{"de": "Guten Tag, ich möchte einen Termin beim Arzt vereinbaren.", "vi": "Xin chào, tôi muốn đặt lịch khám bác sĩ ạ."}]}
+{"k": "lw-p-0273", "de": "Ich habe einen Termin um 10 Uhr.", "vi": "Tôi có hẹn lúc 10 giờ.", "cau": [{"de": "Ich habe heute um 10 Uhr einen Termin in der Praxis.", "vi": "Hôm nay tôi có hẹn ở phòng khám lúc 10 giờ."}]}
+{"k": "lw-p-0274", "de": "Nehmen Sie dreimal am Tag eine Tablette.", "vi": "Anh/chị uống mỗi ngày ba lần, mỗi lần một viên.", "cau": [{"de": "Laut ärztlicher Anweisung nehmen Sie dreimal am Tag eine Tablette.", "vi": "Theo chỉ định của bác sĩ, anh/chị uống mỗi ngày ba lần, mỗi lần một viên."}]}
+{"k": "lw-p-0275", "de": "Sie müssen im Bett bleiben.", "vi": "Anh/chị phải nằm nghỉ trên giường.", "cau": [{"de": "Der Arzt sagt, Sie müssen heute im Bett bleiben.", "vi": "Bác sĩ nói hôm nay anh/chị phải nằm nghỉ trên giường."}]}
+{"k": "lw-p-0276", "de": "Trinken Sie viel Wasser!", "vi": "Anh/chị uống nhiều nước nhé!", "cau": [{"de": "Trinken Sie viel Wasser, wenn Ihr Arzt nichts anderes empfiehlt.", "vi": "Anh/chị uống nhiều nước nhé, trừ khi bác sĩ dặn khác."}]}
+{"k": "lw-p-0277", "de": "Ich bin gesund.", "vi": "Tôi khoẻ.", "cau": [{"de": "Ich bin wieder gesund und kann morgen arbeiten.", "vi": "Tôi khoẻ lại rồi, ngày mai có thể đi làm."}]}
+{"k": "lw-p-0278", "de": "Machen Sie bitte den Mund auf!", "vi": "Anh/chị há miệng ra ạ!", "cau": [{"de": "Machen Sie bitte den Mund auf und sagen Sie „Ah“.", "vi": "Anh/chị há miệng ra và nói “A” nhé."}]}
+{"k": "lw-p-0279", "de": "Ich bin müde.", "vi": "Tôi mệt.", "cau": [{"de": "Ich bin müde. Ich habe schlecht geschlafen.", "vi": "Tôi mệt. Tôi ngủ không ngon."}]}
+{"k": "lw-p-0280", "de": "Hilfe! Rufen Sie einen Krankenwagen!", "vi": "Cứu với! Gọi xe cứu thương đi!", "cau": [{"de": "Hilfe! Rufen Sie bitte einen Krankenwagen!", "vi": "Cứu với! Anh/chị gọi xe cứu thương giúp với!"}]}
+{"k": "lw-p-0281", "de": "Fußball spielen", "vi": "chơi bóng đá", "cau": [{"de": "Wir spielen am Sonntag Fußball.", "vi": "Chủ nhật chúng tôi chơi bóng đá."}]}
+{"k": "lw-p-0282", "de": "Gitarre spielen", "vi": "chơi ghi-ta", "cau": [{"de": "Ich spiele Gitarre.", "vi": "Tôi chơi đàn ghi-ta."}]}
+{"k": "lw-p-0283", "de": "Karten spielen", "vi": "chơi bài", "cau": [{"de": "Am Abend spielen wir Karten.", "vi": "Buổi tối chúng tôi chơi bài."}]}
+{"k": "lw-p-0284", "de": "Musik machen", "vi": "chơi nhạc", "cau": [{"de": "Wir machen zusammen Musik.", "vi": "Chúng tôi chơi nhạc cùng nhau."}]}
+{"k": "lw-p-0285", "de": "Sport machen", "vi": "tập thể thao", "cau": [{"de": "Ich mache jeden Tag Sport.", "vi": "Ngày nào tôi cũng tập thể thao."}]}
+{"k": "lw-p-0286", "de": "Tennis spielen", "vi": "chơi quần vợt", "cau": [{"de": "Wir spielen gern Tennis.", "vi": "Chúng tôi thích chơi quần vợt."}]}
+{"k": "lw-p-0287", "de": "Was machst du in deiner Freizeit?", "vi": "Lúc rảnh bạn làm gì?", "cau": [{"de": "Ich spiele Fußball.", "vi": "Mình chơi bóng đá."}]}
+{"k": "lw-p-0288", "de": "Ich spiele gern ... (Fußball / Gitarre).", "vi": "Tôi thích chơi … (bóng đá / đàn ghi-ta).", "cau": [{"de": "Ich spiele gern Tennis.", "vi": "Tôi thích chơi quần vợt."}]}
+{"k": "lw-p-0289", "de": "Ich schwimme / tanze / singe gern.", "vi": "Tôi thích bơi / nhảy / hát.", "cau": [{"de": "Ich schwimme gern.", "vi": "Tôi thích bơi."}]}
+{"k": "lw-p-0290", "de": "Was ist dein Hobby?", "vi": "Sở thích của bạn là gì?", "cau": [{"de": "Mein Hobby ist Lesen.", "vi": "Sở thích của mình là đọc sách."}]}
+{"k": "lw-p-0291", "de": "Mein Hobby ist das Fotografieren.", "vi": "Sở thích của tôi là chụp ảnh.", "cau": [{"de": "Mein Hobby ist das Fotografieren. Besonders gern fotografiere ich Tiere.", "vi": "Sở thích của tôi là chụp ảnh. Tôi đặc biệt thích chụp động vật."}]}
+{"k": "lw-p-0292", "de": "Ich gehe gern spazieren.", "vi": "Tôi thích đi dạo.", "cau": [{"de": "Nach der Arbeit gehe ich gern spazieren.", "vi": "Sau giờ làm tôi thích đi dạo."}]}
+{"k": "lw-p-0293", "de": "Ich sehe gern Filme.", "vi": "Tôi thích xem phim.", "cau": [{"de": "Ich sehe gern Filme auf Deutsch.", "vi": "Tôi thích xem phim tiếng Đức."}]}
+{"k": "lw-p-0294", "de": "Wollen wir ins Kino gehen?", "vi": "Mình đi xem phim nhé?", "cau": [{"de": "Wollen wir heute Abend ins Kino gehen?", "vi": "Tối nay mình đi xem phim nhé?"}]}
+{"k": "lw-p-0295", "de": "Hast du Lust auf einen Spaziergang?", "vi": "Bạn có muốn đi dạo không?", "cau": [{"de": "Hast du Lust auf einen Spaziergang? – Sehr gern.", "vi": "Bạn có muốn đi dạo không? – Có, thích quá."}]}
+{"k": "lw-p-0296", "de": "Das macht Spaß.", "vi": "Vui thật.", "cau": [{"de": "Das macht Spaß! Können wir noch eine Runde spielen?", "vi": "Vui thật! Mình chơi thêm một ván nữa được không?"}]}
+{"k": "lw-p-0297", "de": "Am Wochenende mache ich einen Ausflug.", "vi": "Cuối tuần tôi đi chơi xa.", "cau": [{"de": "Am Wochenende mache ich einen Ausflug mit Freunden.", "vi": "Cuối tuần tôi đi chơi xa với bạn bè."}]}
+{"k": "lw-p-0298", "de": "Musik hören", "vi": "nghe nhạc", "cau": [{"de": "Ich höre gern Musik.", "vi": "Tôi thích nghe nhạc."}]}
+{"k": "lw-p-0299", "de": "Radio hören", "vi": "nghe đài", "cau": [{"de": "Ich höre abends Radio.", "vi": "Buổi tối tôi nghe đài."}]}
+{"k": "lw-p-0300", "de": "Was siehst du gern im Fernsehen?", "vi": "Bạn thích xem gì trên ti vi?", "cau": [{"de": "Ich sehe gern Filme.", "vi": "Mình thích xem phim."}]}
+{"k": "lw-p-0301", "de": "Ich lese jeden Tag die Zeitung.", "vi": "Ngày nào tôi cũng đọc báo.", "cau": [{"de": "Beim Frühstück lese ich jeden Tag die Zeitung.", "vi": "Ngày nào tôi cũng đọc báo lúc ăn sáng."}]}
+{"k": "lw-p-0302", "de": "Mein Handy ist kaputt.", "vi": "Điện thoại của tôi bị hỏng.", "cau": [{"de": "Mein Handy ist kaputt. Der Bildschirm bleibt schwarz.", "vi": "Điện thoại của tôi bị hỏng. Màn hình cứ đen thui."}]}
+{"k": "lw-p-0303", "de": "Der Akku ist leer.", "vi": "Hết pin rồi.", "cau": [{"de": "Der Akku ist leer. Hast du ein Ladekabel?", "vi": "Hết pin rồi. Bạn có dây sạc không?"}]}
+{"k": "lw-p-0304", "de": "Ich surfe gern im Internet.", "vi": "Tôi thích lướt mạng.", "cau": [{"de": "Abends surfe ich gern im Internet.", "vi": "Buổi tối tôi thích lướt mạng."}]}
+{"k": "lw-p-0305", "de": "Ich schicke dir ein Foto.", "vi": "Mình gửi cho bạn một tấm ảnh nhé.", "cau": [{"de": "Ich schicke dir später ein Foto von der Wohnung.", "vi": "Lát nữa mình gửi cho bạn ảnh căn hộ nhé."}]}
+{"k": "lw-p-0306", "de": "Hast du WLAN?", "vi": "Bạn có Wi-Fi không?", "cau": [{"de": "Hast du hier WLAN? – Ja, das Passwort steht am Router.", "vi": "Ở đây bạn có Wi-Fi không? – Có, mật khẩu ghi trên bộ phát."}]}
+{"k": "lw-p-0307", "de": "Ich brauche ein Passwort.", "vi": "Tôi cần mật khẩu.", "cau": [{"de": "Ich brauche ein Passwort für das WLAN.", "vi": "Tôi cần mật khẩu Wi-Fi."}]}
+{"k": "lw-p-0308", "de": "Schalte bitte den Fernseher aus!", "vi": "Tắt ti vi đi nhé!", "cau": [{"de": "Schalte bitte den Fernseher aus! Ich möchte schlafen.", "vi": "Tắt ti vi đi nhé! Mình muốn ngủ."}]}
+{"k": "lw-p-0309", "de": "ach", "vi": "ôi, à", "cau": [{"de": "Ach, das ist teuer!", "vi": "Ôi, đắt thế!"}]}
+{"k": "lw-p-0310", "de": "los sein", "vi": "có chuyện", "cau": [{"de": "Was ist los?", "vi": "Có chuyện gì thế?"}]}
+{"k": "lw-p-0311", "de": "oh je", "vi": "ôi trời", "cau": [{"de": "Oh je, das ist teuer!", "vi": "Ôi trời, đắt thế!"}]}
+{"k": "lw-p-0312", "de": "Wie fühlst du dich?", "vi": "Bạn thấy trong người thế nào?", "cau": [{"de": "Ich fühle mich gut.", "vi": "Mình thấy khoẻ."}]}
+{"k": "lw-p-0313", "de": "Ich bin glücklich.", "vi": "Tôi hạnh phúc.", "cau": [{"de": "Ich bin glücklich, dass du da bist.", "vi": "Mình hạnh phúc vì có bạn ở đây."}]}
+{"k": "lw-p-0314", "de": "Ich bin traurig.", "vi": "Tôi buồn.", "cau": [{"de": "Ich bin traurig, weil mein Freund wegzieht.", "vi": "Tôi buồn vì bạn tôi chuyển đi nơi khác."}]}
+{"k": "lw-p-0315", "de": "Ich freue mich auf das Wochenende.", "vi": "Tôi mong đến cuối tuần.", "cau": [{"de": "Ich freue mich auf das Wochenende. Endlich habe ich Zeit.", "vi": "Tôi mong đến cuối tuần. Cuối cùng cũng có thời gian."}]}
+{"k": "lw-p-0316", "de": "Ich habe Angst.", "vi": "Tôi sợ.", "cau": [{"de": "Ich habe Angst vor der Prüfung.", "vi": "Tôi sợ kỳ thi."}]}
+{"k": "lw-p-0317", "de": "Das finde ich schön.", "vi": "Tôi thấy hay đấy.", "cau": [{"de": "Du besuchst deine Oma jede Woche? Das finde ich schön.", "vi": "Tuần nào bạn cũng đến thăm bà à? Mình thấy hay đấy."}]}
+{"k": "lw-p-0318", "de": "Ich bin sauer.", "vi": "Tôi bực mình.", "cau": [{"de": "Ich bin sauer, weil der Bus schon wieder zu spät kommt.", "vi": "Tôi bực mình vì xe buýt lại đến muộn."}]}
+{"k": "lw-p-0319", "de": "Mach dir keine Sorgen!", "vi": "Đừng lo!", "cau": [{"de": "Mach dir keine Sorgen! Wir finden eine Lösung.", "vi": "Đừng lo! Chúng ta sẽ tìm ra cách."}]}
+{"k": "lw-p-0320", "de": "Was meinst du?", "vi": "Bạn nghĩ sao?", "cau": [{"de": "Ich finde das gut.", "vi": "Mình thấy hay đấy."}]}
+{"k": "lw-p-0321", "de": "auf dem Land", "vi": "ở nông thôn", "cau": [{"de": "Sie wohnen auf dem Land.", "vi": "Họ sống ở nông thôn."}]}
+{"k": "lw-p-0322", "de": "aus aller Welt", "vi": "từ khắp nơi trên thế giới", "cau": [{"de": "Gäste aus aller Welt kommen.", "vi": "Khách từ khắp nơi trên thế giới đến đây."}]}
+{"k": "lw-p-0323", "de": "Aus welchem Land kommen Sie?", "vi": "Anh/chị đến từ nước nào?", "cau": [{"de": "Ich komme aus China.", "vi": "Tôi đến từ Trung Quốc."}]}
+{"k": "lw-p-0324", "de": "... liegt in ... (Europa / Asien).", "vi": "… nằm ở … (châu Âu / châu Á).", "cau": [{"de": "Deutschland liegt in Europa.", "vi": "Nước Đức nằm ở châu Âu."}]}
+{"k": "lw-p-0325", "de": "... liegt am Meer / am Fluss.", "vi": "… nằm bên biển / bên sông.", "cau": [{"de": "Hamburg liegt an der Elbe.", "vi": "Hamburg nằm bên sông Elbe."}]}
+{"k": "lw-p-0326", "de": "Die Hauptstadt von Deutschland ist Berlin.", "vi": "Thủ đô của nước Đức là Berlin.", "cau": [{"de": "Berlin ist die Hauptstadt von Deutschland.", "vi": "Berlin là thủ đô của nước Đức."}]}
+{"k": "lw-p-0327", "de": "Ich spreche zwei Sprachen.", "vi": "Tôi nói được hai thứ tiếng.", "cau": [{"de": "Ich spreche zwei Sprachen und lerne gerade eine dritte.", "vi": "Tôi nói được hai thứ tiếng và đang học tiếng thứ ba."}]}
+{"k": "lw-p-0328", "de": "Man spricht hier Deutsch.", "vi": "Ở đây người ta nói tiếng Đức.", "cau": [{"de": "Man spricht hier Deutsch, aber viele verstehen auch Englisch.", "vi": "Ở đây người ta nói tiếng Đức, nhưng nhiều người cũng hiểu tiếng Anh."}]}
+{"k": "lw-p-0329", "de": "Auto fahren", "vi": "lái ô tô", "cau": [{"de": "Ich fahre gern Auto.", "vi": "Tôi thích lái ô tô."}]}
+{"k": "lw-p-0330", "de": "Ich fahre mit dem Auto.", "vi": "Tôi đi ô tô.", "cau": [{"de": "Heute fahre ich mit dem Auto, weil es regnet.", "vi": "Hôm nay tôi đi ô tô vì trời mưa."}]}
+{"k": "lw-p-0331", "de": "Mein Auto ist kaputt.", "vi": "Ô tô của tôi bị hỏng.", "cau": [{"de": "Mein Auto ist kaputt. Ich nehme den Bus.", "vi": "Ô tô của tôi bị hỏng. Tôi đi xe buýt."}]}
+{"k": "lw-p-0332", "de": "Ich brauche einen Parkplatz.", "vi": "Tôi cần chỗ đỗ xe.", "cau": [{"de": "Ich brauche einen Parkplatz in der Nähe der Praxis.", "vi": "Tôi cần chỗ đỗ xe gần phòng khám."}]}
+{"k": "lw-p-0333", "de": "Hier darf man nicht parken.", "vi": "Ở đây không được đỗ xe.", "cau": [{"de": "Hier darf man nicht parken. Das steht auf dem Schild.", "vi": "Ở đây không được đỗ xe. Trên biển có ghi."}]}
+{"k": "lw-p-0334", "de": "Wo ist die nächste Tankstelle?", "vi": "Trạm xăng gần nhất ở đâu ạ?", "cau": [{"de": "Wo ist die nächste Tankstelle? Ich muss tanken.", "vi": "Trạm xăng gần nhất ở đâu ạ? Tôi phải đổ xăng."}]}
+{"k": "lw-p-0335", "de": "Die Werkstatt repariert das Auto.", "vi": "Xưởng sửa chiếc ô tô.", "cau": [{"de": "Die Werkstatt repariert das Auto bis Freitag.", "vi": "Xưởng sẽ sửa xong ô tô trước thứ Sáu."}]}
+{"k": "lw-p-0336", "de": "Das Auto wird in Deutschland gebaut.", "vi": "Chiếc ô tô được sản xuất ở Đức.", "cau": [{"de": "Dieses Auto wird in Deutschland gebaut.", "vi": "Chiếc ô tô này được sản xuất ở Đức."}]}
+{"k": "lw-p-0337", "de": "Die Firma hat viele Mitarbeiter.", "vi": "Công ty có nhiều nhân viên.", "cau": [{"de": "Die Firma hat viele Mitarbeiter und sucht noch Personal.", "vi": "Công ty có nhiều nhân viên và vẫn đang tuyển thêm người."}]}
+{"k": "lw-p-0338", "de": "Die Maschine funktioniert nicht.", "vi": "Máy không chạy.", "cau": [{"de": "Die Maschine funktioniert nicht. Ruf bitte den Techniker.", "vi": "Máy không chạy. Bạn gọi thợ kỹ thuật nhé."}]}
+{"k": "lw-p-0339", "de": "Prost!", "vi": "Cạn ly!", "cau": [{"de": "Prost! Auf dein Wohl!", "vi": "Cạn ly! Chúc sức khoẻ bạn!"}]}
+{"k": "lw-p-0340", "de": "Frohe / Fröhliche Weihnachten!", "vi": "Giáng sinh vui vẻ!", "cau": [{"de": "Frohe Weihnachten! Ich wünsche euch schöne Feiertage.", "vi": "Giáng sinh vui vẻ! Chúc cả nhà ngày lễ an lành."}]}
+{"k": "lw-p-0341", "de": "Frohe Ostern!", "vi": "Chúc lễ Phục sinh vui vẻ!", "cau": [{"de": "Frohe Ostern und ein schönes Wochenende!", "vi": "Chúc Phục Sinh vui vẻ và cuối tuần tốt lành!"}]}
+{"k": "lw-p-0342", "de": "(Ein) gutes / glückliches neues Jahr!", "vi": "Chúc mừng năm mới!", "cau": [{"de": "Alles Gute zum neuen Jahr!", "vi": "Năm mới vạn sự như ý!"}]}
+{"k": "lw-p-0343", "de": "Alles Gute / Alles Liebe zum Geburtstag!", "vi": "Chúc mừng sinh nhật!", "cau": [{"de": "Alles Liebe zum Geburtstag! Bleib gesund!", "vi": "Chúc mừng sinh nhật bạn! Chúc bạn luôn khoẻ mạnh!"}]}
+{"k": "lw-p-0344", "de": "Herzlichen Glückwunsch zur Hochzeit!", "vi": "Chúc mừng đám cưới!", "cau": [{"de": "Herzlichen Glückwunsch zur Hochzeit! Alles Gute für euch beide.", "vi": "Chúc mừng đám cưới! Chúc hai bạn trăm năm hạnh phúc."}]}
+{"k": "lw-p-0345", "de": "Ich lade dich zur Party ein.", "vi": "Mình mời bạn đến dự tiệc.", "cau": [{"de": "Ich lade dich am Samstag zu meiner Party ein.", "vi": "Mình mời bạn đến dự tiệc của mình vào thứ Bảy."}]}
+{"k": "lw-p-0346", "de": "Kommst du zu meiner Party?", "vi": "Bạn đến dự tiệc của mình không?", "cau": [{"de": "Ja, gern. Danke für die Einladung!", "vi": "Có, mình đến chứ. Cảm ơn bạn đã mời!"}]}
+{"k": "lw-p-0347", "de": "Wir feiern am Samstag.", "vi": "Thứ Bảy chúng tôi tổ chức tiệc.", "cau": [{"de": "Wir feiern am Samstag bei mir zu Hause.", "vi": "Thứ Bảy chúng tôi tổ chức tiệc ở nhà tôi."}]}
+{"k": "lw-p-0348", "de": "liebe, lieber (Briefanrede)", "vi": "… thân mến (mở đầu thư)", "cau": [{"de": "Liebe Anna, wie geht es dir?", "vi": "Anna thân mến, bạn khoẻ không?"}]}
+{"k": "lw-p-0349", "de": "Wie ist Ihre Telefonnummer?", "vi": "Số điện thoại của anh/chị là gì ạ?", "cau": [{"de": "Meine Nummer ist 0171 23 45 67.", "vi": "Số của tôi là 0171 23 45 67."}]}
+{"k": "lw-p-0350", "de": "Wie ist Ihre E-Mail-Adresse?", "vi": "Địa chỉ email của anh/chị là gì ạ?", "cau": [{"de": "Moment, ich schreibe sie auf.", "vi": "Đợi chút, tôi ghi ra cho."}]}
+{"k": "lw-p-0351", "de": "Hallo, hier spricht Tom.", "vi": "A lô, Tom đây.", "cau": [{"de": "Hallo, hier spricht Tom. Ist Anna da?", "vi": "A lô, Tom đây. Anna có đó không?"}]}
+{"k": "lw-p-0352", "de": "Kann ich bitte Frau Meier sprechen?", "vi": "Cho tôi gặp chị Meier được không ạ?", "cau": [{"de": "Kann ich bitte Frau Meier sprechen? – Ich verbinde Sie.", "vi": "Cho tôi gặp chị Meier được không ạ? – Tôi nối máy cho anh/chị."}]}
+{"k": "lw-p-0353", "de": "Einen Moment, bitte!", "vi": "Đợi một chút ạ!", "cau": [{"de": "Einen Moment, bitte! Ich schaue kurz nach.", "vi": "Đợi một chút ạ! Để tôi xem nhanh."}]}
+{"k": "lw-p-0354", "de": "Sie sind falsch verbunden.", "vi": "Anh/chị gọi nhầm số rồi ạ.", "cau": [{"de": "Tut mir leid, Sie sind falsch verbunden.", "vi": "Xin lỗi, anh/chị gọi nhầm số rồi ạ."}]}
+{"k": "lw-p-0355", "de": "Ich rufe später noch einmal an.", "vi": "Lát nữa tôi gọi lại.", "cau": [{"de": "Sie ist gerade nicht da? Dann rufe ich später noch einmal an.", "vi": "Chị ấy không có ở đó ạ? Vậy lát nữa tôi gọi lại."}]}
+{"k": "lw-p-0356", "de": "Möchten Sie eine Nachricht hinterlassen?", "vi": "Anh/chị có muốn để lại lời nhắn không ạ?", "cau": [{"de": "Frau Meier ist nicht im Büro. Möchten Sie eine Nachricht hinterlassen?", "vi": "Chị Meier không có ở văn phòng. Anh/chị có muốn để lại lời nhắn không ạ?"}]}
+{"k": "lw-p-0357", "de": "Ich schreibe dir eine E-Mail.", "vi": "Mình sẽ viết email cho bạn.", "cau": [{"de": "Ich schreibe dir eine E-Mail mit allen Informationen.", "vi": "Mình sẽ viết email cho bạn với đầy đủ thông tin."}]}
+{"k": "lw-p-0358", "de": "Sehr geehrte Frau Meier, ...", "vi": "Kính gửi bà Meier, … (thư trang trọng)", "cau": [{"de": "Sehr geehrte Frau Meier, vielen Dank für Ihre Nachricht.", "vi": "Kính gửi bà Meier, cảm ơn bà đã gửi thư."}]}
+{"k": "lw-p-0359", "de": "Mit freundlichen Grüßen", "vi": "Trân trọng (cuối thư trang trọng)", "cau": [{"de": "Vielen Dank im Voraus.\n\nMit freundlichen Grüßen\nAlex Bauer", "vi": "Xin cảm ơn trước.\n\nTrân trọng\nAlex Bauer"}]}
+{"k": "lw-p-0360", "de": "Viele Grüße", "vi": "Thân mến (cuối thư)", "cau": [{"de": "Bis nächste Woche!\n\nViele Grüße\nNina", "vi": "Hẹn gặp bạn tuần sau!\n\nThân mến\nNina"}]}
+{"k": "lw-p-0361", "de": "Ich brauche eine Briefmarke.", "vi": "Tôi cần một con tem.", "cau": [{"de": "Ich brauche eine Briefmarke für einen Brief nach Österreich.", "vi": "Tôi cần một con tem để gửi thư sang Áo."}]}
+{"k": "lw-p-0362", "de": "dran sein", "vi": "đến lượt", "cau": [{"de": "Wer ist dran?", "vi": "Đến lượt ai?"}]}
+{"k": "lw-p-0363", "de": "ins Bett bringen", "vi": "cho đi ngủ", "cau": [{"de": "Ich bringe das Kind ins Bett.", "vi": "Tôi cho con đi ngủ."}]}
+{"k": "lw-p-0364", "de": "so weit sein", "vi": "xong, sẵn sàng", "cau": [{"de": "Bist du so weit?", "vi": "Bạn xong chưa?"}]}
+{"k": "lw-p-0365", "de": "Zeit haben", "vi": "có thời gian, rảnh", "cau": [{"de": "Hast du heute Zeit?", "vi": "Hôm nay bạn có rảnh không?"}]}
+{"k": "lw-p-0366", "de": "Ich stehe um sieben Uhr auf.", "vi": "Tôi dậy lúc bảy giờ.", "cau": [{"de": "Unter der Woche stehe ich um sieben Uhr auf.", "vi": "Trong tuần tôi dậy lúc bảy giờ."}]}
+{"k": "lw-p-0367", "de": "Ich frühstücke um halb acht.", "vi": "Tôi ăn sáng lúc bảy rưỡi.", "cau": [{"de": "Ich frühstücke um halb acht mit meiner Tochter.", "vi": "Tôi ăn sáng với con gái lúc bảy rưỡi."}]}
+{"k": "lw-p-0368", "de": "Ich gehe zur Arbeit.", "vi": "Tôi đi làm.", "cau": [{"de": "Nach dem Frühstück gehe ich zur Arbeit.", "vi": "Ăn sáng xong tôi đi làm."}]}
+{"k": "lw-p-0369", "de": "Ich esse mittags in der Kantine.", "vi": "Buổi trưa tôi ăn ở căng tin.", "cau": [{"de": "Ich esse mittags in der Kantine mit meinen Kollegen.", "vi": "Buổi trưa tôi ăn ở căng tin với đồng nghiệp."}]}
+{"k": "lw-p-0370", "de": "Am Abend sehe ich fern.", "vi": "Buổi tối tôi xem ti vi.", "cau": [{"de": "Am Abend sehe ich manchmal fern.", "vi": "Buổi tối thỉnh thoảng tôi xem ti vi."}]}
+{"k": "lw-p-0371", "de": "Ich gehe um elf Uhr ins Bett.", "vi": "Tôi đi ngủ lúc mười một giờ.", "cau": [{"de": "Ich gehe um elf Uhr ins Bett, weil ich früh aufstehen muss.", "vi": "Tôi đi ngủ lúc mười một giờ vì phải dậy sớm."}]}
+{"k": "lw-p-0372", "de": "Ich dusche jeden Morgen.", "vi": "Sáng nào tôi cũng tắm.", "cau": [{"de": "Ich dusche jeden Morgen vor der Arbeit.", "vi": "Sáng nào tôi cũng tắm trước khi đi làm."}]}
+{"k": "lw-p-0373", "de": "Ich putze die Wohnung am Samstag.", "vi": "Thứ Bảy tôi lau dọn nhà.", "cau": [{"de": "Am Samstag putze ich die Wohnung.", "vi": "Thứ Bảy tôi lau dọn căn hộ."}]}
+{"k": "lw-p-0374", "de": "Ich gehe einkaufen.", "vi": "Tôi đi mua sắm.", "cau": [{"de": "Ich gehe nach der Arbeit einkaufen.", "vi": "Sau giờ làm tôi đi mua đồ."}]}
+{"k": "lw-p-0375", "de": "Was machst du heute?", "vi": "Hôm nay bạn làm gì?", "cau": [{"de": "Was machst du heute? – Ich treffe eine Freundin.", "vi": "Hôm nay bạn làm gì? – Mình gặp một người bạn."}]}
+{"k": "lw-p-0376", "de": "Ich muss ... (+ Verb)", "vi": "Tôi phải … (+ động từ)", "cau": [{"de": "Ich muss arbeiten.", "vi": "Tôi phải làm việc."}]}
+{"k": "lw-p-0377", "de": "Ich kann ... (+ Verb)", "vi": "Tôi có thể, tôi biết … (+ động từ)", "cau": [{"de": "Ich kann schwimmen.", "vi": "Tôi biết bơi."}]}
+{"k": "lw-p-0378", "de": "Ich will ... (+ Verb)", "vi": "Tôi muốn … (+ động từ)", "cau": [{"de": "Ich will lernen.", "vi": "Tôi muốn học."}]}
+{"k": "lw-p-0379", "de": "Ich darf nicht ... (+ Verb)", "vi": "Tôi không được … (+ động từ)", "cau": [{"de": "Ich darf nicht rauchen.", "vi": "Tôi không được hút thuốc."}]}
+{"k": "lw-p-0380", "de": "Kannst du bitte ...? / Können Sie bitte ...?", "vi": "Bạn / Anh/chị … giúp được không?", "cau": [{"de": "Kannst du bitte das Fenster aufmachen?", "vi": "Bạn mở cửa sổ giúp mình được không?"}]}
+{"k": "lw-p-0381", "de": "Ich habe keine Lust, ... zu ...", "vi": "Tôi không có hứng …", "cau": [{"de": "Ich habe keine Lust, heute zu kochen.", "vi": "Hôm nay tôi không có hứng nấu ăn."}]}
+{"k": "lw-p-0382", "de": "Das ist gut / schlecht.", "vi": "Thế thì tốt / tệ.", "cau": [{"de": "Das ist gut. Dann haben wir genug Zeit.", "vi": "Tốt quá. Vậy là chúng ta đủ thời gian."}]}
+{"k": "lw-p-0383", "de": "Das ist schön / schrecklich.", "vi": "Đẹp quá. / Kinh khủng quá.", "cau": [{"de": "Das ist schrecklich! Geht es dir gut?", "vi": "Kinh khủng quá! Bạn có sao không?"}]}
+{"k": "lw-p-0384", "de": "Das ist einfach / schwer.", "vi": "Cái đó dễ / khó.", "cau": [{"de": "Die erste Aufgabe ist einfach, die zweite ist schwer.", "vi": "Bài đầu tiên thì dễ, bài thứ hai thì khó."}]}
+{"k": "lw-p-0385", "de": "Das ist wichtig.", "vi": "Điều đó quan trọng.", "cau": [{"de": "Das ist wichtig. Vergiss bitte deinen Ausweis nicht.", "vi": "Quan trọng đấy. Bạn đừng quên giấy tờ tuỳ thân nhé."}]}
+{"k": "lw-p-0386", "de": "Gern!", "vi": "Rất sẵn lòng!; Có chứ!", "cau": [{"de": "Möchtest du einen Tee? – Gern!", "vi": "Bạn uống trà không? – Có chứ!"}]}
+{"k": "lw-p-0387", "de": "Natürlich!", "vi": "Tất nhiên rồi!", "cau": [{"de": "Kann ich dir helfen? – Natürlich!", "vi": "Mình giúp bạn được không? – Tất nhiên rồi!"}]}
+{"k": "lw-p-0388", "de": "Vielleicht.", "vi": "Có lẽ.", "cau": [{"de": "Kommst du morgen mit? – Vielleicht. Ich weiß es noch nicht.", "vi": "Ngày mai bạn đi cùng không? – Có thể. Mình chưa biết."}]}
+{"k": "lw-p-0389", "de": "Leider nicht.", "vi": "Tiếc là không.", "cau": [{"de": "Hast du heute Zeit? – Leider nicht.", "vi": "Hôm nay bạn rảnh không? – Tiếc là không."}]}
+{"k": "lw-p-0390", "de": "Genau!", "vi": "Đúng rồi! Chính xác!", "cau": [{"de": "Du meinst den Laden am Bahnhof? – Genau!", "vi": "Ý bạn là cửa hàng ở nhà ga à? – Đúng rồi!"}]}
+{"k": "lw-p-0391", "de": "Wirklich?", "vi": "Thật à?", "cau": [{"de": "Ich habe gewonnen! – Wirklich?", "vi": "Mình thắng rồi! – Thật à?"}]}
+{"k": "lw-p-0392", "de": "benannt sein", "vi": "được đặt tên", "cau": [{"de": "Die Straße ist nach ihm benannt.", "vi": "Con đường được đặt theo tên ông."}]}
+{"k": "lw-p-0393", "de": "da sein", "vi": "có mặt, ở đó", "cau": [{"de": "Ist Herr Müller da?", "vi": "Ông Müller có đó không ạ?"}]}
+{"k": "lw-p-0394", "de": "in Ordnung sein", "vi": "ổn", "cau": [{"de": "Alles ist in Ordnung.", "vi": "Mọi thứ đều ổn."}]}
+{"k": "lw-p-0395", "de": "je nach", "vi": "tuỳ theo", "cau": [{"de": "Je nach Wetter gehen wir spazieren.", "vi": "Tuỳ thời tiết mà chúng tôi đi dạo."}]}
+{"k": "lw-p-0396", "de": "jede Menge", "vi": "rất nhiều", "cau": [{"de": "Wir haben jede Menge Zeit.", "vi": "Chúng ta có rất nhiều thời gian."}]}
+{"k": "lw-p-0397", "de": "übrig bleiben", "vi": "còn lại, còn thừa", "cau": [{"de": "Was ist übrig geblieben?", "vi": "Còn thừa lại gì?"}]}
+{"k": "lw-p-0398", "de": "vorbei (sein)", "vi": "đã qua, đã hết", "cau": [{"de": "Der Sommer ist vorbei.", "vi": "Mùa hè đã qua rồi."}]}
+{"k": "lw-p-0399", "de": "zum Schluss", "vi": "cuối cùng", "cau": [{"de": "Zum Schluss gibt es Kaffee.", "vi": "Cuối cùng có cà phê."}]}
+{"k": "lw-p-0400", "de": "Das ist ein Problem.", "vi": "Đó là một vấn đề.", "cau": [{"de": "Das ist ein Problem. Wir haben keinen Schlüssel.", "vi": "Rắc rối rồi. Chúng ta không có chìa khoá."}]}
+{"k": "lw-p-0401", "de": "Das ist eine gute Idee.", "vi": "Ý hay đấy.", "cau": [{"de": "Gehen wir zusammen lernen? – Das ist eine gute Idee.", "vi": "Mình học cùng nhau nhé? – Ý hay đấy."}]}
+{"k": "lw-p-0402", "de": "Das ist nicht möglich.", "vi": "Không được ạ.", "cau": [{"de": "Das ist heute leider nicht möglich.", "vi": "Tiếc là hôm nay không được ạ."}]}
+{"k": "lw-p-0403", "de": "Ich bin deiner Meinung.", "vi": "Mình cũng nghĩ như bạn.", "cau": [{"de": "Ich bin deiner Meinung. Wir sollten früher losfahren.", "vi": "Mình cũng nghĩ như bạn. Chúng ta nên đi sớm hơn."}]}
+{"k": "lw-p-0404", "de": "Ich bin anderer Meinung.", "vi": "Tôi nghĩ khác.", "cau": [{"de": "Ich bin anderer Meinung. Der Vorschlag ist zu teuer.", "vi": "Tôi nghĩ khác. Đề xuất đó tốn kém quá."}]}
+{"k": "lw-p-0405", "de": "Das stimmt.", "vi": "Đúng vậy.", "cau": [{"de": "Das stimmt. Der Laden schließt um sechs.", "vi": "Đúng vậy. Cửa hàng đóng cửa lúc sáu giờ."}]}
+{"k": "lw-p-0406", "de": "Das stimmt nicht.", "vi": "Không đúng.", "cau": [{"de": "Das stimmt nicht. Der Termin ist erst morgen.", "vi": "Không đúng. Ngày mai mới đến hẹn."}]}
+{"k": "lw-p-0407", "de": "am + Tageszeit", "vi": "vào (buổi trong ngày)", "cau": [{"de": "Am Morgen trinke ich Kaffee.", "vi": "Buổi sáng tôi uống cà phê."}]}
+{"k": "lw-p-0408", "de": "bist (→ sein)", "vi": "là, thì (ngôi du)", "cau": [{"de": "Du bist nett.", "vi": "Bạn dễ thương."}]}
+{"k": "lw-p-0409", "de": "ist (→ sein)", "vi": "là, thì (ngôi er/sie/es)", "cau": [{"de": "Das ist mein Freund.", "vi": "Đó là bạn tôi."}]}
+{"k": "lw-p-0410", "de": "sind (→ sein)", "vi": "là, thì (ngôi wir/sie/Sie)", "cau": [{"de": "Wir sind Studenten.", "vi": "Chúng tôi là sinh viên."}]}
+{"k": "lw-p-0411", "de": "weiß (→ wissen)", "vi": "biết (dạng chia của wissen)", "cau": [{"de": "Ich weiß das nicht.", "vi": "Tôi không biết chuyện đó."}]}
+{"k": "lw-p-0412", "de": "für immer", "vi": "mãi mãi", "cau": [{"de": "Ich werde diesen Tag für immer in Erinnerung behalten.", "vi": "Tôi sẽ nhớ mãi ngày này."}]}
+{"k": "lw-p-0413", "de": "gelten als", "vi": "được coi là", "cau": [{"de": "Das Restaurant gilt als eines der besten der Stadt.", "vi": "Nhà hàng này được coi là một trong những nhà hàng ngon nhất thành phố."}]}
+{"k": "lw-p-0414", "de": "kurz darauf", "vi": "ngay sau đó", "cau": [{"de": "Sie verließ das Haus. Kurz darauf fing es an zu regnen.", "vi": "Cô ấy ra khỏi nhà. Ngay sau đó trời bắt đầu mưa."}]}
+{"k": "lw-p-0415", "de": "schweren Herzens", "vi": "với lòng trĩu nặng", "cau": [{"de": "Schweren Herzens sagte er die Reise ab.", "vi": "Anh ấy đành lòng huỷ chuyến đi."}]}
+{"k": "lw-p-0416", "de": "vor Kurzem / vor kurzem", "vi": "gần đây, mới đây", "cau": [{"de": "Ich habe sie erst vor Kurzem kennengelernt.", "vi": "Tôi mới quen cô ấy gần đây thôi."}]}
+{"k": "lw-p-0417", "de": "wenig später", "vi": "một lát sau", "cau": [{"de": "Wir waren schon zu Hause. Wenig später rief sie an.", "vi": "Chúng tôi đã về đến nhà. Một lát sau thì cô ấy gọi."}]}
+{"k": "lw-p-0418", "de": "wichtig sein + Dat.", "vi": "quan trọng với ai", "cau": [{"de": "Mir ist eine gute Zusammenarbeit wichtig.", "vi": "Với tôi, hợp tác tốt là điều quan trọng."}]}
+{"k": "lw-p-0419", "de": "zu Recht", "vi": "có lý, xứng đáng", "cau": [{"de": "Sie ist zu Recht stolz auf ihre Leistung.", "vi": "Cô ấy hoàn toàn xứng đáng tự hào về thành tích của mình."}]}
+{"k": "lw-p-0420", "de": "Mit besten Grüßen", "vi": "Trân trọng kính chào", "cau": [{"de": "Ich freue mich auf Ihre Rückmeldung.\n\nMit besten Grüßen\nLara Klein", "vi": "Tôi mong nhận được phản hồi của anh/chị.\n\nTrân trọng kính chào\nLara Klein"}]}
+{"k": "lw-p-0421", "de": "das Brathendl", "vi": "gà quay (tiếng địa phương)", "cau": [{"de": "In Bayern bestellte er ein halbes Brathendl.", "vi": "Ở Bayern anh ấy gọi nửa con gà quay."}]}
+{"k": "lw-p-0422", "de": "die Naht", "vi": "đường may", "cau": [{"de": "Die Naht an meiner Hose ist aufgegangen.", "vi": "Đường may ở quần tôi bị bung rồi."}]}
+{"k": "lw-p-0423", "de": "sich scheiden lassen", "vi": "ly hôn", "cau": [{"de": "Nach vielen Jahren Ehe ließen sie sich scheiden.", "vi": "Sau nhiều năm chung sống, họ đã ly hôn."}]}
+{"k": "lw-p-0424", "de": "zueinander stehen", "vi": "gắn bó, sát cánh bên nhau", "cau": [{"de": "Auch in schwierigen Zeiten stehen die beiden zueinander.", "vi": "Cả những lúc khó khăn, hai người vẫn sát cánh bên nhau."}]}
+{"k": "lw-p-0425", "de": "auf einmal", "vi": "bỗng nhiên", "cau": [{"de": "Auf einmal ging das Licht aus.", "vi": "Bỗng nhiên đèn tắt."}]}
+{"k": "lw-p-0426", "de": "im Durchschnitt", "vi": "tính trung bình", "cau": [{"de": "Im Durchschnitt dauert die Fahrt zwanzig Minuten.", "vi": "Trung bình chuyến đi mất hai mươi phút."}]}
+{"k": "lw-p-0427", "de": "in Hülle und Fülle / in Fülle", "vi": "đầy ắp, vô số", "cau": [{"de": "Auf dem Markt gibt es frisches Obst in Hülle und Fülle.", "vi": "Ở chợ trái cây tươi đầy ắp."}]}
+{"k": "lw-p-0428", "de": "so was von ...", "vi": "… kinh khủng, … hết sức (khẩu ngữ)", "cau": [{"de": "Ich bin so was von müde!", "vi": "Mình mệt kinh khủng!"}]}
+{"k": "lw-p-0429", "de": "von Hand", "vi": "bằng tay", "cau": [{"de": "Die Tassen werden von Hand bemalt.", "vi": "Những cái tách được vẽ bằng tay."}]}
+{"k": "lw-p-0430", "de": "die frische Luft", "vi": "không khí trong lành", "cau": [{"de": "Nach der langen Sitzung brauche ich frische Luft.", "vi": "Sau cuộc họp dài tôi cần ra ngoài hít thở."}]}
+{"k": "lw-p-0431", "de": "das Leben retten", "vi": "cứu mạng", "cau": [{"de": "Die schnelle Hilfe hat ihm das Leben gerettet.", "vi": "Nhờ được giúp kịp thời mà anh ấy được cứu sống."}]}
+{"k": "lw-p-0432", "de": "es (leicht, schwer) haben", "vi": "có cuộc sống dễ dàng / vất vả", "cau": [{"de": "Als alleinerziehende Mutter hat sie es nicht immer leicht.", "vi": "Là mẹ đơn thân, không phải lúc nào cô ấy cũng dễ dàng."}]}
+{"k": "lw-p-0433", "de": "abhängig sein", "vi": "phụ thuộc (vào)", "cau": [{"de": "Der Preis ist von der Nachfrage abhängig.", "vi": "Giá phụ thuộc vào nhu cầu."}]}
+{"k": "lw-p-0434", "de": "alle ... Jahre", "vi": "cứ … năm một lần", "cau": [{"de": "Alle zwei Jahre besuchen wir unsere Verwandten in Kanada.", "vi": "Cứ hai năm chúng tôi lại sang Canada thăm họ hàng."}]}
+{"k": "lw-p-0435", "de": "es heißt, ... / jetzt heißt es, ... zu + Inf.", "vi": "người ta nói …; bây giờ là lúc phải …", "cau": [{"de": "Jetzt heißt es, Ruhe zu bewahren.", "vi": "Bây giờ là lúc phải giữ bình tĩnh."}]}
+{"k": "lw-p-0436", "de": "in Kraft treten", "vi": "có hiệu lực", "cau": [{"de": "Die neue Regelung tritt am Montag in Kraft.", "vi": "Quy định mới có hiệu lực từ thứ Hai."}]}
+{"k": "lw-p-0437", "de": "verloren gehen", "vi": "bị mất, bị thất lạc", "cau": [{"de": "Beim Umzug ist mein Schlüssel verloren gegangen.", "vi": "Lúc chuyển nhà tôi bị mất chìa khoá."}]}
+{"k": "lw-p-0438", "de": "der Überzeugung sein", "vi": "tin chắc", "cau": [{"de": "Ich bin der Überzeugung, dass sich die Investition lohnt.", "vi": "Tôi tin chắc rằng khoản đầu tư này đáng giá."}]}
+{"k": "lw-p-0439", "de": "die wenigsten", "vi": "rất ít người", "cau": [{"de": "Die wenigsten wissen, wie viel Arbeit dahintersteckt.", "vi": "Rất ít người biết đằng sau đó là bao nhiêu công sức."}]}
+{"k": "lw-p-0440", "de": "ganz und gar", "vi": "hoàn toàn (không)", "cau": [{"de": "Damit bin ich ganz und gar nicht einverstanden.", "vi": "Tôi hoàn toàn không đồng ý với chuyện đó."}]}
+{"k": "lw-p-0441", "de": "nicht zuletzt", "vi": "nhất là, một phần cũng vì", "cau": [{"de": "Wir sollten nicht zuletzt die Kosten berücksichtigen.", "vi": "Chúng ta cũng đừng quên tính đến chi phí."}]}
+{"k": "lw-p-0442", "de": "sich fit halten / machen", "vi": "giữ dáng, rèn luyện sức khoẻ", "cau": [{"de": "Mit Schwimmen hält sie sich fit.", "vi": "Cô ấy bơi để giữ sức khoẻ."}]}
+{"k": "lw-p-0443", "de": "sich treu bleiben", "vi": "giữ đúng con người mình", "cau": [{"de": "Trotz des Erfolgs ist er sich treu geblieben.", "vi": "Dù thành công, anh ấy vẫn là chính mình."}]}
+{"k": "lw-p-0444", "de": "alle Jahre wieder", "vi": "năm nào cũng vậy", "cau": [{"de": "Alle Jahre wieder treffen wir uns an Weihnachten.", "vi": "Năm nào cũng vậy, chúng tôi lại gặp nhau vào dịp Giáng sinh."}]}
+{"k": "lw-p-0445", "de": "an erster Stelle", "vi": "ở vị trí hàng đầu", "cau": [{"de": "Für mich steht die Gesundheit an erster Stelle.", "vi": "Với tôi, sức khoẻ là trên hết."}]}
+{"k": "lw-p-0446", "de": "bezeichnen als", "vi": "gọi là, cho là", "cau": [{"de": "Die Experten bezeichnen die Entwicklung als bedenklich.", "vi": "Các chuyên gia cho rằng diễn biến này đáng lo ngại."}]}
+{"k": "lw-p-0447", "de": "der Fall sein", "vi": "đúng là như thế", "cau": [{"de": "Wenn das der Fall ist, müssen wir den Termin verschieben.", "vi": "Nếu đúng là như thế, chúng ta phải dời lịch hẹn."}]}
+{"k": "lw-p-0448", "de": "hoch und runter", "vi": "lên xuống (khẩu ngữ)", "cau": [{"de": "Die Kinder liefen die Treppe hoch und runter.", "vi": "Bọn trẻ chạy lên chạy xuống cầu thang."}]}
+{"k": "lw-p-0449", "de": "in Familienbesitz sein", "vi": "thuộc sở hữu gia đình", "cau": [{"de": "Das Hotel ist seit Generationen in Familienbesitz.", "vi": "Khách sạn thuộc về gia đình từ nhiều đời nay."}]}
+{"k": "lw-p-0450", "de": "in gewisser Weise", "vi": "theo một nghĩa nào đó", "cau": [{"de": "In gewisser Weise kann ich deine Entscheidung verstehen.", "vi": "Ở một khía cạnh nào đó, mình hiểu quyết định của bạn."}]}
+{"k": "lw-p-0451", "de": "wie gesagt", "vi": "như đã nói", "cau": [{"de": "Wie gesagt, ich kann erst nach sechs kommen.", "vi": "Như mình đã nói, sau sáu giờ mình mới đến được."}]}
+{"k": "lw-p-0452", "de": "gesund halten", "vi": "giữ cho khoẻ mạnh", "cau": [{"de": "Regelmäßige Bewegung kann uns gesund halten.", "vi": "Vận động đều đặn giúp chúng ta khoẻ mạnh."}]}
+{"k": "lw-p-0453", "de": "nicht (mehr) weiterwissen", "vi": "bí, không biết làm sao nữa", "cau": [{"de": "Ich weiß gerade nicht mehr weiter. Kannst du mir helfen?", "vi": "Mình đang bí quá. Bạn giúp mình được không?"}]}
+{"k": "lw-p-0454", "de": "nicht aus dem Sinn gehen", "vi": "cứ lẩn quẩn trong đầu", "cau": [{"de": "Dieses Gespräch geht mir nicht aus dem Sinn.", "vi": "Cuộc nói chuyện đó cứ lẩn quẩn trong đầu tôi."}]}
+{"k": "lw-p-0455", "de": "sich über Wasser halten", "vi": "xoay xở để sống qua ngày", "cau": [{"de": "Mit zwei Nebenjobs hält sie sich finanziell über Wasser.", "vi": "Cô ấy xoay xở sống qua ngày bằng hai việc làm thêm."}]}
+{"k": "lw-p-0456", "de": "vorliegen haben", "vi": "có sẵn trong tay", "cau": [{"de": "Ich habe alle Unterlagen vorliegen.", "vi": "Tôi có sẵn đầy đủ giấy tờ ở đây."}]}
+{"k": "lw-p-0457", "de": "zu sich nehmen", "vi": "ăn, uống, dùng", "cau": [{"de": "Vor dem Training sollte man etwas Flüssigkeit zu sich nehmen.", "vi": "Trước khi tập nên uống một chút nước."}]}
+{"k": "lw-p-0458", "de": "zu tun haben", "vi": "có việc phải làm", "cau": [{"de": "Ich habe heute viel zu tun.", "vi": "Hôm nay tôi có nhiều việc phải làm."}]}
+{"k": "lw-p-0459", "de": "alles andere als", "vi": "không hề, chẳng … chút nào", "cau": [{"de": "Die Reise war alles andere als entspannend.", "vi": "Chuyến đi chẳng thư giãn chút nào."}]}
+{"k": "lw-p-0460", "de": "bekannt sein", "vi": "được biết đến (về)", "cau": [{"de": "Die Stadt ist für ihre kleinen Cafés bekannt.", "vi": "Thành phố được biết đến với những quán cà phê nhỏ."}]}
+{"k": "lw-p-0461", "de": "diensthabend", "vi": "đang trực", "cau": [{"de": "Bei Fragen wenden Sie sich an die diensthabende Pflegekraft.", "vi": "Nếu có câu hỏi, anh/chị vui lòng liên hệ điều dưỡng đang trực."}]}
+{"k": "lw-p-0462", "de": "ein klein wenig", "vi": "một chút xíu", "cau": [{"de": "Kannst du noch ein klein wenig warten?", "vi": "Bạn đợi thêm một chút xíu nữa được không?"}]}
+{"k": "lw-p-0463", "de": "entschlossen sein", "vi": "quyết tâm", "cau": [{"de": "Sie ist fest entschlossen, die Ausbildung abzuschließen.", "vi": "Cô ấy quyết tâm hoàn thành khoá học nghề."}]}
+{"k": "lw-p-0464", "de": "feiern als", "vi": "ca ngợi là", "cau": [{"de": "Die Presse feierte sie als große Entdeckung.", "vi": "Báo chí ca ngợi cô ấy là một phát hiện lớn."}]}
+{"k": "lw-p-0465", "de": "hoch oben", "vi": "tít trên cao", "cau": [{"de": "Hoch oben in den Bergen lag noch Schnee.", "vi": "Tít trên núi cao vẫn còn tuyết."}]}
+{"k": "lw-p-0466", "de": "in (aller) Ruhe", "vi": "thong thả, bình tĩnh", "cau": [{"de": "Lass uns das morgen in aller Ruhe besprechen.", "vi": "Ngày mai mình thong thả bàn chuyện đó nhé."}]}
+{"k": "lw-p-0467", "de": "Mein Gott!", "vi": "Trời ơi!", "cau": [{"de": "Mein Gott! Was ist denn hier passiert?", "vi": "Trời ơi! Có chuyện gì ở đây thế này?"}]}
+{"k": "lw-p-0468", "de": "nicht einmal", "vi": "thậm chí không", "cau": [{"de": "Er hat sich nicht einmal entschuldigt.", "vi": "Anh ấy thậm chí không xin lỗi."}]}
+{"k": "lw-p-0469", "de": "Sonntag früh", "vi": "sáng sớm Chủ nhật", "cau": [{"de": "Am Sonntag früh fahren wir los.", "vi": "Sáng sớm Chủ nhật chúng tôi lên đường."}]}
+{"k": "lw-p-0470", "de": "sonst noch", "vi": "còn gì khác nữa", "cau": [{"de": "Sonst noch etwas? – Nein, das wäre alles.", "vi": "Còn gì nữa không ạ? – Không, thế là đủ rồi."}]}
+{"k": "lw-p-0471", "de": "tief unten", "vi": "sâu bên dưới", "cau": [{"de": "Tief unten im Tal lag ein kleines Dorf.", "vi": "Sâu dưới thung lũng có một ngôi làng nhỏ."}]}
+{"k": "lw-p-0472", "de": "weit verbreitet", "vi": "phổ biến rộng rãi", "cau": [{"de": "Diese Zahlungsmethode ist inzwischen weit verbreitet.", "vi": "Cách thanh toán này giờ đã rất phổ biến."}]}
+{"k": "lw-p-0473", "de": "weit weg", "vi": "ở xa", "cau": [{"de": "Meine Familie wohnt weit weg.", "vi": "Gia đình tôi sống ở xa."}]}
+{"k": "lw-p-0474", "de": "an sich pressen", "vi": "ôm chặt vào lòng", "cau": [{"de": "Sie presste das Kind fest an sich.", "vi": "Cô ấy ôm chặt đứa bé vào lòng."}]}
+{"k": "lw-p-0475", "de": "Feierabend machen", "vi": "tan làm", "cau": [{"de": "Ich mache heute um fünf Feierabend.", "vi": "Hôm nay năm giờ tôi tan làm."}]}
+{"k": "lw-p-0476", "de": "in Gefahr sein / in Gefahr geraten", "vi": "gặp nguy hiểm", "cau": [{"de": "Durch den Sturm gerieten mehrere Boote in Gefahr.", "vi": "Cơn bão khiến nhiều chiếc thuyền gặp nguy hiểm."}]}
+{"k": "lw-p-0477", "de": "in Mode kommen", "vi": "thành mốt", "cau": [{"de": "Weite Hosen sind wieder in Mode gekommen.", "vi": "Quần ống rộng lại thành mốt."}]}
+{"k": "lw-p-0478", "de": "in Ordnung bringen", "vi": "sắp xếp cho ngăn nắp, sửa cho ổn", "cau": [{"de": "Ich muss erst meine Unterlagen in Ordnung bringen.", "vi": "Tôi phải sắp xếp lại giấy tờ đã."}]}
+{"k": "lw-p-0479", "de": "Schlagzeilen machen", "vi": "lên trang nhất, gây xôn xao", "cau": [{"de": "Die Entscheidung machte weltweit Schlagzeilen.", "vi": "Quyết định này lên trang nhất các báo khắp thế giới."}]}
+{"k": "lw-p-0480", "de": "ab sofort", "vi": "ngay từ bây giờ", "cau": [{"de": "Ab sofort gelten neue Öffnungszeiten.", "vi": "Giờ mở cửa mới áp dụng ngay từ bây giờ."}]}
+{"k": "lw-p-0481", "de": "am Ende", "vi": "cuối cùng, rốt cuộc", "cau": [{"de": "Am Ende haben wir uns doch geeinigt.", "vi": "Rốt cuộc chúng tôi cũng thống nhất được."}]}
+{"k": "lw-p-0482", "de": "auf eigene Kosten", "vi": "bằng tiền túi của mình", "cau": [{"de": "Er musste die Reparatur auf eigene Kosten durchführen lassen.", "vi": "Anh ấy phải tự bỏ tiền ra sửa."}]}
+{"k": "lw-p-0483", "de": "das Letzte", "vi": "quá đáng hết sức", "cau": [{"de": "So mit Menschen umzugehen, finde ich das Letzte.", "vi": "Đối xử với người khác như thế, tôi thấy quá đáng hết sức."}]}
+{"k": "lw-p-0484", "de": "doppelt so + Adj.", "vi": "gấp đôi", "cau": [{"de": "Die neue Wohnung ist doppelt so groß wie die alte.", "vi": "Căn hộ mới rộng gấp đôi căn cũ."}]}
+{"k": "lw-p-0485", "de": "geboten sein", "vi": "cần phải", "cau": [{"de": "Bei glatten Straßen ist besondere Vorsicht geboten.", "vi": "Đường trơn thì cần đặc biệt cẩn thận."}]}
+{"k": "lw-p-0486", "de": "hier und dort", "vi": "đây đó", "cau": [{"de": "Hier und dort lagen noch alte Zeitungen.", "vi": "Đây đó vẫn còn mấy tờ báo cũ."}]}
+{"k": "lw-p-0487", "de": "hin und wieder", "vi": "thỉnh thoảng", "cau": [{"de": "Hin und wieder gönne ich mir ein Stück Kuchen.", "vi": "Thỉnh thoảng tôi tự thưởng cho mình một miếng bánh ngọt."}]}
+{"k": "lw-p-0488", "de": "macht nichts", "vi": "không sao", "cau": [{"de": "Tut mir leid, ich bin zu spät. – Macht nichts.", "vi": "Xin lỗi, mình đến muộn. – Không sao đâu."}]}
+{"k": "lw-p-0489", "de": "mal sehen", "vi": "để xem đã", "cau": [{"de": "Kommst du morgen? – Mal sehen, wie lange ich arbeiten muss.", "vi": "Ngày mai bạn đến không? – Để xem mình phải làm đến mấy giờ đã."}]}
+{"k": "lw-p-0490", "de": "Richtung + Ort gehen, fahren usw.", "vi": "về hướng (nơi nào)", "cau": [{"de": "Wir fahren gerade Richtung Hamburg.", "vi": "Chúng tôi đang đi về hướng Hamburg."}]}
+{"k": "lw-p-0491", "de": "jdm. ist, als ...", "vi": "có cảm giác như", "cau": [{"de": "Mir ist, als hätte ich diese Melodie schon einmal gehört.", "vi": "Tôi có cảm giác như đã từng nghe giai điệu này rồi."}]}
+{"k": "lw-p-0492", "de": "seit langem", "vi": "từ lâu", "cau": [{"de": "Wir haben uns seit Langem nicht mehr gesehen.", "vi": "Lâu lắm rồi chúng tôi không gặp nhau."}]}
+{"k": "lw-p-0493", "de": "von ... zu ...", "vi": "mỗi … một khác", "cau": [{"de": "Die Farbe verändert sich von Blatt zu Blatt.", "vi": "Màu sắc mỗi chiếc lá một khác."}]}
+{"k": "lw-p-0494", "de": "zu Beginn", "vi": "lúc đầu, mở đầu", "cau": [{"de": "Zu Beginn der Sitzung stellen wir uns kurz vor.", "vi": "Mở đầu cuộc họp, chúng tôi giới thiệu ngắn gọn về bản thân."}]}
+{"k": "lw-p-0495", "de": "auf sich warten lassen", "vi": "mãi không thấy đến", "cau": [{"de": "Die Antwort lässt schon seit Tagen auf sich warten.", "vi": "Mấy ngày nay vẫn chưa thấy câu trả lời."}]}
+{"k": "lw-p-0496", "de": "aufwärtsgehen", "vi": "khởi sắc, tốt lên", "cau": [{"de": "Nach der Krise geht es mit dem Unternehmen langsam aufwärts.", "vi": "Sau khủng hoảng, công ty đang dần khởi sắc."}]}
+{"k": "lw-p-0497", "de": "Durst haben", "vi": "khát", "cau": [{"de": "Hast du Durst? Ich habe noch Wasser.", "vi": "Bạn khát không? Mình còn nước đây."}]}
+{"k": "lw-p-0498", "de": "essen gehen", "vi": "đi ăn ngoài", "cau": [{"de": "Wollen wir heute Abend essen gehen?", "vi": "Tối nay mình đi ăn ngoài nhé?"}]}
+{"k": "lw-p-0499", "de": "in Erfüllung gehen", "vi": "thành hiện thực", "cau": [{"de": "Mit der Zusage ging ein großer Wunsch in Erfüllung.", "vi": "Lời nhận lời đó đã biến một ước mơ lớn thành hiện thực."}]}
+{"k": "lw-p-0500", "de": "ins Wasser fallen", "vi": "đổ bể", "cau": [{"de": "Wegen des Regens fiel unser Ausflug ins Wasser.", "vi": "Vì trời mưa mà chuyến đi chơi của chúng tôi đổ bể."}]}
+{"k": "lw-p-0501", "de": "Pech haben", "vi": "xui, không may", "cau": [{"de": "Wir hatten Pech und verpassten den letzten Bus.", "vi": "Chúng tôi xui quá, lỡ mất chuyến xe buýt cuối."}]}
+{"k": "lw-p-0502", "de": "Schlange stehen", "vi": "xếp hàng", "cau": [{"de": "Vor der Kasse mussten wir lange Schlange stehen.", "vi": "Trước quầy thanh toán chúng tôi phải xếp hàng lâu."}]}
+{"k": "lw-p-0503", "de": "sich etw. gefallen lassen", "vi": "chịu đựng, để yên", "cau": [{"de": "Solche Bemerkungen lasse ich mir nicht gefallen.", "vi": "Tôi không chịu để người ta nói như thế."}]}
+{"k": "lw-p-0504", "de": "Streit haben", "vi": "cãi nhau", "cau": [{"de": "Ich hatte gestern Streit mit meinem Bruder.", "vi": "Hôm qua tôi cãi nhau với em trai."}]}
+{"k": "lw-p-0505", "de": "jdm. ein Zeichen geben", "vi": "ra hiệu cho ai", "cau": [{"de": "Gib mir bitte ein Zeichen, wenn du fertig bist.", "vi": "Khi nào xong bạn ra hiệu cho mình nhé."}]}
+{"k": "lw-p-0506", "de": "an der Reihe sein", "vi": "đến lượt", "cau": [{"de": "Du bist an der Reihe. Würfel!", "vi": "Đến lượt bạn rồi. Tung xúc xắc đi!"}]}
+{"k": "lw-p-0507", "de": "auf und ab", "vi": "đi đi lại lại", "cau": [{"de": "Sie ging nervös im Flur auf und ab.", "vi": "Cô ấy bồn chồn đi đi lại lại trong hành lang."}]}
+{"k": "lw-p-0508", "de": "auf Wunsch", "vi": "theo yêu cầu", "cau": [{"de": "Auf Wunsch schicken wir Ihnen eine Bestätigung per E-Mail.", "vi": "Nếu anh/chị muốn, chúng tôi gửi xác nhận qua email."}]}
+{"k": "lw-p-0509", "de": "Das reicht!", "vi": "Đủ rồi đấy!", "cau": [{"de": "Das reicht! Ich möchte nicht mehr darüber streiten.", "vi": "Đủ rồi đấy! Tôi không muốn cãi nhau về chuyện này nữa."}]}
+{"k": "lw-p-0510", "de": "der (gleichen) Meinung sein", "vi": "cùng ý kiến", "cau": [{"de": "Wir sind in dieser Frage der gleichen Meinung.", "vi": "Về vấn đề này chúng tôi cùng ý kiến."}]}
+{"k": "lw-p-0511", "de": "die ganze Zeit", "vi": "suốt cả thời gian", "cau": [{"de": "Mein Handy hat die ganze Zeit geklingelt.", "vi": "Điện thoại của tôi reo suốt."}]}
+{"k": "lw-p-0512", "de": "eine Weile", "vi": "một lúc", "cau": [{"de": "Wir mussten eine Weile auf den Bus warten.", "vi": "Chúng tôi phải đợi xe buýt một lúc."}]}
+{"k": "lw-p-0513", "de": "erst einmal", "vi": "trước đã, tạm thời", "cau": [{"de": "Ich möchte erst einmal etwas essen.", "vi": "Tôi muốn ăn gì đó trước đã."}]}
+{"k": "lw-p-0514", "de": "Herzliche Grüße", "vi": "Thân ái (cuối thư)", "cau": [{"de": "Ich hoffe, wir sehen uns bald.\n\nHerzliche Grüße\nMia", "vi": "Hy vọng chúng ta sớm gặp nhau.\n\nThân ái\nMia"}]}
+{"k": "lw-p-0515", "de": "heute Abend / heute Morgen / heute Mittag", "vi": "tối nay / sáng nay / trưa nay", "cau": [{"de": "Heute Abend rufe ich dich an.", "vi": "Tối nay mình gọi cho bạn."}]}
+{"k": "lw-p-0516", "de": "... Ihrer Wahl", "vi": "… tuỳ anh/chị chọn", "cau": [{"de": "Zum Menü gibt es ein Getränk Ihrer Wahl.", "vi": "Suất ăn kèm một đồ uống tuỳ chọn."}]}
+{"k": "lw-p-0517", "de": "Mittwochmorgen / Donnerstagmorgen", "vi": "sáng thứ Tư / sáng thứ Năm", "cau": [{"de": "Am Mittwochmorgen habe ich einen Termin.", "vi": "Sáng thứ Tư tôi có một cuộc hẹn."}]}
+{"k": "lw-p-0518", "de": "nichts als", "vi": "chẳng có gì ngoài", "cau": [{"de": "Er hat heute nichts als Unsinn erzählt.", "vi": "Hôm nay anh ấy toàn nói chuyện vớ vẩn."}]}
+{"k": "lw-p-0519", "de": "vor einiger Zeit", "vi": "cách đây một thời gian", "cau": [{"de": "Vor einiger Zeit habe ich dort gearbeitet.", "vi": "Cách đây một thời gian tôi từng làm ở đó."}]}
+{"k": "lw-p-0520", "de": "wenn schon ..., dann ...", "vi": "đã … thì phải …", "cau": [{"de": "Wenn schon feiern, dann richtig!", "vi": "Đã ăn mừng thì phải ăn mừng cho ra trò!"}]}
+{"k": "lw-p-0521", "de": "zu Monatsbeginn", "vi": "vào đầu tháng", "cau": [{"de": "Die Miete ist zu Monatsbeginn fällig.", "vi": "Tiền thuê nhà phải trả vào đầu tháng."}]}
+{"k": "lw-p-0522", "de": "Das gibt's doch nicht!", "vi": "Không thể tin được!", "cau": [{"de": "Der Zug fällt schon wieder aus? Das gibt's doch nicht!", "vi": "Tàu lại bị huỷ nữa à? Không thể tin được!"}]}
+{"k": "lw-p-0523", "de": "Es dauert noch ein bisschen.", "vi": "Phải đợi thêm một chút.", "cau": [{"de": "Es dauert noch ein bisschen. Wir sind gleich fertig.", "vi": "Đợi thêm một chút nữa. Chúng tôi sắp xong rồi."}]}
+{"k": "lw-p-0524", "de": "Es freut mich sehr, von dir zu hören.", "vi": "Mình rất vui khi nhận được tin của bạn.", "cau": [{"de": "Es freut mich sehr, von dir zu hören. Wie geht es dir?", "vi": "Mình rất vui khi nhận được tin của bạn. Bạn khoẻ không?"}]}
+{"k": "lw-p-0525", "de": "Es ist noch früh!", "vi": "Còn sớm mà!", "cau": [{"de": "Es ist noch früh! Wir haben genug Zeit.", "vi": "Còn sớm mà! Chúng ta có đủ thời gian."}]}
+{"k": "lw-p-0526", "de": "Es wäre wirklich schön, etwas von Österreich zu sehen.", "vi": "Được ngắm nước Áo một chút thì thích thật.", "cau": [{"de": "Es wäre wirklich schön, etwas von Österreich zu sehen, bevor wir zurückfahren.", "vi": "Trước khi về mà được ngắm nước Áo một chút thì thích thật."}]}
+{"k": "lw-p-0527", "de": "Wie gefällt es Ihnen bei uns?", "vi": "Anh/chị thấy ở đây thế nào ạ?", "cau": [{"de": "Wie gefällt es Ihnen bei uns? – Sehr gut, danke.", "vi": "Anh/chị thấy ở đây thế nào ạ? – Rất thích ạ, cảm ơn."}]}
+{"k": "lw-p-0528", "de": "Worum geht's?", "vi": "Chuyện gì thế?; Nói về cái gì?", "cau": [{"de": "Worum geht's in dem Film?", "vi": "Bộ phim nói về cái gì?"}]}
+{"k": "lw-p-0529", "de": "Freude haben an + Dat.", "vi": "thích thú với", "cau": [{"de": "Sie hat viel Freude an ihrer neuen Aufgabe.", "vi": "Cô ấy rất thích công việc mới của mình."}]}
+{"k": "lw-p-0530", "de": "hinter sich haben", "vi": "đã qua được", "cau": [{"de": "Endlich habe ich die Prüfung hinter mir.", "vi": "Cuối cùng tôi cũng thi xong."}]}
+{"k": "lw-p-0531", "de": "zur Verfügung stehen", "vi": "có sẵn để dùng", "cau": [{"de": "Ihnen steht kostenloses WLAN zur Verfügung.", "vi": "Anh/chị có thể dùng Wi-Fi miễn phí."}]}
+{"k": "lw-p-0532", "de": "auf ... Weise", "vi": "theo cách …", "cau": [{"de": "Auf diese Weise sparen wir viel Zeit.", "vi": "Bằng cách này chúng ta tiết kiệm được nhiều thời gian."}]}
+{"k": "lw-p-0533", "de": "auf Anfrage", "vi": "khi có yêu cầu", "cau": [{"de": "Weitere Informationen erhalten Sie auf Anfrage.", "vi": "Anh/chị liên hệ để biết thêm thông tin."}]}
+{"k": "lw-p-0534", "de": "bauen auf", "vi": "trông cậy vào", "cau": [{"de": "Wir bauen auf deine Erfahrung.", "vi": "Chúng tôi trông cậy vào kinh nghiệm của bạn."}]}
+{"k": "lw-p-0535", "de": "(breit) angelegt", "vi": "được thiết kế (rộng rãi)", "cau": [{"de": "Der Park ist großzügig angelegt.", "vi": "Công viên được thiết kế rất rộng rãi."}]}
+{"k": "lw-p-0536", "de": "gut + Mengen- oder Zeitangabe", "vi": "hơn (một lượng, một khoảng thời gian)", "cau": [{"de": "Die Fahrt dauert gut zwei Stunden.", "vi": "Chuyến đi mất hơn hai tiếng."}]}
+{"k": "lw-p-0537", "de": "(lange / eine Weile) her sein", "vi": "đã (lâu) rồi", "cau": [{"de": "Das ist schon eine ganze Weile her.", "vi": "Chuyện đó đã lâu lắm rồi."}]}
+{"k": "lw-p-0538", "de": "in Kürze", "vi": "sắp tới, trong thời gian ngắn", "cau": [{"de": "In Kürze erhalten Sie eine Bestätigung.", "vi": "Anh/chị sẽ sớm nhận được xác nhận."}]}
+{"k": "lw-p-0539", "de": "interessiert sein an + Dat.", "vi": "quan tâm đến", "cau": [{"de": "Ich bin an einem Sprachkurs interessiert.", "vi": "Tôi quan tâm đến một khoá học ngoại ngữ."}]}
+{"k": "lw-p-0540", "de": "mittwochs, donnerstags usw.", "vi": "vào các ngày thứ Tư, thứ Năm …", "cau": [{"de": "Mittwochs und donnerstags arbeite ich bis acht.", "vi": "Thứ Tư và thứ Năm tôi làm việc đến tám giờ."}]}
+{"k": "lw-p-0541", "de": "ziehen in + Akk.", "vi": "chuyển đến", "cau": [{"de": "Im April ziehen wir in eine größere Wohnung.", "vi": "Tháng Tư chúng tôi chuyển đến một căn hộ rộng hơn."}]}
+{"k": "lw-p-0542", "de": "ein Lebenszeichen von sich geben", "vi": "cho biết tin tức của mình", "cau": [{"de": "Gib bitte mal wieder ein Lebenszeichen von dir!", "vi": "Thỉnh thoảng cũng phải cho mình biết tin của bạn chứ!"}]}
+{"k": "lw-p-0543", "de": "erspart bleiben", "vi": "tránh được, khỏi phải chịu", "cau": [{"de": "Zum Glück ist uns eine lange Wartezeit erspart geblieben.", "vi": "May mà chúng tôi không phải đợi lâu."}]}
+{"k": "lw-p-0544", "de": "ins Auge fallen", "vi": "đập vào mắt", "cau": [{"de": "Das rote Kleid fiel mir sofort ins Auge.", "vi": "Chiếc váy đỏ đập ngay vào mắt tôi."}]}
+{"k": "lw-p-0545", "de": "einen Kommentar abgeben", "vi": "để lại bình luận", "cau": [{"de": "Unter dem Artikel haben viele Leser einen Kommentar abgegeben.", "vi": "Dưới bài báo có nhiều độc giả để lại bình luận."}]}
+{"k": "lw-p-0546", "de": "zu bedeuten haben", "vi": "có nghĩa là, có ý gì", "cau": [{"de": "Was hat diese Nachricht zu bedeuten?", "vi": "Tin nhắn này có ý gì?"}]}
+{"k": "lw-p-0547", "de": "die Aufgabe haben, ... zu ... / sich etw. zur Aufgabe machen", "vi": "có nhiệm vụ … / coi … là nhiệm vụ của mình", "cau": [{"de": "Das Team hat die Aufgabe, die Abläufe zu verbessern.", "vi": "Nhóm có nhiệm vụ cải thiện quy trình."}]}
+{"k": "lw-p-0548", "de": "alleinerziehend", "vi": "nuôi con một mình", "cau": [{"de": "Sie ist alleinerziehend und arbeitet in Teilzeit.", "vi": "Cô ấy nuôi con một mình và làm bán thời gian."}]}
+{"k": "lw-p-0549", "de": "als Erstes", "vi": "việc đầu tiên", "cau": [{"de": "Als Erstes müssen wir die Ursache klären.", "vi": "Việc đầu tiên là chúng ta phải làm rõ nguyên nhân."}]}
+{"k": "lw-p-0550", "de": "auf keinen Fall", "vi": "tuyệt đối không", "cau": [{"de": "Auf keinen Fall darfst du den Termin vergessen.", "vi": "Bạn tuyệt đối không được quên cuộc hẹn."}]}
+{"k": "lw-p-0551", "de": "aus sein", "vi": "đã tắt; đã kết thúc", "cau": [{"de": "Das Licht ist aus. Die Vorstellung ist schon aus.", "vi": "Đèn tắt rồi. Buổi diễn đã kết thúc."}]}
+{"k": "lw-p-0552", "de": "die eigenen vier Wände", "vi": "nhà riêng của mình", "cau": [{"de": "Nach Jahren in einer WG freut sie sich auf die eigenen vier Wände.", "vi": "Sau nhiều năm ở chung, cô ấy mong đến lúc có chỗ ở riêng."}]}
+{"k": "lw-p-0553", "de": "in Betrieb sein", "vi": "đang hoạt động", "cau": [{"de": "Der Aufzug ist wieder in Betrieb.", "vi": "Thang máy đã hoạt động trở lại."}]}
+{"k": "lw-p-0554", "de": "in Erinnerung", "vi": "trong ký ức", "cau": [{"de": "Der Abend wird mir lange in Erinnerung bleiben.", "vi": "Tôi sẽ còn nhớ mãi buổi tối đó."}]}
+{"k": "lw-p-0555", "de": "jds. Sache sein", "vi": "hợp với ai, là chuyện của ai", "cau": [{"de": "Große Feiern sind nicht meine Sache.", "vi": "Tiệc tùng lớn không hợp với tôi."}]}
+{"k": "lw-p-0556", "de": "Rücksicht nehmen auf", "vi": "để ý, nghĩ đến người khác", "cau": [{"de": "Bitte nehmen Sie Rücksicht auf die anderen Fahrgäste.", "vi": "Anh/chị vui lòng để ý đến các hành khách khác."}]}
+{"k": "lw-p-0557", "de": "sonn- und feiertags", "vi": "vào Chủ nhật và ngày lễ", "cau": [{"de": "Sonn- und feiertags bleibt die Praxis geschlossen.", "vi": "Phòng khám đóng cửa vào Chủ nhật và ngày lễ."}]}
+{"k": "lw-p-0558", "de": "über Nacht", "vi": "qua đêm", "cau": [{"de": "Wir bleiben über Nacht bei Freunden.", "vi": "Chúng tôi ngủ lại nhà bạn."}]}
+{"k": "lw-p-0559", "de": "Du weißt ja ...", "vi": "Bạn biết đấy, …", "cau": [{"de": "Du weißt ja, dass ich morgen früh arbeiten muss.", "vi": "Bạn biết đấy, sáng mai mình phải đi làm sớm."}]}
+{"k": "lw-p-0560", "de": "Was für ein Museum ist das?", "vi": "Đó là loại bảo tàng gì?", "cau": [{"de": "Was für ein Museum ist das? – Ein Technikmuseum.", "vi": "Đó là loại bảo tàng gì? – Bảo tàng kỹ thuật."}]}
+{"k": "lw-p-0561", "de": "einen guten Draht zu jdm. haben", "vi": "hợp nhau, thân thiết với ai", "cau": [{"de": "Sie hat einen guten Draht zu den Kindern.", "vi": "Cô ấy rất hợp với bọn trẻ."}]}
+{"k": "lw-p-0562", "de": "(keine) Lust haben", "vi": "(không) có hứng", "cau": [{"de": "Am Sonntag habe ich Lust auf einen Ausflug.", "vi": "Chủ nhật tôi muốn đi chơi đâu đó."}]}
+{"k": "lw-p-0563", "de": "Picknick machen", "vi": "đi dã ngoại", "cau": [{"de": "Bei schönem Wetter machen wir ein Picknick im Park.", "vi": "Trời đẹp thì chúng tôi đi dã ngoại trong công viên."}]}
+{"k": "lw-p-0564", "de": "Platz (Raum) haben", "vi": "có chỗ", "cau": [{"de": "Haben wir noch Platz für einen weiteren Stuhl?", "vi": "Mình còn chỗ để thêm một cái ghế không?"}]}
+{"k": "lw-p-0565", "de": "Probleme bereiten", "vi": "gây rắc rối", "cau": [{"de": "Die neue Software bereitet uns noch einige Probleme.", "vi": "Phần mềm mới vẫn gây cho chúng tôi vài rắc rối."}]}
+{"k": "lw-p-0566", "de": "sich über jdn./etw. lustig machen", "vi": "chế giễu, cười nhạo ai", "cau": [{"de": "Mach dich nicht über andere lustig.", "vi": "Đừng cười nhạo người khác."}]}
+{"k": "lw-p-0567", "de": "Staub saugen", "vi": "hút bụi", "cau": [{"de": "Ich muss noch Staub saugen, bevor die Gäste kommen.", "vi": "Tôi còn phải hút bụi trước khi khách đến."}]}
+{"k": "lw-p-0568", "de": "Dein Vorschlag ist gut, vielleicht könnten wir außerdem noch ...", "vi": "Đề xuất của bạn hay đấy, có lẽ chúng ta còn có thể …", "cau": [{"de": "Dein Vorschlag ist gut, vielleicht könnten wir außerdem noch eine Umfrage machen.", "vi": "Đề xuất của bạn hay đấy, có lẽ chúng ta còn có thể làm thêm một khảo sát."}]}
+{"k": "lw-p-0569", "de": "Es wäre gut, wenn ...", "vi": "Sẽ tốt hơn nếu …", "cau": [{"de": "Es wäre gut, wenn wir die Kosten vorher klären würden.", "vi": "Sẽ tốt hơn nếu chúng ta làm rõ chi phí từ trước."}]}
+{"k": "lw-p-0570", "de": "Sie sollten ...", "vi": "Anh/chị nên …", "cau": [{"de": "Sie sollten vor dem Gespräch Ihre Unterlagen prüfen.", "vi": "Anh/chị nên kiểm tra giấy tờ trước buổi trao đổi."}]}
+{"k": "lw-p-0571", "de": "Wie wäre es denn, wenn ...?", "vi": "Hay là …?", "cau": [{"de": "Wie wäre es denn, wenn wir am Freitag zusammen lernen?", "vi": "Hay là thứ Sáu mình học cùng nhau nhé?"}]}
+{"k": "lw-p-0572", "de": "Außerdem ...", "vi": "Ngoài ra …", "cau": [{"de": "Der Kurs ist günstig. Außerdem findet er online statt.", "vi": "Khoá học giá phải chăng. Ngoài ra còn học trực tuyến nữa."}]}
+{"k": "lw-p-0573", "de": "Darüber hinaus ...", "vi": "Hơn thế nữa …", "cau": [{"de": "Das Angebot umfasst eine Beratung. Darüber hinaus erhalten Sie Lernmaterial.", "vi": "Gói này gồm một buổi tư vấn. Hơn thế nữa, anh/chị còn nhận được tài liệu học."}]}
+{"k": "lw-p-0574", "de": "Ich verstehe zwar, warum du das sagst, aber auf der anderen Seite ...", "vi": "Mình hiểu vì sao bạn nói vậy, nhưng mặt khác …", "cau": [{"de": "Ich verstehe zwar, warum du das sagst, aber auf der anderen Seite brauchen wir mehr Zeit.", "vi": "Mình hiểu vì sao bạn nói vậy, nhưng mặt khác chúng ta cần thêm thời gian."}]}
+{"k": "lw-p-0575", "de": "Du meinst also, dass ...", "vi": "Vậy ý bạn là …", "cau": [{"de": "Du meinst also, dass wir den Termin verschieben sollten?", "vi": "Vậy ý bạn là chúng ta nên dời lịch hẹn?"}]}
+{"k": "lw-p-0576", "de": "Entschuldige, wenn ich dich unterbreche ...", "vi": "Xin lỗi vì ngắt lời bạn …", "cau": [{"de": "Entschuldige, wenn ich dich unterbreche, aber ich habe dazu eine Frage.", "vi": "Xin lỗi vì ngắt lời bạn, nhưng mình có câu hỏi về chỗ này."}]}
+{"k": "lw-p-0577", "de": "Entschuldigung, ich habe dich nicht ganz verstanden ...", "vi": "Xin lỗi, mình chưa hiểu hết ý bạn …", "cau": [{"de": "Entschuldigung, ich habe dich nicht ganz verstanden. Was meinst du genau?", "vi": "Xin lỗi, mình chưa hiểu hết ý bạn. Chính xác là bạn muốn nói gì?"}]}
+{"k": "lw-p-0578", "de": "Habe ich dich richtig verstanden?", "vi": "Mình hiểu đúng ý bạn chứ?", "cau": [{"de": "Habe ich dich richtig verstanden? Du kommst erst am Freitag?", "vi": "Mình hiểu đúng ý bạn chứ? Thứ Sáu bạn mới đến à?"}]}
+{"k": "lw-p-0579", "de": "Könntest du das bitte noch mal erklären?", "vi": "Bạn giải thích lại lần nữa được không?", "cau": [{"de": "Könntest du das bitte noch mal erklären? Ich kenne den Begriff nicht.", "vi": "Bạn giải thích lại lần nữa được không? Mình không biết khái niệm này."}]}
+{"k": "lw-p-0580", "de": "Was steht bei dir im Vordergrund?", "vi": "Với bạn điều gì quan trọng nhất?", "cau": [{"de": "Was steht bei dir bei der Berufswahl im Vordergrund?", "vi": "Khi chọn nghề, với bạn điều gì quan trọng nhất?"}]}
+{"k": "lw-p-0581", "de": "Der wichtigste Grund, warum ich ..., ist ...", "vi": "Lý do quan trọng nhất khiến tôi … là …", "cau": [{"de": "Der wichtigste Grund, warum ich umziehen möchte, ist die Nähe zu meiner Familie.", "vi": "Lý do quan trọng nhất khiến tôi muốn chuyển nhà là để được gần gia đình."}]}
+{"k": "lw-p-0582", "de": "Der Hauptgrund dafür ist ...", "vi": "Lý do chính là …", "cau": [{"de": "Der Hauptgrund dafür ist der Personalmangel.", "vi": "Lý do chính là thiếu nhân lực."}]}
+{"k": "lw-p-0583", "de": "Ich bin der Meinung, dass ...", "vi": "Theo tôi thì …", "cau": [{"de": "Ich bin der Meinung, dass wir mehr in Bildung investieren sollten.", "vi": "Theo tôi thì chúng ta nên đầu tư nhiều hơn cho giáo dục."}]}
+{"k": "lw-p-0584", "de": "Ich bin überzeugt, dass ...", "vi": "Tôi tin chắc rằng …", "cau": [{"de": "Ich bin überzeugt, dass wir gemeinsam eine Lösung finden.", "vi": "Tôi tin chắc rằng chúng ta sẽ cùng nhau tìm ra giải pháp."}]}
+{"k": "lw-p-0585", "de": "Ich habe den Eindruck, sie ...", "vi": "Tôi có cảm giác là họ …", "cau": [{"de": "Ich habe den Eindruck, sie fühlt sich in der Gruppe nicht wohl.", "vi": "Tôi có cảm giác là cô ấy không thấy thoải mái trong nhóm."}]}
+{"k": "lw-p-0586", "de": "Meiner Ansicht nach ...", "vi": "Theo quan điểm của tôi …", "cau": [{"de": "Meiner Ansicht nach sollten wir die Entscheidung noch einmal prüfen.", "vi": "Theo quan điểm của tôi, chúng ta nên xem lại quyết định."}]}
+{"k": "lw-p-0587", "de": "An deiner Stelle würde ich ...", "vi": "Nếu là bạn, mình sẽ …", "cau": [{"de": "An deiner Stelle würde ich zuerst mit der Chefin sprechen.", "vi": "Nếu là bạn, mình sẽ nói chuyện với sếp trước."}]}
+{"k": "lw-p-0588", "de": "Du solltest ...", "vi": "Bạn nên …", "cau": [{"de": "Du solltest dir vor der Prüfung genug Schlaf gönnen.", "vi": "Trước kỳ thi bạn nên ngủ đủ giấc."}]}
+{"k": "lw-p-0589", "de": "Ich rate dir, ... zu ...", "vi": "Mình khuyên bạn nên …", "cau": [{"de": "Ich rate dir, frühzeitig einen Termin zu vereinbaren.", "vi": "Mình khuyên bạn nên đặt hẹn sớm."}]}
+{"k": "lw-p-0590", "de": "Probier doch mal ...!", "vi": "Bạn thử … xem!", "cau": [{"de": "Probier doch mal diesen Lernplan aus!", "vi": "Bạn thử kế hoạch học này xem!"}]}
+{"k": "lw-p-0591", "de": "Wenn ich du wäre, ...", "vi": "Nếu mình là bạn …", "cau": [{"de": "Wenn ich du wäre, würde ich noch eine Nacht darüber schlafen.", "vi": "Nếu mình là bạn, mình sẽ để qua một đêm suy nghĩ thêm."}]}
+{"k": "lw-p-0592", "de": "Was mich überrascht hat, war ...", "vi": "Điều làm tôi bất ngờ là …", "cau": [{"de": "Was mich überrascht hat, war die große Zahl der Teilnehmer.", "vi": "Điều làm tôi bất ngờ là số người tham gia rất đông."}]}
+{"k": "lw-p-0593", "de": "Die meisten meiner Antworten gehörten zu Typ ...", "vi": "Phần lớn câu trả lời của tôi thuộc loại …", "cau": [{"de": "Die meisten meiner Antworten gehörten zu Typ B.", "vi": "Phần lớn câu trả lời của tôi thuộc loại B."}]}
+{"k": "lw-p-0594", "de": "Es könnte sein, dass ...", "vi": "Có thể là …", "cau": [{"de": "Es könnte sein, dass der Bus später kommt.", "vi": "Có thể xe buýt sẽ đến muộn hơn."}]}
+{"k": "lw-p-0595", "de": "Ich denke, dass solche Tests sinnvoll sind, denn ...", "vi": "Tôi nghĩ những bài kiểm tra như vậy có ích, vì …", "cau": [{"de": "Ich denke, dass solche Tests sinnvoll sind, denn sie geben eine erste Orientierung.", "vi": "Tôi nghĩ những bài kiểm tra như vậy có ích, vì chúng cho ta định hướng ban đầu."}]}
+{"k": "lw-p-0596", "de": "Ich hatte erwartet, dass ...", "vi": "Tôi đã mong là …", "cau": [{"de": "Ich hatte erwartet, dass der Kurs mehr praktische Übungen enthält.", "vi": "Tôi đã mong khoá học có nhiều bài thực hành hơn."}]}
+{"k": "lw-p-0597", "de": "Ich kann mir nicht vorstellen, dass ...", "vi": "Tôi không thể hình dung là …", "cau": [{"de": "Ich kann mir nicht vorstellen, dass alle damit einverstanden sind.", "vi": "Tôi không nghĩ là tất cả mọi người đều đồng ý với chuyện đó."}]}
+{"k": "lw-p-0598", "de": "Als Folge davon ...", "vi": "Hậu quả là …", "cau": [{"de": "Die Mieten sind gestiegen. Als Folge davon ziehen viele Menschen ins Umland.", "vi": "Tiền thuê nhà tăng. Hậu quả là nhiều người chuyển ra vùng ven."}]}
+{"k": "lw-p-0599", "de": "Am stärksten überzeugen mich die Argumente ...", "vi": "Những lý lẽ … thuyết phục tôi nhất", "cau": [{"de": "Am stärksten überzeugen mich die Argumente für einen besseren Nahverkehr.", "vi": "Những lý lẽ ủng hộ giao thông công cộng tốt hơn thuyết phục tôi nhất."}]}
+{"k": "lw-p-0600", "de": "Während Frau X anführt, dass ..., entgegnet Herr Y, dass ...", "vi": "Trong khi bà X cho rằng … thì ông Y đáp lại rằng …", "cau": [{"de": "Während Frau Keller anführt, dass die Kosten zu hoch seien, entgegnet Herr Braun, dass sich die Investition langfristig lohne.", "vi": "Trong khi bà Keller cho rằng chi phí quá cao thì ông Braun đáp lại rằng về lâu dài khoản đầu tư này đáng giá."}]}
+{"k": "lw-p-0601", "de": "Sie meinen also, ...", "vi": "Vậy ý anh/chị là …", "cau": [{"de": "Sie meinen also, wir sollten den Vertrag verlängern?", "vi": "Vậy ý anh/chị là chúng ta nên gia hạn hợp đồng?"}]}
+{"k": "lw-p-0602", "de": "Es ist denkbar, dass ...", "vi": "Có khả năng là …", "cau": [{"de": "Es ist denkbar, dass die Nachfrage im Sommer steigt.", "vi": "Có khả năng là nhu cầu sẽ tăng vào mùa hè."}]}
+{"k": "lw-p-0603", "de": "Es scheint, dass ...", "vi": "Có vẻ như …", "cau": [{"de": "Es scheint, dass die neue Regelung gut angenommen wird.", "vi": "Có vẻ như quy định mới được đón nhận tốt."}]}
+{"k": "lw-p-0604", "de": "Ich beurteile dieses Problem folgendermaßen: ...", "vi": "Tôi đánh giá vấn đề này như sau: …", "cau": [{"de": "Ich beurteile dieses Problem folgendermaßen: Zuerst müssen wir die Ursachen klären.", "vi": "Tôi đánh giá vấn đề này như sau: trước tiên chúng ta phải làm rõ nguyên nhân."}]}
+{"k": "lw-p-0605", "de": "Ich stehe auf dem Standpunkt, dass ...", "vi": "Tôi giữ quan điểm rằng …", "cau": [{"de": "Ich stehe auf dem Standpunkt, dass niemand benachteiligt werden darf.", "vi": "Tôi giữ quan điểm rằng không ai được phép bị thiệt thòi."}]}
+{"k": "lw-p-0606", "de": "Meine Einschätzung der Lage ist folgende: ...", "vi": "Đánh giá của tôi về tình hình như sau: …", "cau": [{"de": "Meine Einschätzung der Lage ist folgende: Wir brauchen mehr Personal.", "vi": "Đánh giá của tôi về tình hình như sau: chúng ta cần thêm nhân lực."}]}
+{"k": "lw-p-0607", "de": "Ich fasse zusammen: ...", "vi": "Tôi xin tóm tắt: …", "cau": [{"de": "Ich fasse zusammen: Wir haben drei Möglichkeiten.", "vi": "Tôi xin tóm tắt: chúng ta có ba khả năng."}]}
+{"k": "lw-p-0608", "de": "Aus welchem Material besteht das Produkt?", "vi": "Sản phẩm làm bằng chất liệu gì?", "cau": [{"de": "Aus welchem Material besteht das Produkt? – Aus recyceltem Kunststoff.", "vi": "Sản phẩm làm bằng chất liệu gì? – Bằng nhựa tái chế."}]}
+{"k": "lw-p-0609", "de": "Ist das Produkt ökologisch unbedenklich?", "vi": "Sản phẩm có an toàn với môi trường không?", "cau": [{"de": "Ist das Produkt ökologisch unbedenklich? Welche Nachweise gibt es dazu?", "vi": "Sản phẩm có an toàn với môi trường không? Có giấy tờ nào chứng minh không?"}]}
+{"k": "lw-p-0610", "de": "Mich würde interessieren, ...", "vi": "Tôi muốn biết …", "cau": [{"de": "Mich würde interessieren, wie lange die Lieferung dauert.", "vi": "Tôi muốn biết giao hàng mất bao lâu."}]}
+{"k": "lw-p-0611", "de": "Er bittet Sie darum, ...", "vi": "Anh ấy nhờ anh/chị …", "cau": [{"de": "Er bittet Sie darum, die Unterlagen bis Freitag zu schicken.", "vi": "Anh ấy nhờ anh/chị gửi giấy tờ trước thứ Sáu."}]}
+{"k": "lw-p-0612", "de": "Ich soll Ihnen ausrichten, dass ...", "vi": "Tôi được nhờ nhắn với anh/chị rằng …", "cau": [{"de": "Ich soll Ihnen ausrichten, dass Frau Weber später kommt.", "vi": "Tôi được nhờ nhắn với anh/chị rằng chị Weber sẽ đến muộn hơn."}]}
+{"k": "lw-p-0613", "de": "Ich soll Sie bitten, ...", "vi": "Tôi được nhờ chuyển lời đề nghị anh/chị …", "cau": [{"de": "Ich soll Sie bitten, vor dem Termin im Büro anzurufen.", "vi": "Tôi được nhờ nhắn anh/chị gọi điện đến văn phòng trước buổi hẹn."}]}
+{"k": "lw-p-0614", "de": "Bei uns finden Sie ...", "vi": "Ở chỗ chúng tôi, anh/chị sẽ tìm thấy …", "cau": [{"de": "Bei uns finden Sie Kurse für Anfänger und Fortgeschrittene.", "vi": "Ở chỗ chúng tôi có các khoá học cho người mới bắt đầu và người đã có trình độ."}]}
+{"k": "lw-p-0615", "de": "Das Besondere bei uns ist, dass ...", "vi": "Điều đặc biệt ở chỗ chúng tôi là …", "cau": [{"de": "Das Besondere bei uns ist, dass die Gruppen sehr klein sind.", "vi": "Điều đặc biệt ở chỗ chúng tôi là các nhóm rất nhỏ."}]}
+{"k": "lw-p-0616", "de": "Die Präsentation hat mir gut gefallen.", "vi": "Tôi thích bài thuyết trình.", "cau": [{"de": "Die Präsentation hat mir gut gefallen, besonders die konkreten Beispiele.", "vi": "Tôi rất thích bài thuyết trình, đặc biệt là những ví dụ cụ thể."}]}
+{"k": "lw-p-0617", "de": "Dieses Produkt erfüllt die höchsten Anforderungen.", "vi": "Sản phẩm này đáp ứng những yêu cầu cao nhất.", "cau": [{"de": "Dieses Produkt erfüllt die höchsten Anforderungen an die Sicherheit.", "vi": "Sản phẩm này đáp ứng những yêu cầu cao nhất về an toàn."}]}
+{"k": "lw-p-0618", "de": "Es wäre besser gewesen, wenn du ...", "vi": "Sẽ tốt hơn nếu bạn đã …", "cau": [{"de": "Es wäre besser gewesen, wenn du die Grafik zuerst erklärt hättest.", "vi": "Sẽ tốt hơn nếu bạn giải thích biểu đồ trước."}]}
+{"k": "lw-p-0619", "de": "Hier hättest du noch ... zeigen können.", "vi": "Ở chỗ này bạn có thể đưa thêm …", "cau": [{"de": "Hier hättest du noch ein Beispiel aus dem Alltag zeigen können.", "vi": "Ở chỗ này bạn có thể đưa thêm một ví dụ từ đời sống hằng ngày."}]}
+{"k": "lw-p-0620", "de": "Ich denke, der Aspekt ... wurde zu ausführlich behandelt.", "vi": "Tôi nghĩ khía cạnh … được trình bày quá dài.", "cau": [{"de": "Ich denke, der Aspekt der Finanzierung wurde zu ausführlich behandelt.", "vi": "Tôi nghĩ khía cạnh tài chính được trình bày quá dài."}]}
+{"k": "lw-p-0621", "de": "Wir bieten Ihnen ...", "vi": "Chúng tôi mang đến cho anh/chị …", "cau": [{"de": "Wir bieten Ihnen flexible Arbeitszeiten und regelmäßige Fortbildungen.", "vi": "Chúng tôi có giờ làm việc linh hoạt và các khoá đào tạo thường xuyên."}]}
+{"k": "lw-p-0622", "de": "Einerseits ..., andererseits ...", "vi": "Một mặt …, mặt khác …", "cau": [{"de": "Einerseits spare ich Geld, andererseits dauert die Fahrt länger.", "vi": "Một mặt tôi tiết kiệm được tiền, mặt khác đường đi lại lâu hơn."}]}
+{"k": "lw-p-0623", "de": "Ich finde es ungerecht, wenn ...", "vi": "Tôi thấy bất công khi …", "cau": [{"de": "Ich finde es ungerecht, wenn alle für den Fehler einer Person bezahlen müssen.", "vi": "Tôi thấy bất công khi mọi người đều phải trả giá cho lỗi của một người."}]}
+{"k": "lw-p-0624", "de": "Sehen Sie es doch so.", "vi": "Anh/chị hãy nhìn thế này.", "cau": [{"de": "Sehen Sie es doch so: Wir haben jetzt die Chance, etwas zu verändern.", "vi": "Anh/chị hãy nhìn thế này: bây giờ chúng ta có cơ hội để thay đổi điều gì đó."}]}
+{"k": "lw-p-0625", "de": "Was würden Sie von folgender Lösung halten?", "vi": "Anh/chị thấy giải pháp sau đây thế nào?", "cau": [{"de": "Was würden Sie von folgender Lösung halten? Wir teilen die Kosten.", "vi": "Anh/chị thấy giải pháp sau đây thế nào? Chúng ta chia đôi chi phí."}]}
+{"k": "lw-p-0626", "de": "Bist du sauer auf mich?", "vi": "Bạn giận mình à?", "cau": [{"de": "Bist du sauer auf mich, weil ich nicht angerufen habe?", "vi": "Bạn giận mình vì mình không gọi điện à?"}]}
+{"k": "lw-p-0627", "de": "Da ist mir der Kragen geplatzt.", "vi": "Lúc đó tôi hết chịu nổi.", "cau": [{"de": "Als er mich wieder unterbrach, ist mir der Kragen geplatzt.", "vi": "Khi anh ta lại ngắt lời tôi, tôi hết chịu nổi."}]}
+{"k": "lw-p-0628", "de": "Das bringt mich echt auf die Palme!", "vi": "Chuyện đó làm tôi phát điên!", "cau": [{"de": "Wenn jemand ständig zu spät kommt, bringt mich das echt auf die Palme!", "vi": "Ai cứ đến muộn suốt là làm tôi phát điên!"}]}
+{"k": "lw-p-0629", "de": "Das tut mir sehr leid.", "vi": "Mình rất xin lỗi.", "cau": [{"de": "Ich habe deinen Termin vergessen. Das tut mir sehr leid.", "vi": "Mình quên mất cuộc hẹn của bạn. Mình rất xin lỗi."}]}
+{"k": "lw-p-0630", "de": "Warum gehst du denn immer gleich in die Luft?", "vi": "Sao lúc nào bạn cũng nổi nóng ngay vậy?", "cau": [{"de": "Warum gehst du denn immer gleich in die Luft, wenn etwas schiefläuft?", "vi": "Sao cứ có gì trục trặc là bạn nổi nóng ngay vậy?"}]}
+{"k": "lw-p-0631", "de": "Am besten wäre es, wenn ...", "vi": "Tốt nhất là …", "cau": [{"de": "Am besten wäre es, wenn wir uns persönlich treffen würden.", "vi": "Tốt nhất là chúng ta gặp nhau trực tiếp."}]}
+{"k": "lw-p-0632", "de": "Ich wollte sagen, dass ...", "vi": "Tôi muốn nói là …", "cau": [{"de": "Ich wollte sagen, dass ich morgen später komme.", "vi": "Tôi muốn nói là ngày mai tôi đến muộn."}]}
+{"k": "lw-p-0633", "de": "Kommen wir zur Frage: ...", "vi": "Chúng ta chuyển sang câu hỏi: …", "cau": [{"de": "Kommen wir zur Frage: Wie können wir die Kosten senken?", "vi": "Chúng ta chuyển sang câu hỏi: làm sao giảm được chi phí?"}]}
+{"k": "lw-p-0634", "de": "zustande kommen", "vi": "hình thành, thành hiện thực", "cau": [{"de": "Die Zusammenarbeit kam durch einen persönlichen Kontakt zustande.", "vi": "Sự hợp tác hình thành nhờ quen biết cá nhân."}]}
+{"k": "lw-p-0635", "de": "Man sollte jedoch bedenken, dass ...", "vi": "Tuy nhiên cũng nên nhớ rằng …", "cau": [{"de": "Man sollte jedoch bedenken, dass nicht alle Menschen Zugang zum Internet haben.", "vi": "Tuy nhiên cũng nên nhớ rằng không phải ai cũng có Internet."}]}
+{"k": "lw-p-0636", "de": "Ich meinte Folgendes: ...", "vi": "Ý tôi là thế này: …", "cau": [{"de": "Ich meinte Folgendes: Wir sollten erst die Betroffenen fragen.", "vi": "Ý tôi là thế này: trước tiên chúng ta nên hỏi những người liên quan."}]}
+{"k": "lw-p-0637", "de": "Wie kamst du darauf?", "vi": "Sao bạn lại nghĩ ra điều đó?", "cau": [{"de": "Du willst eine Ausbildung im Ausland machen? Wie kamst du darauf?", "vi": "Bạn muốn học nghề ở nước ngoài à? Sao bạn lại nghĩ ra điều đó?"}]}
+{"k": "lw-p-0638", "de": "Das ist auch meine Erfahrung, denn ...", "vi": "Tôi cũng có kinh nghiệm như vậy, vì …", "cau": [{"de": "Das ist auch meine Erfahrung, denn mit kleinen Lernzielen komme ich besser voran.", "vi": "Tôi cũng thấy như vậy, vì với những mục tiêu học nhỏ tôi tiến bộ nhanh hơn."}]}
+{"k": "lw-p-0639", "de": "Das sehe ich ganz genauso.", "vi": "Tôi cũng thấy đúng như thế.", "cau": [{"de": "Wir brauchen mehr Zeit. – Das sehe ich ganz genauso.", "vi": "Chúng ta cần thêm thời gian. – Tôi cũng thấy đúng như thế."}]}
+{"k": "lw-p-0640", "de": "Tut mir leid, aber ich sehe das anders.", "vi": "Xin lỗi, nhưng tôi nghĩ khác.", "cau": [{"de": "Tut mir leid, aber ich sehe das anders. Der Plan ist zu riskant.", "vi": "Xin lỗi, nhưng tôi nghĩ khác. Kế hoạch này quá mạo hiểm."}]}
+{"k": "lw-p-0641", "de": "Auf Folie 2 ist dargestellt, ...", "vi": "Trang chiếu 2 trình bày …", "cau": [{"de": "Auf Folie 2 ist dargestellt, wie sich die Preise entwickelt haben.", "vi": "Trang chiếu 2 trình bày giá cả đã biến động thế nào."}]}
+{"k": "lw-p-0642", "de": "Auf Folie 2 hingegen ...", "vi": "Còn ở trang chiếu 2 …", "cau": [{"de": "Auf Folie 1 sieht man die Kosten. Auf Folie 2 hingegen sind die Einnahmen dargestellt.", "vi": "Trang chiếu 1 cho thấy chi phí. Còn trang chiếu 2 trình bày các khoản thu."}]}
+{"k": "lw-p-0643", "de": "Die Kurve sinkt.", "vi": "Đường biểu diễn đi xuống.", "cau": [{"de": "Die Kurve sinkt ab März deutlich.", "vi": "Từ tháng Ba đường biểu diễn đi xuống rõ rệt."}]}
+{"k": "lw-p-0644", "de": "Die Kurve steigt stark an.", "vi": "Đường biểu diễn tăng mạnh.", "cau": [{"de": "Die Kurve steigt zwischen Mai und Juni stark an.", "vi": "Từ tháng Năm đến tháng Sáu đường biểu diễn tăng mạnh."}]}
+{"k": "lw-p-0645", "de": "Die Hauptaussage des Textes ist folgende: ...", "vi": "Ý chính của bài như sau: …", "cau": [{"de": "Die Hauptaussage des Textes ist folgende: Regelmäßige Bewegung fördert die Gesundheit.", "vi": "Ý chính của bài như sau: vận động đều đặn giúp tăng cường sức khoẻ."}]}
+{"k": "lw-p-0646", "de": "Es geht hauptsächlich darum, ...", "vi": "Chủ yếu nói về việc …", "cau": [{"de": "Es geht hauptsächlich darum, den Zugang zu Bildung zu verbessern.", "vi": "Vấn đề chủ yếu là cải thiện khả năng tiếp cận giáo dục."}]}
+{"k": "lw-p-0647", "de": "Das hat mich auch geärgert.", "vi": "Tôi cũng bực vì chuyện đó.", "cau": [{"de": "Das hat mich auch geärgert. Wir hatten doch etwas anderes vereinbart.", "vi": "Tôi cũng bực vì chuyện đó. Chúng ta đã thống nhất khác cơ mà."}]}
+{"k": "lw-p-0648", "de": "Das hat mich verletzt.", "vi": "Điều đó làm tôi tổn thương.", "cau": [{"de": "Das hat mich verletzt, weil du mich vor allen kritisiert hast.", "vi": "Mình tổn thương vì bạn chỉ trích mình trước mặt mọi người."}]}
+{"k": "lw-p-0649", "de": "Ich hoffe, dass ich das nie wieder erlebe.", "vi": "Tôi mong không bao giờ phải trải qua chuyện đó nữa.", "cau": [{"de": "Ich hoffe, dass ich das nie wieder erlebe.", "vi": "Tôi mong không bao giờ phải trải qua chuyện đó nữa."}]}
+{"k": "lw-p-0650", "de": "Ich hätte lachen und weinen können.", "vi": "Tôi vừa muốn cười vừa muốn khóc.", "cau": [{"de": "Als ich nach Jahren meine Familie wiedertraf, hätte ich lachen und weinen können.", "vi": "Khi gặp lại gia đình sau nhiều năm, tôi vừa muốn cười vừa muốn khóc."}]}
+{"k": "lw-p-0651", "de": "Der Artikel handelt von ...", "vi": "Bài báo nói về …", "cau": [{"de": "Der Artikel handelt von den Folgen des Klimawandels.", "vi": "Bài báo nói về hậu quả của biến đổi khí hậu."}]}
+{"k": "lw-p-0652", "de": "Die zentrale Aussage des Textes ist ...", "vi": "Thông điệp trung tâm của bài là …", "cau": [{"de": "Die zentrale Aussage des Textes ist, dass soziale Kontakte wichtig sind.", "vi": "Thông điệp trung tâm của bài là các mối quan hệ xã hội rất quan trọng."}]}
+{"k": "lw-p-0653", "de": "In diesem Text geht es um ...", "vi": "Bài này nói về …", "cau": [{"de": "In diesem Text geht es um den Wandel der Arbeitswelt.", "vi": "Bài này nói về sự thay đổi của thế giới việc làm."}]}
+{"k": "lw-p-0654", "de": "Bedauerlicherweise ...", "vi": "Rất tiếc …", "cau": [{"de": "Bedauerlicherweise können wir den Termin nicht einhalten.", "vi": "Rất tiếc, chúng tôi không giữ được lịch hẹn."}]}
+{"k": "lw-p-0655", "de": "Da ich eine Tätigkeit im Ausland aufnehmen werde, ...", "vi": "Vì tôi sắp nhận việc ở nước ngoài …", "cau": [{"de": "Da ich eine Tätigkeit im Ausland aufnehmen werde, möchte ich den Vertrag kündigen.", "vi": "Vì tôi sắp nhận việc ở nước ngoài nên tôi muốn chấm dứt hợp đồng."}]}
+{"k": "lw-p-0656", "de": "Hiermit kündige ich ...", "vi": "Qua thư này tôi xin chấm dứt …", "cau": [{"de": "Hiermit kündige ich meinen Vertrag zum nächstmöglichen Termin.", "vi": "Qua thư này tôi xin chấm dứt hợp đồng vào thời điểm sớm nhất có thể."}]}
+{"k": "lw-p-0657", "de": "Ich bitte Sie, ...", "vi": "Tôi đề nghị ông/bà …", "cau": [{"de": "Ich bitte Sie, mir den Eingang der Unterlagen zu bestätigen.", "vi": "Tôi đề nghị ông/bà xác nhận đã nhận được giấy tờ."}]}
+{"k": "lw-p-0658", "de": "Ich wende mich an Sie, um Ihnen mitzuteilen, dass ...", "vi": "Tôi viết thư này để thông báo với ông/bà rằng …", "cau": [{"de": "Ich wende mich an Sie, um Ihnen mitzuteilen, dass sich meine Adresse geändert hat.", "vi": "Tôi viết thư này để thông báo với ông/bà rằng địa chỉ của tôi đã thay đổi."}]}
+{"k": "lw-p-0659", "de": "Ich wäre Ihnen sehr dankbar, wenn ...", "vi": "Tôi sẽ rất biết ơn nếu …", "cau": [{"de": "Ich wäre Ihnen sehr dankbar, wenn Sie mir die Unterlagen zusenden könnten.", "vi": "Tôi sẽ rất biết ơn nếu ông/bà gửi giấy tờ cho tôi."}]}
+{"k": "lw-p-0660", "de": "Auch wenn ...", "vi": "Cho dù …", "cau": [{"de": "Auch wenn es schwierig wird, möchte ich die Ausbildung abschließen.", "vi": "Cho dù khó khăn, tôi vẫn muốn học xong nghề."}]}
+{"k": "lw-p-0661", "de": "Der Punkt ist für mich, dass ...", "vi": "Với tôi, vấn đề là …", "cau": [{"de": "Der Punkt ist für mich, dass wir die Kosten gerecht verteilen.", "vi": "Với tôi, vấn đề là chúng ta chia chi phí cho công bằng."}]}
+{"k": "lw-p-0662", "de": "Entscheidend ist für mich, dass ...", "vi": "Với tôi, điều quyết định là …", "cau": [{"de": "Entscheidend ist für mich, dass alle zu Wort kommen.", "vi": "Với tôi, điều quyết định là ai cũng được lên tiếng."}]}
+{"k": "lw-p-0663", "de": "Es kann doch nicht angehen, dass ...", "vi": "Không thể chấp nhận được chuyện …", "cau": [{"de": "Es kann doch nicht angehen, dass niemand die Verantwortung übernimmt!", "vi": "Không thể chấp nhận được chuyện chẳng ai chịu trách nhiệm!"}]}
+{"k": "lw-p-0664", "de": "Es kann doch nicht wahr sein, dass ...", "vi": "Không thể tin được là …", "cau": [{"de": "Es kann doch nicht wahr sein, dass der Zug schon wieder ausfällt!", "vi": "Không thể tin được là tàu lại bị huỷ nữa!"}]}
+{"k": "lw-p-0665", "de": "Ich erwarte, dass ...", "vi": "Tôi yêu cầu …", "cau": [{"de": "Ich erwarte, dass wir respektvoll miteinander umgehen.", "vi": "Tôi mong chúng ta cư xử tôn trọng nhau."}]}
+{"k": "lw-p-0666", "de": "Ich finde es unangemessen, ...", "vi": "Tôi thấy không phù hợp khi …", "cau": [{"de": "Ich finde es unangemessen, Kollegen vor Kunden zu kritisieren.", "vi": "Tôi thấy không phù hợp khi phê bình đồng nghiệp trước mặt khách hàng."}]}
+{"k": "lw-p-0667", "de": "Ich finde es ungeheuerlich, ...", "vi": "Tôi thấy thật quá đáng khi …", "cau": [{"de": "Ich finde es ungeheuerlich, dass die Betroffenen nicht informiert wurden.", "vi": "Tôi thấy thật quá đáng khi những người liên quan không được thông báo."}]}
+{"k": "lw-p-0668", "de": "Ich würde mir wünschen, dass ...", "vi": "Tôi mong rằng …", "cau": [{"de": "Ich würde mir wünschen, dass wir häufiger miteinander sprechen.", "vi": "Tôi mong rằng chúng ta nói chuyện với nhau nhiều hơn."}]}
+{"k": "lw-p-0669", "de": "Bist du wahnsinnig?", "vi": "Bạn điên à?", "cau": [{"de": "Du willst ohne Licht im Dunkeln Rad fahren? Bist du wahnsinnig?", "vi": "Bạn định đạp xe trong bóng tối mà không có đèn à? Bạn điên à?"}]}
+{"k": "lw-p-0670", "de": "Du hast vielleicht ein Glück!", "vi": "Bạn may thật đấy!", "cau": [{"de": "Du hast vielleicht ein Glück! Der letzte Platz war noch frei.", "vi": "Bạn may thật đấy! Chỗ cuối cùng vẫn còn trống."}]}
+{"k": "lw-p-0671", "de": "Du machst doch einen Scherz!", "vi": "Bạn đùa à!", "cau": [{"de": "Du machst doch einen Scherz! Das kann nicht dein Ernst sein.", "vi": "Bạn đùa à! Chắc không phải bạn nói thật đâu."}]}
+{"k": "lw-p-0672", "de": "Gott sei Dank, das wurde auch Zeit.", "vi": "Ơn trời, cuối cùng cũng xong.", "cau": [{"de": "Die Heizung funktioniert wieder. – Gott sei Dank, das wurde auch Zeit.", "vi": "Hệ thống sưởi chạy lại rồi. – Ơn trời, cuối cùng cũng xong."}]}
+{"k": "lw-p-0673", "de": "Ich bin sprachlos.", "vi": "Tôi không biết nói gì nữa.", "cau": [{"de": "Du hast das alles für mich organisiert? Ich bin sprachlos.", "vi": "Bạn lo hết mọi chuyện này cho mình à? Mình không biết nói gì nữa."}]}
+{"k": "lw-p-0674", "de": "Ich kann dir gar nicht sagen, wie dankbar ich dafür bin.", "vi": "Mình không biết nói sao cho hết lòng biết ơn.", "cau": [{"de": "Ich kann dir gar nicht sagen, wie dankbar ich dafür bin, dass du mir geholfen hast.", "vi": "Mình không biết nói sao cho hết lòng biết ơn vì bạn đã giúp mình."}]}
+{"k": "lw-p-0675", "de": "Ist nicht wahr!", "vi": "Không thể nào!", "cau": [{"de": "Du hast die Wohnung bekommen? – Ist nicht wahr!", "vi": "Bạn thuê được căn hộ rồi à? – Không thể nào!"}]}
+{"k": "lw-p-0676", "de": "Keine Ursache, das mache ich doch gern.", "vi": "Có gì đâu, mình rất sẵn lòng mà.", "cau": [{"de": "Danke, dass du mich abgeholt hast. – Keine Ursache, das mache ich doch gern.", "vi": "Cảm ơn bạn đã đón mình. – Có gì đâu, mình rất sẵn lòng mà."}]}
+{"k": "lw-p-0677", "de": "Mir bleibt die Spucke weg.", "vi": "Tôi cứng cả họng.", "cau": [{"de": "Bei dem Preis bleibt mir die Spucke weg.", "vi": "Nghe giá đó tôi cứng cả họng."}]}
+{"k": "lw-p-0678", "de": "Mir fehlen die Worte.", "vi": "Tôi không thốt nên lời.", "cau": [{"de": "Nach dieser Nachricht fehlen mir die Worte.", "vi": "Nghe tin đó tôi không thốt nên lời."}]}
+{"k": "lw-p-0679", "de": "Mir hat es echt die Sprache verschlagen!", "vi": "Tôi thật sự sững sờ, không nói được câu nào!", "cau": [{"de": "Als ich die Rechnung sah, hat es mir echt die Sprache verschlagen.", "vi": "Khi thấy hoá đơn, tôi thật sự sững sờ, không nói được câu nào."}]}
+{"k": "lw-p-0680", "de": "Na endlich!", "vi": "Cuối cùng cũng xong!; Mãi mới …!", "cau": [{"de": "Na endlich! Wir warten schon seit einer Stunde.", "vi": "Mãi mới tới! Chúng tôi đợi cả tiếng rồi."}]}
+{"k": "lw-p-0681", "de": "Nie und nimmer!", "vi": "Không đời nào!", "cau": [{"de": "Würdest du ohne Vertrag anfangen? – Nie und nimmer!", "vi": "Bạn có bắt đầu làm mà không có hợp đồng không? – Không đời nào!"}]}
+{"k": "lw-p-0682", "de": "So eine Frechheit!", "vi": "Láo thật!", "cau": [{"de": "Er hat sich einfach vorgedrängelt. So eine Frechheit!", "vi": "Anh ta cứ thế chen lên trước. Láo thật!"}]}
+{"k": "lw-p-0683", "de": "Wahnsinn!", "vi": "Tuyệt vời!; Không tưởng tượng nổi!", "cau": [{"de": "Du hast den Marathon geschafft? Wahnsinn!", "vi": "Bạn chạy xong marathon rồi à? Tuyệt vời!"}]}
+{"k": "lw-p-0684", "de": "Was soll man da noch sagen?", "vi": "Còn biết nói gì nữa đây?", "cau": [{"de": "Schon wieder dieselbe Ausrede. Was soll man da noch sagen?", "vi": "Lại vẫn cái cớ đó. Còn biết nói gì nữa đây?"}]}
+{"k": "lw-p-0685", "de": "Zum Glück!", "vi": "May quá!", "cau": [{"de": "Zum Glück habe ich den Schlüssel wiedergefunden!", "vi": "May quá, mình tìm lại được chìa khoá rồi!"}]}
+{"k": "lw-p-0686", "de": "Jung und Alt", "vi": "người già lẫn người trẻ", "cau": [{"de": "Das ist ein Treffpunkt für Jung und Alt.", "vi": "Đây là điểm gặp gỡ cho cả người già lẫn người trẻ."}]}
+{"k": "lw-p-0687", "de": "und vieles mehr", "vi": "và nhiều thứ khác nữa", "cau": [{"de": "Waschmaschine, Kühlschrank u.v.m. zu verkaufen.", "vi": "Bán máy giặt, tủ lạnh và nhiều thứ khác."}]}
+{"k": "lw-p-0688", "de": "im Grünen", "vi": "giữa thiên nhiên, ở nơi có cây xanh", "cau": [{"de": "Familie Wirschow verbringt das Wochenende im Grünen.", "vi": "Gia đình Wirschow nghỉ cuối tuần ở nơi có nhiều cây xanh."}]}
+{"k": "lw-p-0689", "de": "schon wieder", "vi": "lại nữa rồi", "cau": [{"de": "Lies nicht schon wieder Comic-Hefte!", "vi": "Đừng có đọc truyện tranh nữa!"}]}
+{"k": "lw-p-0690", "de": "Wo bleibt ...?", "vi": "… đâu rồi mà lâu thế?", "cau": [{"de": "Und wo bleibt der Grill?", "vi": "Còn cái bếp nướng đâu rồi mà lâu thế?"}]}
+{"k": "lw-p-0691", "de": "zu Ende", "vi": "kết thúc, hết", "cau": [{"de": "Bald ist der Sommer zu Ende.", "vi": "Sắp hết mùa hè rồi."}]}
+{"k": "lw-p-0692", "de": "den ganzen Abend lang", "vi": "suốt cả buổi tối", "cau": [{"de": "Sie spielen den ganzen Abend lang Karten.", "vi": "Họ chơi bài suốt cả buổi tối."}]}
+{"k": "lw-p-0693", "de": "um + Zeitangabe", "vi": "vào khoảng (năm nào)", "cau": [{"de": "Um 1805 trugen viele Menschen andere Kleidung als heute.", "vi": "Khoảng năm 1805, nhiều người ăn mặc khác ngày nay."}]}
+{"k": "lw-p-0694", "de": "bekannt sein mit", "vi": "quen biết với", "cau": [{"de": "Sie ist mit einigen Musikern persönlich bekannt.", "vi": "Cô ấy quen thân với vài nhạc sĩ."}]}
+{"k": "lw-p-0695", "de": "auf der Suche", "vi": "đang tìm", "cau": [{"de": "Wir sind auf der Suche nach einer bezahlbaren Wohnung.", "vi": "Chúng tôi đang tìm một căn hộ vừa túi tiền."}]}
+{"k": "lw-p-0696", "de": "bis zu", "vi": "đến, tối đa", "cau": [{"de": "Der Akku hält bis zu zehn Stunden.", "vi": "Pin dùng được đến mười tiếng."}]}
+{"k": "lw-p-0697", "de": "nach oben", "vi": "lên trên", "cau": [{"de": "Die Rolltreppe fährt nach oben.", "vi": "Thang cuốn đi lên."}]}
+{"k": "lw-p-0698", "de": "nach unten", "vi": "xuống dưới", "cau": [{"de": "Der Aufzug fährt nach unten.", "vi": "Thang máy đi xuống."}]}
+{"k": "lw-p-0699", "de": "am Eingang", "vi": "ở lối vào", "cau": [{"de": "Die Aufzüge sind vorn, am Eingang.", "vi": "Thang máy ở phía trước, chỗ lối vào."}]}
+{"k": "lw-p-0700", "de": "gar nicht", "vi": "hoàn toàn không", "cau": [{"de": "Die Mauer gibt es doch gar nicht mehr.", "vi": "Bức tường đó làm gì còn nữa."}]}
+{"k": "lw-p-0701", "de": "auf der ganzen Welt", "vi": "trên khắp thế giới", "cau": [{"de": "Manche Feste gibt es auf der ganzen Welt.", "vi": "Có những lễ hội được tổ chức trên khắp thế giới."}]}
+{"k": "lw-p-0702", "de": "auf der Straße", "vi": "trên đường phố", "cau": [{"de": "Man feiert auf der Straße.", "vi": "Mọi người ăn mừng trên đường phố."}]}
+{"k": "lw-p-0703", "de": "es läuft", "vi": "suôn sẻ", "cau": [{"de": "Ich bin zufrieden, es läuft ganz gut.", "vi": "Tôi hài lòng, mọi thứ khá suôn sẻ."}]}
+{"k": "lw-p-0704", "de": "am letzten Tag", "vi": "vào ngày cuối cùng", "cau": [{"de": "Am letzten Tag im Dezember feiert man Silvester.", "vi": "Ngày cuối cùng của tháng Mười Hai, người ta đón giao thừa."}]}
+{"k": "lw-p-0705", "de": "um Mitternacht", "vi": "lúc nửa đêm", "cau": [{"de": "Um Mitternacht gibt es ein Feuerwerk.", "vi": "Nửa đêm có bắn pháo hoa."}]}
+{"k": "lw-p-0706", "de": "am ersten / zehnten usw. + Monat", "vi": "vào ngày mùng một / mùng mười … tháng …", "cau": [{"de": "Am ersten Mai ist der Tag der Arbeit.", "vi": "Ngày mùng một tháng Năm là ngày Quốc tế Lao động."}]}
+{"k": "lw-p-0707", "de": "zum ersten / dritten Mal", "vi": "lần đầu tiên / lần thứ ba", "cau": [{"de": "Sie feierten den Nationalfeiertag 1990 zum ersten Mal.", "vi": "Năm 1990 họ tổ chức quốc khánh lần đầu tiên."}]}
+{"k": "lw-p-0708", "de": "in der Mitte", "vi": "ở giữa", "cau": [{"de": "Er ist in der Mitte abgebildet.", "vi": "Ông ấy được vẽ ở giữa."}]}
+{"k": "lw-p-0709", "de": "von oben", "vi": "từ trên cao", "cau": [{"de": "Von oben sieht alles klein aus.", "vi": "Từ trên cao nhìn xuống, mọi thứ đều nhỏ bé."}]}
+{"k": "lw-p-0710", "de": "Glück ab und gut Land!", "vi": "Chúc bay an toàn! (lời chúc truyền thống của người đi khinh khí cầu)", "cau": [{"de": "„Glück ab und gut Land!“, wünschen die Töchter.", "vi": "“Glück ab und gut Land!”, các cô con gái chúc."}]}
+{"k": "lw-p-0711", "de": "Ich gratuliere dir zum Geburtstag!", "vi": "Chúc mừng sinh nhật bạn!", "cau": [{"de": "Ich gratuliere dir zum Geburtstag! Lass dich schön feiern.", "vi": "Chúc mừng sinh nhật bạn! Chúc bạn một ngày thật vui."}]}
+{"k": "lw-p-0712", "de": "Ich wünsche dir / Wir wünschen dir alles Gute.", "vi": "Mình / Chúng mình chúc bạn mọi điều tốt đẹp.", "cau": [{"de": "Wir wünschen dir alles Gute für die Zukunft.", "vi": "Chúng mình chúc bạn mọi điều tốt đẹp trong tương lai."}]}
+{"k": "lw-p-0713", "de": "Hoch sollst du leben!", "vi": "Chúc bạn sống lâu, nhiều niềm vui!", "cau": [{"de": "Hoch sollst du leben! Wir stoßen auf dich an.", "vi": "Chúc bạn sống lâu, nhiều niềm vui! Chúng mình nâng ly mừng bạn."}]}
+{"k": "lw-p-0714", "de": "Frohe Pfingsten!", "vi": "Chúc lễ Hiện Xuống vui vẻ!", "cau": [{"de": "Frohe Pfingsten! Genießt die freien Tage.", "vi": "Chúc lễ Hiện Xuống vui vẻ! Tận hưởng ngày nghỉ nhé."}]}
+{"k": "lw-p-0715", "de": "Viel Erfolg!", "vi": "Chúc thành công!", "cau": [{"de": "Viel Erfolg bei der Prüfung!", "vi": "Chúc bạn thi thành công!"}]}
+{"k": "lw-p-0716", "de": "Schöne Ferien!", "vi": "Chúc kỳ nghỉ vui vẻ!", "cau": [{"de": "Schöne Ferien! Erholt euch gut.", "vi": "Chúc nghỉ lễ vui vẻ! Mọi người nghỉ ngơi cho khoẻ nhé."}]}
+{"k": "lw-p-0717", "de": "Herzliches / Mein (aufrichtiges) Beileid!", "vi": "Xin chia buồn!", "cau": [{"de": "Mein aufrichtiges Beileid.", "vi": "Tôi xin chân thành chia buồn."}]}
+{"k": "lw-p-0718", "de": "ganz schön + Adj.", "vi": "khá là", "cau": [{"de": "Der Wind hat uns ganz schön weit getrieben.", "vi": "Gió đã đẩy chúng tôi đi khá xa."}]}
+{"k": "lw-p-0719", "de": "noch mal", "vi": "thêm lần nữa", "cau": [{"de": "Noch mal ganz herzlichen Dank!", "vi": "Một lần nữa xin chân thành cảm ơn!"}]}
+{"k": "lw-p-0720", "de": "sogenannt", "vi": "cái gọi là", "cau": [{"de": "Das ist der sogenannte Treibhauseffekt.", "vi": "Đó là cái gọi là hiệu ứng nhà kính."}]}
+{"k": "lw-p-0721", "de": "schon mal", "vi": "đã từng", "cau": [{"de": "Bist du schon mal in Argentinien gewesen?", "vi": "Bạn đã từng đến Argentina chưa?"}]}
+{"k": "lw-p-0722", "de": "zum Teil", "vi": "một phần", "cau": [{"de": "Er liegt zum Teil in Deutschland und zum Teil in den Niederlanden.", "vi": "Nó nằm một phần ở Đức và một phần ở Hà Lan."}]}
+{"k": "lw-p-0723", "de": "in Form", "vi": "dưới dạng, có hình", "cau": [{"de": "Lebkuchen kann man in Form von Herzen backen.", "vi": "Có thể nướng bánh gừng thành hình trái tim."}]}
+{"k": "lw-p-0724", "de": "um ... herum", "vi": "vào khoảng", "cau": [{"de": "Um das Jahr 1800 herum gab es zu wenig Zucker.", "vi": "Vào khoảng năm 1800, người ta thiếu đường."}]}
+{"k": "lw-p-0725", "de": "eine Zeit lang", "vi": "một thời gian", "cau": [{"de": "Eine Zeit lang hatte man Probleme mit dem Import.", "vi": "Có một thời gian việc nhập khẩu gặp khó khăn."}]}
+{"k": "lw-p-0726", "de": "über ... hinaus", "vi": "vượt ra ngoài", "cau": [{"de": "Man kennt Printen weit über Aachen hinaus.", "vi": "Bánh Printen nổi tiếng vượt xa phạm vi Aachen."}]}
+{"k": "lw-p-0727", "de": "hinter Gittern", "vi": "sau song sắt, trong tù", "cau": [{"de": "Er sollte die Feiertage nicht hinter Gittern verbringen.", "vi": "Anh ấy sẽ không phải đón ngày lễ sau song sắt."}]}
+{"k": "lw-p-0728", "de": "jdn. hochleben lassen", "vi": "tung hô, chúc mừng ai", "cau": [{"de": "Wir lassen das Geburtstagskind hochleben!", "vi": "Chúng ta cùng tung hô người có sinh nhật nào!"}]}
+{"k": "lw-p-0729", "de": "mithilfe + Gen.", "vi": "với sự trợ giúp của", "cau": [{"de": "Beschreiben Sie das Bild mithilfe der Wörter.", "vi": "Anh/chị hãy dùng các từ cho sẵn để mô tả bức tranh."}]}
+{"k": "lw-p-0730", "de": "spät dran sein", "vi": "bị trễ, đang muộn", "cau": [{"de": "Ich bin spät dran.", "vi": "Tôi đang muộn rồi."}]}
+{"k": "lw-p-0731", "de": "ab und zu", "vi": "thỉnh thoảng", "cau": [{"de": "Ab und zu dürfen Sie was Süßes essen.", "vi": "Thỉnh thoảng anh/chị được ăn đồ ngọt."}]}
+{"k": "lw-p-0732", "de": "unter anderem", "vi": "trong đó có", "cau": [{"de": "Hier ist unter anderem die Nationalbibliothek.", "vi": "Ở đây có nhiều nơi, trong đó có Thư viện Quốc gia."}]}
+{"k": "lw-p-0733", "de": "außer Betrieb", "vi": "ngừng hoạt động", "cau": [{"de": "Sie waren lange außer Betrieb.", "vi": "Chúng đã ngừng hoạt động một thời gian dài."}]}
+{"k": "lw-p-0734", "de": "am meisten", "vi": "nhất, nhiều nhất", "cau": [{"de": "Welches Gebäude interessiert Sie am meisten?", "vi": "Anh/chị quan tâm đến toà nhà nào nhất?"}]}
+{"k": "lw-p-0735", "de": "vor allem", "vi": "trước hết, nhất là", "cau": [{"de": "Die Bewohner sind vor allem junge Leute.", "vi": "Người sống ở đây chủ yếu là người trẻ."}]}
+{"k": "lw-p-0736", "de": "zu bieten haben", "vi": "có để mời chào", "cau": [{"de": "Keine Stadt hat so viele Bälle zu bieten.", "vi": "Không thành phố nào có nhiều vũ hội như vậy."}]}
+{"k": "lw-p-0737", "de": "es gern ... haben", "vi": "thích được …", "cau": [{"de": "Wer es gern ruhig hat, sollte ein Zimmer zum Innenhof buchen.", "vi": "Ai thích yên tĩnh thì nên đặt phòng nhìn ra sân trong."}]}
+{"k": "lw-p-0738", "de": "es ist mir lieber", "vi": "tôi thích … hơn", "cau": [{"de": "Mir wäre der Teesalon lieber.", "vi": "Tôi thì thích phòng trà hơn."}]}
+{"k": "lw-p-0739", "de": "untergebracht sein", "vi": "được bố trí chỗ ở", "cau": [{"de": "Ich bin am Stadtrand untergebracht.", "vi": "Tôi được bố trí ở ngoại ô thành phố."}]}
+{"k": "lw-p-0740", "de": "auf Reisen sein", "vi": "đang đi đó đây", "cau": [{"de": "Er ist fast immer auf Reisen.", "vi": "Anh ấy hầu như lúc nào cũng đang đi đó đây."}]}
+{"k": "lw-p-0741", "de": "Sag mal", "vi": "Này, nói mình nghe", "cau": [{"de": "Sag mal, hast du Lust, nach Zürich zu kommen?", "vi": "Này, bạn có muốn đến Zürich chơi không?"}]}
+{"k": "lw-p-0742", "de": "zu Besuch kommen", "vi": "đến chơi, đến thăm", "cau": [{"de": "Sie kommt zu Besuch.", "vi": "Cô ấy đến chơi."}]}
+{"k": "lw-p-0743", "de": "zu dritt", "vi": "ba người với nhau", "cau": [{"de": "Zu dritt macht es mehr Spaß.", "vi": "Ba người thì vui hơn."}]}
+{"k": "lw-p-0744", "de": "Grüezi!", "vi": "Xin chào (mọi người)! (tiếng Đức Thuỵ Sĩ)", "cau": [{"de": "Grüezi miteinander!", "vi": "Xin chào cả nhà!"}]}
+{"k": "lw-p-0745", "de": "in Pension gehen", "vi": "nghỉ hưu", "cau": [{"de": "Nach 38 Jahren gehe ich in Pension.", "vi": "Sau 38 năm tôi nghỉ hưu."}]}
+{"k": "lw-p-0746", "de": "sich Sorgen machen", "vi": "lo lắng", "cau": [{"de": "Er macht sich keine Sorgen um die Zukunft.", "vi": "Anh ấy không lo lắng về tương lai."}]}
+{"k": "lw-p-0747", "de": "von Beruf sein", "vi": "làm nghề", "cau": [{"de": "Erika ist Sekretärin von Beruf.", "vi": "Erika làm nghề thư ký."}]}
+{"k": "lw-p-0748", "de": "eine Rolle spielen", "vi": "đóng vai trò", "cau": [{"de": "Die Autoindustrie spielt eine zentrale Rolle.", "vi": "Ngành công nghiệp ô tô đóng vai trò trung tâm."}]}
+{"k": "lw-p-0749", "de": "im Besitz von + Dat. / im Besitz + Gen. sein", "vi": "thuộc sở hữu của", "cau": [{"de": "Das Gebäude ist im Besitz der Stadt.", "vi": "Toà nhà thuộc sở hữu của thành phố."}]}
+{"k": "lw-p-0750", "de": "meiner Meinung nach", "vi": "theo ý tôi", "cau": [{"de": "Meiner Meinung nach ist das wichtig.", "vi": "Theo ý tôi, điều đó quan trọng."}]}
+{"k": "lw-p-0751", "de": "von Anfang an", "vi": "ngay từ đầu", "cau": [{"de": "Die Firma lief nicht von Anfang an gut.", "vi": "Không phải ngay từ đầu công ty đã làm ăn tốt."}]}
+{"k": "lw-p-0752", "de": "gar kein", "vi": "hoàn toàn không có", "cau": [{"de": "Manche finden gar keinen Platz.", "vi": "Có người chẳng tìm được chỗ nào."}]}
+{"k": "lw-p-0753", "de": "so ähnlich", "vi": "tương tự như vậy", "cau": [{"de": "So ähnlich gibt es das auch in der Schweiz.", "vi": "Ở Thuỵ Sĩ cũng có thứ tương tự như vậy."}]}
+{"k": "lw-p-0754", "de": "die Nase voll haben", "vi": "chán ngấy", "cau": [{"de": "Ich hab die Nase voll!", "vi": "Tôi chán ngấy rồi!"}]}
+{"k": "lw-p-0755", "de": "am allerwenigsten", "vi": "ít nhất, không … nhất", "cau": [{"de": "Am allerwenigsten mag ich den Blockunterricht.", "vi": "Tôi không thích nhất là học dồn nhiều tiết liền."}]}
+{"k": "lw-p-0756", "de": "Platz machen", "vi": "nhường chỗ, xích ra", "cau": [{"de": "Könntest du bitte etwas Platz für mich machen?", "vi": "Bạn xích ra cho mình một chút được không?"}]}
+{"k": "lw-p-0757", "de": "sauber machen", "vi": "lau dọn", "cau": [{"de": "Einmal pro Woche macht man bei sich sauber.", "vi": "Mỗi tuần một lần người ta lau dọn nhà mình."}]}
+{"k": "lw-p-0758", "de": "jdm. zu essen geben", "vi": "cho ai ăn", "cau": [{"de": "Sie gab dem hungrigen Kind etwas zu essen.", "vi": "Cô ấy cho đứa bé đang đói ăn."}]}
+{"k": "lw-p-0759", "de": "rund um", "vi": "xung quanh", "cau": [{"de": "Rund um Stuttgart gibt es viele Ausflugsziele.", "vi": "Quanh Stuttgart có nhiều điểm đi chơi."}]}
+{"k": "lw-p-0760", "de": "in Wirklichkeit", "vi": "thực ra, trong thực tế", "cau": [{"de": "In Wirklichkeit interessierte ihn nur die Literatur.", "vi": "Thực ra anh ấy chỉ quan tâm đến văn học."}]}
+{"k": "lw-p-0761", "de": "sein Glück versuchen", "vi": "thử vận may", "cau": [{"de": "Soll ich im Ausland mein Glück versuchen?", "vi": "Tôi có nên ra nước ngoài thử vận may không?"}]}
+{"k": "lw-p-0762", "de": "bei Nacht und Nebel", "vi": "lén lút trong đêm", "cau": [{"de": "Er floh bei Nacht und Nebel.", "vi": "Anh ta lén bỏ trốn trong đêm."}]}
+{"k": "lw-p-0763", "de": "all + Nomen", "vi": "tất cả, suốt", "cau": [{"de": "In all den Jahren habe ich nie aufgehört zu lernen.", "vi": "Suốt bao nhiêu năm qua, tôi chưa bao giờ ngừng học."}]}
+{"k": "lw-p-0764", "de": "an Bord", "vi": "trên tàu, trên máy bay", "cau": [{"de": "Alle Passagiere sind bereits an Bord.", "vi": "Tất cả hành khách đã lên tàu."}]}
+{"k": "lw-p-0765", "de": "auf dem Programm stehen", "vi": "có trong chương trình", "cau": [{"de": "Eine Busfahrt steht auf dem Programm.", "vi": "Trong chương trình có một chuyến đi xe buýt."}]}
+{"k": "lw-p-0766", "de": "gegen + Akk.", "vi": "vào khoảng (giờ)", "cau": [{"de": "Wir kommen gegen 19.30 Uhr an.", "vi": "Chúng tôi đến vào khoảng 19 giờ 30."}]}
+{"k": "lw-p-0767", "de": "Klatsch und Tratsch", "vi": "chuyện tầm phào, chuyện ngồi lê đôi mách", "cau": [{"de": "Im Bus gibt es Klatsch und Tratsch.", "vi": "Trên xe buýt rôm rả chuyện tầm phào."}]}
+{"k": "lw-p-0768", "de": "sich drehen", "vi": "quay", "cau": [{"de": "Das Rad dreht sich.", "vi": "Cái bánh xe quay."}]}
+{"k": "lw-p-0769", "de": "in Minutenschnelle", "vi": "trong vòng vài phút", "cau": [{"de": "Nebel zieht in Minutenschnelle auf.", "vi": "Chỉ trong vài phút sương mù kéo đến."}]}
+{"k": "lw-p-0770", "de": "seit Urzeiten", "vi": "từ thuở xa xưa", "cau": [{"de": "Seit Urzeiten formt der Sturm das Land.", "vi": "Từ thuở xa xưa, bão đã tạo hình cho vùng đất này."}]}
+{"k": "lw-p-0771", "de": "ein Dach über dem Kopf haben", "vi": "có chỗ che mưa che nắng", "cau": [{"de": "Viele verloren ihr Dach über dem Kopf.", "vi": "Nhiều người mất nhà cửa."}]}
+{"k": "lw-p-0772", "de": "außerhalb + Gen.", "vi": "bên ngoài", "cau": [{"de": "Außerhalb der Stadt sind die Mieten oft niedriger.", "vi": "Ở ngoài thành phố tiền thuê nhà thường thấp hơn."}]}
+{"k": "lw-p-0773", "de": "von außerhalb", "vi": "từ nơi khác", "cau": [{"de": "Viele Gäste kommen von außerhalb.", "vi": "Nhiều khách đến từ nơi khác."}]}
+{"k": "lw-p-0774", "de": "im Rahmen", "vi": "trong khuôn khổ", "cau": [{"de": "Im Rahmen der Führung besichtigen wir auch den Keller.", "vi": "Trong buổi tham quan, chúng ta cũng xem cả tầng hầm."}]}
+{"k": "lw-p-0775", "de": "barfuß gehen / sein", "vi": "đi chân trần", "cau": [{"de": "Wir gehen barfuß am Strand.", "vi": "Chúng tôi đi chân trần trên bãi biển."}]}
+{"k": "lw-p-0776", "de": "sich ausruhen", "vi": "nghỉ ngơi", "cau": [{"de": "Wir ruhen uns im Strandkorb aus.", "vi": "Chúng tôi nghỉ ngơi trên ghế mây ở bãi biển."}]}
+{"k": "lw-p-0777", "de": "Muscheln sammeln", "vi": "nhặt vỏ sò", "cau": [{"de": "Wir sammeln Muscheln.", "vi": "Chúng tôi nhặt vỏ sò."}]}
+{"k": "lw-p-0778", "de": "ökologische Produkte", "vi": "sản phẩm sinh thái", "cau": [{"de": "Ökologische Produkte sind teurer.", "vi": "Sản phẩm sinh thái đắt hơn."}]}
+{"k": "lw-p-0779", "de": "draußen im Meer", "vi": "ngoài khơi", "cau": [{"de": "Draußen im Meer stehen mehrere Windräder.", "vi": "Ngoài khơi có nhiều tua-bin gió."}]}
+{"k": "lw-p-0780", "de": "dagegen sein", "vi": "phản đối", "cau": [{"de": "Sind Sie dafür oder dagegen?", "vi": "Anh/chị ủng hộ hay phản đối?"}]}
+{"k": "lw-p-0781", "de": "Recht haben", "vi": "đúng, có lý", "cau": [{"de": "Sie haben Recht.", "vi": "Anh/chị nói đúng."}]}
+{"k": "lw-p-0782", "de": "ehrlich gesagt", "vi": "nói thật là", "cau": [{"de": "Ehrlich gesagt bin ich dagegen.", "vi": "Nói thật là tôi phản đối."}]}
+{"k": "lw-p-0783", "de": "in Zukunft", "vi": "trong tương lai", "cau": [{"de": "In Zukunft möchte ich öfter mit dem Fahrrad fahren.", "vi": "Từ nay mình muốn đi xe đạp nhiều hơn."}]}
+{"k": "lw-p-0784", "de": "nahe gelegen", "vi": "gần đó", "cau": [{"de": "Wir besuchten die nahe gelegene Kleinstadt.", "vi": "Chúng tôi đến thăm thị trấn nhỏ gần đó."}]}
+{"k": "lw-p-0785", "de": "einmal die Woche", "vi": "một lần mỗi tuần", "cau": [{"de": "Er geht mindestens einmal die Woche wandern.", "vi": "Mỗi tuần anh ấy đi bộ đường dài ít nhất một lần."}]}
+{"k": "lw-p-0786", "de": "globales Lesen", "vi": "đọc lướt lấy ý chính", "cau": [{"de": "Beim globalen Lesen liest man nicht alles.", "vi": "Khi đọc lướt lấy ý chính, người ta không đọc hết mọi thứ."}]}
+{"k": "lw-p-0787", "de": "selektives Lesen", "vi": "đọc quét tìm thông tin", "cau": [{"de": "Beim selektiven Lesen sucht man Informationen.", "vi": "Khi đọc quét, người ta tìm thông tin cần thiết."}]}
+{"k": "lw-p-0788", "de": "detailliertes Lesen", "vi": "đọc kỹ từng chi tiết", "cau": [{"de": "Detailliertes Lesen ist sehr genau.", "vi": "Đọc kỹ từng chi tiết là đọc rất cẩn thận."}]}
+{"k": "lw-p-0789", "de": "im Auftrag", "vi": "theo uỷ quyền của", "cau": [{"de": "Die Firma arbeitet im Auftrag der Stadt.", "vi": "Công ty làm việc theo đơn đặt hàng của thành phố."}]}
+{"k": "lw-p-0790", "de": "zu gleichen Teilen", "vi": "chia đều", "cau": [{"de": "Wir teilen die Kosten zu gleichen Teilen.", "vi": "Chúng tôi chia đều chi phí."}]}
+{"k": "lw-p-0791", "de": "bis tief in die Nacht", "vi": "đến tận đêm khuya", "cau": [{"de": "Bis tief in die Nacht brannten Feuer.", "vi": "Lửa cháy đến tận đêm khuya."}]}
+{"k": "lw-p-0792", "de": "sich nähern", "vi": "đến gần", "cau": [{"de": "Die Flotte näherte sich der Insel.", "vi": "Hạm đội tiến gần hòn đảo."}]}
+{"k": "lw-p-0793", "de": "weit und breit", "vi": "khắp xung quanh", "cau": [{"de": "Weit und breit war kein Mensch zu sehen.", "vi": "Khắp xung quanh không thấy một bóng người."}]}
+{"k": "lw-p-0794", "de": "in Sicht sein", "vi": "trong tầm mắt", "cau": [{"de": "Kein Schiff war in Sicht.", "vi": "Không thấy một con tàu nào."}]}
+{"k": "lw-p-0795", "de": "sich stürzen", "vi": "lao vào", "cau": [{"de": "Sie stürzte sich voller Energie in die Arbeit.", "vi": "Cô ấy hăng hái lao vào công việc."}]}
+{"k": "lw-p-0796", "de": "jdm. das Handwerk legen", "vi": "chặn đứng việc làm sai trái của ai", "cau": [{"de": "Sie wollten ihm das Handwerk legen.", "vi": "Họ muốn chặn đứng việc làm của hắn."}]}
+{"k": "lw-p-0797", "de": "aus Übersee", "vi": "từ bên kia đại dương", "cau": [{"de": "Tee kommt aus Übersee.", "vi": "Trà đến từ bên kia đại dương."}]}
+{"k": "lw-p-0798", "de": "in Windeseile", "vi": "nhanh như gió", "cau": [{"de": "Die Flut erreichte in Windeseile Hamburg.", "vi": "Cơn lũ tràn đến Hamburg nhanh như gió."}]}
+{"k": "lw-p-0799", "de": "niedrig – niedriger – am niedrigsten", "vi": "thấp – thấp hơn – thấp nhất", "cau": [{"de": "Der Stromverbrauch müsste niedriger sein.", "vi": "Lượng điện tiêu thụ phải thấp hơn mới đúng."}]}
+{"k": "lw-p-0800", "de": "auf jeden Fall", "vi": "dù thế nào đi nữa, nhất định", "cau": [{"de": "Auf jeden Fall sollten wir zuerst die Ursache klären.", "vi": "Dù thế nào thì chúng ta cũng nên làm rõ nguyên nhân trước."}]}
+{"k": "lw-p-0801", "de": "zum Schutz vor + Dat.", "vi": "để bảo vệ khỏi", "cau": [{"de": "Zum Schutz vor der Sonne tragen wir Hüte.", "vi": "Chúng tôi đội mũ để tránh nắng."}]}
+{"k": "lw-p-0802", "de": "im Hause sein", "vi": "có mặt ở văn phòng", "cau": [{"de": "Frau Becker ist gerade nicht im Hause.", "vi": "Hiện chị Becker không có ở văn phòng."}]}
+{"k": "lw-p-0803", "de": "beeindruckt sein", "vi": "ấn tượng", "cau": [{"de": "Wir sind von Ihrer Arbeit sehr beeindruckt.", "vi": "Chúng tôi rất ấn tượng với công việc của anh/chị."}]}
+{"k": "lw-p-0804", "de": "engagiert sein", "vi": "tích cực tham gia", "cau": [{"de": "Ihr Mann war nie in der Gewerkschaft engagiert.", "vi": "Chồng bà chưa bao giờ hoạt động trong công đoàn."}]}
+{"k": "lw-p-0805", "de": "Mitte der 1950er-Jahre", "vi": "giữa những năm 1950", "cau": [{"de": "Das Gebäude entstand Mitte der 1950er-Jahre.", "vi": "Toà nhà được xây vào giữa những năm 1950."}]}
+{"k": "lw-p-0806", "de": "zwei Drittel", "vi": "hai phần ba", "cau": [{"de": "Zwei Drittel der Befragten waren mit dem Angebot zufrieden.", "vi": "Hai phần ba người được hỏi hài lòng với dịch vụ."}]}
+{"k": "lw-p-0807", "de": "ein Drittel", "vi": "một phần ba", "cau": [{"de": "Ein Drittel der Teilnehmer kam mit dem Fahrrad.", "vi": "Một phần ba người tham gia đi xe đạp đến."}]}
+{"k": "lw-p-0808", "de": "und so weiter", "vi": "vân vân", "cau": [{"de": "Diese Wörter sind französisch: Chance, Niveau, Garage und so weiter.", "vi": "Những từ này là tiếng Pháp: Chance, Niveau, Garage, vân vân."}]}
+{"k": "lw-p-0809", "de": "Trinkgeld geben", "vi": "cho tiền boa", "cau": [{"de": "Wir geben dem Kellner Trinkgeld.", "vi": "Chúng tôi cho anh phục vụ tiền boa."}]}
+{"k": "lw-p-0810", "de": "sich von den Nachbarn verabschieden", "vi": "chào tạm biệt hàng xóm", "cau": [{"de": "Vor dem Umzug verabschieden wir uns von den Nachbarn.", "vi": "Trước khi chuyển nhà, chúng tôi chào tạm biệt hàng xóm."}]}
+{"k": "lw-p-0811", "de": "gute Verkehrsanbindung", "vi": "giao thông thuận tiện", "cau": [{"de": "Die Wohnung hat eine gute Verkehrsanbindung.", "vi": "Căn hộ có giao thông thuận tiện."}]}
+{"k": "lw-p-0812", "de": "Möbel transportieren", "vi": "vận chuyển đồ đạc", "cau": [{"de": "Wir müssen die Möbel transportieren.", "vi": "Chúng tôi phải vận chuyển đồ đạc."}]}
+{"k": "lw-p-0813", "de": "ruhig gelegen", "vi": "ở nơi yên tĩnh", "cau": [{"de": "Das Haus ist ruhig gelegen.", "vi": "Ngôi nhà nằm ở nơi yên tĩnh."}]}
+{"k": "lw-p-0814", "de": "WG-geeignet / für eine WG geeignet", "vi": "thích hợp để ở chung", "cau": [{"de": "Die Wohnung ist für eine WG geeignet.", "vi": "Căn hộ này thích hợp để ở chung."}]}
+{"k": "lw-p-0815", "de": "zentral gelegen", "vi": "nằm ở trung tâm", "cau": [{"de": "Die Wohnung ist zentral gelegen.", "vi": "Căn hộ nằm ở trung tâm."}]}
+{"k": "lw-p-0816", "de": "Fotos machen", "vi": "chụp ảnh", "cau": [{"de": "Ich mache viele Fotos im Urlaub.", "vi": "Đi nghỉ tôi chụp nhiều ảnh."}]}
+{"k": "lw-p-0817", "de": "Das Auto startet nicht.", "vi": "Ô tô không nổ máy.", "cau": [{"de": "Das Auto startet nicht. Vielleicht ist die Batterie leer.", "vi": "Ô tô không nổ máy. Có thể là hết ắc quy."}]}
+{"k": "lw-p-0818", "de": "Ich habe einen Platten.", "vi": "Xe tôi bị thủng lốp.", "cau": [{"de": "Ich habe einen Platten. Kannst du mir helfen?", "vi": "Xe mình bị thủng lốp. Bạn giúp mình được không?"}]}
+{"k": "lw-p-0819", "de": "Ich habe einen Unfall gehabt.", "vi": "Tôi bị tai nạn.", "cau": [{"de": "Ich hatte gestern einen Unfall, aber zum Glück wurde niemand verletzt.", "vi": "Hôm qua tôi bị tai nạn, nhưng may là không ai bị thương."}]}
+{"k": "lw-p-0820", "de": "Ich muss mein Auto in die Werkstatt bringen.", "vi": "Tôi phải mang ô tô ra xưởng sửa.", "cau": [{"de": "Ich muss mein Auto morgen in die Werkstatt bringen.", "vi": "Ngày mai tôi phải mang ô tô ra xưởng sửa."}]}
+{"k": "lw-p-0821", "de": "Ich muss (mein Auto) tanken.", "vi": "Tôi phải đổ xăng (cho ô tô).", "cau": [{"de": "Ich muss noch tanken, bevor wir auf die Autobahn fahren.", "vi": "Tôi còn phải đổ xăng trước khi chúng ta lên đường cao tốc."}]}
+{"k": "lw-p-0822", "de": "Ich muss zur Werkstatt fahren.", "vi": "Tôi phải ra xưởng sửa xe.", "cau": [{"de": "Morgen muss ich zur Werkstatt fahren, um das Auto abzuholen.", "vi": "Ngày mai tôi phải ra xưởng để lấy ô tô về."}]}
+{"k": "lw-p-0823", "de": "arbeitslos sein", "vi": "thất nghiệp", "cau": [{"de": "Seit drei Monaten ist er arbeitslos.", "vi": "Anh ấy thất nghiệp ba tháng nay."}]}
+{"k": "lw-p-0824", "de": "Erste Hilfe leisten", "vi": "sơ cứu", "cau": [{"de": "Wir müssen sofort Erste Hilfe leisten.", "vi": "Chúng ta phải sơ cứu ngay lập tức."}]}
+{"k": "lw-p-0825", "de": "Basketball spielen", "vi": "chơi bóng rổ", "cau": [{"de": "Er spielt gut Basketball.", "vi": "Anh ấy chơi bóng rổ giỏi."}]}
+{"k": "lw-p-0826", "de": "Computerspiele spielen", "vi": "chơi trò chơi điện tử", "cau": [{"de": "Er spielt am Abend Computerspiele.", "vi": "Buổi tối anh ấy chơi trò chơi điện tử."}]}
+{"k": "lw-p-0827", "de": "Fitnesstraining machen / trainieren", "vi": "tập gym, tập thể hình", "cau": [{"de": "Ich mache dreimal pro Woche Fitnesstraining.", "vi": "Mỗi tuần tôi tập gym ba buổi."}]}
+{"k": "lw-p-0828", "de": "Handball spielen", "vi": "chơi bóng ném", "cau": [{"de": "In der Schule spielt sie Handball.", "vi": "Ở trường cô ấy chơi bóng ném."}]}
+{"k": "lw-p-0829", "de": "Klavier spielen", "vi": "chơi piano", "cau": [{"de": "Sie spielt jeden Tag Klavier.", "vi": "Ngày nào cô ấy cũng chơi piano."}]}
+{"k": "lw-p-0830", "de": "Marathon laufen", "vi": "chạy marathon", "cau": [{"de": "Mein Vater will einen Marathon laufen.", "vi": "Bố tôi muốn chạy marathon."}]}
+{"k": "lw-p-0831", "de": "Ski fahren gehen", "vi": "đi trượt tuyết", "cau": [{"de": "Im Winter gehen wir Ski fahren.", "vi": "Mùa đông chúng tôi đi trượt tuyết."}]}
+{"k": "lw-p-0832", "de": "Volleyball spielen", "vi": "chơi bóng chuyền", "cau": [{"de": "Am Strand spielen wir Volleyball.", "vi": "Chúng tôi chơi bóng chuyền ở bãi biển."}]}
+{"k": "lw-p-0833", "de": "Yoga machen", "vi": "tập yoga", "cau": [{"de": "Ich mache jeden Morgen Yoga.", "vi": "Sáng nào tôi cũng tập yoga."}]}
+{"k": "lw-p-0834", "de": "Ich benutze soziale Medien wie Instagram und Facebook.", "vi": "Tôi dùng mạng xã hội như Instagram và Facebook.", "cau": [{"de": "Ich benutze soziale Medien wie Instagram, um mit Freunden in Kontakt zu bleiben.", "vi": "Tôi dùng mạng xã hội như Instagram để giữ liên lạc với bạn bè."}]}
+{"k": "lw-p-0835", "de": "Ich schaue Videos im Internet.", "vi": "Tôi xem video trên mạng.", "cau": [{"de": "Abends schaue ich manchmal Videos im Internet.", "vi": "Buổi tối thỉnh thoảng tôi xem video trên mạng."}]}
+{"k": "lw-p-0836", "de": "die Welt verändern", "vi": "thay đổi thế giới", "cau": [{"de": "Wir wollen die Welt verändern.", "vi": "Chúng tôi muốn thay đổi thế giới."}]}
+{"k": "lw-p-0837", "de": "Der Chef ärgert sich über den Fehler.", "vi": "Sếp bực mình vì lỗi đó.", "cau": [{"de": "Der Chef ärgert sich über den Fehler in der Rechnung.", "vi": "Sếp bực mình vì lỗi trong hoá đơn."}]}
+{"k": "lw-p-0838", "de": "Du machst mich glücklich.", "vi": "Bạn làm mình hạnh phúc.", "cau": [{"de": "Du machst mich glücklich, wenn du mich zum Lachen bringst.", "vi": "Mỗi khi bạn làm mình cười, mình thấy hạnh phúc."}]}
+{"k": "lw-p-0839", "de": "Heute bin ich traurig, weil ...", "vi": "Hôm nay tôi buồn vì …", "cau": [{"de": "Heute bin ich traurig, weil meine Freundin wegzieht.", "vi": "Hôm nay tôi buồn vì bạn tôi chuyển đi nơi khác."}]}
+{"k": "lw-p-0840", "de": "Ich bin stolz auf dich.", "vi": "Mình tự hào về bạn.", "cau": [{"de": "Du hast so viel gelernt. Ich bin stolz auf dich.", "vi": "Bạn đã học được nhiều đến thế. Mình tự hào về bạn."}]}
+{"k": "lw-p-0841", "de": "Ich bin zufrieden mit meiner Arbeit.", "vi": "Tôi hài lòng với công việc của mình.", "cau": [{"de": "Ich bin zufrieden mit meiner Arbeit und verstehe mich gut mit dem Team.", "vi": "Tôi hài lòng với công việc và hoà hợp với mọi người trong nhóm."}]}
+{"k": "lw-p-0842", "de": "Ich freue mich sehr.", "vi": "Tôi rất vui.", "cau": [{"de": "Ich freue mich sehr, dass du mitkommst.", "vi": "Mình rất vui vì bạn đi cùng."}]}
+{"k": "lw-p-0843", "de": "Ich habe gute Laune.", "vi": "Tôi đang vui.", "cau": [{"de": "Ich habe heute gute Laune. Die Sonne scheint endlich wieder.", "vi": "Hôm nay tâm trạng tôi tốt. Cuối cùng trời lại nắng."}]}
+{"k": "lw-p-0844", "de": "Sie ist überrascht über das Geschenk.", "vi": "Cô ấy bất ngờ vì món quà.", "cau": [{"de": "Sie ist überrascht über das Geschenk, weil sie damit nicht gerechnet hat.", "vi": "Cô ấy bất ngờ vì món quà, vì không nghĩ là mình sẽ được tặng."}]}
+{"k": "lw-p-0845", "de": "Das ist sehr traurig!", "vi": "Thật là buồn!", "cau": [{"de": "Das ist sehr traurig! Es tut mir leid, dass du das erleben musst.", "vi": "Thật là buồn! Mình rất tiếc vì bạn phải trải qua chuyện đó."}]}
+{"k": "lw-p-0846", "de": "Du hast es verdient.", "vi": "Bạn xứng đáng mà.", "cau": [{"de": "Du hast dir die Pause verdient.", "vi": "Bạn xứng đáng được nghỉ một lát."}]}
+{"k": "lw-p-0847", "de": "Gern geschehen.", "vi": "Không có gì, rất sẵn lòng.", "cau": [{"de": "Danke für Ihre Hilfe! – Gern geschehen.", "vi": "Cảm ơn anh/chị đã giúp! – Không có gì."}]}
+{"k": "lw-p-0848", "de": "Herzlichen Glückwunsch zur bestandenen Prüfung!", "vi": "Chúc mừng bạn thi đỗ!", "cau": [{"de": "Herzlichen Glückwunsch zur bestandenen Prüfung!", "vi": "Chúc mừng bạn đã thi đỗ!"}]}
+{"k": "lw-p-0849", "de": "Ich bin für dich da!", "vi": "Mình luôn ở bên bạn!", "cau": [{"de": "Wenn du reden möchtest, ich bin für dich da!", "vi": "Khi nào muốn tâm sự thì có mình ở đây!"}]}
+{"k": "lw-p-0850", "de": "Ich freue mich für dich.", "vi": "Mình mừng cho bạn.", "cau": [{"de": "Du hast die Stelle bekommen? Ich freue mich für dich!", "vi": "Bạn được nhận việc rồi à? Mình mừng cho bạn!"}]}
+{"k": "lw-p-0851", "de": "Ich gratuliere dir.", "vi": "Mình chúc mừng bạn.", "cau": [{"de": "Ich gratuliere dir zu deinem Erfolg!", "vi": "Mình chúc mừng thành công của bạn!"}]}
+{"k": "lw-p-0852", "de": "Lass dir Zeit.", "vi": "Cứ từ từ thôi.", "cau": [{"de": "Lass dir Zeit. Wir müssen uns nicht beeilen.", "vi": "Cứ từ từ thôi. Chúng ta không phải vội."}]}
+{"k": "lw-p-0853", "de": "Mach's gut!", "vi": "Chào nhé, giữ gìn sức khoẻ!", "cau": [{"de": "Mach's gut! Wir telefonieren nächste Woche.", "vi": "Chào nhé! Tuần sau mình gọi điện cho nhau."}]}
+{"k": "lw-p-0854", "de": "Mein Großvater ist gestorben.", "vi": "Ông tôi đã mất.", "cau": [{"de": "Mein Großvater ist letztes Jahr gestorben.", "vi": "Ông tôi mất năm ngoái."}]}
+{"k": "lw-p-0855", "de": "Mein Großvater lebt nicht mehr.", "vi": "Ông tôi không còn nữa.", "cau": [{"de": "Mein Großvater lebt nicht mehr, aber ich denke oft an ihn.", "vi": "Ông tôi không còn nữa, nhưng tôi hay nghĩ đến ông."}]}
+{"k": "lw-p-0856", "de": "Mir geht es gut!", "vi": "Tôi khoẻ!", "cau": [{"de": "Mir geht es gut, danke.", "vi": "Mình khoẻ, cảm ơn bạn."}]}

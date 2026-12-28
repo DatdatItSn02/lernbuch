@@ -639,7 +639,8 @@ final class BaiTap
 
         if ($cau['kind'] === 'mc' && is_array($cau['options'] ?? null)) {
             $hien = array_map(fn (string $o) => (string) $dich->chu($o), $cau['options']);
-            $cau += $hien !== $cau['options'] ? ['options_text' => $hien] : [];
+            // Hai lựa chọn dịch ra giống nhau thì câu hỏi có hai đáp án: hiện chữ gốc
+            $cau += $hien !== $cau['options'] && count(array_unique($hien)) === count($hien) ? ['options_text' => $hien] : [];
         }
 
         // Danh sách câu hay sai: đáp án và câu đã chọn chỉ để đọc
