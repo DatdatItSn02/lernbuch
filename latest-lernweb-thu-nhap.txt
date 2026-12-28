@@ -1,5 +1,5 @@
 workflow: lernweb-thu  job: nhap  status: success
-commit: 73a9c279a67b08e53873e6965e743ac4bb341d11  ref: work/moi-tieng  run: 52261881290
+commit: 390e92c545ebdf2fe6be82ef33b2cf5d3754be32  ref: work/moi-tieng  run: 52266291841
 
 ✔ Đạt với các gói đã chạy
 ✔ Đạt với các gói đã chạy
@@ -11,8 +11,8 @@ commit: 73a9c279a67b08e53873e6965e743ac4bb341d11  ref: work/moi-tieng  run: 5226
 
 ----- cuối log -----
 raw_v7 từ work/raw-lernweb 276ac15: 92 file
-  2027_07_06_000001_cho_nhan_tu_tren_anh ......................... 6.07ms DONE
-  2027_07_13_000001_loi_giai_thich_ai ........................... 19.22ms DONE
+  2027_07_06_000001_cho_nhan_tu_tren_anh ......................... 4.32ms DONE
+  2027_07_13_000001_loi_giai_thich_ai ........................... 12.78ms DONE
 
 
    INFO  Seeding database.  
@@ -197,9 +197,9 @@ Cảnh báo: Bài nghe đọc bằng giọng có sẵn của máy người học
 
 == ban-dich ==
 Gói ban-dich: /home/runner/work/lernbuch/lernbuch/database/data/ban-dich (trong mã nguồn; không đọc /home/runner/work/_temp/lernweb)
-Đọc được: manh_vi 34.318
+Đọc được: manh_vi 34.326
 Đã ghi vào database:
-  Bản dịch tiếng Việt của nội dung tiếng Anh: mới 34.318, sửa 0, giữ nguyên 0
+  Bản dịch tiếng Việt của nội dung tiếng Anh: mới 34.326, sửa 0, giữ nguyên 0
 
 == Tóm tắt ==
 +-----------+---------+-----+----------+-------+-------+------+------+
@@ -214,7 +214,7 @@ Gói ban-dich: /home/runner/work/lernbuch/lernbuch/database/data/ban-dich (trong
 | viet      | thiếu   | 0   | 0        | 0     | 0     | 0    |      |
 | noi       | thiếu   | 0   | 0        | 0     | 0     | 0    |      |
 | nghe      | xong    | 0   | 1        | 3617  | 360   | 0    |      |
-| ban-dich  | xong    | 0   | 0        | 34318 | 0     | 0    |      |
+| ban-dich  | xong    | 0   | 0        | 34326 | 0     | 0    |      |
 +-----------+---------+-----+----------+-------+-------+------+------+
 Gói thiếu file hoặc chưa đủ điều kiện: doc, viet, noi
 ✔ Đạt với các gói đã chạy
@@ -311,9 +311,9 @@ Cảnh báo: Bài nghe đọc bằng giọng có sẵn của máy người học
 
 == ban-dich ==
 Gói ban-dich: /home/runner/work/lernbuch/lernbuch/database/data/ban-dich (trong mã nguồn; không đọc /home/runner/work/_temp/lernweb)
-Đọc được: manh_vi 34.318
+Đọc được: manh_vi 34.326
 Đã ghi vào database:
-  Bản dịch tiếng Việt của nội dung tiếng Anh: mới 0, sửa 0, giữ nguyên 34.318
+  Bản dịch tiếng Việt của nội dung tiếng Anh: mới 0, sửa 0, giữ nguyên 34.326
 
 == Tóm tắt ==
 +-----------+---------+-----+----------+-----+-----+-------+------+
@@ -328,7 +328,7 @@ Gói ban-dich: /home/runner/work/lernbuch/lernbuch/database/data/ban-dich (trong
 | viet      | thiếu   | 0   | 0        | 0   | 0   | 0     |      |
 | noi       | thiếu   | 0   | 0        | 0   | 0   | 0     |      |
 | nghe      | xong    | 0   | 1        | 0   | 0   | 3977  |      |
-| ban-dich  | xong    | 0   | 0        | 0   | 0   | 34318 |      |
+| ban-dich  | xong    | 0   | 0        | 0   | 0   | 34326 |      |
 +-----------+---------+-----+----------+-----+-----+-------+------+
 Gói thiếu file hoặc chưa đủ điều kiện: doc, viet, noi
 ✔ Đạt với các gói đã chạy
