@@ -271,6 +271,30 @@ it('--ban-nhap và nguồn bị cấm dùng: không ghi, báo lý do', function 
     expect($bc['da_ghi'])->toBeFalse()->and(implode("\n", $bc['canh_bao']))->toContain('có quyền dùng "forbidden": không ghi')->and(nghiaTuVi('lw-v-00003-1'))->toBeNull();
 });
 
+it('từ theo chủ đề (lw-s-…) và câu giao tiếp (lw-p-…) cũng nhận nghĩa và bản dịch câu; mã sai dạng thì báo lỗi, không ghi gì', function () {
+    nhapTuVi('tu-chu-de');
+    nhapTuVi('cum-tu');
+    $co = fn (string $dau) => DB::table('cards')->whereNull('owner_user_id')->where('card_key', 'like', "{$dau}%")
+        ->whereExists(fn ($q) => $q->selectRaw('1')->from('card_examples')->whereColumn('card_id', 'cards.id'))->orderBy('card_key')->first();
+    [$tu, $cauNoi] = [$co('lw-s-'), $co('lw-p-')];
+    $cau = fn (stdClass $t) => (string) DB::table('card_examples')->where('card_id', $t->id)->orderBy('sort')->value('sentence');
+    expect($tu->collection)->toBe('vocab')->and($cauNoi->collection)->toBe('comm');
+
+    $dong = [
+        ['k' => $tu->card_key, 'de' => $tu->front, 'vi' => 'nghĩa của từ', 'cau' => [['de' => $cau($tu), 'vi' => 'Câu của từ.']]],
+        ['k' => $cauNoi->card_key, 'de' => $cauNoi->front, 'vi' => 'câu giao tiếp', 'cau' => [['de' => $cau($cauNoi), 'vi' => 'Câu của câu giao tiếp.']]],
+    ];
+    datDongTuVi([...$dong, ['k' => 'lw-s-123', 'de' => 'x', 'vi' => 'x'], ['k' => 'lw-p-1-2', 'de' => 'x', 'vi' => 'x']]);
+    $bc = nhapTuVi('tu-vi', ['--ghi' => true], 1);
+    expect($bc['loi'])->toHaveCount(2)->and($bc['loi'][0])->toContain('dòng 3 (lw-s-123): k không phải mã thẻ từ')->and(nghiaTuVi($tu->card_key))->toBeNull();
+
+    datDongTuVi($dong);
+    $bc = nhapTuVi();
+    expect($bc['canh_bao'])->toBe([])->and($bc['ghi'])->toBe(['nghia_vi' => ['tao' => 2, 'sua' => 0, 'giu' => 0], 'vi_du_co_san' => ['tao' => 0, 'sua' => 2, 'giu' => 0]])
+        ->and(nghiaTuVi($tu->card_key)->meaning)->toBe('nghĩa của từ')->and(nghiaTuVi($cauNoi->card_key)->meaning)->toBe('câu giao tiếp')
+        ->and(cauTuVi($tu->card_key)[0][1]['vi'])->toBe('Câu của từ.')->and(cauTuVi($cauNoi->card_key)[0][1])->toHaveKeys(['en', 'vi']);
+});
+
 it('API: thẻ, danh sách chủ đề có nghĩa Việt và mẹo; câu có bản dịch tiếng giao diện đứng trước; tìm bằng tiếng Việt không dấu', function () {
     nhapTuVi();
     $id = theTuVi('lw-v-00003-1')->id;

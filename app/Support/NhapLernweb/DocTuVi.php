@@ -8,8 +8,8 @@ use RuntimeException;
 
 /**
  * Đọc và kiểm các file tu-*.jsonl của gói tu-vi (database/data/lernweb-vi, docs/viec-hoan-thien-a1-a2.md chặng 3, docs/viec-moi-tieng.md):
- * nghĩa tiếng Việt, câu ví dụ có bản dịch, mẹo giống từ của thẻ từ và thẻ mẫu giới từ khoá học. Mỗi dòng một thẻ:
- *   k   mã thẻ (card_key, lw-v-00020-1; mẫu giới từ lw-g-0001)
+ * nghĩa tiếng Việt, câu ví dụ có bản dịch, mẹo giống từ của thẻ. Mỗi dòng một thẻ:
+ *   k   mã thẻ (card_key): từ khoá học lw-v-00020-1, lw-x-…; mẫu giới từ lw-g-0001; từ theo chủ đề lw-s-<20 chữ số hex>; câu giao tiếp lw-p-0001
  *   de  mặt trước của thẻ, để chắc bản dịch gắn đúng thẻ
  *   vi  nghĩa
  *   vd  câu ví dụ {de, en (tuỳ chọn), vi} (tuỳ chọn): thẻ chưa có câu này thì gói thêm; câu gói thêm phải có en để giao diện tiếng Anh đủ
@@ -89,8 +89,8 @@ final class DocTuVi
         $loi = [];
         $chu = fn (mixed $v, int $dai): bool => is_string($v) && trim($v) !== '' && mb_strlen(trim($v)) <= $dai;
 
-        if (preg_match('/^lw-(?:[vx]-\d+-\d+|g-\d+)$/', $k) !== 1) {
-            $loi[] = 'k không phải mã thẻ từ (lw-v-…, lw-x-…, lw-g-…)';
+        if (preg_match('/^lw-(?:[vx]-\d+-\d+|[gp]-\d+|s-[0-9a-f]{20})$/', $k) !== 1) {
+            $loi[] = 'k không phải mã thẻ từ (lw-v-…, lw-x-…, lw-g-…, lw-s-…, lw-p-…)';
         }
 
         if (! $chu($d['de'] ?? null, 500)) {

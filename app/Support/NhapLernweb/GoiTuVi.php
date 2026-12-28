@@ -8,8 +8,8 @@ use RuntimeException;
 use stdClass;
 
 /**
- * Gói tu-vi (docs/viec-hoan-thien-a1-a2.md chặng 3, docs/viec-moi-tieng.md bước 2 và 3): nghĩa tiếng Việt, câu ví dụ có bản dịch và mẹo
- * giống từ cho thẻ từ, thẻ mẫu giới từ mà gói tu-vung, cum-tu đã nhập. Đọc file trong mã nguồn (config lernweb.vi), không đọc thư mục
+ * Gói tu-vi (docs/viec-hoan-thien-a1-a2.md chặng 3, docs/viec-moi-tieng.md bước 2, 3 và 7b): nghĩa tiếng Việt, câu ví dụ có bản dịch và mẹo
+ * giống từ cho thẻ mà gói tu-vung, tu-chu-de, cum-tu đã nhập. Đọc file trong mã nguồn (config lernweb.vi), không đọc thư mục
  * dữ liệu gốc.
  * - Nghĩa: card_translations tiếng vi. Câu ví dụ (vd): thêm một dòng card_examples với bản dịch Anh, Việt; câu đã có sẵn ở thẻ thì chỉ
  *   thêm bản dịch còn thiếu vào câu đó (bản tiếng Anh đang có giữ nguyên). cau: chỉ gắn bản tiếng Việt vào câu đang có.
@@ -123,7 +123,7 @@ final class GoiTuVi
         $ra = [];
 
         foreach (array_chunk($khoa, self::LO) as $lo) {
-            foreach (DB::table('cards')->where('lang', NoiDung::LANG)->whereNull('owner_user_id')->where('collection', 'vocab')->whereNull('deleted_at')
+            foreach (DB::table('cards')->where('lang', NoiDung::LANG)->whereNull('owner_user_id')->whereIn('collection', ['vocab', 'comm'])->whereNull('deleted_at')
                 ->whereIn('card_key', $lo)->get(['id', 'card_key', 'front', 'forms', 'extra', 'version']) as $t) {
                 $ra[(string) $t->card_key] = $t;
             }
