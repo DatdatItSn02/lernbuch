@@ -74,3 +74,4 @@ Chưa có gì trên web thật. Nhánh thử `thu/anh-tu-vung` (không chạy CI
 - Ảnh thay đều từ Pixabay, đã xem lại ở đúng khung 640 × 480.
 - Mục có `thay_cho` (trang gốc của ảnh cũ): lệnh `app:nap-anh-tu` chỉ thay khi thẻ đang dùng đúng ảnh cũ đó. Thẻ đã thay rồi, hay người quản trị đã tự chọn ảnh khác, thì để yên; vì vậy chạy lại không ghi đè gì. Muốn thay thêm ảnh sau này thì cũng ghi như vậy, đừng dùng `--tai-lai` (nó tải lại cả hai nghìn ảnh).
 - Tờ soát ảnh Wikimedia vẽ bằng `tools/anh-tu/kiem.py` trên nhánh `thu/anh-tu-vung` (môi trường của Claude không mở được Wikimedia).
+- **Đã ghi vào web thật 28/12** (người dùng đồng ý 10:19; chạy thử run 52255988749, ghi run 52256166798, 15 phút): gắn 1.914 (1.878 mới, 36 thay), giữ 224, bỏ qua 0; kho ảnh 105 trên 300 MB, 3.562 file. Đã xem ở vai khách: 155 ảnh của tám phần A1 mở được hết.
