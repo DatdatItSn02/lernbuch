@@ -1,0 +1,430 @@
+workflow: nap-anh-tu  job: nap-anh-tu  status: success
+commit: 7ad5fdba0af17e4feee66769572ea752177182f7  ref: main  run: 52255988749
+
+
+----- cuối log -----
+    | die Sehenswürdigkeit                          |
+| lw-s-f8462bd4ed35f9349e37 | sẽ gắn    | die Wasserschildkröte                         |
+| lw-v-00947-1              | sẽ gắn    | bewölkt                                       |
+| lw-s-4fdb630f7316569b5c57 | sẽ gắn    | der Spinat                                    |
+| lw-v-00768-1              | sẽ gắn    | fliegen                                       |
+| lw-v-01901-1              | sẽ gắn    | golden                                        |
+| lw-s-1aa1c40f0f5e26143e78 | sẽ gắn    | der Rabe                                      |
+| lw-s-b1d5cb470ffee7258386 | sẽ gắn    | der Rabe                                      |
+| lw-v-01759-1              | sẽ gắn    | der Karneval                                  |
+| lw-x-00306-1              | sẽ gắn    | das Archiv                                    |
+| lw-v-00358-1              | sẽ gắn    | frisch                                        |
+| lw-s-8a366ec37e0c94f5b1d9 | sẽ gắn    | das Thermostat                                |
+| lw-v-02659-1              | sẽ gắn    | das Brettspiel                                |
+| lw-s-d7b38a5416db6b7d8582 | sẽ gắn    | die Kastanie                                  |
+| lw-s-37651f82eef88e3d4cd8 | sẽ gắn    | der Toaster                                   |
+| lw-s-d94c227c6e797b4086c1 | sẽ gắn    | der Schokoladenkuchen                         |
+| lw-s-833b09ec96e3f90a46bd | sẽ gắn    | die Tauchmaske                                |
+| lw-s-83b673299b309bc96b4d | sẽ gắn    | die Waffel                                    |
+| lw-s-d8370d68ea926203eb59 | sẽ gắn    | das Zebra                                     |
+| lw-s-547d9211b72609ad16ec | sẽ gắn    | der Geburtstagskuchen                         |
+| lw-s-f0015b2fdd1d9c80d9f2 | sẽ gắn    | das Kissen                                    |
+| lw-v-01250-1              | sẽ gắn    | das Kissen                                    |
+| lw-s-64bd4030f447127dc81c | sẽ gắn    | das Display                                   |
+| lw-v-03039-1              | sẽ gắn    | das Display                                   |
+| lw-x-00089-1              | sẽ gắn    | das Smartphone                                |
+| lw-s-89e4b3da95cf48290ac2 | sẽ gắn    | der Wasserfall                                |
+| lw-s-8533cf8a34e5f7946279 | sẽ gắn    | die Mondsichel                                |
+| lw-v-00962-1              | sẽ gắn    | bunt                                          |
+| lw-s-27308771aecf5c3ba155 | sẽ gắn    | das Poolbillard                               |
+| lw-s-2c1ce119759f3a119708 | sẽ gắn    | die Seife                                     |
+| lw-s-b092970b9fbff884da97 | sẽ gắn    | das Nähgarn                                   |
+| lw-s-e121e9dd432f4ad03a52 | sẽ gắn    | die Zucchini                                  |
+| lw-s-337a94adef67d83263d5 | sẽ gắn    | der Fernsehturm                               |
+| lw-v-01806-1              | sẽ gắn    | der Pilot                                     |
+| lw-s-376045bae1371eeebc6e | sẽ gắn    | der Golfplatz                                 |
+| lw-s-4c38a399f37707ac8868 | sẽ gắn    | die Sonnenfinsternis                          |
+| lw-s-7245df64da8aec4324d5 | sẽ gắn    | der Champagner                                |
+| lw-v-01734-1              | sẽ gắn    | der Sekt                                      |
+| lw-s-fa04651502d9fbd06a23 | sẽ gắn    | der Angler / die Anglerin                     |
+| lw-s-aaf30684976eddddf5b0 | sẽ gắn    | die Töpferei                                  |
+| lw-s-9189593aac9bf413c5ba | sẽ gắn    | der Spatz                                     |
+| lw-s-353b2a837d1a64d092a5 | sẽ gắn    | der Salat                                     |
+| lw-x-00026-1              | sẽ gắn    | das Computerspiel                             |
+| lw-s-2586db661c1f52bba244 | sẽ gắn    | der / das Rhododendron                        |
+| lw-s-d61143cf533a6ef8b610 | sẽ gắn    | der Wok                                       |
+| lw-s-c49093ebe120d1332326 | sẽ gắn    | der Leguan                                    |
+| lw-s-af617d150f9cbcae464c | sẽ gắn    | das Lebensmittel                              |
+| lw-s-fee7b3e82c0f22879e99 | sẽ gắn    | das Lebensmittel                              |
+| lw-v-02827-1              | sẽ gắn    | der Warenkorb                                 |
+| lw-x-00108-1              | sẽ gắn    | das Lebensmittel                              |
+| lw-v-00910-1              | sẽ gắn    | der Unfall                                    |
+| lw-s-40733367b944dae7a1dc | sẽ gắn    | der Sprungturm                                |
+| lw-v-00040-1              | sẽ gắn    | Japan                                         |
+| lw-v-00250-1              | sẽ gắn    | blau                                          |
+| lw-s-7fdd333ab5aea2ebfe6d | sẽ gắn    | die Brieftasche                               |
+| lw-v-01873-1              | sẽ gắn    | die Brieftasche                               |
+| lw-v-01884-1              | sẽ gắn    | der Stoff                                     |
+| lw-v-00858-1              | sẽ gắn    | das Herz                                      |
+| lw-s-40653086c9751bedee84 | sẽ gắn    | die Auster                                    |
+| lw-v-00792-1              | sẽ gắn    | warm                                          |
+| lw-v-00255-1              | sẽ gắn    | braun                                         |
+| lw-s-ce06191f0e60e615a914 | sẽ gắn    | die Erde                                      |
+| lw-x-00152-1              | sẽ gắn    | die Erde                                      |
+| lw-s-0d1d1543d45ade182d3e | sẽ gắn    | der Igel                                      |
+| lw-s-3035e126e180ba111618 | sẽ gắn    | die Trompete                                  |
+| lw-s-c386b1591efeedb9b9e0 | sẽ gắn    | der Alligator                                 |
+| lw-s-39e67be8105b829efc49 | sẽ gắn    | die Karte                                     |
+| lw-s-0816f22c198587fa34aa | sẽ gắn    | das Dreirad                                   |
+| lw-s-41b62f1ae651f5104fe1 | sẽ gắn    | die Erbse                                     |
+| lw-v-01252-1              | sẽ gắn    | die Glühbirne                                 |
+| lw-s-b971ab9fa40fcefd9f3f | sẽ gắn    | das Klettern                                  |
+| lw-s-f1a3f679d1993da26d63 | sẽ gắn    | das Mountainbike                              |
+| lw-v-01830-1              | sẽ gắn    | der Flohmarkt                                 |
+| lw-s-262eb167e0cd7a6159d7 | sẽ gắn    | die Petrischale                               |
+| lw-v-03084-1              | sẽ gắn    | der Wissenschaftler                           |
+| lw-v-00168-1              | sẽ gắn    | der Friseur                                   |
+| lw-s-e6717c1de77e07c09d48 | sẽ gắn    | der Helm                                      |
+| lw-s-f8023c710945f6b319f5 | sẽ gắn    | der Motorradhelm                              |
+| lw-s-e13375c22b045be1be48 | sẽ gắn    | der Schuh                                     |
+| lw-s-9a4bce000db912fc861a | sẽ gắn    | der Kamin                                     |
+| lw-v-00632-1              | sẽ gắn    | gemütlich                                     |
+| lw-s-441f6dea3b373c428f36 | sẽ gắn    | der Weißwein                                  |
+| lw-v-03058-1              | sẽ gắn    | die Industrie                                 |
+| lw-s-3b017a313c858e61ac89 | sẽ gắn    | die Crêpe                                     |
+| lw-s-b8416e06a69e20dcda36 | sẽ gắn    | das Cello                                     |
+| lw-s-a3d8d42d342133f6d0a7 | sẽ gắn    | der Würfel                                    |
+| lw-v-00525-1              | sẽ gắn    | das Spiel                                     |
+| lw-s-92f4644e8d68f244a4ba | sẽ gắn    | der Arbeitsplatz                              |
+| lw-v-01027-1              | sẽ gắn    | der Arbeitsplatz                              |
+| lw-x-00292-1              | sẽ gắn    | der Musiker                                   |
+| lw-v-01896-1              | sẽ gắn    | schmutzig                                     |
+| lw-s-a17d3bfe99d7c6efaa5c | sẽ gắn    | der Gebirgsbach                               |
+| lw-s-624d1fbaec1d77555a90 | sẽ gắn    | der Goldfisch                                 |
+| lw-s-2a17ceeee06071468b52 | sẽ gắn    | der Schiffbruch                               |
+| lw-s-fce40f7c23cc82b8e8da | sẽ gắn    | der Vulkan                                    |
+| lw-v-01551-1              | sẽ gắn    | das Yoga                                      |
+| lw-s-b46816b85e98a2763f92 | sẽ gắn    | der Teddy                                     |
+| lw-s-b19a76524bf725b1205b | sẽ gắn    | der Seifenspender                             |
+| lw-s-1b434ecff2e693a6eb36 | sẽ gắn    | das Schneeglöckchen                           |
+| lw-s-de7ac2f660a31838ca56 | sẽ gắn    | ausleihen                                     |
+| lw-v-01942-1              | sẽ gắn    | ausleihen                                     |
+| lw-s-bd9dbdbd2f13ceb1cd2c | sẽ gắn    | der Dom                                       |
+| lw-v-00182-1              | sẽ gắn    | schwimmen                                     |
+| lw-s-b59a61e96400e36ef396 | sẽ gắn    | die Kuppel                                    |
+| lw-s-82754f818b5eeef73839 | sẽ gắn    | die Zypresse                                  |
+| lw-s-49fa475cda8ff68e8216 | sẽ gắn    | das Radioteleskop                             |
+| lw-v-02869-1              | sẽ gắn    | der Stiefel                                   |
+| lw-s-277cfef4f8be8b31480a | sẽ gắn    | die Rennbahn                                  |
+| lw-v-01052-1              | sẽ gắn    | kaputt                                        |
+| lw-s-16fc08a05f2dfb47c91e | sẽ gắn    | das Butterbrot                                |
+| lw-s-b81234855f9eb3aa7a20 | sẽ gắn    | der Stall                                     |
+| lw-s-8b631acf5f1d4974db8b | sẽ gắn    | der Beamer                                    |
+| lw-s-7853e23349a797d960be | sẽ gắn    | das Moped                                     |
+| lw-v-02134-1              | sẽ gắn    | die Freundschaft                              |
+| lw-s-2b98f38d31fea496ecff | sẽ gắn    | die Gans                                      |
+| lw-v-00038-1              | sẽ gắn    | Vietnam                                       |
+| lw-s-23fed26f977a82a35d91 | sẽ gắn    | der Containerhafen                            |
+| lw-s-20aa0245b64b84cb65e9 | sẽ gắn    | das Kamel                                     |
+| lw-x-00122-1              | sẽ gắn    | schützen                                      |
+| lw-s-65f0cc2c11f1b9fc1a76 | sẽ gắn    | das Eichhörnchen                              |
+| lw-s-3a82170e00f6963df0af | sẽ gắn    | die Schleife                                  |
+| lw-v-01721-1              | sẽ gắn    | die Schleife                                  |
+| lw-v-01766-1              | sẽ gắn    | der Umschlag                                  |
+| lw-s-f61aaa713b563695f2eb | sẽ gắn    | das Popcorn                                   |
+| lw-v-01418-1              | sẽ gắn    | die Schüssel                                  |
+| lw-s-aaad308a050f50635d6c | sẽ gắn    | der Sportschuh                                |
+| lw-v-02189-1              | sẽ gắn    | die Kleinstadt                                |
+| lw-s-b25c8c461b1ac657a741 | sẽ gắn    | die Eiswaffel                                 |
+| lw-v-04148-1              | sẽ gắn    | das Orchester                                 |
+| lw-s-31fc73dfa81aa8899268 | sẽ gắn    | das Nummernschild                             |
+| lw-s-591068bc0756524bfa97 | sẽ gắn    | die Brandung                                  |
+| lw-v-01888-1              | sẽ gắn    | das Leder                                     |
+| lw-s-676691e880d135227de9 | sẽ gắn    | die Weihnachtsbeleuchtung                     |
+| lw-v-01829-1              | sẽ gắn    | die Disco                                     |
+| lw-v-01569-1              | sẽ gắn    | spazieren                                     |
+| lw-s-274442263dfccb89a956 | sẽ gắn    | der Eisvogel                                  |
+| lw-s-48ff3e2156a00a5f5ebf | sẽ gắn    | anrufen                                       |
+| lw-v-00447-1              | sẽ gắn    | anrufen                                       |
+| lw-v-00337-1              | sẽ gắn    | frühstücken                                   |
+| lw-v-01916-1              | sẽ gắn    | der Speicher                                  |
+| lw-v-01218-1              | sẽ gắn    | lachen                                        |
+| lw-s-3f84352375a999445bad | sẽ gắn    | die E-Gitarre                                 |
+| lw-x-00057-1              | sẽ gắn    | leer                                          |
+| lw-v-04125-1              | sẽ gắn    | das E-Book                                    |
+| lw-v-01111-1              | sẽ gắn    | allein                                        |
+| lw-v-04155-1              | sẽ gắn    | die Skulptur                                  |
+| lw-v-00593-1              | sẽ gắn    | parken                                        |
+| lw-v-02556-1              | sẽ gắn    | die Energie                                   |
+| lw-s-54d2f441f53da1d63fa8 | sẽ gắn    | der Kranich                                   |
+| lw-s-2b8af8fd3deaace6dc6c | sẽ gắn    | das Spielzeug                                 |
+| lw-s-6ec421c71c38a814eef7 | sẽ gắn    | das Spielzeug                                 |
+| lw-v-01673-1              | sẽ gắn    | das Spielzeug                                 |
+| lw-s-71242a908c34379a14fb | sẽ gắn    | das Blütenblatt                               |
+| lw-s-f6f22f7a3b834c06b213 | sẽ gắn    | die Baumblüte                                 |
+| lw-s-aca48f5e2bb88029c307 | sẽ gắn    | der Strandkorb                                |
+| lw-s-8a4d780024abda7c308d | sẽ gắn    | der Füller                                    |
+| lw-v-01869-1              | sẽ gắn    | die Großstadt                                 |
+| lw-v-01822-1              | sẽ gắn    | die Wanderung                                 |
+| lw-s-e3ce79cb2a170e8de87f | sẽ gắn    | die Weste                                     |
+| lw-v-01557-1              | sẽ gắn    | die Entspannung                               |
+| lw-v-00131-1              | sẽ gắn    | die Mutter                                    |
+| lw-s-a6af0a0f80b02db43fe6 | sẽ gắn    | das Basilikum                                 |
+| lw-s-bc2a8fe64d250a394860 | sẽ gắn    | der Krebs                                     |
+| lw-s-d2f901c1c64d1fa86acd | sẽ gắn    | die Babyflasche                               |
+| lw-s-4046b0e7d899293a4fab | sẽ gắn    | der Magnet                                    |
+| lw-s-a078d53f3312895580b5 | sẽ gắn    | die Freundin                                  |
+| lw-v-00148-1              | sẽ gắn    | die Freundin                                  |
+| lw-s-3041d0a402aa05a2a330 | sẽ gắn    | das Containerschiff                           |
+| lw-s-75058a43f6a8e0d77a66 | sẽ gắn    | die Weihnachtskrippe                          |
+| lw-s-a826c8b726b54ab4d2aa | sẽ gắn    | die Schülerin                                 |
+| lw-v-00160-2              | sẽ gắn    | die Schülerin                                 |
+| lw-v-01647-1              | sẽ gắn    | die Schülerin                                 |
+| lw-v-01657-1              | sẽ gắn    | die Chemie                                    |
+| lw-v-04317-1              | sẽ gắn    | das Labor                                     |
+| lw-s-f74b8a4e3828d522efb5 | sẽ gắn    | der Boden                                     |
+| lw-v-00629-1              | sẽ gắn    | der Boden                                     |
+| lw-s-fd5ab200526641215f0f | sẽ gắn    | blühen                                        |
+| lw-v-00961-1              | sẽ gắn    | blühen                                        |
+| lw-s-009274247296e17196eb | sẽ gắn    | der Keks                                      |
+| lw-s-f9c7f01f8b8fc6ced79e | sẽ gắn    | der Keks                                      |
+| lw-v-00948-1              | sẽ gắn    | heiß                                          |
+| lw-s-3bc2241cc09f0d732791 | sẽ gắn    | der Steigbügel                                |
+| lw-v-00530-1              | sẽ gắn    | wandern                                       |
+| lw-s-1a0401b75f74a9b0f5de | sẽ gắn    | der Lautsprecher                              |
+| lw-s-296f7c1f1fc66ec5904d | sẽ gắn    | der Lautsprecher                              |
+| lw-v-03036-1              | sẽ gắn    | der Lautsprecher                              |
+| lw-s-9614e7aa2bb173427c20 | sẽ gắn    | die Krähe                                     |
+| lw-s-0c3317a2b24b00dba6d9 | sẽ gắn    | das Rudern                                    |
+| lw-s-fe6b2b591957ac3a8541 | sẽ gắn    | das Ruderboot                                 |
+| lw-s-add14239e85537a25a16 | sẽ gắn    | der Esel                                      |
+| lw-s-61edfa955d2fbced0704 | sẽ gắn    | der Eierkarton                                |
+| lw-s-9ac680264a913c0d6f0e | sẽ gắn    | studieren                                     |
+| lw-s-d2a574c68e60b2056e92 | sẽ gắn    | studieren                                     |
+| lw-v-01060-1              | sẽ gắn    | studieren                                     |
+| lw-v-04126-1              | sẽ gắn    | die Bücherei                                  |
+| lw-v-02728-1              | sẽ gắn    | die Bühne                                     |
+| lw-v-00793-1              | sẽ gắn    | bunt                                          |
+| lw-s-09fa7c4c7065c80da531 | sẽ gắn    | das Schachspiel                               |
+| lw-s-9ccacf1d5aabff36f872 | sẽ gắn    | die Raupe                                     |
+| lw-s-0fe2deb62b7dd95984ca | sẽ gắn    | der Lutscher                                  |
+| lw-s-4b814e75d8502fcf4a15 | sẽ gắn    | die Holzkohle                                 |
+| lw-s-eeb908d734780747f37b | sẽ gắn    | die Marmelade                                 |
+| lw-v-02571-1              | sẽ gắn    | der Abfall                                    |
+| lw-s-82fb625714c7d82815af | sẽ gắn    | die Garnele                                   |
+| lw-s-ab69970c983857d64cf5 | sẽ gắn    | die Garnele                                   |
+| lw-s-980cd8ebc2dde1f30dc5 | sẽ gắn    | die Taschenlampe                              |
+| lw-s-fc163f09f6b255c3fb83 | sẽ gắn    | die Taschenlampe                              |
+| lw-s-9221d6deb95aead5bea8 | sẽ gắn    | der Schnorchel                                |
+| lw-s-f25b8b48967d778b86bf | sẽ gắn    | das Schnorcheln                               |
+| lw-v-01968-1              | sẽ gắn    | klicken                                       |
+| lw-s-de05858793fb1d342014 | sẽ gắn    | der Teich                                     |
+| lw-v-01415-1              | sẽ gắn    | der Teelöffel                                 |
+| lw-s-f3b99f3d7944957509c1 | sẽ gắn    | das belegte Brötchen                          |
+| lw-v-01831-1              | sẽ gắn    | das Sandwich                                  |
+| lw-s-4cee6c6433d3307c7724 | sẽ gắn    | die Süßigkeit                                 |
+| lw-s-895b3f48251247f8f748 | sẽ gắn    | die Süßigkeit                                 |
+| lw-s-cfa87c7c1ee76783df16 | sẽ gắn    | die Süßigkeit                                 |
+| lw-v-02054-1              | sẽ gắn    | die Geschwindigkeit                           |
+| lw-v-00171-1              | sẽ gắn    | die Firma                                     |
+| lw-s-a8ed2fdaf06672ed1e53 | sẽ gắn    | das Industriegebiet                           |
+| lw-v-02592-1              | sẽ gắn    | die Luftverschmutzung                         |
+| lw-v-03060-1              | sẽ gắn    | die Fabrik                                    |
+| lw-x-00187-1              | sẽ gắn    | der Fan                                       |
+| lw-v-01280-1              | sẽ gắn    | bohren                                        |
+| lw-s-a5d77ad4daf9199cd04b | sẽ gắn    | das Leihfahrrad                               |
+| lw-s-fef0dab9b6a47bc6aabe | sẽ gắn    | der Pudding                                   |
+| lw-s-31e585f802c1222a511b | sẽ gắn    | der Sumpf                                     |
+| lw-v-02753-1              | sẽ gắn    | der Zahnarzt                                  |
+| lw-s-8a17b22152f7bb3ba3ee | sẽ gắn    | der Motor                                     |
+| lw-v-01834-1              | sẽ gắn    | die Kneipe                                    |
+| lw-s-308c4d2ce50831be4a54 | sẽ gắn    | braten                                        |
+| lw-s-7a31b0a90bf4b23184e4 | sẽ gắn    | braten                                        |
+| lw-s-b87e494283167f7c4645 | sẽ gắn    | braten                                        |
+| lw-v-01434-1              | sẽ gắn    | braten                                        |
+| lw-s-8dbfc1ec2ddc58765ada | sẽ gắn    | der Straßenkünstler / die Straßenkünstlerin   |
+| lw-s-c9a3e79f8a881fa210ba | sẽ gắn    | der Eisbär                                    |
+| lw-v-02204-1              | sẽ gắn    | das Tagebuch                                  |
+| lw-s-97d75805fefef1ad0655 | sẽ gắn    | der Halbmond                                  |
+| lw-v-01266-1              | sẽ gắn    | das Möbelstück                                |
+| lw-s-d1b8fa33871fb0ff1f03 | sẽ gắn    | das Kraut                                     |
+| lw-s-3d30810d2eecf503ed9f | sẽ gắn    | der Reiher                                    |
+| lw-v-00654-1              | sẽ gắn    | sitzen                                        |
+| lw-s-883883f7cf37d7313bbc | sẽ gắn    | die Lagerfeuerstelle                          |
+| lw-s-b70b967198718ff4ad63 | sẽ gắn    | der Bogen                                     |
+| lw-s-1e4597e843194ba92179 | sẽ gắn    | der Rückspiegel                               |
+| lw-v-00118-1              | sẽ gắn    | verheiratet                                   |
+| lw-v-01723-1              | sẽ gắn    | der Ring                                      |
+| lw-s-ba9419f68052622d00b3 | sẽ gắn    | das Croissant                                 |
+| lw-v-00651-1              | sẽ gắn    | stehen                                        |
+| lw-v-00184-1              | sẽ gắn    | fotografieren                                 |
+| lw-v-01397-1              | sẽ gắn    | nachschenken                                  |
+| lw-s-2167b5f9f42f65041fb7 | sẽ gắn    | die Kuh                                       |
+| lw-v-01315-1              | sẽ gắn    | leicht                                        |
+| lw-s-2b4695c85dbd8bdff47c | sẽ gắn    | die Weihnachtskugel                           |
+| lw-s-d5d85c543b2ff90f941c | sẽ gắn    | der Liegestuhl                                |
+| lw-v-00985-1              | sẽ gắn    | packen                                        |
+| lw-s-454c5bb4af0122881618 | sẽ gắn    | die Gottesanbeterin                           |
+| lw-s-030885b91e404143e13f | sẽ gắn    | der Sonnenaufgang                             |
+| lw-v-00798-1              | sẽ gắn    | schauen                                       |
+| lw-v-00979-1              | sẽ gắn    | schauen                                       |
+| lw-s-c9568d671f651155c3d5 | sẽ gắn    | die Lederjacke                                |
+| lw-x-00171-1              | sẽ gắn    | das Feld                                      |
+| lw-v-01885-1              | sẽ gắn    | das Holz                                      |
+| lw-s-2e77a23799c63d9f1db6 | sẽ gắn    | die Krabbe                                    |
+| lw-x-00287-1              | sẽ gắn    | der Bau                                       |
+| lw-v-03167-1              | sẽ gắn    | das Wahllokal                                 |
+| lw-s-a80b9f753e27464b4519 | sẽ gắn    | die Seilbahn                                  |
+| lw-v-00034-1              | sẽ gắn    | Frankreich                                    |
+| lw-s-c97ac3b30a58618186c3 | sẽ gắn    | der Flamingo                                  |
+| lw-v-00326-1              | sẽ gắn    | essen                                         |
+| lw-s-54e36eaf5400a21d08be | sẽ gắn    | das Poker                                     |
+| lw-v-00914-1              | sẽ gắn    | rufen                                         |
+| lw-s-c3e50d0a185e1b5ceafc | sẽ gắn    | das Kajakfahren                               |
+| lw-s-68f0a64e063e212c30c2 | sẽ gắn    | das Tablett                                   |
+| lw-s-f3da2eda41a3faa15aa6 | sẽ gắn    | die Pfeife                                    |
+| lw-v-01764-1              | sẽ gắn    | der Stern                                     |
+| lw-v-02727-1              | sẽ gắn    | die Band                                      |
+| lw-s-0eff127ab9df3476c687 | sẽ gắn    | die Nadel und der Faden                       |
+| lw-s-36241d9b1d51a2772ea3 | sẽ gắn    | das Maßband                                   |
+| lw-v-03261-1              | sẽ gắn    | der Faden                                     |
+| lw-s-fa17d2f6b6e7cdb55668 | sẽ gắn    | die Tulpe                                     |
+| lw-v-00983-1              | sẽ gắn    | das Souvenir                                  |
+| lw-s-29ce33c9714e971c1fd8 | sẽ gắn    | der Elefant                                   |
+| lw-v-01103-1              | sẽ gắn    | die Welt                                      |
+| lw-s-a64ebc67df76f71ac181 | sẽ gắn    | der Blumentopf                                |
+| lw-s-c7eaf7df81394d3d64b5 | sẽ gắn    | der Blumentopf                                |
+| lw-v-01156-1              | sẽ gắn    | die Pflanze                                   |
+| lw-v-02967-1              | sẽ gắn    | die Sicherheitskontrolle                      |
+| lw-s-3deec2335380210059b2 | sẽ gắn    | der Fensterputzer / die Fensterputzerin       |
+| lw-s-69f81aae5fbdd19c65da | sẽ gắn    | die Sternwarte                                |
+| lw-s-52c1e79620e6b514647d | sẽ gắn    | der Flügel                                    |
+| lw-s-c3a52eee619e342798b9 | sẽ gắn    | der Bagel                                     |
+| lw-s-88922a6387e62df32861 | sẽ gắn    | das Stroh                                     |
+| lw-s-a2a0f4c0c907a8e571bc | sẽ gắn    | die Toilette                                  |
+| lw-v-01760-1              | sẽ gắn    | das Oktoberfest                               |
+| lw-s-074ec609f743fb51b296 | sẽ gắn    | der Skilift                                   |
+| lw-s-a6ac13cb774b8388a39b | sẽ gắn    | die Blaubeere                                 |
+| lw-s-c20fd3ec402356d1a07c | sẽ gắn    | die Geburtstagskerze                          |
+| lw-v-00492-1              | sẽ gắn    | feiern                                        |
+| lw-s-e8c7fc12f86ad55b1ccd | sẽ gắn    | die Schlagsahne                               |
+| lw-v-00180-1              | sẽ gắn    | kochen                                        |
+| lw-v-00652-1              | sẽ gắn    | liegen                                        |
+| lw-s-05d56e3e304989748771 | sẽ gắn    | das Moos                                      |
+| lw-s-c9a9851918e53a294835 | sẽ gắn    | die Nähmaschine                               |
+| lw-s-67a5f4e4728c62e98aaf | sẽ gắn    | die Konzerthalle                              |
+| lw-v-01669-1              | sẽ gắn    | die Kindheit                                  |
+| lw-s-5f70cb6b5171426d9207 | sẽ gắn    | der Chili                                     |
+| lw-s-31bbd51e99fd095e22b2 | sẽ gắn    | der Papageitaucher                            |
+| lw-s-321928c997b264e5ef67 | sẽ gắn    | der Eistee                                    |
+| lw-s-23b59eeebf77b1a56a72 | sẽ gắn    | das Rugby                                     |
+| lw-s-4ec1b9e81c8f205c3bfb | sẽ gắn    | der Eimer                                     |
+| lw-v-00499-1              | sẽ gắn    | geschlossen                                   |
+| lw-s-7606d4787eff3a388839 | sẽ gắn    | der Wecker                                    |
+| lw-s-2bff1541d6b9530c9206 | sẽ gắn    | der Jachthafen                                |
+| lw-s-6ffe0b5dcd7e6e761066 | sẽ gắn    | die Klippe                                    |
+| lw-v-01985-1              | sẽ gắn    | der Kreisverkehr                              |
+| lw-s-60b21bc8c0413d0531a1 | sẽ gắn    | das Angeln                                    |
+| lw-s-298db07e5d7fc6773cdc | sẽ gắn    | das Fliegenfischen                            |
+| lw-v-01356-1              | sẽ gắn    | der Teller                                    |
+| lw-s-9e58858015e17d52fe16 | sẽ gắn    | die Taube                                     |
+| lw-s-f065ad6d28f902ee0745 | sẽ gắn    | die Tischlerei                                |
+| lw-s-0371f705075bcbc7f077 | sẽ gắn    | das Segelboot                                 |
+| lw-v-02323-1              | sẽ gắn    | der Zähler                                    |
+| lw-s-a3ecc0b4dbd54429e971 | sẽ gắn    | die Weihnachtskarte                           |
+| lw-s-54bf5fa6033d7c4f1d27 | sẽ gắn    | der Koriander                                 |
+| lw-v-01094-1              | sẽ gắn    | die Leute                                     |
+| lw-s-4d71e8574736e3985c97 | sẽ gắn    | der Leopard                                   |
+| lw-s-e8ee538a2d434052d351 | sẽ gắn    | das Kaninchen                                 |
+| lw-x-00073-1              | sẽ gắn    | der Baum                                      |
+| lw-s-4a5377536136e7b7bc77 | sẽ gắn    | die Tuba                                      |
+| lw-s-82e13405de4c962cacc4 | sẽ gắn    | die Orchidee                                  |
+| lw-s-056a52a676871f89f95d | sẽ gắn    | die Straßenmarkierung                         |
+| lw-s-3330caa95218ac55f31f | sẽ gắn    | die Decke                                     |
+| lw-v-01251-1              | sẽ gắn    | die Decke                                     |
+| lw-v-02028-1              | sẽ gắn    | der Bahnsteig                                 |
+| lw-v-02384-1              | sẽ gắn    | der Leser                                     |
+| lw-s-428622e3e1dff2cbfe8b | sẽ gắn    | die Zimmerpflanze                             |
+| lw-s-965b48fc81420c6b2dd0 | sẽ gắn    | der Sandkasten                                |
+| lw-v-00181-1              | sẽ gắn    | tanzen                                        |
+| lw-s-e91dc65fa68f72c1ee4d | sẽ gắn    | der Kugelschreiber                            |
+| lw-s-d0faf9eff8962757ca8b | sẽ gắn    | das Sinfonieorchester                         |
+| lw-s-3d801147cbf5a77cc241 | sẽ gắn    | das Dart                                      |
+| lw-s-93a2b533dea2e41958fd | sẽ gắn    | der Dachgarten                                |
+| lw-s-4e9412b738b213f3daa9 | sẽ gắn    | die Kurve                                     |
+| lw-s-949b71ce785c2321498d | sẽ gắn    | der Einkaufswagen                             |
+| lw-x-00156-1              | sẽ gắn    | das Baby                                      |
+| lw-s-326437e26975b4fd1397 | sẽ gắn    | der Marathon                                  |
+| lw-s-c27a80dc752efa24ac78 | sẽ gắn    | das Bowling                                   |
+| lw-s-ca786465dad59f40281d | sẽ gắn    | der American Football                         |
+| lw-s-fa68c7b4296d89d04a6e | sẽ gắn    | das Inlineskaten                              |
+| lw-s-26b6db977919ba7e566d | sẽ gắn    | der Schwimmer / die Schwimmerin               |
+| lw-s-4f42abd440fceb4dbec5 | sẽ gắn    | das Schlittschuhlaufen                        |
+| lw-x-00231-1              | sẽ gắn    | das Feuer                                     |
+| lw-s-23267140f49bdbaa8d66 | sẽ gắn    | der Wachsmalstift                             |
+| lw-s-1a1a575424557cb0ec77 | sẽ gắn    | die Erde (hier:)                              |
+| lw-s-8838879be8fbdedbc586 | sẽ gắn    | das Wasserglas                                |
+| lw-v-01077-1              | sẽ gắn    | üben                                          |
+| lw-s-aefcd0884298a3d8184f | sẽ gắn    | die Karotte                                   |
+| lw-s-5cc2d6e61a7393c016e9 | sẽ gắn    | das Kopfkissen                                |
+| lw-v-01732-1              | sẽ gắn    | das Puzzle                                    |
+| lw-s-d098483d725e1be8acd3 | sẽ gắn    | die Salami                                    |
+| lw-s-019bdd35bbf5ea959faf | sẽ gắn    | der Seestern                                  |
+| lw-s-4befe772df7b59910fad | sẽ gắn    | die Aprikose                                  |
+| lw-s-705be4a08d878ff08895 | sẽ gắn    | der Obstbaum                                  |
+| lw-s-5a62f291ed173c9d34ec | sẽ gắn    | der Pavillon                                  |
+| lw-s-52b2698c7229d9840ea9 | sẽ gắn    | der Frost                                     |
+| lw-s-0f1aa039c301a3e061bc | sẽ gắn    | die Wäscheleine                               |
+| lw-s-e2e6acc6b8a802a29c5c | sẽ gắn    | die Wäscheleine                               |
+| lw-v-01155-1              | sẽ gắn    | die Wäsche                                    |
+| lw-v-01201-1              | sẽ gắn    | aufhängen                                     |
+| lw-s-f11f457f104ad18cc5d7 | sẽ gắn    | das Strandhäuschen                            |
+| lw-s-ed4d2de1a2ae70582dd0 | sẽ gắn    | der Sattel                                    |
+| lw-v-00031-1              | sẽ gắn    | die Schweiz                                   |
+| lw-v-00356-1              | sẽ gắn    | scharf                                        |
+| lw-s-6fbfc3e4b9cc203b3889 | sẽ gắn    | der Brie                                      |
+| lw-s-f2ec9412e5aafeb0be13 | sẽ gắn    | das Seil                                      |
+| lw-s-6b28ae9805c39f39522d | sẽ gắn    | der Senf                                      |
+| lw-s-bd285f97587898bcb7b3 | sẽ gắn    | der Pfau                                      |
+| lw-s-38b3703e5d956e75072b | sẽ gắn    | der Fischschwarm                              |
+| lw-v-00531-1              | sẽ gắn    | joggen                                        |
+| lw-s-ecd6579288f77b20f025 | sẽ gắn    | der Basketballkorb                            |
+| lw-v-01553-1              | sẽ gắn    | der Basketball                                |
+| lw-v-01786-1              | sẽ gắn    | der Kuss                                      |
+| lw-s-7fdca74c1ce6c72c3979 | sẽ gắn    | der Seelöwe                                   |
+| lw-s-e8e0bbcc99359cb4a2fb | sẽ gắn    | der Vergnügungspark                           |
+| lw-v-02604-1              | sẽ gắn    | die Dürre                                     |
+| lw-v-00253-1              | sẽ gắn    | schwarz                                       |
+| lw-s-bd49bf38db9e7e9b6015 | sẽ gắn    | das Eigelb                                    |
+| lw-v-01431-1              | sẽ gắn    | die Nuss                                      |
+| lw-s-2fb10006c4a95c024e8b | sẽ gắn    | das Ausstechförmchen                          |
+| lw-v-01224-1              | sẽ gắn    | überrascht                                    |
+| lw-s-4ef62a1f71ca3ded24b5 | sẽ gắn    | der Federball                                 |
+| lw-s-dba1f432c372a4c0cad9 | sẽ gắn    | das Badminton                                 |
+| lw-s-aa63ed5c3cc48109988b | sẽ gắn    | die Birke                                     |
+| lw-s-f8698033a13a8a49923d | sẽ gắn    | der Rosenkohl                                 |
+| lw-s-0c3b5a1fd547d0e1a9cb | sẽ gắn    | die Pistazie                                  |
+| lw-s-dd5d235889b352fc5c73 | sẽ gắn    | der Fink                                      |
+| lw-v-03738-1              | sẽ gắn    | der Vogel                                     |
+| lw-s-dab2143928aba7abb70e | sẽ gắn    | die Tanne                                     |
+| lw-s-a1b25f1993d006932801 | sẽ gắn    | der Baumstamm                                 |
+| lw-s-fe76fda670bf9278a864 | sẽ gắn    | der Stamm                                     |
+| lw-v-00360-1              | sẽ gắn    | vegetarisch                                   |
+| lw-s-fc519d34dbc5abd23379 | sẽ gắn    | rechnen                                       |
+| lw-v-01666-1              | sẽ gắn    | rechnen                                       |
+| lw-v-01254-1              | sẽ gắn    | der Hammer                                    |
+| lw-v-01255-1              | sẽ gắn    | der Nagel                                     |
+| lw-v-01752-1              | sẽ gắn    | das Paar                                      |
+| lw-v-02139-1              | sẽ gắn    | verliebt                                      |
+| lw-s-a946b2d10c3a5399939e | sẽ gắn    | der Wolkenkratzer                             |
+| lw-v-00041-1              | sẽ gắn    | Indien                                        |
+| lw-s-c157b086b3522d266366 | sẽ gắn    | die Scheune                                   |
+| lw-s-d1cca15f9903bef4cf93 | sẽ gắn    | der Löwenzahn                                 |
+| lw-v-01198-1              | sẽ gắn    | der Strom                                     |
+| lw-v-00355-1              | sẽ gắn    | süß                                           |
+| lw-s-65b36ebc6651e05d998e | sẽ gắn    | das Café                                      |
+| lw-v-00415-1              | sẽ gắn    | der Abend                                     |
+| lw-x-00071-1              | sẽ gắn    | das Haustier                                  |
+| lw-s-4c31d01d1378743e661b | sẽ gắn    | das Gänseblümchen                             |
+| lw-s-c35ce02f5921843d7c0a | sẽ gắn    | die Eule                                      |
+| lw-s-4d8bd08ea7a10f8f2db9 | sẽ gắn    | der Kontrollturm                              |
+| lw-v-01790-1              | sẽ gắn    | die Geburt                                    |
+| lw-v-02660-1              | sẽ gắn    | der Volleyball                                |
+| lw-s-a78f387925ce4cc70b71 | sẽ gắn    | der Eishockeyspieler / die Eishockeyspielerin |
++---------------------------+-----------+-----------------------------------------------+
+Sẽ gắn 1914, đã có ảnh 224, bỏ qua 0, trong đó thay ảnh cũ 36. Kho ảnh thẻ dùng 14.6 trên 300 MB.
