@@ -44,7 +44,7 @@ export function TienDoHoc() {
                 </div>
             </div>
             {/* Đợt 27: máy tính hai cột thẳng hàng với hai khối việc ở trên; điện thoại giữ thứ tự 14 ngày, đường lên đỉnh, đến hạn */}
-            <div className="mt-5 grid gap-x-5 gap-y-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:grid-rows-[auto_1fr]">
+            <div className="mt-5 grid gap-x-5 gap-y-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:grid-rows-[auto_1fr]">
                 <MuoiBonNgay days={d.days} className="rounded-lg border border-line bg-sheet px-3 py-4.5 min-[22.5rem]:px-4.5 md:p-6" />
                 <DuongLenNui levels={d.levels} due={d.due_by_level} fresh={newNext} className="lg:col-start-2 lg:row-span-2 lg:row-start-1" />
                 <div className="space-y-6 lg:col-start-1 lg:row-start-2">

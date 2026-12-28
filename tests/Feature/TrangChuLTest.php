@@ -60,8 +60,8 @@ it('trang chủ L: dòng Bản, canonical, hreflang; không ảnh của ngày th
         ->toContain('<span class="text-die">die</span> Zimtschnecke')
         ->toContain('<strong>bánh cuộn quế</strong>')
         ->toContain('background-position: 96% 74%')
-        // Số thẻ đếm lên khi cuộn tới, không có script thì hiện sẵn
-        ->toContain('Lernbuch có <span data-dem="'.$so['the'].'">'.number_format($so['the'], 0, ',', '.').'</span> thẻ như thế.')
+        // Hai câu giới thiệu cạnh thẻ và dải nhịp ôn đã bỏ (người dùng 28/12)
+        ->not->toContain('thẻ như thế')->not->toContain('lb-tc-nhip')
         // Dòng chạy chữ ẩn với trình đọc, bốn câu đọc được trong danh sách
         ->toMatch('/<div class="lb-tc-tra[^"]*"[^>]*aria-hidden="true"[^>]*data-cau="/')
         ->toContain('<li><span lang="de">Wo ist der Bahnhof?</span> Nhà ga ở đâu?</li>')
@@ -198,7 +198,7 @@ function chuongThu(string $code, int $level, string $title, string $status = 'pu
 /** Các bậc của lộ trình: cấp, và bậc nào đang chọn sẵn. @return array{0: list<string>, 1: list<string>} */
 function bacLoTrinh(string $html): array
 {
-    preg_match('/<fieldset class="lb-bac lb-tc-bac".*?<\/fieldset>/s', $html, $m);
+    preg_match('/<fieldset class="lb-bac [^"]*\blb-tc-bac".*?<\/fieldset>/s', $html, $m);
     preg_match_all('/<input type="radio" name="chang" value="(\d)"[^>]*>/', $m[0] ?? '', $o);
     preg_match_all('/<input type="radio" name="chang" value="(\d)"[^>]*\schecked/', $m[0] ?? '', $chon);
 

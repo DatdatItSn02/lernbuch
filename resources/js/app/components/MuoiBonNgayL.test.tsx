@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { homNayMau } from '../../test/noiDungGia';
 import { datNgonNgu, themBanDich } from '../i18n';
 import { en } from '../i18n/en';
-import { MuoiBonNgay } from './HomNayChung';
+import { DEN_HAN_SAN, DenHanTheoChuDe, MuoiBonNgay } from './HomNayChung';
 
 // Giao diện L, đợt 5c: lịch 14 ngày vẽ thành cột; vẫn là tablist như cũ.
 const ve = () => {
@@ -77,5 +77,37 @@ describe('14 ngày ở giao diện L', () => {
         ve();
         expect(document.querySelector('[data-cot]')).toBeNull();
         expect(document.querySelector('[data-so-ngay]')).toBeNull();
+    });
+});
+
+describe('đến hạn theo chủ đề ở giao diện L (28/12)', () => {
+    const cd = (n: number) => Array.from({ length: n }, (_, i) => ({ slug: `s${i}`, collection: 'vocab', name: `Chủ đề ${i} — Topic ${i}`, due: 20 - i, new: 3, levels: [3, 2, 1, 0, 0, 0] }));
+    const veDs = (n: number) => {
+        document.documentElement.dataset.skin = 'l';
+        render(
+            <MemoryRouter>
+                <DenHanTheoChuDe topics={cd(n)} />
+            </MemoryRouter>,
+        );
+    };
+
+    it('chỉ hiện ba chủ đề đầu, nút mở hết rồi thu lại', () => {
+        veDs(5);
+        expect(screen.getAllByRole('link')).toHaveLength(DEN_HAN_SAN);
+        const nut = screen.getByRole('button', { name: 'Xem cả 5' });
+        expect(nut.getAttribute('aria-expanded')).toBe('false');
+        fireEvent.click(nut);
+        expect(screen.getAllByRole('link')).toHaveLength(5);
+        fireEvent.click(screen.getByRole('button', { name: 'Thu gọn' }));
+        expect(screen.getAllByRole('link')).toHaveLength(DEN_HAN_SAN);
+        expect(screen.getAllByRole('link')[0].getAttribute('href')).toBe('/hoc?chu-de=s0');
+    });
+
+    it('từ ba chủ đề trở xuống thì không có nút; không có chủ đề nào thì có câu báo', () => {
+        veDs(3);
+        expect(screen.getAllByRole('link')).toHaveLength(3);
+        expect(screen.queryByRole('button')).toBeNull();
+        veDs(0);
+        expect(screen.getAllByText(/Chưa có thẻ nào đến hạn/)).toHaveLength(1);
     });
 });

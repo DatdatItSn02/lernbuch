@@ -21,8 +21,11 @@ export function oGiua(dai: HTMLElement): number {
 
 /** Tự cuộn tới một bìa mà quá ngần này vẫn chưa tới (người dùng chen ngang) thì thôi, nghe cuộn lại như thường. */
 const CHO_CUON_MS = 900;
-/** Dải đứng yên chừng này thì lần vuốt (kể cả quán tính) coi như xong. */
-const NGUNG_VUOT_MS = 300;
+/**
+ * Dải đứng yên chừng này thì lần vuốt (kể cả quán tính) coi như xong. Đủ dài cho máy chậm: hai lần báo cuộn có lúc cách nhau hơn 300ms,
+ * mức cũ, khi đó dải tưởng đã thôi vuốt và kéo bìa về chỗ cũ (28/12, test trình duyệt hỏng hai lần trên máy CI chậm).
+ */
+const NGUNG_VUOT_MS = 1200;
 
 export function DaiChuong({ ds, k, onChon }: { ds: MucXem[]; k: number; onChon: (k: number) => void }) {
     const dai = useRef<HTMLDivElement>(null);

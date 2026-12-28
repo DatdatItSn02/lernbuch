@@ -13,10 +13,10 @@ import type { BaiThuVien } from './TrangThuVien';
 export function DauLon({ anh, nhan = '', children }: { anh: Bia | null; nhan?: string; children: ReactNode }) {
     return (
         <section data-khoi-tiep className="mt-2.5 md:grid md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] min-[56rem]:mt-4.5">
-            <div className="relative aspect-video overflow-hidden rounded-lg shadow-sheet max-[30rem]:aspect-[16/10] md:aspect-auto md:min-h-80 min-[56rem]:min-h-96">
+            <div className="relative aspect-video overflow-hidden rounded-lg shadow-sheet max-[30rem]:aspect-[16/10] md:aspect-auto md:min-h-64 min-[56rem]:min-h-76">
                 <BiaLon b={anh} nhan={nhan} sizes="(min-width: 48rem) 60vw, 100vw" uuTien />
             </div>
-            <div className="lb-doi relative mx-3 -mt-10 self-center md:mx-0 md:my-6 md:-ml-20">{children}</div>
+            <div className="lb-doi relative mx-3 -mt-10 self-center md:mx-0 md:my-5 md:-ml-20">{children}</div>
         </section>
     );
 }
@@ -68,7 +68,7 @@ export function DauKetQua({ b, className = '' }: { b: BaiThuVien; className?: st
 export function XuongDauLon({ luoi, cao, n = 8 }: { luoi: string; cao: string; n?: number }) {
     return (
         <KhungXuong>
-            <Xuong className="mt-2.5 aspect-[16/10] rounded-lg md:aspect-auto md:h-96 min-[56rem]:mt-4.5" />
+            <Xuong className="mt-2.5 aspect-[16/10] rounded-lg md:aspect-auto md:h-76 min-[56rem]:mt-4.5" />
             <Xuong className="mt-7 h-7 w-56 min-[56rem]:mt-9" />
             <div className={`mt-3 grid ${luoi}`}>
                 {Array.from({ length: n }, (_, i) => (

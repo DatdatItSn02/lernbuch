@@ -72,9 +72,8 @@
 @keyframes lb-tc-nhun { 0%, 100% { translate: 0 -3px; } 50% { translate: 0 4px; } }
 
 /* 2. Từ trong tấm ảnh: thẻ lật bằng ô chọn ẩn trong nhãn (không cần script) */
-.lb-tc-tu { display: grid; grid-template-areas: 'chu' 'the' 'nhip'; gap: 24px; }
-.lb-tc-tu-chu { grid-area: chu; }
-.lb-tc-day-the { grid-area: the; display: flex; gap: 14px; margin-inline: calc(var(--tc-le) * -1); padding: 4px var(--tc-le) 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.lb-tc-tu { display: grid; gap: 24px; }
+.lb-tc-day-the { min-width: 0; display: flex; gap: 14px; margin-inline: calc(var(--tc-le) * -1); padding: 4px var(--tc-le) 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .lb-tc-day-the::-webkit-scrollbar { display: none; }
 .lb-tc-the { position: relative; display: block; flex: 0 0 min(66vw, 240px); scroll-snap-align: center; perspective: 1000px; cursor: pointer; border-radius: var(--radius-lg); transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.35s var(--tc-ease); }
 .lb-tc-the:active { transform: scale(0.98); }
@@ -93,24 +92,11 @@
 .lb-tc-mat-sau { position: absolute; inset: 0; transform: rotateY(180deg); justify-content: center; padding: 20px; background: var(--color-tim-tint); border-color: transparent; }
 .lb-tc-mat-sau span { font-size: 1rem; color: var(--color-ink-2); }
 .lb-tc-mat-sau strong { margin-top: 6px; font: 800 1.75rem / 1.15 var(--font-display); letter-spacing: -0.02em; }
-.lb-tc-nhip { grid-area: nhip; max-width: 30rem; }
-.lb-tc-nhip ol { position: relative; display: flex; list-style: none; padding: 0; margin-top: 14px; font-size: 0.875rem; color: var(--color-ink-2); }
-.lb-tc-nhip ol::before { content: ''; position: absolute; left: 5px; right: 5px; top: 5px; height: 2px; background: var(--color-line); }
-.lb-tc-nhip li { position: relative; padding-top: 20px; }
-.lb-tc-nhip li::before { content: ''; position: absolute; left: 0; top: 0; width: 12px; height: 12px; border-radius: 3px; background: var(--color-line); transition: background-color 0.4s; }
-.lb-tc-nhip li:nth-child(1) { width: 20%; }
-.lb-tc-nhip li:nth-child(2) { width: 26%; }
-.lb-tc-nhip li:nth-child(3) { width: 30%; }
-.lb-tc-nhip li:nth-child(4) { flex: 1; text-align: right; }
-.lb-tc-nhip li:nth-child(4)::before { left: auto; right: 0; }
-.lb-tc-tu:has(input:checked) .lb-tc-nhip li::before { background: var(--color-nhan); }
-.lb-tc-tu:has(input:checked) .lb-tc-nhip li:nth-child(2)::before { transition-delay: 0.25s; }
-.lb-tc-tu:has(input:checked) .lb-tc-nhip li:nth-child(3)::before { transition-delay: 0.5s; }
-.lb-tc-tu:has(input:checked) .lb-tc-nhip li:nth-child(4)::before { transition-delay: 0.75s; }
 
-/* 3. Lộ trình: bậc thang ảnh từ thung lũng lên đỉnh núi, tràn hai mép và chạm đáy khối. Bậc đang chọn mở rộng (ô chọn, :has), chữ ở góc
-   trên trái đổi theo. Chữ đứng cạnh ảnh, không nằm trên ảnh. Kéo ngang ngón tay trên bậc thang hay rê chuột cũng là chọn (trang-chu.ts) */
-.lb-tc-leo { padding-top: clamp(56px, 9vw, 104px); background: var(--color-box); color: var(--color-on-box); overflow: clip; }
+/* 3. Lộ trình: bậc thang ảnh từ thung lũng lên đỉnh núi. Bậc đang chọn mở rộng (ô chọn, :has), chữ ở góc
+   trên trái đổi theo. Từ 28/12 (người dùng: ảnh bị cắt chân, không vừa khung): cả khối vừa một màn hình, bậc thang thẳng hai mép với phần
+   khác của trang và có khoảng trống dưới chân. Chữ đứng cạnh ảnh, không nằm trên ảnh. Kéo ngang ngón tay trên bậc thang hay rê chuột cũng là chọn (trang-chu.ts) */
+.lb-tc-leo { padding-block: clamp(56px, 9vw, 88px) 28px; background: var(--color-box); color: var(--color-on-box); overflow: clip; }
 .lb-tc-leo-chu { position: relative; z-index: 1; pointer-events: none; }
 .lb-tc-leo h2 { font-size: clamp(1.25rem, 2.2vw, 1.625rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
 .lb-tc-cac-o { display: grid; margin-top: 22px; }
@@ -132,7 +118,8 @@
 .lb-tc-nghe[data-dang] { border-color: var(--color-nhan); color: var(--color-nhan); }
 .lb-tc-nghe:focus-visible { outline: 2px solid var(--color-on-box); outline-offset: 2px; }
 
-.lb-tc-bac { --bac-chu: var(--tc-on-box-2); --bac-chu-dam: var(--color-on-box); --bac-chu-chon: var(--color-nhan); --bac-vien: var(--color-on-box); margin-top: -12px; padding-inline: clamp(6px, 1.6vw, 28px); touch-action: pan-y; }
+.lb-tc-bac { --bac-chu: var(--tc-on-box-2); --bac-chu-dam: var(--color-on-box); --bac-chu-chon: var(--color-nhan); --bac-vien: var(--color-on-box); margin-top: 20px; touch-action: pan-y; }
+.lb-tc-bac .lb-bac-anh { border-radius: var(--radius-md); }
 
 /* 4. Kỹ năng: một câu gọi món dưới tấm ảnh đĩa bánh; chọn kỹ năng nào thì cùng câu đó hiện theo cách học của kỹ năng ấy (ô chọn, :has).
    .lb-tc-t là một từ: b chữ gốc, small nghĩa (Đọc), .vt vị trí (Ngữ pháp), .trong ô trống (Bài tập), s chữ viết sai (Viết), .am mẹo đọc (Nói) */
@@ -258,14 +245,11 @@ html:not(.js) .lb-tc-viec[data-ky='nghe'] p { display: none; }
     .lb-tc-menu { padding-top: 14px; }
     .lb-tc-thanh nav a { display: inline-flex; }
     .lb-tc-tra { min-height: calc(clamp(2.4rem, 9.6vw, 5.5rem) * 1.03 + 3.4rem); }
-    .lb-tc-tu { grid-template-areas: 'chu the' 'nhip the'; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto; column-gap: clamp(32px, 5vw, 72px); row-gap: 28px; }
-    .lb-tc-tu-chu { align-self: end; }
-    .lb-tc-nhip { align-self: start; }
+    .lb-tc-tu { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: center; padding-block: clamp(40px, 5vw, 64px); column-gap: clamp(32px, 5vw, 72px); row-gap: 28px; }
     .lb-tc-day-the { margin: 0; padding: 28px 0 44px; overflow: visible; justify-content: flex-end; align-items: flex-start; }
-    .lb-tc-the { flex: 1 1 0; max-width: 232px; }
+    .lb-tc-the { flex: 1 1 0; max-width: 244px; }
     .lb-tc-the:nth-child(2) { margin-top: 40px; }
     .lb-tc-the:nth-child(3) { margin-top: -24px; }
-    .lb-tc-bac { margin-top: calc(var(--bac-len) * -2.6); }
     .lb-tc-chon { --cot: var(--so, 6); margin: 16px 16px 0; }
     .lb-tc-chon:has(label:nth-of-type(4) :checked) { --c: 3; --h: 0; }
     .lb-tc-chon:has(label:nth-of-type(5) :checked) { --c: 4; --h: 0; }
@@ -274,6 +258,20 @@ html:not(.js) .lb-tc-viec[data-ky='nghe'] p { display: none; }
     .lb-tc-san:has([value='ngu-phap']:checked) .t-ich i { margin-inline: -1.25rem -0.75rem; }
     .lb-tc-chon svg { width: 18px; height: 18px; }
     .lb-tc-loi { min-height: 8rem; padding-inline: 24px; }
+}
+
+/* Lộ trình trên máy tính: cao đúng một màn (tối đa 820px). Bậc B2 là bậc cao nhất nằm dưới khối chữ nên chiều cao các bậc tính ngược từ đó:
+   377px = thanh menu nổi, khối chữ hai dòng, tên bậc và lề dưới */
+@media (min-width: 1000px) {
+    .lb-tc-leo { --cao: clamp(600px, 100svh, 820px); position: relative; height: var(--cao); padding-block: 84px 0; }
+    .lb-tc-leo-chu > * { max-width: 520px; }
+    .lb-tc-leo h2 { white-space: nowrap; }
+    .lb-tc-leo .lb-tc-cac-o { margin-top: 14px; }
+    .lb-tc-leo .lb-tc-cau { width: max-content; max-width: min(640px, 58vw); font-size: clamp(1.75rem, 2.7vw, 2.375rem); line-height: 1.08; }
+    .lb-tc-leo .lb-tc-duoi { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; }
+    .lb-tc-leo .lb-tc-duoi > * { margin-top: 0; }
+    .lb-tc-bac { --bac-len: calc(var(--cao) * 0.05); --bac-thap: calc(var(--cao) - 377px - 3 * var(--bac-len)); position: absolute; inset: auto 0 32px; margin-top: 0; }
+    .lb-tc-bac .lb-bac-anh { border-radius: var(--radius-lg); }
 }
 
 /* Hiện dần khi cuộn tới: chỉ khi script chạy (lớp js); script gỡ data-hien sau khi hiện để rê chuột không bị trễ */

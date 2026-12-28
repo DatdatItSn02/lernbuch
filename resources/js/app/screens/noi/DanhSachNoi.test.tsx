@@ -7,6 +7,13 @@ import { renderApp } from '../../../test/render';
 const de = (id: number, title: string, doi = {}) => ({ id, title, level: 'A1', max_seconds: 30, attempts: 0, last: null, ...doi });
 const ds = (data: unknown[]) => () => ({ json: { data } });
 
+/** Chữ nhìn thấy được: bỏ phần chỉ dành cho trình đọc màn hình. */
+const chuThay = (e: HTMLElement) => {
+    const ban = e.cloneNode(true) as HTMLElement;
+    ban.querySelectorAll('.sr-only').forEach((x) => x.remove());
+    return ban.textContent;
+};
+
 describe('Bài nói: danh sách', () => {
     it('đề đã nói có điểm, đề nói dài ghi khoảng thời gian; bài nên nói tiếp ở khối đầu', async () => {
         giaNoiDung({
@@ -23,13 +30,14 @@ describe('Bài nói: danh sách', () => {
         expect(screen.queryByRole('link', { name: 'Đọc theo' })).toBeNull();
     });
 
-    it('gợi ý của đề hiện ở khối đầu và dưới chủ đề; dàn ý dùng chung cho nhiều đề thì không lặp lại trên thẻ', async () => {
+    it('gợi ý của đề chỉ hiện ở khối đầu; mỗi dòng chỉ có tên đề, không có gợi ý, thời gian hay dải sóng', async () => {
         const chung = ['Thema und Aufbau', 'Abschluss'];
         giaNoiDung({ 'GET /api/v1/noi': ds([de(1, 'Mein Alltag', { points: ['aufstehen', 'Frühstück'] }), de(2, 'Kochen', { points: chung }), de(3, 'Fahrrad', { points: chung }), de(4, 'Ohne', { points: [] })]) });
         renderApp('/noi');
         const vung = await screen.findByRole('region', { name: 'Bài nói' });
-        expect([...vung.querySelectorAll('[data-goi-y]')].map((x) => x.textContent)).toEqual(['aufstehen, Frühstück']);
+        expect([1, 2, 3, 4].map((id) => chuThay(vung.querySelector<HTMLElement>(`a[href="/noi/${id}"]`)!))).toEqual(['Mein Alltag', 'Kochen', 'Fahrrad', 'Ohne']);
         expect([...document.querySelectorAll('[data-khoi-tiep] [data-goi-y] li')].map((x) => x.textContent)).toEqual(['aufstehen', 'Frühstück']);
+        expect(document.querySelector('[data-song-tinh]')).toBeNull();
     });
 
     it('có câu đọc theo, bộ đề nói thì có lối vào ở dưới khối đầu', async () => {

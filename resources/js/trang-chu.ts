@@ -3,11 +3,6 @@
 // kỹ năng vẫn chọn được (CSS).
 import '../css/trang-chu.css';
 
-/** Viết số theo tiếng: 16.064 (vi), 16,064 (en). */
-export function vietSo(n: number, tieng: string): string {
-    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, tieng === 'vi' ? '.' : ',');
-}
-
 export type TrangThaiGo = { i: number; n: number; xoa: boolean };
 
 /**
@@ -85,18 +80,6 @@ function cuonTrang(goc: HTMLElement, giam: boolean) {
 }
 
 function hienDan(goc: HTMLElement, giam: boolean) {
-    const tieng = document.documentElement.lang.startsWith('vi') ? 'vi' : 'en';
-    const dem = (el: HTMLElement) => {
-        const den = Number(el.dataset.dem);
-        let t0 = -1;
-        const ve = (t: number) => {
-            if (t0 < 0) t0 = t;
-            const p = Math.min(1, (t - t0) / 1100);
-            el.textContent = vietSo(den * (1 - (1 - p) ** 3), tieng);
-            if (p < 1) requestAnimationFrame(ve);
-        };
-        requestAnimationFrame(ve);
-    };
     const cac = goc.querySelectorAll<HTMLElement>('[data-hien]');
     if (!('IntersectionObserver' in window)) {
         cac.forEach((el) => el.removeAttribute('data-hien'));
@@ -113,7 +96,6 @@ function hienDan(goc: HTMLElement, giam: boolean) {
                     xem.unobserve(el);
                     el.classList.add('lb-tc-da-hien');
                     const i = Number(el.style.getPropertyValue('--i')) || 0;
-                    if (!giam) el.querySelectorAll<HTMLElement>('[data-dem]').forEach((x) => setTimeout(() => dem(x), i * 80));
                     setTimeout(() => el.removeAttribute('data-hien'), giam ? 0 : 1000 + i * 80);
                 });
             }),

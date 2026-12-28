@@ -2,12 +2,18 @@
 import { fireEvent, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { tenKieu } from './DanhSachViet';
-import { soDongKe } from './ToGiay';
 import { giaNoiDung } from '../../../test/noiDungGia';
 import { renderApp } from '../../../test/render';
 
 const de = (id: number, title: string, doi = {}) => ({ id, title, level: 'A1', min_words: 30, attempts: 0, last: null, ...doi });
 const ds = (data: unknown[]) => () => ({ json: { data } });
+
+/** Chữ nhìn thấy được: bỏ phần chỉ dành cho trình đọc màn hình. */
+const chuThay = (e: HTMLElement) => {
+    const ban = e.cloneNode(true) as HTMLElement;
+    ban.querySelectorAll('.sr-only').forEach((x) => x.remove());
+    return ban.textContent;
+};
 
 describe('Bài viết: danh sách', () => {
     it('đề đã nộp có điểm và dấu tích, đề chưa nộp thì không; tên tiếng Đức dẫn tới đề; cấp, số từ, số lần nộp cho trình đọc', async () => {
@@ -40,7 +46,7 @@ describe('Bài viết: danh sách', () => {
         expect([...vung.querySelectorAll('a [lang="de"]')].map((x) => x.textContent)).toEqual(['Eins']);
     });
 
-    it('mỗi đề là một tờ giấy cho thấy phải viết gì; chia nhóm theo việc phải làm; đã nộp thì có nét chữ', async () => {
+    it('mỗi đề là một dòng chỉ có tên đề; chia nhóm theo việc phải làm; đã nộp thì có thêm điểm', async () => {
         giaNoiDung({
             'GET /api/v1/viet': ds([
                 de(1, 'Anmeldung', { kind: 'form', preview: ['Vorname', 'Wohnort', 'Kurs', 'Datum'], last: { score: 4, max: 5 }, attempts: 1 }),
@@ -52,21 +58,15 @@ describe('Bài viết: danh sách', () => {
         renderApp('/viet');
         const vung = await screen.findByRole('region', { name: 'Bài viết' });
         expect(within(vung).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['Điền biểu mẫu', 'Thư và bài luận', 'Viết lại câu']);
-        const to = (id: number) => vung.querySelector<HTMLElement>(`a[href="/viet/${id}"] [data-giay]`)!;
-        expect([to(1), to(2), to(3), to(4)].map((x) => x.dataset.giay)).toEqual(['form', 'form', 'free', 'rewrite']);
-        // Tờ nhỏ chỉ là hình: chừa chỗ cho điểm, và trình đọc màn hình bỏ qua
-        expect(to(1).textContent).toBe('VornameWohnort');
-        expect(to(2).textContent).toBe('VornameWohnortKurs');
-        expect(to(1).querySelectorAll('i')).toHaveLength(2);
-        expect(to(2).querySelector('i')).toBeNull();
-        expect(to(3).querySelector('[data-ke]')?.getAttribute('data-ke')).toBe('3');
-        expect(to(4).textContent).toBe('Es regnet.Regen');
-        expect(to(2).getAttribute('aria-hidden')).toBe('true');
+        const dong = (id: number) => vung.querySelector<HTMLElement>(`a[href="/viet/${id}"]`)!;
+        // Người dùng 28/12: chỉ hiện tiêu đề. Ý phải viết và độ dài không hiện, tên đọc của link vẫn có
+        expect([1, 2, 3, 4].map((id) => chuThay(dong(id)))).toEqual(['Anmeldung4/5', 'Bibliothek', 'Einladung', 'Umwelt']);
+        expect(within(vung).getByRole('link', { name: /Einladung.*Khoảng 80 từ/ })).toBeTruthy();
+        expect(dong(1).querySelector('[data-ket-qua]')?.textContent).toBe('4/5');
         // Khối đầu: đề đầu tiên chưa viết, đủ mọi ô và đọc được
         const dau = document.querySelector<HTMLElement>('[data-khoi-tiep]')!;
         expect(within(dau).getByRole('heading', { level: 2, name: 'Bibliothek' })).toBeTruthy();
-        expect(dau.querySelector('[data-giay]')?.getAttribute('aria-hidden')).toBeNull();
-        expect(within(dau).getByText('Datum')).toBeTruthy();
+        expect([...dau.querySelectorAll('[data-goi-y] li')].map((x) => x.textContent)).toEqual(['Vorname', 'Wohnort', 'Kurs', 'Datum']);
     });
 
     it('điểm từ 60% có dấu tích xanh; điểm thấp chỉ có số, không tích', async () => {
@@ -78,10 +78,6 @@ describe('Bài viết: danh sách', () => {
         expect(o(2)?.dataset.ketQua).toBe('dat');
         expect(o(2)?.parentElement?.querySelector('svg')).toBeTruthy();
         expect(o(3)).toBeNull();
-    });
-
-    it('số dòng kẻ theo độ dài phải viết', () => {
-        expect([20, 30, 40, 80, 150, 230, 350].map(soDongKe)).toEqual([2, 2, 2, 3, 4, 5, 5]);
     });
 
     it('chưa có đề thì có câu báo', async () => {

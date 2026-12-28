@@ -12,7 +12,7 @@ it('trang chủ hiện chữ tiếng Việt có dấu đúng', function () {
     $this->withUnencryptedCookie('ngon_ngu', 'vi')->get('/')
         ->assertOk()
         ->assertSee('Sáng mai ở Đức, bạn sẽ nói gì?')
-        ->assertSee('Từ bạn vừa lật sẽ tự quay lại, mỗi lần một thưa hơn.');
+        ->assertSee('Chạm để xem nghĩa');
 });
 
 it('mở được khung app học, cả đường dẫn con, khi đã đăng nhập và xác minh email', function () {

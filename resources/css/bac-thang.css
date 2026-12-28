@@ -10,7 +10,7 @@ label.lb-bac-mot { cursor: pointer; }
 .lb-bac-mot:has(:checked) .lb-bac-ten { color: var(--bac-chu-chon, var(--color-ink)); }
 .lb-bac-mot:has(:checked) .lb-bac-ten small { display: inline; }
 .lb-bac-anh { display: block; height: calc(var(--bac-thap) + var(--i) * var(--bac-len)); border-radius: var(--radius-md) var(--radius-md) 0 0; overflow: hidden; background: var(--mau); }
-.lb-bac-anh img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.6) saturate(0.85); transition: filter 0.5s, scale 1s var(--ease-out); }
+.lb-bac-anh img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.6) saturate(0.85); transition: filter 0.5s; }
 .lb-bac-mot:has(:checked) img, .lb-bac-mot[data-mo] img { filter: none; }
 .lb-bac-mot:has(:focus-visible) .lb-bac-anh { outline: 3px solid var(--bac-vien, var(--color-focus)); outline-offset: -3px; }
 
@@ -23,6 +23,6 @@ label.lb-bac-mot { cursor: pointer; }
 }
 @media (hover: hover) {
     label.lb-bac-mot:hover img { filter: brightness(0.85); }
-    label.lb-bac-mot:has(:checked):hover img { filter: none; scale: 1.03; }
+    label.lb-bac-mot:has(:checked):hover img { filter: none; }
 }
 @media (prefers-reduced-motion: reduce) { .lb-bac-mot, .lb-bac-anh img { transition: none; } }

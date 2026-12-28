@@ -80,7 +80,7 @@ test('mọi mẫu chữ hiện đúng font, đủ dấu tiếng Việt và ä ö
 test('trang chào dùng Wix Madefor Display cho tiêu đề, Wix Madefor Text cho chữ', async ({ page }) => {
     await open(page, '/');
     await expect.poll(async () => (await renderedFonts(page, 'h1')).every((f) => isFamily(f, 'Wix Madefor Display'))).toBe(true);
-    await expect.poll(async () => (await renderedFonts(page, 'main p')).every((f) => isFamily(f, 'Wix Madefor Text'))).toBe(true);
+    await expect.poll(async () => (await renderedFonts(page, 'main .lb-tc-dich')).every((f) => isFamily(f, 'Wix Madefor Text'))).toBe(true);
 });
 
 test('trang chào và trang kiểm chữ không tràn ngang', async ({ page }) => {

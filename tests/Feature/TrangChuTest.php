@@ -87,7 +87,7 @@ it('số liệu đếm từ database (chỉ nội dung đã xuất bản, không
 
     // Đợt 15: số thẻ nằm trong câu của khối "từ trong tấm ảnh", viết theo tiếng
     $this->withUnencryptedCookie('ngon_ngu', 'en')->get('/')
-        ->assertSee('Lernbuch has <span data-dem="'.$the.'">'.number_format($the, 0, ',', ',').'</span> cards like these.', false);
+        ->assertDontSee('cards like these')->assertDontSee('data-dem', false);
 });
 
 it('robots.txt do máy chủ dựng: cho dò trang công khai, chặn /admin, /api, /app; dòng Sitemap chỉ khi công tắc bật', function () {

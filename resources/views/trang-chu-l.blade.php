@@ -18,10 +18,6 @@
     $daVao = $nguoi !== null && ! KhachXemThu::la($nguoi);
     $so = TrangChu::soLieu();
     $tieng = app()->getLocale() === 'vi' ? 'vi' : 'en';
-    $tachNghin = $tieng === 'vi' ? '.' : ',';
-    $s = fn (int $n) => number_format($n, 0, ',', $tachNghin);
-    // Số đếm lên khi cuộn tới (trang-chu.ts); không có script thì hiện sẵn số đúng
-    $dem = fn (int $n) => '<span data-dem="'.$n.'">'.$s($n).'</span>';
     $tiengDuong = $tiengDuong ?? null;
     $dayDu = $tiengDuong !== null ? CongKhai::duongChu($tiengDuong) : url('/');
     $cacTieng = collect(NgonNgu::giaoDien())->mapWithKeys(fn (string $l) => [$l => CongKhai::duongChu($l)])->all();
@@ -192,16 +188,6 @@
         <section id="tu-anh" class="lb-tc-khung lb-tc-khoi lb-tc-tu" aria-labelledby="h-tu">
             <div class="lb-tc-tu-chu" data-hien>
                 <h2 id="h-tu">{{ $tuaTu }}</h2>
-                <p class="lb-tc-dan">{!! __('Chạm vào thẻ để lật. Lernbuch có :n thẻ như thế.', ['n' => $dem($so['the'])]) !!}</p>
-            </div>
-            <div class="lb-tc-nhip" data-hien style="--i:3">
-                <p>{{ __('Từ bạn vừa lật sẽ tự quay lại, mỗi lần một thưa hơn.') }}</p>
-                <ol>
-                    <li>{{ __('hôm nay') }}</li>
-                    <li>{{ __('ngày mai') }}</li>
-                    <li>{{ __('vài ngày sau') }}</li>
-                    <li>{{ __('vài tuần sau') }}</li>
-                </ol>
             </div>
             <div class="lb-tc-day-the" data-tu-anh style="--anh: url('{{ $anhThe }}')">
                 @foreach ($the as $i => $t)
@@ -237,15 +223,17 @@
                             <div class="lb-tc-o" data-o="{{ $cap }}" id="chang-{{ $cap }}">
                                 <h3>{{ Chang::viec($cap) }}</h3>
                                 <p class="lb-tc-cau" lang="de">{{ Chang::CAU[$cap] }}</p>
-                                <p class="lb-tc-dich">{{ Chang::dich($cap) }}</p>
-                                @if ($am)
-                                    <button type="button" class="lb-tc-nghe" data-nghe="{{ $am }}"><x-hinh ten="volume-2" />{{ __('Nghe câu này') }}</button>
-                                @endif
+                                <div class="lb-tc-duoi">
+                                    <p class="lb-tc-dich">{{ Chang::dich($cap) }}</p>
+                                    @if ($am)
+                                        <button type="button" class="lb-tc-nghe" data-nghe="{{ $am }}"><x-hinh ten="volume-2" />{{ __('Nghe câu này') }}</button>
+                                    @endif
+                                </div>
                             </div>
                         @endforeach
                     </div>
                 </div>
-                <x-bac-thang class="lb-tc-bac" data-hien :cac="$chang" ten="chang" :nhan="__('Các chặng')" :dau="__('Bắt đầu ở đây')" :mo-ta="fn (int $cap) => 'chang-'.$cap" />
+                <x-bac-thang class="lb-tc-khung lb-tc-bac" data-hien :cac="$chang" ten="chang" :nhan="__('Các chặng')" :dau="__('Bắt đầu ở đây')" :mo-ta="fn (int $cap) => 'chang-'.$cap" />
             </section>
         @endif
 

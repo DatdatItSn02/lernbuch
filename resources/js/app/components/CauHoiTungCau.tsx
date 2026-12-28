@@ -46,11 +46,13 @@ type Props = {
     khiLamLai?: () => void;
     /** Điện thoại: ngăn kéo mở sẵn (nghe hiểu); bài đọc thì thu gọn để đọc trước. */
     moSan?: boolean;
+    /** Máy tính: khung câu hỏi nằm trong hàng cao đúng một màn (bài đọc), không dính theo khi cuộn trang. */
+    kin?: boolean;
     /** Phần sau kết quả: câu hỏi mở, link sang bài khác. */
     sauKetQua?: ReactNode;
 };
 
-export function CauHoiTungCau({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiXemDanChung, khiLamLai, moSan = false, sauKetQua }: Props) {
+export function CauHoiTungCau({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiXemDanChung, khiLamLai, moSan = false, kin = false, sauKetQua }: Props) {
     const id = useId();
     const [mo, setMo] = useState(moSan);
     const [vt, setVt] = useState(0);
@@ -150,7 +152,7 @@ export function CauHoiTungCau({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiX
         <section
             aria-label={t('doc.cauHoi')}
             data-ngan-keo
-            className="fixed inset-x-0 bottom-0 z-20 flex max-h-[62dvh] flex-col rounded-t-lg border-t border-line bg-sheet shadow-[0_-14px_30px_-18px_oklch(22%_0.022_268/0.55)] md:sticky md:top-6 md:bottom-auto md:z-auto md:max-h-[calc(100dvh-3rem)] md:self-start md:rounded-lg md:border md:shadow-sheet"
+            className={`fixed inset-x-0 bottom-0 z-20 flex max-h-[62dvh] flex-col rounded-t-lg border-t border-line bg-sheet shadow-[0_-14px_30px_-18px_oklch(22%_0.022_268/0.55)] md:bottom-auto md:z-auto md:self-start md:rounded-lg md:border md:shadow-sheet ${kin ? 'md:static md:max-h-full' : 'md:sticky md:top-6 md:max-h-[calc(100dvh-3rem)]'}`}
         >
             <button
                 type="button"
