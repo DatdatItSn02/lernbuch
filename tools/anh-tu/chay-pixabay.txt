@@ -1,3 +1,2 @@
-# <tim|tai> <danh sách>: thay ảnh cũ chưa hợp (người dùng 28/12)
-tim tools/anh-tu/pixabay3.json
-# lần 2: tìm lại 13 từ
+# thay ảnh cũ chưa hợp (người dùng 28/12)
+tai tools/anh-tu/chon-pixabay3.json
