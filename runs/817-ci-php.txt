@@ -1,0 +1,778 @@
+workflow: ci  job: php  status: cancelled
+commit: 256cf700a4a3b39036102cab649eddc9569f8e45  ref: work/may-ao  run: 52267664495
+
+✔ Pint (định dạng code)
+✔ composer audit (lỗ hổng đã biết của gói PHP)
+✔ Larastan (phân tích tĩnh)
+✔ Dựng database tham chiếu từ schema.sql
+✔ Migrate lên
+✔ Khớp với schema.sql (0 khác biệt)
+✔ Quy ước LoWo (không khoá ngoại, thời gian số nguyên)
+✔ Migrate xuống hết
+✔ Sau khi xuống chỉ còn bảng migrations
+✔ Migrate lên lại
+✔ Seeder chạy hai lần không nhân đôi
+✔ test_schema.py (cấu trúc và tình huống)
+✔ Test công cụ so khớp và quy ước
+✔ Test trình kiểm file nhập
+✔ Test công cụ audio (giọng được dùng để bán, tên file theo hash)
+✔ Test bộ tạo file giọng Lernbuch (cách đọc số, chữ viết tắt; so lời máy nghe)
+
+----- cuối log -----
+nh ......................... 4.82ms DONE
+  2027_06_29_000001_dong_tu_vi_du ................................ 3.42ms DONE
+  2027_06_22_000001_chuong_mo_voi_goi_free ....................... 3.50ms DONE
+  2027_06_15_000001_ten_huy_hieu_leo_nui ......................... 4.57ms DONE
+  2027_06_08_000001_bai_nghe_giong_may ........................... 2.75ms DONE
+  2027_06_01_000001_bai_nghe_khoa_hoc ........................... 20.98ms DONE
+  2027_05_25_000001_de_luyen_chung_chi .......................... 13.66ms DONE
+  2027_05_18_000001_noi_lernweb ................................. 25.15ms DONE
+  2027_05_11_000001_viet_lernweb ................................ 13.13ms DONE
+  2027_05_04_000001_doc_lernweb ................................. 18.62ms DONE
+  2027_04_27_000001_tien_do_khoi ................................. 1.67ms DONE
+  2027_04_20_000001_khoa_hoc_chuong .............................. 8.82ms DONE
+  2027_04_13_000001_anh_moi_ngay ................................. 4.85ms DONE
+  2027_04_06_000001_dang_cau_hoi_giai_thich ...................... 3.46ms DONE
+  2027_03_30_000001_nhac_gia_han ................................. 3.28ms DONE
+  2027_03_23_000001_goi_noi_dung ................................ 16.62ms DONE
+  2027_03_16_000001_lo_trinh ..................................... 6.31ms DONE
+  2027_03_09_000001_de_luyen ..................................... 8.61ms DONE
+  2027_03_02_000002_prompt_cham_noi .............................. 0.50ms DONE
+  2027_03_02_000001_bai_noi ...................................... 5.19ms DONE
+  2027_02_23_000002_prompt_cham_viet ............................. 0.47ms DONE
+  2027_02_23_000001_bai_viet ..................................... 8.39ms DONE
+  2027_02_16_000001_bai_doc ...................................... 5.97ms DONE
+  2027_02_09_000001_prompt_rut_tu ................................ 0.45ms DONE
+  2027_02_02_000001_phu_de_video ................................. 2.62ms DONE
+  2027_01_19_000001_bai_nghe ..................................... 6.27ms DONE
+  2027_01_12_000001_so_loi ....................................... 1.74ms DONE
+  2027_01_05_000001_nhac_hoc ..................................... 2.68ms DONE
+  2026_12_29_000001_tam_ngung_va_cau_sai ......................... 5.38ms DONE
+  2026_12_22_000001_ban_dich_noi_dung ............................ 2.27ms DONE
+  2026_12_15_000001_faq_tieng_anh ................................ 0.04ms DONE
+  2026_12_09_000001_quan_tri_cao_nhat_cho_tai_khoan_cu ........... 0.04ms DONE
+  2026_12_08_000001_g3_ngu_phap_bai_tap ......................... 11.30ms DONE
+  2026_12_01_000001_nhap_noi_dung ............................... 20.13ms DONE
+  2026_11_30_000001_trang_tro_giup_mau ........................... 0.04ms DONE
+  2026_11_29_000001_ai_prompt_ban_2 .............................. 0.04ms DONE
+  2026_11_27_000006_add_exercise_progress_columns ............... 13.94ms DONE
+  2026_11_27_000005_add_no_coin_reason_to_review_logs ............ 8.63ms DONE
+  2026_11_27_000004_change_exercises_sig_to_utf8mb4_bin .......... 8.52ms DONE
+  2026_11_27_000003_mark_lernbuch_sources_allowed ................ 0.64ms DONE
+  2026_11_27_000002_add_group_name_and_extra_to_exercises ........ 6.50ms DONE
+  2026_11_27_000001_add_base_lang_to_grammar_lessons_and_exercise_sets  35.37ms DONE
+  2026_11_25_000009_create_framework_tables ..................... 13.95ms DONE
+  2026_11_25_000008_create_classroom_tables ..................... 10.31ms DONE
+  2026_11_25_000007_create_support_config_tables ................ 10.70ms DONE
+  2026_11_25_000006_create_engagement_tables ..................... 7.37ms DONE
+  2026_11_25_000005_create_billing_tables ....................... 19.03ms DONE
+  2026_11_25_000004_create_ai_tables ............................ 11.66ms DONE
+  2026_11_25_000003_create_learning_tables ...................... 21.07ms DONE
+  2026_11_25_000002_create_content_tables ....................... 32.31ms DONE
+  2026_11_25_000001_create_identity_tables ...................... 19.20ms DONE
+
+✔ Migrate xuống hết
+::endgroup::
+::group::Sau khi xuống chỉ còn bảng migrations
+mysql: [Warning] Using a password on the command line interface can be insecure.
+✔ Sau khi xuống chỉ còn bảng migrations
+::endgroup::
+::group::Migrate lên lại
+
+   INFO  Running migrations.  
+
+  2026_11_25_000001_create_identity_tables ..................... 164.00ms DONE
+  2026_11_25_000002_create_content_tables ...................... 342.97ms DONE
+  2026_11_25_000003_create_learning_tables ..................... 155.09ms DONE
+  2026_11_25_000004_create_ai_tables ............................ 98.10ms DONE
+  2026_11_25_000005_create_billing_tables ...................... 205.43ms DONE
+  2026_11_25_000006_create_engagement_tables .................... 61.44ms DONE
+  2026_11_25_000007_create_support_config_tables ............... 105.52ms DONE
+  2026_11_25_000008_create_classroom_tables ..................... 83.20ms DONE
+  2026_11_25_000009_create_framework_tables ..................... 63.63ms DONE
+  2026_11_27_000001_add_base_lang_to_grammar_lessons_and_exercise_sets  35.16ms DONE
+  2026_11_27_000002_add_group_name_and_extra_to_exercises ........ 6.87ms DONE
+  2026_11_27_000003_mark_lernbuch_sources_allowed ................ 0.78ms DONE
+  2026_11_27_000004_change_exercises_sig_to_utf8mb4_bin .......... 7.59ms DONE
+  2026_11_27_000005_add_no_coin_reason_to_review_logs ............ 6.61ms DONE
+  2026_11_27_000006_add_exercise_progress_columns ............... 16.60ms DONE
+  2026_11_29_000001_ai_prompt_ban_2 .............................. 1.77ms DONE
+  2026_11_30_000001_trang_tro_giup_mau ........................... 2.81ms DONE
+  2026_12_01_000001_nhap_noi_dung ............................... 51.56ms DONE
+  2026_12_08_000001_g3_ngu_phap_bai_tap ......................... 54.95ms DONE
+  2026_12_09_000001_quan_tri_cao_nhat_cho_tai_khoan_cu   Quản trị cao nhất: đã gán cho 0 tài khoản nhân viên chưa có vai trò.
+........... 9.15ms DONE
+  2026_12_15_000001_faq_tieng_anh ................................ 0.99ms DONE
+  2026_12_22_000001_ban_dich_noi_dung ........................... 21.45ms DONE
+  2026_12_29_000001_tam_ngung_va_cau_sai ......................... 5.43ms DONE
+  2027_01_05_000001_nhac_hoc ..................................... 2.79ms DONE
+  2027_01_12_000001_so_loi ...................................... 12.41ms DONE
+  2027_01_19_000001_bai_nghe .................................... 43.04ms DONE
+  2027_02_02_000001_phu_de_video ................................ 16.63ms DONE
+  2027_02_09_000001_prompt_rut_tu ................................ 0.93ms DONE
+  2027_02_16_000001_bai_doc ..................................... 44.69ms DONE
+  2027_02_23_000001_bai_viet .................................... 37.86ms DONE
+  2027_02_23_000002_prompt_cham_viet ............................. 0.98ms DONE
+  2027_03_02_000001_bai_noi ..................................... 37.98ms DONE
+  2027_03_02_000002_prompt_cham_noi .............................. 0.96ms DONE
+  2027_03_09_000001_de_luyen .................................... 67.24ms DONE
+  2027_03_16_000001_lo_trinh .................................... 38.43ms DONE
+  2027_03_23_000001_goi_noi_dung ................................ 17.01ms DONE
+  2027_03_30_000001_nhac_gia_han ................................. 3.44ms DONE
+  2027_04_06_000001_dang_cau_hoi_giai_thich ...................... 7.42ms DONE
+  2027_04_13_000001_anh_moi_ngay ................................ 36.53ms DONE
+  2027_04_20_000001_khoa_hoc_chuong ............................. 88.09ms DONE
+  2027_04_27_000001_tien_do_khoi ................................. 9.13ms DONE
+  2027_05_04_000001_doc_lernweb ................................. 31.32ms DONE
+  2027_05_11_000001_viet_lernweb ................................ 41.92ms DONE
+  2027_05_18_000001_noi_lernweb ................................ 112.92ms DONE
+  2027_05_25_000001_de_luyen_chung_chi .......................... 29.48ms DONE
+  2027_06_01_000001_bai_nghe_khoa_hoc ........................... 29.56ms DONE
+  2027_06_08_000001_bai_nghe_giong_may ........................... 2.60ms DONE
+  2027_06_15_000001_ten_huy_hieu_leo_nui ......................... 4.72ms DONE
+  2027_06_22_000001_chuong_mo_voi_goi_free ....................... 3.52ms DONE
+  2027_06_29_000001_dong_tu_vi_du ................................ 3.30ms DONE
+  2027_07_06_000001_cho_nhan_tu_tren_anh ......................... 7.33ms DONE
+  2027_07_13_000001_loi_giai_thich_ai ........................... 23.07ms DONE
+
+✔ Migrate lên lại
+::endgroup::
+::group::Seeder chạy hai lần không nhân đôi
+
+   INFO  Seeding database.  
+
+mysql: [Warning] Using a password on the command line interface can be insecure.
+
+   INFO  Seeding database.  
+
+mysql: [Warning] Using a password on the command line interface can be insecure.
+lần 1: 5 65 13 16 9 26 13 10 | lần 2: 5 65 13 16 9 26 13 10
+✔ Seeder chạy hai lần không nhân đôi
+::endgroup::
+::group::test_schema.py (cấu trúc và tình huống)
+{
+ "checks": [
+  {
+   "name": "mọi bảng dùng InnoDB",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mọi bảng có chú thích",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "không có khoá ngoại",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mọi cột *_id / *_by có chỉ mục đứng đầu",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "mọi cột *_at (trừ bảng framework) là INT UNSIGNED",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "không có DATETIME/TIMESTAMP/DATE ngoài bảng framework",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "bảng có deleted_at thì đủ 6 cột người tạo/sửa/xoá",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "seed plans = 5",
+   "ok": true,
+   "detail": 5
+  },
+  {
+   "name": "seed plan_entitlements = 65",
+   "ok": true,
+   "detail": 65
+  },
+  {
+   "name": "seed roles = 9",
+   "ok": true,
+   "detail": 9
+  },
+  {
+   "name": "seed permissions = 14",
+   "ok": true,
+   "detail": 14
+  },
+  {
+   "name": "seed card_collections = 7",
+   "ok": true,
+   "detail": 7
+  },
+  {
+   "name": "seed languages = 4",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "name": "seed ai_prompts = 13",
+   "ok": true,
+   "detail": 13
+  },
+  {
+   "name": "seed content_sources = 13",
+   "ok": true,
+   "detail": 13
+  },
+  {
+   "name": "gói Premium chưa có giá đang tắt",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "timings_ms": {
+  "the_den_han": {
+   "median": 3.55,
+   "max": 10.17
+  },
+  "tu_moi_trong_chu_de": {
+   "median": 5.06,
+   "max": 69.0
+  },
+  "muc_thuoc_theo_chu_de": {
+   "median": 15.46,
+   "max": 26.72
+  },
+  "den_han_theo_chu_de": {
+   "median": 3.67,
+   "max": 6.31
+  },
+  "goi_dang_dung": {
+   "median": 0.42,
+   "max": 1.01
+  },
+  "bieu_do_14_ngay": {
+   "median": 0.35,
+   "max": 0.47
+  },
+  "nhat_ky_7_ngay": {
+   "median": 0.34,
+   "max": 0.53
+  },
+  "tra_tu_khong_dau": {
+   "median": 19.18,
+   "max": 29.35
+  }
+ },
+ "behaviour": [
+  {
+   "case": "webhook gửi lại lần 2 bị bỏ qua",
+   "ok": true,
+   "detail": [
+    1,
+    0
+   ]
+  },
+  {
+   "case": "giao dịch trùng mã bị chặn",
+   "ok": true,
+   "detail": 1062
+  },
+  {
+   "case": "email trùng khác hoa thường bị chặn",
+   "ok": true,
+   "detail": 1062
+  },
+  {
+   "case": "lượt chấm gửi trùng bị chặn",
+   "ok": true,
+   "detail": 1062
+  },
+  {
+   "case": "zahlen và zählen là 2 động từ khác nhau",
+   "ok": true,
+   "detail": 2
+  },
+  {
+   "case": "tra dạng từ khớp chính xác (häuser ≠ hauser)",
+   "ok": true,
+   "detail": [
+    1,
+    0
+   ]
+  },
+  {
+   "case": "mã ascii từ chối ký tự có dấu",
+   "ok": true,
+   "detail": 1366
+  },
+  {
+   "case": "sig bài tập có chữ Đức giữ nguyên văn (Föhn ≠ Fohn)",
+   "ok": true,
+   "detail": [
+    "pl:e:Föhn"
+   ]
+  },
+  {
+   "case": "thêm partition năm mới không mất dữ liệu",
+   "ok": true,
+   "detail": "p2029 added"
+  },
+  {
+   "case": "đếm lại nhật ký sau khi thêm partition",
+   "ok": true,
+   "detail": "600001"
+  },
+  {
+   "case": "ngày sinh trước 1970 lưu được (INT có dấu)",
+   "ok": true,
+   "detail": "1960-01-01"
+  },
+  {
+   "case": "chỉ người khai từ 18 tuổi được dùng AI (16 tuổi và chưa khai bị chặn)",
+   "ok": true,
+   "detail": [
+    "AI1"
+   ]
+  },
+  {
+   "case": "nhật ký AI mặc định nhà cung cấp gemini",
+   "ok": true,
+   "detail": "gemini"
+  },
+  {
+   "case": "một bài học AI không lưu trùng cho cùng người",
+   "ok": true,
+   "detail": 1062
+  },
+  {
+   "case": "chấm phát âm lưu điểm từng từ có ö, ß",
+   "ok": true,
+   "detail": "Brötchen"
+  },
+  {
+   "case": "điểm phát âm ngoài 0–255 bị chặn",
+   "ok": true,
+   "detail": 1264
+  },
+  {
+   "case": "xoá trò chuyện thì xoá hẳn tin nhắn",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "case": "công tắc mở đủ chức năng đang bật, trỏ tới gói có đủ 13 quyền lợi (7 chế độ, AI, offline, nghe, subtitle, AI chép, chấm bài viết, chấm bài nói)",
+   "ok": true,
+   "detail": "premium_12m"
+  },
+  {
+   "case": "gói trọn đời không kèm AI, chấm phát âm, AI chép lời thoại, chấm bài viết và bài nói, quyền khác như Premium",
+   "ok": true,
+   "detail": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "bật công tắc: Free và trọn đời được 50 lượt AI; tắt: Free 3, Premium giữ 50, trọn đời 0",
+   "ok": true,
+   "detail": {
+    "bật": [
+     50,
+     50
+    ],
+    "tắt": [
+     3,
+     50,
+     0
+    ]
+   }
+  },
+  {
+   "case": "không thêm được công tắc thứ hai cùng tên",
+   "ok": true,
+   "detail": 1062
+  },
+  {
+   "case": "một gói không có hai giá trị cho cùng quyền lợi",
+   "ok": true,
+   "detail": 1062
+  },
+  {
+   "case": "giá trị cấu hình không phải JSON bị chặn",
+   "ok": true,
+   "detail": 4025
+  }
+ ],
+ "explain": {
+  "the_den_han": [
+   {
+    "table": "card_progress",
+    "partitions": null,
+    "type": "range",
+    "key": "ix_progress_due",
+    "rows": "429"
+   }
+  ],
+  "tu_moi_trong_chu_de": [
+   {
+    "table": "c",
+    "partitions": null,
+    "type": "ref",
+    "key": "ix_cards_topic",
+    "rows": "5"
+   },
+   {
+    "table": "p",
+    "partitions": null,
+    "type": "eq_ref",
+    "key": "ix_progress_card",
+    "rows": "1"
+   }
+  ],
+  "muc_thuoc_theo_chu_de": [
+   {
+    "table": "p",
+    "partitions": null,
+    "type": "ref",
+    "key": "ix_progress_box",
+    "rows": "2468"
+   },
+   {
+    "table": "c",
+    "partitions": null,
+    "type": "eq_ref",
+    "key": "PRIMARY",
+    "rows": "1"
+   }
+  ],
+  "den_han_theo_chu_de": [
+   {
+    "table": "p",
+    "partitions": null,
+    "type": "range",
+    "key": "ix_progress_due",
+    "rows": "429"
+   },
+   {
+    "table": "c",
+    "partitions": null,
+    "type": "eq_ref",
+    "key": "PRIMARY",
+    "rows": "1"
+   }
+  ],
+  "goi_dang_dung": [
+   {
+    "table": "s",
+    "partitions": null,
+    "type": "range",
+    "key": "ix_subs_user",
+    "rows": "4"
+   },
+   {
+    "table": "pl",
+    "partitions": null,
+    "type": "eq_ref",
+    "key": "PRIMARY",
+    "rows": "1"
+   }
+  ],
+  "bieu_do_14_ngay": [
+   {
+    "table": "user_daily_stats",
+    "partitions": null,
+    "type": "range",
+    "key": "PRIMARY",
+    "rows": "15"
+   }
+  ],
+  "nhat_ky_7_ngay": [
+   {
+    "table": "review_logs",
+    "partitions": null,
+    "type": "range",
+    "key": "ix_review_user",
+    "rows": "21"
+   }
+  ],
+  "tra_tu_khong_dau": [
+   {
+    "table": "cards",
+    "partitions": null,
+    "type": "ref",
+    "key": "ix_cards_pos",
+    "rows": "12233"
+   }
+  ]
+ },
+ "server": "11.4.14-MariaDB-ubu2404",
+ "table_count": 125,
+ "managed_tables": [
+  "achievements",
+  "ai_prompts",
+  "announcements",
+  "assignments",
+  "cards",
+  "classrooms",
+  "content_sources",
+  "coupons",
+  "course_blocks",
+  "course_chapters",
+  "course_sections",
+  "courses",
+  "daily_photos",
+  "decks",
+  "exam_sets",
+  "exercise_sets",
+  "exercises",
+  "grammar_chapters",
+  "grammar_lesson_links",
+  "grammar_lessons",
+  "languages",
+  "listening_clips",
+  "listening_questions",
+  "organizations",
+  "pages",
+  "path_modules",
+  "plans",
+  "reading_questions",
+  "reading_texts",
+  "rubrics",
+  "speaking_parts",
+  "speaking_sentences",
+  "speaking_sets",
+  "speaking_tasks",
+  "support_tickets",
+  "topics",
+  "users",
+  "verbs",
+  "writing_tasks"
+ ],
+ "review_partitions": [
+  "p2026",
+  "p2027",
+  "p2028",
+  "pmax"
+ ],
+ "sample": {
+  "topics": 2753,
+  "cards": 12227,
+  "card_progress": 786322,
+  "review_logs": 600000
+ },
+ "failures": []
+}
+✔ test_schema.py (cấu trúc và tình huống)
+::endgroup::
+::group::Test công cụ so khớp và quy ước
+...../home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpska3dshb/2026_12_01_000000_add_bad.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2026_11_25_000001_create_identity_tables.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2026_11_25_000002_create_content_tables.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2026_11_25_000003_create_learning_tables.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2026_11_25_000004_create_ai_tables.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2026_11_25_000005_create_billing_tables.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2026_11_25_000006_create_engagement_tables.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2026_11_25_000007_create_support_config_tables.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2026_11_25_000008_create_classroom_tables.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2026_11_25_000009_create_framework_tables.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2026_11_27_000001_add_base_lang_to_grammar_lessons_and_exercise_sets.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2026_11_27_000002_add_group_name_and_extra_to_exercises.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2026_11_27_000003_mark_lernbuch_sources_allowed.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2026_11_27_000004_change_exercises_sig_to_utf8mb4_bin.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2026_11_27_000005_add_no_coin_reason_to_review_logs.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2026_11_27_000006_add_exercise_progress_columns.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2026_11_29_000001_ai_prompt_ban_2.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2026_11_30_000001_trang_tro_giup_mau.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2026_12_01_000001_nhap_noi_dung.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2026_12_08_000001_g3_ngu_phap_bai_tap.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2026_12_09_000001_quan_tri_cao_nhat_cho_tai_khoan_cu.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2026_12_15_000001_faq_tieng_anh.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2026_12_22_000001_ban_dich_noi_dung.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2026_12_29_000001_tam_ngung_va_cau_sai.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2027_01_05_000001_nhac_hoc.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2027_01_12_000001_so_loi.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2027_01_19_000001_bai_nghe.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2027_02_02_000001_phu_de_video.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2027_02_09_000001_prompt_rut_tu.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2027_02_16_000001_bai_doc.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2027_02_23_000001_bai_viet.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2027_02_23_000002_prompt_cham_viet.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2027_03_02_000001_bai_noi.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2027_03_02_000002_prompt_cham_noi.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2027_03_09_000001_de_luyen.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2027_03_16_000001_lo_trinh.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2027_03_23_000001_goi_noi_dung.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2027_03_30_000001_nhac_gia_han.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2027_04_06_000001_dang_cau_hoi_giai_thich.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2027_04_13_000001_anh_moi_ngay.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2027_04_20_000001_khoa_hoc_chuong.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2027_04_27_000001_tien_do_khoi.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2027_05_04_000001_doc_lernweb.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2027_05_11_000001_viet_lernweb.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2027_05_18_000001_noi_lernweb.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2027_05_25_000001_de_luyen_chung_chi.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2027_06_01_000001_bai_nghe_khoa_hoc.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2027_06_08_000001_bai_nghe_giong_may.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2027_06_15_000001_ten_huy_hieu_leo_nui.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2027_06_22_000001_chuong_mo_voi_goi_free.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2027_06_29_000001_dong_tu_vi_du.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2027_07_06_000001_cho_nhan_tu_tren_anh.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/lernbuch/lernbuch/tools/schema/../../database/migrations/2027_07_13_000001_loi_giai_thich_ai.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmped2iga38/2026_12_01_000001_add_dates.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/lernbuch/lernbuch/tools/schema/check_conventions.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmped2iga38/2026_12_01_000002_framework_ok.php' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.
+----------------------------------------------------------------------
+Ran 8 tests in 2.159s
+
+OK
+✔ Test công cụ so khớp và quy ước
+::endgroup::
+::group::Test trình kiểm file nhập
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.517s
+
+OK
+✔ Test trình kiểm file nhập
+::endgroup::
+::group::Test công cụ audio (giọng được dùng để bán, tên file theo hash)
+.................Bản tham chiếu của hợp đồng âm thanh bài nghe (Đức–Anh đợt 7a, docs/viec-de-en-dot-7a.md mục 5): tạo file WAV im lặng.
+
+Đọc các dòng của `php artisan app:nghe-can-tao` từ stdin, mỗi bài ghi <thư mục>/lernweb/<code>.wav (8 kHz, 8 bit, một kênh),
+mỗi câu 1,0 giây, nghỉ 0,6 giây giữa hai câu, và in một dòng manifest cho `app:nghe-dang-ky`. Dùng ở CI; đợt 7b thay phần im
+lặng bằng giọng đã chọn, giữ nguyên hợp đồng.
+
+Chạy: php artisan app:nghe-can-tao | python3 tools/audio/bai_nghe_im_lang.py public/audio/nghe /tmp/nghe-manifest.jsonl
+
+.
+----------------------------------------------------------------------
+Ran 18 tests in 0.011s
+
+OK
+✔ Test công cụ audio (giọng được dùng để bán, tên file theo hash)
+::endgroup::
+::group::Test bộ tạo file giọng Lernbuch (cách đọc số, chữ viết tắt; so lời máy nghe)
+sss.................sssss.......
+----------------------------------------------------------------------
+Ran 32 tests in 0.069s
+
+OK (skipped=8)
+✔ Test bộ tạo file giọng Lernbuch (cách đọc số, chữ viết tắt; so lời máy nghe)
+::endgroup::
+::group::Test công cụ tự kiểm G0, G1 (cả trường hợp lỗi)
+...............................................................................................
