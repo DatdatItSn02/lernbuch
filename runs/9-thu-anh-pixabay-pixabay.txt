@@ -1,0 +1,9 @@
+workflow: thu-anh-pixabay  job: pixabay  status: success
+commit: c7cba25628f6ae5931c66c5b29f1a51a136b9023  ref: thu/anh-tu-vung  run: 52217084814
+
+
+----- cuối log -----
+74. der Zug (locomotive passenger train): 4
+74. der Zug (red train switzerland): 4
+74. der Zug (high speed train): 4
+71. das Glas (glass of water): 4
