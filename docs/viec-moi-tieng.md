@@ -81,7 +81,7 @@ Trang Bảng động từ có tiếng Việt cho mọi động từ: nghĩa, câ
 
 **7d, bài học B1 đến C2** (K25 đến K72, xong 28/12 trên nhánh):
 
-- `khoa-k25…k72.jsonl` (mục tiêu, hội thoại, giải thích ngữ pháp, đề bài), `khoa-b-them.jsonl` (dòng sót khi quét lại), `bang-tu-b.jsonl` (5.460 hàng của bảng từ vựng, nghĩa lấy từ 7b nên bảng và thẻ khớp nhau), `ten-bai-b.jsonl` (tên bài ngữ pháp). Gói `ban-dich` nay 34.318 mảnh.
+- `khoa-k25…k72.jsonl` (mục tiêu, hội thoại, giải thích ngữ pháp, đề bài), `khoa-b-them.jsonl` (dòng sót khi quét lại), `bang-tu-b.jsonl` (5.460 hàng của bảng từ vựng, nghĩa lấy từ 7b nên bảng và thẻ khớp nhau), `ten-bai-a.jsonl`, `ten-bai-b.jsonl` (tên bài ngữ pháp). Gói `ban-dich` nay 34.326 mảnh.
 - Từ B2, nhiều đoạn (văn hoá, phát âm, ngữ pháp C1, C2) viết hẳn bằng tiếng Đức ở bản gốc: giữ tiếng Đức ở mọi giao diện, chỉ dịch chữ tiếng Anh chú trong ngoặc.
 - Ghi chú soạn bài viết đúng hai mẫu `[phần mở rộng]`, `[chỉ cần hiểu]`: trang công khai bỏ hai mẫu này (`ThanBai::GHI_CHU`).
 - `MucLucNguPhap::CHU_DE`, `DONG_NGHIA` thêm chữ Việt của tên bài B1; so từng ý của 144 tên bài có chữ Anh, bản Anh và bản Việt vào cùng chủ đề.
