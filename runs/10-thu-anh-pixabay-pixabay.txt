@@ -1,0 +1,7 @@
+workflow: thu-anh-pixabay  job: pixabay  status: success
+commit: 72b59e5179bcf6d84d53b168a4b0146a7e9f754f  ref: thu/anh-tu-vung  run: 52217270591
+
+KẾT QUẢ {"da_chon": 1, "tai_duoc": 1}
+
+----- cuối log -----
+KẾT QUẢ {"da_chon": 1, "tai_duoc": 1}
