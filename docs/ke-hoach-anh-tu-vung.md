@@ -67,3 +67,10 @@ Chưa có gì trên web thật. Nhánh thử `thu/anh-tu-vung` (không chạy CI
 - Từ nào Wikimedia không có ảnh đạt thì tìm Pixabay bằng một cụm tiếng Anh (`tim_pixabay_dot2.py`, 560 từ, tải 444 ảnh đã chọn); ảnh cất trong repo đã cắt sẵn 640 × 480. Ảnh nền trong suốt của Pixabay (PNG) ra sọc màu khi đổi sang JPEG: bỏ.
 - Mọi ảnh được xem hai lần: lúc chọn (tờ 5 ứng viên) và sau khi tải đúng địa chỉ, cắt đúng khung (loại thêm 22 ảnh: sai nghĩa như Eidechse ra tắc kè hoa, chữ hay thương hiệu to, vật quá nhỏ).
 - Lệnh nạp: nghỉ 0,4 giây giữa hai lần tải, chờ theo Retry-After khi bị 429, hai thẻ liền nhau cùng ảnh chỉ tải một lần; trần kho 300 MB.
+
+## 8. Soát lại 260 ảnh của đợt 1 (người dùng 28/12 10:19: "Hình cũ giữ nguyên, thay thế những hình chưa phù hợp nếu có")
+
+- Xem cả 260 ảnh đúng khung thẻ, giữ 224 ảnh, **thay 36 ảnh** không nói rõ nghĩa của từ: der Schlüssel chỉ còn cái thân chìa, der Fluss là mũi thuyền kayak, der Zug là khoang tàu cũ, der Reis là cây lúa, die Kreuzung là nút giao đường cao tốc, die Hose chỉ có hai ống quần… Bảy thẻ của đợt 2 đang dùng chung các ảnh đó cũng đổi theo.
+- Ảnh thay đều từ Pixabay, đã xem lại ở đúng khung 640 × 480.
+- Mục có `thay_cho` (trang gốc của ảnh cũ): lệnh `app:nap-anh-tu` chỉ thay khi thẻ đang dùng đúng ảnh cũ đó. Thẻ đã thay rồi, hay người quản trị đã tự chọn ảnh khác, thì để yên; vì vậy chạy lại không ghi đè gì. Muốn thay thêm ảnh sau này thì cũng ghi như vậy, đừng dùng `--tai-lai` (nó tải lại cả hai nghìn ảnh).
+- Tờ soát ảnh Wikimedia vẽ bằng `tools/anh-tu/kiem.py` trên nhánh `thu/anh-tu-vung` (môi trường của Claude không mở được Wikimedia).

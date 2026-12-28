@@ -109,6 +109,35 @@ it('chạy lại: thẻ đã có ảnh thì bỏ qua, không tải; --tai-lai th
     Storage::disk(KhoAnhTu::O)->assertExists(substr($moi, 2).'.jpg');
 });
 
+it('thay_cho: chỉ thay đúng ảnh cũ đã nêu, chạy lại không thay nữa, ảnh tự chọn thì để yên, sai dạng thì bỏ qua', function () {
+    $cuTrang = 'https://commons.wikimedia.org/wiki/File:Dog.jpg';
+    $moiTrang = 'https://commons.wikimedia.org/wiki/File:Cat.jpg';
+    $id = theAnhTu('lw-v-00001-1');
+    $this->artisan('app:nap-anh-tu', ['file' => fileAnhTu([mucAnhTu()])])->assertSuccessful();
+    $cu = DB::table('cards')->find($id)->image;
+    $moi = ['url' => 'tests/fixtures/anh-ngay/rong-2400.jpg', 'trang' => $moiTrang];
+
+    // ảnh đang dùng không phải ảnh cũ đã nêu (kể cả khi chỉ giống phần đầu địa chỉ): để yên
+    foreach (['https://commons.wikimedia.org/wiki/File:Khac.jpg', 'https://commons.wikimedia.org/wiki/File:Do'] as $khac) {
+        $this->artisan('app:nap-anh-tu', ['file' => fileAnhTu([mucAnhTu([...$moi, 'thay_cho' => $khac])])])->assertSuccessful()->expectsOutputToContain('Gắn 0, đã có ảnh 1, bỏ qua 0');
+    }
+
+    $this->artisan('app:nap-anh-tu', ['file' => fileAnhTu([mucAnhTu([...$moi, 'thay_cho' => 'File:Dog.jpg'])])])->assertSuccessful()->expectsOutputToContain('Gắn 0, đã có ảnh 0, bỏ qua 1');
+    expect(DB::table('cards')->find($id)->image)->toBe($cu);
+
+    $file = fileAnhTu([mucAnhTu([...$moi, 'thay_cho' => $cuTrang])]);
+    $this->artisan('app:nap-anh-tu', ['file' => $file, '--thu' => true])->assertSuccessful()->expectsOutputToContain('Sẽ gắn 1, đã có ảnh 0, bỏ qua 0, trong đó thay ảnh cũ 1');
+    expect(DB::table('cards')->find($id)->image)->toBe($cu);
+
+    $this->artisan('app:nap-anh-tu', ['file' => $file])->assertSuccessful()->expectsOutputToContain('Gắn 1, đã có ảnh 0, bỏ qua 0, trong đó thay ảnh cũ 1');
+    $sau = DB::table('cards')->find($id)->image;
+    expect($sau)->not->toBe($cu)->and(DB::table('media_assets')->where('kind', 'image')->pluck('text_content')->all())->toHaveCount(1)->{0}->toEndWith($moiTrang);
+    Storage::disk(KhoAnhTu::O)->assertMissing(substr($cu, 2).'.jpg');
+
+    $this->artisan('app:nap-anh-tu', ['file' => $file])->assertSuccessful()->expectsOutputToContain('Gắn 0, đã có ảnh 1');
+    expect(DB::table('cards')->find($id)->image)->toBe($sau);
+});
+
 it('hai thẻ cùng một ảnh: một file, một dòng sổ', function () {
     theAnhTu('lw-v-00001-1');
     theAnhTu('lw-v-00002-1');

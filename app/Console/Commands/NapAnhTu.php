@@ -15,7 +15,8 @@ use Throwable;
 /**
  * Gắn ảnh chụp thật (Wikimedia, CC0 hoặc phạm vi công cộng) cho thẻ từ hệ thống, từ một file JSON đã duyệt
  * (docs/ke-hoach-anh-tu-vung.md). Mỗi mục: card_key, url (https hoặc đường dẫn tính từ gốc dự án), giay_phep; tuỳ chọn nguon
- * (wikimedia mặc định, hoặc pixabay), file_commons, tac_gia, trang, tam [x, y] (điểm giữ khi cắt khung 4:3, phần trăm). Thẻ đã có ảnh p-… thì bỏ qua, trừ --tai-lai. Một mục hỏng thì bỏ qua mục đó, làm tiếp. --thu: chỉ kiểm, không tải, không ghi.
+ * (wikimedia mặc định, hoặc pixabay), file_commons, tac_gia, trang, tam [x, y] (điểm giữ khi cắt khung 4:3, phần trăm). Thẻ đã có ảnh p-… thì bỏ qua, trừ --tai-lai.
+ * Mục có thay_cho (trang gốc của ảnh cũ không hợp) thì thay đúng ảnh đó; thẻ đang dùng ảnh khác (người quản trị tự chọn, hay đã thay rồi) thì để yên. Một mục hỏng thì bỏ qua mục đó, làm tiếp. --thu: chỉ kiểm, không tải, không ghi.
  * Không hiện nguồn cho người học: nguồn, giấy phép, tác giả nằm ở media_assets.text_content và content_sources (wikimedia-commons, pixabay).
  */
 class NapAnhTu extends Command
@@ -44,7 +45,7 @@ class NapAnhTu extends Command
             return self::FAILURE;
         }
 
-        $dem = ['gan' => 0, 'co_roi' => 0, 'bo' => 0];
+        $dem = ['gan' => 0, 'thay' => 0, 'co_roi' => 0, 'bo' => 0];
         $bang = [];
         $nguonId = $this->option('thu') ? ['wikimedia' => null, 'pixabay' => null] : ['wikimedia' => self::nguon('wikimedia'), 'pixabay' => self::nguon('pixabay')];
 
@@ -61,7 +62,10 @@ class NapAnhTu extends Command
                 continue;
             }
 
-            if (str_starts_with((string) $the->image, KhoAnhTu::TIEN_TO) && ! $this->option('tai-lai')) {
+            $coAnh = str_starts_with((string) $the->image, KhoAnhTu::TIEN_TO);
+            $thay = $coAnh && self::dangDungAnhCu((string) $the->image, $muc['thay_cho'] ?? null);
+
+            if ($coAnh && ! $thay && ! $this->option('tai-lai')) {
                 $dem['co_roi']++;
                 $bang[] = [$khoa, 'đã có ảnh', (string) $the->image];
 
@@ -69,7 +73,8 @@ class NapAnhTu extends Command
             }
 
             if ($this->option('thu')) {
-                $bang[] = [$khoa, 'sẽ gắn', (string) $the->front];
+                $dem['thay'] += (int) $thay;
+                $bang[] = [$khoa, $thay ? 'sẽ thay' : 'sẽ gắn', (string) $the->front];
 
                 continue;
             }
@@ -86,7 +91,8 @@ class NapAnhTu extends Command
                 }
 
                 $dem['gan']++;
-                $bang[] = [$khoa, 'đã gắn', KhoAnhTu::TIEN_TO.$kq['ma']];
+                $dem['thay'] += (int) $thay;
+                $bang[] = [$khoa, $thay ? 'đã thay' : 'đã gắn', KhoAnhTu::TIEN_TO.$kq['ma']];
             } catch (Throwable $e) {
                 $dem['bo']++;
                 $bang[] = [$khoa, 'bỏ qua', $e->getMessage()];
@@ -94,8 +100,9 @@ class NapAnhTu extends Command
         }
 
         $this->table(['Thẻ', 'Kết quả', 'Ghi chú'], $bang);
-        $this->info(sprintf('%s %d, đã có ảnh %d, bỏ qua %d. Kho ảnh thẻ dùng %.1f trên %d MB.', $this->option('thu') ? 'Sẽ gắn' : 'Gắn',
-            $this->option('thu') ? count(array_filter($bang, fn ($d) => $d[1] === 'sẽ gắn')) : $dem['gan'], $dem['co_roi'], $dem['bo'],
+        $this->info(sprintf('%s %d, đã có ảnh %d, bỏ qua %d%s. Kho ảnh thẻ dùng %.1f trên %d MB.', $this->option('thu') ? 'Sẽ gắn' : 'Gắn',
+            $this->option('thu') ? count(array_filter($bang, fn ($d) => str_starts_with($d[1], 'sẽ '))) : $dem['gan'], $dem['co_roi'], $dem['bo'],
+            $dem['thay'] > 0 ? ", trong đó thay ảnh cũ {$dem['thay']}" : '',
             KhoAnhTu::daDung() / 1048576, (int) config('anh_tu.tran_mb')));
 
         return self::SUCCESS;
@@ -124,7 +131,24 @@ class NapAnhTu extends Command
             return 'giấy phép không thuộc CC0, phạm vi công cộng hay Pixabay';
         }
 
+        if (isset($m['thay_cho']) && (! is_string($m['thay_cho']) || preg_match('#^https://.#', $m['thay_cho']) !== 1)) {
+            return 'thay_cho phải là trang gốc (https) của ảnh cũ';
+        }
+
         return null;
+    }
+
+    /** Ảnh thẻ đang dùng có đúng là ảnh cũ cần thay không: trang gốc là phần cuối của ghi chú trong sổ file. */
+    private static function dangDungAnhCu(string $image, ?string $trangCu): bool
+    {
+        if ($trangCu === null) {
+            return false;
+        }
+
+        $ghiChu = DB::table('media_assets')->where('kind', 'image')->where('disk', KhoAnhTu::O)
+            ->where('path', substr($image, strlen(KhoAnhTu::TIEN_TO)).'.jpg')->value('text_content');
+
+        return is_string($ghiChu) && str_ends_with($ghiChu, ' | '.$trangCu);
     }
 
     private function the(string $khoa): ?\stdClass
