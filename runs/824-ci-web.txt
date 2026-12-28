@@ -1,0 +1,10 @@
+workflow: ci  job: web  status: cancelled
+commit: 23426dd51ca7b7a6d4e34a7bb0432e2a7e75ae86  ref: work/moi-tieng  run: 52291551069
+
+✔ Kiểm kiểu TypeScript
+
+----- cuối log -----
+::group::Kiểm kiểu TypeScript
+✔ Kiểm kiểu TypeScript
+::endgroup::
+::group::ESLint
