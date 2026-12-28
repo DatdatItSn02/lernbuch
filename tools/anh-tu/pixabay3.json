@@ -1,192 +1,67 @@
 [
 {
-"n": 16,
-"de": "der Schlüssel",
-"q": "key old door key"
-},
-{
-"n": 45,
-"de": "der Fisch",
-"q": "fish fresh market"
-},
-{
-"n": 60,
-"de": "der Kuchen",
-"q": "cake slice"
-},
-{
 "n": 71,
 "de": "das Glas",
-"q": "drinking glass water"
-},
-{
-"n": 96,
-"de": "die Bibliothek",
-"q": "library interior"
-},
-{
-"n": 98,
-"de": "die Brücke",
-"q": "bridge river"
-},
-{
-"n": 99,
-"de": "der Fluss",
-"q": "river landscape"
-},
-{
-"n": 107,
-"de": "das Flugzeug",
-"q": "airplane sky"
-},
-{
-"n": 110,
-"de": "das Gleis",
-"q": "railway tracks"
-},
-{
-"n": 112,
-"de": "der Pullover",
-"q": "sweater wool knitted"
-},
-{
-"n": 114,
-"de": "die Hose",
-"q": "jeans trousers"
-},
-{
-"n": 121,
-"de": "der Arm",
-"q": "arm muscle"
+"q": "empty glass table"
 },
 {
 "n": 20,
 "de": "der Schreibtisch",
-"q": "desk workplace"
-},
-{
-"n": 21,
-"de": "der Bildschirm",
-"q": "computer monitor desk"
+"q": "wooden desk room"
 },
 {
 "n": 74,
 "de": "der Zug",
-"q": "train railway station"
+"q": "train passing landscape"
 },
 {
 "n": 79,
 "de": "das Schwimmbad",
-"q": "swimming pool"
+"q": "indoor pool swimming lanes"
 },
 {
 "n": 90,
 "de": "der Fernseher",
-"q": "television living room"
-},
-{
-"n": 100,
-"de": "der Berg",
-"q": "mountain peak"
-},
-{
-"n": 105,
-"de": "die U-Bahn",
-"q": "subway train station"
-},
-{
-"n": 113,
-"de": "die Jacke",
-"q": "denim jacket"
-},
-{
-"n": 131,
-"de": "die Wolke",
-"q": "cloud blue sky"
-},
-{
-"n": 153,
-"de": "die Landschaft",
-"q": "landscape hills meadow"
-},
-{
-"n": 160,
-"de": "die Frau",
-"q": "woman portrait smile"
-},
-{
-"n": 164,
-"de": "der Verkäufer",
-"q": "market seller vegetables"
+"q": "tv screen watching"
 },
 {
 "n": 173,
 "de": "die Lampe",
-"q": "desk lamp"
+"q": "lamp light lampshade"
 },
 {
-"n": 179,
-"de": "das Zimmer",
-"q": "bedroom room interior"
-},
-{
-"n": 181,
-"de": "die Wohnung",
-"q": "apartment interior living"
-},
-{
-"n": 184,
-"de": "der Reis",
-"q": "rice bowl cooked"
-},
-{
-"n": 190,
-"de": "die Dose",
-"q": "tin can"
-},
-{
-"n": 191,
-"de": "die Tüte",
-"q": "paper bag shopping"
-},
-{
-"n": 207,
-"de": "das Bad",
-"q": "bathroom bathtub"
+"n": 114,
+"de": "die Hose",
+"q": "jeans denim pants folded"
 },
 {
 "n": 208,
 "de": "der Balkon",
-"q": "balcony flowers house"
-},
-{
-"n": 215,
-"de": "die Tonne",
-"q": "garbage bin"
+"q": "balcony"
 },
 {
 "n": 217,
 "de": "die Apotheke",
-"q": "pharmacy medicine shelf"
-},
-{
-"n": 221,
-"de": "die Kreuzung",
-"q": "street intersection crossing"
-},
-{
-"n": 228,
-"de": "der Rock",
-"q": "skirt woman fashion"
-},
-{
-"n": 248,
-"de": "der Mechaniker",
-"q": "mechanic car repair"
+"q": "pharmacist pharmacy"
 },
 {
 "n": 254,
 "de": "die Sahne",
-"q": "whipped cream"
+"q": "cream dessert whipped bowl"
+},
+{
+"n": 98,
+"de": "die Brücke",
+"q": "bridge"
+},
+{
+"n": 207,
+"de": "das Bad",
+"q": "bathroom"
+},
+{
+"n": 45,
+"de": "der Fisch",
+"q": "fish underwater"
 }
 ]
