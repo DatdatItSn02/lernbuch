@@ -1,0 +1,137 @@
+workflow: ci  job: php  status: cancelled
+commit: 23426dd51ca7b7a6d4e34a7bb0432e2a7e75ae86  ref: work/moi-tieng  run: 52291551069
+
+✔ Pint (định dạng code)
+✘ composer audit (lỗ hổng đã biết của gói PHP)
+✔ Larastan (phân tích tĩnh)
+✔ Dựng database tham chiếu từ schema.sql
+
+----- cuối log -----
+mysql: [Warning] Using a password on the command line interface can be insecure.
+mysql: [Warning] Using a password on the command line interface can be insecure.
+Máy chủ database: 11.4.14-MariaDB-ubu2404
+PHP 8.4.29 (cli) (built: Dec 15 2026 22:21:37) (NTS)
+::group::Pint (định dạng code)
+
+  ............................................................................
+  ............................................................................
+  ............................................................................
+  ............................................................................
+  ............................................................................
+  ............................................................................
+  ............................................................................
+  ............................................................................
+  ............................................................................
+  ............................................................................
+  ............................................................................
+  ............................................................................
+  ...........
+
+  ──────────────────────────────────────────────────────────────────── Laravel  
+    PASS   ......................................................... 923 files  
+
+✔ Pint (định dạng code)
+::endgroup::
+::group::composer audit (lỗ hổng đã biết của gói PHP)
+Found 1 ignored security vulnerability advisory affecting 1 package:
++-------------------+----------------------------------------------------------------------------------+
+| Package           | openspout/openspout                                                              |
+| Severity          | high                                                                             |
+| Advisory ID       | PKSA-fzw3-cjhk-3239                                                              |
+| CVE               | NO CVE                                                                           |
+| Title             | ODS and XLSX readers: unbounded attributes in a crafted file cause memory        |
+|                   | exhaustion (DoS)                                                                 |
+| URL               | https://github.com/openspout/openspout/security/advisories/GHSA-84qc-g7hh-cwgg   |
+| Affected versions | >=5.0.0,<=5.16.0|>=3.4.0,<=4.33.0                                                |
+| Reported at       | 2026-12-23T06:37:16+00:00                                                        |
+| Ignore reason     | 23/12/2026, người dùng đồng ý. openspout chỉ lỗi khi ĐỌC file ODS, XLSX; web     |
+|                   | không đọc file nào như vậy (tests/Unit/ArchTest.php canh). Bản vá 5.16.1 chưa    |
+|                   | cài được vì filament/actions 5.12 cần ^4.23. Gỡ dòng này khi Filament nhận       |
+|                   | openspout 5.                                                                     |
++-------------------+----------------------------------------------------------------------------------+
+Found 1 security vulnerability advisory affecting 1 package:
++-------------------+----------------------------------------------------------------------------------+
+| Package           | league/commonmark                                                                |
+| Severity          | medium                                                                           |
+| Advisory ID       | PKSA-xfng-ksst-nh51                                                              |
+| CVE               | NO CVE                                                                           |
+| Title             | Denial of service through unlimited fetching in the Embed extension              |
+| URL               | https://github.com/thephpleague/commonmark/security/advisories/GHSA-5gh6-chcf-gv |
+|                   | wv                                                                               |
+| Affected versions | >=2.3.0,<2.12.0                                                                  |
+| Reported at       | 2026-12-28T11:09:39+00:00                                                        |
++-------------------+----------------------------------------------------------------------------------+
+✘ composer audit (lỗ hổng đã biết của gói PHP)
+::endgroup::
+::group::Larastan (phân tích tĩnh)
+Note: Using configuration file /home/runner/work/lernbuch/lernbuch/phpstan.neon.
+
+ [OK] No errors                                                                 
+
+✔ Larastan (phân tích tĩnh)
+::endgroup::
+::group::Dựng database tham chiếu từ schema.sql
+mysql: [Warning] Using a password on the command line interface can be insecure.
+mysql: [Warning] Using a password on the command line interface can be insecure.
+✔ Dựng database tham chiếu từ schema.sql
+::endgroup::
+::group::Migrate lên
+
+   INFO  Preparing database.  
+
+  Creating migration table ....................................... 4.11ms DONE
+
+   INFO  Running migrations.  
+
+  2026_11_25_000001_create_identity_tables ..................... 160.46ms DONE
+  2026_11_25_000002_create_content_tables ........................ 1 giây DONE
+  2026_11_25_000003_create_learning_tables ..................... 734.57ms DONE
+  2026_11_25_000004_create_ai_tables ........................... 237.02ms DONE
+  2026_11_25_000005_create_billing_tables ........................ 1 giây DONE
+  2026_11_25_000006_create_engagement_tables ................... 106.43ms DONE
+  2026_11_25_000007_create_support_config_tables ............... 236.72ms DONE
+  2026_11_25_000008_create_classroom_tables .................... 415.45ms DONE
+  2026_11_25_000009_create_framework_tables ..................... 70.08ms DONE
+  2026_11_27_000001_add_base_lang_to_grammar_lessons_and_exercise_sets  37.78ms DONE
+  2026_11_27_000002_add_group_name_and_extra_to_exercises ........ 7.28ms DONE
+  2026_11_27_000003_mark_lernbuch_sources_allowed ................ 0.75ms DONE
+  2026_11_27_000004_change_exercises_sig_to_utf8mb4_bin .......... 7.32ms DONE
+  2026_11_27_000005_add_no_coin_reason_to_review_logs ............ 6.35ms DONE
+  2026_11_27_000006_add_exercise_progress_columns ............... 18.90ms DONE
+  2026_11_29_000001_ai_prompt_ban_2 .............................. 1.65ms DONE
+  2026_11_30_000001_trang_tro_giup_mau ........................... 2.66ms DONE
+  2026_12_01_000001_nhap_noi_dung ............................... 72.84ms DONE
+  2026_12_08_000001_g3_ngu_phap_bai_tap ........................ 384.55ms DONE
+  2026_12_09_000001_quan_tri_cao_nhat_cho_tai_khoan_cu   Quản trị cao nhất: đã gán cho 0 tài khoản nhân viên chưa có vai trò.
+.......... 11.44ms DONE
+  2026_12_15_000001_faq_tieng_anh ................................ 0.98ms DONE
+  2026_12_22_000001_ban_dich_noi_dung ........................... 28.58ms DONE
+  2026_12_29_000001_tam_ngung_va_cau_sai ........................ 15.74ms DONE
+  2027_01_05_000001_nhac_hoc ..................................... 3.96ms DONE
+  2027_01_12_000001_so_loi ...................................... 19.41ms DONE
+  2027_01_19_000001_bai_nghe ..................................... 3 giây DONE
+  2027_02_02_000001_phu_de_video ................................ 18.52ms DONE
+  2027_02_09_000001_prompt_rut_tu ................................ 0.87ms DONE
+  2027_02_16_000001_bai_doc ..................................... 58.39ms DONE
+  2027_02_23_000001_bai_viet .................................... 44.54ms DONE
+  2027_02_23_000002_prompt_cham_viet ............................. 0.96ms DONE
+  2027_03_02_000001_bai_noi .................................... 241.70ms DONE
+  2027_03_02_000002_prompt_cham_noi .............................. 0.81ms DONE
+  2027_03_09_000001_de_luyen ................................... 171.71ms DONE
+  2027_03_16_000001_lo_trinh .................................... 52.34ms DONE
+  2027_03_23_000001_goi_noi_dung ................................ 20.14ms DONE
+  2027_03_30_000001_nhac_gia_han ................................. 3.21ms DONE
+  2027_04_06_000001_dang_cau_hoi_giai_thich ...................... 8.67ms DONE
+  2027_04_13_000001_anh_moi_ngay ................................ 40.33ms DONE
+  2027_04_20_000001_khoa_hoc_chuong ............................ 183.55ms DONE
+  2027_04_27_000001_tien_do_khoi ................................ 17.97ms DONE
+  2027_05_04_000001_doc_lernweb ................................. 27.28ms DONE
+  2027_05_11_000001_viet_lernweb ................................ 43.65ms DONE
+  2027_05_18_000001_noi_lernweb ................................ 436.51ms DONE
+  2027_05_25_000001_de_luyen_chung_chi .......................... 32.26ms DONE
+  2027_06_01_000001_bai_nghe_khoa_hoc ........................... 45.02ms DONE
+  2027_06_08_000001_bai_nghe_giong_may ........................... 2.78ms DONE
+  2027_06_15_000001_ten_huy_hieu_leo_nui ......................... 3.71ms DONE
+  2027_06_22_000001_chuong_mo_voi_goi_free ....................... 3.79ms DONE
+  2027_06_29_000001_dong_tu_vi_du ................................ 3.33ms DONE
+  2027_07_06_000001_cho_nhan_tu_tren_anh 
