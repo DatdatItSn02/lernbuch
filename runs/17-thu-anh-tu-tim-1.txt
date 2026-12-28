@@ -1,0 +1,12 @@
+workflow: thu-anh-tu  job: tim-1  status: success
+commit: 33a0a3eed7dc0552bfc0879ebe8bebc86cd4b1df  ref: thu/anh-tu-vung  run: 52216220691
+
+KẾT QUẢ 155 hỏng 155
+
+----- cuối log -----
+  ảnh lỗi: HTTP Error 404: Not Found
+  ảnh lỗi: HTTP Error 404: Not Found
+  ảnh lỗi: HTTP Error 404: Not Found
+tờ 1
+tờ 2
+KẾT QUẢ 155 hỏng 155
