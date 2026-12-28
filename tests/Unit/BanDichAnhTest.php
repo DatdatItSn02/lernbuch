@@ -91,6 +91,15 @@ it('chu, cum: lời dặn hai tiếng chỉ đổi phần sau gạch cuối; tê
         ->and((new BanDichAnh([]))->md("| a | b |\n- c"))->toBe("| a | b |\n- c");
 });
 
+it('ghiChu: từng phần; ghi chú tiếng Đức có khoá riêng nên cùng chữ đó trong bài học không đổi theo; phanGhiChu gom đủ khoá', function () {
+    $dich = banDichMau(['informal' => 'thân mật', BanDichAnh::khoaCap('zu Fuß gehen', BanDichAnh::GHI_CHU) => 'zu Fuß gehen = đi bộ']);
+
+    expect($dich->ghiChu('informal · zu Fuß gehen · am Meer'))->toBe('thân mật · zu Fuß gehen = đi bộ · am Meer')
+        ->and($dich->cum('zu Fuß gehen'))->toBe('zu Fuß gehen')->and($dich->md("| zu Fuß gehen |\n- zu Fuß gehen"))->toBe("| zu Fuß gehen |\n- zu Fuß gehen")
+        ->and($dich->ghiChu(null))->toBeNull()->and((new BanDichAnh([]))->ghiChu('zu Fuß gehen'))->toBe('zu Fuß gehen')
+        ->and(BanDichAnh::phanGhiChu('a · b'))->toBe(['a', 'b', 'a | note', 'b | note'])->and(BanDichAnh::phanGhiChu(null))->toBe([]);
+});
+
 it('manh: liệt kê đủ các mảnh cần tra, bỏ dòng kẻ, dòng trống và ô chỉ có số', function () {
     expect(BanDichAnh::manh("**1. Sie or du?** Two ways.\n\n|---|---|\n| 12 | twelve |\n- Hallo. — *Hello.*"))
         ->toBe(['Sie or du?', 'Two ways.', '12 | twelve', 'twelve', 'Hallo. — *Hello.*', 'Hello.'])

@@ -37,11 +37,11 @@ function layTieng(string $tieng, string $duong): mixed
 
 it('gói ban-dich: chạy thử không ghi; ghi rồi chạy lại 0 tạo 0 sửa; dòng người quản trị đã sửa hay duyệt thì giữ', function () {
     $thu = nhapBanDich('ban-dich', []);
-    expect($thu['so'])->toMatchArray(['manh_vi' => 15, 'ban_dich_vi sẽ tạo' => 15, 'ban_dich_vi sẽ sửa' => 0])->and($thu['da_ghi'])->toBeFalse()
+    expect($thu['so'])->toMatchArray(['manh_vi' => 16, 'ban_dich_vi sẽ tạo' => 16, 'ban_dich_vi sẽ sửa' => 0])->and($thu['da_ghi'])->toBeFalse()
         ->and(DB::table('content_translations')->where('lang', 'vi')->count())->toBe(0);
 
-    expect(nhapBanDich()['ghi'])->toBe(['ban_dich_vi' => ['tao' => 15, 'sua' => 0, 'giu' => 0]])
-        ->and(nhapBanDich()['ghi'])->toBe(['ban_dich_vi' => ['tao' => 0, 'sua' => 0, 'giu' => 15]]);
+    expect(nhapBanDich()['ghi'])->toBe(['ban_dich_vi' => ['tao' => 16, 'sua' => 0, 'giu' => 0]])
+        ->and(nhapBanDich()['ghi'])->toBe(['ban_dich_vi' => ['tao' => 0, 'sua' => 0, 'giu' => 16]]);
     $dong = DB::table('content_translations')->where('lang', 'vi')->where('src_text', 'Hallo! | Hi!')->first();
     expect([$dong->text, $dong->kind, $dong->ref, $dong->origin, $dong->reviewed_at])->toBe(['Chào bạn!', 'lernweb', 'mau', 'machine', null])
         ->and(json_decode(dongNhatKy('noi_dung.nhap_lernweb')['changes'], true)['after']['goi'])->toBe('ban-dich');
@@ -51,7 +51,7 @@ it('gói ban-dich: chạy thử không ghi; ghi rồi chạy lại 0 tạo 0 s�
     $sua('Greeting', ['text' => 'Lời chào', 'reviewed_at' => time()]);
     $sua('Zwei Formen.', ['text' => 'cũ']);
     $bc = nhapBanDich();
-    expect($bc['ghi'])->toBe(['ban_dich_vi' => ['tao' => 0, 'sua' => 1, 'giu' => 14]])->and($bc['so']['nguoi_sua_vi'])->toBe(2)
+    expect($bc['ghi'])->toBe(['ban_dich_vi' => ['tao' => 0, 'sua' => 1, 'giu' => 15]])->and($bc['so']['nguoi_sua_vi'])->toBe(2)
         ->and(DB::table('content_translations')->where('src_text', 'Hello!')->value('text'))->toBe('Chào!')
         ->and(DB::table('content_translations')->where('src_text', 'Zwei Formen.')->value('text'))->toBe('Có hai dạng.');
 });
@@ -152,4 +152,9 @@ it('bài nghe: bản dịch của câu theo tiếng giao diện; ghi chú của 
     $vi = layTieng('vi', "/api/v1/the/{$the}");
     expect($vi['note'])->toBe('Chào hỏi · no article')->and($vi['extra']['patterns'])->toBe([['pattern' => 'x', 'meaning' => 'Chào hỏi'], ['pattern' => 'y']])
         ->and(layTieng('en', "/api/v1/the/{$the}")['note'])->toBe('Greeting · no article');
+
+    // Ghi chú viết bằng tiếng Đức: bản dịch riêng của ghi chú
+    DB::table('cards')->where('id', $the)->update(['note' => 'Greeting · der volle Name']);
+    expect(layTieng('vi', "/api/v1/the/{$the}")['note'])->toBe('Chào hỏi · der volle Name = họ tên đầy đủ')
+        ->and(layTieng('en', "/api/v1/the/{$the}")['note'])->toBe('Greeting · der volle Name');
 });

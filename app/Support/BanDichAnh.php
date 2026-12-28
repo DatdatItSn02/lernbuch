@@ -25,6 +25,9 @@ final class BanDichAnh
 
     private const GACH = ' — ';
 
+    /** Phần thứ hai trong khoá của ghi chú tiếng Đức ở thẻ từ (ghiChu). */
+    public const GHI_CHU = 'note';
+
     /** @param  array<string, array{text: string, da_duyet: bool}>  $ban  KhoBanDich::khoa → bản dịch */
     public function __construct(private readonly array $ban) {}
 
@@ -182,6 +185,24 @@ final class BanDichAnh
         }
 
         return $d;
+    }
+
+    /**
+     * Ghi chú cách dùng của thẻ, từng phần như cum(). Ghi chú viết bằng tiếng Đức ("zu Fuß gehen") có bản dịch riêng, khoá là cặp với chữ
+     * "note", để cùng chữ đó trong bài học và bài tập không bị thay theo.
+     */
+    public function ghiChu(?string $s): ?string
+    {
+        return $s === null || $this->ban === [] ? $s
+            : implode(' · ', array_map(fn (string $p): string => $this->tim(self::khoaCap($p, self::GHI_CHU)) ?? $this->mot($p), explode(' · ', $s)));
+    }
+
+    /** Các mảnh cần cho ghiChu(). @return list<string> */
+    public static function phanGhiChu(?string $s): array
+    {
+        $phan = self::phan($s);
+
+        return [...$phan, ...array_map(fn (string $p): string => self::khoaCap($p, self::GHI_CHU), $phan)];
     }
 
     /** Các mảnh cần cho cum(). @return list<string> */
