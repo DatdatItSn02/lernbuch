@@ -1,2 +1,2 @@
 # thay ảnh cũ chưa hợp (người dùng 28/12)
-tai tools/anh-tu/chon-pixabay3.json
+tim tools/anh-tu/pixabay3.json
