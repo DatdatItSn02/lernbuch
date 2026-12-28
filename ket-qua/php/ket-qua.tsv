@@ -138,6 +138,14 @@ dat	pest	-	tests/Unit/ChuyenLoiThoaiLernwebTest.php	lỗi: thân rỗng, không 
 dat	pest	-	tests/Unit/DiemNoiDaiTest.php	quy điểm: 9 cho mọi tiêu chí ra 92, 10 ra 100; điểm AI ngoài 0–10 bị kẹp
 dat	pest	-	tests/Unit/DiemNoiDaiTest.php	thiếu tiêu chí thì lỗi
 dat	pest	-	tests/Unit/DiemNoiDaiTest.php	cắt bản chép ở 3.000 ký tự tại khoảng trắng
+dat	pest	-	tests/Unit/DongTuVietTest.php	file thật: đủ 935 động từ, mỗi động từ có nghĩa và bản dịch của câu ví dụ khác câu tiếng Đức
+dat	pest	-	tests/Unit/DongTuVietTest.php	không đặt đường dẫn thì rỗng; thiếu file thì dừng
+dat	pest	-	tests/Unit/DongTuVietTest.php	dòng hỏng thì dừng, báo số dòng with data set "dataset "không phải JSON""
+dat	pest	-	tests/Unit/DongTuVietTest.php	dòng hỏng thì dừng, báo số dòng with data set "dataset "mã trùng""
+dat	pest	-	tests/Unit/DongTuVietTest.php	dòng hỏng thì dừng, báo số dòng with data set "dataset "mã sai dạng""
+dat	pest	-	tests/Unit/DongTuVietTest.php	dòng hỏng thì dừng, báo số dòng with data set "dataset "thiếu nghĩa""
+dat	pest	-	tests/Unit/DongTuVietTest.php	dòng hỏng thì dừng, báo số dòng with data set "dataset "câu thiếu bản dịch""
+dat	pest	-	tests/Unit/DongTuVietTest.php	dòng hỏng thì dừng, báo số dòng with data set "dataset "trường lạ""
 dat	pest	-	tests/Unit/FsrsTest.php	hằng số, S và D của thẻ mới khớp bảng
 dat	pest	-	tests/Unit/FsrsTest.php	xác suất nhớ, khoảng ôn, mức, chuyển từ mức
 dat	pest	-	tests/Unit/FsrsTest.php	mọi bước công thức của bảng
@@ -1168,6 +1176,7 @@ dat	pest	-	tests/Feature/CongKhaiNenTest.php	đủ đầu bảo mật, CSP chặ
 dat	pest	-	tests/Feature/CongKhaiNenTest.php	quá số lần mỗi phút của một IP thì 429; IP khác vẫn mở được
 dat	pest	-	tests/Feature/CongKhaiNenTest.php	đường dẫn sai dạng: tiếng lạ, mã không phải số, slug ký tự lạ đều 404
 dat	pest	-	tests/Feature/CongKhaiNguPhapTest.php	bài hiện đủ: mọi khối, bảng có th scope, hộp Nhắc lại, Bài sau; không có câu phần mở đầu
+dat	pest	-	tests/Feature/CongKhaiNguPhapTest.php	link Bài sau theo tiếng của trang: bài có tên tiếng Việt thì trang tiếng Việt dùng tên đó
 dat	pest	-	tests/Feature/CongKhaiNguPhapTest.php	bài chưa hiện đủ: chỉ phần mở đầu, nội dung phần sau không có trong HTML ở cả hai tiếng; chỉ tên phần còn lại, nút vào đúng bài trong app with data set "dataset "vi""
 dat	pest	-	tests/Feature/CongKhaiNguPhapTest.php	bài chưa hiện đủ: chỉ phần mở đầu, nội dung phần sau không có trong HTML ở cả hai tiếng; chỉ tên phần còn lại, nút vào đúng bài trong app with data set "dataset "en""
 dat	pest	-	tests/Feature/CongKhaiNguPhapTest.php	bản tiếng Anh: nhãn bản dịch máy khi khối đang hiện có bản chưa duyệt; khối chưa dịch có lang="vi"
@@ -2119,6 +2128,7 @@ dat	pest	-	tests/Feature/NhapLernbuchTest.php	kiểm từ đơn của Từ vựn
 dat	pest	-	tests/Feature/NhapLernbuchTest.php	chạy lại bộ nhập Lernbuch cũ sau một lượt nhập file mới: nội dung của lượt nhập vẫn hiện, kể cả nguồn "chưa rõ quyền"
 dat	pest	-	tests/Feature/NhapLernwebCumTuTest.php	câu giao tiếp: thẻ comm, cây Redemittel ba tầng, chủ đề lạ vào Weitere; API Giao tiếp thấy nhóm
 dat	pest	-	tests/Feature/NhapLernwebCumTuTest.php	động từ: cột theo file, card_id ưu tiên thẻ khoá học, extra ví dụ, ghi chú, mẫu; API bảng động từ trả ba trường
+dat	pest	-	tests/Feature/NhapLernwebCumTuTest.php	động từ có bản tiếng Việt: nghĩa, câu ví dụ, ghi chú theo tiếng giao diện; mã trùng mà khác động từ hay khác câu thì không lấy; nhập lại không đổi gì
 dat	pest	-	tests/Feature/NhapLernwebCumTuTest.php	dòng động từ của nguồn khác chỉ được bổ sung; dòng xoá mềm để yên
 dat	pest	-	tests/Feature/NhapLernwebCumTuTest.php	mẫu giới từ: gắn vào thẻ từ nối được, giữ khoá extra khác; thẻ không chạm tới giữ patterns cũ; thẻ lw-g và cây lw-g
 dat	pest	-	tests/Feature/NhapLernwebCumTuTest.php	chạy lại cum-tu, tu-vung, tu-chu-de: 0 tạo 0 sửa, patterns còn
