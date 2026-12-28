@@ -1,0 +1,108 @@
+workflow: ci  job: web  status: cancelled
+commit: 256cf700a4a3b39036102cab649eddc9569f8e45  ref: work/may-ao  run: 52267664495
+
+✔ Kiểm kiểu TypeScript
+✔ ESLint
+✔ npm audit (lỗ hổng mức cao của gói chạy trên trình duyệt)
+
+----- cuối log -----
+::group::Kiểm kiểu TypeScript
+✔ Kiểm kiểu TypeScript
+::endgroup::
+::group::ESLint
+✔ ESLint
+::endgroup::
+::group::npm audit (lỗ hổng mức cao của gói chạy trên trình duyệt)
+found 0 vulnerabilities
+✔ npm audit (lỗ hổng mức cao của gói chạy trên trình duyệt)
+::endgroup::
+::group::Vitest
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.1 [39m[90m/home/runner/work/lernbuch/lernbuch[39m
+
+ [32m✓[39m resources/js/app/screens/khoaHoc/hocBai/HocBai.test.tsx [2m([22m[2m36 tests[22m[2m)[22m[33m 2503[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/luyenTap/LuyenTap.test.tsx [2m([22m[2m25 tests[22m[2m)[22m[33m 3476[2mms[22m[39m
+   [32m✓[39m Ngữ pháp [2m(3)[22m
+     [33m[2m✓[22m[39m trang bài: tiêu đề tiếng Đức, mục lục khi có hơn 2 phần, luyện tập bài này, các khối nội dung, bài sau[33m 434[2mms[22m[39m
+   [32m✓[39m Bảng động từ [2m(4)[22m
+     [33m[2m✓[22m[39m đợt 27i: máy chủ mở sẵn trình độ đang học; đổi cấp bằng phiếu; tìm thì tìm mọi cấp và nói cấp của từng động từ; tiền tố có màu ở mọi dạng[33m 343[2mms[22m[39m
+     [33m[2m✓[22m[39m danh sách; mở bảng chia; tìm, lọc động từ tách; hiện thêm trang sau[33m 408[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/thi/TrinhThi.test.tsx [2m([22m[2m25 tests[22m[2m)[22m[33m 4533[2mms[22m[39m
+   [32m✓[39m Trình thi: đi hết một đề [2m(2)[22m
+     [33m[2m✓[22m[39m từ trang bìa tới kết quả: bốn phần thi, nộp từng phần, không có AI thì tự chấm Viết và Nói[33m 1178[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/khoaHoc/KhoaHoc.test.tsx [2m([22m[2m30 tests[22m[2m)[22m[33m 2880[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/caiDat/CaiDat.test.tsx [2m([22m[2m42 tests[22m[2m)[22m[33m 4732[2mms[22m[39m
+   [32m✓[39m Cài đặt: giao diện theo máy [2m(2)[22m
+     [33m[2m✓[22m[39m chọn Theo máy: theo bản sáng tối của máy, đổi ngay khi máy đổi, gửi lên tài khoản là auto[33m 463[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/Hoc.test.tsx [2m([22m[2m33 tests[22m[2m)[22m[33m 2897[2mms[22m[39m
+   [32m✓[39m Học: phiên flashcard từ máy chủ [2m(22)[22m
+     [33m[2m✓[22m[39m xong phiên: gửi hết lượt chấm, hỏi máy chủ còn gì, mời Học thêm[33m 325[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/anhNgay.test.ts [2m([22m[2m34 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ChuDeIndex.test.tsx [2m([22m[2m28 tests[22m[2m)[22m[33m 3097[2mms[22m[39m
+   [32m✓[39m Chủ đề: đổi chương [2m(7)[22m
+     [33m[2m✓[22m[39m Chương sau, Chương trước: đổi tên, danh sách và thanh vị trí; hết đầu thì nút tắt; ngừng đổi thì địa chỉ mới ghi, không thêm bước lịch sử[33m 655[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/offline.test.ts [2m([22m[2m24 tests[22m[2m)[22m[32m 77[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/ChuDe.test.tsx [2m([22m[2m23 tests[22m[2m)[22m[33m 2785[2mms[22m[39m
+   [32m✓[39m Trang một chủ đề: đầu trang [2m(7)[22m
+     [33m[2m✓[22m[39m link về đúng chương ở trang Chủ đề, tên hai thứ tiếng, thanh ba màu, nút nói đúng việc sẽ làm, phiếu chọn chế độ học[33m 402[2mms[22m[39m
+   [32m✓[39m Trang một chủ đề: tìm và lọc [2m(8)[22m
+     [33m[2m✓[22m[39m phím / mở hàng tìm và vào ô; ngừng gõ thì máy chủ lọc (không dấu vẫn ra); Esc xoá chữ, Esc nữa thì đóng[33m 741[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/de/DeLuyen.test.tsx [2m([22m[2m26 tests[22m[2m)[22m[33m 4212[2mms[22m[39m
+   [32m✓[39m Trang bìa của đề: phần Nghe và giọng đọc của máy [2m(3)[22m
+     [33m[2m✓[22m[39m trình duyệt không có giọng đọc nào: thử loa cũng mở phiếu hướng dẫn[33m 1567[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/de/KetQuaThi.test.tsx [2m([22m[2m16 tests[22m[2m)[22m[33m 1572[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/nghe/Nghe.test.tsx [2m([22m[2m15 tests[22m[2m)[22m[33m 2979[2mms[22m[39m
+   [32m✓[39m Nghe: theo chương của lộ trình (đợt 27i) [2m(3)[22m
+     [33m[2m✓[22m[39m mở sẵn chương đang học; bài đầu chưa đạt có nút nghe; chữ của bài ở đầu dòng, bài chung của chương nói bằng tiếng giao diện[33m 434[2mms[22m[39m
+     [33m[2m✓[22m[39m đổi chương thì lên địa chỉ; đổi cấp thì mở chương đầu của cấp đó; ?chuong= của cấp khác nói luôn cấp[33m 621[2mms[22m[39m
+   [32m✓[39m Nghe: danh sách bài lẻ, câu chưa đạt, đường dẫn của tôi [2m(12)[22m
+     [33m[2m✓[22m[39m G5 tuần 4 phần C: không có ai_transcribe thì không có nút; hỏi hết 36 lần thì báo chép lâu và dừng hỏi[33m 1101[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/thi/trangThai.test.ts [2m([22m[2m28 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/thi/deThi.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/hoc/PhienLuyen.test.tsx [2m([22m[2m18 tests[22m[2m)[22m[33m 4412[2mms[22m[39m
+   [32m✓[39m Quiz [2m(6)[22m
+     [33m[2m✓[22m[39m chọn bằng phím 1–4; sai thì thẻ quay lại để luyện nhưng chỉ lượt đầu được tính; tổng kết đúng số[33m 620[2mms[22m[39m
+   [32m✓[39m Đặt câu [2m(3)[22m
+     [33m[2m✓[22m[39m chưa đủ chữ thì chưa kiểm được; Xem đáp án là Quên[33m 1535[2mms[22m[39m
+   [32m✓[39m Ghép cặp và Hỗn hợp [2m(3)[22m
+     [33m[2m✓[22m[39m Ghép cặp: nối đúng thì khoá cặp; thẻ từng nối sai là Khó; xong vòng thì tổng kết[33m 1392[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/ai/GiaiThichAi.test.tsx [2m([22m[2m24 tests[22m[2m)[22m[33m 2193[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/doc/BaiDoc.test.tsx [2m([22m[2m14 tests[22m[2m)[22m[33m 1862[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/nghe/ChepChinhTa.test.tsx [2m([22m[2m14 tests[22m[2m)[22m[33m 1870[2mms[22m[39m
+   [32m✓[39m Chép chính tả [2m(14)[22m
+     [33m[2m✓[22m[39m lời thoại không có trong trang trước khi kiểm; Enter kiểm tra, hiện nhãn từng mảnh và tóm tắt; Enter lần nữa sang câu tiếp[33m 320[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/Goi.test.tsx [2m([22m[2m26 tests[22m[2m)[22m[33m 1773[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/ai/ChamPhatAm.test.tsx [2m([22m[2m21 tests[22m[2m)[22m[33m 514[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/TheTu.test.tsx [2m([22m[2m22 tests[22m[2m)[22m[33m 3036[2mms[22m[39m
+   [32m✓[39m Thẻ từ (API) [2m(22)[22m
+     [33m[2m✓[22m[39m ghi chú: ngừng gõ thì tự lưu; đếm chữ, tối đa 500; đổi tab rồi quay lại vẫn còn[33m 694[2mms[22m[39m
+     [33m[2m✓[22m[39m ghi chú lưu lỗi thì báo và có nút Lưu lại[33m 674[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/noi/BaiNoi.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 1437[2mms[22m[39m
+   [32m✓[39m Bài nói: một đề [2m(11)[22m
+     [33m[2m✓[22m[39m ghi âm: Bắt đầu → Đang ghi → Dừng và nộp gửi audio; kết quả đủ phần, tiêu điểm tới tiêu đề kết quả[33m 539[2mms[22m[39m
+ [32m✓[39m resources/js/trang-chu.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 133[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/Tuan5.test.tsx [2m([22m[2m15 tests[22m[2m)[22m[33m 2747[2mms[22m[39m
+   [32m✓[39m Trợ năng và lịch học (Cài đặt) [2m(3)[22m
+     [33m[2m✓[22m[39m Cài đặt: hai ô trợ năng; lịch học chọn ngày (không bỏ được ngày cuối) và giới hạn ôn, gửi lên tài khoản[33m 1428[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/Don.test.tsx [2m([22m[2m21 tests[22m[2m)[22m[33m 2404[2mms[22m[39m
+   [32m✓[39m Màn Đơn [2m(9)[22m
+     [33m[2m✓[22m[39m chờ: ảnh QR đúng src và alt, năm dòng, ba nút chép chép đúng chuỗi rồi trở lại[33m 359[2mms[22m[39m
+     [33m[2m✓[22m[39m hỏi lại mỗi 5 giây; trang ẩn thì không hỏi; đã trả thì dừng, tải lại tài khoản và hiện biên nhận[33m 334[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/HomNay.test.tsx [2m([22m[2m22 tests[22m[2m)[22m[33m 2194[2mms[22m[39m
+   [32m✓[39m Hôm nay: số liệu thật từ máy chủ [2m(17)[22m
+     [33m[2m✓[22m[39m tiêu đề là một câu nói việc hôm nay; dòng trên ghi thứ, ngày, chuỗi ngày, xu[33m 338[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/BoTheChiTiet.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[33m 1787[2mms[22m[39m
+   [32m✓[39m Trang một bộ thẻ [2m(13)[22m
+     [33m[2m✓[22m[39m có thẻ: nút học tới phiên của bộ, thẻ tự viết có nhãn và nút sửa[33m 422[2mms[22m[39m
+ [32m✓[39m resources/js/app/lib/luyen.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/Tuan9.test.tsx [2m([22m[2m14 tests[22m[2m)[22m[33m 1902[2mms[22m[39m
+   [32m✓[39m Ghi sau khi mất mạng (mục 13) [2m(4)[22m
+     [33m[2m✓[22m[39m ghi chú lúc mất mạng: hiện "Sẽ lưu khi có mạng.", không có nút Lưu lại[33m 697[2mms[22m[39m
+ [32m✓[39m resources/js/app/components/noi/KhoiGhiAm.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[33m 727[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/GoiL.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[33m 4434[2mms[22m[39m
+   [32m✓[39m Gói của tôi ở giao diện L [2m(13)[22m
+     [33m[2m✓[22m[39m bảng so sánh: 13 hàng, đầu bảng ba cột, hàng có rowheader và hai cell; không còn thẻ table[33m 324[2mms[22m[39m
+     [33m[2m✓[22m[39m hai kỳ: kỳ dài chọn sẵn, có "Tiết kiệm 17%" và giá mỗi tháng; giá cũ có chữ cho trình đọc màn hình; Mua gọi POST kỳ đang chọn[33m 3123[2mms[22m[39m
+ [32m✓[39m resources/js/app/screens/viet/BaiVietLernweb.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 1246[2mms[22m[39m
+   [32m✓[39m Đề theo bảng tiêu chí [2m(4)[22m
+     [33m[2m✓[22m[39m khoảng số từ, chứng chỉ; kết quả có mức, điểm lẻ, dòng ước lượng; luật 0 điểm hiện dòng riêng[33m 554[2mms[22m[39m
