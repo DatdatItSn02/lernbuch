@@ -2690,7 +2690,7 @@ dat	pest	-	tests/Feature/TrangChuTest.php	đăng nhập bật, còn chỗ: nút 
 dat	pest	-	tests/Feature/TrangChuTest.php	đủ trần: không có nút Tạo tài khoản mà có câu báo đủ chỗ; vẫn có Đăng nhập
 dat	pest	-	tests/Feature/TrangChuTest.php	đang xem thử: chỉ có nút Xem thử ngay vào app, không có Tạo tài khoản
 dat	pest	-	tests/Feature/TrangChuTest.php	người học đã đăng nhập thấy Mở app học; khách xem thử không tính là đã đăng nhập
-hong	pest	-	tests/Feature/TrangChuTest.php	số liệu đếm từ database (chỉ nội dung đã xuất bản, không tính thẻ riêng), nhớ đệm một giờ
+dat	pest	-	tests/Feature/TrangChuTest.php	số liệu đếm từ database (chỉ nội dung đã xuất bản, không tính thẻ riêng), nhớ đệm một giờ
 dat	pest	-	tests/Feature/TrangChuTest.php	robots.txt do máy chủ dựng: cho dò trang công khai, chặn /admin, /api, /app; dòng Sitemap chỉ khi công tắc bật
 dat	pest	-	tests/Feature/TrangChuTest.php	trang chủ theo tiếng: /vi, /en đúng tiếng dù cookie khác; canonical, hreflang, x-default; link đổi tiếng thay cho form
 dat	pest	-	tests/Feature/TrangChuTest.php	trang chủ theo tiếng: người học đã đăng nhập không bị đổi cookie, không đổi ui_locale
