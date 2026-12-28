@@ -1,11 +1,12 @@
 workflow: nhap-lernweb  job: nhap-lernweb  status: success
-commit: 2bcb64a01070560e48923b2f62149f75568c34f3  ref: main  run: 52301005430
+commit: 2bcb64a01070560e48923b2f62149f75568c34f3  ref: main  run: 52301166024
 
 
 ----- cuối log -----
-== app:nhap-lernweb ban-dich (chay-thu, nháp: khong), bản 20261228125830-2bcb64a
-Gói ban-dich: /home/lernbuch/lernbuch/releases/20261228125830-2bcb64a/database/data/ban-dich (trong mã nguồn; không đọc /home/lernbuch/lernbuch/shared/lernweb/lo-trinh)
-Đọc được: manh_vi 34.326 · ban_dich_vi sẽ tạo 27.416 · ban_dich_vi sẽ sửa 0
+== app:nhap-lernweb viet (chay-thu, nháp: khong), bản 20261228125830-2bcb64a
+Gói viet: /home/lernbuch/lernbuch/shared/lernweb/schreiben/Lernweb_Schreiben_A1-C2_v4.json
+Đọc được: bang_tieu_chi 16 · de 97 · de form 6 · cap A1 16 · de free 85 · cap A2 16 · cap B1 18 · cap B2 17 · cap C1 15 · de rewrite 6 · cap C2 15 · bo_dich 60 · cau_dich 3.000 · dap_an_dich 6.127 · de_luyen 90 · de_luyen A1 15 · phan_de_luyen 195 · de_luyen A2 15 · de_luyen B1 15 · de_luyen B2 15 · de_luyen C1 15 · de_luyen C2 15
+Nguồn: lernweb-schreiben (đã có, quyền dùng allowed)
 Chạy thử xong, chưa ghi gì. Thêm --ghi để ghi vào database.
 == app:soat-cap
 == A1
