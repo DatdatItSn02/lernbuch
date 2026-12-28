@@ -1,0 +1,510 @@
+{"en": "Food", "vi": "Ăn uống"}
+{"en": "Daily life", "vi": "Đời sống hằng ngày"}
+{"en": "Learning", "vi": "Học tập"}
+{"en": "Social life", "vi": "Bạn bè và giao tiếp"}
+{"en": "Home", "vi": "Nhà cửa"}
+{"en": "Travel", "vi": "Du lịch"}
+{"en": "Technology", "vi": "Công nghệ"}
+{"en": "Employment", "vi": "Việc làm"}
+{"en": "Finance", "vi": "Tài chính"}
+{"en": "Housing", "vi": "Chỗ ở"}
+{"en": "Society", "vi": "Xã hội"}
+{"en": "Environment", "vi": "Môi trường"}
+{"en": "Tourism and mobility", "vi": "Du lịch và đi lại"}
+{"en": "Research and ethics", "vi": "Nghiên cứu và đạo đức"}
+{"en": "Digital society", "vi": "Xã hội số"}
+{"en": "Economics", "vi": "Kinh tế"}
+{"en": "Public debate", "vi": "Tranh luận công cộng"}
+{"en": "Environment policy", "vi": "Chính sách môi trường"}
+{"en": "Education policy", "vi": "Chính sách giáo dục"}
+{"en": "Urban planning", "vi": "Quy hoạch đô thị"}
+{"en": "Labour", "vi": "Lao động"}
+{"en": "Healthcare", "vi": "Chăm sóc sức khoẻ"}
+{"en": "Translate into German.", "vi": "Dịch sang tiếng Đức."}
+{"en": "Daily actions", "vi": "Việc thường ngày"}
+{"en": "Places", "vi": "Địa điểm"}
+{"en": "Possessions", "vi": "Đồ dùng của mình"}
+{"en": "Appointments", "vi": "Cuộc hẹn"}
+{"en": "Home locations", "vi": "Vị trí đồ vật trong nhà"}
+{"en": "Weather and feelings", "vi": "Tâm trạng"}
+{"en": "Routine time", "vi": "Thói quen theo giờ giấc"}
+{"en": "Completed errands", "vi": "Những việc đã làm xong"}
+{"en": "Travel experiences", "vi": "Trải nghiệm đi lại"}
+{"en": "Reasons", "vi": "Nêu lý do"}
+{"en": "Reflexive actions", "vi": "Động từ phản thân"}
+{"en": "Polite requests", "vi": "Nhờ vả lịch sự"}
+{"en": "Plans", "vi": "Kế hoạch"}
+{"en": "Comparisons", "vi": "So sánh"}
+{"en": "Giving advice", "vi": "Đưa ra lời khuyên"}
+{"en": "Conditions", "vi": "Điều kiện"}
+{"en": "Workplace problems", "vi": "Sự cố ở chỗ làm"}
+{"en": "Hypothetical help", "vi": "Đề nghị giúp đỡ"}
+{"en": "Relative people", "vi": "Mệnh đề quan hệ chỉ người"}
+{"en": "Purpose", "vi": "Mục đích"}
+{"en": "Passive services", "vi": "Câu bị động: dọn dẹp"}
+{"en": "Opinions", "vi": "Nêu ý kiến"}
+{"en": "Time management", "vi": "Sắp xếp thời gian"}
+{"en": "Prepositional verbs", "vi": "Động từ đi với giới từ"}
+{"en": "Obstacles", "vi": "Dù có trở ngại"}
+{"en": "Resolving conflicts", "vi": "Giải quyết mâu thuẫn"}
+{"en": "Public policy", "vi": "Chính sách công"}
+{"en": "Workplace changes", "vi": "Thay đổi ở nơi làm việc"}
+{"en": "Everyday precision", "vi": "Diễn đạt chính xác hằng ngày"}
+{"en": "Evidence", "vi": "Dẫn chứng"}
+{"en": "Academic skills", "vi": "Kỹ năng học thuật"}
+{"en": "Consumer rights", "vi": "Quyền của người tiêu dùng"}
+{"en": "Social change", "vi": "Thay đổi xã hội"}
+{"en": "Professional collocations", "vi": "Cụm từ trong công việc"}
+{"en": "Risk assessment", "vi": "Đánh giá rủi ro"}
+{"en": "Balanced arguments", "vi": "Lập luận cân bằng"}
+{"en": "Critical evaluation", "vi": "Đánh giá phản biện"}
+{"en": "Natural register", "vi": "Diễn đạt tự nhiên"}
+{"en": "Scientific caution", "vi": "Dè dặt trong khoa học"}
+{"en": "Participial attributes", "vi": "Phân từ làm định ngữ"}
+{"en": "Strategic decisions", "vi": "Quyết định chiến lược"}
+{"en": "Diplomatic disagreement", "vi": "Phản đối khéo léo"}
+{"en": "Legal and administrative", "vi": "Pháp lý và hành chính"}
+{"en": "Complex causation", "vi": "Nguyên nhân phức tạp"}
+{"en": "Anticipating consequences", "vi": "Lường trước hậu quả"}
+{"en": "Nuanced interpretation", "vi": "Diễn giải tinh tế"}
+{"en": "Idiomatic everyday language", "vi": "Thành ngữ hằng ngày"}
+{"en": "Rhetorical precision", "vi": "Chính xác trong lập luận"}
+{"en": "Subtle critique", "vi": "Phê bình tế nhị"}
+{"en": "Causal idioms", "vi": "Cách nói về nguyên nhân"}
+{"en": "Precise reformulation", "vi": "Diễn đạt lại chính xác"}
+{"en": "Idiomatic judgement", "vi": "Nhận định bằng thành ngữ"}
+{"en": "Abstract distinctions", "vi": "Phân biệt trừu tượng"}
+{"en": "Formal qualification", "vi": "Giới hạn điều kiện"}
+{"en": "Idioms in context", "vi": "Thành ngữ trong ngữ cảnh"}
+{"en": "All three functions are covered fully and suit the situation and recipient.", "vi": "Đủ cả ba chức năng, trọn vẹn, hợp với tình huống và người nhận."}
+{"en": "Two functions are complete, or one complete and two partial. The register is generally appropriate.", "vi": "Hai chức năng trọn vẹn, hoặc một trọn vẹn và hai chưa đủ. Cách xưng hô, văn phong nhìn chung phù hợp."}
+{"en": "One function is complete and one partial, or all three are partial. Register is suitable only in places.", "vi": "Một chức năng trọn vẹn và một chưa đủ, hoặc cả ba đều chưa đủ. Văn phong chỉ phù hợp ở vài chỗ."}
+{"en": "Only one function is covered, fully or partly. Register is mostly inappropriate.", "vi": "Chỉ có một chức năng, đủ hoặc chưa đủ. Văn phong phần lớn không phù hợp."}
+{"en": "The response is off topic or below the minimum threshold.", "vi": "Bài lạc đề hoặc chưa đạt mức tối thiểu."}
+{"en": "The structure is clear and effective. Ideas and sentences connect naturally for the level.", "vi": "Bố cục rõ ràng, hiệu quả. Ý và câu nối với nhau tự nhiên so với cấp độ này."}
+{"en": "Organisation and linking generally make sense.", "vi": "Bố cục và cách liên kết nhìn chung hợp lý."}
+{"en": "Organisation is evident only in places and links are inconsistent.", "vi": "Chỉ thấy bố cục ở vài chỗ, liên kết không đều."}
+{"en": "There is little appropriate organisation or linking.", "vi": "Hầu như không có bố cục hay liên kết phù hợp."}
+{"en": "Coherence cannot be assessed.", "vi": "Không đánh giá được tính mạch lạc."}
+{"en": "Precise and varied level-appropriate vocabulary. Minor errors do not impede understanding.", "vi": "Từ vựng chính xác, đa dạng, đúng cấp độ. Lỗi nhỏ không gây khó hiểu."}
+{"en": "Vocabulary is generally sufficient and appropriate. Some errors leave the meaning clear.", "vi": "Từ vựng nhìn chung đủ và phù hợp. Có vài lỗi nhưng nghĩa vẫn rõ."}
+{"en": "Limited or unsuitable vocabulary sometimes obscures the meaning.", "vi": "Từ vựng hạn chế hoặc không phù hợp, đôi khi làm nghĩa không rõ."}
+{"en": "Very limited vocabulary and many errors seriously impede understanding.", "vi": "Từ vựng rất hạn chế, nhiều lỗi khiến người đọc rất khó hiểu."}
+{"en": "There is too little usable language to assess.", "vi": "Có quá ít nội dung dùng được để đánh giá."}
+{"en": "Structures show range at this level. Grammar and spelling are well controlled despite minor errors.", "vi": "Cấu trúc đa dạng so với cấp độ này. Nắm vững ngữ pháp và chính tả dù còn lỗi nhỏ."}
+{"en": "Mostly appropriate structures. Errors have little impact on comprehension.", "vi": "Cấu trúc phần lớn phù hợp. Lỗi ít ảnh hưởng đến việc hiểu bài."}
+{"en": "Structures are limited or errors sometimes impede understanding.", "vi": "Cấu trúc hạn chế, hoặc lỗi đôi khi gây khó hiểu."}
+{"en": "Very few appropriate structures. Frequent errors seriously impede understanding.", "vi": "Rất ít cấu trúc phù hợp. Lỗi thường xuyên khiến người đọc rất khó hiểu."}
+{"en": "Structures cannot be assessed.", "vi": "Không đánh giá được cấu trúc."}
+{"en": "The content point is covered fully and clearly.", "vi": "Ý này được trình bày đầy đủ và rõ ràng."}
+{"en": "The point is partly covered or difficult to understand.", "vi": "Ý này mới trình bày một phần hoặc khó hiểu."}
+{"en": "The point is missing or unintelligible.", "vi": "Thiếu ý này hoặc không hiểu được."}
+{"en": "The format, greeting and closing suit the recipient.", "vi": "Hình thức, lời chào đầu và lời chào cuối hợp với người nhận."}
+{"en": "The format is partly suitable.", "vi": "Hình thức phù hợp một phần."}
+{"en": "The format is unsuitable.", "vi": "Hình thức không phù hợp."}
+{"en": "The entry matches the situation.", "vi": "Nội dung điền khớp với tình huống."}
+{"en": "The entry is incorrect or blank.", "vi": "Điền sai hoặc để trống."}
+{"en": "Meaning is preserved, the required keyword is used and the sentence is well formed.", "vi": "Giữ đúng nghĩa, dùng từ bắt buộc và câu đúng ngữ pháp."}
+{"en": "The response meets only part of the marking criteria.", "vi": "Câu trả lời chỉ đạt một phần tiêu chí chấm."}
+{"en": "The response does not meet the marking criteria.", "vi": "Câu trả lời không đạt tiêu chí chấm."}
+{"en": "Linking, vocabulary and structures show sufficient range at A2. Occasional errors do not impede understanding.", "vi": "Liên kết, từ vựng và cấu trúc đủ đa dạng ở trình độ A2. Thỉnh thoảng có lỗi nhưng không gây khó hiểu."}
+{"en": "Language generally meets A2 expectations. Several minor errors leave the message clear.", "vi": "Ngôn ngữ nhìn chung đạt yêu cầu A2. Có vài lỗi nhỏ nhưng ý vẫn rõ."}
+{"en": "Language partly meets expectations. Errors sometimes obscure the message.", "vi": "Ngôn ngữ đạt yêu cầu một phần. Lỗi đôi khi làm ý không rõ."}
+{"en": "Very little language is suitable. Errors seriously impede understanding.", "vi": "Rất ít chỗ dùng ngôn ngữ phù hợp. Lỗi khiến người đọc rất khó hiểu."}
+{"en": "There is insufficient assessable language.", "vi": "Không đủ nội dung để đánh giá."}
+{"en": "The writer clearly states and develops a position in a suitable tone.", "vi": "Người viết nêu và phát triển quan điểm rõ ràng, giọng văn phù hợp."}
+{"en": "Content and style are generally suitable.", "vi": "Nội dung và văn phong nhìn chung phù hợp."}
+{"en": "Content and style are only partly suitable.", "vi": "Nội dung và văn phong chỉ phù hợp một phần."}
+{"en": "The message barely addresses the requirements.", "vi": "Bài viết hầu như không đáp ứng yêu cầu của đề."}
+{"en": "The message achieves its aim with suitable content and register.", "vi": "Bài viết đạt được mục đích, nội dung và văn phong phù hợp."}
+{"en": "All four functions are developed adequately in an appropriate register.", "vi": "Cả bốn chức năng được phát triển thoả đáng, văn phong phù hợp."}
+{"en": "Three functions are adequate, or two adequate and two partial. Register is mostly appropriate.", "vi": "Ba chức năng đạt, hoặc hai đạt và hai chưa đủ. Văn phong phần lớn phù hợp."}
+{"en": "Two functions are adequate and one partial, or all four are partial. Register is appropriate only in places.", "vi": "Hai chức năng đạt và một chưa đủ, hoặc cả bốn đều chưa đủ. Văn phong chỉ phù hợp ở vài chỗ."}
+{"en": "Only one function is addressed fully or partly. Register is inappropriate.", "vi": "Chỉ có một chức năng được trình bày, đủ hoặc chưa đủ. Văn phong không phù hợp."}
+{"en": "Wide, nuanced and natural vocabulary. Occasional errors do not interrupt reading.", "vi": "Từ vựng phong phú, tinh tế và tự nhiên. Thỉnh thoảng có lỗi nhưng không làm gián đoạn việc đọc."}
+{"en": "Appropriate vocabulary with some variety. Errors do not disrupt reading.", "vi": "Từ vựng phù hợp, khá đa dạng. Lỗi không cản trở việc đọc."}
+{"en": "Vocabulary is limited or only partly appropriate. Errors sometimes disrupt reading.", "vi": "Từ vựng hạn chế hoặc chỉ phù hợp một phần. Lỗi đôi khi cản trở việc đọc."}
+{"en": "Very little variety. Errors seriously impede understanding.", "vi": "Từ vựng rất ít đa dạng. Lỗi khiến người đọc rất khó hiểu."}
+{"en": "Varied and nuanced structures. Occasional errors do not interrupt reading.", "vi": "Cấu trúc đa dạng, tinh tế. Thỉnh thoảng có lỗi nhưng không làm gián đoạn việc đọc."}
+{"en": "Mostly appropriate structures. Errors do not interrupt reading.", "vi": "Cấu trúc phần lớn phù hợp. Lỗi không làm gián đoạn việc đọc."}
+{"en": "Structures are limited or partly appropriate. Some errors interrupt reading.", "vi": "Cấu trúc hạn chế hoặc phù hợp một phần. Một số lỗi làm gián đoạn việc đọc."}
+{"en": "Very little structural variety. Errors seriously impede understanding.", "vi": "Cấu trúc rất ít đa dạng. Lỗi khiến người đọc rất khó hiểu."}
+{"en": "All three aspects are developed adequately.", "vi": "Cả ba khía cạnh được phát triển thoả đáng."}
+{"en": "Two aspects are adequate and one is partial.", "vi": "Hai khía cạnh đạt, một khía cạnh chưa đủ."}
+{"en": "One aspect is adequate and two are partial, or two aspects are adequate.", "vi": "Một khía cạnh đạt và hai chưa đủ, hoặc chỉ có hai khía cạnh đạt."}
+{"en": "One aspect is adequate and one partial, or at least two aspects are partial.", "vi": "Một khía cạnh đạt và một chưa đủ, hoặc ít nhất hai khía cạnh chưa đủ."}
+{"en": "The response is off topic or shorter than 175 words.", "vi": "Bài lạc đề hoặc ngắn hơn 175 từ."}
+{"en": "Presentation and reasoning are consistently clear and effective.", "vi": "Trình bày và lập luận rõ ràng, hiệu quả từ đầu đến cuối."}
+{"en": "The structure and line of argument are recognisable.", "vi": "Nhận ra được bố cục và mạch lập luận."}
+{"en": "Parts of the argument are unclear.", "vi": "Một số phần lập luận không rõ."}
+{"en": "Paragraphs are disconnected. Most of the argument is unclear.", "vi": "Các đoạn rời rạc. Phần lớn lập luận không rõ."}
+{"en": "No discernible structure or argument.", "vi": "Không nhận ra bố cục hay lập luận."}
+{"en": "Complex, flexible and varied cohesive devices.", "vi": "Phương tiện liên kết phức tạp, linh hoạt và đa dạng."}
+{"en": "A range of appropriate cohesive devices.", "vi": "Có nhiều phương tiện liên kết phù hợp."}
+{"en": "Few linking devices and little variety.", "vi": "Ít từ nối, thiếu đa dạng."}
+{"en": "Simple sentences with few links between them.", "vi": "Câu đơn giản, ít liên kết với nhau."}
+{"en": "Most of the response cannot be assessed.", "vi": "Không đánh giá được phần lớn bài viết."}
+{"en": "Wide and nuanced vocabulary used flexibly.", "vi": "Từ vựng phong phú, tinh tế, dùng linh hoạt."}
+{"en": "Suitable vocabulary. Errors do not interrupt reading.", "vi": "Từ vựng phù hợp. Lỗi không làm gián đoạn việc đọc."}
+{"en": "Suitable vocabulary with disruptive errors, or limited vocabulary without disruptive errors.", "vi": "Từ vựng phù hợp nhưng có lỗi cản trở việc đọc, hoặc từ vựng hạn chế nhưng không có lỗi cản trở."}
+{"en": "Very limited vocabulary. Errors make reading difficult.", "vi": "Từ vựng rất hạn chế. Lỗi khiến bài khó đọc."}
+{"en": "Flexible and varied structures. Very few errors in morphology, syntax, spelling or punctuation.", "vi": "Cấu trúc linh hoạt, đa dạng. Rất ít lỗi về biến đổi từ, cú pháp, chính tả hay dấu câu."}
+{"en": "Appropriate structures. Errors do not interrupt reading.", "vi": "Cấu trúc phù hợp. Lỗi không làm gián đoạn việc đọc."}
+{"en": "Suitable structures with some disruptive errors, or limited structures with frequent but non-disruptive errors.", "vi": "Cấu trúc phù hợp nhưng có vài lỗi cản trở việc đọc, hoặc cấu trúc hạn chế với nhiều lỗi nhưng không cản trở."}
+{"en": "Very limited structures. Errors impede reading.", "vi": "Cấu trúc rất hạn chế. Lỗi cản trở việc đọc."}
+{"en": "Four points are covered appropriately.", "vi": "Bốn ý được trình bày phù hợp."}
+{"en": "Three points are covered appropriately.", "vi": "Ba ý được trình bày phù hợp."}
+{"en": "Two points are covered appropriately.", "vi": "Hai ý được trình bày phù hợp."}
+{"en": "At most one point is covered appropriately.", "vi": "Tối đa một ý được trình bày phù hợp."}
+{"en": "Organisation, cohesion, register and expression meet the level well.", "vi": "Bố cục, liên kết, văn phong và diễn đạt đạt tốt yêu cầu của cấp độ."}
+{"en": "Generally meets the level, with limitations in organisation or wording.", "vi": "Nhìn chung đạt yêu cầu của cấp độ, còn hạn chế về bố cục hoặc diễn đạt."}
+{"en": "Partly meets expectations. Linking, register or expression is limited.", "vi": "Đạt yêu cầu một phần. Liên kết, văn phong hoặc diễn đạt còn hạn chế."}
+{"en": "Falls below the required level.", "vi": "Chưa đạt cấp độ yêu cầu."}
+{"en": "Good control of grammar, spelling and punctuation for the level.", "vi": "Nắm tốt ngữ pháp, chính tả và dấu câu so với cấp độ."}
+{"en": "Errors occur but have little effect on comprehension.", "vi": "Có lỗi nhưng ít ảnh hưởng đến việc hiểu bài."}
+{"en": "Many basic errors. Most of the message remains understandable.", "vi": "Nhiều lỗi cơ bản. Phần lớn nội dung vẫn hiểu được."}
+{"en": "Very limited control of the language.", "vi": "Khả năng dùng ngôn ngữ rất hạn chế."}
+{"en": "Three given points, or two given points and one relevant point of the writer’s choice, are developed at B2.", "vi": "Phát triển ở trình độ B2 ba ý cho sẵn, hoặc hai ý cho sẵn và một ý phù hợp tự chọn."}
+{"en": "Two given points, or one given point and one other relevant point, are covered.", "vi": "Trình bày hai ý cho sẵn, hoặc một ý cho sẵn và một ý phù hợp khác."}
+{"en": "One relevant point is developed.", "vi": "Phát triển được một ý phù hợp."}
+{"en": "No point is adequately developed.", "vi": "Không ý nào được phát triển thoả đáng."}
+{"en": "Four points are covered accurately.", "vi": "Bốn ý được trình bày chính xác."}
+{"en": "Four points with some inference required, or three adequately covered.", "vi": "Bốn ý nhưng có chỗ người đọc phải tự suy ra, hoặc ba ý được trình bày thoả đáng."}
+{"en": "Three points requiring inference, or two adequately covered.", "vi": "Ba ý người đọc phải tự suy ra, hoặc hai ý được trình bày thoả đáng."}
+{"en": "Two points requiring inference, or one adequately covered.", "vi": "Hai ý người đọc phải tự suy ra, hoặc một ý được trình bày thoả đáng."}
+{"en": "One point can be inferred.", "vi": "Có thể suy ra được một ý."}
+{"en": "No relevant points, or the situation or topic is wrong.", "vi": "Không có ý nào phù hợp, hoặc sai tình huống, sai chủ đề."}
+{"en": "Strong B1. Varied communication with good register and linking.", "vi": "B1 vững. Diễn đạt đa dạng, văn phong và liên kết tốt."}
+{"en": "B1. The message is clear and ideas form a connected text.", "vi": "B1. Nội dung rõ ràng, các ý nối thành một bài liền mạch."}
+{"en": "Strong A2. Basic functions and simple linking are handled well.", "vi": "A2 vững. Làm tốt các chức năng cơ bản và liên kết đơn giản."}
+{"en": "A2. The response addresses a familiar situation.", "vi": "A2. Bài viết xử lý được một tình huống quen thuộc."}
+{"en": "A1. Very basic formulaic communication.", "vi": "A1. Giao tiếp rất cơ bản bằng mẫu câu có sẵn."}
+{"en": "Insufficient evidence for assessment.", "vi": "Không đủ cơ sở để đánh giá."}
+{"en": "Strong B1. Good structural control with little impact from errors.", "vi": "B1 vững. Nắm tốt cấu trúc, lỗi ít ảnh hưởng."}
+{"en": "B1. Errors occur but ideas remain clear.", "vi": "B1. Có lỗi nhưng ý vẫn rõ."}
+{"en": "Strong A2. Several simple structures are reasonably accurate.", "vi": "A2 vững. Một số cấu trúc đơn giản khá chính xác."}
+{"en": "A2. Systematic basic errors, but the message is generally understandable.", "vi": "A2. Mắc lỗi cơ bản lặp lại, nhưng nhìn chung vẫn hiểu được nội dung."}
+{"en": "A1. Control of a few basic patterns.", "vi": "A1. Dùng được vài mẫu câu cơ bản."}
+{"en": "Strong B1. Sufficient range and flexible paraphrasing for everyday situations.", "vi": "B1 vững. Vốn từ đủ rộng, biết diễn đạt lại linh hoạt trong tình huống hằng ngày."}
+{"en": "B1. Enough basic vocabulary for most familiar topics.", "vi": "B1. Đủ từ vựng cơ bản cho phần lớn chủ đề quen thuộc."}
+{"en": "Strong A2. Vocabulary meets daily needs.", "vi": "A2 vững. Từ vựng đáp ứng nhu cầu hằng ngày."}
+{"en": "A2. Limited vocabulary for familiar situations.", "vi": "A2. Từ vựng hạn chế trong các tình huống quen thuộc."}
+{"en": "A1. Isolated basic words and phrases.", "vi": "A1. Các từ và cụm từ cơ bản rời rạc."}
+{"en": "Cover the actual cues and communicative purpose; relevant details, reasons and examples appropriate to level.", "vi": "Nói đúng các gợi ý và mục đích giao tiếp của đề; có chi tiết, lý do và ví dụ phù hợp với cấp độ."}
+{"en": "Appropriate, varied and precise language at the target level; idiomatic use, not mandatory model wording.", "vi": "Ngôn ngữ phù hợp, đa dạng và chính xác ở cấp độ này; dùng tự nhiên, không bắt buộc giống bài mẫu."}
+{"en": "Accuracy and range at target level; errors weighted by effect on communication; do not penalise plausible ASR artefacts as certain errors.", "vi": "Độ chính xác và độ đa dạng ở cấp độ này; lỗi tính theo mức ảnh hưởng đến giao tiếp; chỗ có thể do máy nghe sai thì không trừ điểm."}
+{"en": "Logical progression and clear linking in transcript; not acoustic fluency or pronunciation.", "vi": "Mạch ý hợp lý, liên kết rõ trong bản chép lời; không xét độ trôi chảy hay phát âm."}
+{"en": "Basic comprehensible sentences, familiar words and personal information; simple links.", "vi": "Câu cơ bản dễ hiểu, từ quen thuộc và thông tin cá nhân; liên kết đơn giản."}
+{"en": "Coherent presentation, experience, reasons, opinion, basic advantages and disadvantages.", "vi": "Trình bày mạch lạc, kể trải nghiệm, nêu lý do, ý kiến, ưu và nhược điểm cơ bản."}
+{"en": "Connected simple sentences about everyday topics and experiences; basic reasons and time references.", "vi": "Các câu đơn giản nối với nhau về chủ đề và trải nghiệm hằng ngày; nêu được lý do cơ bản và mốc thời gian."}
+{"en": "Clear structured argument, comparison and evaluation, varied precise language and examples.", "vi": "Lập luận rõ ràng, có bố cục, biết so sánh và đánh giá, ngôn ngữ đa dạng, chính xác, có ví dụ."}
+{"en": "Flexible, well-organised extended speech with nuanced argument, appropriate register and complex structures.", "vi": "Nói dài linh hoạt, có bố cục tốt, lập luận tinh tế, văn phong phù hợp và cấu trúc phức tạp."}
+{"en": "Precise, nuanced argument with critical distinctions and flexible, idiomatic language; not accent imitation.", "vi": "Lập luận chính xác, tinh tế, có phân tích phản biện, ngôn ngữ linh hoạt và tự nhiên; không chấm việc bắt chước giọng."}
+{"en": "Full, half or zero points per answer.", "vi": "Mỗi câu trả lời được trọn điểm, nửa điểm hoặc không điểm."}
+{"en": "Full credit for a clear complete response, half for a partial response, zero for an unintelligible or missing response. Individual weightings unverified.", "vi": "Trả lời rõ ràng, trọn vẹn thì được đủ điểm, chưa đủ thì được nửa điểm, không hiểu được hoặc bỏ trống thì không có điểm. Trọng số của từng câu chưa được kiểm chứng."}
+{"en": "Practice bands range from A (effective) to E (insufficient or unassessable). Check the applicable task rules before awarding a zero. A transcript cannot determine the official result.", "vi": "Bậc luyện tập từ A (hiệu quả) đến E (chưa đủ hoặc không đánh giá được). Hãy xem quy định của phần thi trước khi cho điểm 0. Bản chép lời không quyết định được kết quả chính thức."}
+{"en": "Complete every part and achieve 60/100 overall.", "vi": "Làm đủ mọi phần và đạt tổng cộng 60/100 điểm."}
+{"en": "Complete all parts. Overall 60/100, written section 45/75 and speaking 15/25.", "vi": "Làm đủ mọi phần. Tổng 60/100 điểm, phần viết 45/75 và phần nói 15/25."}
+{"en": "60/100 per module.", "vi": "60/100 điểm cho mỗi kỹ năng."}
+{"en": "Preserve the original meaning, including essential nuances.", "vi": "Giữ nguyên nghĩa của câu gốc, kể cả những sắc thái quan trọng."}
+{"en": "Keep the keyword unchanged in a complete, grammatically correct sentence.", "vi": "Giữ nguyên từ cho sẵn trong một câu trọn vẹn, đúng ngữ pháp."}
+{"en": "Separate where Jack comes from, where he lives and what language he speaks at home.", "vi": "Phân biệt Jack từ đâu đến, sống ở đâu và nói tiếng gì ở nhà."}
+{"en": "Match foods to places and find out why Jack often eats out.", "vi": "Ghép món ăn với địa điểm và tìm lý do Jack hay đi ăn ngoài."}
+{"en": "Identify who studies what and what goes wrong with the coffee.", "vi": "Tìm xem ai học ngành gì và chuyện gì trục trặc với cà phê."}
+{"en": "Locate the objects in the flat and compare two ways of living.", "vi": "Xác định vị trí đồ vật trong căn hộ và so sánh hai kiểu sống."}
+{"en": "Tell apart the film, Jack’s opinion and the conversation after it.", "vi": "Phân biệt bộ phim, ý kiến của Jack và cuộc trò chuyện sau đó."}
+{"en": "Compare possible swimming spots with the place the group finally chooses.", "vi": "So sánh những chỗ có thể bơi với nơi cả nhóm chọn cuối cùng."}
+{"en": "Compare the two brothers’ time, money and work.", "vi": "So sánh thời gian, tiền bạc và công việc của hai anh em."}
+{"en": "Put the steps for using the stove in order and find the heating cost.", "vi": "Sắp xếp các bước dùng bếp lò và tìm chi phí sưởi."}
+{"en": "Track the dog’s movements and identify its owner.", "vi": "Lần theo đường đi của con chó và tìm ra chủ của nó."}
+{"en": "Find the travel date, the gifts and what Jack is still unsure about.", "vi": "Tìm ngày đi, các món quà và điều Jack còn phân vân."}
+{"en": "Extract the flight details and the information requested at the airport.", "vi": "Tìm thông tin chuyến bay và những gì sân bay yêu cầu cung cấp."}
+{"en": "Use the river’s name to distinguish two cities with the same name.", "vi": "Dựa vào tên con sông để phân biệt hai thành phố trùng tên."}
+{"en": "Identify where Jack goes and how he learns German on his own.", "vi": "Tìm xem Jack đi đâu và tự học tiếng Đức thế nào."}
+{"en": "Work out who Rachel is and what she suggests doing first.", "vi": "Tìm hiểu Rachel là ai và cô ấy đề nghị làm gì trước tiên."}
+{"en": "Match local names for food and drinks to the explanations in the dialogue.", "vi": "Ghép tên gọi địa phương của món ăn, đồ uống với lời giải thích trong hội thoại."}
+{"en": "Identify the landmarks and distinguish the old buildings from the reconstructions.", "vi": "Nhận ra các công trình nổi tiếng và phân biệt toà nhà cổ với toà nhà dựng lại."}
+{"en": "Find out what happened to the suitcase and what the brothers discuss next.", "vi": "Tìm hiểu chuyện gì đã xảy ra với chiếc va li và hai anh em bàn gì tiếp theo."}
+{"en": "Use the flight times to work out how long Mike can stay.", "vi": "Dựa vào giờ bay để tính xem Mike ở lại được bao lâu."}
+{"en": "Follow Henry’s reaction to the food offer and the incident outside.", "vi": "Theo dõi phản ứng của Henry trước lời mời ăn và chuyện xảy ra bên ngoài."}
+{"en": "Compare prices and identify the speaker of the parting advice.", "vi": "So sánh giá và tìm xem ai nói lời khuyên lúc chia tay."}
+{"en": "Extract the rent, size and location from Chloe’s offer.", "vi": "Tìm tiền thuê, diện tích và vị trí trong lời đề nghị của Chloe."}
+{"en": "Connect the low rent with the work expected of Jack.", "vi": "Liên hệ tiền thuê rẻ với việc Jack phải làm."}
+{"en": "Interpret a regional greeting and identify the favour Mr Brown needs.", "vi": "Hiểu một lời chào địa phương và tìm xem ông Brown cần nhờ việc gì."}
+{"en": "Explain the misunderstanding at the kiosk using the shopping request.", "vi": "Dựa vào món cần mua để giải thích sự hiểu lầm ở ki-ốt."}
+{"en": "Use dates and objects to reconstruct Mr Brown’s story.", "vi": "Dựa vào ngày tháng và đồ vật để dựng lại câu chuyện của ông Brown."}
+{"en": "Identify the caller, the complaint and what Jack does about it.", "vi": "Tìm xem ai gọi, phàn nàn chuyện gì và Jack làm gì."}
+{"en": "Connect places in St. Pauli with people, drinks and music.", "vi": "Ghép các địa điểm ở St. Pauli với con người, đồ uống và âm nhạc."}
+{"en": "Distinguish Daniel’s family background from Amy’s reason for returning.", "vi": "Phân biệt gốc gác gia đình của Daniel với lý do Amy quay về."}
+{"en": "Trace the water leak and compare how the neighbours respond.", "vi": "Tìm nguồn nước rò rỉ và so sánh phản ứng của những người hàng xóm."}
+{"en": "Separate what Jack sees at the station from what he suspects about Chloe.", "vi": "Phân biệt điều Jack thấy ở ga với điều anh ngờ về Chloe."}
+{"en": "Find Jack’s actual duties and the reason he likes the submarine.", "vi": "Tìm công việc thực sự của Jack và lý do anh thích chiếc tàu ngầm."}
+{"en": "Decode Ben’s Bavarian expressions using his demonstrations and explanations.", "vi": "Hiểu các từ tiếng Bayern của Ben qua động tác và lời giải thích của anh."}
+{"en": "Find Ben’s explanations for the festival dates and unusual park activities.", "vi": "Tìm lời giải thích của Ben về ngày tổ chức lễ hội và những hoạt động lạ trong công viên."}
+{"en": "Reconstruct the morning routine and the encounter on the gravel path.", "vi": "Dựng lại buổi sáng và cuộc gặp trên lối đi rải sỏi."}
+{"en": "Connect Emma’s language skills to her family history.", "vi": "Liên hệ khả năng ngoại ngữ của Emma với lịch sử gia đình cô."}
+{"en": "Identify the people in the tent and paraphrase Zoe’s advice.", "vi": "Nhận ra những người trong lều và diễn đạt lại lời khuyên của Zoe."}
+{"en": "Use the fairground scene to explain the message on the gingerbread heart.", "vi": "Dựa vào cảnh ở hội chợ để giải thích dòng chữ trên chiếc bánh gừng hình trái tim."}
+{"en": "Distinguish Emma’s spoken reply from what her behaviour might suggest.", "vi": "Phân biệt lời Emma nói với điều cử chỉ của cô có thể cho thấy."}
+{"en": "Identify both reasons for the dismissal and Henry’s offer afterwards.", "vi": "Tìm cả hai lý do bị đuổi việc và lời đề nghị của Henry sau đó."}
+{"en": "Compare the jobs Jack and Emma described with the work they actually did.", "vi": "So sánh công việc mà Jack và Emma kể với việc họ thực sự làm."}
+{"en": "Distinguish walking together from being a couple in the children’s dialogue.", "vi": "Phân biệt việc đi cùng nhau với việc là một đôi trong lời các em nhỏ."}
+{"en": "Recognise how the children use illness as an image for falling in love.", "vi": "Nhận ra các em dùng chuyện bị ốm để nói về việc phải lòng ai đó."}
+{"en": "Compare Ruby’s explanation of being in love with the mother’s explanation.", "vi": "So sánh cách Ruby và mẹ giải thích thế nào là yêu."}
+{"en": "Separate the points on Lily’s list from Mrs Gibson’s advice.", "vi": "Phân biệt các ý trong danh sách của Lily với lời khuyên của cô Gibson."}
+{"en": "Follow Lily’s plan for the glass and identify where she leaves it.", "vi": "Theo dõi dự định của Lily với chiếc lọ và tìm xem cô bé để nó ở đâu."}
+{"en": "Put the ingredients in sequence and identify what causes the surprise.", "vi": "Sắp xếp nguyên liệu theo thứ tự và tìm điều gây bất ngờ."}
+{"en": "Tell the dream apart from the events that really happened.", "vi": "Phân biệt giấc mơ với những chuyện đã thực sự xảy ra."}
+{"en": "Identify the clue that nearly gives Lily away and how Grace interprets it.", "vi": "Tìm chi tiết suýt làm lộ Lily và xem Grace hiểu nó thế nào."}
+{"en": "Track where the letter was hidden and when its absence is noticed.", "vi": "Lần theo chỗ giấu bức thư và lúc mọi người nhận ra nó biến mất."}
+{"en": "Distinguish the person on the phone from the writer of the notes.", "vi": "Phân biệt người gọi điện với người viết những mẩu giấy."}
+{"en": "Separate what Lily admits from what Grace denies.", "vi": "Phân biệt điều Lily thừa nhận với điều Grace chối."}
+{"en": "Use handwriting and spelling as clues to test Grace’s theory.", "vi": "Dựa vào nét chữ và chính tả để kiểm tra giả thuyết của Grace."}
+{"en": "Explain the change to the doorbell label and the intended result.", "vi": "Giải thích việc đổi tên trên chuông cửa và kết quả mong muốn."}
+{"en": "Trace how Lily’s feelings change during the conversation with Luke.", "vi": "Theo dõi cảm xúc của Lily thay đổi trong lúc nói chuyện với Luke."}
+{"en": "Reconstruct the arrival in Zurich and compare the expected greeting with the actual one.", "vi": "Dựng lại lúc đến Zürich và so sánh lời chào mong đợi với lời chào thực tế."}
+{"en": "Use the description of the kitchen to work out the meaning of a Swiss German word.", "vi": "Dựa vào đoạn tả căn bếp để đoán nghĩa một từ tiếng Đức Thuỵ Sĩ."}
+{"en": "Interpret the price at the kiosk and Jack’s reaction to the money transfer.", "vi": "Hiểu mức giá ở ki-ốt và phản ứng của Jack trước khoản tiền chuyển đến."}
+{"en": "Find out why the pair enter the basement and why they cannot leave.", "vi": "Tìm lý do hai người xuống tầng hầm và vì sao họ không ra được."}
+{"en": "Trace how the call for help reaches someone outside the room.", "vi": "Tìm xem lời kêu cứu đến được với người bên ngoài bằng cách nào."}
+{"en": "Explain the birthday custom and reconstruct who agrees to pay the bill.", "vi": "Giải thích phong tục sinh nhật và dựng lại xem ai đồng ý trả tiền."}
+{"en": "Distinguish the journey up the mountain from the walk at the top.", "vi": "Phân biệt đoạn đường lên núi với đoạn đi bộ trên đỉnh."}
+{"en": "Compare the watches by price and warranty and identify the problem at checkout.", "vi": "So sánh các đồng hồ theo giá và bảo hành, tìm vấn đề lúc thanh toán."}
+{"en": "Connect the message, the bank balance and Jack’s second visit to the shop.", "vi": "Liên hệ tin nhắn, số dư tài khoản và lần thứ hai Jack đến cửa hàng."}
+{"en": "Identify who owes money and how the proverb comments on the situation.", "vi": "Tìm xem ai nợ tiền và câu tục ngữ nói gì về tình huống đó."}
+{"en": "Compare the rules for a convincing review with Jack’s actual experience.", "vi": "So sánh quy tắc viết đánh giá cho đáng tin với trải nghiệm thật của Jack."}
+{"en": "Trace what Jack discovers about the profiles and what happens at his desk.", "vi": "Lần theo điều Jack phát hiện về các hồ sơ và chuyện xảy ra ở bàn làm việc của anh."}
+{"en": "Contrast Jack’s earlier assignments with the comments he now writes.", "vi": "Đối chiếu những việc Jack được giao trước đây với những bình luận anh viết bây giờ."}
+{"en": "Distinguish what Jack witnesses outside the office from what he learns at home.", "vi": "Phân biệt điều Jack chứng kiến ngoài văn phòng với điều anh biết khi về nhà."}
+{"en": "Follow the change of workplace and identify why a particular food matters to Oscar.", "vi": "Theo dõi việc đổi chỗ làm và tìm lý do một món ăn có ý nghĩa với Oscar."}
+{"en": "Use the phone call and the photo to explain what changes in Jack’s family.", "vi": "Dựa vào cuộc gọi và bức ảnh để giải thích điều thay đổi trong gia đình Jack."}
+{"en": "Connect the class film to the observation task and the bird in the tree.", "vi": "Liên hệ đoạn phim xem ở lớp với bài tập quan sát và con chim trên cây."}
+{"en": "Explain the purpose of the fence and buckets during the spring migration.", "vi": "Giải thích tác dụng của hàng rào và những chiếc xô trong mùa di cư mùa xuân."}
+{"en": "Identify the physical features used to distinguish frogs and toads.", "vi": "Tìm các đặc điểm hình dáng dùng để phân biệt ếch và cóc."}
+{"en": "Compare the enthusiasm in class with the conditions for joining the rescue.", "vi": "So sánh sự hào hứng trong lớp với điều kiện để tham gia giải cứu."}
+{"en": "Trace the sequence from the crash at the window to the visit to the vet.", "vi": "Theo dõi trình tự từ lúc va vào cửa sổ đến lúc đi khám thú y."}
+{"en": "Distinguish the vet’s findings from the conditions for keeping the bird temporarily.", "vi": "Phân biệt kết quả khám của bác sĩ thú y với điều kiện để tạm nuôi con chim."}
+{"en": "Identify why the expected helpers are missing and who steps in.", "vi": "Tìm lý do những người định giúp lại vắng mặt và ai đứng ra thay."}
+{"en": "Connect the family rule, the missing bird and the attempt to lure it back.", "vi": "Liên hệ quy định của gia đình, con chim mất tích và việc tìm cách dụ nó về."}
+{"en": "Explain how the second jackdaw changes Lily’s decision about the cage.", "vi": "Giải thích con quạ gáy xám thứ hai làm Lily đổi quyết định về chiếc lồng thế nào."}
+{"en": "Compare the neighbours’ responses and identify the purpose of the money collected.", "vi": "So sánh phản ứng của hàng xóm và tìm xem tiền quyên góp để làm gì."}
+{"en": "Contrast Lily’s intention with the warning she hears in the talk.", "vi": "Đối chiếu ý định của Lily với lời cảnh báo cô bé nghe trong buổi nói chuyện."}
+{"en": "Explain the choice of plants and animals for the new pond and Grace’s changing reaction.", "vi": "Giải thích việc chọn cây và con vật cho ao mới và phản ứng thay đổi dần của Grace."}
+{"en": "Identify what the final discovery changes about Lily’s earlier fear.", "vi": "Tìm xem phát hiện cuối cùng làm thay đổi nỗi sợ trước đó của Lily thế nào."}
+{"en": "Separate what a pilot can control from what remains uncertain and locate the event details.", "vi": "Phân biệt điều phi công điều khiển được với điều không chắc chắn và tìm thông tin về sự kiện."}
+{"en": "Follow the product timeline and explain how a brand name becomes a generic term.", "vi": "Theo dõi lịch sử sản phẩm và giải thích vì sao tên thương hiệu trở thành từ chung."}
+{"en": "Relate the publishing change to price, readership and the colours of the editions.", "vi": "Liên hệ thay đổi trong xuất bản với giá, độc giả và màu bìa các ấn bản."}
+{"en": "Distinguish the invention’s timeline from the date of the scene in the novel.", "vi": "Phân biệt lịch sử của phát minh với thời điểm của cảnh trong tiểu thuyết."}
+{"en": "Compare the roles of municipal collection, recycling and reuse.", "vi": "So sánh vai trò của việc thu gom rác của thành phố, tái chế và tái sử dụng."}
+{"en": "Classify regional differences in vocabulary, grammar and attitudes towards speakers.", "vi": "Phân loại khác biệt vùng miền về từ vựng, ngữ pháp và thái độ với người nói."}
+{"en": "Separate customs, stereotypes and rules in the examples given by the author.", "vi": "Phân biệt phong tục, định kiến và quy định trong các ví dụ của tác giả."}
+{"en": "Match everyday questions with the historical or economic explanations in the article.", "vi": "Ghép những câu hỏi đời thường với lời giải thích về lịch sử hay kinh tế trong bài."}
+{"en": "Distinguish search channels, warning signs and the documents requested for a viewing.", "vi": "Phân biệt kênh tìm nhà, dấu hiệu lừa đảo và giấy tờ cần có khi đi xem nhà."}
+{"en": "Identify the claims the article rejects and explain the role of mosquitoes in the food chain.", "vi": "Tìm những khẳng định bài báo bác bỏ và giải thích vai trò của muỗi trong chuỗi thức ăn."}
+{"en": "Weigh the view and rewards of tower life against daily routines and physical demands.", "vi": "Cân nhắc cảnh đẹp và niềm vui khi sống trên tháp với nếp sinh hoạt hằng ngày và sức lực phải bỏ ra."}
+{"en": "Distinguish the company’s stated aim from the worker’s personal experience.", "vi": "Phân biệt mục đích công ty nêu ra với trải nghiệm riêng của người lao động."}
+{"en": "Identify how everyday observations and other people’s comments explain Loriot’s appeal.", "vi": "Tìm xem những quan sát đời thường và nhận xét của người khác giải thích sức hút của Loriot thế nào."}
+{"en": "Trace the changes in the market business and explain why recruiting new sellers is difficult.", "vi": "Theo dõi những thay đổi của nghề bán hàng ở chợ và giải thích vì sao khó tìm người bán mới."}
+{"en": "Compare audience, rules and scoring across the card games in the article.", "vi": "So sánh đối tượng chơi, luật và cách tính điểm của các trò chơi bài trong bài."}
+{"en": "Separate the narrator’s taste from the marketing explanation for large eyes.", "vi": "Phân biệt sở thích của người kể với lời giải thích về tiếp thị cho những đôi mắt to."}
+{"en": "Compare Alice’s language choices with the researchers’ claims about bilingualism.", "vi": "So sánh cách Alice chọn ngôn ngữ với nhận định của các nhà nghiên cứu về song ngữ."}
+{"en": "English helps me at first. But I also want to speak German every day.", "vi": "Lúc đầu tiếng Anh giúp tôi. Nhưng tôi muốn ngày nào cũng nói cả tiếng Đức nữa."}
+{"en": "To me, bread rolls are typically German. On my street there is food from many countries.", "vi": "Với tôi, bánh mì tròn nhỏ là món đặc trưng của Đức. Phố tôi có đồ ăn của nhiều nước."}
+{"en": "The course is too boring for me. I like talking to others and acting out dialogues.", "vi": "Tôi thấy khoá học chán quá. Tôi thích nói chuyện với người khác và thích đóng hội thoại."}
+{"en": "Bright, small and cosy.", "vi": "Sáng sủa, nhỏ và ấm cúng."}
+{"en": "Yes, I have a mobile phone. I like taking photos. All the messages bother me.", "vi": "Có, tôi có điện thoại di động. Tôi thích chụp ảnh. Nhiều tin nhắn quá thì tôi thấy phiền."}
+{"en": "Yes, very much. I swim in the outdoor pool in our park.", "vi": "Có, rất thích. Tôi bơi ở bể bơi ngoài trời trong công viên gần nhà."}
+{"en": "Time is more important to me. Then I can see my friends often.", "vi": "Với tôi, thời gian quan trọng hơn. Như thế tôi có thể gặp bạn bè thường xuyên."}
+{"en": "Many people here heat their homes with gas. My flat has electric heating.", "vi": "Ở đây nhiều người sưởi nhà bằng khí đốt. Căn hộ của tôi sưởi bằng điện."}
+{"en": "I have a cat. I think little dogs are funny.", "vi": "Tôi nuôi một con mèo. Tôi thấy chó nhỏ rất ngộ nghĩnh."}
+{"en": "Maybe Sophie has a lot of work. I don’t know.", "vi": "Có thể Sophie nhiều việc. Tôi không biết."}
+{"en": "I go to the baggage desk. I show my boarding pass and describe my suitcase.", "vi": "Tôi đến quầy hành lý. Tôi đưa thẻ lên máy bay và tả chiếc va li của mình."}
+{"en": "Yes, in Germany there is Frankfurt am Main and Frankfurt an der Oder.", "vi": "Có, ở Đức có Frankfurt am Main và Frankfurt an der Oder."}
+{"en": "I listen to German every day. My best teacher is my friend Mia.", "vi": "Ngày nào tôi cũng nghe tiếng Đức. Người thầy tốt nhất của tôi là bạn Mia."}
+{"en": "In English I always say “you”. In German I use “du” with friends.", "vi": "Trong tiếng Anh tôi luôn nói “you”. Trong tiếng Đức, với bạn bè tôi dùng “du”."}
+{"en": "We have coffee with egg here. Many visitors find that strange.", "vi": "Ở đây có cà phê trứng. Nhiều khách du lịch thấy lạ."}
+{"en": "My favourite view is the sea. The water is so blue.", "vi": "Tôi thích nhất là ngắm biển. Nước xanh lắm."}
+{"en": "I would like to work in a hospital one day.", "vi": "Sau này tôi muốn làm việc ở bệnh viện."}
+{"en": "I would like to see my old school friend again. I miss her.", "vi": "Tôi muốn gặp lại cô bạn học cũ. Tôi nhớ bạn ấy."}
+{"en": "I feel nervous there in the evening. It is noisy and I don’t know anyone.", "vi": "Buổi tối ở đó tôi thấy lo. Ở đó ồn ào và tôi chẳng quen ai."}
+{"en": "I would like to take the bus to the seaside. It is cheap and I can sleep on the way.", "vi": "Tôi muốn đi xe buýt ra biển. Đi xe buýt rẻ và tôi có thể ngủ trên đường."}
+{"en": "The flat sounds cheap. I would call and ask why the rent is so low.", "vi": "Căn hộ nghe có vẻ rẻ. Tôi sẽ gọi điện hỏi vì sao tiền thuê thấp như vậy."}
+{"en": "Yes, if the hours are clear. I enjoy fixing things and want to save money.", "vi": "Có, nếu giờ làm rõ ràng. Tôi thích sửa đồ và muốn tiết kiệm tiền."}
+{"en": "We say “Moin” here. It means “hello”, even in the afternoon.", "vi": "Ở đây chúng tôi nói “Moin”. Từ đó nghĩa là “xin chào”, buổi chiều cũng nói."}
+{"en": "Yes, I mixed up “cherry” and “church”. My friend laughed and explained both words to me.", "vi": "Có, tôi đã nhầm “cherry” với “church”. Bạn tôi cười rồi giải thích cho tôi cả hai từ."}
+{"en": "I always wanted to be a vet because I enjoy working with animals.", "vi": "Tôi luôn muốn làm bác sĩ thú y vì tôi thích làm việc với động vật."}
+{"en": "I ring their doorbell and ask them to turn the music down.", "vi": "Tôi bấm chuông nhà họ và nhờ họ vặn nhỏ nhạc."}
+{"en": "Yes, we have a street with lots of bars. It gets very crowded at weekends.", "vi": "Có, ở chỗ tôi có một con phố nhiều quán bar. Cuối tuần ở đó rất đông."}
+{"en": "After a long night I like to have hot soup. I drink tea with it.", "vi": "Sau một đêm dài, tôi thích ăn súp nóng. Tôi uống trà kèm theo."}
+{"en": "Yes, I once wanted to quit. The journey to work was just too long.", "vi": "Có, có lần tôi muốn nghỉ việc. Đường đi làm xa quá."}
+{"en": "The ending surprises me. Jack has every right to leave, but I would have asked Chloe one more question.", "vi": "Kết thúc làm tôi bất ngờ. Jack có quyền bỏ đi, nhưng tôi thì sẽ hỏi Chloe thêm một câu."}
+{"en": "Yes, I had to enter the same numbers in a table every day. It was boring.", "vi": "Có, ngày nào tôi cũng phải nhập cùng những con số vào một bảng. Chán lắm."}
+{"en": "Yes, I sometimes find Bavarian hard to understand. For example, “Minga” means Munich.", "vi": "Có, đôi khi tôi thấy tiếng Bayern khó hiểu. Ví dụ “Minga” nghĩa là München."}
+{"en": "I like the riverside park best. I can read there in peace after work.", "vi": "Tôi thích nhất công viên bên sông. Ở đó tôi có thể yên tĩnh đọc sách sau giờ làm."}
+{"en": "Sometimes I miss the bus. Then I call the office straight away.", "vi": "Đôi khi tôi lỡ xe buýt. Khi đó tôi gọi ngay cho văn phòng."}
+{"en": "By the water I like fresh bread with cheese and tomatoes best.", "vi": "Khi ở bên bờ nước, tôi thích nhất là ăn bánh mì tươi với phô mai và cà chua."}
+{"en": "We often have rice, vegetables and fish. We drink tea or water with the meal.", "vi": "Nhà tôi hay ăn cơm, rau và cá. Trong bữa ăn chúng tôi uống trà hoặc nước."}
+{"en": "Yes, there is a street festival in spring. I like going because lots of bands play there.", "vi": "Có, mùa xuân có một lễ hội đường phố. Tôi thích đến đó vì có nhiều ban nhạc biểu diễn."}
+{"en": "I am a little afraid of heights. I still enjoy riding the Ferris wheel with friends.", "vi": "Tôi hơi sợ độ cao. Dù vậy, tôi vẫn thích đi vòng đu quay với bạn bè."}
+{"en": "I would be shocked at first. Then I would ask why and look for a new job.", "vi": "Lúc đầu tôi sẽ sốc. Sau đó tôi sẽ hỏi lý do và tìm việc mới."}
+{"en": "Maybe Jack wanted to impress Emma. He probably thought she would find his job boring.", "vi": "Có thể Jack muốn gây ấn tượng với Emma. Chắc anh ấy nghĩ cô sẽ thấy công việc của mình nhàm chán."}
+{"en": "Yes, I walk to school with two friends. If someone laughs, I simply say we go the same way.", "vi": "Có, tôi đi bộ đến trường với hai người bạn. Ai cười thì tôi chỉ nói là chúng tôi đi cùng đường."}
+{"en": "They write little notes or share their sandwiches. Some are very shy too.", "vi": "Các bạn ấy viết giấy cho nhau hoặc chia nhau bánh mì. Một số bạn cũng rất ngại ngùng."}
+{"en": "You often think about someone. When you see them, you feel happy and perhaps a bit nervous.", "vi": "Mình hay nghĩ đến một người. Khi gặp người đó, mình vui và có lẽ hơi hồi hộp."}
+{"en": "My grandma showed me how she makes her noodle soup. Her recipe is in my notebook now.", "vi": "Bà đã chỉ cho tôi cách bà nấu món mì nước. Giờ công thức của bà nằm trong sổ của tôi."}
+{"en": "Yes, I said I had to study. I wanted some quiet time to make a gift for my sister.", "vi": "Có, tôi nói là tôi phải học bài. Tôi muốn yên tĩnh một lúc để làm quà tặng em gái."}
+{"en": "Yes, I made a salad with mango, cucumber and mint. I added a little lemon juice.", "vi": "Có, tôi đã làm món xa-lát xoài, dưa chuột và bạc hà. Tôi cho thêm chút nước chanh."}
+{"en": "Yes, everyone in my class had colourful pens. So I bought some too.", "vi": "Có, trong lớp tôi ai cũng có bút màu sặc sỡ. Thế là tôi cũng mua vài cái."}
+{"en": "I would prefer a short, honest letter. What matters to me is what the other person really thinks.", "vi": "Tôi thích một bức thư ngắn và chân thành hơn. Điều quan trọng với tôi là người kia thật sự nghĩ gì."}
+{"en": "I would search my bag first. Then I would ask Grace if she had seen the letter.", "vi": "Tôi sẽ tìm trong túi trước. Sau đó tôi sẽ hỏi Grace xem có thấy bức thư không."}
+{"en": "I would have been very embarrassed. I would have apologised and then talked to Lily.", "vi": "Tôi mà ở vào hoàn cảnh đó thì ngượng lắm. Tôi sẽ xin lỗi rồi nói chuyện với Lily."}
+{"en": "Yes, I told a friend a secret. She listened and kept it to herself.", "vi": "Có, tôi đã kể cho một người bạn một bí mật. Bạn ấy lắng nghe và giữ kín."}
+{"en": "I would wait until the break and then read the letter somewhere quiet.", "vi": "Tôi sẽ đợi đến giờ ra chơi rồi tìm chỗ yên tĩnh để đọc thư."}
+{"en": "The idea is clever but a bit mean. I would not have thought of it.", "vi": "Ý tưởng đó thông minh nhưng hơi ác. Tôi chắc không nghĩ ra được."}
+{"en": "I think they will meet again tomorrow. Perhaps this time they will walk to school together on purpose.", "vi": "Tôi nghĩ ngày mai hai bạn sẽ lại gặp nhau. Có khi lần này hai bạn cố ý đi cùng nhau đến trường."}
+{"en": "We often shake hands where I live. Three kisses on the cheek would feel unusual to me at a first meeting.", "vi": "Ở chỗ tôi, người ta thường bắt tay. Mới gặp lần đầu mà hôn má ba cái thì tôi thấy lạ."}
+{"en": "In Vietnamese, “người” is difficult for many learners. It starts with a sound they only know at the end of a word.", "vi": "Trong tiếng Việt, từ “người” khó với nhiều người học. Từ này bắt đầu bằng một âm mà họ chỉ biết ở cuối từ."}
+{"en": "A small bottle of water at a kiosk costs about one euro where I live. I think that is reasonable when I am out.", "vi": "Ở chỗ tôi, một chai nước nhỏ ở ki-ốt giá khoảng một euro. Đi đường mà mua giá đó thì tôi thấy hợp lý."}
+{"en": "There is an evacuation plan on every floor of my school. I don’t know where the public shelters are, though.", "vi": "Trường tôi tầng nào cũng có sơ đồ thoát hiểm. Nhưng tôi không biết các hầm trú ẩn công cộng ở đâu."}
+{"en": "I only know my own number and my mother’s by heart. All the others are stored on my phone.", "vi": "Tôi chỉ thuộc số của mình và số của mẹ. Các số khác đều lưu trong điện thoại."}
+{"en": "Where I live, people say a wish will not come true if you reveal it after blowing out the candles.", "vi": "Ở chỗ tôi, người ta nói rằng thổi nến xong mà nói ra điều ước thì điều ước sẽ không thành."}
+{"en": "I go to the woods almost every Sunday. I can hear the birds much better there than on my street.", "vi": "Gần như chủ nhật nào tôi cũng vào rừng. Ở đó tôi nghe chim hót rõ hơn nhiều so với ở phố tôi."}
+{"en": "I prefer to pay a little more for shoes if they last. With T-shirts, I don’t care about the brand.", "vi": "Giày bền thì tôi sẵn sàng trả thêm một chút. Còn áo phông thì tôi không quan tâm đến nhãn hiệu."}
+{"en": "I mostly use WhatsApp. Because of the time difference, I often send voice messages to friends abroad.", "vi": "Tôi chủ yếu dùng WhatsApp. Vì lệch múi giờ, tôi hay gửi tin nhắn thoại cho bạn bè ở nước ngoài."}
+{"en": "An acquaintance once took months to pay me back. Now I agree on a firm date in advance.", "vi": "Có lần một người quen mấy tháng sau mới trả tiền tôi. Từ đó tôi luôn hẹn trước một ngày cụ thể."}
+{"en": "I mainly read the latest reviews. If several guests describe the same problem, I take it more seriously.", "vi": "Tôi chủ yếu đọc những đánh giá mới nhất. Nếu nhiều khách cùng nói đến một vấn đề thì tôi để tâm hơn."}
+{"en": "It hasn’t happened to me yet. I would take a screenshot and report the profile to the platform.", "vi": "Tôi chưa gặp chuyện đó. Nếu gặp, tôi sẽ chụp màn hình rồi báo cáo tài khoản đó với nền tảng."}
+{"en": "I would first explain why I find the task problematic. If nothing changed, I would resign.", "vi": "Trước tiên tôi sẽ giải thích vì sao tôi thấy nhiệm vụ này có vấn đề. Nếu không có gì thay đổi, tôi sẽ xin nghỉ việc."}
+{"en": "I would feel unsettled and worry about my job. Even so, I would not spread rumours.", "vi": "Tôi sẽ thấy bất an và lo cho công việc của mình. Dù vậy, tôi sẽ không tung tin đồn."}
+{"en": "I worked in a small restaurant over the summer. The hardest part was remembering several orders at once.", "vi": "Mùa hè tôi làm ở một nhà hàng nhỏ. Khó nhất là phải nhớ nhiều món khách gọi cùng lúc."}
+{"en": "Yes, I like going to the Christmas market with friends. We share some potato pancakes and drink hot apple juice.", "vi": "Có, tôi thích đi chợ Giáng sinh với bạn bè. Chúng tôi chia nhau bánh khoai tây chiên và uống nước táo nóng."}
+{"en": "I often see sparrows in the park and sometimes a heron. I only recently learnt the word “Reiher”.", "vi": "Ở công viên tôi hay thấy chim sẻ, đôi khi thấy cả một con diệc. Từ “Reiher” thì tôi mới học gần đây."}
+{"en": "Yes, if I can go to bed early the night before. I would love to see how many animals we can save together.", "vi": "Có, nếu tối hôm trước tôi được đi ngủ sớm. Tôi rất muốn xem chúng tôi cùng nhau cứu được bao nhiêu con vật."}
+{"en": "I am afraid of big spiders. I think it is because they move so suddenly.", "vi": "Tôi sợ nhện to. Chắc là vì chúng di chuyển đột ngột quá."}
+{"en": "A friend helped me with my last school project. I wrote the texts and he took the photos.", "vi": "Một người bạn đã giúp tôi làm dự án gần đây ở trường. Tôi viết bài còn bạn ấy chụp ảnh."}
+{"en": "I would bring my cat inside and call a wild bird rescue centre. I could describe the situation in detail there.", "vi": "Tôi sẽ đưa mèo của mình vào nhà và gọi cho trạm cứu hộ chim hoang dã. Ở đó tôi có thể tả rõ tình hình."}
+{"en": "I once found an injured pigeon. I called an animal rescue service and waited until someone arrived.", "vi": "Có lần tôi thấy một con bồ câu bị thương. Tôi đã gọi cho đội cứu hộ động vật và đợi đến khi có người tới."}
+{"en": "I would not have set off alone. I would have asked an adult first if they had time to come with me.", "vi": "Tôi sẽ không đi một mình. Tôi sẽ hỏi người lớn trước xem có ai có thời gian đi cùng không."}
+{"en": "As a child I climbed a tall tree even though I wasn’t allowed to. My parents were afraid I might fall.", "vi": "Hồi nhỏ tôi từng trèo lên một cái cây cao dù không được phép. Bố mẹ sợ tôi ngã."}
+{"en": "Our dog has figured out how to open doors. He jumps up and pushes the handle down with his paw.", "vi": "Con chó nhà tôi biết cách mở cửa. Nó nhảy lên rồi lấy chân ấn tay nắm cửa xuống."}
+{"en": "We sold homemade cakes at a school fair. We used the money to support an animal shelter.", "vi": "Chúng tôi đã bán bánh tự làm ở hội trường. Số tiền đó chúng tôi dùng để ủng hộ một trạm nuôi giữ động vật."}
+{"en": "I wanted to help a friend tidy up and threw away her notes. I had mistaken them for waste paper.", "vi": "Tôi muốn giúp bạn dọn dẹp nhưng lại vứt mất giấy ghi chép của bạn ấy. Tôi tưởng đó là giấy bỏ đi."}
+{"en": "I would choose a wildflower meadow because I like watching butterflies. I would also have to mow less often.", "vi": "Tôi sẽ chọn bãi hoa dại vì tôi thích ngắm bướm. Với lại tôi cũng đỡ phải cắt cỏ thường xuyên."}
+{"en": "I like how Lily keeps going even after a mistake. I would like to help with a bird count.", "vi": "Tôi thích cách Lily không bỏ cuộc kể cả sau khi mắc lỗi. Tôi muốn tham gia một đợt đếm chim."}
+{"en": "A balloon flight appeals to me because it offers an unusual view of the landscape. I would find the uncertainty about the landing spot a little unsettling, though.", "vi": "Tôi muốn thử đi khinh khí cầu vì được ngắm cảnh từ một góc nhìn khác lạ. Nhưng không biết trước sẽ đáp xuống đâu thì tôi thấy hơi bất an."}
+{"en": "In my family we often say “Tesa” when we mean sticky tape. The actual brand on the roll hardly matters.", "vi": "Nhà tôi hay nói “Tesa” khi muốn nói đến băng dính. Trên cuộn băng ghi nhãn hiệu gì thì hầu như không quan trọng."}
+{"en": "I have read “The Metamorphosis”. From Vietnam I would recommend “The Tale of Kiều” because it shows how deeply family duties can shape a life.", "vi": "Tôi đã đọc “Hoá thân”. Trong các tác phẩm Việt Nam, tôi muốn giới thiệu “Truyện Kiều”, vì tác phẩm cho thấy chữ hiếu có thể chi phối cả một đời người sâu sắc thế nào."}
+{"en": "At many beaches here you can rent low deckchairs with a large parasol. Unlike a hooded beach chair, they are open at the sides.", "vi": "Ở nhiều bãi biển chỗ tôi có thể thuê ghế nằm thấp kèm ô lớn. Khác với ghế mây có mái che, loại này để trống hai bên."}
+{"en": "Paper and glass are collected separately here. There is a collection point for old furniture where you can also drop off pieces that are still usable.", "vi": "Ở chỗ tôi, giấy và thuỷ tinh được thu gom riêng. Với đồ gỗ cũ có một điểm thu nhận, đồ nào còn dùng được cũng có thể mang đến đó."}
+{"en": "In Vietnam I often hear “ngô” in the north and “bắp” more in the south. Both mean corn, but the choice of word sometimes reveals where someone grew up.", "vi": "Ở Việt Nam, tôi hay nghe miền Bắc nói “ngô”, còn miền Nam thường nói “bắp”. Hai từ cùng chỉ một thứ, nhưng đôi khi cách dùng từ cho biết người ta lớn lên ở đâu."}
+{"en": "In our building we are expected to keep quiet after ten at night. The nearby shops, on the other hand, have very different opening hours.", "vi": "Ở toà nhà của tôi, sau mười giờ tối phải giữ yên lặng. Còn các cửa hàng gần đó thì giờ mở cửa rất khác nhau."}
+{"en": "I was most interested in the question about inexpensive toiletries. Here too, many customers compare prices across several chains before buying anything.", "vi": "Tôi thấy thú vị nhất là câu hỏi về đồ vệ sinh cá nhân giá rẻ. Ở chỗ tôi cũng vậy, nhiều khách so sánh giá của mấy chuỗi cửa hàng rồi mới mua."}
+{"en": "Here people often find flats through friends or local groups. As in the text, good offers go quickly, but in my case a direct phone call was enough to arrange a viewing.", "vi": "Ở chỗ tôi, người ta thường tìm được nhà qua bạn bè hoặc các nhóm trong khu. Giống như trong bài, chỗ tốt hết rất nhanh, nhưng tôi chỉ cần gọi điện trực tiếp là hẹn được ngày xem nhà."}
+{"en": "Since I put a screen on my bedroom window, fewer mosquitoes have come in. Many people in my family also use a mosquito net over the bed.", "vi": "Từ khi tôi gắn lưới ở cửa sổ phòng ngủ, muỗi vào ít hơn. Nhiều người trong nhà tôi còn mắc màn khi ngủ."}
+{"en": "I would love to stay there for a weekend. In the long run the climb would be too tiring, even though the view makes up for a lot.", "vi": "Tôi rất muốn ở đó một dịp cuối tuần. Ở lâu dài thì leo lên leo xuống mệt quá, dù cảnh đẹp cũng bù lại được nhiều."}
+{"en": "I would try an exoskeleton at work if I had to carry heavy boxes regularly. In the garden I would value freedom of movement more.", "vi": "Tôi sẽ thử dùng khung trợ lực ở chỗ làm nếu thường xuyên phải khiêng thùng nặng. Còn khi làm vườn thì tôi coi trọng việc cử động thoải mái hơn."}
+{"en": "Yes, some comedians here act out ordinary family conversations. An exaggerated pause is often enough for the audience to realise how absurd the situation is.", "vi": "Có, một số nghệ sĩ hài ở chỗ tôi diễn lại những cuộc trò chuyện bình thường trong gia đình. Thường chỉ cần một quãng im lặng quá đà là khán giả nhận ra tình huống vô lý đến mức nào."}
+{"en": "At our weekly market, vendors call out their prices early in the morning. It gets especially loud near closing time when they want to sell the remaining fruit.", "vi": "Ở chợ phiên hằng tuần chỗ tôi, người bán rao giá từ sáng sớm. Lúc sắp tan chợ thì ồn nhất, vì họ muốn bán nốt chỗ trái cây còn lại."}
+{"en": "On Friday evenings I play cards with friends in a small café. We usually choose Uno because new guests can join in after a brief explanation.", "vi": "Tối thứ sáu tôi chơi bài với bạn bè ở một quán cà phê nhỏ. Chúng tôi thường chọn Uno vì người mới chỉ cần nghe giải thích qua là chơi được."}
+{"en": "I prefer soft toys with small eyes. As a child I had a stuffed rabbit whose ears were completely worn out after a few years.", "vi": "Tôi thích thú bông mắt nhỏ hơn. Hồi nhỏ tôi có một con thỏ bông, được vài năm thì tai nó sờn hết."}
+{"en": "I speak Vietnamese and English and am learning German. When I hurt myself, I usually cry out in Vietnamese, even if I was just speaking English.", "vi": "Tôi nói tiếng Việt, tiếng Anh và đang học tiếng Đức. Lúc bị đau tôi thường kêu bằng tiếng Việt, kể cả khi vừa nói tiếng Anh."}
+{"en": "The passage does not establish a cousin living in Berlin. Use only information from this reading.", "vi": "Bài không cho biết có người anh em họ sống ở Berlin. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish Jack’s opinion of currywurst. Use only information from this reading.", "vi": "Bài không cho biết Jack nghĩ gì về món currywurst. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Jack owns a dog. Use only information from this reading.", "vi": "Bài không cho biết Jack có nuôi chó hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish Sophie’s taste in heavy metal. Use only information from this reading.", "vi": "Bài không cho biết Sophie có thích nhạc heavy metal hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish the number of children Sophie’s sister has. Use only information from this reading.", "vi": "Bài không cho biết chị em gái của Sophie có mấy người con. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish Kevin’s swimming ability. Use only information from this reading.", "vi": "Bài không cho biết Kevin bơi giỏi hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Henry lives in a hotel. Use only information from this reading.", "vi": "Bài không cho biết Henry có sống ở khách sạn hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish the day of the week when coal is delivered. Use only information from this reading.", "vi": "Bài không cho biết than được giao vào thứ mấy. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish the dog’s name. Use only information from this reading.", "vi": "Bài không cho biết tên con chó là gì. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Sophie has a boyfriend in Stockholm. Use only information from this reading.", "vi": "Bài không cho biết Sophie có bạn trai ở Stockholm hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish how hungry Jack is. Use only information from this reading.", "vi": "Bài không cho biết Jack đói đến mức nào. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Henry has a cat. Use only information from this reading.", "vi": "Bài không cho biết Henry có nuôi mèo hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish the colour of Jack’s winter coat. Use only information from this reading.", "vi": "Bài không cho biết áo khoác mùa đông của Jack màu gì. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish Rachel’s exact age. Use only information from this reading.", "vi": "Bài không cho biết Rachel chính xác bao nhiêu tuổi. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish Rachel’s favourite kind of beer. Use only information from this reading.", "vi": "Bài không cho biết Rachel thích loại bia nào nhất. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Jack has worked in the tower. Use only information from this reading.", "vi": "Bài không cho biết Jack đã từng làm việc trong toà tháp hay chưa. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Jack dislikes spaghetti. Use only information from this reading.", "vi": "Bài không cho biết Jack có ghét món mì spaghetti hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Mike is hungry. Use only information from this reading.", "vi": "Bài không cho biết Mike có đói hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Henry already knows the man. Use only information from this reading.", "vi": "Bài không cho biết Henry có quen người đàn ông đó từ trước hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Jack has an uncle working as a tour guide. Use only information from this reading.", "vi": "Bài không cho biết Jack có người chú làm hướng dẫn viên du lịch hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Chloe is from Berlin. Use only information from this reading.", "vi": "Bài không cho biết Chloe có phải người Berlin hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish a cat called Mimi. Use only information from this reading.", "vi": "Bài không cho biết có con mèo nào tên Mimi. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Mr Brown owns a dog. Use only information from this reading.", "vi": "Bài không cho biết ông Brown có nuôi chó hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Emma has a new boyfriend. Use only information from this reading.", "vi": "Bài không cho biết Emma có bạn trai mới hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish Mr Brown’s number of children. Use only information from this reading.", "vi": "Bài không cho biết ông Brown có mấy người con. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish how well Amy knows Mr Baker. Use only information from this reading.", "vi": "Bài không cho biết Amy quen ông Baker đến mức nào. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish the age at which Amy first played guitar. Use only information from this reading.", "vi": "Bài không cho biết Amy chơi đàn ghi-ta lần đầu lúc mấy tuổi. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Amy has two children. Use only information from this reading.", "vi": "Bài không cho biết Amy có hai con hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Mrs Hunter has two children. Use only information from this reading.", "vi": "Bài không cho biết bà Hunter có hai con hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish Emma’s birthday month. Use only information from this reading.", "vi": "Bài không cho biết Emma sinh vào tháng mấy. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish Mr Mitchell’s number of children. Use only information from this reading.", "vi": "Bài không cho biết ông Mitchell có mấy người con. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Ben has a cat. Use only information from this reading.", "vi": "Bài không cho biết Ben có nuôi mèo hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Jack took surfing lessons as a child. Use only information from this reading.", "vi": "Bài không cho biết hồi nhỏ Jack có học lướt sóng hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish Emma’s exact age. Use only information from this reading.", "vi": "Bài không cho biết Emma chính xác bao nhiêu tuổi. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish a school swimming competition. Use only information from this reading.", "vi": "Bài không cho biết trường có cuộc thi bơi. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish a year Zoe spent in England. Use only information from this reading.", "vi": "Bài không cho biết Zoe từng sống một năm ở Anh. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish Emma’s past experience of baking gingerbread. Use only information from this reading.", "vi": "Bài không cho biết Emma đã từng làm bánh gừng hay chưa. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish how often Jack rode a Ferris wheel as a child. Use only information from this reading.", "vi": "Bài không cho biết hồi nhỏ Jack có hay đi vòng đu quay hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Jack’s mother knows Emma. Use only information from this reading.", "vi": "Bài không cho biết mẹ của Jack có quen Emma hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish Emma’s place of birth. Use only information from this reading.", "vi": "Bài không cho biết Emma sinh ra ở đâu. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Luke has a younger sister. Use only information from this reading.", "vi": "Bài không cho biết Luke có em gái hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish the colour of the ink Ruby uses at home. Use only information from this reading.", "vi": "Bài không cho biết ở nhà Ruby dùng mực màu gì. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish where the parents first met. Use only information from this reading.", "vi": "Bài không cho biết bố mẹ gặp nhau lần đầu ở đâu. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Mrs Gibson has a dog. Use only information from this reading.", "vi": "Bài không cho biết cô Gibson có nuôi chó hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Sam dislikes grape juice. Use only information from this reading.", "vi": "Bài không cho biết Sam có ghét nước nho hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish a potion made by Lily’s mother as a child. Use only information from this reading.", "vi": "Bài không cho biết hồi nhỏ mẹ của Lily từng pha một món thuốc phép. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish where Grace keeps letters at home. Use only information from this reading.", "vi": "Bài không cho biết ở nhà Grace cất thư ở đâu. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish the colour of Grace’s desk. Use only information from this reading.", "vi": "Bài không cho biết bàn học của Grace màu gì. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish a blue bicycle belonging to Mrs Foster. Use only information from this reading.", "vi": "Bài không cho biết cô Foster có một chiếc xe đạp màu xanh. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish where the head teacher lives. Use only information from this reading.", "vi": "Bài không cho biết hiệu trưởng sống ở đâu. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Grace keeps a daily diary. Use only information from this reading.", "vi": "Bài không cho biết Grace có viết nhật ký hằng ngày hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Grace has an older brother. Use only information from this reading.", "vi": "Bài không cho biết Grace có anh trai hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Mrs Foster has a cat. Use only information from this reading.", "vi": "Bài không cho biết cô Foster có nuôi mèo hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish how many siblings Luke has. Use only information from this reading.", "vi": "Bài không cho biết Luke có mấy anh chị em. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Aunt Molly has a cat. Use only information from this reading.", "vi": "Bài không cho biết dì Molly có nuôi mèo hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Aunt Molly has a dog. Use only information from this reading.", "vi": "Bài không cho biết dì Molly có nuôi chó hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish the number of siblings Emma has. Use only information from this reading.", "vi": "Bài không cho biết Emma có mấy anh chị em. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish the year the shelter was built. Use only information from this reading.", "vi": "Bài không cho biết hầm trú ẩn được xây năm nào. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish the police officer’s knowledge of Italian. Use only information from this reading.", "vi": "Bài không cho biết viên cảnh sát có biết tiếng Ý hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Natalie has a brother. Use only information from this reading.", "vi": "Bài không cho biết Natalie có anh em trai hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish a childhood hike with Jack’s parents. Use only information from this reading.", "vi": "Bài không cho biết hồi nhỏ Jack từng đi leo núi với bố mẹ. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish the salesperson’s surname. Use only information from this reading.", "vi": "Bài không cho biết người bán hàng họ gì. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish the exact purchase price of the phone. Use only information from this reading.", "vi": "Bài không cho biết chiếc điện thoại được mua với giá chính xác bao nhiêu. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish Mr Parker’s profession. Use only information from this reading.", "vi": "Bài không cho biết ông Parker làm nghề gì. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Jack has a car in Dresden. Use only information from this reading.", "vi": "Bài không cho biết Jack có ô tô ở Dresden hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish how Mr Bennett travels to work. Use only information from this reading.", "vi": "Bài không cho biết ông Bennett đi làm bằng phương tiện gì. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish Oscar’s Sunday meals with his parents. Use only information from this reading.", "vi": "Bài không cho biết chủ nhật Oscar ăn cơm với bố mẹ. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish Mr Stewart’s former profession. Use only information from this reading.", "vi": "Bài không cho biết trước đây ông Stewart làm nghề gì. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish Oscar’s cooking ability. Use only information from this reading.", "vi": "Bài không cho biết Oscar nấu ăn giỏi hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish the baby’s weight. Use only information from this reading.", "vi": "Bài không cho biết em bé nặng bao nhiêu. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Mrs Foster owns a dog. Use only information from this reading.", "vi": "Bài không cho biết cô Foster có nuôi chó hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Erin owns two cats. Use only information from this reading.", "vi": "Bài không cho biết Erin có nuôi hai con mèo hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Erin is a biologist. Use only information from this reading.", "vi": "Bài không cho biết Erin có phải nhà sinh vật học hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Grace’s mother dislikes dogs. Use only information from this reading.", "vi": "Bài không cho biết mẹ của Grace có ghét chó hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Grandpa used to be a vet. Use only information from this reading.", "vi": "Bài không cho biết ông có từng là bác sĩ thú y hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish Pippa’s exact age. Use only information from this reading.", "vi": "Bài không cho biết Pippa chính xác bao nhiêu tuổi. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish how many siblings Grace has. Use only information from this reading.", "vi": "Bài không cho biết Grace có mấy anh chị em. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish a birdcage as Lily’s last birthday present. Use only information from this reading.", "vi": "Bài không cho biết Lily được tặng lồng chim vào sinh nhật vừa rồi. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Grandpa has his own garden pond. Use only information from this reading.", "vi": "Bài không cho biết ông có ao riêng trong vườn hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish Mr Walker’s marital status. Use only information from this reading.", "vi": "Bài không cho biết ông Walker đã kết hôn hay chưa. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Mr Walker also owns a dog. Use only information from this reading.", "vi": "Bài không cho biết ông Walker có nuôi cả chó hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Grandpa used to work at a garden centre. Use only information from this reading.", "vi": "Bài không cho biết ông có từng làm ở trung tâm cây cảnh hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish a plan for Mr Walker to move in autumn. Use only information from this reading.", "vi": "Bài không cho biết ông Walker định chuyển nhà vào mùa thu. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish the precise starting time of the evening event. Use only information from this reading.", "vi": "Bài không cho biết buổi tối đó chính xác mấy giờ bắt đầu. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish the colour of the first packs. Use only information from this reading.", "vi": "Bài không cho biết những gói đầu tiên màu gì. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether audio editions are available. Use only information from this reading.", "vi": "Bài không cho biết có bản sách nói hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish Wilhelm Bartelmann’s number of children. Use only information from this reading.", "vi": "Bài không cho biết Wilhelm Bartelmann có mấy người con. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish a five-euro fee per visit. Use only information from this reading.", "vi": "Bài không cho biết mỗi lượt vào phải trả năm euro. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish where Stefan Dollinger studied. Use only information from this reading.", "vi": "Bài không cho biết Stefan Dollinger học đại học ở đâu. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish the cheapest day for breakfast. Use only information from this reading.", "vi": "Bài không cho biết ngày nào ăn sáng rẻ nhất. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish the current number of Aldi branches. Use only information from this reading.", "vi": "Bài không cho biết Aldi hiện có bao nhiêu chi nhánh. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish the average rent for a two-room flat in Bremen. Use only information from this reading.", "vi": "Bài không cho biết căn hộ hai phòng ở Bremen có giá thuê trung bình bao nhiêu. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish the age at which the biologist first examined a mosquito. Use only information from this reading.", "vi": "Bài không cho biết nhà sinh vật học nghiên cứu muỗi lần đầu lúc mấy tuổi. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether the tower keeper has a dog. Use only information from this reading.", "vi": "Bài không cho biết người gác tháp có nuôi chó hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish a company site in Brazil. Use only information from this reading.", "vi": "Bài không cho biết công ty có cơ sở ở Brazil. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Loriot directed operas. Use only information from this reading.", "vi": "Bài không cho biết Loriot có từng đạo diễn opera hay không. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish Aale-Dieter’s number of children. Use only information from this reading.", "vi": "Bài không cho biết Aale-Dieter có mấy người con. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish the print run of the first German edition of Uno. Use only information from this reading.", "vi": "Bài không cho biết bản tiếng Đức đầu tiên của Uno in bao nhiêu bộ. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish how many stuffed rabbits the child owns. Use only information from this reading.", "vi": "Bài không cho biết đứa trẻ có bao nhiêu con thỏ bông. Chỉ dùng thông tin trong bài này."}
+{"en": "The passage does not establish whether Alice has a brother. Use only information from this reading.", "vi": "Bài không cho biết Alice có anh em trai hay không. Chỉ dùng thông tin trong bài này."}

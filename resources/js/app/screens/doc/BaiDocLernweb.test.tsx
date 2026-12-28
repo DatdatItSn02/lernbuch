@@ -110,6 +110,17 @@ describe('Bài đọc nhập (Đức–Anh đợt 4)', () => {
         });
     });
 
+    it('giao diện có bản dịch: câu từ vựng hiện nghĩa đã dịch, gửi chấm vẫn là chữ gốc; mục tiêu, ghi chú gắn đúng tiếng', async () => {
+        const dich = { ...baiMau, objective: 'Hiểu một ngày ở bên hồ.', questions: [{ ...CAU[2], options_text: ['biển', 'hồ', 'sông', 'đồi'] }] };
+        const kq: Tuyen = () => ({ json: { data: { correct: 1, total: 1, saved: true, results: [{ question_id: 23, correct: true, answer: 'lake', evidence: null, note: 'Bài có nói đến hồ.' }] } } });
+        const goi = await mo({ 'GET /api/v1/doc/7': () => ({ json: { data: dich } }), 'POST /api/v1/doc/7/kiem-cau': kiemTheo(kq), 'POST /api/v1/doc/7/tra-loi': kq });
+        expect(screen.getByText('Hiểu một ngày ở bên hồ.').getAttribute('lang')).toBe('vi');
+        expect(screen.queryByRole('radio', { name: 'lake' })).toBeNull();
+        await lamCau(chonO('hồ'));
+        await screen.findByRole('heading', { name: '1/1 câu đúng' });
+        expect(goi.find((g) => g.url.endsWith('/tra-loi'))?.body).toEqual({ answers: [{ question_id: 23, choice: 'lake' }] });
+    });
+
     const lamHet = async () => {
         await lamCau(chonO('Không có trong bài'));
         await lamCau(() => {

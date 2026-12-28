@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Support\BanDichAnh;
 use App\Support\KhoaHocChuong;
 use App\Support\Noi\BoDeNoi;
 use Illuminate\Http\JsonResponse;
@@ -22,7 +23,7 @@ class BoDeNoiController extends Controller
     {
         $user = $this->nguoiDung($request);
 
-        return response()->json(['data' => BoDeNoi::chiTiet($user, BoDeNoi::lay($user, $ma))]);
+        return response()->json(['data' => BanDichAnh::cay(BoDeNoi::chiTiet($user, BoDeNoi::lay($user, $ma)), ['guide', 'pass_rule', 'desc'])]);
     }
 
     public function xong(Request $request, string $ma, string $so): JsonResponse

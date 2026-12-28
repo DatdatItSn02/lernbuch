@@ -2,6 +2,7 @@ import { useId, useRef, useState } from 'react';
 import { DuoiO } from '../../components/ThanhNhap';
 import { O_GO_DUC } from '../../lib/banPhim';
 import type { CauHoiDoc } from '../../lib/doc';
+import { tiengDich } from '../../lib/soanMd';
 import { t } from '../../i18n';
 
 const LE = 'px-5 md:px-8';
@@ -61,7 +62,7 @@ function MotCau({ q }: { q: CauHoiDoc }) {
                     <p className="text-label font-semibold text-ink-2">{t('doc.baiMau')}</p>
                     <p lang="de">{q.sample?.de}</p>
                     {q.sample?.en && (
-                        <p lang="en" className="text-ink-2">
+                        <p lang={tiengDich(q.sample.en)} className="text-ink-2">
                             {q.sample.en}
                         </p>
                     )}

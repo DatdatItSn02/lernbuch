@@ -420,7 +420,7 @@
    "id": "TR-A1-001",
    "level": "A1",
    "mode": "translation",
-   "topic": "Familie",
+   "topic": "family_life",
    "prompt_en": "My brother is tall.",
    "answer_de": "Mein Bruder ist groß.",
    "accepted_answers_de": [
@@ -436,7 +436,7 @@
    "id": "TR-A1-002",
    "level": "A1",
    "mode": "translation",
-   "topic": "Familie",
+   "topic": "family_life",
    "prompt_en": "We live in Bonn.",
    "answer_de": "Wir wohnen in Bonn.",
    "accepted_answers_de": [
@@ -452,7 +452,7 @@
    "id": "TR-A1-003",
    "level": "A1",
    "mode": "translation",
-   "topic": "Familie",
+   "topic": "family_life",
    "prompt_en": "Her name is Anna.",
    "answer_de": "Sie heißt Anna.",
    "accepted_answers_de": [

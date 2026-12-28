@@ -136,6 +136,54 @@ final class BanDichAnh
         return $en === null || $this->ban === [] ? $en : ($this->tim(self::khoaCap($de, $en)) ?? $this->mot($en));
     }
 
+    /**
+     * Dịch các trường chữ của một mảng sắp trả cho app, ở mọi tầng, một truy vấn: trường tên nằm trong $truong là chữ trơn; trường 'en' nằm
+     * cạnh câu tiếng Đức ('de' hay 'text') là cặp (câu đọc theo, bảng từ của bài đọc, bài mẫu). Chữ chưa có bản dịch giữ nguyên.
+     *
+     * @param  array<array-key, mixed>  $d
+     * @param  list<string>  $truong
+     * @return array<array-key, mixed>
+     */
+    public static function cay(array $d, array $truong): array
+    {
+        if (! self::bat()) {
+            return $d;
+        }
+
+        $chuoi = [];
+        self::duyet($d, $truong, function (string $s, ?string $de) use (&$chuoi): string {
+            array_push($chuoi, $s, ...($de !== null ? [self::khoaCap($de, $s)] : []));
+
+            return $s;
+        });
+        $dich = self::nap($chuoi);
+
+        return self::duyet($d, $truong, fn (string $s, ?string $de): string => (string) ($de !== null ? $dich->cap($de, $s) : $dich->chu($s)));
+    }
+
+    /**
+     * @param  array<array-key, mixed>  $d
+     * @param  list<string>  $truong
+     * @param  callable(string, string|null): string  $lam
+     * @return array<array-key, mixed>
+     */
+    private static function duyet(array $d, array $truong, callable $lam): array
+    {
+        $de = $d['de'] ?? $d['text'] ?? null;
+
+        foreach ($d as $k => $v) {
+            if (is_array($v)) {
+                $d[$k] = self::duyet($v, $truong, $lam);
+            } elseif (is_string($v) && $v !== '' && $k === 'en' && is_string($de)) {
+                $d[$k] = $lam($v, $de);
+            } elseif (is_string($v) && $v !== '' && is_string($k) && in_array($k, $truong, true)) {
+                $d[$k] = $lam($v, null);
+            }
+        }
+
+        return $d;
+    }
+
     /** Các mảnh cần cho cum(). @return list<string> */
     public static function phan(?string $s): array
     {

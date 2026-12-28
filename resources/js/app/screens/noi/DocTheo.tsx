@@ -2,6 +2,7 @@ import { BookOpen, Briefcase, Gamepad2, HeartPulse, House, MessageCircle, Plane,
 import { TrangThuVien } from '../../components/thuVien/TrangThuVien';
 import type { DangHoc } from '../../lib/capXem';
 import type { DanhSachDocTheo } from '../../lib/docTheo';
+import { tiengDich } from '../../lib/soanMd';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
 import { so, t } from '../../i18n';
@@ -30,7 +31,7 @@ export default function DocTheo() {
                 return {
                     id: g.key,
                     ten: g.topic,
-                    lang: 'en',
+                    lang: tiengDich(g.topic),
                     to: `/noi/doc-theo/${g.key}`,
                     level: g.level,
                     hinh: <Hinh size={20} />,

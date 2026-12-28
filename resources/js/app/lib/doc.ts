@@ -45,6 +45,8 @@ export type CauHoiDoc = {
     criteria?: string[];
     /** Tiếng của các lựa chọn (câu từ chọn nghĩa Anh: en); không có là de. */
     opt_lang?: string;
+    /** Lựa chọn viết bằng tiếng Anh có bản dịch: chữ để hiện, cùng thứ tự với options; gửi chấm vẫn là chữ ở options. */
+    options_text?: string[];
 };
 
 /** Câu trả lời gửi lên: chuỗi (chọn đáp án, tfn, gap) hoặc thứ tự các câu (order). */

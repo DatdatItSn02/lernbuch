@@ -65,6 +65,16 @@ Trang Bảng động từ có tiếng Việt cho mọi động từ: nghĩa, câ
 - API `dong-tu`: `example` có thêm `vi`; `note`, `patterns[].meaning` theo tiếng giao diện. Bài ngữ pháp: `prev`, `next` có thêm `title_de`, `title_local`, nên link Bài trước, Bài sau ở trang công khai tiếng Việt là tên tiếng Việt.
 - **Trên web thật sau khi lên `main`:** `cum-tu` (935 động từ sửa) rồi `ban-dich` (329 mảnh mới).
 
+## Bước 7: phần còn lại của dữ liệu (người dùng 28/12 10:21: dịch hết câu và từ tiếng Đức còn thiếu, tự nhiên như người bản xứ)
+
+**7a, Nói, Viết, Đọc** (xong 28/12 trên nhánh):
+
+- Dữ liệu: `database/data/ban-dich/vi/{noi,dich-cau,noi-viet-doc,tu-doc,tu-doc-chon}.jsonl`: 7.000 câu đọc theo, 3.000 câu dịch, 4.178 từ trong bảng từ của 100 bài đọc, mục tiêu, bài mẫu, ghi chú, chủ đề, mô tả mức điểm.
+- `BanDichAnh::cay($mang, $truong)`: dịch các trường chữ của mảng sắp trả cho app, ở mọi tầng, một truy vấn; trường `en` cạnh `de` hay `text` dịch theo cặp. Controller của Đọc, Viết, Nói, Câu đọc theo, Bộ đề nói gọi hàm này.
+- Câu từ vựng của bài đọc (lựa chọn viết bằng tiếng Anh) có `options_text`; máy chủ vẫn chấm theo chữ gốc. Hai lựa chọn dịch ra giống nhau thì hiện chữ gốc (cả ở bài tập khoá học).
+- Bộ dịch sang tiếng Đức hiện ở mọi giao diện (`needs_base_lang` trống; trước chỉ giao diện tiếng Anh); tên bộ hết là mã (`daily_actions` thành "Daily actions", "Việc thường ngày").
+- Trên web thật: `ban-dich` trước, rồi `viet`.
+
 ## Cách nhập lại trên web thật (hỏi người dùng)
 
 `nhap-lernweb` lần lượt `tu-vung`, `tu-chu-de`, `cum-tu`, `tu-vi`, `khoa-hoc`, `ban-dich`, mỗi gói `chay-thu` rồi `ghi`.

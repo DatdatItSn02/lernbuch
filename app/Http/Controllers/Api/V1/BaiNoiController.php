@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Support\Ai\ChuNhap;
+use App\Support\BanDichAnh;
 use App\Support\De\LamDe;
 use App\Support\Goi\KhoaNoiDung;
 use App\Support\KhoaHocChuong;
@@ -40,7 +41,7 @@ class BaiNoiController extends Controller
     {
         $user = $this->nguoiDung($request);
 
-        return response()->json(['data' => DeNoi::chiTiet($user, DeNoi::lay((int) $id))]);
+        return response()->json(['data' => BanDichAnh::cay(DeNoi::chiTiet($user, DeNoi::lay((int) $id)), ['desc'])]);
     }
 
     public function luot(Request $request, string $id, string $luot): JsonResponse
@@ -49,7 +50,7 @@ class BaiNoiController extends Controller
         $de = DeNoi::lay((int) $id);
         $dong = DeNoi::cacLuot((int) $user->id, (int) $de->id)->where('id', (int) $luot)->first() ?? abort(404);
 
-        return response()->json(['data' => ChamBaiNoi::luotNoi($dong)]);
+        return response()->json(['data' => BanDichAnh::cay(ChamBaiNoi::luotNoi($dong), ['desc'])]);
     }
 
     public function nop(Request $request, string $id): JsonResponse
@@ -117,7 +118,7 @@ class BaiNoiController extends Controller
      */
     private function traVe(Request $request, User $user, int $deId, array $kq): JsonResponse
     {
-        $luot = $kq['luot'];
+        $luot = BanDichAnh::cay($kq['luot'], ['desc']);
         $tong = (int) ($luot['scores']['overall'] ?? 0);
         $thi = LamDe::ghiNeuCo($request, $user, 'speak', $deId, $tong / 100, ['attempt_id' => $luot['id'], 'overall' => $tong]);
         $ra = ['data' => $luot, 'meta' => $kq['meta'], 'quota' => ChamBaiNoi::luot($user)];
