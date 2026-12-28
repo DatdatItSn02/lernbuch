@@ -1,0 +1,17 @@
+workflow: nhap-lernweb  job: nhap-lernweb  status: success
+commit: 2bcb64a01070560e48923b2f62149f75568c34f3  ref: main  run: 52301005430
+
+
+----- cuối log -----
+== app:nhap-lernweb ban-dich (chay-thu, nháp: khong), bản 20261228125830-2bcb64a
+Gói ban-dich: /home/lernbuch/lernbuch/releases/20261228125830-2bcb64a/database/data/ban-dich (trong mã nguồn; không đọc /home/lernbuch/lernbuch/shared/lernweb/lo-trinh)
+Đọc được: manh_vi 34.326 · ban_dich_vi sẽ tạo 27.416 · ban_dich_vi sẽ sửa 0
+Chạy thử xong, chưa ghi gì. Thêm --ghi để ghi vào database.
+== app:soat-cap
+== A1
+  Thẻ từ: tong 1.217 · nghia_vi 1.217 · nghia_en 1.217 · co_vi_du 1.217 · vi_du_vi 1.217 · vi_du_en 1.217 · cau_thieu_vi 947 · cau_thieu_en 0 · danh_tu 619 · co_meo 345 · co_anh 510 · danh_tu_chua_anh 224
+  Khoá học: chuong 12 · chuong_ten_vi 12 · phan 96 · khoi 276 · bo 120 · cau 1.523 · khoi_bo_trong không · khoi_khong_noi_dung không · mo_cho_free không
+== A2
+  Thẻ từ: tong 1.168 · nghia_vi 1.168 · nghia_en 1.168 · co_vi_du 1.168 · vi_du_vi 1.168 · vi_du_en 1.168 · cau_thieu_vi 722 · cau_thieu_en 0 · danh_tu 604 · co_meo 388 · co_anh 296 · danh_tu_chua_anh 376
+  Khoá học: chuong 12 · chuong_ten_vi 12 · phan 97 · khoi 276 · bo 120 · cau 1.919 · khoi_bo_trong không · khoi_khong_noi_dung không · mo_cho_free không
+Sau khi chạy: /up của web thật trả 200
