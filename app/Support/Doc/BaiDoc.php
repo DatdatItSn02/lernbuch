@@ -275,7 +275,7 @@ final class BaiDoc
         $td = DB::table('reading_progress')->where('user_id', $user->id)->where('text_id', $b->id)->first();
 
         return [
-            'id' => (int) $b->id, 'title' => (string) $b->title, 'kind' => (string) $b->kind, 'level' => self::cap($b->level),
+            'id' => (int) $b->id, 'code' => ($b->code ?? null) !== null ? (string) $b->code : null, 'title' => (string) $b->title, 'kind' => (string) $b->kind, 'level' => self::cap($b->level),
             'words' => (int) $b->word_count, 'intro' => $b->intro !== null ? (string) $b->intro : null, 'paragraphs' => self::doan((string) $b->body),
             'source' => $nguon === null ? null : [
                 'name' => (string) $nguon->name, 'license' => $nguon->license !== null ? (string) $nguon->license : null,

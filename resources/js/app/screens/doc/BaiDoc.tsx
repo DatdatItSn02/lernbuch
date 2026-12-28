@@ -1,12 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useParams } from 'react-router';
 import { CauBamDuoc } from '../../components/CauBamDuoc';
-import { CanhBai } from '../../components/CanhBai';
+import { BiaLon } from '../../components/chuDe/BiaLon';
 import { CauHoiTungCau } from '../../components/CauHoiTungCau';
 import { NutVe, LinkVe } from '../../components/NutVe';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { LoiApi } from '../../lib/api';
+import { bia, biaBaiDoc } from '../../lib/bia';
 import { apiDoc, type BaiDocChiTiet, type MucTuDoc } from '../../lib/doc';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
@@ -95,24 +96,20 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
     };
 
     const canh = (
-        <CanhBai
-            ten="lt-doc"
-            rong
-            dau={<NutVe tren="canh" macDinh="/doc" nhan={t('doc.veDanhSach')} />}
-        >
+        <DauBai ma={bai.code}>
             <p className="text-label text-on-box/80 tabular-nums">
                 {[dongPhu(bai), bai.minutes ? t('doc.soPhut', { n: so(bai.minutes) }) : null].filter(Boolean).join(' · ')}
             </p>
-            <h1 lang="de" className="mt-1 text-headline font-bold break-words">
+            <h1 lang="de" className="mt-1 text-headline leading-tight font-bold break-words hyphens-auto">
                 {bai.title}
             </h1>
             {bai.objective && (
-                <p className="mt-2 text-on-box/80">
+                <p className="mt-1.5 text-label leading-snug text-on-box/80">
                     {t('doc.mucTieu')} <span lang="en">{bai.objective}</span>
                 </p>
             )}
             {bai.intro && !daGo && <p className="mt-2 text-on-box/80">{bai.intro}</p>}
-        </CanhBai>
+        </DauBai>
     );
 
     if (daGo) {
@@ -127,16 +124,19 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
         );
     }
 
+    // Máy tính (28/12, người dùng: trang bị tràn): hai khung cao đúng phần còn lại của màn hình. Bài đọc cuộn trong khung của nó nên câu
+    // hỏi luôn ở trước mắt, không phải kéo cả trang.
+    const haiKhung = cauDong.length > 0;
     return (
-        <div className={cauDong.length > 0 ? 'md:grid md:grid-cols-[minmax(0,1fr)_minmax(18rem,26rem)] md:gap-6 lg:gap-8' : ''}>
+        <div data-hai-khung={haiKhung || undefined} className={haiKhung ? 'md:-mb-6 md:grid md:h-[max(27rem,calc(100dvh-7rem))] md:grid-cols-[minmax(0,1.55fr)_minmax(19rem,1fr)] md:gap-5 lg:gap-6' : ''}>
             {/* Điện thoại: chừa chỗ cho ngăn kéo câu hỏi đang thu gọn */}
-            <div className={`min-w-0 bg-sheet md:rounded-lg md:border md:border-line ${cauDong.length > 0 ? 'lb-chua-ngan' : ''}`}>
+            <div className={`min-w-0 bg-sheet md:rounded-lg md:border md:border-line ${haiKhung ? 'lb-chua-ngan md:flex md:min-h-0 md:flex-col md:overflow-hidden' : ''}`}>
                 {canh}
-                <article lang="de" className={`${LE} py-5`}>
+                <article lang="de" tabIndex={haiKhung ? 0 : undefined} aria-label={haiKhung ? bai.title : undefined} className={`${LE} py-5 ${haiKhung ? 'md:min-h-0 md:flex-1 md:overflow-y-auto md:overscroll-contain md:focus-visible:-outline-offset-3' : ''}`}>
                     <p lang="vi" className="mb-3 text-label text-ink-2">
                         {t('doc.bamDeTra')}
                     </p>
-                    <div ref={than} className="max-w-[62ch] space-y-4 leading-relaxed">
+                    <div ref={than} className="max-w-[66ch] space-y-4 leading-relaxed">
                         {bai.paragraphs.map((d, i) =>
                             laTieuDePhu(d) ? (
                                 <h2 key={i} data-doan={i} className="pt-2 text-title font-bold">
@@ -159,8 +159,9 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
                 </article>
                 {cauDong.length === 0 && <CauHoiMo cauHoi={cauMo} />}
             </div>
-            {cauDong.length > 0 && (
+            {haiKhung && (
                 <CauHoiTungCau
+                    kin
                     cauHoi={cauDong}
                     khiXemDanChung={xemDanChung}
                     khiLamLai={() => setSang(null)}
@@ -182,6 +183,26 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
                 />
             )}
         </div>
+    );
+}
+
+/**
+ * Đầu bài đọc (28/12): ảnh riêng của bài cạnh tên bài trên một dải thấp, để thân bài vào ngay màn đầu. Điện thoại: ảnh là dải ngang
+ * trên cùng. Chữ không nằm trên ảnh.
+ */
+function DauBai({ ma, children }: { ma: string | null | undefined; children: ReactNode }) {
+    return (
+        <header data-canh className="shrink-0 overflow-hidden bg-box text-on-box md:grid md:grid-cols-[minmax(9rem,14rem)_minmax(0,1fr)] md:rounded-t-lg">
+            <div data-canh-anh className="relative h-32 overflow-hidden md:h-auto md:min-h-34">
+                <BiaLon b={biaBaiDoc(ma) ?? bia('lt-doc')} nhan="" sizes="(min-width: 768px) 14rem, 100vw" uuTien />
+                <div className="relative p-3">
+                    <NutVe tren="canh" macDinh="/doc" nhan={t('doc.veDanhSach')} />
+                </div>
+            </div>
+            <div data-canh-chu className="self-center px-5 py-4">
+                {children}
+            </div>
+        </header>
     );
 }
 

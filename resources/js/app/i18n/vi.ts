@@ -851,6 +851,8 @@ export const vi = {
         onN: 'ôn {n} thẻ',
         ngayVaViec: ', {ngay}: {viec}',
         denHanTheoChuDe: 'Đến hạn theo chủ đề',
+        xemHet: 'Xem cả {n}',
+        thuGon: 'Thu gọn',
         chuDeDem: '{denHan} · {moi} từ mới · {qua} đã thành quả',
         denHanN: '{n} đến hạn',
         cheDoHoc: 'Chế độ học',

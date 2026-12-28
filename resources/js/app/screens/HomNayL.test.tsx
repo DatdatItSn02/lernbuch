@@ -148,15 +148,15 @@ describe('Hôm nay L: khối Học bài mới', () => {
 });
 
 describe('Hôm nay L: ảnh, lời chào, tiến độ', () => {
-    it('ảnh ba cỡ phủ hết bề ngang, tên ảnh và link tới các từ; chào bằng tiếng Đức kèm tên', async () => {
+    it('ảnh ba cỡ phủ hết bề ngang, dưới ảnh không có tên ảnh; link tới các từ nằm cạnh lời chào; chào bằng tiếng Đức kèm tên', async () => {
         mo();
         const anh = await screen.findByRole('img', { name: 'Quầy bánh mì trong một tiệm bánh' });
         expect(anh.getAttribute('srcset')).toBe('/anh-ngay/p1-480.jpg 480w, /anh-ngay/p1-960.jpg 960w, /anh-ngay/p1-1920.jpg 1920w');
         expect(anh.getAttribute('sizes')).toBe('100vw');
         const vung = screen.getByRole('region', { name: 'Ảnh hôm nay' });
-        expect(within(vung).getByText('Tiệm bánh buổi sáng')).toBeTruthy();
-        expect(within(vung).getByRole('link', { name: '3 từ trong ảnh' }).getAttribute('href')).toBe('/anh-hom-nay');
+        expect(within(vung).queryByText('Tiệm bánh buổi sáng')).toBeNull();
         const h1 = screen.getByRole('heading', { level: 1 });
+        expect(within(h1.parentElement!).getByRole('link', { name: '3 từ trong ảnh' }).getAttribute('href')).toBe('/anh-hom-nay');
         expect(h1.textContent).toMatch(/^Guten (Morgen|Tag|Abend), Lan!$/);
         expect(h1.getAttribute('lang')).toBe('de');
     });

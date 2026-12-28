@@ -853,6 +853,8 @@ export const en: TuDien = {
         onN: 'reviewed {n} card||reviewed {n} cards',
         ngayVaViec: ', {ngay}: {viec}',
         denHanTheoChuDe: 'Due by topic',
+        xemHet: 'Show all {n}',
+        thuGon: 'Show less',
         chuDeDem: '{denHan} · {moi} new words · {qua} reached Fruit',
         denHanN: '{n} due',
         cheDoHoc: 'Study mode',

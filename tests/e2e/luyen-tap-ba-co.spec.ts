@@ -86,7 +86,12 @@ test('bài đọc ở câu 2, thẻ tra chữ đang mở: hai cột từ 768px, 
     const cot = await page.getByRole('region', { name: 'Câu hỏi', exact: true }).boundingBox();
     const trai = await bai.boundingBox();
     if (info.project.name === 'dien-thoai') expect(cot!.x).toBe(0);
-    else expect(cot!.x).toBeGreaterThanOrEqual(trai!.x + trai!.width - 1);
+    else {
+        expect(cot!.x).toBeGreaterThanOrEqual(trai!.x + trai!.width - 1);
+        // Người dùng 28/12: cả trang vừa một màn hình, chỉ bài đọc cuộn trong khung của nó
+        expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBeLessThanOrEqual(2);
+        expect(trai!.y + trai!.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+    }
     await kiem(page, info, 'bai-doc');
 });
 

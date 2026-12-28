@@ -1,9 +1,10 @@
 // Giao diện L, đợt 27g (docs/viec-giao-dien-l-dot-27.md mục 7.1; bản mẫu design/mau/dot-27/chu-de.html): trang Chủ đề mỗi lúc chỉ hiện
 // một chương, mở sẵn chương đang học. Trình độ khác, nhóm khác, chương khác đều cách một cử chỉ.
-import { Check, Shapes } from 'lucide-react';
+import { Check, ChevronDown, Shapes } from 'lucide-react';
 import { useRef, useState, type ReactNode } from 'react';
 import { useLocation, useSearchParams } from 'react-router';
 import { capCuaNhom, chuDeTiep, moSan, mucMacDinh, mucXem, timMuc } from '../lib/cayChuDe';
+import { MAN_RONG, useKhopMan } from '../lib/khopMan';
 import { demThe, tachTen, type CayChuDe, type NhomChuDe } from '../lib/noiDung';
 import { rung } from '../lib/rung';
 import { so, t } from '../i18n';
@@ -16,6 +17,9 @@ import { TaiVeMay } from './TaiVeMay';
 
 /** Nhiều chủ đề hơn chừng này thì dòng thấp lại, và máy tính xếp hai cột. */
 const NHIEU = 6;
+/** Nhiều hơn chừng này (28/12, "Alltag und Themen" có 27): máy tính xếp ba cột hết bề ngang; điện thoại hiện trước chừng này dòng. */
+const RAT_NHIEU = 12;
+const SAN_DIEN_THOAI = 8;
 
 const HANG_DAU = 'flex min-h-11 items-center justify-between gap-2.5';
 
@@ -128,20 +132,38 @@ function MotNhom({ nhom, viTri, bo }: { nhom: NhomChuDe; viTri: number; bo: stri
             thamSo={(muc) => ({ nhom: nhom.slug, muc })}
             dem={(m) => ({ chu: t(laCau ? 'chuDeL.vongCau' : 'chuDeL.vong', { x: so(m.daHoc), n: so(m.tong) }), doc: t(laCau ? 'chuDeL.daHocCauSr' : 'chuDeL.daHocSr', { x: so(m.daHoc), n: so(m.tong) }) })}
             rong={nhieu}
+            day={(k) => nhom.parents[k].topics.length > RAT_NHIEU}
             cuoi={(k) => <TaiVeMay slugs={nhom.parents[k].topics.map((cd) => cd.slug)} gon />}
         >
-            {(k, tu) => {
-                const { topics } = nhom.parents[k];
-                const tiep = chuDeTiep(nhom.parents[k]);
-                return (
-                    <ul className={`grid gap-1.5 ${nhieu(k) ? 'md:grid-cols-2' : ''}`}>
-                        {topics.map((cd, i) => (
-                            <DongChuDe key={cd.slug} cd={cd} chu={topics.length > 26 ? String(i + 1) : String.fromCharCode(65 + i)} tiep={cd === tiep} thap={nhieu(k)} tu={tu} laCau={laCau} />
-                        ))}
-                    </ul>
-                );
-            }}
+            {(k, tu) => <CacChuDe key={k} chuong={nhom.parents[k]} tu={tu} laCau={laCau} />}
         </XemChuong>
+    );
+}
+
+/** Các chủ đề nhỏ của một chương. Rất nhiều thì điện thoại hiện vài dòng đầu (luôn có dòng nên học lúc này) và nút xem hết. */
+function CacChuDe({ chuong, tu, laCau }: { chuong: NhomChuDe['parents'][number]; tu: string; laCau: boolean }) {
+    const manRong = useKhopMan(MAN_RONG);
+    const [het, setHet] = useState(false);
+    const { topics } = chuong;
+    const n = topics.length;
+    const tiep = chuDeTiep(chuong);
+    const dau = Math.max(SAN_DIEN_THOAI, topics.findIndex((cd) => cd === tiep) + 3);
+    const gap = n > RAT_NHIEU && !manRong && !het && dau < n;
+    const cot = n > RAT_NHIEU ? 'md:grid-cols-2 min-[56rem]:grid-cols-3' : n > NHIEU ? 'md:grid-cols-2' : '';
+    return (
+        <>
+            <ul className={`grid gap-1.5 ${cot}`}>
+                {(gap ? topics.slice(0, dau) : topics).map((cd, i) => (
+                    <DongChuDe key={cd.slug} cd={cd} chu={n > 26 ? String(i + 1) : String.fromCharCode(65 + i)} tiep={cd === tiep} thap={n > NHIEU} gon={n > RAT_NHIEU} tu={tu} laCau={laCau} />
+                ))}
+            </ul>
+            {gap && (
+                <button type="button" onClick={() => setHet(true)} className="mt-2 inline-flex min-h-12 w-full items-center justify-center gap-1.5 rounded-md border border-line-strong font-bold transition-colors duration-200 hover:bg-sunken">
+                    {t('homNay.xemHet', { n: so(n) })}
+                    <ChevronDown size={20} aria-hidden="true" />
+                </button>
+            )}
+        </>
     );
 }
 

@@ -1,6 +1,5 @@
 import { Volume2 } from 'lucide-react';
 import { useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent, type RefObject } from 'react';
-import { Link } from 'react-router';
 import { nghe } from '../lib/amThanh';
 import { api } from '../lib/api';
 import { LOP_KHUNG_NGANG, datNhan, srcSetAnh, tuChinh, type AnhNgay, type TuAnh } from '../lib/anhNgay';
@@ -131,53 +130,33 @@ function KhungLon({ anh, bam }: { anh: AnhNgay; bam: Bam }) {
     );
 }
 
-/** Ảnh phủ hết bề ngang màn hình. */
+/** Ảnh phủ hết bề ngang màn hình, dưới ảnh không có chữ (người dùng 28/12); lối vào "n từ trong ảnh" nằm cạnh lời chào của Hôm nay. */
 function KhungNgang({ anh, bam }: { anh: AnhNgay; bam: Bam }) {
     const khung = useRef<HTMLDivElement>(null);
     const chinh = tuChinh(anh);
     const { viTri, anhO, doDuoc } = useDatNhan(khung, anh, true);
-    const n = anh.words.length;
     // Chỗ đặt ảnh tính từ khung đã đo; chưa đo xong thì chưa hiện ảnh (khỏi thấy ảnh nhảy từ chỗ điểm giữ sang chỗ đã tính)
     const o = anhO ?? anh.focus;
 
     return (
-        <>
-            <div ref={khung} data-khung-ngang className={`${LOP_KHUNG_NGANG} overflow-hidden bg-sunken`}>
-                <img
-                    src={anh.src['960']}
-                    srcSet={srcSetAnh(anh)}
-                    sizes="100vw"
-                    width={anh.width}
-                    height={anh.height}
-                    alt={anh.alt}
-                    loading="eager"
-                    fetchPriority="high"
-                    decoding="async"
-                    className="absolute inset-0 size-full object-cover"
-                    style={{ objectPosition: `${Math.round(o.x * 100) / 100}% ${Math.round(o.y * 100) / 100}%`, visibility: doDuoc && anhO === null ? 'hidden' : undefined }}
-                />
-                {anh.words.map((w, i) => (
-                    <NhanTu key={i} w={w} bam={bam(i)} className={`${NHAN} ${w === chinh ? 'inline-flex' : 'hidden md:inline-flex'}`} style={viTri(w, i)} />
-                ))}
-            </div>
-            {/* Điện thoại: địa danh đứng dòng riêng dưới tên ảnh, vì cùng dòng thì bị cắt cụt giữa chữ ("Appe…"); máy tính: một dòng */}
-            <div className="mx-auto flex min-h-11 w-full max-w-6xl items-center justify-between gap-4 px-5 text-label max-md:py-2 md:px-8">
-                <p className="min-w-0 text-ink-2 max-md:leading-snug md:truncate">
-                    <b className="font-bold text-ink">{anh.title}</b>
-                    {anh.place && (
-                        <>
-                            <span className="max-md:hidden"> · </span>
-                            <span className="max-md:block">{anh.place}</span>
-                        </>
-                    )}
-                </p>
-                {n > 0 && (
-                    <Link to="/anh-hom-nay" className="inline-flex min-h-11 shrink-0 items-center font-semibold text-ink underline underline-offset-3">
-                        {t('anhNgay.nTu', { n })}
-                    </Link>
-                )}
-            </div>
-        </>
+        <div ref={khung} data-khung-ngang className={`${LOP_KHUNG_NGANG} overflow-hidden bg-sunken`}>
+            <img
+                src={anh.src['960']}
+                srcSet={srcSetAnh(anh)}
+                sizes="100vw"
+                width={anh.width}
+                height={anh.height}
+                alt={anh.alt}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                className="absolute inset-0 size-full object-cover"
+                style={{ objectPosition: `${Math.round(o.x * 100) / 100}% ${Math.round(o.y * 100) / 100}%`, visibility: doDuoc && anhO === null ? 'hidden' : undefined }}
+            />
+            {anh.words.map((w, i) => (
+                <NhanTu key={i} w={w} bam={bam(i)} className={`${NHAN} ${w === chinh ? 'inline-flex' : 'hidden md:inline-flex'}`} style={viTri(w, i)} />
+            ))}
+        </div>
     );
 }
 

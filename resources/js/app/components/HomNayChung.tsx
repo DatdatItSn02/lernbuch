@@ -1,11 +1,11 @@
-import { ChevronRight } from 'lucide-react';
+import { ChevronDown, ChevronRight } from 'lucide-react';
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { LevelBar } from './LevelBar';
 import { PenTick } from './Vo';
 import { ngayTat } from '../lib/goi';
 import type { HomNayData, NgayHoc } from '../lib/hoc';
-import { tenCap } from '../lib/noiDung';
+import { tachTen, tenCap } from '../lib/noiDung';
 import { HIEN_HUY_HIEU } from '../lib/huyHieu';
 import { tenHuyHieu } from '../lib/thanhTich';
 import { dongYDieuKhoan } from '../lib/taiKhoanDuLieu';
@@ -91,7 +91,7 @@ export function MuoiBonNgay({ days, className = 'px-5 md:px-8' }: { days: NgayHo
                             onClick={() => setSelected(i)}
                             className={
                                 l
-                                    ? `flex h-36 min-w-0 flex-col items-center justify-end gap-1 rounded-md py-1 transition-colors duration-200 ${active ? 'bg-sunken' : 'hover:bg-sunken'} text-ink-2`
+                                    ? `flex h-30 min-w-0 flex-col items-center justify-end gap-1 rounded-md py-1.5 transition-colors duration-200 ${active ? 'bg-sunken' : 'hover:bg-sunken'} text-ink-2`
                                     : `relative flex min-h-16 min-w-0 flex-col items-center justify-between border-r border-line py-1.5 transition-colors duration-200 last:border-r-0 ${
                                           active ? 'bg-tim-tint' : x.rest ? 'bg-sunken hover:bg-sunken' : 'hover:bg-sunken'
                                       } text-ink-2`
@@ -110,7 +110,7 @@ export function MuoiBonNgay({ days, className = 'px-5 md:px-8' }: { days: NgayHo
                                         className={`lb-moc w-3/5 max-w-5 rounded-t-sm ${
                                             x.count === 0 ? 'bg-line' : x.rest ? 'bg-sunken' : x.kind === 'future' ? 'border border-tim bg-tim-tint' : 'bg-tim'
                                         }`}
-                                        style={{ height: x.count === 0 ? '2px' : `${Math.max(6, (x.count / lonNhat) * 100)}%`, maxHeight: '5.5rem' }}
+                                        style={{ height: x.count === 0 ? '2px' : `${Math.max(6, (x.count / lonNhat) * 100)}%`, maxHeight: '4.25rem' }}
                                     />
                                     {/* Dưới 640px mỗi cột hẹp hơn chữ "Wed", "Today" (người dùng 25/12: chữ đè nhau): chỉ ghi tên thứ hẹp nhất, hôm nay
                                         nhận ra nhờ ô số ngày nền đậm. Từ 640px mới đủ chỗ cho tên thứ ba chữ và chữ Nay */}
@@ -120,8 +120,8 @@ export function MuoiBonNgay({ days, className = 'px-5 md:px-8' }: { days: NgayHo
                                     </span>
                                     <span
                                         data-so-ngay={x.kind === 'today' ? 'nay' : undefined}
-                                        className={`text-label leading-none font-semibold tabular-nums max-[22.5rem]:text-[calc(0.6875rem*var(--type-scale))] ${
-                                            x.kind === 'today' ? '-my-0.5 rounded-[5px] bg-tim px-[3px] py-0.5 text-on-tim max-[22.5rem]:px-px' : x.kind === 'future' ? 'font-normal' : 'text-ink'
+                                        className={`text-[calc(0.6875rem*var(--type-scale))] leading-none tabular-nums ${
+                                            x.kind === 'today' ? '-my-0.5 rounded-[4px] bg-tim px-[3px] py-0.5 font-semibold text-on-tim max-[22.5rem]:px-px' : ''
                                         }`}
                                     >
                                         {p.ngay}
@@ -172,9 +172,47 @@ export function MuoiBonNgay({ days, className = 'px-5 md:px-8' }: { days: NgayHo
     );
 }
 
-/** Đến hạn theo chủ đề: mỗi chủ đề một thẻ mở phiên học của chủ đề đó. */
+/** Số chủ đề đến hạn hiện sẵn ở giao diện L (người dùng 28/12); còn lại mở bằng nút. */
+export const DEN_HAN_SAN = 3;
+
+/** Đến hạn theo chủ đề: mỗi chủ đề một thẻ mở phiên học của chủ đề đó. Giao diện L: một khối, mỗi chủ đề một dòng. */
 export function DenHanTheoChuDe({ topics, className = 'mt-8 px-5 md:px-8' }: { topics: HomNayData['due_topics']; className?: string }) {
     const l = laGiaoDienL();
+    const [het, setHet] = useState(false);
+    if (l && topics.length > 0) {
+        const hien = het ? topics : topics.slice(0, DEN_HAN_SAN);
+        return (
+            <section aria-labelledby="den-han" className={className}>
+                <div className="flex min-h-11 items-center justify-between gap-3">
+                    <h2 id="den-han" className="text-title font-bold">
+                        {t('homNay.denHanTheoChuDe')}
+                    </h2>
+                    {topics.length > DEN_HAN_SAN && (
+                        <button type="button" aria-expanded={het} onClick={() => setHet(!het)} className="-mr-2 inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-label font-semibold text-ink-2 hover:text-ink">
+                            {het ? t('homNay.thuGon') : t('homNay.xemHet', { n: so(topics.length) })}
+                            <ChevronDown size={18} aria-hidden="true" className={`transition-transform duration-200 motion-reduce:transition-none ${het ? 'rotate-180' : ''}`} />
+                        </button>
+                    )}
+                </div>
+                <ul className="mt-1 divide-y divide-line overflow-hidden rounded-lg border border-line bg-sheet">
+                    {hien.map((cd) => {
+                        const [ten, sau] = tachTen(cd.name, '—');
+                        return (
+                            <li key={cd.slug}>
+                                <Link to={`/hoc?chu-de=${cd.slug}`} title={sau ?? undefined} className="lb-hang flex min-h-13 items-center gap-3 px-4 py-2 transition-colors duration-200 hover:bg-sunken">
+                                    <span lang={sau ? 'de' : undefined} className="min-w-0 flex-1 truncate font-semibold">
+                                        {ten}
+                                    </span>
+                                    <span className="shrink-0 text-label font-semibold text-pen tabular-nums">{t('homNay.denHanN', { n: cd.due })}</span>
+                                    <ChevronRight size={18} aria-hidden="true" className="shrink-0 text-line-strong" />
+                                </Link>
+                            </li>
+                        );
+                    })}
+                </ul>
+            </section>
+        );
+    }
     return (
             <section aria-labelledby="den-han" className={className}>
                 <h2 id="den-han" className="text-title font-bold">{t('homNay.denHanTheoChuDe')}</h2>

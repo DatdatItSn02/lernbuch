@@ -2,7 +2,6 @@
 import { fireEvent, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { tenKieu } from './DanhSachViet';
-import { soDongKe } from './ToGiay';
 import { giaNoiDung } from '../../../test/noiDungGia';
 import { renderApp } from '../../../test/render';
 
@@ -40,7 +39,7 @@ describe('Bài viết: danh sách', () => {
         expect([...vung.querySelectorAll('a [lang="de"]')].map((x) => x.textContent)).toEqual(['Eins']);
     });
 
-    it('mỗi đề là một tờ giấy cho thấy phải viết gì; chia nhóm theo việc phải làm; đã nộp thì có nét chữ', async () => {
+    it('mỗi đề là một dòng cho biết phải viết gì; chia nhóm theo việc phải làm; đề chưa nộp ghi số từ, đã nộp thì ghi điểm', async () => {
         giaNoiDung({
             'GET /api/v1/viet': ds([
                 de(1, 'Anmeldung', { kind: 'form', preview: ['Vorname', 'Wohnort', 'Kurs', 'Datum'], last: { score: 4, max: 5 }, attempts: 1 }),
@@ -52,21 +51,19 @@ describe('Bài viết: danh sách', () => {
         renderApp('/viet');
         const vung = await screen.findByRole('region', { name: 'Bài viết' });
         expect(within(vung).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['Điền biểu mẫu', 'Thư và bài luận', 'Viết lại câu']);
-        const to = (id: number) => vung.querySelector<HTMLElement>(`a[href="/viet/${id}"] [data-giay]`)!;
-        expect([to(1), to(2), to(3), to(4)].map((x) => x.dataset.giay)).toEqual(['form', 'form', 'free', 'rewrite']);
-        // Tờ nhỏ chỉ là hình: chừa chỗ cho điểm, và trình đọc màn hình bỏ qua
-        expect(to(1).textContent).toBe('VornameWohnort');
-        expect(to(2).textContent).toBe('VornameWohnortKurs');
-        expect(to(1).querySelectorAll('i')).toHaveLength(2);
-        expect(to(2).querySelector('i')).toBeNull();
-        expect(to(3).querySelector('[data-ke]')?.getAttribute('data-ke')).toBe('3');
-        expect(to(4).textContent).toBe('Es regnet.Regen');
-        expect(to(2).getAttribute('aria-hidden')).toBe('true');
+        const dong = (id: number) => vung.querySelector<HTMLElement>(`a[href="/viet/${id}"]`)!;
+        const y = (id: number) => dong(id).querySelector<HTMLElement>('[data-y]');
+        expect([1, 2, 3, 4].map((id) => y(id)?.textContent)).toEqual(['Vorname, Wohnort, Kurs, Datum', 'Vorname, Wohnort, Kurs, Datum', 'gratulieren, zusagen', 'Es regnet.']);
+        // Dòng phụ chỉ để nhìn, tên đọc của link đã có kiểu và độ dài; cắt bằng dấu ba chấm chứ không tràn
+        expect(y(2)?.getAttribute('aria-hidden')).toBe('true');
+        expect(y(2)?.className).toContain('truncate');
+        expect(dong(3).textContent).toContain('Khoảng 80 từ');
+        expect(within(dong(1)).queryByText('Điền biểu mẫu')).toBeNull();
+        expect(dong(1).querySelector('[data-ket-qua]')?.textContent).toBe('4/5');
         // Khối đầu: đề đầu tiên chưa viết, đủ mọi ô và đọc được
         const dau = document.querySelector<HTMLElement>('[data-khoi-tiep]')!;
         expect(within(dau).getByRole('heading', { level: 2, name: 'Bibliothek' })).toBeTruthy();
-        expect(dau.querySelector('[data-giay]')?.getAttribute('aria-hidden')).toBeNull();
-        expect(within(dau).getByText('Datum')).toBeTruthy();
+        expect([...dau.querySelectorAll('[data-goi-y] li')].map((x) => x.textContent)).toEqual(['Vorname', 'Wohnort', 'Kurs', 'Datum']);
     });
 
     it('điểm từ 60% có dấu tích xanh; điểm thấp chỉ có số, không tích', async () => {
@@ -78,10 +75,6 @@ describe('Bài viết: danh sách', () => {
         expect(o(2)?.dataset.ketQua).toBe('dat');
         expect(o(2)?.parentElement?.querySelector('svg')).toBeTruthy();
         expect(o(3)).toBeNull();
-    });
-
-    it('số dòng kẻ theo độ dài phải viết', () => {
-        expect([20, 30, 40, 80, 150, 230, 350].map(soDongKe)).toEqual([2, 2, 2, 3, 4, 5, 5]);
     });
 
     it('chưa có đề thì có câu báo', async () => {

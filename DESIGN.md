@@ -279,6 +279,12 @@ Kèm theo, từ các góp ý trước của người dùng: không hình tròn; 
   - **Đề luyện: tờ đề** số lớn; khối đầu có dải các phần thi, phần dài thì ô rộng; đề có phần thi làm riêng (B1) là bảng bộ đề × phần thi, tên phần và số phút chỉ ghi một lần.
   - **Nghe:** giữ khung chương và kệ ảnh, tiến độ của mỗi bài là dải sóng âm.
   - Thứ gì giống nhau ở mọi ô (số phút, số từ, dàn ý dùng chung) thì ghi một lần ở khối đầu hay đầu cột, không lặp trên từng ô; trình đọc màn hình vẫn nghe đủ.
+- Sửa 28/12 (người dùng gửi tám ảnh chụp: chỗ thì tràn, chỗ thì thừa chỗ trống, chỗ thì rối; "vừa với màn hình, gọn gàng, thẳng hàng, dễ nhìn, chân thật", "hạn chế giao diện AI"):
+  - **Vừa một màn hình trên máy tính.** Khối nào là một việc (lộ trình ở trang giới thiệu, bài đọc với câu hỏi, một chương nhiều chủ đề) thì xem trọn được ở màn cao 750px. Bài đọc: hai khung cao đúng phần còn lại của màn, chỉ thân bài cuộn. Điện thoại vẫn cuộn cả trang.
+  - **Không vẽ hình thay cho nội dung.** Danh sách Viết và Nói là các dòng (`components/thuVien/DongBai.tsx`): tên bài, một dòng cho biết phải viết hay nói gì, cuối dòng là điểm hoặc độ dài. Bỏ ô kẻ như tờ khai, dòng kẻ, nét mực, dải sóng giả. Dải sóng chỉ còn ở chỗ có tiếng thật.
+  - **Đầu trang chương** có ảnh của chương; ảnh, tên với nút học, ngữ pháp cao bằng nhau. Không để cột chữ ngắn đứng cạnh cột dài.
+  - **Danh sách phụ hiện ba dòng** (Đến hạn theo chủ đề), còn lại mở bằng nút.
+  - **Ảnh không phóng to khi rê chuột** nếu mép ảnh là mép khối; ảnh của bậc thang bo đủ bốn góc và có lề dưới. Dưới ảnh của ngày không có chữ.
 
 - Nghĩa của màu, chốt thêm ở đợt 27i: đúng là `success-ink` trên `gp-meo-nen`, sai là `danger-ink` trên `danger-tint`, gần đúng là `gp-chu-y` trên `gp-chu-y-nen`, giống nhau ở mọi chế độ luyện và bài tập, luôn kèm dấu tích hoặc dấu nhân. Bốn nút chấm thẻ: Quên đỏ, Khó cam, Tốt xanh lá nền đặc (nút hay bấm nhất), Dễ xanh dương. Thanh tiến độ luôn là `nhan-strong` trên `line`. Ghi chú riêng của người học nằm trên nền `gp-nho-nen`.
 - Mẹo giống từ (26/12, `components/theTu/MeoGiong.tsx`): một dòng nền `gp-meo-nen` có bóng đèn, chữ mực, `der`, `die`, `das` tô đúng màu giống; nằm giữa nghĩa và câu ví dụ, chỉ hiện sau khi lật thẻ hay trả lời (và ở trang thẻ từ), mỗi thẻ một câu ngắn. Thẻ không có mẹo thì không có dòng, không để chỗ trống. Nghĩa ở mặt sau thẻ: một nghĩa chính chữ lớn, tiếng khác nhỏ hơn bên dưới, giống nhau ở Flashcard, bước Từ vựng của trình học và trang thẻ.

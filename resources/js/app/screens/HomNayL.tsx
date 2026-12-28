@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useLocation } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { AnhCuaNgay } from '../components/AnhNgay';
 import { DaiBaoMoBan, DaiDieuKhoan } from '../components/HomNayChung';
 import { KhungXuong, Xuong } from '../components/KhungXuong';
@@ -65,7 +65,7 @@ export function HomNayL() {
                 ) : (
                     <KhungXuong>
                         <Xuong className={khungAnh} />
-                        <div className={`${LE} pt-14 pb-10`}>
+                        <div className={`${LE} pt-6 pb-10`}>
                             <Xuong className="h-8 w-56" />
                             <div className={`mt-4 ${HAI_KHOI}`}>
                                 <Xuong className="h-60 rounded-lg" />
@@ -92,12 +92,19 @@ export function HomNayL() {
                     <AnhCuaNgay anh={anh} kieu="ngang" />
                 </section>
             ) : (
-                choAnh && <Xuong className={`${khungAnh} mb-11`} />
+                choAnh && <Xuong className={khungAnh} />
             )}
-            <div className={`${LE} pb-10 ${anh || choAnh ? 'pt-2.5 md:pt-5' : 'pt-6 md:pt-10'}`}>
-                <h1 lang="de" className="text-headline font-bold md:text-[calc(2.1rem*var(--type-scale))]">
-                    {`${loiChao(gioO(d.timezone))}${tenChao(toi?.name, laKhachChung(toi))}!`}
-                </h1>
+            <div className={`${LE} pb-10 ${anh || choAnh ? 'pt-4 md:pt-6' : 'pt-6 md:pt-10'}`}>
+                <div className="flex flex-wrap items-center justify-between gap-x-4">
+                    <h1 lang="de" className="text-headline font-bold md:text-[calc(2.1rem*var(--type-scale))]">
+                        {`${loiChao(gioO(d.timezone))}${tenChao(toi?.name, laKhachChung(toi))}!`}
+                    </h1>
+                    {anh && anh.words.length > 0 && (
+                        <Link to="/anh-hom-nay" className="inline-flex min-h-11 shrink-0 items-center text-label font-semibold underline underline-offset-3">
+                            {t('anhNgay.nTu', { n: anh.words.length })}
+                        </Link>
+                    )}
+                </div>
                 <div className={`mt-3.5 md:mt-5 ${coBai ? HAI_KHOI : 'md:max-w-2xl'}`}>
                     {coBai && <KhoiBaiMoi tiep={tiep} />}
                     <KhoiOnThe on={soOnHomNay(d)} moi={moi} da={d.reviewed_today} can={d.goal} toi={toi} chinh={!coBai} />

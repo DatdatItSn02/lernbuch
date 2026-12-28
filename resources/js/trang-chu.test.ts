@@ -1,17 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { buocGo, chayTrangChu, tuDangDoc, vietSo, type TrangThaiGo } from './trang-chu';
+import { buocGo, chayTrangChu, tuDangDoc, type TrangThaiGo } from './trang-chu';
 
 // Giao diện L, đợt 15: script của trang chủ (resources/js/trang-chu.ts).
-
-describe('vietSo', () => {
-    it('tách nghìn theo tiếng, làm tròn', () => {
-        expect(vietSo(16064, 'vi')).toBe('16.064');
-        expect(vietSo(16064, 'en')).toBe('16,064');
-        expect(vietSo(1234567.6, 'vi')).toBe('1.234.568');
-        expect(vietSo(0, 'vi')).toBe('0');
-        expect(vietSo(999, 'en')).toBe('999');
-    });
-});
 
 describe('buocGo', () => {
     const dai = [3, 2];
@@ -61,7 +51,7 @@ function dungTrang() {
     trang.innerHTML = `
         <header class="lb-tc-dau"><div data-cau='[["Guten Morgen!","Chào buổi sáng!"],["Hallo!","Xin chào!"]]'>
             <p><span data-dap>Guten Morgen!</span></p><p data-nghia>Chào buổi sáng!</p></div></header>
-        <section><div data-hien style="--i:2"><span data-dem="16064">16.064</span></div></section>
+        <section><div data-hien style="--i:2"></div></section>
         <label class="lb-tc-the"><input type="checkbox"></label>
         <ul class="lb-tc-day-the"></ul>
         <fieldset class="lb-bac lb-tc-bac">${[1, 2, 3].map((n) => `<label class="lb-bac-mot"><input type="radio" name="chang" value="${n}"${n === 1 ? ' checked' : ''}><span class="lb-bac-anh">${n}</span></label>`).join('')}</fieldset>
@@ -124,22 +114,18 @@ describe('chayTrangChu', () => {
         expect(document.documentElement.hasAttribute('data-cuon')).toBe(false);
     });
 
-    it('phần tử vào màn hình: hiện ra, số đếm lên tới đúng số thật theo tiếng, gỡ data-hien sau khi hiện', () => {
+    it('phần tử vào màn hình: hiện ra, gỡ data-hien sau khi hiện', () => {
         chayTrangChu(trang);
         const el = document.querySelector<HTMLElement>('[data-hien]')!;
-        const so = el.querySelector('[data-dem]')!;
         goi!([{ isIntersecting: false, target: el }]);
         expect(el.classList.contains('lb-tc-da-hien')).toBe(false);
         goi!([{ isIntersecting: true, target: el }]);
         expect(el.classList.contains('lb-tc-da-hien')).toBe(true);
-        vi.advanceTimersByTime(300);
-        expect(Number(so.textContent!.replace('.', ''))).toBeLessThan(16064);
-        vi.advanceTimersByTime(1500);
-        expect(so.textContent).toBe('16.064');
+        vi.advanceTimersByTime(1800);
         expect(el.hasAttribute('data-hien')).toBe(false);
     });
 
-    it('giảm chuyển động: không chạy chữ, không đếm (số giữ nguyên), không đặt biến trôi; data-cuon vẫn chạy', () => {
+    it('giảm chuyển động: không chạy chữ, không đặt biến trôi; data-cuon vẫn chạy', () => {
         giam = true;
         chayTrangChu(trang);
         vi.advanceTimersByTime(8000);
@@ -147,7 +133,6 @@ describe('chayTrangChu', () => {
         const el = document.querySelector<HTMLElement>('[data-hien]')!;
         goi!([{ isIntersecting: true, target: el }]);
         vi.advanceTimersByTime(50);
-        expect(el.querySelector('[data-dem]')!.textContent).toBe('16.064');
         expect(el.hasAttribute('data-hien')).toBe(false);
         Object.defineProperty(window, 'scrollY', { value: 100, configurable: true });
         window.dispatchEvent(new Event('scroll'));

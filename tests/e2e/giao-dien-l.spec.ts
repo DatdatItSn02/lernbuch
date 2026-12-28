@@ -871,7 +871,7 @@ test('Ngữ pháp, Nghe, Bảng động từ, Chủ đề ở 320px: đạt WCAG
 test.describe('trang chủ L, đợt 15', () => {
     test.use({ storageState: { cookies: [], origins: [] } });
 
-    test('menu nằm trên ảnh rồi nổi lên khi cuộn; phần tử hiện dần khi cuộn tới; số đếm lên đúng số thật', async ({ page }) => {
+    test('menu nằm trên ảnh rồi nổi lên khi cuộn; phần tử hiện dần khi cuộn tới', async ({ page }) => {
         await page.emulateMedia({ reducedMotion: 'no-preference' });
         await page.goto('/');
         const html = page.locator('html');
@@ -884,14 +884,10 @@ test.describe('trang chủ L, đợt 15', () => {
         await expect(html).toHaveAttribute('data-cuon', '');
         await expect.poll(() => page.locator('.lb-tc-thanh').evaluate((e) => getComputedStyle(e).backgroundColor)).not.toBe('rgba(0, 0, 0, 0)');
 
-        // Khối từ: chưa tới thì mờ, cuộn tới thì hiện; số thẻ đếm xong bằng số thật
+        // Khối từ: chưa tới thì mờ, cuộn tới thì hiện
         const chu = page.locator('.lb-tc-tu-chu');
-        const so = chu.locator('[data-dem]');
-        const that = Number(await so.getAttribute('data-dem'));
         await chu.scrollIntoViewIfNeeded();
         await expect.poll(() => chu.evaluate((e) => Number(getComputedStyle(e).opacity)), { timeout: 5000 }).toBe(1);
-        const vi = (await html.getAttribute('lang'))?.startsWith('vi');
-        await expect(so).toHaveText(new Intl.NumberFormat(vi ? 'de-DE' : 'en-US').format(that), { timeout: 5000 });
 
         await page.evaluate(() => window.scrollTo(0, 0));
         await expect(html).not.toHaveAttribute('data-cuon', '');
@@ -907,7 +903,7 @@ test.describe('trang chủ L, đợt 15', () => {
             .toBe(0);
     });
 
-    test('giảm chuyển động: nội dung hiện sẵn, chữ không chạy, ảnh không trôi; thẻ lật bằng bàn phím, dải nhịp đổi màu', async ({ page }) => {
+    test('giảm chuyển động: nội dung hiện sẵn, chữ không chạy, ảnh không trôi; thẻ lật bằng bàn phím', async ({ page }) => {
         await page.emulateMedia({ reducedMotion: 'reduce' });
         await page.goto('/');
         const dap = page.locator('[data-dap]');
@@ -924,9 +920,6 @@ test.describe('trang chủ L, đợt 15', () => {
         await o.focus();
         await page.keyboard.press('Space');
         await expect(o).toBeChecked();
-        await expect.poll(() => page.locator('.lb-tc-nhip li').nth(3).evaluate((e) => getComputedStyle(e, '::before').backgroundColor)).not.toBe(
-            await page.locator('.lb-tc-nhip ol').evaluate((e) => getComputedStyle(e, '::before').backgroundColor),
-        );
         await kiemMan(page, 'trang-chu-dot-15');
     });
 
@@ -951,7 +944,7 @@ test.describe('trang chủ L, đợt 15', () => {
                     const y = x.replace('--i: 0', `--i: ${n - 1}`).replace('value="1"', `value="${n}"`).replace('chang-1', `chang-${n}`).replace('A1', ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'][n - 1]);
                     return n === 1 ? y : y.replace(/ checked/, '').replace(/<small>.*?<\/small>/, '');
                 });
-                const chu = nhan(/<div class="lb-tc-o"[\s\S]*?<\/div>/, (x, n) => x.replace('data-o="1"', `data-o="${n}"`).replace('chang-1', `chang-${n}`).replace('<h3>', `<h3>${n}. `));
+                const chu = nhan(/<div class="lb-tc-o"[\s\S]*?<\/div>\s*<\/div>/, (x, n) => x.replace('data-o="1"', `data-o="${n}"`).replace('chang-1', `chang-${n}`).replace('<h3>', `<h3>${n}. `));
                 await r.fulfill({ response: res, body: chu(bac(html)) });
             },
         );
@@ -998,6 +991,19 @@ test.describe('trang chủ L, đợt 15', () => {
                 return chu.some((c) => bacs.some((b) => c.left < b.right && b.left < c.right && c.top < b.bottom && b.top < c.bottom));
             }, n);
             expect(cach, `chữ của chặng ${n} đè lên bậc thang`).toBe(false);
+        }
+        // Người dùng 28/12: máy tính thì cả khối vừa một màn hình, chân các bậc cách đáy khối và cùng một mép; rê chuột không phóng ảnh
+        if (!isMobile) {
+            const khoi = await page.evaluate(() => {
+                const k = document.querySelector('.lb-tc-leo')!.getBoundingClientRect();
+                const day = [...document.querySelectorAll('.lb-tc-bac .lb-bac-anh')].map((a) => Math.round(k.bottom - a.getBoundingClientRect().bottom));
+                return { cao: k.height, man: innerHeight, day: [...new Set(day)] };
+            });
+            expect(khoi.cao).toBeLessThanOrEqual(khoi.man);
+            expect(khoi.day).toHaveLength(1);
+            expect(khoi.day[0]).toBeGreaterThanOrEqual(24);
+            await bac(6).hover({ position: { x: 8, y: 60 } });
+            expect(await bac(6).locator('img').evaluate((e) => getComputedStyle(e).scale)).toBe('none');
         }
         await kiemMan(page, 'lo-trinh-6-chang');
         await page.setViewportSize({ width: 320, height: 640 });

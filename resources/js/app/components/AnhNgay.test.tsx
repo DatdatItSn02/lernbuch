@@ -58,20 +58,13 @@ describe('Ảnh của ngày: lớp hiển thị của nhãn', () => {
         expect(nhan('das Brot').className.split(/\s+/)).toContain('inline-flex');
     });
 
-    it('phủ ngang: dưới ảnh có tên ảnh và địa danh; điện thoại địa danh xuống dòng riêng, không cắt cụt; ảnh không có địa danh thì không có dấu chấm giữa', async () => {
+    it('phủ ngang: dưới ảnh không có tên ảnh, địa danh hay link (người dùng 28/12); tên ảnh vẫn đọc được qua alt', async () => {
         kieuVe = 'ngang';
         await mo();
-        const p = screen.getByText('Tiệm bánh buổi sáng').closest('p')!;
-        expect(p.textContent).toBe('Tiệm bánh buổi sáng · München');
-        // Chỉ cắt bằng dấu ba chấm từ md; dưới md thì địa danh là một khối riêng và dấu chấm giữa ẩn đi
-        expect(p.className.split(/\s+/)).toContain('md:truncate');
-        expect(p.className.split(/\s+/)).not.toContain('truncate');
-        expect(within(p).getByText('München').className).toBe('max-md:block');
-        cleanup();
-
-        anhVe = anhMau({ place: null });
-        await mo();
-        expect(screen.getByText('Tiệm bánh buổi sáng').closest('p')!.textContent).toBe('Tiệm bánh buổi sáng');
+        expect(screen.queryByText('Tiệm bánh buổi sáng')).toBeNull();
+        expect(screen.queryByText('München')).toBeNull();
+        expect(screen.queryByRole('link')).toBeNull();
+        expect(screen.getByRole('img').getAttribute('alt')).toBeTruthy();
     });
 
     it('kiểu lớn (màn Ảnh hôm nay): mọi nhãn hiện, không có nhãn góc', async () => {
