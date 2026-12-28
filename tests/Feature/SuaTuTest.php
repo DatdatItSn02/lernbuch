@@ -79,6 +79,21 @@ it('gói cum-tu: ghi chú của thẻ mẫu giới từ theo file sửa', functi
     expect($bc['so']['sua_tu'])->toBe(1)->and($bc['ghi']['the_mau']['sua'])->toBe(1)->and(theSuaTu($the->card_key)[1])->toBe('Also: …');
 });
 
+it('gói tu-chu-de: câu ví dụ theo file sửa, chạy lại 0 sửa', function () {
+    $this->seed();
+    config(['lernweb.sua_tu' => null]);
+    nhapSuaTu('tu-vung');
+    expect(nhapSuaTu('tu-chu-de')['so'])->not->toHaveKey('sua_tu');
+    $the = DB::table('cards')->where('card_key', 'like', 'lw-s-%')->whereExists(fn ($q) => $q->from('card_examples')->whereColumn('card_id', 'cards.id'))->orderBy('card_key')->first();
+    $cu = theSuaTu($the->card_key)[2][0][0];
+    datSuaTu([$the->card_key => ['de' => $the->front, 'vd' => [['cu' => $cu, 'de' => 'In der Stadt gibt es alles.', 'en' => 'The city has everything.']]]]);
+    $bc = nhapSuaTu('tu-chu-de');
+
+    expect($bc['so']['sua_tu'])->toBe(1)->and($bc['ghi']['the']['sua'])->toBe(1)
+        ->and(theSuaTu($the->card_key)[2][0])->toEqual(['In der Stadt gibt es alles.', ['en' => 'The city has everything.']])
+        ->and(nhapSuaTu('tu-chu-de')['ghi']['the']['sua'])->toBe(0);
+});
+
 it('câu cũ trong file sửa không có ở thẻ thì báo lỗi và không ghi gì', function () {
     $this->seed();
     datSuaTu(['lw-v-00003-1' => ['de' => 'der Name', 'en' => 'x', 'vd' => [['cu' => 'Kein Satz.', 'en' => 'No sentence.']]]]);
@@ -115,7 +130,8 @@ it('không có đường dẫn thì không sửa; file thật đọc được, �
 
     $tep = database_path('data/lernweb-tu-sua.json');
     $tu = json_decode((string) file_get_contents($tep), true)['tu'];
-    $mau = count(array_filter(array_keys($tu), fn (string $k) => str_starts_with($k, 'lw-g-')));
+    $dem = fn (string $dau) => count(array_filter(array_keys($tu), fn (string $k) => str_starts_with($k, $dau)));
     expect(SuaTu::doc($tep)->apDung([['card_key' => 'lw-v-00794-1', 'front' => 'eng', 'nghia' => 'tight', 'vi_du' => []]], $bc)[0]['nghia'])->toBe('tight; narrow')
-        ->and(config('lernweb.mong_doi.tu-vung.sua_tu'))->toBe(count($tu) - $mau)->and(config('lernweb.mong_doi.cum-tu.sua_tu'))->toBe($mau);
+        ->and(config('lernweb.mong_doi.tu-vung.sua_tu'))->toBe($dem('lw-v-') + $dem('lw-x-'))->and(config('lernweb.mong_doi.cum-tu.sua_tu'))->toBe($dem('lw-g-'))
+        ->and(config('lernweb.mong_doi.tu-chu-de.sua_tu'))->toBe($dem('lw-s-'));
 });

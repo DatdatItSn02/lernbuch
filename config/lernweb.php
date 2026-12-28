@@ -30,7 +30,7 @@ return [
         // sua_tu: số thẻ được sửa theo database/data/lernweb-tu-sua.json (docs/viec-moi-tieng.md)
         'tu-vung' => ['doc' => 8495, 'sua_tu' => 77],
         // Đức–Anh đợt 10 (docs/viec-de-en-dot-10.md mục 6): nghĩa reference của Wortschatz V6
-        'tu-chu-de' => ['doc' => 6509, 'bo_trung' => 21, 'chu_de_nho' => 195],
+        'tu-chu-de' => ['doc' => 6509, 'bo_trung' => 21, 'chu_de_nho' => 195, 'sua_tu' => 1],
         // Đức–Anh đợt 11 (docs/viec-de-en-dot-11.md mục 6)
         'cum-tu' => ['cau' => 856, 'chu_de_cau' => 41, 'dong_tu' => 935, 'dong_tu_vi' => 935, 'dong_tu_vi_du_vi' => 935, 'dong_tu_noi_the' => 613, 'mau' => 225, 'the_nhan_mau' => 121, 'mau_khong_noi_the' => 109, 'sua_tu' => 3],
         // Hoàn thiện A1, A2 chặng 3

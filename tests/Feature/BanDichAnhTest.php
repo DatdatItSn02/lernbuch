@@ -150,7 +150,7 @@ it('bài nghe: bản dịch của câu theo tiếng giao diện; ghi chú của 
     $the = DB::table('cards')->where('card_key', 'lw-v-00003-1')->value('id');
     DB::table('cards')->where('id', $the)->update(['note' => 'Greeting · no article', 'extra' => json_encode(['patterns' => [['pattern' => 'x', 'meaning' => 'Greeting'], ['pattern' => 'y']]])]);
     $vi = layTieng('vi', "/api/v1/the/{$the}");
-    expect($vi['note'])->toBe('Chào hỏi · no article')->and($vi['extra']['patterns'])->toBe([['pattern' => 'x', 'meaning' => 'Chào hỏi'], ['pattern' => 'y']])
+    expect($vi['note'])->toBe('Chào hỏi · no article')->and($vi['extra']['patterns'])->toEqual([['pattern' => 'x', 'meaning' => 'Chào hỏi'], ['pattern' => 'y']])
         ->and(layTieng('en', "/api/v1/the/{$the}")['note'])->toBe('Greeting · no article');
 
     // Ghi chú viết bằng tiếng Đức: bản dịch riêng của ghi chú

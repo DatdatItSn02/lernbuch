@@ -266,6 +266,7 @@ final class GoiTuChuDe
             $this->bc->loi[] = 'Không có nghĩa route = reference nào trong senses.jsonl.';
         }
 
+        $the = $sua->apDung($the, $this->bc);
         $this->kiemSlug($vua, $nho);
         $this->bc->dem('bo_trung', 0);
         $this->bc->dem('the', count($the));

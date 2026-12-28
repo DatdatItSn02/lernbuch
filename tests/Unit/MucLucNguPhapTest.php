@@ -65,4 +65,10 @@ it('mẫu của mỗi chủ đề là biểu thức hợp lệ, khớp ý của 
     ['adjektiv', ['Tính từ đứng trước danh từ', 'Sau ein / kein / mein — cách 1 và cách 4', 'So sánh hơn trước danh từ'], ['sein + tính từ']],
     ['praeposition', ['seit + cách 3 = từ (lúc nào đến nay)', 'Giới từ đi với cách 4', 'Dạng rút gọn'], ['Căn hộ có gì: haben + cách 4']],
     ['konjunktiv', ['Mệnh đề wenn không có thật'], ['Mệnh đề wenn']],
+    // Tên bài tiếng Việt của B1
+    ['artikel', ['Danh từ giống đực'], ['bevor và während — hai thì không nhất thiết giống nhau', 'So sánh: giống và khác']],
+    ['wortstellung', ['Khung câu — ôn tập', 'Từ nối và trật tự từ — tổng quan'], ['Tóm tắt ba từ nối']],
+    ['nebensatz', ['Đại từ quan hệ — bảng đầy đủ (Nom, Akk, Dat)'], ['Đại từ sở hữu']],
+    ['adjektiv', ['Partizip II trước danh từ', 'Tính từ dùng như danh từ'], ['Danh từ từ động từ']],
+    ['konjunktiv', ['Mong ước', 'Điều kiện không có thật ở quá khứ'], ['Mong ước và kế hoạch của tôi']],
 ]);

@@ -87,7 +87,7 @@
 {"en": "die Vergangenheit (Sg.) | the past | ↔ *die Gegenwart* the present", "vi": "die Vergangenheit (Sg.) | quá khứ | ↔ *die Gegenwart* hiện tại"}
 {"en": "das Jahrhundert, -e | century | *im 20. Jahrhundert*", "vi": "das Jahrhundert, -e | thế kỷ | *im 20. Jahrhundert*"}
 {"en": "die Verabredung, -en | appointment (private) | *Ich habe eine Verabredung mit Kofi.*", "vi": "die Verabredung, -en | cuộc hẹn (riêng tư) | *Ich habe eine Verabredung mit Kofi.*"}
-{"en": "die Präsentation, -en | presentation | *die Folie, -n* slide · *die Einleitung, -en* introduction", "vi": "die Präsentation, -en | bài thuyết trình | *die Folie, -n* slide · *die Einleitung, -en* introduction"}
+{"en": "die Präsentation, -en | presentation | *die Folie, -n* slide · *die Einleitung, -en* introduction", "vi": "die Präsentation, -en | bài thuyết trình | *die Folie, -n* trang chiếu · *die Einleitung, -en* phần mở đầu"}
 {"en": "die Aufmerksamkeit (Sg.) | attention | *Vielen Dank für Ihre Aufmerksamkeit.*", "vi": "die Aufmerksamkeit (Sg.) | sự chú ý | *Vielen Dank für Ihre Aufmerksamkeit.*"}
 {"en": "das Inserat, -e | advertisement | = *die Anzeige* · *ein Inserat lesen*", "vi": "das Inserat, -e | tin rao, quảng cáo | = *die Anzeige* · *ein Inserat lesen*"}
 {"en": "die Wohnungssuche (Sg.) | search for a flat | *Die Wohnungssuche dauert oft lange.*", "vi": "die Wohnungssuche (Sg.) | việc tìm nhà | *Die Wohnungssuche dauert oft lange.*"}
@@ -100,7 +100,7 @@
 {"en": "betragen | to amount to | beträgt, betrug, hat **betragen** · *Die Kaltmiete beträgt 520 Euro.*", "vi": "betragen | lên tới, là (số tiền, số lượng) | beträgt, betrug, hat **betragen** · *Die Kaltmiete beträgt 520 Euro.*"}
 {"en": "die Einbauküche, -n | fitted kitchen | ", "vi": "die Einbauküche, -n | bếp lắp sẵn | "}
 {"en": "möbliert | furnished | ↔ *unmöbliert*", "vi": "möbliert | có sẵn nội thất | ↔ *unmöbliert*"}
-{"en": "der Altbau, -ten | old building | ↔ *der Neubau, -ten* new building", "vi": "der Altbau, -ten | nhà cũ (xây trước chiến tranh) | ↔ *der Neubau, -ten* new building"}
+{"en": "der Altbau, -ten | old building | ↔ *der Neubau, -ten* new building", "vi": "der Altbau, -ten | nhà cũ (xây trước chiến tranh) | ↔ *der Neubau, -ten* nhà mới xây"}
 {"en": "das Stockwerk, -e | floor, storey | = *der Stock* · *im dritten Stockwerk*", "vi": "das Stockwerk, -e | tầng | = *der Stock* · *im dritten Stockwerk*"}
 {"en": "das Dachgeschoss, -e | top floor (under the roof) | *Die Wohnung liegt im Dachgeschoss.*", "vi": "das Dachgeschoss, -e | tầng áp mái | *Die Wohnung liegt im Dachgeschoss.*"}
 {"en": "die Terrasse, -n | terrace | ", "vi": "die Terrasse, -n | sân hiên, sân thượng | "}
@@ -119,12 +119,12 @@
 {"en": "barrierefrei | step-free, accessible | *-frei* = without", "vi": "barrierefrei | không có bậc, dễ đi lại cho người khuyết tật | *-frei* = không có"}
 {"en": "bezahlbar | affordable | *eine bezahlbare Wohnung*", "vi": "bezahlbar | vừa túi tiền | *eine bezahlbare Wohnung*"}
 {"en": "überteuert | overpriced | *Die Wohnung ist überteuert.*", "vi": "überteuert | đắt quá mức | *Die Wohnung ist überteuert.*"}
-{"en": "ausgestattet | equipped | die Ausstattung (Sg.) *equipment* · *Die Wohnung ist mit einer neuen Küche und einem Balkon ausgestattet.*", "vi": "ausgestattet | được trang bị | die Ausstattung (Sg.) *equipment* · *Die Wohnung ist mit einer neuen Küche und einem Balkon ausgestattet.*"}
+{"en": "ausgestattet | equipped | die Ausstattung (Sg.) *equipment* · *Die Wohnung ist mit einer neuen Küche und einem Balkon ausgestattet.*", "vi": "ausgestattet | được trang bị | die Ausstattung (Sg.) *đồ đạc, trang bị* · *Die Wohnung ist mit einer neuen Küche und einem Balkon ausgestattet.*"}
 {"en": "die Kündigungsfrist, -en | notice period | *Die Kündigungsfrist beträgt drei Monate.*", "vi": "die Kündigungsfrist, -en | thời hạn báo trước khi chấm dứt hợp đồng | *Die Kündigungsfrist beträgt drei Monate.*"}
 {"en": "die Nebenkostenabrechnung, -en | statement of extra costs | *Die Abrechnung kommt einmal im Jahr.*", "vi": "die Nebenkostenabrechnung, -en | bảng quyết toán chi phí phụ | *Die Abrechnung kommt einmal im Jahr.*"}
 {"en": "die Mieterhöhung, -en | rent increase | erhöhen · hat **erhöht**", "vi": "die Mieterhöhung, -en | việc tăng tiền thuê nhà | erhöhen · hat **erhöht**"}
 {"en": "der Mangel, ¨- | defect | *Bei der Übergabe haben wir einen Mangel entdeckt. Das Küchenfenster lässt sich nicht schließen.*", "vi": "der Mangel, ¨- | khiếm khuyết, lỗi | *Bei der Übergabe haben wir einen Mangel entdeckt. Das Küchenfenster lässt sich nicht schließen.*"}
-{"en": "die Untermiete (Sg.) | sub-letting | *der Untermieter, -* sub-tenant", "vi": "die Untermiete (Sg.) | việc thuê lại | *der Untermieter, -* sub-tenant"}
+{"en": "die Untermiete (Sg.) | sub-letting | *der Untermieter, -* sub-tenant", "vi": "die Untermiete (Sg.) | việc thuê lại | *der Untermieter, -* người thuê lại"}
 {"en": "der Eigentümer, - | owner | *die Eigentümerin, -nen*", "vi": "der Eigentümer, - | chủ sở hữu | *die Eigentümerin, -nen*"}
 {"en": "der Eigenbedarf (Sg.) | landlord's own use | *Kündigung wegen Eigenbedarf*", "vi": "der Eigenbedarf (Sg.) | nhu cầu tự sử dụng nhà của chủ | *Kündigung wegen Eigenbedarf*"}
 {"en": "der Mieterverein, -e | tenants' association | *Der Mieterverein berät bei Problemen.*", "vi": "der Mieterverein, -e | hội người thuê nhà | *Der Mieterverein berät bei Problemen.*"}
@@ -151,17 +151,17 @@
 {"en": "modernisieren | to modernise | hat **modernisiert** · *Der Vermieter hat das Bad modernisiert, und danach ist die Miete gestiegen.*", "vi": "modernisieren | hiện đại hoá | hat **modernisiert** · *Der Vermieter hat das Bad modernisiert, und danach ist die Miete gestiegen.*"}
 {"en": "das Hausfest, -e | house party | *Zum Hausfest laden wir alle Nachbarn ein.*", "vi": "das Hausfest, -e | tiệc của cả toà nhà | *Zum Hausfest laden wir alle Nachbarn ein.*"}
 {"en": "der Konflikt, -e | conflict | *einen Konflikt lösen*", "vi": "der Konflikt, -e | xung đột, mâu thuẫn | *einen Konflikt lösen*"}
-{"en": "die Hausgemeinschaft, -en | house community (all residents) | die Gemeinschaft, -en *community* · *Unsere Hausgemeinschaft trifft sich einmal im Jahr zum Grillen im Garten.*", "vi": "die Hausgemeinschaft, -en | cộng đồng cư dân trong toà nhà | die Gemeinschaft, -en *community* · *Unsere Hausgemeinschaft trifft sich einmal im Jahr zum Grillen im Garten.*"}
+{"en": "die Hausgemeinschaft, -en | house community (all residents) | die Gemeinschaft, -en *community* · *Unsere Hausgemeinschaft trifft sich einmal im Jahr zum Grillen im Garten.*", "vi": "die Hausgemeinschaft, -en | cộng đồng cư dân trong toà nhà | die Gemeinschaft, -en *cộng đồng* · *Unsere Hausgemeinschaft trifft sich einmal im Jahr zum Grillen im Garten.*"}
 {"en": "gegenseitig | mutual | *Wir helfen uns gegenseitig.*", "vi": "gegenseitig | lẫn nhau | *Wir helfen uns gegenseitig.*"}
 {"en": "miteinander | with each other | *Wir sprechen miteinander.*", "vi": "miteinander | với nhau | *Wir sprechen miteinander.*"}
 {"en": "der Respekt (Sg.) | respect | *Respekt vor anderen haben*", "vi": "der Respekt (Sg.) | sự tôn trọng | *Respekt vor anderen haben*"}
 {"en": "die Geduld (Sg.) | patience | *Man braucht viel Geduld.*", "vi": "die Geduld (Sg.) | sự kiên nhẫn | *Man braucht viel Geduld.*"}
 {"en": "das Verständnis (Sg.) | understanding | *Verständnis für etwas haben*", "vi": "das Verständnis (Sg.) | sự thông cảm | *Verständnis für etwas haben*"}
-{"en": "rücksichtsvoll | considerate | ↔ *rücksichtslos* inconsiderate · *Ein rücksichtsvoller Nachbar stellt abends die Musik leise.*", "vi": "rücksichtsvoll | biết nghĩ cho người khác | ↔ *rücksichtslos* inconsiderate · *Ein rücksichtsvoller Nachbar stellt abends die Musik leise.*"}
+{"en": "rücksichtsvoll | considerate | ↔ *rücksichtslos* inconsiderate · *Ein rücksichtsvoller Nachbar stellt abends die Musik leise.*", "vi": "rücksichtsvoll | biết nghĩ cho người khác | ↔ *rücksichtslos* thiếu ý tứ · *Ein rücksichtsvoller Nachbar stellt abends die Musik leise.*"}
 {"en": "unhöflich | impolite | ↔ *höflich* · *Ich wollte nicht unhöflich sein. Ich habe dich einfach nicht gehört.*", "vi": "unhöflich | bất lịch sự | ↔ *höflich* · *Ich wollte nicht unhöflich sein. Ich habe dich einfach nicht gehört.*"}
 {"en": "sich beschweren | to complain | bei + Dativ, über + Akk · hat sich **beschwert**", "vi": "sich beschweren | phàn nàn, khiếu nại | bei + Dativ, über + Akk · hat sich **beschwert**"}
 {"en": "sich aufregen | to get upset | über + Akk · hat sich **aufgeregt**", "vi": "sich aufregen | bực tức, nổi nóng | über + Akk · hat sich **aufgeregt**"}
-{"en": "beruhigen | to calm | sich beruhigen *to calm down* · hat **beruhigt**", "vi": "beruhigen | trấn an, dỗ dành | sich beruhigen *to calm down* · hat **beruhigt**"}
+{"en": "beruhigen | to calm | sich beruhigen *to calm down* · hat **beruhigt**", "vi": "beruhigen | trấn an, dỗ dành | sich beruhigen *bình tĩnh lại* · hat **beruhigt**"}
 {"en": "belästigen | to disturb, to bother | hat **belästigt** · *Der Rauch vom Grill belästigt die Nachbarn im zweiten Stock.*", "vi": "belästigen | làm phiền, quấy rầy | hat **belästigt** · *Der Rauch vom Grill belästigt die Nachbarn im zweiten Stock.*"}
 {"en": "ansprechen | to speak to, to raise | spricht an, sprach an, hat **angesprochen**", "vi": "ansprechen | bắt chuyện; nêu ra | spricht an, sprach an, hat **angesprochen**"}
 {"en": "versprechen | to promise | verspricht, versprach, hat **versprochen** · das Versprechen, -", "vi": "versprechen | hứa | verspricht, versprach, hat **versprochen** · das Versprechen, -"}
@@ -230,9 +230,9 @@
 {"en": "blockieren | to block | hat **blockiert**", "vi": "blockieren | chặn | hat **blockiert**"}
 {"en": "verbreiten | to spread | hat **verbreitet**", "vi": "verbreiten | lan truyền, phát tán | hat **verbreitet**"}
 {"en": "das Gerücht, -e | rumour | *Gerüchte verbreiten*", "vi": "das Gerücht, -e | tin đồn | *Gerüchte verbreiten*"}
-{"en": "das Mobbing (Sg.) | bullying | *das Cybermobbing* online bullying", "vi": "das Mobbing (Sg.) | sự bắt nạt | *das Cybermobbing* online bullying"}
+{"en": "das Mobbing (Sg.) | bullying | *das Cybermobbing* online bullying", "vi": "das Mobbing (Sg.) | sự bắt nạt | *das Cybermobbing* bắt nạt trên mạng"}
 {"en": "das Risiko, Risiken | risk | *Ein Risiko ist der Datenschutz.*", "vi": "das Risiko, Risiken | rủi ro | *Ein Risiko ist der Datenschutz.*"}
-{"en": "die Sucht, ¨-e | addiction | süchtig *addicted*", "vi": "die Sucht, ¨-e | chứng nghiện | süchtig *addicted*"}
+{"en": "die Sucht, ¨-e | addiction | süchtig *addicted*", "vi": "die Sucht, ¨-e | chứng nghiện | süchtig *nghiện*"}
 {"en": "abhängig | dependent | von + Dativ · die Abhängigkeit, -en", "vi": "abhängig | phụ thuộc | von + Dativ · die Abhängigkeit, -en"}
 {"en": "die Kontrolle, -n | control | kontrollieren · hat **kontrolliert**", "vi": "die Kontrolle, -n | sự kiểm soát, kiểm tra | kontrollieren · hat **kontrolliert**"}
 {"en": "anonym | anonymous | *Anonym kann man mutiger schreiben.*", "vi": "anonym | ẩn danh | *Anonym kann man mutiger schreiben.*"}
@@ -570,7 +570,7 @@
 {"en": "der Empfang (Sg.) | reception (desk) | *Zeigen Sie die Karte am Empfang.*", "vi": "der Empfang (Sg.) | quầy tiếp đón | *Zeigen Sie die Karte am Empfang.*"}
 {"en": "einschlafen | to fall asleep | schläft … ein, ist **eingeschlafen** · ↔ *durchschlafen* (hat durchgeschlafen)", "vi": "einschlafen | ngủ thiếp đi | schläft … ein, ist **eingeschlafen** · ↔ *durchschlafen* (hat durchgeschlafen)"}
 {"en": "klagen | to complain (about pain) | **über + Akk.** · hat geklagt", "vi": "klagen | kêu đau, than phiền | **über + Akk.** · hat geklagt"}
-{"en": "leiden | to suffer | **an + Dat.** (illness) / **unter + Dat.** · hat **gelitten**", "vi": "leiden | chịu đựng, mắc bệnh | **an + Dat.** (illness) / **unter + Dat.** · hat **gelitten**"}
+{"en": "leiden | to suffer | **an + Dat.** (illness) / **unter + Dat.** · hat **gelitten**", "vi": "leiden | chịu đựng, mắc bệnh | **an + Dat.** (bệnh) / **unter + Dat.** · hat **gelitten**"}
 {"en": "sich konzentrieren | to concentrate | **auf + Akk.** · hat sich konzentriert", "vi": "sich konzentrieren | tập trung | **auf + Akk.** · hat sich konzentriert"}
 {"en": "achten | to pay attention | **auf + Akk.** · hat geachtet", "vi": "achten | chú ý | **auf + Akk.** · hat geachtet"}
 {"en": "abhängen | to depend | **von + Dat.** · hängt … ab, hat **abgehangen**", "vi": "abhängen | phụ thuộc | **von + Dat.** · hängt … ab, hat **abgehangen**"}
@@ -637,7 +637,7 @@
 {"en": "bereit (zu + Dat.) | ready | *bereit sein, etwas zu tun*", "vi": "bereit (zu + Dat.) | sẵn sàng | *bereit sein, etwas zu tun*"}
 {"en": "dankbar (für + Akk.) | grateful | *Ich bin dir dankbar dafür.*", "vi": "dankbar (für + Akk.) | biết ơn | *Ich bin dir dankbar dafür.*"}
 {"en": "der Warenkorb, ¨-e | shopping basket | *Ich lege den Artikel in den Warenkorb.*", "vi": "der Warenkorb, ¨-e | giỏ hàng | *Ich lege den Artikel in den Warenkorb.*"}
-{"en": "die Ware, -n | goods, product | *Die Ware ist beschädigt.* · mostly plural: *die Waren*", "vi": "die Ware, -n | hàng hoá | *Die Ware ist beschädigt.* · mostly plural: *die Waren*"}
+{"en": "die Ware, -n | goods, product | *Die Ware ist beschädigt.* · mostly plural: *die Waren*", "vi": "die Ware, -n | hàng hoá | *Die Ware ist beschädigt.* · thường dùng số nhiều: *die Waren*"}
 {"en": "der Anbieter, - | provider, seller | die Anbieterin, -nen · *ein Anbieter im Internet*", "vi": "der Anbieter, - | nhà cung cấp | die Anbieterin, -nen · *ein Anbieter im Internet*"}
 {"en": "der Händler, - | dealer, retailer | die Händlerin, -nen", "vi": "der Händler, - | người bán, cửa hàng | die Händlerin, -nen"}
 {"en": "der Verbraucher, - | consumer | die Verbraucherin, -nen · *Verbraucher haben Rechte.*", "vi": "der Verbraucher, - | người tiêu dùng | die Verbraucherin, -nen · *Verbraucher haben Rechte.*"}
@@ -696,7 +696,7 @@
 {"en": "die Kulanz (Sg.) | goodwill | *aus Kulanz* = voluntarily, without a legal duty", "vi": "die Kulanz (Sg.) | thiện chí (của người bán) | *aus Kulanz* = tự nguyện, luật không bắt buộc"}
 {"en": "der Anspruch, ¨-e | claim, right | **Anspruch haben auf + Akk.** · *Sie haben Anspruch auf eine Reparatur.*", "vi": "der Anspruch, ¨-e | quyền được hưởng, quyền đòi | **Anspruch haben auf + Akk.** · *Sie haben Anspruch auf eine Reparatur.*"}
 {"en": "die Verbraucherzentrale, -n | consumer advice centre | gives advice to consumers · *Ich wende mich an die Verbraucherzentrale.*", "vi": "die Verbraucherzentrale, -n | trung tâm bảo vệ người tiêu dùng | tư vấn cho người tiêu dùng · *Ich wende mich an die Verbraucherzentrale.*"}
-{"en": "fordern | to demand | *Er fordert sein Geld zurück.* · stronger than *verlangen*", "vi": "fordern | đòi hỏi, yêu cầu | *Er fordert sein Geld zurück.* · stronger than *verlangen*"}
+{"en": "fordern | to demand | *Er fordert sein Geld zurück.* · stronger than *verlangen*", "vi": "fordern | đòi hỏi, yêu cầu | *Er fordert sein Geld zurück.* · mạnh hơn *verlangen*"}
 {"en": "bestehen | to insist | **bestehen auf + Dat.** · hat **bestanden** · *Ich bestehe auf einer Erstattung.*", "vi": "bestehen | khăng khăng, kiên quyết | **bestehen auf + Dat.** · hat **bestanden** · *Ich bestehe auf einer Erstattung.*"}
 {"en": "sich wenden | to turn (to someone) | **sich wenden an + Akk.** · wendet sich, hat sich **gewandt** · *Ich wende mich an den Kundendienst.*", "vi": "sich wenden | liên hệ, tìm đến | **sich wenden an + Akk.** · wendet sich, hat sich **gewandt** · *Ich wende mich an den Kundendienst.*"}
 {"en": "umgehend | immediately | formal · *Bitte antworten Sie umgehend.*", "vi": "umgehend | ngay lập tức | trang trọng · *Bitte antworten Sie umgehend.*"}
@@ -912,7 +912,7 @@
 {"en": "optimistisch | optimistic | *Ich bin optimistisch.*", "vi": "optimistisch | lạc quan | *Ich bin optimistisch.*"}
 {"en": "pessimistisch | pessimistic | *Er ist pessimistisch.*", "vi": "pessimistisch | bi quan | *Er ist pessimistisch.*"}
 {"en": "die Wahrscheinlichkeit, -en | probability | wahrscheinlich · *Die Wahrscheinlichkeit ist hoch.*", "vi": "die Wahrscheinlichkeit, -en | xác suất, khả năng xảy ra | wahrscheinlich · *Die Wahrscheinlichkeit ist hoch.*"}
-{"en": "autonom | autonomous | *das autonome Fahren = driving without a driver*", "vi": "autonom | tự hành, tự chủ | *das autonome Fahren = driving without a driver*"}
+{"en": "autonom | autonomous | *das autonome Fahren = driving without a driver*", "vi": "autonom | tự hành, tự chủ | *das autonome Fahren = xe tự lái*"}
 {"en": "erkennen | to recognise | erkennt, hat **erkannt** · *Das Programm erkennt Gesichter.*", "vi": "erkennen | nhận ra, nhận diện | erkennt, hat **erkannt** · *Das Programm erkennt Gesichter.*"}
 {"en": "die Videosprechstunde, -n | video consultation | *Die Videosprechstunde spart den Weg zur Praxis.*", "vi": "die Videosprechstunde, -n | khám bệnh qua video | *Die Videosprechstunde spart den Weg zur Praxis.*"}
 {"en": "vermeiden | to avoid | vermeidet, hat **vermieden** · *Wenn man die Aufgabe genau liest, kann man viele Fehler vermeiden.*", "vi": "vermeiden | tránh | vermeidet, hat **vermieden** · *Wenn man die Aufgabe genau liest, kann man viele Fehler vermeiden.*"}
@@ -926,7 +926,7 @@
 {"en": "die Bundesrepublik (Sg.) | Federal Republic (of Germany) | = BRD · seit 1949 · *Die Bundesrepublik Deutschland wurde 1949 gegründet.*", "vi": "die Bundesrepublik (Sg.) | nước Cộng hoà Liên bang (Đức) | = BRD · seit 1949 · *Die Bundesrepublik Deutschland wurde 1949 gegründet.*"}
 {"en": "die Teilung (Sg.) | division, partition | teilen · *die Teilung Deutschlands von 1949 bis 1990*", "vi": "die Teilung (Sg.) | sự chia cắt | teilen · *die Teilung Deutschlands von 1949 bis 1990*"}
 {"en": "die Mauer, -n | wall | *Die Berliner Mauer stand von 1961 bis 1989.*", "vi": "die Mauer, -n | bức tường | *Die Berliner Mauer stand von 1961 bis 1989.*"}
-{"en": "der Krieg, -e | war | *der Zweite Weltkrieg = the Second World War*", "vi": "der Krieg, -e | chiến tranh | *der Zweite Weltkrieg = the Second World War*"}
+{"en": "der Krieg, -e | war | *der Zweite Weltkrieg = the Second World War*", "vi": "der Krieg, -e | chiến tranh | *der Zweite Weltkrieg = Chiến tranh thế giới thứ hai*"}
 {"en": "die Diktatur, -en | dictatorship | *In einer Diktatur gibt es keine freien Wahlen.*", "vi": "die Diktatur, -en | chế độ độc tài | *In einer Diktatur gibt es keine freien Wahlen.*"}
 {"en": "der Staat, -en | state | *Der Staat ist für alle da.*", "vi": "der Staat, -en | nhà nước | *Der Staat ist für alle da.*"}
 {"en": "die Stasi (Sg.) | state security service of the GDR | *Die Stasi überwachte viele Menschen.*", "vi": "die Stasi (Sg.) | Stasi (cơ quan an ninh Đông Đức) | *Die Stasi überwachte viele Menschen.*"}
@@ -1012,7 +1012,7 @@
 {"en": "das Kindergeld (Sg.) | child benefit | *Eltern bekommen Kindergeld.*", "vi": "das Kindergeld (Sg.) | trợ cấp nuôi con | *Eltern bekommen Kindergeld.*"}
 {"en": "das Drittel, - | third | *ein Drittel = 33 %*", "vi": "das Drittel, - | một phần ba | *ein Drittel = 33 %*"}
 {"en": "das Fünftel, - | fifth | *ein Fünftel = 20 %*", "vi": "das Fünftel, - | một phần năm | *ein Fünftel = 20 %*"}
-{"en": "der Durchschnitt, -e | average | *im Durchschnitt = on average*", "vi": "der Durchschnitt, -e | mức trung bình | *im Durchschnitt = on average*"}
+{"en": "der Durchschnitt, -e | average | *im Durchschnitt = on average*", "vi": "der Durchschnitt, -e | mức trung bình | *im Durchschnitt = trung bình*"}
 {"en": "das Diagramm, -e | diagram, chart | *Das Diagramm zeigt die Ergebnisse.*", "vi": "das Diagramm, -e | biểu đồ | *Das Diagramm zeigt die Ergebnisse.*"}
 {"en": "die Tabelle, -n | table | *Die Tabelle zeigt die Zahlen.*", "vi": "die Tabelle, -n | bảng (số liệu) | *Die Tabelle zeigt die Zahlen.*"}
 {"en": "befragen | to ask (in a survey) | befragt, hat **befragt** · *Wir haben 40 Personen befragt.*", "vi": "befragen | khảo sát, hỏi ý kiến | befragt, hat **befragt** · *Wir haben 40 Personen befragt.*"}
@@ -1116,7 +1116,7 @@
 {"en": "weiterlernen | to keep learning | lernt weiter, hat **weitergelernt**", "vi": "weiterlernen | học tiếp | lernt weiter, hat **weitergelernt**"}
 {"en": "die Vorschau, -en | preview | *eine Vorschau auf B2*", "vi": "die Vorschau, -en | bản xem trước | *eine Vorschau auf B2*"}
 {"en": "die Rede, -n | speech; reported speech | *eine Rede halten* · **indirekte Rede** = reported speech", "vi": "die Rede, -n | bài phát biểu; lời nói | *eine Rede halten* · **indirekte Rede** = lời nói gián tiếp"}
-{"en": "der Nominalstil (Sg.) | nominal style | many nouns, few clauses · ≠ der Verbalstil (Sg.)", "vi": "der Nominalstil (Sg.) | lối viết nặng danh từ | many nouns, few clauses · ≠ der Verbalstil (Sg.)"}
+{"en": "der Nominalstil (Sg.) | nominal style | many nouns, few clauses · ≠ der Verbalstil (Sg.)", "vi": "der Nominalstil (Sg.) | lối viết nặng danh từ | nhiều danh từ, ít mệnh đề · ≠ der Verbalstil (Sg.)"}
 {"en": "die Mehrsprachigkeit (Sg.) | multilingualism | *Mehrsprachigkeit ist heute in vielen Städten normal.*", "vi": "die Mehrsprachigkeit (Sg.) | sự đa ngôn ngữ | *Mehrsprachigkeit ist heute in vielen Städten normal.*"}
 {"en": "mehrsprachig | multilingual | *Sie ist mehrsprachig aufgewachsen.*", "vi": "mehrsprachig | đa ngôn ngữ | *Sie ist mehrsprachig aufgewachsen.*"}
 {"en": "die Erstsprache, -n | first language | = *Muttersprache* · *Meine Erstsprache ist Vietnamesisch.*", "vi": "die Erstsprache, -n | tiếng mẹ đẻ | = *Muttersprache* · *Meine Erstsprache ist Vietnamesisch.*"}
@@ -1336,7 +1336,7 @@
 {"en": "die Unterlage, -n | document (supporting paper) | *Bitte bringen Sie alle Unterlagen zum Termin mit.*", "vi": "die Unterlage, -n | giấy tờ, tài liệu | *Bitte bringen Sie alle Unterlagen zum Termin mit.*"}
 {"en": "die Mahnung, -en | reminder (for payment), warning | *Wer nicht zahlt, bekommt nach zwei Wochen eine Mahnung.*", "vi": "die Mahnung, -en | giấy nhắc nợ | *Wer nicht zahlt, bekommt nach zwei Wochen eine Mahnung.*"}
 {"en": "der Widerspruch, ¨-e | objection | *Gegen die Entscheidung kann man innerhalb eines Monats Widerspruch einlegen.*", "vi": "der Widerspruch, ¨-e | sự khiếu nại | *Gegen die Entscheidung kann man innerhalb eines Monats Widerspruch einlegen.*"}
-{"en": "der Einspruch, ¨-e | objection, appeal | **Einspruch erheben** = to file an objection · *Er hat gegen den Bescheid Einspruch erhoben.*", "vi": "der Einspruch, ¨-e | sự phản đối, kháng nghị | **Einspruch erheben** = to file an objection · *Er hat gegen den Bescheid Einspruch erhoben.*"}
+{"en": "der Einspruch, ¨-e | objection, appeal | **Einspruch erheben** = to file an objection · *Er hat gegen den Bescheid Einspruch erhoben.*", "vi": "der Einspruch, ¨-e | sự phản đối, kháng nghị | **Einspruch erheben** = khiếu nại, phản đối chính thức · *Er hat gegen den Bescheid Einspruch erhoben.*"}
 {"en": "Bezug nehmen auf | to refer to | **+ Akk.** · nimmt Bezug, nahm Bezug, hat **Bezug genommen** · *Ich nehme Bezug auf Ihre E-Mail vom 3. Mai.*", "vi": "Bezug nehmen auf | đề cập đến, căn cứ vào | **+ Akk.** · nimmt Bezug, nahm Bezug, hat **Bezug genommen** · *Ich nehme Bezug auf Ihre E-Mail vom 3. Mai.*"}
 {"en": "sich wenden an | to turn to, to contact | **+ Akk.** · wendet sich, hat sich **gewendet** · *Bei Fragen wenden Sie sich bitte an die Personalabteilung.*", "vi": "sich wenden an | liên hệ với | **+ Akk.** · wendet sich, hat sich **gewendet** · *Bei Fragen wenden Sie sich bitte an die Personalabteilung.*"}
 {"en": "die Nachrichtenagentur, -en | news agency | *Die Nachrichtenagentur schickt jede Stunde neue Meldungen an die Zeitungen.*", "vi": "die Nachrichtenagentur, -en | hãng thông tấn | *Die Nachrichtenagentur schickt jede Stunde neue Meldungen an die Zeitungen.*"}
@@ -1372,7 +1372,7 @@
 {"en": "die Pressekonferenz, -en | press conference | *Nach der Sitzung gab die Regierung eine Pressekonferenz.*", "vi": "die Pressekonferenz, -en | họp báo | *Nach der Sitzung gab die Regierung eine Pressekonferenz.*"}
 {"en": "der Minister, - | minister | f.: *die Ministerin, -nen* · *Die Ministerin erklärte bei der Pressekonferenz ihre Pläne.*", "vi": "der Minister, - | bộ trưởng | f.: *die Ministerin, -nen* · *Die Ministerin erklärte bei der Pressekonferenz ihre Pläne.*"}
 {"en": "offiziell | official | *Die Zahlen sind noch nicht offiziell bestätigt.*", "vi": "offiziell | chính thức | *Die Zahlen sind noch nicht offiziell bestätigt.*"}
-{"en": "die Angabe, -n | piece of information, statement | **nach Angaben + Gen.** = according to · *Nach Angaben der Polizei wurde niemand verletzt.*", "vi": "die Angabe, -n | thông tin, lời khai | **nach Angaben + Gen.** = according to · *Nach Angaben der Polizei wurde niemand verletzt.*"}
+{"en": "die Angabe, -n | piece of information, statement | **nach Angaben + Gen.** = according to · *Nach Angaben der Polizei wurde niemand verletzt.*", "vi": "die Angabe, -n | thông tin, lời khai | **nach Angaben + Gen.** = theo · *Nach Angaben der Polizei wurde niemand verletzt.*"}
 {"en": "die Berichtigung, -en | correction | *Die Zeitung hat am nächsten Tag eine Berichtigung veröffentlicht.*", "vi": "die Berichtigung, -en | sự đính chính | *Die Zeitung hat am nächsten Tag eine Berichtigung veröffentlicht.*"}
 {"en": "berichtigen | to correct | berichtigt, hat **berichtigt** · *Die Zeitung hat den Fehler berichtigt.*", "vi": "berichtigen | đính chính | berichtigt, hat **berichtigt** · *Die Zeitung hat den Fehler berichtigt.*"}
 {"en": "der Zeuge, -n | witness | n-Deklination: *den Zeugen* · *Der Zeuge hat den Unfall gesehen.*", "vi": "der Zeuge, -n | nhân chứng | n-Deklination: *den Zeugen* · *Der Zeuge hat den Unfall gesehen.*"}
@@ -1531,7 +1531,7 @@
 {"en": "die Nachhaltigkeit (Sg.) | sustainability | *Nachhaltigkeit heißt: Man nutzt Dinge so, dass auch spätere Generationen sie noch nutzen können.*", "vi": "die Nachhaltigkeit (Sg.) | sự bền vững | *Nachhaltigkeit heißt: Man nutzt Dinge so, dass auch spätere Generationen sie noch nutzen können.*"}
 {"en": "haltbar | durable, that keeps | die Haltbarkeit (Sg.) · *Brot ist nur wenige Tage haltbar.*", "vi": "haltbar | để được lâu, bền | die Haltbarkeit (Sg.) · *Brot ist nur wenige Tage haltbar.*"}
 {"en": "das Mindesthaltbarkeitsdatum, -daten | best-before date | *Nach dem Mindesthaltbarkeitsdatum ist ein Lebensmittel oft noch gut.*", "vi": "das Mindesthaltbarkeitsdatum, -daten | hạn dùng tốt nhất | *Nach dem Mindesthaltbarkeitsdatum ist ein Lebensmittel oft noch gut.*"}
-{"en": "die Verschwendung (Sg.) | waste, squandering | verschwenden · **von + Dat.** · die Lebensmittelverschwendung = food waste · *Die Verschwendung von Lebensmitteln ist ein großes Problem.*", "vi": "die Verschwendung (Sg.) | sự lãng phí | verschwenden · **von + Dat.** · die Lebensmittelverschwendung = food waste · *Die Verschwendung von Lebensmitteln ist ein großes Problem.*"}
+{"en": "die Verschwendung (Sg.) | waste, squandering | verschwenden · **von + Dat.** · die Lebensmittelverschwendung = food waste · *Die Verschwendung von Lebensmitteln ist ein großes Problem.*", "vi": "die Verschwendung (Sg.) | sự lãng phí | verschwenden · **von + Dat.** · die Lebensmittelverschwendung = lãng phí thực phẩm · *Die Verschwendung von Lebensmitteln ist ein großes Problem.*"}
 {"en": "der Überschuss, ¨-e | surplus | *Die Bäckerei verkauft den Überschuss am Abend billiger.*", "vi": "der Überschuss, ¨-e | phần dư thừa | *Die Bäckerei verkauft den Überschuss am Abend billiger.*"}
 {"en": "langlebig | long-lasting | *Ein langlebiges Gerät ist auf Dauer oft billiger.*", "vi": "langlebig | bền, dùng được lâu | *Ein langlebiges Gerät ist auf Dauer oft billiger.*"}
 {"en": "die Textilien (Pl.) | textiles | *Für die Herstellung von Textilien braucht man viel Wasser.*", "vi": "die Textilien (Pl.) | hàng dệt may | *Für die Herstellung von Textilien braucht man viel Wasser.*"}
@@ -1608,7 +1608,7 @@
 {"en": "die Dosierung, -en | dosage | *Die Dosierung steht in der Packungsbeilage.*", "vi": "die Dosierung, -en | liều lượng | *Die Dosierung steht in der Packungsbeilage.*"}
 {"en": "der Alkohol (Sg.) | alcohol | *Wer Auto fährt, sollte keinen Alkohol trinken.*", "vi": "der Alkohol (Sg.) | cồn, rượu bia | *Wer Auto fährt, sollte keinen Alkohol trinken.*"}
 {"en": "die Müdigkeit (Sg.) | tiredness | *Müdigkeit am Tag kann viele Ursachen haben.*", "vi": "die Müdigkeit (Sg.) | sự mệt mỏi, buồn ngủ | *Müdigkeit am Tag kann viele Ursachen haben.*"}
-{"en": "demografisch | demographic | **der demografische Wandel** = *demographic change* · *Der demografische Wandel verändert die Zahl der jungen und der alten Menschen.*", "vi": "demografisch | thuộc về dân số | **der demografische Wandel** = *demographic change* · *Der demografische Wandel verändert die Zahl der jungen und der alten Menschen.*"}
+{"en": "demografisch | demographic | **der demografische Wandel** = *demographic change* · *Der demografische Wandel verändert die Zahl der jungen und der alten Menschen.*", "vi": "demografisch | thuộc về dân số | **der demografische Wandel** = *thay đổi cơ cấu dân số* · *Der demografische Wandel verändert die Zahl der jungen und der alten Menschen.*"}
 {"en": "die Lebenserwartung (Sg.) | life expectancy | *Die Lebenserwartung ist in den letzten Jahrzehnten gestiegen.*", "vi": "die Lebenserwartung (Sg.) | tuổi thọ | *Die Lebenserwartung ist in den letzten Jahrzehnten gestiegen.*"}
 {"en": "die Geburtenrate, -n | birth rate | *In vielen Ländern sinkt die Geburtenrate.*", "vi": "die Geburtenrate, -n | tỷ lệ sinh | *In vielen Ländern sinkt die Geburtenrate.*"}
 {"en": "altern | to age | altert, alterte, ist **gealtert** · *Die Gesellschaft altert, weil die Menschen länger leben.*", "vi": "altern | già đi | altert, alterte, ist **gealtert** · *Die Gesellschaft altert, weil die Menschen länger leben.*"}
@@ -1637,7 +1637,7 @@
 {"en": "der Nachwuchs (Sg.) | young people coming up | *In der Pflege fehlt der Nachwuchs.*", "vi": "der Nachwuchs (Sg.) | lớp kế cận | *In der Pflege fehlt der Nachwuchs.*"}
 {"en": "der Pflegenotstand (Sg.) | care crisis, staff shortage in care | *Politiker streiten über Maßnahmen gegen den Pflegenotstand.*", "vi": "der Pflegenotstand (Sg.) | khủng hoảng thiếu nhân lực chăm sóc | *Politiker streiten über Maßnahmen gegen den Pflegenotstand.*"}
 {"en": "ambulant | outpatient; at home | **ambulante Pflege** = *care at home by a service* · *Ein ambulanter Pflegedienst kommt mehrmals am Tag.*", "vi": "ambulant | ngoại trú; tại nhà | **ambulante Pflege** = *dịch vụ chăm sóc tại nhà* · *Ein ambulanter Pflegedienst kommt mehrmals am Tag.*"}
-{"en": "stationär | inpatient; in a facility | **stationäre Pflege** = *care in a home* · *Für die stationäre Pflege im Heim zahlt man hohe Kosten.*", "vi": "stationär | nội trú; tại cơ sở | **stationäre Pflege** = *care in a home* · *Für die stationäre Pflege im Heim zahlt man hohe Kosten.*"}
+{"en": "stationär | inpatient; in a facility | **stationäre Pflege** = *care in a home* · *Für die stationäre Pflege im Heim zahlt man hohe Kosten.*", "vi": "stationär | nội trú; tại cơ sở | **stationäre Pflege** = *chăm sóc trong viện* · *Für die stationäre Pflege im Heim zahlt man hohe Kosten.*"}
 {"en": "häuslich | at home, domestic | **die häusliche Pflege** · *Die häusliche Pflege übernehmen meist Angehörige.*", "vi": "häuslich | tại nhà | **die häusliche Pflege** · *Die häusliche Pflege übernehmen meist Angehörige.*"}
 {"en": "die Tagespflege (Sg.) | day care (for seniors) | *Morgens fährt ein Bus die Senioren zur Tagespflege, abends wieder nach Hause.*", "vi": "die Tagespflege (Sg.) | chăm sóc ban ngày (cho người già) | *Morgens fährt ein Bus die Senioren zur Tagespflege, abends wieder nach Hause.*"}
 {"en": "die Pflegekasse, -n | care insurance fund | *Die Pflegekasse prüft den Antrag auf einen Pflegegrad.*", "vi": "die Pflegekasse, -n | quỹ bảo hiểm chăm sóc | *Die Pflegekasse prüft den Antrag auf einen Pflegegrad.*"}
@@ -1679,7 +1679,7 @@
 {"en": "offensichtlich | obviously | *Der Fehler ist offensichtlich: Die Zahlen passen nicht zusammen.*", "vi": "offensichtlich | rõ ràng, hiển nhiên | *Der Fehler ist offensichtlich: Die Zahlen passen nicht zusammen.*"}
 {"en": "eindeutig | clear, unambiguous | *Die Blutwerte sind eindeutig: Hier stimmt etwas nicht.*", "vi": "eindeutig | rõ ràng, không thể nhầm | *Die Blutwerte sind eindeutig: Hier stimmt etwas nicht.*"}
 {"en": "zweifellos | without doubt | *Das war zweifellos ein Fehler.*", "vi": "zweifellos | không nghi ngờ gì | *Das war zweifellos ein Fehler.*"}
-{"en": "der Anschein (Sg.) | appearance, semblance | **dem Anschein nach** = *apparently* · *Dem Anschein nach geht es ihr gut.*", "vi": "der Anschein (Sg.) | vẻ bề ngoài | **dem Anschein nach** = *apparently* · *Dem Anschein nach geht es ihr gut.*"}
+{"en": "der Anschein (Sg.) | appearance, semblance | **dem Anschein nach** = *apparently* · *Dem Anschein nach geht es ihr gut.*", "vi": "der Anschein (Sg.) | vẻ bề ngoài | **dem Anschein nach** = *có vẻ như* · *Dem Anschein nach geht es ihr gut.*"}
 {"en": "scheinbar | apparently (but not in reality) | *Das Problem ist nur scheinbar einfach; in Wahrheit ist es schwierig.*", "vi": "scheinbar | có vẻ (nhưng không phải) | *Das Problem ist nur scheinbar einfach; in Wahrheit ist es schwierig.*"}
 {"en": "womöglich | possibly | *Er ist womöglich schon abgereist.*", "vi": "womöglich | có thể, không chừng | *Er ist womöglich schon abgereist.*"}
 {"en": "drohen | to threaten; to be in danger of | droht, drohte, hat **gedroht** · **+ Dat.** · **drohen + zu** · *Armut droht vielen Rentnern.*", "vi": "drohen | đe doạ; có nguy cơ | droht, drohte, hat **gedroht** · **+ Dat.** · **drohen + zu** · *Armut droht vielen Rentnern.*"}
