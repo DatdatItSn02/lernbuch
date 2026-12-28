@@ -8,6 +8,13 @@ import { renderApp } from '../../../test/render';
 const de = (id: number, title: string, doi = {}) => ({ id, title, level: 'A1', min_words: 30, attempts: 0, last: null, ...doi });
 const ds = (data: unknown[]) => () => ({ json: { data } });
 
+/** Chữ nhìn thấy được: bỏ phần chỉ dành cho trình đọc màn hình. */
+const chuThay = (e: HTMLElement) => {
+    const ban = e.cloneNode(true) as HTMLElement;
+    ban.querySelectorAll('.sr-only').forEach((x) => x.remove());
+    return ban.textContent;
+};
+
 describe('Bài viết: danh sách', () => {
     it('đề đã nộp có điểm và dấu tích, đề chưa nộp thì không; tên tiếng Đức dẫn tới đề; cấp, số từ, số lần nộp cho trình đọc', async () => {
         giaNoiDung({
@@ -39,7 +46,7 @@ describe('Bài viết: danh sách', () => {
         expect([...vung.querySelectorAll('a [lang="de"]')].map((x) => x.textContent)).toEqual(['Eins']);
     });
 
-    it('mỗi đề là một dòng cho biết phải viết gì; chia nhóm theo việc phải làm; đề chưa nộp ghi số từ, đã nộp thì ghi điểm', async () => {
+    it('mỗi đề là một dòng chỉ có tên đề; chia nhóm theo việc phải làm; đã nộp thì có thêm điểm', async () => {
         giaNoiDung({
             'GET /api/v1/viet': ds([
                 de(1, 'Anmeldung', { kind: 'form', preview: ['Vorname', 'Wohnort', 'Kurs', 'Datum'], last: { score: 4, max: 5 }, attempts: 1 }),
@@ -52,13 +59,9 @@ describe('Bài viết: danh sách', () => {
         const vung = await screen.findByRole('region', { name: 'Bài viết' });
         expect(within(vung).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['Điền biểu mẫu', 'Thư và bài luận', 'Viết lại câu']);
         const dong = (id: number) => vung.querySelector<HTMLElement>(`a[href="/viet/${id}"]`)!;
-        const y = (id: number) => dong(id).querySelector<HTMLElement>('[data-y]');
-        expect([1, 2, 3, 4].map((id) => y(id)?.textContent)).toEqual(['Vorname, Wohnort, Kurs, Datum', 'Vorname, Wohnort, Kurs, Datum', 'gratulieren, zusagen', 'Es regnet.']);
-        // Dòng phụ chỉ để nhìn, tên đọc của link đã có kiểu và độ dài; cắt bằng dấu ba chấm chứ không tràn
-        expect(y(2)?.getAttribute('aria-hidden')).toBe('true');
-        expect(y(2)?.className).toContain('truncate');
-        expect(dong(3).textContent).toContain('Khoảng 80 từ');
-        expect(within(dong(1)).queryByText('Điền biểu mẫu')).toBeNull();
+        // Người dùng 28/12: chỉ hiện tiêu đề. Ý phải viết và độ dài không hiện, tên đọc của link vẫn có
+        expect([1, 2, 3, 4].map((id) => chuThay(dong(id)))).toEqual(['Anmeldung4/5', 'Bibliothek', 'Einladung', 'Umwelt']);
+        expect(within(vung).getByRole('link', { name: /Einladung.*Khoảng 80 từ/ })).toBeTruthy();
         expect(dong(1).querySelector('[data-ket-qua]')?.textContent).toBe('4/5');
         // Khối đầu: đề đầu tiên chưa viết, đủ mọi ô và đọc được
         const dau = document.querySelector<HTMLElement>('[data-khoi-tiep]')!;

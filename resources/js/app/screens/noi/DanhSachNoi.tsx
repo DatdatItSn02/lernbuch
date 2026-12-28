@@ -19,9 +19,6 @@ function giayDe(d: Pick<DeNoiTomTat, 'max_seconds' | 'seconds'>): string {
 
 /** Kiểu riêng của trang Nói: khối đầu là đề nên nói lúc này với các gợi ý, dưới là các đề, mỗi đề một dòng (28/12: bỏ dải sóng). */
 function dongNoi(cua: Map<number | string, DeNoiTomTat>): KieuRieng {
-    // Đề luyện thi dùng chung một dàn ý: dàn ý lặp lại ở nhiều đề thì không nói thêm gì về đề, bỏ khỏi dòng
-    const lap = new Map<string, number>();
-    for (const d of cua.values()) lap.set(String(d.points), (lap.get(String(d.points)) ?? 0) + 1);
     return {
         luoi: LUOI_DONG,
         khoiDau: ({ ds, i, hetBai, tu }) => {
@@ -34,7 +31,6 @@ function dongNoi(cua: Map<number | string, DeNoiTomTat>): KieuRieng {
                                 <h2 lang="de" className="font-display text-headline leading-tight font-bold break-words hyphens-auto">
                                     {d.title}
                                 </h2>
-                                <span className="mt-1 block text-label font-semibold text-ink-2 tabular-nums">{giayDe(d)}</span>
                                 <CacY ds={d.points ?? []} className="mt-3" />
                                 <NutLon to={ds[i].to} chu={t('thuVien.noiBai')} nhan={`${t('thuVien.noiBai')}: ${d.title}`} tu={tu} Hinh={Mic} />
                             </>
@@ -45,11 +41,7 @@ function dongNoi(cua: Map<number | string, DeNoiTomTat>): KieuRieng {
                 </DauLon>
             );
         },
-        ve: (b, { doc, tu }) => {
-            const d = cua.get(b.id)!;
-            const y = d.points ?? [];
-            return <DongBai b={b} doc={doc} tu={tu} y={lap.get(String(y)) === 1 ? y.join(', ') : ''} dai={giayDe(d)} />;
-        },
+        ve: (b, { doc, tu }) => <DongBai b={b} doc={doc} tu={tu} />,
     };
 }
 
@@ -104,7 +96,7 @@ export function DanhSachNoi() {
     return (
         <TrangThuVien
             rieng={dongNoi(theoMa)}
-            xuong={<XuongDauLon luoi={`gap-y-1.5 ${LUOI_DONG}`} cao="h-16" />}
+            xuong={<XuongDauLon luoi={`gap-y-1.5 ${LUOI_DONG}`} cao="h-13" />}
             ten={t('baiNoi.tieuDe')}
             anh="lt-noi"
             tai={tai}

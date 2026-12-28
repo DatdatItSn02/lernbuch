@@ -281,7 +281,7 @@ Kèm theo, từ các góp ý trước của người dùng: không hình tròn; 
   - Thứ gì giống nhau ở mọi ô (số phút, số từ, dàn ý dùng chung) thì ghi một lần ở khối đầu hay đầu cột, không lặp trên từng ô; trình đọc màn hình vẫn nghe đủ.
 - Sửa 28/12 (người dùng gửi tám ảnh chụp: chỗ thì tràn, chỗ thì thừa chỗ trống, chỗ thì rối; "vừa với màn hình, gọn gàng, thẳng hàng, dễ nhìn, chân thật", "hạn chế giao diện AI"):
   - **Vừa một màn hình trên máy tính.** Khối nào là một việc (lộ trình ở trang giới thiệu, bài đọc với câu hỏi, một chương nhiều chủ đề) thì xem trọn được ở màn cao 750px. Bài đọc: hai khung cao đúng phần còn lại của màn, chỉ thân bài cuộn. Điện thoại vẫn cuộn cả trang.
-  - **Không vẽ hình thay cho nội dung.** Danh sách Viết và Nói là các dòng (`components/thuVien/DongBai.tsx`): tên bài, một dòng cho biết phải viết hay nói gì, cuối dòng là điểm hoặc độ dài. Bỏ ô kẻ như tờ khai, dòng kẻ, nét mực, dải sóng giả. Dải sóng chỉ còn ở chỗ có tiếng thật.
+  - **Không vẽ hình thay cho nội dung.** Danh sách Viết và Nói là các dòng (`components/thuVien/DongBai.tsx`): chỉ có tên bài, đã làm thì cuối dòng có điểm (người dùng 28/12 18:35: "chỉ hiện mỗi tiêu đề"). Bỏ ô kẻ như tờ khai, dòng kẻ, nét mực, dải sóng giả. Dải sóng chỉ còn ở chỗ có tiếng thật.
   - **Đầu trang chương** có ảnh của chương; ảnh, tên với nút học, ngữ pháp cao bằng nhau. Không để cột chữ ngắn đứng cạnh cột dài.
   - **Danh sách phụ hiện ba dòng** (Đến hạn theo chủ đề), còn lại mở bằng nút.
   - **Ảnh không phóng to khi rê chuột** nếu mép ảnh là mép khối; ảnh của bậc thang bo đủ bốn góc và có lề dưới. Dưới ảnh của ngày không có chữ.

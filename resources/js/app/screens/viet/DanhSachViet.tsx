@@ -28,10 +28,9 @@ function dongViet(cua: Map<number | string, DeVietTomTat>): KieuRieng {
                     <div className="rounded-lg border border-line bg-sheet p-4 shadow-raised md:p-6">
                         {d ? (
                             <>
-                                <h2 lang="de" className="font-display text-headline leading-tight font-bold break-words hyphens-auto">
+                                <h2 lang="de" className="mb-3 font-display text-headline leading-tight font-bold break-words hyphens-auto">
                                     {d.title}
                                 </h2>
-                                <span className="mt-1 mb-3 block text-label font-semibold text-ink-2">{tenKieu(d)}</span>
                                 {d.kind === 'rewrite' ? (
                                     <p lang="de" className="leading-snug">
                                         {y[0]}
@@ -49,10 +48,7 @@ function dongViet(cua: Map<number | string, DeVietTomTat>): KieuRieng {
                 </DauLon>
             );
         },
-        ve: (b, { doc, tu }) => {
-            const d = cua.get(b.id)!;
-            return <DongBai b={b} doc={doc} tu={tu} y={(d.preview ?? []).slice(0, d.kind === 'rewrite' ? 1 : undefined).join(', ')} dai={d.kind === 'form' || d.kind === 'rewrite' ? undefined : tenKieu(d)} />;
-        },
+        ve: (b, { doc, tu }) => <DongBai b={b} doc={doc} tu={tu} />,
     };
 }
 
@@ -66,7 +62,7 @@ export function DanhSachViet() {
     return (
         <TrangThuVien
             rieng={dongViet(theoMa)}
-            xuong={<XuongDauLon luoi={`gap-y-1.5 ${LUOI_DONG}`} cao="h-16" />}
+            xuong={<XuongDauLon luoi={`gap-y-1.5 ${LUOI_DONG}`} cao="h-13" />}
             ten={t('baiViet.tieuDe')}
             anh="lt-viet"
             tai={tai}

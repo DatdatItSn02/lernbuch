@@ -7,10 +7,10 @@ import type { BaiThuVien } from './TrangThuVien';
 export const LUOI_DONG = 'border-t border-line md:grid-cols-2 md:gap-x-10';
 
 /**
- * Một bài là một dòng (28/12, người dùng: trang Viết rối mắt, trang Nói không cần dải sóng): tên bài, một dòng cho biết phải viết hay
- * nói gì, cuối dòng là điểm đã đạt hoặc độ dài. Không khung, không hình vẽ. y: các ý của bài; dai: độ dài ("30 từ", "20–45 giây").
+ * Một bài là một dòng chỉ có tên bài (28/12, người dùng: trang Viết rối mắt, trang Nói không cần dải sóng, rồi "chỉ hiện mỗi tiêu đề"),
+ * cuối dòng là điểm nếu đã làm. Không khung, không hình vẽ. Loại bài và độ dài còn trong tên đọc của link và khi trỏ chuột.
  */
-export function DongBai({ b, doc, tu, y, dai }: { b: BaiThuVien; doc?: string; tu: string; y: string; dai?: string }) {
+export function DongBai({ b, doc, tu }: { b: BaiThuVien; doc?: string; tu: string }) {
     // Nét kẻ nằm ở khung ngoài để thẳng mép với tiêu đề; nền khi rê chuột rộng hơn nét kẻ một chút
     return (
         <div className="h-full border-b border-line">
@@ -18,25 +18,12 @@ export function DongBai({ b, doc, tu, y, dai }: { b: BaiThuVien; doc?: string; t
                 to={b.to}
                 state={{ tu }}
                 title={b.phu || undefined}
-                className={`lb-hang -mx-2.5 flex h-full min-h-16 items-center gap-3 rounded-sm px-2.5 py-2.5 transition-colors duration-200 hover:bg-sunken ${b.khoa ? 'text-ink-2' : ''}`}
+                className={`lb-hang -mx-2.5 flex h-full min-h-13 items-center gap-3 rounded-sm px-2.5 py-2 transition-colors duration-200 hover:bg-sunken ${b.khoa ? 'text-ink-2' : ''}`}
             >
                 <span className="min-w-0 flex-1">
                     <TenBai b={b} doc={doc} />
-                    {y !== '' && (
-                        <span aria-hidden="true" lang="de" data-y className="mt-0.5 block truncate text-label text-ink-2">
-                            {y}
-                        </span>
-                    )}
                 </span>
-                {b.xong || b.khoa ? (
-                    <DauKetQua b={b} />
-                ) : (
-                    dai && (
-                        <span aria-hidden="true" className="shrink-0 text-label font-semibold text-ink-2 tabular-nums">
-                            {dai}
-                        </span>
-                    )
-                )}
+                {(b.xong || b.khoa) && <DauKetQua b={b} />}
                 <ChevronRight size={18} aria-hidden="true" className="shrink-0 text-line-strong" />
             </Link>
         </div>
