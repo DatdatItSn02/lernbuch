@@ -1,13 +1,14 @@
 workflow: nhap-lernweb  job: nhap-lernweb  status: success
-commit: 2bcb64a01070560e48923b2f62149f75568c34f3  ref: main  run: 52300640645
+commit: 2bcb64a01070560e48923b2f62149f75568c34f3  ref: main  run: 52300794508
 
 
 ----- cuối log -----
-== app:nhap-lernweb tu-vi (chay-thu, nháp: khong), bản 20261228125830-2bcb64a
-Gói tu-vi: /home/lernbuch/lernbuch/releases/20261228125830-2bcb64a/database/data/lernweb-vi (trong mã nguồn; không đọc /home/lernbuch/lernbuch/shared/lernweb/lo-trinh)
-Đọc được: dong 16.064 · cau 2.347 · cau_co_san 16.163 · meo 733 · the_khop 16.064 · nghia_vi sẽ tạo 13.679 · nghia_vi sẽ sửa 0 · vi_du_vi sẽ tạo 0 · vi_du_vi sẽ sửa 0 · vi_du_co_san sẽ tạo 0 · vi_du_co_san sẽ sửa 16.090 · meo_giong sẽ tạo 0 · meo_giong sẽ sửa 0
-Nguồn: lernbuch-tu-vi (đã có, quyền dùng allowed)
-Cảnh báo: lw-s-c8dcf6e2e7017c0018a9 (die Tierhandlung): thẻ không có câu "In der Tierhandlung kann man Tierfutter kaufen.", bỏ qua bản dịch.
+Chép raw_v7 từ work/raw-lernweb (276ac15, 7763805 byte)
+Có 92 file trong raw_v7
+== app:nhap-lernweb khoa-hoc (chay-thu, nháp: khong), bản 20261228125830-2bcb64a
+Gói khoa-hoc: /home/lernbuch/lernbuch/shared/lernweb/lo-trinh/raw_v7
+Đọc được: chuong 72 · cap A1 12 · bai_ngu_phap 216 · sua_cau 130 · sua_bo_bai 16 · phan 577 · khoi goals 216 · khoi vocab 216 · khoi dialog 216 · khoi grammar 216 · khoi exercises 432 · bo 720 · bo_co_ngu_canh 152 · bo_co_loi_thoai 72 · cau mc 6.419 · cau_tu_cham 2.200 · cau fill 4.994 · cau order 574 · cau open 1.487 · khoi reading 72 · khoi listening 72 · khoi script 72 · khoi writing 72 · khoi speaking 72 · cau_an 5 · sua_doan 27 · cap A2 12 · cap B1 12 · khoi text 135 · cap B2 12 · cap C1 12 · cap C2 12
+Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
 Chạy thử xong, chưa ghi gì. Thêm --ghi để ghi vào database.
 == app:soat-cap
 == A1
