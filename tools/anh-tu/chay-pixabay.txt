@@ -1,3 +1,2 @@
-# <tim|tai> <danh sách>: đợt 2 chạy bằng tim_pixabay_dot2.py
-tai tools/anh-tu/chon-pixabay-dot2.json
-# lần 2: ảnh không còn bản 1280px
+# <tim|tai> <danh sách>: thay ảnh cũ chưa hợp (người dùng 28/12)
+tim tools/anh-tu/pixabay3.json
