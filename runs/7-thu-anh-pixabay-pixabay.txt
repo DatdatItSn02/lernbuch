@@ -1,0 +1,18 @@
+workflow: thu-anh-pixabay  job: pixabay  status: success
+commit: 64c8355050bba66311b338158a03ffe431bac624  ref: thu/anh-tu-vung  run: 52216834930
+
+
+----- cuối log -----
+71. das Glas (empty glass table): 4
+20. der Schreibtisch (wooden desk room): 4
+74. der Zug (train passing landscape): 4
+79. das Schwimmbad (indoor pool swimming lanes): 4
+90. der Fernseher (tv screen watching): 4
+173. die Lampe (lamp light lampshade): 4
+114. die Hose (jeans denim pants folded): 4
+208. der Balkon (balcony): 4
+217. die Apotheke (pharmacist pharmacy): 4
+254. die Sahne (cream dessert whipped bowl): 4
+98. die Brücke (bridge): 4
+207. das Bad (bathroom): 4
+45. der Fisch (fish underwater): 4

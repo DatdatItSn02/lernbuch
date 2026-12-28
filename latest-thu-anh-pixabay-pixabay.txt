@@ -1,43 +1,18 @@
 workflow: thu-anh-pixabay  job: pixabay  status: success
-commit: e5d0d5bf7e44fddb126f087ec65408f8bae8aec2  ref: thu/anh-tu-vung  run: 52216576350
+commit: 64c8355050bba66311b338158a03ffe431bac624  ref: thu/anh-tu-vung  run: 52216834930
 
 
 ----- cuối log -----
-16. der Schlüssel (key old door key): 4
-45. der Fisch (fish fresh market): 4
-60. der Kuchen (cake slice): 4
-71. das Glas (drinking glass water): 4
-96. die Bibliothek (library interior): 4
-98. die Brücke (bridge river): 4
-99. der Fluss (river landscape): 4
-107. das Flugzeug (airplane sky): 4
-110. das Gleis (railway tracks): 4
-112. der Pullover (sweater wool knitted): 4
-114. die Hose (jeans trousers): 4
-121. der Arm (arm muscle): 4
-20. der Schreibtisch (desk workplace): 4
-21. der Bildschirm (computer monitor desk): 4
-74. der Zug (train railway station): 4
-79. das Schwimmbad (swimming pool): 4
-90. der Fernseher (television living room): 4
-100. der Berg (mountain peak): 4
-105. die U-Bahn (subway train station): 4
-113. die Jacke (denim jacket): 4
-131. die Wolke (cloud blue sky): 4
-153. die Landschaft (landscape hills meadow): 4
-160. die Frau (woman portrait smile): 4
-164. der Verkäufer (market seller vegetables): 4
-173. die Lampe (desk lamp): 4
-179. das Zimmer (bedroom room interior): 4
-181. die Wohnung (apartment interior living): 4
-184. der Reis (rice bowl cooked): 4
-190. die Dose (tin can): 4
-191. die Tüte (paper bag shopping): 4
-207. das Bad (bathroom bathtub): 4
-208. der Balkon (balcony flowers house): 4
-215. die Tonne (garbage bin): 4
-217. die Apotheke (pharmacy medicine shelf): 4
-221. die Kreuzung (street intersection crossing): 4
-228. der Rock (skirt woman fashion): 4
-248. der Mechaniker (mechanic car repair): 4
-254. die Sahne (whipped cream): 4
+71. das Glas (empty glass table): 4
+20. der Schreibtisch (wooden desk room): 4
+74. der Zug (train passing landscape): 4
+79. das Schwimmbad (indoor pool swimming lanes): 4
+90. der Fernseher (tv screen watching): 4
+173. die Lampe (lamp light lampshade): 4
+114. die Hose (jeans denim pants folded): 4
+208. der Balkon (balcony): 4
+217. die Apotheke (pharmacist pharmacy): 4
+254. die Sahne (cream dessert whipped bowl): 4
+98. die Brücke (bridge): 4
+207. das Bad (bathroom): 4
+45. der Fisch (fish underwater): 4
