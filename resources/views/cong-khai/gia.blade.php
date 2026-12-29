@@ -81,7 +81,7 @@
 
     <div class="lb-ck-goi">
         <section class="lb-ck-goi-free" aria-labelledby="goi-free">
-            <x-bac-thang :cac="$caps" :mo="$capMo($free)" co="(min-width: 900px) 5vw, 14vw" tai="eager" />
+            <x-bac-thang :cac="$caps" :mo="$capMo($free)" co="(min-width: 900px) 472px, 45vw" tai="eager" />
             <div class="lb-ck-goi-chu">
                 <div class="lb-ck-goi-dau">
                     <h2 id="goi-free">{{ __('gia.free') }}</h2>
@@ -98,7 +98,7 @@
 
         @if ($prem)
             <section class="lb-ck-goi-prem" aria-labelledby="goi-prem">
-                <x-bac-thang :cac="$caps" :mo="$capMo($prem)" co="(min-width: 900px) 10vw, 16vw" tai="eager" />
+                <x-bac-thang :cac="$caps" :mo="$capMo($prem)" co="(min-width: 900px) 472px, 100vw" tai="eager" />
                 <div class="lb-ck-goi-chu">
                     <div class="lb-ck-goi-dau">
                         <h2 id="goi-prem">Premium</h2>

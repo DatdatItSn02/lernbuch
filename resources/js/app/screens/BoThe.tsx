@@ -1,6 +1,7 @@
 import { Layers, Plus } from 'lucide-react';
 import { useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
+import { KhoiCoAnh } from '../components/AnhPhu';
 import { DongMuc } from '../components/chuDe/DongMuc';
 import { MoiNangCap } from '../components/Goi';
 import { KhungXuong, Xuong } from '../components/KhungXuong';
@@ -117,13 +118,10 @@ function DongBo({ bo, tu }: { bo: Bo; tu: string }) {
 
 function KhoiTrong({ chu, children }: { chu: string; children?: ReactNode }) {
     return (
-        <div className="mx-auto mt-3 grid max-w-[30rem] justify-items-center rounded-lg border border-line bg-sheet px-5 py-8 text-center md:px-8">
-            <span aria-hidden="true" className="grid size-16 place-items-center rounded-lg bg-tim-tint">
-                <Layers size={32} />
-            </span>
-            <p className="mt-4 max-w-[36ch]">{chu}</p>
+        <KhoiCoAnh ten="cd-t09" className="mt-3">
+            <p className="max-w-[36ch] text-title leading-snug">{chu}</p>
             {children}
-        </div>
+        </KhoiCoAnh>
     );
 }
 

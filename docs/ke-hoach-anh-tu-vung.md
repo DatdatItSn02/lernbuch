@@ -75,3 +75,10 @@ Chưa có gì trên web thật. Nhánh thử `thu/anh-tu-vung` (không chạy CI
 - Mục có `thay_cho` (trang gốc của ảnh cũ): lệnh `app:nap-anh-tu` chỉ thay khi thẻ đang dùng đúng ảnh cũ đó. Thẻ đã thay rồi, hay người quản trị đã tự chọn ảnh khác, thì để yên; vì vậy chạy lại không ghi đè gì. Muốn thay thêm ảnh sau này thì cũng ghi như vậy, đừng dùng `--tai-lai` (nó tải lại cả hai nghìn ảnh).
 - Tờ soát ảnh Wikimedia vẽ bằng `tools/anh-tu/kiem.py` trên nhánh `thu/anh-tu-vung` (môi trường của Claude không mở được Wikimedia).
 - **Đã ghi vào web thật 28/12** (người dùng đồng ý 10:19; chạy thử run 52255988749, ghi run 52256166798, 15 phút): gắn 1.914 (1.878 mới, 36 thay), giữ 224, bỏ qua 0; kho ảnh 105 trên 300 MB, 3.562 file. Đã xem ở vai khách: 155 ảnh của tám phần A1 mở được hết.
+
+## 9. Đợt 3 (người dùng 30/12 01:25: "bổ sung từ vựng chưa có hình ảnh đính kèm, tham khảo kho ảnh của bing wallpaper và image of the day")
+
+- Ảnh của Bing có bản quyền của người chụp và hãng ảnh nên chỉ tham khảo phong cách (phong cảnh, ánh sáng, một chủ thể rõ); file lấy từ Wikimedia Commons (CC0) và Pixabay.
+- Kết quả: **838 thẻ mới, tổng 2.976 thẻ có hình**. 910 cụm tìm cho 981 thẻ: 459 cụm chọn trong kho Commons đã lập ở đợt 2, 451 cụm tìm Pixabay. Lần này có tên nước, tháng, màu, và danh từ trừu tượng khi có hình quen thuộc (die Hoffnung, die Entscheidung).
+- Xem hai lần như đợt 2. Bỏ thẻ mà ảnh đúng chữ nhưng sai nghĩa của thẻ (der Rock là nhạc rock, das Herz là chất cơ, die Säule là cột biểu đồ), ảnh quá tối, chủ đề nhạy cảm (tị nạn, biểu tình).
+- Chưa ghi vào web thật: sau khi lên `main` chạy `nap-anh-tu` `chay-thu`, rồi hỏi người dùng trước khi `ghi`.

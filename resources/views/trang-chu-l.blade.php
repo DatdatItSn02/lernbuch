@@ -63,7 +63,7 @@
     // Khối 3: lộ trình là sáu bậc ảnh leo núi (App\Support\Chang), chỉ những cấp có chương
     $capCao = TrangChu::tenCap($so['capCao']);
     $dauHtml = $so['dau'] !== '' ? '<span lang="de">„'.e($so['dau']).'“</span>' : '';
-    $chang = array_values(array_filter($so['caps'], fn (int $cap) => Chang::anh($cap) !== null));
+    $chang = array_values(array_filter($so['caps'], Chang::co(...)));
 
     // Khối 4: một câu gọi món dưới tấm ảnh đĩa bánh, mỗi kỹ năng một cách nhìn câu đó; chỉ kỹ năng đang có nội dung, dưới ba thì ẩn cả khối
     $kyNang = array_values(array_filter([

@@ -7,6 +7,7 @@ import { PHU_O, VachThuoc } from '../components/chuDe/OTu';
 import { DayLoc, NhomLoc } from '../components/DayLoc';
 import { Kbd } from '../components/Kbd';
 import { KhungXuong, Xuong } from '../components/KhungXuong';
+import { AnhPhu } from '../components/AnhPhu';
 import { AnhThe } from '../components/AnhTu';
 import { LoiTai } from '../components/TaiNoiDung';
 import { LinkThe } from '../components/LinkThe';
@@ -214,7 +215,12 @@ export function TraTu() {
                 </section>
             )}
 
-            {trong && <LichSuTra lichSu={lichSu} onChon={(term) => setChu(term)} />}
+            {trong && (
+                <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-8">
+                    <LichSuTra lichSu={lichSu} onChon={(term) => setChu(term)} />
+                    <AnhPhu ten="ch-55" className="h-44 rounded-lg md:h-64 lg:h-[26rem]" />
+                </div>
+            )}
         </div>
     );
 }
@@ -276,7 +282,7 @@ function LichSuTra({ lichSu, onChon }: { lichSu: KetQuaApi<{ data: MucLichSu[] }
     };
     const lopChu = `lb-yen block w-full py-3 text-left font-bold break-words ${PHU_O}`;
     return (
-        <section aria-labelledby="tra-gan-day" className="mt-6">
+        <section aria-labelledby="tra-gan-day" className="min-w-0">
             <div className="flex min-h-11 items-center justify-between gap-3">
                 <h2 id="tra-gan-day" className="text-title leading-tight font-bold">
                     {t('traTu.ganDay')}
@@ -302,7 +308,7 @@ function LichSuTra({ lichSu, onChon }: { lichSu: KetQuaApi<{ data: MucLichSu[] }
             ) : ds.length === 0 ? (
                 <p className="mt-1 text-ink-2">{t('traTu.chuaCoLichSu')}</p>
             ) : (
-                <ul className="mt-1.5 grid gap-1.5 md:grid-cols-2 xl:grid-cols-3">
+                <ul className="mt-1.5 grid gap-1.5 md:grid-cols-2">
                     {ds.map((m) => (
                         <li key={m.id} className="relative flex min-h-13 items-center gap-2.5 rounded-md border border-line bg-sheet pr-1 pl-3.5 transition-colors duration-200 hover:border-line-strong">
                             <History size={18} aria-hidden="true" className="shrink-0 text-ink-2" />

@@ -30,8 +30,8 @@
         4 => __('Lời dẫn gián tiếp, câu dài'), 5 => __('Văn trang trọng và học thuật'), 6 => __('Diễn đạt lại, sắc thái, ẩn ý'),
     ];
     $coKetQua = $thema !== null || $q !== '';
-    $chang = array_values(array_filter($nhom, fn (array $n) => $n['cap'] !== null && Chang::anh($n['cap']) !== null));
-    $khac = array_values(array_filter($nhom, fn (array $n) => $n['cap'] === null || Chang::anh($n['cap']) === null));
+    $chang = array_values(array_filter($nhom, fn (array $n) => $n['cap'] !== null && Chang::co($n['cap'])));
+    $khac = array_values(array_filter($nhom, fn (array $n) => $n['cap'] === null || ! Chang::co($n['cap'])));
 @endphp
 @extends('layouts.cong-khai', [
     'tieuDe' => __('Ngữ pháp tiếng Đức').' · Lernbuch',
@@ -45,6 +45,10 @@
 
 @section('noi-dung')
     <div class="lb-ck-toi @if ($coKetQua) lb-ck-toi-gon @endif">
+        {{-- Ảnh ở nửa phải của khối đầu, chỉ máy tính; chữ và ô tìm đứng cạnh, không đè lên --}}
+        @if (! $coKetQua)
+            <img class="lb-ck-toi-anh" src="{{ asset('anh/bia/ch-57-600.jpg') }}" srcset="{{ asset('anh/bia/ch-57-600.jpg') }} 600w, {{ asset('anh/bia/ch-57-1200.jpg') }} 1200w" sizes="(min-width: 900px) 50vw, 1px" alt="" decoding="async" loading="lazy">
+        @endif
         <h1>{{ __('Ngữ pháp tiếng Đức') }}</h1>
         <form action="{{ $goc }}" method="get" role="search" class="lb-ck-tim">
             <x-hinh ten="search" />
@@ -100,7 +104,7 @@
                         @endforeach
                     </div>
                 </div>
-                <x-bac-thang :cac="array_column($chang, 'cap')" ten="chang" :nhan="__('Các chặng')" :mo-ta="fn (int $cap) => 'hoc-'.$cap" co="(min-width: 768px) 26vw, 240px" />
+                <x-bac-thang :cac="array_column($chang, 'cap')" ten="chang" :nhan="__('Các chặng')" :mo-ta="fn (int $cap) => 'hoc-'.$cap" co="(min-width: 768px) 720px, 100vw" />
                 @foreach ($chang as $n)
                     <div class="lb-ck-cap" data-cap="{{ $n['cap'] }}">
                         <h3 class="sr-only">{{ TrangChu::tenCap($n['cap']) }}</h3>

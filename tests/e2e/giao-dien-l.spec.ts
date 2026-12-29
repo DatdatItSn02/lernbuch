@@ -967,7 +967,25 @@ test.describe('trang chủ L, đợt 15', () => {
         await expect(nhom.getByRole('radio').nth(4)).toBeChecked();
         await expect(nhom.getByRole('radio').nth(4)).toHaveAccessibleDescription(/^5\. /);
         await expect.poll(hien).toEqual(['5']);
-        // Rê chuột: đi qua bậc nào thì chọn bậc đó, và bậc nở ra không đẩy con trỏ sang bậc khác
+        // Người dùng 30/12: một dãy núi đi lên qua sáu bậc. Mọi bậc nhìn vào cùng một ảnh đặt cùng một chỗ nên sườn núi nối liền,
+        // bậc sau cao hơn bậc trước đúng một nấc, bậc nào cũng rộng như nhau và ảnh phủ kín bậc
+        const nui = await page.locator('.lb-tc-bac .lb-bac-anh').evaluateAll((os) =>
+            os.map((o) => {
+                const a = o.getBoundingClientRect();
+                const h = o.querySelector('img')!.getBoundingClientRect();
+                return { rong: a.width, cao: a.height, x: h.left, y: h.top, kin: h.left <= a.left + 1 && h.right >= a.right - 1 && h.top <= a.top && h.bottom >= a.bottom - 1 };
+            }),
+        );
+        for (const n of nui) {
+            expect(Math.abs(n.x - nui[0].x)).toBeLessThan(1);
+            expect(Math.abs(n.y - nui[0].y)).toBeLessThan(1);
+            expect(Math.abs(n.rong - nui[0].rong)).toBeLessThan(1);
+            expect(n.kin).toBe(true);
+        }
+        const nac = nui.slice(1).map((n, i) => n.cao - nui[i].cao);
+        expect(Math.min(...nac)).toBeGreaterThan(10);
+        expect(Math.max(...nac) - Math.min(...nac)).toBeLessThan(1);
+        // Rê chuột: đi qua bậc nào thì chọn bậc đó
         if (!isMobile) {
             for (const n of [6, 3, 1, 2]) {
                 await bac(n).hover({ position: { x: 8, y: 60 } });
@@ -978,7 +996,8 @@ test.describe('trang chủ L, đợt 15', () => {
         }
         // Chữ không đè lên ảnh của bậc ở mọi chặng
         for (const n of [1, 2, 3, 4, 5, 6]) {
-            await nhom.getByRole('radio').nth(n - 1).check({ force: true });
+            // Phím cách: bậc C2 cao gần chạm thanh menu nổi, bấm chuột vào ô chọn ẩn thì trúng thanh menu
+            await nhom.getByRole('radio').nth(n - 1).press('Space');
             await expect.poll(hien).toEqual([String(n)]);
             const cach = await page.evaluate((cap) => {
                 const o = document.querySelector(`.lb-tc-o[data-o="${cap}"]`)!;

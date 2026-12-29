@@ -6,23 +6,26 @@ use App\Support\TrangChu;
 
 // Sáu chặng leo núi dùng chung cho trang giới thiệu, ngữ pháp công khai và bảng giá (docs/viec-trang-cong-khai.md).
 
-it('sáu chặng: ảnh hai cỡ có file thật, điểm giữ trong 0–100, câu tiếng Đức có file đọc sẵn; cấp lạ thì không có gì', function () {
+it('sáu chặng: một ảnh dãy núi đủ các cỡ, đúng tỉ lệ; câu tiếng Đức có file đọc sẵn; cấp lạ thì không có gì', function () {
     expect(array_keys(Chang::CAU))->toBe(Chang::CAC)->and(array_keys(TrangChu::CAP))->toBe(Chang::CAC);
+    [$rong, $cao] = Chang::DAY_NUI['ti'];
+
+    foreach (Chang::DAY_NUI['rong'] as $r) {
+        $tep = public_path(ltrim((string) parse_url(Chang::dayNui($r), PHP_URL_PATH), '/'));
+        expect(is_file($tep))->toBeTrue("ảnh dãy núi rộng {$r}");
+        [$w, $h] = getimagesize($tep);
+        expect($w)->toBe($r)->and(abs($h - $r * $cao / $rong))->toBeLessThan(1.0);
+    }
+
+    expect(Chang::DAY_NUI['mau'])->toMatch('/^#[0-9a-f]{6}$/');
 
     foreach (Chang::CAC as $cap) {
-        $a = Chang::anh($cap);
-        expect($a)->not->toBeNull()
-            ->and(is_file(public_path(ltrim((string) parse_url($a['nho'], PHP_URL_PATH), '/'))))->toBeTrue("ảnh nhỏ của cấp {$cap}")
-            ->and(is_file(public_path(ltrim((string) parse_url($a['lon'], PHP_URL_PATH), '/'))))->toBeTrue("ảnh lớn của cấp {$cap}")
-            ->and(getimagesize(public_path(ltrim((string) parse_url($a['nho'], PHP_URL_PATH), '/')))[0])->toBe($a['rongNho'])
-            ->and(getimagesize(public_path(ltrim((string) parse_url($a['lon'], PHP_URL_PATH), '/')))[0])->toBe($a['rongLon'])
-            ->and($a['x'])->toBeBetween(0, 100)->and($a['y'])->toBeBetween(0, 100)
-            ->and($a['mau'])->toMatch('/^#[0-9a-f]{6}$/')
+        expect(Chang::co($cap))->toBeTrue()
             ->and(Chang::viec($cap))->not->toBe('')->and(Chang::dich($cap))->not->toBe('')
             ->and(Chang::amThanh(Chang::CAU[$cap]))->not->toBeNull("câu của cấp {$cap} chưa có file đọc");
     }
 
-    expect(Chang::anh(0))->toBeNull()->and(Chang::anh(7))->toBeNull()->and(Chang::viec(9))->toBe('')->and(Chang::dich(0))->toBe('')
+    expect(Chang::co(0))->toBeFalse()->and(Chang::co(7))->toBeFalse()->and(Chang::viec(9))->toBe('')->and(Chang::dich(0))->toBe('')
         ->and(Chang::amThanh('Dieser Satz hat keine Datei.'))->toBeNull();
 });
 

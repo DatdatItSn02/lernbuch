@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { Sheet } from '../components/Shell';
+import { KhoiCoAnh } from '../components/AnhPhu';
 import { useTitle } from '../lib/useTitle';
 import { t } from '../i18n';
 
@@ -13,12 +13,12 @@ export function KhongThay({
 }: Props) {
     useTitle(title);
     return (
-        <Sheet className="mx-auto max-w-[720px] px-5 py-10 md:px-8">
+        <KhoiCoAnh ten="ch-25" className="mx-5 mt-6 max-w-[60rem] shadow-sheet lg:mx-auto lg:w-full">
             <h1 className="text-headline font-bold">{title}</h1>
             <p className="mt-2 text-ink-2">{message}</p>
             <Link to={back.to} className="mt-6 inline-flex min-h-12 items-center rounded-md border border-line-strong px-5 font-semibold hover:bg-sunken">
                 {back.label}
             </Link>
-        </Sheet>
+        </KhoiCoAnh>
     );
 }

@@ -93,7 +93,7 @@
 .lb-tc-mat-sau span { font-size: 1rem; color: var(--color-ink-2); }
 .lb-tc-mat-sau strong { margin-top: 6px; font: 800 1.75rem / 1.15 var(--font-display); letter-spacing: -0.02em; }
 
-/* 3. Lộ trình: bậc thang ảnh từ thung lũng lên đỉnh núi. Bậc đang chọn mở rộng (ô chọn, :has), chữ ở góc
+/* 3. Lộ trình: một dãy núi đi lên qua sáu bậc (bac-thang.css). Bậc đang chọn sáng lên (ô chọn, :has), chữ ở góc
    trên trái đổi theo. Từ 28/12 (người dùng: ảnh bị cắt chân, không vừa khung): cả khối vừa một màn hình, bậc thang thẳng hai mép với phần
    khác của trang và có khoảng trống dưới chân. Chữ đứng cạnh ảnh, không nằm trên ảnh. Kéo ngang ngón tay trên bậc thang hay rê chuột cũng là chọn (trang-chu.ts) */
 .lb-tc-leo { padding-block: clamp(56px, 9vw, 88px) 28px; background: var(--color-box); color: var(--color-on-box); overflow: clip; }
@@ -260,17 +260,17 @@ html:not(.js) .lb-tc-viec[data-ky='nghe'] p { display: none; }
     .lb-tc-loi { min-height: 8rem; padding-inline: 24px; }
 }
 
-/* Lộ trình trên máy tính: cao đúng một màn (tối đa 820px). Bậc B2 là bậc cao nhất nằm dưới khối chữ nên chiều cao các bậc tính ngược từ đó:
-   377px = thanh menu nổi, khối chữ hai dòng, tên bậc và lề dưới */
+/* Lộ trình trên máy tính: cao đúng một màn (tối đa 820px). Khối chữ rộng tới hết bậc B1, nên bậc B1 (39,6cqw) phải nằm dưới nó;
+   màn thấp thì cắt chân mọi bậc. 377px = thanh menu nổi, khối chữ hai dòng, tên bậc và lề dưới */
 @media (min-width: 1000px) {
     .lb-tc-leo { --cao: clamp(600px, 100svh, 820px); position: relative; height: var(--cao); padding-block: 84px 0; }
-    .lb-tc-leo-chu > * { max-width: 520px; }
+    .lb-tc-leo-chu > * { max-width: min(510px, calc(50vw - 40px)); }
     .lb-tc-leo h2 { white-space: nowrap; }
     .lb-tc-leo .lb-tc-cac-o { margin-top: 14px; }
-    .lb-tc-leo .lb-tc-cau { width: max-content; max-width: min(640px, 58vw); font-size: clamp(1.75rem, 2.7vw, 2.375rem); line-height: 1.08; }
+    .lb-tc-leo .lb-tc-cau { width: auto; max-width: none; font-size: clamp(1.75rem, 2.7vw, 2.375rem); line-height: 1.08; }
     .lb-tc-leo .lb-tc-duoi { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; }
     .lb-tc-leo .lb-tc-duoi > * { margin-top: 0; }
-    .lb-tc-bac { --bac-len: calc(var(--cao) * 0.05); --bac-thap: calc(var(--cao) - 377px - 3 * var(--bac-len)); position: absolute; inset: auto 0 32px; margin-top: 0; }
+    .lb-tc-bac { --bac-cat: max(0px, 39.6cqw - var(--cao) + 377px); position: absolute; inset: auto 0 32px; margin-top: 0; }
     .lb-tc-bac .lb-bac-anh { border-radius: var(--radius-lg); }
 }
 

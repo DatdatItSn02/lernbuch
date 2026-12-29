@@ -1,26 +1,26 @@
-/* Bậc thang ảnh của sáu chặng (<x-bac-thang>): trang giới thiệu, trang ngữ pháp công khai, bảng giá. Bậc sau cao hơn bậc trước;
-   bậc đang chọn mở rộng và sáng, các bậc khác tối đi. Ảnh không có chữ đè lên: tên cấp đứng trên bậc.
-   --bac-thap, --bac-len: cao của bậc đầu và phần cao thêm mỗi bậc; --bac-no: bậc đang chọn rộng gấp mấy lần bậc khác. */
-.lb-bac { --bac-thap: 124px; --bac-len: 32px; --bac-no: 3; display: flex; align-items: flex-end; gap: clamp(2px, 0.5vw, 8px); min-width: 0; margin: 0; padding: 0; border: 0; user-select: none; -webkit-user-select: none; }
-.lb-bac-mot { position: relative; display: block; flex: 1 1 0; min-width: 0; -webkit-tap-highlight-color: transparent; transition: flex-grow 0.7s var(--ease-out), translate 1s var(--ease-out) calc(var(--i) * 90ms); }
+/* Bậc thang của sáu chặng (<x-bac-thang>): trang giới thiệu, trang ngữ pháp công khai, bảng giá. Người dùng 30/12: một dãy núi từ thấp
+   đến cao đi qua từng hình. Cả sáu bậc nhìn vào cùng một tấm ảnh trải hết bề rộng bậc thang (100cqw); bậc sau dịch ảnh sang trái đúng
+   một bậc nên sườn núi nối liền qua các khe. Các bậc rộng bằng nhau: bậc nào nở ra thì dãy núi đứt.
+   Số đo theo ảnh day-nui (cao 74,3 % bề rộng; sườn núi từ 28 % ở A1 lên 65 % ở C2, tính từ chân ảnh): bậc đầu cao 26cqw, mỗi bậc thêm
+   6,8cqw, ảnh thụt xuống dưới chân 8,5cqw thì đỉnh núi của bậc nào cũng nằm trong bậc đó, trên đầu còn trời.
+   --bac-khe: khe giữa hai bậc; --bac-cat: phần cắt bớt ở chân mọi bậc khi chỗ thấp (số âm: thêm chân, tối đa -8.5cqw). */
+.lb-bac { --bac-khe: clamp(2px, 0.5vw, 8px); --bac-cat: -8.5cqw; container-type: inline-size; display: flex; align-items: flex-end; gap: var(--bac-khe); min-width: 0; margin: 0; padding: 0; border: 0; user-select: none; -webkit-user-select: none; }
+.lb-bac-mot { position: relative; display: block; flex: 0 0 calc((100cqw - 5 * var(--bac-khe)) / 6); min-width: 0; -webkit-tap-highlight-color: transparent; transition: translate 1s var(--ease-out) calc(var(--i) * 90ms); }
 label.lb-bac-mot { cursor: pointer; }
-.lb-bac-mot:has(:checked) { flex-grow: var(--bac-no); }
 .lb-bac-ten { display: block; padding: 6px 2px 8px; font: 800 1rem / 1.2 var(--font-display); color: var(--bac-chu, var(--color-ink-2)); white-space: nowrap; transition: color 0.3s; }
 .lb-bac-ten small { display: none; margin-left: 6px; font: 600 0.875rem var(--font-body); color: var(--bac-chu-dam, var(--color-ink)); }
 .lb-bac-mot:has(:checked) .lb-bac-ten { color: var(--bac-chu-chon, var(--color-ink)); }
-.lb-bac-mot:has(:checked) .lb-bac-ten small { display: inline; }
-.lb-bac-anh { display: block; height: calc(var(--bac-thap) + var(--i) * var(--bac-len)); border-radius: var(--radius-md) var(--radius-md) 0 0; overflow: hidden; background: var(--mau); }
-.lb-bac-anh img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.6) saturate(0.85); transition: filter 0.5s; }
+.lb-bac-anh { position: relative; display: block; height: calc(26cqw + var(--i) * 6.8cqw - var(--bac-cat)); border-radius: var(--radius-md) var(--radius-md) 0 0; overflow: hidden; background: var(--mau); }
+.lb-bac-anh img { position: absolute; left: calc(var(--i) * (100cqw + var(--bac-khe)) / -6); bottom: calc(-8.5cqw - var(--bac-cat)); width: 100cqw; max-width: none; height: auto; filter: brightness(0.7) saturate(0.9); transition: filter 0.5s; }
 .lb-bac-mot:has(:checked) img, .lb-bac-mot[data-mo] img { filter: none; }
 .lb-bac-mot:has(:focus-visible) .lb-bac-anh { outline: 3px solid var(--bac-vien, var(--color-focus)); outline-offset: -3px; }
 
-/* Máy hẹp: bậc đang chọn nở ít hơn để năm bậc kia còn đủ rộng cho ngón tay */
-@media (max-width: 379px) { .lb-bac { --bac-no: 2.5; } }
 @media (min-width: 768px) {
-    .lb-bac { --bac-thap: clamp(168px, 13vw, 214px); --bac-len: clamp(30px, 2.9vw, 46px); --bac-no: 3.4; }
+    .lb-bac { --bac-cat: 0px; }
     .lb-bac-ten { font-size: 1.125rem; }
     .lb-bac-anh { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
 }
+@media (min-width: 1000px) { .lb-bac-mot:has(:checked) .lb-bac-ten small { display: inline; } }
 @media (hover: hover) {
     label.lb-bac-mot:hover img { filter: brightness(0.85); }
     label.lb-bac-mot:has(:checked):hover img { filter: none; }

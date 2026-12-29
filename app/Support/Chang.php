@@ -4,22 +4,18 @@ namespace App\Support;
 
 /**
  * Sáu chặng từ A1 đến C2 kể như một lần leo núi, dùng chung cho các trang trước khi vào app: trang giới thiệu (lộ trình),
- * trang ngữ pháp công khai và bảng giá. Mỗi chặng một ảnh, từ thung lũng lên đỉnh, và một câu tiếng Đức nói được ở chặng đó.
- * Ảnh: public/img/chang (nguồn ở design/anh-chang.json) và ảnh bìa dinh-nui; giọng đọc của câu: public/am-thanh.
+ * trang ngữ pháp công khai và bảng giá. Mỗi chặng một đoạn của cùng dãy núi, thấp dần lên cao, và một câu tiếng Đức nói được ở chặng đó.
+ * Ảnh: public/img/chang/day-nui-*.jpg (nguồn ở design/anh-day-nui.json); giọng đọc của câu: public/am-thanh.
  */
 final class Chang
 {
     public const CAC = [1, 2, 3, 4, 5, 6];
 
-    /** cấp => [ảnh nhỏ, rộng, ảnh lớn, rộng, điểm giữ x, y, màu nền lúc chờ ảnh] */
-    private const ANH = [
-        1 => ['img/chang/0-800.jpg', 800, 'img/chang/0-1600.jpg', 1600, 60, 62, '#626a60'],
-        2 => ['img/chang/1-800.jpg', 800, 'img/chang/1-1600.jpg', 1600, 36, 62, '#71562a'],
-        3 => ['img/chang/2-800.jpg', 800, 'img/chang/2-1600.jpg', 1600, 56, 60, '#6f7262'],
-        4 => ['img/chang/3-800.jpg', 800, 'img/chang/3-1600.jpg', 1600, 45, 66, '#6a7784'],
-        5 => ['img/chang/4-800.jpg', 800, 'img/chang/4-1600.jpg', 1600, 24, 50, '#a692a3'],
-        6 => ['anh/bia/dinh-nui-600.jpg', 600, 'anh/bia/dinh-nui-1200.jpg', 1200, 30, 34, '#645f54'],
-    ];
+    /**
+     * Một tấm ảnh dãy núi cho cả sáu chặng, sườn núi đi lên từ trái sang phải (người dùng 30/12): bậc thứ n là ô cửa nhìn vào phần thứ n
+     * của tấm ảnh, chỗ cắt ở resources/css/bac-thang.css. Đổi ảnh thì đặt tên file mới và chỉnh lại các số ở đó theo sườn núi mới.
+     */
+    public const DAY_NUI = ['rong' => [800, 1600, 2304], 'ti' => [2304, 1711], 'mau' => '#415d72'];
 
     /** Câu tiếng Đức của từng chặng: cùng một người, từ ly cà phê đầu tiên tới lúc nghe ra điều không được nói. */
     public const CAU = [
@@ -31,12 +27,16 @@ final class Chang
         6 => 'Was er verschweigt, sagt mehr als jedes Wort.',
     ];
 
-    /** @return array{nho: string, lon: string, rongNho: int, rongLon: int, x: int, y: int, mau: string}|null */
-    public static function anh(int $cap): ?array
+    /** Cấp này có trên thang không: cấp lạ (0, 7) thì trang không vẽ bậc. */
+    public static function co(int $cap): bool
     {
-        $a = self::ANH[$cap] ?? null;
+        return in_array($cap, self::CAC, true);
+    }
 
-        return $a === null ? null : ['nho' => asset($a[0]), 'rongNho' => $a[1], 'lon' => asset($a[2]), 'rongLon' => $a[3], 'x' => $a[4], 'y' => $a[5], 'mau' => $a[6]];
+    /** Địa chỉ file ảnh dãy núi, rộng $rong px (một trong DAY_NUI['rong']). */
+    public static function dayNui(int $rong): string
+    {
+        return asset("img/chang/day-nui-{$rong}.jpg");
     }
 
     /** Việc làm được ở chặng này; chuỗi rỗng khi ngoài thang. */

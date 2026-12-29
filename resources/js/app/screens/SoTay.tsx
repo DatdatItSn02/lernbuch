@@ -1,6 +1,7 @@
-import { Headphones, Layers, NotebookPen, Star } from 'lucide-react';
+import { Headphones, Layers, NotebookPen } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
+import { KhoiCoAnh } from '../components/AnhPhu';
 import { DayLoc, LOP_O_LOC } from '../components/DayLoc';
 import { PhanTrang } from '../components/PhanTrang';
 import { LoiTai } from '../components/TaiNoiDung';
@@ -193,17 +194,14 @@ export function SoTay() {
     );
 }
 
-/** Chưa có thẻ nào: ngôi sao, một câu chỉ cách thêm, hai nơi để tìm từ. Tìm không ra thì chỉ có câu báo. */
+/** Chưa có thẻ nào: ảnh, một câu chỉ cách thêm, hai nơi để tìm từ. Tìm không ra thì chỉ có câu báo. */
 function SoTayTrong({ chu, moi }: { chu: string; moi: boolean }) {
     if (!moi) return <p className="py-4 text-ink-2">{chu}</p>;
     const nut = 'inline-flex min-h-12 items-center justify-center rounded-md px-5 font-bold transition-colors duration-200';
     return (
-        <div className="grid justify-items-center rounded-lg border border-line bg-sheet px-6 py-10 text-center">
-            <span aria-hidden="true" className="grid size-16 place-items-center rounded-lg bg-tim-tint">
-                <Star size={32} className="fill-nhan text-pen" />
-            </span>
-            <p className="mt-4 max-w-[32ch]">{chu}</p>
-            <p className="mt-5 flex flex-wrap justify-center gap-2">
+        <KhoiCoAnh ten="ch-71">
+            <p className="max-w-[32ch] text-title leading-snug">{chu}</p>
+            <p className="mt-5 flex flex-wrap gap-2">
                 <Link to="/chu-de" className={`${nut} bg-nhan text-on-nhan hover:bg-nhan-strong`}>
                     {t('khung.chuDe')}
                 </Link>
@@ -211,6 +209,6 @@ function SoTayTrong({ chu, moi }: { chu: string; moi: boolean }) {
                     {t('khung.traTu')}
                 </Link>
             </p>
-        </div>
+        </KhoiCoAnh>
     );
 }

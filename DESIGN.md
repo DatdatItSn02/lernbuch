@@ -301,6 +301,11 @@ Kèm theo, từ các góp ý trước của người dùng: không hình tròn; 
 - Mọi chuyển động tắt khi bật Giảm chuyển động. Không âm thanh.
 - Chi tiết và số liệu: `docs/viec-giao-dien-l-dot-27.md` mục 13, 14; bản thử: `design/mau/dot-27/` (`dong_goi.py` gộp thành một trang để chạm thử trên điện thoại).
 
+### Sửa 30/12 (người dùng 30/12 01:25: "sử dụng ảnh nghệ thuật để minh hoạ cho toàn bộ website", "1 dãy núi từ thấp đến cao đi lên")
+
+1. **A1 đến C2 là một dãy núi liền qua sáu bậc**, không phải sáu ảnh rời: cùng một ảnh, cắt theo bậc, đỉnh ở C2. Bậc đang chọn sáng lên, không nở ra.
+2. **Màn trống và màn chỉ có chữ thì có một ảnh nghệ thuật** (`AnhPhu`, `KhoiCoAnh`): một ảnh một màn, đứng cạnh chữ, không nằm dưới chữ.
+
 ### Sửa 29/12 (người dùng 29/12 01:17: "không gian dư quá nhiều", "nhiều chữ gây nhàm chán", "kéo lên kéo xuống gây bất tiện")
 
 1. **Máy tính (từ 64rem) là hai vùng, vừa một màn.** Một khối tối bên trái (ảnh, tên, việc cần làm) đứng yên; chỗ làm bên phải, phần nào dài thì cuộn trong khung của nó hay chia thành từng phần. Không trải bố cục điện thoại ra giữa màn máy tính. Khung chung: `KhungLam` (đề và chỗ làm), `lb-hai` (câu hỏi và đáp án), `lb-co-cot` (cột các bước của bài), `lb-cot-canh` (nghe).

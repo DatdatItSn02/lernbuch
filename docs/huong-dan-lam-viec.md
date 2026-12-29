@@ -893,3 +893,9 @@ Mười ba chỗ người dùng nêu 29/12 01:17. Luật rút ra ở `DESIGN.md`
 - **Trang giới thiệu**: ảnh và câu của "Một câu, sáu cách học" đổi theo ngày, bảy câu cùng khung "Ich … eine … und einen …" (`app/Support/CauKyNang.php`, file đọc ở `public/am-thanh`). Thêm câu thì tạo file đọc và đo mốc từng từ.
 - jsdom không có `matchMedia` nên test đơn vị chạy bố cục điện thoại; muốn bố cục máy tính thì gọi `giaManRong()` (`resources/js/test/manRong.ts`).
 - Chữ mới bấm nghe được (ô chữ cái, ô âm, câu hay dùng ở bài tổng quan) chưa có file đọc sẵn thì dùng giọng của máy; muốn có thì chạy `giong-doc` `tao` rồi `chep` (`chep` hỏi người dùng trước).
+
+## Dãy núi A1–C2, ảnh cho màn trống, ảnh thẻ từ đợt 3 (30/12, người dùng 01:25, nhánh `work/may-ao`)
+
+- **Bậc thang là một dãy núi liền** (`resources/css/bac-thang.css`, `<x-bac-thang>`): sáu bậc rộng bằng nhau nhìn vào cùng ảnh `public/img/chang/day-nui-*.jpg` (nguồn `design/anh-day-nui.json`), ảnh rộng bằng cả bậc thang (`100cqw`), bậc thứ n dịch ảnh sang trái n bậc. Bậc đang chọn chỉ sáng lên, không nở ra: nở là đứt dãy núi. Các số 26, 6,8, 8,5cqw đo theo sườn núi của ảnh này; đổi ảnh thì đo lại và đặt tên file mới. `--bac-cat` cắt chân mọi bậc ở chỗ thấp. Trang giới thiệu trên máy tính: chữ rộng tới hết bậc B1 nên chiều cao tính ngược từ B1. Đừng ghi ảnh này vào `design/anh-chang.json`: workflow `tai-anh-chang` tải lại theo file đó.
+- **Ảnh cho màn chưa có ảnh** (`components/AnhPhu.tsx`): `AnhPhu` (ảnh trang trí, alt rỗng) và `KhoiCoAnh` (ảnh một bên, chữ và nút một bên). Đang dùng ở Tra từ lúc ô tìm trống, Sổ tay và Bộ thẻ lúc trống, Trợ giúp, trang không tìm thấy; khối đầu của ngữ pháp công khai có ảnh ở nửa phải (máy tính). Tên ảnh lấy trong `lib/bia.ts`, test báo khi gõ sai.
+- **Ảnh thẻ từ đợt 3**: `docs/ke-hoach-anh-tu-vung.md` mục 9.
