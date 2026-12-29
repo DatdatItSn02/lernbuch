@@ -1,0 +1,24 @@
+name: thu-anh-nui
+on:
+  push:
+    branches: ['thu/anh-tu-vung']
+    paths: ['tools/nui/**']
+permissions:
+  contents: write
+jobs:
+  nui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -o pipefail
+          python3 -m pip install -q pillow
+          python3 tools/nui/tai.py /tmp/ra tools/nui/lon.json 2>&1 | tee /tmp/nui.log
+          [ -f tools/nui/nui2.json ] && python3 tools/anh-tu/kiem.py /tmp/ra tools/nui/nui2.json 2>&1 | tee -a /tmp/nui.log || true
+      - if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_FILES: /tmp/ra
+          REPORT_FILES_TO: anh-nui
+        run: bash .github/scripts/report.sh nui "${{ job.status }}" /tmp/nui.log
