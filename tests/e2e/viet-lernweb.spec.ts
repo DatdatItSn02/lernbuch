@@ -49,7 +49,7 @@ test('đề viết nhập: danh sách, biểu mẫu chấm ngay, viết lại c�
     // Biểu mẫu: một ô sai, máy chủ chấm ngay
     await form.click();
     await expect(page.getByRole('heading', { level: 1, name: 'Anmeldung Sprachkurs' })).toBeVisible();
-    await expect(page.getByText(/không dùng lượt AI/)).toBeVisible();
+    await expect(page.getByText('Điền biểu mẫu', { exact: true })).toBeVisible();
     await page.getByRole('textbox', { name: 'Vorname' }).fill('Peter');
     await page.getByRole('textbox', { name: 'Familienname' }).fill('Lang');
     await page.getByRole('textbox', { name: 'Geburtsdatum' }).fill('05.03.1990');

@@ -1,5 +1,4 @@
-import { ArrowRight, Mic } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { ArrowRight, MessagesSquare, Mic, Repeat2, type LucideIcon } from 'lucide-react';
 import { Link } from 'react-router';
 import { DauLon, NutLon, XuongDauLon } from '../../components/thuVien/DauLon';
 import { CacY, DongBai, LUOI_DONG } from '../../components/thuVien/DongBai';
@@ -46,40 +45,21 @@ function dongNoi(cua: Map<number | string, DeNoiTomTat>): KieuRieng {
 }
 
 /** Lối vào một cách luyện nói khác: nền tối để không lẫn với đề nói. */
-function LoiVao({ to, ten, tu, children }: { to: string; ten: string; tu: string; children: ReactNode }) {
+function LoiVao({ to, ten, tu, hinh: Hinh }: { to: string; ten: string; tu: string; hinh: LucideIcon }) {
     return (
         <Link
             to={to}
             state={{ tu }}
-            className="flex min-h-20 flex-col justify-between gap-3 rounded-md bg-box p-3.5 text-on-box transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-raised motion-reduce:transition-none md:flex-row md:items-center md:px-5"
+            className="flex min-h-16 flex-col justify-between gap-2.5 rounded-md bg-box p-3.5 text-on-box transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-raised motion-reduce:transition-none md:flex-row md:items-center md:justify-start md:gap-4 md:px-5"
         >
-            <span aria-hidden="true" className="block w-24 shrink-0 md:order-2 md:w-32">
-                {children}
-            </span>
-            <span className="flex items-center justify-between gap-2 font-display text-title leading-tight font-bold md:justify-start">
+            <Hinh size={26} aria-hidden="true" className="shrink-0 text-nhan" />
+            <span className="flex items-center justify-between gap-2 font-display text-title leading-tight font-bold md:flex-1">
                 {ten}
                 <ArrowRight size={20} aria-hidden="true" className="shrink-0 text-nhan max-[22rem]:hidden" />
             </span>
         </Link>
     );
 }
-
-/** Hình của Đọc theo: các dòng chữ, dòng đang đọc sáng lên. */
-const HinhDocTheo = () => (
-    <span className="grid gap-1.5">
-        <i className="h-2 w-4/5 rounded-sm bg-on-box/25" />
-        <i className="h-2 w-full rounded-sm bg-nhan" />
-        <i className="h-2 w-3/5 rounded-sm bg-on-box/25" />
-    </span>
-);
-
-/** Hình của Bộ đề nói: hai người đối đáp. */
-const HinhDoiDap = () => (
-    <span className="grid gap-1.5">
-        <i className="h-3.5 w-3/5 rounded-[7px] rounded-bl-[1px] bg-on-box/25" />
-        <i className="h-3.5 w-3/5 justify-self-end rounded-[7px] rounded-br-[1px] bg-nhan" />
-    </span>
-);
 
 /** Bài nói (G5 tuần 7, giao diện đợt 27i): đề của trình độ đang học, đề nên nói tiếp ở đầu; hai lối vào Đọc theo và Bộ đề nói. */
 export function DanhSachNoi() {
@@ -88,9 +68,9 @@ export function DanhSachNoi() {
     const co = tai.duLieu?.extra;
     const tu = useDuongNay();
     const theoMa = new Map<number | string, DeNoiTomTat>((tai.duLieu?.data ?? []).map((d) => [d.id, d]));
-    const loiVao: { to: string; hinh: ReactNode; ten: string }[] = [
-        ...(co?.sentences ? [{ to: '/noi/doc-theo', hinh: <HinhDocTheo />, ten: t('docTheo.tieuDe') }] : []),
-        ...(co?.sets ? [{ to: '/noi/bo-de', hinh: <HinhDoiDap />, ten: t('boDeNoi.tieuDe') }] : []),
+    const loiVao: { to: string; hinh: LucideIcon; ten: string }[] = [
+        ...(co?.sentences ? [{ to: '/noi/doc-theo', hinh: Repeat2, ten: t('docTheo.tieuDe') }] : []),
+        ...(co?.sets ? [{ to: '/noi/bo-de', hinh: MessagesSquare, ten: t('boDeNoi.tieuDe') }] : []),
     ];
 
     return (
@@ -119,9 +99,7 @@ export function DanhSachNoi() {
                 loiVao.length > 0 && (
                     <div className={`mt-4 grid gap-3 md:gap-4 min-[56rem]:mt-5 min-[56rem]:gap-5 ${loiVao.length > 1 ? 'grid-cols-2' : ''}`}>
                         {loiVao.map((x) => (
-                            <LoiVao key={x.to} to={x.to} ten={x.ten} tu={tu}>
-                                {x.hinh}
-                            </LoiVao>
+                            <LoiVao key={x.to} to={x.to} ten={x.ten} tu={tu} hinh={x.hinh} />
                         ))}
                     </div>
                 )

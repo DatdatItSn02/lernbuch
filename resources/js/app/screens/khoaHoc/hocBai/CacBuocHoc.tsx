@@ -1,4 +1,4 @@
-import { AudioLines, BookOpen, Check, Goal, Headphones, Layers, MessagesSquare, Mic, PencilLine, PenLine, Sparkles, Table2, X, type LucideIcon } from 'lucide-react';
+import { AudioLines, BookOpen, Check, Flag, Goal, Headphones, Layers, MessagesSquare, Mic, PencilLine, PenLine, Sparkles, Table2, X, type LucideIcon } from 'lucide-react';
 import { Link } from 'react-router';
 import { BiaLon } from '../../../components/chuDe/BiaLon';
 import { ChuMd } from '../../../components/nguPhap/ChuMau';
@@ -81,7 +81,7 @@ export function CacBuocHoc({ ten, buoc, vi, xong, toiBuoc, trang, dangXem = [], 
                                                 replace
                                                 onClick={onChon}
                                                 aria-current={mo ? 'true' : undefined}
-                                                className={`flex min-h-9 items-center gap-2 rounded-sm px-2 py-1 text-label leading-snug font-semibold ${
+                                                className={`flex min-h-11 items-center gap-2 rounded-sm px-2 py-1 text-label leading-snug font-semibold ${
                                                     mo ? (toi ? 'text-nhan' : 'text-ink') : toi ? 'text-on-box-2 hover:text-on-box' : 'text-ink-2 hover:text-ink'
                                                 }`}
                                             >
@@ -97,6 +97,20 @@ export function CacBuocHoc({ ten, buoc, vi, xong, toiBuoc, trang, dangXem = [], 
                     </li>
                 );
             })}
+            {/* Bộ bài tập chưa làm mở thẳng câu đầu, nên đường bỏ qua để kết thúc bài nằm ở đây */}
+            <li>
+                <Link
+                    to={toiBuoc('xong')}
+                    onClick={onChon}
+                    aria-current={vi === 'xong' ? 'step' : undefined}
+                    className={`lb-hang flex min-h-12 items-center gap-3 rounded-md px-2 font-bold transition-colors duration-200 ${toi ? (vi === 'xong' ? 'bg-on-box/10 text-on-box' : 'text-on-box-2 hover:bg-on-box/6 hover:text-on-box') : vi === 'xong' ? 'bg-tim-tint' : 'hover:bg-sunken'}`}
+                >
+                    <span aria-hidden="true" className={`grid size-8 shrink-0 place-items-center rounded-[9px] ${vi === 'xong' ? 'bg-nhan text-on-nhan' : toi ? 'bg-on-box/10 text-on-box' : 'bg-sunken text-ink'}`}>
+                        <Flag size={17} />
+                    </span>
+                    {t('hocBai.xongBai')}
+                </Link>
+            </li>
         </ol>
     );
 }

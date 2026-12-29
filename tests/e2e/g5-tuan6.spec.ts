@@ -75,17 +75,18 @@ test('vào Bài viết từ Bài tập; lọc A2; nộp bằng Ctrl+Enter, sửa
     await page.keyboard.type(BAI_1);
     await page.keyboard.press('Control+Enter');
     await expect(page.getByRole('heading', { name: 'Kết quả lần 1' })).toBeFocused();
-    await expect(page.getByText('Tổng điểm: 16/20')).toBeVisible();
+    await expect(page.getByLabel('Tổng điểm: 16/20')).toBeVisible();
     await expect(page.getByText('ich bin gegangen')).toBeVisible();
 
-    // Lần 2: thêm "deshalb"
+    // Lần 2: thêm "deshalb" (29/12: bài viết và kết quả là hai mặt)
+    await page.getByRole('button', { name: 'Bài viết của bạn', exact: true }).click();
     await o.press('End');
     await o.press('Control+End');
     await page.keyboard.type(THEM);
     await page.getByRole('button', { name: 'Nộp lại' }).click();
     await expect(page.getByRole('heading', { name: 'Kết quả lần 2' })).toBeVisible();
-    await expect(page.getByText('Tổng điểm: 20/20')).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'So với lần 1' })).toBeVisible();
+    await expect(page.getByLabel('Tổng điểm: 20/20')).toBeVisible();
+    await page.getByText('So với lần 1', { exact: true }).click();
     await expect(page.getByText('tăng 1').first()).toBeVisible();
     await expect(page.locator('ins').filter({ hasText: 'Deshalb' })).toBeVisible();
     await kiem(page, info, 'bai');
@@ -93,7 +94,7 @@ test('vào Bài viết từ Bài tập; lọc A2; nộp bằng Ctrl+Enter, sửa
     // Xem lại lần 1
     await page.getByRole('button', { name: /^Lần 1 · 16\/20/ }).click();
     await expect(page.getByRole('heading', { name: 'Kết quả lần 1' })).toBeVisible();
-    await expect(page.getByText('Tổng điểm: 16/20')).toBeVisible();
+    await expect(page.getByLabel('Tổng điểm: 16/20')).toBeVisible();
 
     // Tải lại: ô viết còn bài lần hai
     await page.reload();

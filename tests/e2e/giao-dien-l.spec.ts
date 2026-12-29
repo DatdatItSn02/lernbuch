@@ -341,7 +341,7 @@ test('Hôm nay L: ảnh của ngày, phiếu từ, màn Ảnh hôm nay, học c�
                 const n = x.getBoundingClientRect();
                 return n.left < r.left || n.right > r.right || n.top < r.top || n.bottom > r.bottom;
             });
-            return { trai: Math.round(r.left), thieu: Math.round(document.documentElement.clientWidth - r.right), loi: loi.length };
+            return { trai: Math.round(r.left) + 0, thieu: Math.round(document.documentElement.clientWidth - r.right), loi: loi.length };
         });
     await page.setViewportSize({ width: 390, height: 844 });
     await expect(nhanHien).toHaveCount(1);
@@ -1035,9 +1035,11 @@ test.describe('trang chủ L, đợt 15', () => {
 
         await page.keyboard.press('ArrowRight');
         await xem('ngu-phap');
-        expect((await cau()).slice(0, 2)).toEqual(['Ich', 'nehme']);
+        // Câu đổi theo ngày (App\Support\CauKyNang): động từ là từ thứ hai của câu hôm nay
+        const dongTu = (await cau())[1];
+        expect((await cau())[0]).toBe('Ich');
         await viec('ngu-phap').getByRole('checkbox').check({ force: true });
-        expect((await cau()).slice(0, 3)).toEqual(['Heute', 'nehme', 'ich']);
+        expect((await cau()).slice(0, 3)).toEqual(['Heute', dongTu, 'ich']);
         await xem('ngu-phap');
 
         await ky.nth(3).check({ force: true });

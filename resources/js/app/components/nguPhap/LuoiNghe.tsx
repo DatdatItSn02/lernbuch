@@ -33,12 +33,12 @@ export function LuoiCap({ cap }: { cap: [string, string][] }) {
                             <button
                                 type="button"
                                 onClick={() => void phat(doc, { khoa: String(i) })}
-                                aria-label={t('nguPhap.ngheCau', { cau: `${chuTron(a)}, ${chuTron(b)}` })}
                                 className={`flex h-full min-h-19 w-full lg:min-h-26 flex-col items-center justify-center rounded-md px-1.5 py-2 text-center transition-colors duration-200 ${dang === String(i) ? 'bg-nhan text-on-nhan' : `${NEN[i % NEN.length]} hover:bg-nhan hover:text-on-nhan`}`}
                             >
+                                <span className="sr-only">{t('nguPhap.ngheCau', { cau: '' })}</span>
                                 <span lang="de" className="font-display text-[1.625rem] leading-none font-extrabold lg:text-[2.25rem]">
                                     <ChuMd chu={a} />
-                                </span>
+                                </span>{' '}
                                 <span lang="de" className="mt-1.5 text-label leading-tight font-semibold break-words opacity-80">
                                     <ChuMd chu={b} />
                                 </span>
@@ -86,7 +86,7 @@ export function LuoiAm({ b }: { b: Pick<BangMau, 'hang'> }) {
                                             type="button"
                                             onClick={() => void phat(chuTron(x).replace(/\s*\(.*\)$/, ''), { khoa })}
                                             aria-label={t('nguPhap.ngheCau', { cau: chuTron(x) })}
-                                            className={`inline-flex min-h-10 items-center gap-1.5 rounded-sm px-2.5 text-left font-semibold transition-colors duration-200 ${dang === khoa ? 'bg-nhan text-on-nhan' : 'bg-sheet hover:bg-nhan hover:text-on-nhan'}`}
+                                            className={`inline-flex min-h-11 items-center gap-1.5 rounded-sm px-2.5 text-left font-semibold transition-colors duration-200 ${dang === khoa ? 'bg-nhan text-on-nhan' : 'bg-sheet hover:bg-nhan hover:text-on-nhan'}`}
                                         >
                                             <Volume2 size={15} aria-hidden="true" className="shrink-0 opacity-60" />
                                             <span lang="de">

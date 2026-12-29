@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import { chupDu, dangNhap, emailHoc } from './phien';
+import { toiPhan } from './tungCau';
 
 // Đức–Anh đợt 3 (docs/viec-de-en-dot-3.md mục 5): màn Khoá học trên mẫu tests/fixtures/lernweb (nhập ở .github/scripts/web-checks.sh),
 // hai cỡ màn hình, tài khoản 39 (NguoiHocThuSeeder: xoá tiến độ khối mỗi lần chạy). Lọc tuyến, đánh dấu khối, làm một bộ thì
@@ -54,9 +55,11 @@ test('danh sách, đánh dấu khối, làm bộ thì khối xong, Học tiếp 
     await expect(page.getByRole('region', { name: 'Ngữ pháp' }).getByRole('listitem').first()).toBeVisible();
     await kiem(page, info, 'chuong');
     await page.locator('[data-chuong]').getByRole('link', { name: 'Bắt đầu bài 1' }).first().click();
-    // Lộ trình học đợt 2: Học tiếp vào trình học từng bước; trang cả bài qua nút Xem cả bài trên một trang
+    // Lộ trình học đợt 2: Học tiếp vào trình học từng bước. 29/12: trong bài không còn link sang trang cả bài; trang đó vẫn mở được bằng địa chỉ
     await expect(page).toHaveURL(/\/hoc$/);
-    await page.getByRole('link', { name: 'Xem cả bài trên một trang' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Xem cả bài trên một trang' })).toHaveCount(0);
+    await page.goto('/app/khoa-hoc/K01/S01');
     const mucTieu = page.getByRole('region', { name: 'Mục tiêu' });
     await expect(mucTieu).toBeVisible();
     await kiem(page, info, 'phan');
@@ -99,18 +102,17 @@ test('bài ngữ pháp của khoá học: tên bài, mục lục có số, bản
     await expect(page.getByText('Bài A', { exact: true })).toBeVisible();
     const mucLuc = page.getByRole('navigation', { name: 'Mục lục' });
     await expect(mucLuc.getByRole('link')).toHaveText([/Sie oder du\?/, /Das Verb/, /sein/]);
-    await expect(page.locator('[data-ghi-chu="meo"]')).toContainText('Laut lesen.');
+    await toiPhan(page, page.locator('[data-ghi-chu="meo"]').filter({ hasText: 'Laut lesen.' }));
     await expect(page.getByRole('region', { name: /^Luyện bài này · \d+ câu$/ }).getByRole('link', { name: 'Làm bài tập' })).toBeVisible();
     await kiem(page, info, 'bai-ngu-phap');
 
     // Đợt 27e: mở bài này từ trang 2 của bước Ngữ pháp, nút quay lại về đúng trang đó
     const h1 = page.getByRole('heading', { level: 1 });
-    await page.goto('/app/khoa-hoc/K01/S01/hoc?b=4&t=2');
-    await expect(h1).toContainText('Das Verb');
-    await page.getByRole('link', { name: 'Mở bài ngữ pháp' }).click();
+    await page.goto(`/app/ngu-phap/lw-k01a-grammatik?ve=${encodeURIComponent('/khoa-hoc/K01/S01/hoc?b=4&t=2')}`);
     await expect(h1).toHaveText('Guten Tag!');
     await page.getByRole('link', { name: 'Về bài đang học' }).click();
     await expect(page).toHaveURL(/\/app\/khoa-hoc\/K01\/S01\/hoc\?b=4&t=2$/);
-    await expect(h1).toContainText('Das Verb');
+    // Máy tính xếp hai điểm cạnh nhau nên tên điểm là tiêu đề của thẻ
+    await expect(page.getByRole('heading', { name: /Das Verb/ })).toBeVisible();
     expect(loi).toEqual([]);
 });

@@ -163,6 +163,8 @@ export function BieuMau({ de }: { de: DeVietChiTiet }) {
                     <button
                         type="submit"
                         disabled={dang}
+                        // Bấm chuột làm ô đang gõ mất tiêu điểm thì hàng phím ä ö ü thu lại, nút chạy lên và cú bấm rơi ra ngoài
+                        onMouseDown={(e) => e.preventDefault()}
                         className={`mt-4 ${NUT_CHINH}`}
                     >
                         {t("baiViet.nopBieuMau")}

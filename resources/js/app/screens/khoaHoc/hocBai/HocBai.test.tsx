@@ -142,7 +142,7 @@ describe("Trình học: khung", () => {
         fireEvent.click(screen.getByRole("button", { name: "Các bước của bài" }));
         const phieu = within(await screen.findByRole("dialog"));
         const cac = phieu.getAllByRole("link");
-        expect(cac.map((a) => a.getAttribute("href"))).toEqual([1, 2, 3, 4, 5, 6, 7].map((i) => `/khoa-hoc/K01/S01/hoc?b=${i}`));
+        expect(cac.map((a) => a.getAttribute("href"))).toEqual([1, 2, 3, 4, 5, 6, 7, "xong"].map((i) => `/khoa-hoc/K01/S01/hoc?b=${i}`));
         expect(cac[0].textContent).toContain("Đã xong");
         expect(cac[2].getAttribute("aria-current")).toBe("step");
         fireEvent.click(cac[3]);

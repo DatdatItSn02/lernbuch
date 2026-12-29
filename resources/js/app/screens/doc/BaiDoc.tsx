@@ -238,13 +238,13 @@ function TuTruocKhiDoc({ ds }: { ds: MucTuDoc[] }) {
                     <li key={m.de}>
                         <button
                             type="button"
-                            aria-label={t('nguPhap.ngheCau', { cau: `${m.de}: ${m.en}` })}
                             onClick={() => void phat(m.de)}
                             className={`h-full min-h-12 w-full rounded-md px-3 py-1.5 text-left leading-tight transition-colors duration-200 ${dang === m.de ? 'bg-nhan text-on-nhan' : 'bg-sheet hover:bg-nhan hover:text-on-nhan'}`}
                         >
+                            <span className="sr-only">{t('nguPhap.ngheCau', { cau: '' })}</span>
                             <span lang="de" className="block font-bold break-words">
                                 {m.de}
-                            </span>
+                            </span>{' '}
                             <span lang={tiengDich(m.en)} className="mt-0.5 block text-label break-words opacity-80">
                                 {m.en}
                             </span>

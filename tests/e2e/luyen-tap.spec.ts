@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { toiPhan } from './tungCau';
 
 // Ngữ pháp, Bài tập, Động từ trên API thật với nội dung mẫu (NoiDungThuSeeder::taoLuyenTap): đọc bài, làm bài bằng bàn phím
 // (chấm ngay và cả phiếu), Điền câu, Chia động từ; không tràn ngang, không lỗi, đạt WCAG 2.2 AA ở sáng và tối.
@@ -56,8 +57,9 @@ for (const theme of ['light', 'dark'] as const) {
         await expect(page).toHaveURL(/\/app\/ngu-phap\/g-A1-22$/);
         await expect(page.getByRole('heading', { level: 1 })).toHaveText('Genus: der, die, das');
         await expect(page.getByRole('region', { name: 'Luyện tập bài này' }).getByRole('link')).toHaveCount(2);
-        await expect(page.getByRole('table')).toBeVisible();
+        await toiPhan(page, page.getByRole('table'));
         await kiem(page, 'bài ngữ pháp', `app-bai-ngu-phap-${duoi}`);
+        await toiPhan(page, page.getByRole('link', { name: /Bài sau/ }));
         await page.getByRole('link', { name: /Bài sau/ }).click();
         await expect(page.getByRole('heading', { level: 1 })).toHaveText('Plural');
 

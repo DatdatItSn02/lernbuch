@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import { chupDu, dangNhap, emailHoc } from './phien';
-import { chonDap, moCauHoi } from './tungCau';
+import { chonDap, laCaTrang, moCauHoi } from './tungCau';
 
 // Đức–Anh đợt 4 (docs/viec-de-en-dot-4.md mục 6): bài đọc nhập từ mẫu tests/fixtures/lernweb/lesen (nhập ở .github/scripts/web-checks.sh),
 // hai cỡ màn hình, tài khoản 40 (NguoiHocThuSeeder: xoá tiến độ đọc mỗi lần chạy). Mục tiêu, tiêu đề phụ, bảng từ, trả lời đủ sáu
@@ -45,50 +45,63 @@ test('bài đọc nhập: mục tiêu, bảng từ, sáu dạng câu, nộp, xem
     await expect(page.getByRole('heading', { level: 1, name: 'Ein Tag am See' })).toBeVisible();
     await expect(page.getByText(/Understand a short story/)).toBeVisible();
     await expect(page.getByRole('heading', { level: 2, name: 'Am See' })).toBeVisible();
-    await page.getByText('Từ của bài (6)').click();
-    await expect(page.getByRole('cell', { name: 'bicycle' })).toBeVisible();
+    // 29/12: từ cần biết đứng trước bài đọc, không còn bảng gập ở cuối
+    await expect(page.getByRole('region', { name: 'Từ của bài (6)' }).getByText('bicycle')).toBeVisible();
     await kiem(page, info, 'bai');
 
     await moCauHoi(page);
     const khung = page.getByRole('region', { name: 'Câu hỏi', exact: true });
-    const lam: [RegExp, () => Promise<unknown>][] = [
-        [/Mia fährt mit dem Fahrrad/, () => chonDap(page, 'Đúng')],
-        [/einen blauen Ball/, () => chonDap(page, 'Sai')],
-        [/eine Schwester/, () => chonDap(page, 'Không có trong bài')],
-        [/Wen trifft Mia/, () => chonDap(page, 'Tom')],
-        [/^lake$/, () => chonDap(page, 'lake')],
-        [/^jemanden sehen/, () => chonDap(page, 'jemanden sehen und sprechen')],
+    const caTrang = await laCaTrang(page);
+    const lam: [RegExp, string][] = [
+        [/Mia fährt mit dem Fahrrad/, 'Đúng'],
+        [/einen blauen Ball/, 'Sai'],
+        [/eine Schwester/, 'Không có trong bài'],
+        [/Wen trifft Mia/, 'Tom'],
+        [/^lake$/, 'lake'],
+        [/^jemanden sehen/, 'jemanden sehen und sprechen'],
     ];
     // Mười câu, thứ tự theo dữ liệu thử: nhận câu đang hiện rồi trả lời
     let oDien = 0;
+    let daXem = false;
     for (let i = 1; i <= 10; i++) {
-        await expect(khung.getByText(`Câu ${i}/10`).filter({ visible: true })).toBeVisible();
-        if (await khung.getByRole('combobox').count()) {
-            await khung.getByRole('combobox', { name: /^Mia/ }).selectOption('wohnt in einer Stadt');
-            await khung.getByRole('combobox', { name: /^Tom/ }).selectOption('hat einen Ball');
-            await khung.getByRole('combobox', { name: /^Am Abend/ }).selectOption('ist Mia müde');
-        } else if (await khung.getByRole('textbox').count()) {
-            await khung.getByRole('textbox', { name: 'Từ cần điền' }).fill(['2', 'Wasser.'][oDien++]);
-            await khung.getByRole('textbox', { name: 'Từ cần điền' }).press('Enter');
-        } else if (await khung.getByRole('radio').count()) {
-            const hoi = (await khung.getByRole('heading').first().textContent()) ?? '';
-            const dap = await khung.getByRole('radio').evaluateAll((ds) => ds.map((d) => (d as HTMLInputElement).value));
+        // Máy tính: câu thứ i nằm sẵn trong khung; điện thoại: khung chỉ có câu đang hiện
+        const cau = caTrang ? khung.locator('[data-cau]').nth(i - 1) : khung;
+        if (!caTrang) await expect(khung.getByText(`Câu ${i}/10`).filter({ visible: true })).toBeVisible();
+        const go = (await cau.getByRole('textbox').count()) > 0;
+        const lc = cau.locator('[data-lc]');
+        let tuCham = go;
+        if (await cau.getByRole('combobox').count()) {
+            await cau.getByRole('combobox', { name: /^Mia/ }).selectOption('wohnt in einer Stadt');
+            await cau.getByRole('combobox', { name: /^Tom/ }).selectOption('hat einen Ball');
+            await cau.getByRole('combobox', { name: /^Am Abend/ }).selectOption('ist Mia müde');
+        } else if (go) {
+            await cau.getByRole('textbox', { name: 'Từ cần điền' }).fill(['2', 'Wasser.'][oDien++]);
+            await cau.getByRole('textbox', { name: 'Từ cần điền' }).press('Enter');
+        } else if (await lc.count()) {
+            const hoi = (await cau.getByRole('heading').first().textContent()) ?? '';
+            const dap = caTrang ? (await lc.allTextContents()).map((d) => d.trim()) : await cau.getByRole('radio').evaluateAll((ds) => ds.map((d) => (d as HTMLInputElement).value));
             const viec = lam.find(([ten]) => ten.test(hoi) || dap.some((d) => ten.test(d)));
             expect(viec, `câu ${i}: ${hoi}`).toBeDefined();
-            await viec?.[1]();
+            await chonDap(page, viec![1], cau);
+            tuCham = caTrang;
         }
+        if (!tuCham) await cau.getByRole('button', { name: 'Kiểm tra' }).click();
         const tiep = khung.getByRole('button', { name: /^(Câu tiếp|Xem kết quả)$/ });
-        if (!(await khung.getByRole('textbox').count())) await khung.getByRole('button', { name: 'Kiểm tra' }).click();
-        await expect(tiep).toBeFocused();
+        if (caTrang) await expect(cau.getByText(/^(Đúng|Chưa đúng)$/).first()).toBeAttached();
+        else await expect(tiep).toBeFocused();
         if (i === 3) await expect(page.getByText('The story does not mention a sister.')).toBeVisible();
-        if (i === 1) {
-            await khung.getByRole('button', { name: 'Xem trong bài' }).first().click();
+        // Máy tính chỉ giải thích câu sai hay câu có ghi chú, nên lấy câu đầu tiên có nút này
+        const xem = cau.getByRole('button', { name: 'Xem trong bài' }).first();
+        if (!daXem && (await xem.isVisible())) {
+            daXem = true;
+            await xem.click();
             await expect(page.locator('[data-sang]').first()).toBeInViewport();
             await kiem(page, info, 'dan-chung');
         }
-        await tiep.click();
+        if (!caTrang) await tiep.click();
     }
     await expect(page.getByRole('heading', { name: /^\d+\/10 câu đúng$/ })).toBeVisible();
+    expect(daXem || caTrang, 'không câu nào có nút Xem trong bài').toBe(true);
 
     const mo = page.getByRole('region', { name: 'Câu hỏi mở' });
     await mo.getByRole('textbox', { name: 'Câu trả lời của bạn' }).fill('Am Samstag lese ich.');

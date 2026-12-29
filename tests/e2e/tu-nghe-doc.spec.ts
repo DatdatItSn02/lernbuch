@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page, type TestInfo, type Locator } from '@playwright/test';
 import { chupDu, dangNhap, emailHoc, NGHE_LE } from './phien';
-import { chonDap, moCauHoi, sangCau } from './tungCau';
+import { chonDap, laCaTrang, moCauHoi, sangCau } from './tungCau';
 
 // Việc từ, nghe, đọc (docs/viec-tu-nghe-doc.md mục 5) trên trình duyệt thật, hai cỡ màn hình, tài khoản 38 (NguoiHocThuSeeder:
 // Premium, xoá tiến độ đọc và nghe mỗi lần chạy): màn lời thoại "Im Café" bằng phím, phím tắt ở Chép chính tả, bài đọc
@@ -145,20 +145,27 @@ test('bài đọc "Ein Tag im Park": trả lời bốn loại (đổi thứ tự
     await moCauHoi(page);
     const khung = page.getByRole('region', { name: 'Câu hỏi', exact: true });
     const trac = { 'Wohin gehen Lena und Tim': 'in den Park', 'Tim schießt drei Tore': 'Sai' };
+    const caTrang = await laCaTrang(page);
     for (let n = 1; n <= 4; n++) {
-        await expect(khung.getByText(`Câu ${n}/4`).filter({ visible: true })).toBeVisible();
-        const hoi = (await khung.getByRole('heading').first().textContent()) ?? '';
+        // Máy tính (29/12): câu thứ n nằm sẵn trong khung
+        const cau = caTrang ? khung.locator('[data-cau]').nth(n - 1) : khung;
+        if (!caTrang) await expect(khung.getByText(`Câu ${n}/4`).filter({ visible: true })).toBeVisible();
+        const hoi = (await cau.getByRole('heading').first().textContent()) ?? '';
         const dap = Object.entries(trac).find(([q]) => hoi.includes(q))?.[1];
-        if (dap) await chonDap(page, dap);
-        else if (await khung.getByRole('textbox').count()) await khung.getByRole('textbox', { name: 'Từ cần điền' }).fill('schokolade');
-        else await xepDung(khung);
+        const go = !dap && (await cau.getByRole('textbox').count()) > 0;
+        if (dap) await chonDap(page, dap, cau);
+        else if (go) await cau.getByRole('textbox', { name: 'Từ cần điền' }).fill('schokolade');
+        else await xepDung(cau);
         if (n === 4) await kiem(page, info, 'doc-bon-loai');
         // Ô đang gõ trên điện thoại: nút Kiểm tra nằm ở thanh nhập
-        if (await khung.getByRole('textbox').count()) await khung.getByRole('textbox').press('Enter');
-        else await khung.getByRole('button', { name: 'Kiểm tra' }).click();
-        await expect(khung.getByRole('status')).toHaveText('Đúng');
-        if (!dap && !(await khung.getByRole('textbox').count())) await expect(khung.getByText('Thứ tự đúng:')).toBeVisible();
-        await sangCau(page);
+        if (go) await cau.getByRole('textbox').press('Enter');
+        else if (!dap || !caTrang) await cau.getByRole('button', { name: 'Kiểm tra' }).click();
+        if (caTrang) await expect(cau.getByText('Đúng', { exact: true }).first()).toBeAttached();
+        else {
+            await expect(khung.getByRole('status')).toHaveText('Đúng');
+            if (!dap && !go) await expect(khung.getByText('Thứ tự đúng:')).toBeVisible();
+            await sangCau(page);
+        }
     }
     await expect(page.getByRole('heading', { name: '4/4 câu đúng' })).toBeVisible();
     await kiem(page, info, 'doc-ket-qua');

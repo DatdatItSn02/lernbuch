@@ -13,7 +13,7 @@ import { GiaiThichCau, VachDoan, type KetQuaTracNghiem, type PropsCauHoi } from 
 type Cham = { tl: TraLoiDoc; kq: KetQuaCauDoc };
 const la404 = (x: unknown) => x instanceof LoiApi && x.trangThai === 404;
 const NUT_KIEM = 'inline-flex min-h-11 items-center justify-center rounded-md bg-tim px-4 font-bold text-on-tim transition-colors duration-200 hover:bg-tim-strong disabled:bg-sunken disabled:text-ink-2';
-const NUT_NHO = 'grid size-9 shrink-0 place-items-center rounded-sm border border-line-strong transition-colors duration-200 hover:bg-sunken disabled:opacity-40';
+const NUT_NHO = 'grid size-11 shrink-0 place-items-center rounded-sm border border-line-strong transition-colors duration-200 hover:bg-sunken disabled:opacity-40';
 
 export function CauHoiCaTrang({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiXemDanChung, khiLamLai, sauKetQua }: Omit<PropsCauHoi, 'moSan' | 'kin'>) {
     const [cham, setCham] = useState<Record<number, Cham>>({});
@@ -142,7 +142,7 @@ function MotCau({ q, thu, cham, kiem, xem }: { q: CauHoiDoc; thu: number; cham?:
     const mau = !kq ? 'bg-sunken' : kq.correct ? 'bg-success-ink text-paper' : 'bg-pen text-paper';
 
     return (
-        <li className="py-4">
+        <li data-cau={q.id} className="py-4">
             <div className="flex items-start gap-3">
                 <span aria-hidden="true" className={`grid size-7 shrink-0 place-items-center rounded-[8px] text-label font-extrabold tabular-nums ${mau}`}>
                     {!kq ? thu : kq.correct ? <Check size={16} strokeWidth={3} /> : <X size={16} strokeWidth={3} />}

@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import { chupDu, dangNhap, emailHoc } from './phien';
-import { moCauHoi, thuCauHoi } from './tungCau';
+import { laCaTrang, moCauHoi, thuCauHoi } from './tungCau';
 
 // G5 tuần 5, mục tự kiểm 11 trên trình duyệt thật, hai cỡ màn hình, tài khoản 29 (NguoiHocThuSeeder xoá tiến độ bài đọc và
 // sổ tay mỗi lần chạy; bài mẫu ở NoiDungThuSeeder::baiDocMau): từ Bài tập vào Bài đọc; lọc Tin; mở "Im Supermarkt", bấm chữ
@@ -41,6 +41,14 @@ async function kiem(page: Page, info: TestInfo, ten: string) {
 
 /** Chọn một lựa chọn của câu hỏi bằng bàn phím: Tab tới nhóm radio, mũi tên tới đúng lựa chọn (Space chọn cái đầu). */
 async function chonBangPhim(page: Page, cau: string, luaChon: string) {
+    // Máy tính (29/12): mọi câu trong một khung, mỗi lựa chọn là một nút, Enter là chọn và chấm
+    if (await laCaTrang(page)) {
+        const khung = page.locator('[data-cau]').filter({ has: page.getByRole('heading', { name: cau }) });
+        await khung.getByRole('button', { name: luaChon, exact: true }).focus();
+        await page.keyboard.press('Enter');
+        await expect(khung.getByText(/^(Đúng|Chưa đúng)$/).first()).toBeAttached();
+        return;
+    }
     const nhom = page.getByRole('radiogroup', { name: cau });
     const radio = nhom.getByRole('radio');
     await radio.first().focus();
@@ -91,12 +99,13 @@ test('vào Bài đọc từ Bài tập; lọc Tin; đọc "Im Supermarkt", tra c
 
     // Ba câu đã xuất bản, không có câu nháp thứ tư; hai đúng một sai
     await moCauHoi(page);
-    await expect(page.getByText('Câu 1/3').filter({ visible: true })).toBeVisible();
+    if (await laCaTrang(page)) await expect(page.locator('[data-cau]')).toHaveCount(3);
+    else await expect(page.getByText('Câu 1/3').filter({ visible: true })).toBeVisible();
     await chonBangPhim(page, 'Worum geht es im Text?', 'Anna kauft im Supermarkt ein.');
     await chonBangPhim(page, 'Was findet Anna nicht?', 'die Milch');
     await chonBangPhim(page, 'Wie bezahlt Anna?', 'bar');
     await expect(page.getByRole('heading', { name: '2/3 câu đúng' })).toBeVisible();
-    await expect(page.getByText('Wie bezahlt Anna?')).toBeVisible();
+    await expect(page.getByText('Wie bezahlt Anna?').first()).toBeVisible();
     await kiem(page, info, 'bai');
     await thuCauHoi(page);
 

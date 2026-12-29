@@ -62,8 +62,8 @@ export function TheTu() {
 }
 
 /** Từ 56rem: thẻ hai cột (từ và các nút bên trái, nghĩa bên phải), cả thẻ lọt một màn máy tính. */
-const HAI_COT = 'min-[56rem]:grid min-[56rem]:grid-cols-[23.75rem_minmax(0,1fr)]';
-const KHUNG = 'mx-auto max-w-[61.25rem] px-4 pt-1.5 md:px-0 md:pt-0';
+const HAI_COT = 'min-[56rem]:grid min-[56rem]:grid-cols-[23.75rem_minmax(0,1fr)] xl:min-h-[min(34rem,calc(100dvh-12rem))] xl:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]';
+const KHUNG = 'mx-auto max-w-[61.25rem] xl:max-w-none px-4 pt-1.5 md:px-0 md:pt-0';
 /** Không cắt phần tràn: bảng tra chữ mở ra ngoài mép dưới thẻ; thẻ tự cắt thì trình duyệt cuộn bên trong thẻ và đẩy mất hàng nút. */
 const THE = `rounded-lg border border-line bg-sheet shadow-sheet ${HAI_COT}`;
 const O44 = 'grid size-11 shrink-0 place-items-center rounded-md transition-colors duration-200';

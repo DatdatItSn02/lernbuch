@@ -220,6 +220,8 @@ export function VietLai({ de }: { de: DeVietChiTiet }) {
                 {!moMau ? (
                     <button
                         type="button"
+                        // Bấm chuột làm ô đang gõ mất tiêu điểm thì hàng phím ä ö ü thu lại, nút chạy lên và cú bấm rơi ra ngoài
+                        onMouseDown={(e) => e.preventDefault()}
                         onClick={() =>
                             du
                                 ? setMoMau(true)

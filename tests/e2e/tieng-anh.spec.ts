@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import { chupDu, dangNhap, emailHoc } from './phien';
+import { toiPhan } from './tungCau';
 
 // G3 tuần 2, mục tự kiểm 6 (tuần 3 thêm bản dịch máy của bài ngữ pháp): tài khoản giao diện tiếng Anh (NguoiHocThuSeeder, tài khoản 19), hai cỡ màn hình.
 // Năm màn không còn chữ Việt ở phần khung (điều hướng, tiêu đề, nút), không tràn ngang, đạt WCAG 2.2 AA sáng và tối.
@@ -66,9 +67,11 @@ test('tài khoản tiếng Anh: Hôm nay, Chủ đề, bài ngữ pháp, Bài t�
     await page.goto('/app/ngu-phap/g-A1-22');
     await expect(page.getByText('Machine translation, not yet reviewed.')).toBeVisible();
     await expect(page.getByText('Available in Vietnamese only for now.')).toBeVisible();
-    await expect(page.getByText('Always learn a noun together with its article', { exact: false })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Examples' })).toBeVisible();
+    // Máy tính mỗi lúc một hai phần: bấm sang phần kế (tungCau.ts)
+    await toiPhan(page, page.getByRole('heading', { name: 'Bảng mạo từ' }));
     await expect(page.getByRole('heading', { name: 'Bảng mạo từ' })).toHaveAttribute('lang', 'vi');
+    await toiPhan(page, page.getByText('Always learn a noun together with its article', { exact: false }));
     await expect(page.locator('article')).not.toHaveAttribute('lang', 'vi');
     await kiem(page, info, 'ngu-phap');
 

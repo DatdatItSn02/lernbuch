@@ -182,6 +182,8 @@ test('bộ đề nói "Arbeit": tự chấm ba phần và cả bài ra quy đổ
     const phan = (n: number) =>
         page.getByRole("region", { name: new RegExp(`^Teil ${n} · `) });
     const cham = async (n: number, bac: Record<string, string>) => {
+        // 29/12: mỗi lúc một phần, chọn ở cột đề
+        await page.getByRole("list", { name: "Các phần của bộ đề" }).getByRole("button").nth(n - 1).click();
         const p = phan(n);
         await p.getByText("Tự chấm phần này").click();
         for (const [ten, gia] of Object.entries(bac))

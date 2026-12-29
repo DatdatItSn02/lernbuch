@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import { chupDu, NGHE_LE } from './phien';
-import { cham, chonDap, moCauHoi, sangCau, thuCauHoi } from './tungCau';
+import { cham, chonDap, laCaTrang, moCauHoi, sangCau, thuCauHoi } from './tungCau';
 
 // Giao diện L, đợt 18f (docs/viec-giao-dien-l-dot-18.md mục 8): năm màn luyện tập ở ba cỡ (điện thoại, máy tính bảng 820 × 1180, máy
 // tính). Mỗi màn ở đúng lúc đang làm: axe hai nền, không tràn ngang (cả 320px), nút trong màn cao từ 44px, hai cột từ 768px.
@@ -76,8 +76,12 @@ test('bài đọc ở câu 2, thẻ tra chữ đang mở: hai cột từ 768px, 
     await expect(page.getByRole('heading', { level: 1, name: 'Ein Tag im Park' })).toBeVisible();
     await moCauHoi(page);
     await chonDap(page, 'in den Park');
-    await cham(page, true);
-    await sangCau(page);
+    // Máy tính: chọn là chấm ngay, các câu khác nằm sẵn bên dưới
+    if (await laCaTrang(page)) await expect(page.locator('[data-cau]').getByText('Đúng', { exact: true }).first()).toBeAttached();
+    else {
+        await cham(page, true);
+        await sangCau(page);
+    }
     await thuCauHoi(page);
     const bai = page.getByRole('article');
     await bai.getByRole('button', { name: 'Park', exact: true }).first().click();

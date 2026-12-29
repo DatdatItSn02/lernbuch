@@ -103,6 +103,9 @@ test('đọc theo, nói dài, bộ đề nói', async ({ page }, info) => {
     // Bộ đề nói B1: bài mẫu có hai lựa chọn; đánh dấu phần 1
     await page.goto('/app/noi/bo-de?cap=B1');
     await page.getByRole('link', { name: /^Arbeit/ }).click();
+    // 29/12: mỗi lúc một phần, chọn ở cột đề
+    const cacPhan = page.getByRole('list', { name: 'Các phần của bộ đề' }).getByRole('button');
+    await cacPhan.nth(1).click();
     const p2 = page.getByRole('region', { name: /^Teil 2/ });
     // Đợt 18e: ghi bằng micro giả, dừng, nghe lại được; nói xong thì bài mẫu mới mở
     await expect(p2.getByText('Xem bài mẫu (nên nói xong rồi mới xem)')).toHaveCount(0);
@@ -116,6 +119,7 @@ test('đọc theo, nói dài, bộ đề nói', async ({ page }, info) => {
     await p2.getByText('Xem bài mẫu (nên nói xong rồi mới xem)').click();
     await expect(p2.getByText('Ich reise gern ans Meer.')).toBeVisible();
     await expect(p2.getByText('Ich spiele Fußball.')).toBeVisible();
+    await cacPhan.first().click();
     await page.getByRole('region', { name: /^Teil 1/ }).getByRole('checkbox', { name: 'Đã luyện phần này' }).check();
     await kiem(page, info, 'bo-de');
     // Nút quay lại về đúng trình độ đang xem
