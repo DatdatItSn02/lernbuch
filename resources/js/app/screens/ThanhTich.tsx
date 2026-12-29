@@ -48,7 +48,7 @@ function NoiDungThanhTich({ l }: { l: boolean }) {
     // Giao diện L: khối nằm trong Hôm nay, có id để cuộn tới (#tien-do), tiêu đề h2; phần tiến độ học hiện ngay, không chờ /thanh-tich
     const vo = (than: ReactNode) =>
         l ? (
-            <section id={ID_TIEN_DO} aria-labelledby="h-tien-do" data-khoi-tien-do="" className="mx-auto w-full max-w-6xl scroll-mt-20 px-5 pb-10 md:px-8">
+            <section id={ID_TIEN_DO} aria-labelledby="h-tien-do" data-khoi-tien-do="" className="mx-auto w-full scroll-mt-20 px-5 pb-10 md:px-0">
                 <h2 id="h-tien-do" className="text-headline font-bold">
                     {t('khung.tienDo')}
                 </h2>

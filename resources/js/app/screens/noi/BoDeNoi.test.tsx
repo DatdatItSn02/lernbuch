@@ -118,9 +118,12 @@ describe("Bộ đề nói", () => {
         expect(
             await screen.findByRole("heading", { level: 1, name: "Arbeit" }),
         ).toBeTruthy();
-        expect(
-            screen.getByText("chuẩn bị 15 phút · thi 15 phút · thi theo cặp"),
-        ).toBeTruthy();
+        expect(["chuẩn bị 15 phút", "thi 15 phút", "thi theo cặp"].map((x) => screen.getByText(x).tagName)).toEqual(["LI", "LI", "LI"]);
+        // 29/12: mỗi lúc một phần; chọn phần ở cột đề
+        const chon = within(screen.getByRole("list", { name: "Các phần của bộ đề" })).getAllByRole("button");
+        expect(chon.map((x) => x.getAttribute("aria-current"))).toEqual(["true", null]);
+        expect(screen.queryByRole("region", { name: "Teil 2 · Präsentation" })).toBeNull();
+        fireEvent.click(chon[1]);
         const p2 = screen.getByRole("region", {
             name: "Teil 2 · Präsentation",
         });
@@ -138,6 +141,7 @@ describe("Bộ đề nói", () => {
                 }) as HTMLInputElement
             ).checked,
         ).toBe(true);
+        fireEvent.click(chon[0]);
         const p1 = screen.getByRole("region", {
             name: "Teil 1 · Gemeinsam planen",
         });
@@ -180,6 +184,7 @@ describe("Bộ đề nói", () => {
         });
         expect(o1.checked).toBe(true);
 
+        fireEvent.click(screen.getByRole("button", { name: "Präsentation" }));
         const p2 = screen.getByRole("region", {
             name: "Teil 2 · Präsentation",
         });

@@ -1,5 +1,5 @@
 // @vitest-environment node
-// Giao diện L, đợt 5e: mũi tên của khối gập chỉ có ở giao diện L, gắn đúng sáu summary.
+// Giao diện L, đợt 5e: mũi tên của khối gập chỉ có ở giao diện L, gắn đúng các summary.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
@@ -13,15 +13,16 @@ describe('khối gập lb-gap', () => {
         expect(css).not.toContain('data-skin');
     });
 
-    it('đúng sáu summary trong năm file có lb-gap', () => {
+    it('mỗi khối gập có lb-gap: khối phụ của đề (KhungLam), so với lần trước, phím tắt, câu của mình, dữ liệu, câu hỏi hay gặp', () => {
         expect(
             [
+                'resources/js/app/components/KhungLam.tsx',
                 'resources/js/app/screens/viet/BaiViet.tsx',
                 'resources/js/app/components/nghe/BangPhimTat.tsx',
                 'resources/js/app/screens/nghe/Nghe.tsx',
                 'resources/js/app/screens/caiDat/AppDuLieu.tsx',
                 'resources/js/app/screens/hoTro/TroGiup.tsx',
             ].map((p) => dem(doc(p))),
-        ).toEqual([2, 1, 1, 1, 1]);
+        ).toEqual([1, 1, 1, 1, 1, 1]);
     });
 });

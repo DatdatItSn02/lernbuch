@@ -117,7 +117,6 @@ describe("Nói dài", () => {
                 name: "Mein Morgen",
             }),
         ).toBeTruthy();
-        expect(screen.getByText("A1 · Nói dài · 20–45 giây")).toBeTruthy();
         expect(
             screen.getByText("Nên nói 20–45 giây, ít nhất 12 từ."),
         ).toBeTruthy();

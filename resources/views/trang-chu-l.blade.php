@@ -5,6 +5,7 @@
 @php
     use App\Http\Middleware\KhachXemThu;
     use App\Support\AnhNgay\AnhNgay;
+    use App\Support\CauKyNang;
     use App\Support\Chang;
     use App\Support\CongKhai\CongKhai;
     use App\Support\GiaoDien;
@@ -24,7 +25,8 @@
     $bia = fn (string $ten, int $co) => asset("anh/bia/{$ten}-{$co}.jpg");
 
     // Ảnh đầu trang: ảnh của ngày; không có thì ảnh tuỳ chọn public/anh/trang-chu-l.jpg; không nữa thì bìa k04 (trang luôn có ảnh)
-    $anhNgay = AnhNgay::homNay(AnhNgay::ngayCua(time(), (string) config('anh_ngay.mui_gio_khach')), $tieng);
+    $ngay = AnhNgay::ngayCua(now()->getTimestamp(), (string) config('anh_ngay.mui_gio_khach'));
+    $anhNgay = AnhNgay::homNay($ngay, $tieng);
     $anhRieng = is_file(public_path('anh/trang-chu-l.jpg')) ? asset('anh/trang-chu-l.jpg') : null;
     $k04 = TrangChu::bia('k04') ?? ['focus' => [50, 50], 'mau' => '#c8af92', 'rong' => 1200, 'cao' => 800];
 
@@ -73,12 +75,16 @@
         ['noi', __('Nói'), 'mic', $so['noi']],
     ], fn (array $o) => $o[3] > 0));
     $tuaKyNang = [3 => __('Một câu, ba cách học'), 4 => __('Một câu, bốn cách học'), 5 => __('Một câu, năm cách học'), 6 => __('Một câu, sáu cách học')][count($kyNang)] ?? '';
-    // Từng từ của câu: [chữ, nghĩa ở Đọc, lúc giọng đọc bắt đầu từ đó (ms, đo trên file đọc sẵn), lớp]
-    $cauMon = 'Ich nehme eine Zimtschnecke und einen Kaffee.';
-    $tuMon = [
-        ['Ich', __('tôi'), 30, 'ich'], ['nehme', __('lấy'), 170, 'v'], ['eine', __('một'), 360, 'eine'], ['Zimtschnecke', __('bánh cuộn quế'), 600, 'z'],
-        ['und', __('và'), 1400, ''], ['einen', __('một'), 1540, 'einen'], ['Kaffee.', __('cà phê'), 1780, ''],
-    ];
+    // Ảnh và câu của phần này đổi theo ngày (CauKyNang). Từng từ của câu: [chữ, nghĩa ở Đọc, lúc giọng đọc bắt đầu từ đó (ms), lớp]
+    $soMon = CauKyNang::soCua($ngay);
+    $mon = CauKyNang::CAC[$soMon];
+    $chuMon = CauKyNang::chu($soMon);
+    $anhMon = TrangChu::bia($mon['anh']) ?? $k04;
+    $cauMon = CauKyNang::cau($soMon);
+    $tuMon = array_map(fn (array $t, int $luc) => [$t[0], $t[1], $luc, $t[2]], [
+        ['Ich', __('tôi'), 'ich'], [$mon['v'], $chuMon['v'], 'v'], ['eine', __('một'), 'eine'], [$mon['die'], $chuMon['die'], 'z'],
+        ['und', __('và'), ''], ['einen', __('một'), 'einen'], [$mon['der'].'.', $chuMon['der'], ''],
+    ], $mon['luc']);
 
     // Dải câu tiếng Đức (trang trí)
     $bang = [
@@ -242,8 +248,8 @@
             <section class="lb-tc-khung lb-tc-khoi" aria-labelledby="h-kn">
                 <h2 id="h-kn" data-hien>{{ $tuaKyNang }}</h2>
                 <div class="lb-tc-san" data-ky-nang data-hien style="--i:1">
-                    <div class="lb-tc-san-anh" style="background-color: {{ $k04['mau'] }}">
-                        <img src="{{ $bia('k04', 1200) }}" srcset="{{ $bia('k04', 600) }} 600w, {{ $bia('k04', 1200) }} 1200w" sizes="(min-width: 1120px) 1056px, 100vw" alt="" loading="lazy" decoding="async" width="{{ $k04['rong'] }}" height="{{ $k04['cao'] }}">
+                    <div class="lb-tc-san-anh" style="background-color: {{ $anhMon['mau'] }}">
+                        <img src="{{ $bia($mon['anh'], 1200) }}" srcset="{{ $bia($mon['anh'], 600) }} 600w, {{ $bia($mon['anh'], 1200) }} 1200w" sizes="(min-width: 1120px) 1056px, 100vw" alt="" loading="lazy" decoding="async" width="{{ $anhMon['rong'] }}" height="{{ $anhMon['cao'] }}" style="object-position: 50% {{ $mon['y'] }}%">
                     </div>
                     <fieldset class="lb-tc-chon" style="--so: {{ count($kyNang) }}">
                         <legend class="sr-only">{{ __('Chọn một kỹ năng') }}</legend>
@@ -251,11 +257,11 @@
                             <label style="--k: {{ $i }}"><input type="radio" name="ky" value="{{ $ma }}" class="sr-only" aria-describedby="ky-{{ $ma }}" @checked($i === 0)><x-hinh :ten="$hinh" /><span>{{ $nhan }}</span></label>
                         @endforeach
                     </fieldset>
-                    <p class="sr-only"><span lang="de">{{ $cauMon }}</span> {{ __('Cho tôi một bánh cuộn quế và một cà phê.') }}</p>
+                    <p class="sr-only"><span lang="de">{{ $cauMon }}</span> {{ $chuMon['dich'] }}</p>
                     <p class="lb-tc-loi" lang="de" aria-hidden="true">
                         <span class="lb-tc-t t-heute"><i class="vt">{{ __('vị trí :n', ['n' => 1]) }}</i><b>Heute</b></span>
                         @foreach ($tuMon as [$chu, $nghia, $luc, $lop])
-                            <span class="lb-tc-t @if ($lop) t-{{ $lop }} @endif" data-luc="{{ $luc }}" style="--w: {{ $loop->index }}">@if ($lop === 'ich')<i class="vt">{{ __('vị trí :n', ['n' => 1]) }}</i><b class="hoa">Ich</b><b class="thuong">ich</b>@elseif ($lop === 'v')<i class="vt">{{ __('vị trí :n', ['n' => 2]) }}</i><b>nehme</b>@elseif ($lop === 'eine')<s>ein</s><b>eine</b>@elseif ($lop === 'z')<i class="am">Z = ts</i><b>Zimtschnecke</b>@elseif ($lop === 'einen')<b>einen</b><span class="trong"><u data-v="ein">ein</u><u data-v="eine">eine</u><u data-v="einen">einen</u></span>@else<b>{{ $chu }}</b>@endif<small lang="{{ $tieng }}">{{ $nghia }}</small></span>
+                            <span class="lb-tc-t @if ($lop) t-{{ $lop }} @endif" data-luc="{{ $luc }}" style="--w: {{ $loop->index }}">@if ($lop === 'ich')<i class="vt">{{ __('vị trí :n', ['n' => 1]) }}</i><b class="hoa">Ich</b><b class="thuong">ich</b>@elseif ($lop === 'v')<i class="vt">{{ __('vị trí :n', ['n' => 2]) }}</i><b>{{ $chu }}</b>@elseif ($lop === 'eine')<s>ein</s><b>eine</b>@elseif ($lop === 'z')<i class="am">{{ $chuMon['meo'] }}</i><b>{{ $chu }}</b>@elseif ($lop === 'einen')<b>einen</b><span class="trong"><u data-v="ein">ein</u><u data-v="eine">eine</u><u data-v="einen">einen</u></span>@else<b>{{ $chu }}</b>@endif<small lang="{{ $tieng }}">{{ $nghia }}</small></span>
                         @endforeach
                     </p>
                     <div class="lb-tc-cac-viec">
@@ -277,30 +283,30 @@
                                         @break
                                     @case('bai-tap')
                                         <fieldset class="lb-tc-dap-an">
-                                            <legend class="sr-only">{{ __('Chọn từ còn thiếu trước Kaffee') }}</legend>
+                                            <legend class="sr-only">{{ __('Chọn từ còn thiếu trước :tu', ['tu' => $mon['der']]) }}</legend>
                                             @foreach (['ein', 'eine', 'einen'] as $v)
                                                 <label class="lb-tc-lam" lang="de"><input type="radio" name="dap" value="{{ $v }}" class="sr-only">{{ $v }}</label>
                                             @endforeach
                                         </fieldset>
                                         <div class="lb-tc-nhan">
                                             <p class="p-dau">{{ __('Chọn từ còn thiếu.') }}</p>
-                                            <p class="p-ein" role="status">{{ __('Chưa đúng. Kaffee là der, và ở đây „ein“ phải thêm đuôi.') }}</p>
-                                            <p class="p-eine" role="status">{{ __('Chưa đúng. „eine“ đi với từ die, còn Kaffee là der.') }}</p>
-                                            <p class="p-einen" role="status">{{ __('Đúng rồi. Kaffee là der, nên ở đây là „einen“.') }}</p>
+                                            <p class="p-ein" role="status">{{ __('Chưa đúng. :tu là der, và ở đây „ein“ phải thêm đuôi.', ['tu' => $mon['der']]) }}</p>
+                                            <p class="p-eine" role="status">{{ __('Chưa đúng. „eine“ đi với từ die, còn :tu là der.', ['tu' => $mon['der']]) }}</p>
+                                            <p class="p-einen" role="status">{{ __('Đúng rồi. :tu là der, nên ở đây là „einen“.', ['tu' => $mon['der']]) }}</p>
                                         </div>
                                         @break
                                     @case('viet')
                                         <label class="lb-tc-lam"><input type="checkbox" class="sr-only" data-cham><x-hinh ten="check" /><span class="l-chua">{{ __('Chấm câu này') }}</span><span class="l-roi">{{ __('Xem lại câu gốc') }}</span></label>
                                         <div class="lb-tc-nhan">
                                             <p class="p-chua">{{ __('Một người học vừa viết câu này.') }}</p>
-                                            <p class="p-roi">{{ __('Zimtschnecke là die, nên „ein“ thành „eine“.') }}</p>
+                                            <p class="p-roi">{{ __(':tu là die, nên „ein“ thành „eine“.', ['tu' => $mon['die']]) }}</p>
                                         </div>
                                         @break
                                     @case('noi')
-                                        @if ($am = Chang::amThanh('die Zimtschnecke'))
+                                        @if ($am = Chang::amThanh(CauKyNang::mau($soMon)))
                                             <button type="button" class="lb-tc-lam" data-nghe="{{ $am }}"><x-hinh ten="volume-2" />{{ __('Nghe mẫu') }}</button>
                                         @endif
-                                        <p>{{ __('Ví dụ một lần chấm: chữ Z đọc là „ts“.') }}</p>
+                                        <p>{{ $chuMon['noi'] }}</p>
                                         @break
                                 @endswitch
                             </div>

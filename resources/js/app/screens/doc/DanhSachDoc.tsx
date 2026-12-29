@@ -20,7 +20,7 @@ export function dongPhu(b: Pick<BaiDocTomTat, 'level' | 'kind' | 'words'>): stri
     return [b.level, tenKieu(b.kind), t('doc.soTu', { n: b.words })].filter(Boolean).join(' · ');
 }
 
-const LUOI = 'grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 md:gap-x-4 min-[56rem]:grid-cols-4 min-[56rem]:gap-x-5 min-[56rem]:gap-y-7';
+const LUOI = 'grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 md:gap-x-4 min-[56rem]:grid-cols-4 min-[56rem]:gap-x-5 min-[56rem]:gap-y-7 xl:grid-cols-5';
 
 /** Kiểu riêng của trang Đọc (27/12): tủ truyện, mỗi bài một ảnh; khối đầu cho đọc thử vài câu mở đầu, chữ mờ dần để muốn đọc tiếp. */
 function tuTruyen(cua: Map<number | string, BaiDocTomTat>): KieuRieng {

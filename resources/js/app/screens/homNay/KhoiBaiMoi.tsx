@@ -18,7 +18,7 @@ export function KhoiBaiMoi({ tiep }: { tiep: BaiHocTiep | null }) {
         <section
             aria-labelledby="v-bai"
             data-khoi-bai-moi
-            className="grid grid-cols-[minmax(0,1fr)_4rem] gap-x-3.5 rounded-lg bg-box p-4.5 text-on-box shadow-raised min-[22.5rem]:grid-cols-[minmax(0,1fr)_5.5rem] md:content-between md:p-6 lg:min-h-67 lg:grid-cols-[13.75rem_minmax(0,1fr)] lg:content-normal lg:gap-x-6 dark:bg-tim-tint"
+            className="grid grid-cols-[minmax(0,1fr)_4rem] gap-x-3.5 rounded-lg bg-box p-4.5 text-on-box shadow-raised min-[22.5rem]:grid-cols-[minmax(0,1fr)_5.5rem] md:content-between md:p-6 lg:min-h-60 lg:grid-cols-[13.75rem_minmax(0,1fr)] lg:content-normal lg:gap-x-6 dark:bg-tim-tint"
         >
             <AnhKhoi b={tiep ? biaChuong(tiep.chapter) : bia('ch-01')} chu={so} />
             <div className="col-start-1 row-start-1 lg:col-start-2 lg:self-end">

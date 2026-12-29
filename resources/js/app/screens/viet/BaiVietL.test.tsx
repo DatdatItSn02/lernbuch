@@ -1,5 +1,5 @@
-// Giao diện L, đợt 5f: bảng điểm bài viết xếp lại (BangDiemL); giao diện cũ giữ <table>.
-import { screen, within } from '@testing-library/react';
+// Điểm bài viết (BangDiemL, 29/12): mỗi tiêu chí một ô có thanh, vẫn là bảng với trình đọc màn hình.
+import { fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { SAN_SANG } from '../../../test/aiGia';
 import { giaApi, toiMau } from '../../../test/fakeApi';
@@ -52,21 +52,15 @@ afterEach(() => {
 });
 
 describe('Bài viết: bảng điểm', () => {
-    it('L: bảng lưới có tên tiêu chí, điểm x/y và nhận xét; không có caption', async () => {
+    it('mỗi tiêu chí có tên, điểm x/y, nhận xét và thanh dài đúng phần đạt được', async () => {
         document.documentElement.dataset.skin = 'l';
         mo();
+        fireEvent.click(await screen.findByRole('button', { name: 'Kết quả 7/10' }));
         const bang = await screen.findByRole('table', { name: 'Điểm từng tiêu chí' });
         expect(within(bang).getAllByRole('rowheader').map((o) => o.textContent)).toEqual(['Đúng yêu cầu đề', 'Ngữ pháp']);
         const hang = within(bang).getAllByRole('row');
         expect(within(hang[1]).getAllByRole('cell').map((o) => o.textContent)).toEqual(['3/5', 'Nhận xét task 1']);
         expect(document.querySelector('caption')).toBeNull();
-        expect(bang.tagName).toBe('DIV');
-    });
-
-    it('giao diện cũ: còn <table> có caption', async () => {
-        mo();
-        const bang = await screen.findByRole('table', { name: 'Điểm từng tiêu chí' });
-        expect(bang.tagName).toBe('TABLE');
-        expect(bang.querySelector('caption')?.textContent).toBe('Điểm từng tiêu chí');
+        expect([...bang.querySelectorAll<HTMLElement>('[aria-hidden] > span')].map((x) => x.style.width)).toEqual(['60%', '80%']);
     });
 });

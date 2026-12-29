@@ -43,7 +43,7 @@ describe('Trang một chủ đề: đầu trang', () => {
         expect(screen.getByRole('heading', { level: 1, name: 'Bánh mì · bánh ngọt' })).toBeTruthy();
         expect(screen.getByText('Bread · cake').getAttribute('lang')).toBe('en');
         const ve = within(screen.getByRole('navigation', { name: 'Vị trí' })).getByRole('link');
-        expect(ve.textContent).toBe('Bánh và tiệm bánh');
+        expect(ve.getAttribute('aria-label')).toBe('Bánh và tiệm bánh');
         expect(ve.getAttribute('href')).toBe('/chu-de?nhom=an-uong&muc=banh-va-tiem-banh');
         expect(screen.getByRole('img', { name: '5 mục: 0 đã thuộc, 0 đang học, 5 chưa học, 0 đến hạn ôn' })).toBeTruthy();
         expect(screen.getByRole('heading', { level: 2, name: '5 từ' })).toBeTruthy();
@@ -65,7 +65,7 @@ describe('Trang một chủ đề: đầu trang', () => {
         await waitFor(() => expect(document.title).toBe('Bánh mì · bánh ngọt · Lernbuch'));
     });
 
-    it('thanh ba màu chia theo số từ; có thẻ đến hạn thì nút ghi cả ôn và học mới; mỗi ô có năm vạch mức thuộc', async () => {
+    it('thanh ba màu chia theo số từ; có thẻ đến hạn thì nút ghi cả ôn và học mới; ô đã học có thanh mức thuộc, ô chưa học thì không vẽ gì (29/12)', async () => {
         await mo('/chu-de/banh-mi-tu-vung', coTienDo({ 1: 5, 2: 2, 3: 4 }, 2));
         const bar = screen.getByRole('img', { name: '5 mục: 2 đã thuộc, 1 đang học, 2 chưa học, 2 đến hạn ôn' });
         expect([...bar.querySelectorAll<HTMLElement>('[data-phan]')].map((p) => [p.dataset.phan, p.style.flexGrow])).toEqual([
@@ -74,7 +74,10 @@ describe('Trang một chủ đề: đầu trang', () => {
             ['moi', '2'],
         ]);
         expect(screen.getByRole('link', { name: 'Ôn 2 · học 2 từ mới' })).toBeTruthy();
-        expect(o().map((li) => within(li).getAllByRole('img').at(-1)?.getAttribute('aria-label'))).toEqual(['Mức thuộc 5 trên 5', 'Mức thuộc 2 trên 5', 'Mức thuộc 4 trên 5', 'Chưa học', 'Chưa học']);
+        const muc = o().map((li) => li.querySelector<HTMLElement>('[data-muc]')!);
+        expect(muc.map((x) => x.getAttribute('aria-label') ?? x.textContent)).toEqual(['Mức thuộc 5 trên 5', 'Mức thuộc 2 trên 5', 'Mức thuộc 4 trên 5', 'Chưa học', 'Chưa học']);
+        expect(muc.map((x) => (x.firstElementChild as HTMLElement | null)?.style.width)).toEqual(['100%', '40%', '80%', undefined, undefined]);
+        expect(muc[3].className).toBe('sr-only');
     });
 
     it('chỉ còn thẻ đến hạn: nút ghi số thẻ ôn', async () => {
@@ -158,7 +161,7 @@ describe('Trang một chủ đề: các ô từ', () => {
         expect(brot.querySelector('[data-anh-nho]')).toBeNull();
         expect(within(brot).getByRole('button', { name: 'Nghe: das Brot' })).toBeTruthy();
         // Dạng, cấp không bày ở đây (có trong thẻ)
-        expect(o()[2].textContent).toBe('das Mehlbột mì');
+        expect(o()[2].textContent).toBe('das Mehlbột mìChưa học');
     });
 
     it('nút nghe đọc từ đó, không mở thẻ', async () => {

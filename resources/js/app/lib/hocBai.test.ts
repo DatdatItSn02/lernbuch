@@ -3,6 +3,10 @@ import { describe, expect, it } from "vitest";
 import {
     buocMacDinh,
     cacBuoc,
+    cacTrang,
+    coBangCap,
+    gomTrang,
+    tachTongQuan,
     chuDoc,
     docBuoc,
     maoTu,
@@ -141,8 +145,10 @@ describe("cacBuoc, buocMacDinh, docBuoc", () => {
             ["khoi", 3, 3, [2, 2]],
         ]);
     });
-    it("có intro: thêm bước mở đầu nhóm 0; intro trắng thì không", () => {
-        expect(cacBuoc({ intro: "Willkommen", blocks })[0]).toMatchObject({
+    const DAI = "Willkommen im Kurs. ".repeat(12);
+    it("có intro dài: thêm bước mở đầu nhóm 0; intro trắng hay chỉ một câu ngắn thì không (29/12), trừ khi phần không có khối nào", () => {
+        expect(cacBuoc({ intro: "Willkommen", blocks })).toHaveLength(4);
+        expect(cacBuoc({ intro: DAI, blocks })[0]).toMatchObject({
             loai: "mo-dau",
             nhom: 0,
             soNhom: 3,
@@ -150,8 +156,15 @@ describe("cacBuoc, buocMacDinh, docBuoc", () => {
         expect(cacBuoc({ intro: "  ", blocks })).toHaveLength(4);
         expect(cacBuoc({ intro: "Nur Intro", blocks: [] })).toHaveLength(1);
     });
+    it("lời thoại đứng sau bài nghe có câu hỏi thì đi kèm bước nghe, không là bước riêng", () => {
+        const nghe = { ...khoi("K.S.B0", "listening"), set: { slug: "s", items: 3 } };
+        const b = cacBuoc({ intro: null, blocks: [nghe, khoi("K.S.B1", "script"), khoi("K.S.B2", "script")] });
+        expect(b.map((x) => [x.kind, x.kem?.code])).toEqual([["listening", "K.S.B1"], ["script", undefined]]);
+        // Bài nghe không có câu hỏi: lời thoại vẫn là một bước
+        expect(cacBuoc({ intro: null, blocks: [khoi("K.S.B0", "listening"), khoi("K.S.B1", "script")] })).toHaveLength(2);
+    });
     it("bước mặc định", () => {
-        const b = cacBuoc({ intro: "Willkommen", blocks });
+        const b = cacBuoc({ intro: DAI, blocks });
         expect(buocMacDinh(b, new Set())).toBe(0);
         expect(buocMacDinh(b, new Set(["K.S.B0", "K.S.B1"]))).toBe(3);
         expect(
@@ -197,5 +210,49 @@ describe("duongOnSai, tongKetQua, trangThaiTuKiem", () => {
         expect(trangThaiTuKiem(bo({ need: 4, passed: false, answered: 0 }))).toBe("chua-lam");
         expect(trangThaiTuKiem(bo({ need: 4, passed: false }))).toBe("chua-dat");
         expect(trangThaiTuKiem(bo({ need: 3, passed: true }))).toBe("dat");
+    });
+});
+
+// 29/12: các điểm của một bước đọc, xếp cạnh nhau trên máy tính; bài Überblick; bảng xếp cặp
+describe("cacTrang, gomTrang, coBangCap, tachTongQuan", () => {
+    it("ngữ pháp: số và tên của từng điểm, giữ dòng tên trong thân bài", () => {
+        const d = cacTrang("grammar", "**1. Sie.** a\n\n**2. du.** b");
+        expect(d.map((x) => [x.so, x.ten])).toEqual([[1, "Sie"], [2, "du"]]);
+        expect(d[0].body).toBe("**1. Sie.** a");
+    });
+    it("Landeskunde: mỗi tên in đậm đầu đoạn mở một mục; dưới hai mục, hay chữ đậm giữa đoạn, thì một trang", () => {
+        const d = cacTrang("culture", "Einleitung.\n\n**Opening hours.** Many shops close.\nMore.\n\n**Bread.** Good.");
+        expect(d).toEqual([
+            { so: null, ten: null, body: "Einleitung." },
+            { so: null, ten: "Opening hours", body: "Many shops close.\nMore." },
+            { so: null, ten: "Bread", body: "Good." },
+        ]);
+        expect(cacTrang("culture", "**Nur eins.** Text.")).toEqual([{ so: null, ten: null, body: "**Nur eins.** Text." }]);
+        expect(cacTrang("culture", "Das ist **fett.** und **noch.** hier")).toHaveLength(1);
+    });
+    it("xếp cặp: chỉ trên màn rộng, chỉ khi cả hai vừa một cột; điểm lẻ và điểm dài đứng một mình", () => {
+        const ngan = { so: 1, ten: "a", body: "Kurz." };
+        const dai = { so: 2, ten: "b", body: "Lang. ".repeat(400) };
+        expect(gomTrang([ngan, ngan, ngan], true)).toEqual([[0, 1], [2]]);
+        expect(gomTrang([ngan, ngan], false)).toEqual([[0], [1]]);
+        expect(gomTrang([ngan, dai, ngan, ngan], true)).toEqual([[0], [1], [2, 3]]);
+        expect(gomTrang([], true)).toEqual([]);
+    });
+    it("bảng lặp cặp cột là bảng cặp; bảng thường, bảng có đầu trống thì không", () => {
+        expect(coBangCap("| Letter | Name | Letter | Name |\n|---|---|---|---|\n| A | ah | B | beh |")).toBe(true);
+        expect(coBangCap("| Letter | Name |\n|---|---|\n| A | ah |")).toBe(false);
+        expect(coBangCap("|  | der |  | der |\n|---|---|---|---|\n| a | b | c | d |")).toBe(false);
+        expect(coBangCap("Nur Text")).toBe(false);
+    });
+    it("Überblick: lời dẫn, việc làm được, câu hỏi và câu đáp; khác khuôn thì null", () => {
+        const body = "Nach diesem Kapitel.\n\n| | |\n|---|---|\n| **Sie können** | grüßen · fragen |\n| Zeit | 6 Stunden |\n\n- Wie heißen Sie? — Ich heiße Ana.\n- Guten Tag!\n\n*Tóm tắt: Chào và hỏi tên.*";
+        expect(tachTongQuan(body)).toEqual({
+            dau: "Nach diesem Kapitel.",
+            tomTat: "Chào và hỏi tên.",
+            lam: ["grüßen", "fragen"],
+            cau: [{ chu: "Wie heißen Sie?", dap: false }, { chu: "Ich heiße Ana.", dap: true }, { chu: "Guten Tag!", dap: false }],
+        });
+        expect(tachTongQuan("Nur Text.")).toBeNull();
+        expect(tachTongQuan("Vorher.\n\n| Wer | Was |\n|---|---|\n| a | b · c |\n\n- x\n- y")).toBeNull();
     });
 });

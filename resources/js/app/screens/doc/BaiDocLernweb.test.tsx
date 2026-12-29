@@ -67,15 +67,20 @@ async function mo(doi: Record<string, Tuyen> = {}) {
 }
 
 describe('Bài đọc nhập (Đức–Anh đợt 4)', () => {
-    it('mục tiêu, số phút, tiêu đề phụ thành h2, bảng từ đóng sẵn có từ trọng tâm in đậm', async () => {
-        await mo();
+    it('mục tiêu, tiêu đề phụ thành h2, từ cần biết đứng trước bài đọc (29/12): từ trọng tâm lên đầu, sáu từ, bấm thì hiện hết kèm định nghĩa', async () => {
+        const tu = [...Array.from({ length: 6 }, (_, i) => ({ de: `Wort ${i}`, en: `word ${i}`, def: i === 0 ? 'ein Wort' : undefined })), { de: 'der See', en: 'lake', focus: true }];
+        await mo({ 'GET /api/v1/doc/7': () => ({ json: { data: { ...baiMau, glossary: tu } } }) });
         expect(screen.getByText('Understand a day at the lake.').getAttribute('lang')).toBe('en');
-        expect(screen.getByText(/khoảng 30 phút/)).toBeTruthy();
         expect(screen.getByRole('heading', { level: 2, name: 'Am See' })).toBeTruthy();
-        const bang = screen.getByText('Từ của bài (2)').closest('details');
-        expect(bang?.open).toBe(false);
-        expect(within(bang as HTMLElement).getByText('der See').className).toContain('font-bold');
-        expect(within(bang as HTMLElement).getByText('jemanden sehen')).toBeTruthy();
+        const khoi = within(screen.getByRole('region', { name: 'Từ của bài (7)' }));
+        const cacTu = () => khoi.getAllByRole('listitem').map((x) => x.querySelector('[lang="de"]')?.textContent);
+        expect(cacTu()).toEqual(['der See', 'Wort 0', 'Wort 1', 'Wort 2', 'Wort 3', 'Wort 4']);
+        expect(khoi.queryByText('ein Wort')).toBeNull();
+        fireEvent.click(khoi.getByRole('button', { name: 'Cả 7 từ' }));
+        expect(cacTu()).toHaveLength(7);
+        expect(khoi.getByText('ein Wort').getAttribute('lang')).toBe('de');
+        // Đứng trước bài đọc
+        expect(khoi.getByRole('heading', { name: 'Từ cần biết trước' }).compareDocumentPosition(screen.getByRole('heading', { level: 2, name: 'Am See' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
 
     const ghep = (ten: RegExp, value: string) => fireEvent.change(screen.getByRole('combobox', { name: ten }), { target: { value } });

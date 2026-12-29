@@ -47,9 +47,8 @@ describe('Ngữ pháp', () => {
         // Giao diện L đợt 27: chú giải chỉ các màu bài này có dùng (công thức có der, die, das)
         expect(within(screen.getByRole('list', { name: 'Chú giải màu' })).getAllByRole('listitem').map((x) => x.textContent)).toEqual(['der', 'die', 'das']);
 
-        // Việc luyện tập nằm cuối bài; bài có hai bộ thì mỗi bộ một dòng
+        // Việc luyện tập nằm ở khối đầu bài (29/12), máy tính luôn thấy; bài có hai bộ thì mỗi bộ một dòng
         const luyen = screen.getByRole('region', { name: 'Luyện tập bài này' });
-        expect(document.querySelector('article')!.compareDocumentPosition(luyen) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(within(luyen).getByRole('link', { name: 'Giống danh từ & mạo từ (der / die / das) (4 câu)' }).getAttribute('href')).toBe(
             '/bai-tap/lam?bo=bt-LB3&n=20&ve=%2Fngu-phap%2Fg-A1-22',
         );

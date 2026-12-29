@@ -83,7 +83,8 @@ describe("Đề theo bảng tiêu chí", () => {
             },
             { "POST /api/v1/viet/7/nop": () => tl },
         );
-        expect(await screen.findByText("B1 · 60–80 từ")).toBeTruthy();
+        expect(await screen.findByText("B1")).toBeTruthy();
+        expect(screen.getByText("0/60 từ")).toBeTruthy();
         expect(screen.getByText("Goethe-Zertifikat B1 · Teil 1")).toBeTruthy();
         fireEvent.change(await screen.findByLabelText("Bài viết của bạn"), {
             target: { value: "Hallo deshalb." },
@@ -91,7 +92,7 @@ describe("Đề theo bảng tiêu chí", () => {
         fireEvent.click(
             screen.getByRole("button", { name: "Nộp cho AI chấm" }),
         );
-        expect(await screen.findByText("Tổng điểm: 7,5/10")).toBeTruthy();
+        expect(await screen.findByLabelText("Tổng điểm: 7,5/10")).toBeTruthy();
         expect(
             within(
                 screen.getByRole("table", { name: "Điểm từng tiêu chí" }),
@@ -120,6 +121,7 @@ describe("Đề theo bảng tiêu chí", () => {
                 },
             ],
         });
+        fireEvent.click(await screen.findByRole("button", { name: /^Kết quả \d/ }));
         expect(
             await screen.findByText(/0 điểm theo luật của kỳ thi/),
         ).toBeTruthy();
@@ -142,6 +144,7 @@ describe("Đề theo bảng tiêu chí", () => {
             latest: baiTuDo({ score: 16, max: 20 }),
             submissions: [{ id: 31, attempt: 1, created_at: 1765000000, words: 70, score: 16, max: 20 }],
         });
+        fireEvent.click(await screen.findByRole("button", { name: /^Kết quả \d/ }));
         expect(await screen.findByText("Theo thang của kỳ thi: B1 (15–20 điểm)")).toBeTruthy();
     });
 
@@ -152,7 +155,8 @@ describe("Đề theo bảng tiêu chí", () => {
             latest: baiTuDo(),
             submissions: [{ id: 31, attempt: 1, created_at: 1765000000, words: 70, score: 7.5, max: 10 }],
         });
-        expect(await screen.findByText("Tổng điểm: 7,5/10")).toBeTruthy();
+        fireEvent.click(await screen.findByRole("button", { name: /^Kết quả \d/ }));
+        expect(await screen.findByLabelText("Tổng điểm: 7,5/10")).toBeTruthy();
         expect(screen.queryByText(/Theo thang của kỳ thi/)).toBeNull();
     });
 });
@@ -204,8 +208,7 @@ describe("Đề biểu mẫu", () => {
                 json: { data: kq, meta: {}, quota: QUOTA },
             }),
         });
-        expect(await screen.findByText("B1 · Điền biểu mẫu")).toBeTruthy();
-        expect(screen.getByText(/không dùng lượt AI/)).toBeTruthy();
+        expect(await screen.findByText("Điền biểu mẫu")).toBeTruthy();
         expect(screen.queryByLabelText("Bài viết của bạn")).toBeNull();
         kiemOGoDuc(screen.getByLabelText("Vorname"));
         fireEvent.change(screen.getByLabelText("Vorname"), {
@@ -318,7 +321,7 @@ describe("Đề viết lại câu", () => {
                 json: { data: kq, meta: {}, quota: QUOTA },
             }),
         });
-        expect(await screen.findByText("B1 · Viết lại câu")).toBeTruthy();
+        expect(await screen.findByText("Viết lại câu")).toBeTruthy();
         expect(screen.getByText("Verspätung").getAttribute("lang")).toBe("de");
         kiemOGoDuc(screen.getByLabelText("Câu viết lại 1"));
         fireEvent.change(screen.getByLabelText("Câu viết lại 1"), {

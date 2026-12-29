@@ -16,7 +16,7 @@ use stdClass;
  */
 final class DongTu
 {
-    public const MOI_TRANG = 80;
+    public const MOI_TRANG = 24;
 
     public const N_TOI_THIEU = 3;
 

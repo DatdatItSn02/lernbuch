@@ -65,10 +65,10 @@ describe('ChayBai, đợt 12', () => {
         expect(screen.queryByRole('progressbar')).toBeNull();
     });
 
-    it('nhúng: không thanh trên, không nút thoát; hết câu gọi onXong một lần với số đúng, không có màn tổng kết', async () => {
+    it('nhúng: có tiến độ của bộ, không nút thoát; hết câu gọi onXong một lần với số đúng, không có màn tổng kết', async () => {
         const onXong = vi.fn();
         ve(<ChayBai cau={DS} ve="/khoa-hoc" onXong={gui} onLamLai={() => {}} nhung={{ onXong }} />);
-        expect(screen.queryByRole('progressbar')).toBeNull();
+        expect(screen.getByRole('progressbar').getAttribute('aria-valuemax')).toBe('2');
         expect(screen.queryByRole('link', { name: 'Thoát (Esc)' })).toBeNull();
         lam('eins');
         await screen.findByRole('textbox', { name: 'Câu trả lời' });

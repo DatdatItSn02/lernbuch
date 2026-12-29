@@ -17,7 +17,8 @@ import { KhoiBaiMoi } from './homNay/KhoiBaiMoi';
 import { KhoiOnThe } from './homNay/KhoiOnThe';
 import { ID_TIEN_DO, KhoiTienDo } from './ThanhTich';
 
-const LE = 'mx-auto w-full max-w-6xl px-5 md:px-8';
+/** 29/12: rộng bằng khung của mọi màn khác và của thanh trên (--sheet-max), hai khối việc nằm trọn trong màn đầu của máy tính. */
+const LE = 'mx-auto w-full px-5 md:px-0';
 const HAI_KHOI = 'grid gap-3.5 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:gap-5';
 
 /** Tên để chào: tên quá dài thì chào không tên (điện thoại xuống ba dòng); khách không có tên. */
@@ -94,7 +95,7 @@ export function HomNayL() {
             ) : (
                 choAnh && <Xuong className={khungAnh} />
             )}
-            <div className={`${LE} pb-10 ${anh || choAnh ? 'pt-4 md:pt-6' : 'pt-6 md:pt-10'}`}>
+            <div className={`${LE} pb-10 ${anh || choAnh ? 'pt-4 md:pt-5' : 'pt-6 md:pt-10'}`}>
                 <div className="flex flex-wrap items-center justify-between gap-x-4">
                     <h1 lang="de" className="text-headline font-bold md:text-[calc(2.1rem*var(--type-scale))]">
                         {`${loiChao(gioO(d.timezone))}${tenChao(toi?.name, laKhachChung(toi))}!`}
@@ -105,7 +106,7 @@ export function HomNayL() {
                         </Link>
                     )}
                 </div>
-                <div className={`mt-3.5 md:mt-5 ${coBai ? HAI_KHOI : 'md:max-w-2xl'}`}>
+                <div className={`mt-3.5 md:mt-3 ${coBai ? HAI_KHOI : 'md:max-w-2xl'}`}>
                     {coBai && <KhoiBaiMoi tiep={tiep} />}
                     <KhoiOnThe on={soOnHomNay(d)} moi={moi} da={d.reviewed_today} can={d.goal} toi={toi} chinh={!coBai} />
                 </div>

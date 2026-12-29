@@ -57,6 +57,8 @@ function mo(doi: Record<string, Tuyen> = {}, de: Partial<typeof DE> = {}, ai: Tr
     renderAppCoTaiKhoan('/viet/5');
     return goi;
 }
+/** 29/12: bài viết và kết quả là hai mặt; mở đề đã nộp thì ở mặt bài viết. */
+const sangKq = async () => fireEvent.click(await screen.findByRole('button', { name: /^Kết quả \d/ }));
 const o = () => screen.findByLabelText('Bài viết của bạn') as Promise<HTMLTextAreaElement>;
 
 afterEach(() => window.localStorage.clear());
@@ -74,9 +76,9 @@ describe('Bài viết: một đề', () => {
         const ta = await o();
         const nut = (await screen.findByRole('button', { name: 'Nộp cho AI chấm' })) as HTMLButtonElement;
         expect(nut.disabled).toBe(true);
-        expect(screen.getByText(/^0 từ ·/)).toBeTruthy();
+        expect(screen.getByText('0/30 từ')).toBeTruthy();
         fireEvent.change(ta, { target: { value: 'Liebe Lena, ich komme gern.' } });
-        expect(screen.getByText(/^5 từ ·/)).toBeTruthy();
+        expect(screen.getByText('5/30 từ')).toBeTruthy();
         expect(nut.disabled).toBe(false);
         fireEvent.change(ta, { target: { value: 'a'.repeat(4001) } });
         expect(screen.getByText('Bài dài quá 4000 ký tự.')).toBeTruthy();
@@ -96,7 +98,7 @@ describe('Bài viết: một đề', () => {
         expect(goi.find((g) => g.method === 'POST')?.body).toEqual({ text: 'Liebe Lena ich habe gegangen.' });
         expect(window.localStorage.getItem('viet-nhap:5')).toBeNull();
         expect(screen.getByText('AI chấm, chỉ để tham khảo')).toBeTruthy();
-        expect(screen.getByText('Tổng điểm: 7/10')).toBeTruthy();
+        expect(screen.getByLabelText('Tổng điểm: 7/10').textContent).toBe('7/10');
         const bang = screen.getByRole('table', { name: 'Điểm từng tiêu chí' });
         expect(within(bang).getByRole('rowheader', { name: 'Đúng yêu cầu đề' })).toBeTruthy();
         expect(within(bang).getByText('3/5')).toBeTruthy();
@@ -104,8 +106,8 @@ describe('Bài viết: một đề', () => {
         expect(screen.getByText('ich bin gegangen')).toBeTruthy();
         expect(screen.getByText('Đã sửa 1').getAttribute('lang')).toBe('de');
         expect(screen.getByText('Gợi ý 1')).toBeTruthy();
-        expect(screen.getByText('Hôm nay còn 9 lượt chấm bài viết.')).toBeTruthy();
         // Chưa sửa thì không nộp lại được
+        fireEvent.click(screen.getByRole('button', { name: 'Bài viết của bạn' }));
         expect((screen.getByRole('button', { name: 'Nộp lại' }) as HTMLButtonElement).disabled).toBe(true);
         expect(screen.getByText('Bài chưa đổi so với lần nộp gần nhất.')).toBeTruthy();
     });
@@ -115,24 +117,26 @@ describe('Bài viết: một đề', () => {
             { 'GET /api/v1/viet/5/bai/21': () => ({ json: { data: BAI_1 } }) },
             { submissions: [lanTom(BAI_2), lanTom(BAI_1)], latest: BAI_2 },
         );
+        expect((await o()).value).toBe(BAI_2.text);
+        await sangKq();
         expect(await screen.findByRole('heading', { name: 'Kết quả lần 2' })).toBeTruthy();
-        expect(await screen.findByRole('heading', { name: 'So với lần 1' })).toBeTruthy();
-        const ss = screen.getByRole('heading', { name: 'So với lần 1' }).parentElement!;
+        const ss = (await screen.findByText('So với lần 1')).closest('details')!;
+        expect(ss.open).toBe(false);
         expect(within(ss).getAllByText('tăng 1')).toHaveLength(2);
         expect(within(ss).getAllByText('giữ nguyên')).toHaveLength(1);
         const them = ss.querySelector('ins')!;
         expect(them.textContent).toContain('bin');
         expect(within(them).getByText('(thêm)').className).toContain('sr-only');
         expect(ss.querySelector('del')?.textContent).toContain('habe');
-        expect((await o()).value).toBe(BAI_2.text);
 
         const nutLan1 = screen.getByRole('button', { name: /^Lần 1 · 7\/10/ });
         expect(screen.getByRole('button', { name: /^Lần 2 · 8\/10/ }).getAttribute('aria-current')).toBe('true');
         fireEvent.click(nutLan1);
         expect(await screen.findByRole('heading', { name: 'Kết quả lần 1' })).toBeTruthy();
-        expect(screen.getByText('Tổng điểm: 7/10')).toBeTruthy();
-        expect(screen.queryByRole('heading', { name: /So với lần/ })).toBeNull();
+        expect(await screen.findByLabelText('Tổng điểm: 7/10')).toBeTruthy();
+        expect(screen.queryByText(/So với lần/)).toBeNull();
         expect(goi.filter((g) => g.url === '/api/v1/viet/5/bai/21')).toHaveLength(1);
+        fireEvent.click(screen.getByRole('button', { name: 'Bài viết của bạn' }));
         expect((await o()).value).toBe(BAI_2.text);
     });
 

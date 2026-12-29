@@ -1,6 +1,7 @@
 import 'fake-indexeddb/auto';
-// Giao diện L, đợt 27e: từ một bước của trình học đi sang màn khác rồi bấm nút quay lại ở đó thì về đúng bước (và trang) đang học.
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+// Giao diện L, đợt 27e: màn mở từ một bước của trình học (?ve=) có nút quay lại đúng bước (và trang) đó. 29/12: trong trình học không còn link sang
+// phần khác, nhưng địa chỉ có ?ve= đã lưu và trang /khoa-hoc/K05/S02 vẫn dùng đường về này.
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { datLaiChoTest } from '../../lib/hangCho';
 import type { PhanChiTiet } from '../../lib/khoaHoc';
@@ -60,6 +61,7 @@ const moApp = (duong: string, them: Record<string, Tuyen> = {}) => {
     renderApp(duong);
     return goi;
 };
+const CHU_DE = `/chu-de/banh-mi-tu-vung?ve=${encodeURIComponent('/khoa-hoc/K05/S02/hoc?b=1')}`;
 const noi = () => screen.getByTestId('duong-dan').textContent;
 const bam = async (ten: string | RegExp) => fireEvent.click(await screen.findByRole('link', { name: ten }));
 
@@ -67,18 +69,26 @@ beforeEach(async () => await datLaiChoTest());
 afterEach(async () => await datLaiChoTest());
 
 describe('Về bài đang học', () => {
+    it('trong trình học không có link nào ra ngoài bài, trừ nút thoát về trang chương', async () => {
+        for (const b of [1, 2]) {
+            moApp(`/khoa-hoc/K05/S02/hoc?b=${b}`);
+            await screen.findByRole('heading', { level: 1 });
+            const ra = screen.getAllByRole('link').map((a) => a.getAttribute('href')).filter((h) => !h?.startsWith('/khoa-hoc/K05/S02/hoc'));
+            expect(ra).toEqual(['/khoa-hoc/K05']);
+            cleanup();
+        }
+    });
+
     it('trang 2 của bước Ngữ pháp → bài ngữ pháp → về đúng trang 2', async () => {
-        moApp('/khoa-hoc/K05/S02/hoc?b=2');
-        fireEvent.click(await screen.findByRole('button', { name: 'Trang kế' }));
-        await bam('Mở bài ngữ pháp');
+        moApp(`/ngu-phap/lw-k05b-grammatik?ve=${encodeURIComponent('/khoa-hoc/K05/S02/hoc?b=2&t=2')}`);
+        await screen.findByRole('link', { name: 'Làm bài tập' });
         await bam('Về bài đang học');
         expect(await screen.findByText('Trang 2 trên 2')).toBeTruthy();
         expect(noi()).toBe('/khoa-hoc/K05/S02/hoc?b=2&t=2');
     });
 
     it('sang bài ngữ pháp kế, làm bài tập: đường về vẫn là bài đang học', async () => {
-        moApp('/khoa-hoc/K05/S02/hoc?b=2');
-        await bam('Mở bài ngữ pháp');
+        moApp(`/ngu-phap/lw-k05b-grammatik?ve=${encodeURIComponent('/khoa-hoc/K05/S02/hoc?b=2')}`);
         const lam = new URL((await screen.findByRole('link', { name: 'Làm bài tập' })).getAttribute('href') ?? '', 'http://x');
         // Làm xong thì về bài ngữ pháp, từ đó vẫn về được bài đang học
         expect(lam.searchParams.get('ve')).toBe('/ngu-phap/lw-k05b-grammatik?ve=%2Fkhoa-hoc%2FK05%2FS02%2Fhoc%3Fb%3D2');
@@ -89,8 +99,7 @@ describe('Về bài đang học', () => {
     });
 
     it('trang chủ đề: lọc, mở thẻ, sang thẻ sau rồi quay lại vẫn còn bộ lọc và đường về bài', async () => {
-        moApp('/khoa-hoc/K05/S02/hoc?b=1');
-        await bam('Học từ của bài');
+        moApp(CHU_DE);
         expect(await screen.findByRole('link', { name: 'Về bài đang học' })).toBeTruthy();
         fireEvent.click(screen.getByRole('button', { name: 'Tìm và lọc' }));
         fireEvent.click(await screen.findByRole('button', { name: /^A1/ }));
@@ -122,8 +131,7 @@ describe('Về bài đang học', () => {
             'POST /api/v1/hoc/luot-cham': (b) => ({ json: { data: { received: (b as { reviews: unknown[] }).reviews.length, duplicates: 0, skipped: [], coins: 0, too_fast: 0, cards: [], today: { reviewed: 1, goal: 20, coins: 0, streak: 1 } } } }),
             'GET /api/v1/hoc/con-lai': () => ({ json: { data: { review: 0, new: 3 } } }),
         };
-        moApp('/khoa-hoc/K05/S02/hoc?b=1', phien);
-        await bam('Học từ của bài');
+        moApp(CHU_DE, phien);
         await bam(/^Học \d+ từ mới/);
         await screen.findByRole('heading', { level: 1, name: 'das Brot' });
         expect(noi()).toBe('/hoc?chu-de=banh-mi-tu-vung');

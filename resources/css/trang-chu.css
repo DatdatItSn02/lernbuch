@@ -124,7 +124,7 @@
 /* 4. Kỹ năng: một câu gọi món dưới tấm ảnh đĩa bánh; chọn kỹ năng nào thì cùng câu đó hiện theo cách học của kỹ năng ấy (ô chọn, :has).
    .lb-tc-t là một từ: b chữ gốc, small nghĩa (Đọc), .vt vị trí (Ngữ pháp), .trong ô trống (Bài tập), s chữ viết sai (Viết), .am mẹo đọc (Nói) */
 .lb-tc-san { margin-top: 28px; border-radius: var(--radius-lg); border: 1px solid var(--color-line); background: var(--color-sheet); box-shadow: var(--shadow-sheet); overflow: hidden; }
-.lb-tc-san-anh { height: clamp(180px, 23vw, 272px); overflow: hidden; }
+.lb-tc-san-anh { height: clamp(180px, 29vw, 344px); overflow: hidden; }
 .lb-tc-san-anh img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 66%; transition: scale 1.4s var(--tc-ease), translate 1.4s var(--tc-ease); }
 .lb-tc-san:has([value='doc']:checked) .lb-tc-san-anh img { scale: 1.07; translate: 2.5% -1%; }
 .lb-tc-san:has([value='ngu-phap']:checked) .lb-tc-san-anh img { scale: 1.12; translate: -3.5% 1%; }

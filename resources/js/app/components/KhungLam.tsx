@@ -12,14 +12,14 @@ export function KhungLam({ anh, ve, ten, langTen = 'de', nhan = [], de, tran = f
     return (
         <div data-khung-lam className={`lg:grid lg:items-start lg:gap-6 ${hep ? 'lg:grid-cols-[minmax(17rem,21rem)_minmax(0,1fr)]' : 'lg:grid-cols-[minmax(20rem,5fr)_minmax(0,8fr)]'}`}>
             <header data-canh className="overflow-hidden bg-box text-on-box md:rounded-lg lg:sticky lg:top-22 lg:flex lg:h-[max(30rem,calc(100dvh-7.5rem))] lg:max-h-[56rem] lg:flex-col">
-                <div className="relative h-32 shrink-0 md:h-40 lg:h-auto lg:min-h-28 lg:flex-1 lg:shrink">
+                <div className="relative h-32 shrink-0 md:h-40 lg:h-auto lg:min-h-20 lg:flex-1 lg:shrink">
                     <BiaLon b={anh} nhan="" sizes="(min-width: 64rem) 34rem, 100vw" uuTien />
                     <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_40%,var(--color-box))]" />
                     <div className="absolute top-3 left-3">
                         <NutVe tren="canh" macDinh={ve.to} nhan={ve.nhan} />
                     </div>
                 </div>
-                <div className="relative -mt-4 min-h-0 px-5 pb-5 md:px-7 md:pb-7 lg:max-h-[78%] lg:shrink-0 lg:overflow-y-auto">
+                <div className="relative -mt-4 min-h-0 px-5 pb-5 md:px-7 md:pb-7 lg:max-h-[86%] lg:shrink-0 lg:overflow-y-auto">
                     {cac.length > 0 && (
                         <ul className="flex flex-wrap gap-1.5 text-label font-semibold">
                             {cac.map((x) => (

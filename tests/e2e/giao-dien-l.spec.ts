@@ -1052,7 +1052,7 @@ test.describe('trang chủ L, đợt 15', () => {
         await ky.nth(4).check({ force: true });
         await xem('viet');
         await viec('viet').getByRole('checkbox').check({ force: true });
-        await expect(viec('viet').getByText('Zimtschnecke là die, nên „ein“ thành „eine“.')).toBeVisible();
+        await expect(viec('viet').getByText(/^\S+ là die, nên „ein“ thành „eine“\.$/)).toBeVisible();
         await xem('viet');
 
         await ky.nth(5).check({ force: true });

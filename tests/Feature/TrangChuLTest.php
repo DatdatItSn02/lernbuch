@@ -7,6 +7,7 @@ use App\Support\AnhNgay\AnhNgay;
 use App\Support\Chang;
 use App\Support\TaiKhoan\TranDangKy;
 use App\Support\TrangChu;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
@@ -153,7 +154,7 @@ it('có ảnh của ngày: ảnh nền ba cỡ, điểm giữ, danh sách từ t
         ->toContain('<strong>sương mù</strong>')
         ->toContain('<strong>cái cây</strong>')
         ->toContain('background-position: 50% 50%')
-        ->not->toContain('Zimtschnecke');
+        ->not->toContain('<span class="text-die">die</span> Zimtschnecke');
 
     $en = moTrangL($this, '/', 'l', 'en');
     expect($en)->toContain('<strong>fog</strong>')->toContain('2 words in today&#039;s photo');
@@ -307,8 +308,10 @@ it('kỹ năng: đủ sáu thì mỗi kỹ năng một phần việc; câu vẽ 
     foreach (['reading_texts', 'writing_tasks', 'speaking_sentences', 'grammar_lessons', 'exercises'] as $bang) {
         DB::table($bang)->update(['status' => 'published', 'deleted_at' => null]);
     }
-    Cache::put(TrangChu::KHOA_NHO, array_replace(TrangChu::MAC_DINH, ['the' => 9, 'bai' => 1, 'cau' => 1, 'nghe' => 1, 'doc' => 1, 'viet' => 1, 'noi' => 1]), 60);
+    Cache::put(TrangChu::KHOA_NHO, array_replace(TrangChu::MAC_DINH, ['the' => 9, 'bai' => 1, 'cau' => 1, 'nghe' => 1, 'doc' => 1, 'viet' => 1, 'noi' => 1]), 259200);
 
+    // Ngày có câu bánh cuộn quế (CauKyNang::soCua = 0); câu đổi theo ngày
+    $this->travelTo(Carbon::parse('2026-12-31 05:00:00', 'UTC'));
     $html = moTrangL($this, '/');
     expect(kyNangBay($html))->toBe(['nghe', 'doc', 'ngu-phap', 'bai-tap', 'viet', 'noi'])
         ->and($html)->toContain('Một câu, sáu cách học')
@@ -324,6 +327,11 @@ it('kỹ năng: đủ sáu thì mỗi kỹ năng một phần việc; câu vẽ 
     expect($dap[1])->toBe(['ein', 'eine', 'einen'])->and($moc)->toHaveCount(7)->toBe($tang);
 
     expect(moTrangL($this, '/', 'l', 'en'))->toContain('One sentence, six ways to learn it')->toContain('>cinnamon roll<')->not->toContain('>bánh cuộn quế<');
+
+    // Hôm sau là câu khác, ảnh khác
+    $this->travelTo(Carbon::parse('2027-01-01 05:00:00', 'UTC'));
+    expect(moTrangL($this, '/'))->toContain('Ich sehe eine Kirche und einen Berg.')->toContain('Đúng rồi. Berg là der, nên ở đây là „einen“.')->toContain('ls-a2-12-1200.jpg')
+        ->not->toContain('Ich nehme eine Zimtschnecke');
 });
 
 it('nhớ đệm số liệu dạng cũ (chỉ the, bai, cau) không làm trang chủ lỗi: khoá mới, thiếu khoá thì lấy 0', function () {

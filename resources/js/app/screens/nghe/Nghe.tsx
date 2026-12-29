@@ -10,7 +10,6 @@ import { LoiTai } from '../../components/TaiNoiDung';
 import { ChonCapXem } from '../../components/thuVien/ChonCapXem';
 import { DauThuVien } from '../../components/thuVien/DauThuVien';
 import { KHUNG_THU_VIEN, ThanThuVien, type BaiThuVien } from '../../components/thuVien/TrangThuVien';
-import { Song } from '../../components/thuVien/Song';
 import { LoiApi } from '../../lib/api';
 import { cacCapCo, useCapXem } from '../../lib/capXem';
 import { useCoMang } from '../../lib/mang';
@@ -131,8 +130,6 @@ const baiThuVien = (b: BaiNgheTomTat): BaiThuVien => ({
     phu: phuCua(b),
 });
 
-/** Số vạch của dải sóng. */
-const SO_VACH = 48;
 
 /** Các bài nghe của một chương: hội thoại của từng bài (A, B, C) rồi bài nghe chung của chương. Bài đang làm dở hay chưa làm có nút nghe. */
 function BaiCuaChuong({ bai, tu }: { bai: BaiNgheChuong[]; tu: string }) {
@@ -157,8 +154,8 @@ function BaiCuaChuong({ bai, tu }: { bai: BaiNgheChuong[]; tu: string }) {
                         to={den}
                         state={{ tu }}
                         kieu={b.locked ? 'khoa' : xongCua(b) ? 'xong' : x === tiep ? 'tiep' : 'thuong'}
-                        // 27/12: dải sóng của bài, phần đã nghe đúng có màu đậm
-                        duoi={b.locked ? undefined : <Song hat={b.id} n={SO_VACH} xong={b.segments > 0 ? b.passed / b.segments : 0} className="mt-1.5 h-5" />}
+                        // 29/12: chỉ bài đang nghe dở mới có thanh tiến độ, theo số thật
+                        duoi={!b.locked && b.passed > 0 && !xongCua(b) ? <span aria-hidden="true" data-do className="mt-1.5 block h-1.5 max-w-72 overflow-hidden rounded-[3px] bg-line"><span className="block h-full rounded-[3px] bg-nhan-strong" style={{ width: `${Math.round((b.passed / b.segments) * 100)}%` }} /></span> : undefined}
                         cuoi={b.passed > 0 && !xongCua(b) ? <span data-ket-qua="chua">{t('thuVien.vong', { x: so(b.passed), n: so(b.segments) })}</span> : undefined}
                         nut={x === tiep ? { to: den, chu: t('nghe.nghe'), nhan: `${t('nghe.nghe')}: ${ten}` } : undefined}
                     />
