@@ -1,5 +1,5 @@
 workflow: thu-anh-tu  job: tim-2  status: success
-commit: 5158791c828c97b162e9c73cd07865ab2b44f745  ref: thu/anh-tu-vung  run: 52632103119
+commit: fdd37fd95e220d2061ecce0ffecbc317c5dda380  ref: thu/anh-tu-vung  run: 52639030574
 
 
 ----- cuối log -----
