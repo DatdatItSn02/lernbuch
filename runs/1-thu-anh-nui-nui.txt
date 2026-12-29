@@ -1,0 +1,15 @@
+workflow: thu-anh-nui  job: nui  status: success
+commit: 31c4d3121885f00941b160fef474fd5b42d8948a  ref: thu/anh-tu-vung  run: 52586862842
+
+KẾT QUẢ 450 hỏng 0
+
+----- cuối log -----
+56 (2560, 1440)
+102 (2560, 1702)
+62 (2560, 1441)
+tờ 1
+tờ 2
+tờ 3
+tờ 4
+tờ 5
+KẾT QUẢ 450 hỏng 0
