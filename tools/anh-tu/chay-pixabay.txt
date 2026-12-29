@@ -1,2 +1,2 @@
-# thay ảnh cũ chưa hợp (người dùng 28/12)
-tai tools/anh-tu/chon-pixabay3b.json
+# đợt 3 (người dùng 30/12): từ mà kho ảnh trên Commons không có đủ ứng viên
+tim tools/anh-tu/pixabay4.json
