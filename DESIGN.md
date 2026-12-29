@@ -300,3 +300,13 @@ Kèm theo, từ các góp ý trước của người dùng: không hình tròn; 
 - **Rung nhẹ** ở các mốc có nghĩa (chọn, mở phiếu, đúng, sai, xong), chỉ trên máy có `navigator.vibrate` (Android); iPhone chỉ có phản hồi bằng hình. Có công tắc trong Cài đặt.
 - Mọi chuyển động tắt khi bật Giảm chuyển động. Không âm thanh.
 - Chi tiết và số liệu: `docs/viec-giao-dien-l-dot-27.md` mục 13, 14; bản thử: `design/mau/dot-27/` (`dong_goi.py` gộp thành một trang để chạm thử trên điện thoại).
+
+### Sửa 29/12 (người dùng 29/12 01:17: "không gian dư quá nhiều", "nhiều chữ gây nhàm chán", "kéo lên kéo xuống gây bất tiện")
+
+1. **Máy tính (từ 64rem) là hai vùng, vừa một màn.** Một khối tối bên trái (ảnh, tên, việc cần làm) đứng yên; chỗ làm bên phải, phần nào dài thì cuộn trong khung của nó hay chia thành từng phần. Không trải bố cục điện thoại ra giữa màn máy tính. Khung chung: `KhungLam` (đề và chỗ làm), `lb-hai` (câu hỏi và đáp án), `lb-co-cot` (cột các bước của bài), `lb-cot-canh` (nghe).
+2. **Bề ngang chung `--sheet-max`** (88vw, 1120 đến 1480px): nội dung của mọi màn thẳng mép với thanh trên.
+3. **Trong một bài học không có link ra ngoài bài.** Chỉ có nút thoát về chương và danh sách các bước. Muốn thêm link sang trang khác thì đặt ở trang chương, không đặt trong bài.
+4. **Chữ dài thì đổi thành thứ bấm được:** bảng chữ cái, bảng âm là lưới ô nghe; từ của bài là ô; ý của đề là ô đánh dấu; tiêu chí chấm là ô có thanh; phần phụ gập lại. Câu chỉ nhắc lại điều đã thấy trên màn thì bỏ.
+5. **Tiến độ chỉ vẽ khi có thật.** Từ chưa học, bài chưa nghe thì không vẽ vạch hay chấm trống; không vẽ hình trang trí giả (dải sóng, dòng chữ giả).
+6. **Trang giống nhau thì sửa cùng một thành phần.** Mọi trang xem theo chương (Từ vựng, Hội thoại, Nghe, Ngữ pháp) dùng `XemChuong` không tuỳ chọn riêng.
+7. Bấm chuột mà thứ gì đó thu lại làm nút chạy chỗ thì cú bấm rơi ra ngoài: nút đứng dưới một phần tự thu (hàng phím ä ö ü) phải giữ tiêu điểm (`onMouseDown` + `preventDefault`).
