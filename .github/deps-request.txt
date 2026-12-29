@@ -1,1 +1,0 @@
-update egulias/email-validator nette/php-generator nette/utils
