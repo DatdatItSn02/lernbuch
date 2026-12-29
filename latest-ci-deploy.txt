@@ -1,8 +1,8 @@
 workflow: ci  job: deploy  status: success
-commit: 2bcb64a01070560e48923b2f62149f75568c34f3  ref: main  run: 52296052019
+commit: e203488f46f8f40405d2fcc9824d6772464b1851  ref: main  run: 52572608092
 
-✔ Web đã chạy bản 20261228125830-2bcb64a sau khoảng 0 giây
-✔ /up trả 200 (20261228125830-2bcb64a)
+✔ Web đã chạy bản 20261229174144-e203488 sau khoảng 0 giây
+✔ /up trả 200 (20261229174144-e203488)
 
 ----- cuối log -----
 tcake/php-cors (v1.4.0)
@@ -25,8 +25,8 @@ tcake/php-cors (v1.4.0)
   - Downloading spatie/laravel-package-tools (1.93.3)
   - Downloading spatie/invade (2.2.0)
   - Downloading ryangjchandler/blade-capture-directive (v1.1.1)
-  - Downloading nette/php-generator (v4.2.5)
-  - Downloading livewire/livewire (v4.4.11)
+  - Downloading nette/php-generator (v4.2.7)
+  - Downloading livewire/livewire (v4.4.14)
   - Downloading league/uri-components (7.10.1)
   - Downloading kirschbaum-development/eloquent-power-joins (4.4.1)
   - Downloading filament/support (v5.12.4)
@@ -97,7 +97,7 @@ tcake/php-cors (v1.4.0)
   - Installing symfony/event-dispatcher (v8.2.1): Extracting archive
   - Installing psr/log (3.0.2): Extracting archive
   - Installing doctrine/lexer (3.0.3): Extracting archive
-  - Installing egulias/email-validator (4.0.5): Extracting archive
+  - Installing egulias/email-validator (4.0.7): Extracting archive
   - Installing symfony/mailer (v8.2.2): Extracting archive
   - Installing symfony/polyfill-deepclone (v1.44.1): Extracting archive
   - Installing symfony/http-foundation (v8.2.2): Extracting archive
@@ -127,7 +127,7 @@ tcake/php-cors (v1.4.0)
   - Installing league/mime-type-detection (1.17.0): Extracting archive
   - Installing league/flysystem-local (3.35.3): Extracting archive
   - Installing league/flysystem (3.36.0): Extracting archive
-  - Installing nette/utils (v4.1.6): Extracting archive
+  - Installing nette/utils (v4.1.7): Extracting archive
   - Installing nette/schema (v1.4.0): Extracting archive
   - Installing dflydev/dot-access-data (v3.0.3): Extracting archive
   - Installing league/config (v1.2.0): Extracting archive
@@ -160,8 +160,8 @@ tcake/php-cors (v1.4.0)
   - Installing spatie/laravel-package-tools (1.93.3): Extracting archive
   - Installing spatie/invade (2.2.0): Extracting archive
   - Installing ryangjchandler/blade-capture-directive (v1.1.1): Extracting archive
-  - Installing nette/php-generator (v4.2.5): Extracting archive
-  - Installing livewire/livewire (v4.4.11): Extracting archive
+  - Installing nette/php-generator (v4.2.7): Extracting archive
+  - Installing livewire/livewire (v4.4.14): Extracting archive
   - Installing league/uri-components (7.10.1): Extracting archive
   - Installing kirschbaum-development/eloquent-power-joins (4.4.1): Extracting archive
   - Installing filament/support (v5.12.4): Extracting archive
@@ -394,19 +394,19 @@ public/build/assets/main-DZ55EE8y.js                                          95
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 1.98s[39m
+[32m✓ built in 2.18s[39m
 APP_URL='https://35-198-247-83.sslip.io'
 DB_HOST='127.0.0.1'
 MAIL_MAILER='log'
--rw-r--r-- 1 runner runner 95M Dec 28 12:58 /tmp/20261228125830-2bcb64a.tgz
+-rw-r--r-- 1 runner runner 95M Dec 29 17:41 /tmp/20261229174144-e203488.tgz
 Trước deploy: /up trả 200
-Bản đang chạy: 20261228122834-91b5198
-Dung lượng: 225M	releases/20261228050846-7ad5fdb
+Bản đang chạy: 20261228125830-2bcb64a
 Dung lượng: 225M	releases/20261228122834-91b5198
+Dung lượng: 233M	releases/20261228125830-2bcb64a
 Dung lượng: 1.4G	shared
 Dung lượng: 32K	.
-Nhịp trong 10 phút qua: 10/10 (cần ít nhất 9).
-== Giải nén 20261228125830-2bcb64a
+Nhịp trong 10 phút qua: 9/10 (cần ít nhất 9).
+== Giải nén 20261229174144-e203488
 == Cập nhật .env (giữ APP_KEY cũ)
 == Sao lưu database (khi có migration mới, giữ 7 bản)
 Không có migration mới, không sao lưu
@@ -422,14 +422,14 @@ Không có migration mới, không sao lưu
 
    INFO  Caching framework bootstrap, configuration, and metadata.  
 
-  config ........................................................ 74.06ms DONE
-  events ......................................................... 3.08ms DONE
-  routes ....................................................... 132.91ms DONE
-  views ........................................................ 506.15ms DONE
-  blade-icons .................................................... 3.29ms DONE
-  filament ....................................................... 5.01ms DONE
+  config ........................................................ 43.06ms DONE
+  events ......................................................... 2.43ms DONE
+  routes ........................................................ 90.25ms DONE
+  views ........................................................ 407.44ms DONE
+  blade-icons .................................................... 3.22ms DONE
+  filament ....................................................... 5.29ms DONE
 
-== Đổi current sang 20261228125830-2bcb64a
+== Đổi current sang 20261229174144-e203488
 
    INFO  Broadcasting queue restart signal.  
 
@@ -437,9 +437,9 @@ Không có migration mới, không sao lưu
 == Dung lượng (gói Free: 1 GB tính chung file, mail và database)
 Thư mục app: 1.9G
 Cả thư mục nhà: 1.9G
-Database: 82.8M (126 bảng)
+Database: 107.4M (126 bảng)
 Nội dung: 16064 thẻ, 510 chủ đề nhỏ, 216 bài ngữ pháp, 16474 câu bài tập, 935 động từ, 57190 file audio
-Sao lưu: 6 bản, 47.8 MB
-Xong: 20261228125830-2bcb64a
-✔ Web đã chạy bản 20261228125830-2bcb64a sau khoảng 0 giây
-✔ /up trả 200 (20261228125830-2bcb64a)
+Sao lưu: 7 bản, 58.0 MB
+Xong: 20261229174144-e203488
+✔ Web đã chạy bản 20261229174144-e203488 sau khoảng 0 giây
+✔ /up trả 200 (20261229174144-e203488)
