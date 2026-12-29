@@ -326,6 +326,17 @@ export const en: TuDien = {
         thuTu: 'Show less',
         daLam: '{x}/{n}',
         dungTren: '{x} of {n} correct so far',
+        changTu: 'Vocabulary',
+        changBai: 'Text',
+        cacChang: 'Parts of this text',
+        vaoBai: 'Read the text',
+        lamCauHoi: 'Go to the questions',
+        cacTrang: 'Pages of this text',
+        trangSau: 'Next page',
+        cacTrangCau: 'Question pages',
+        cauTruoc: 'Previous questions',
+        cauSau: 'Next questions',
+        cauTuDen: 'Questions {a}–{b} of {n}',
     },
     nghe: {
         tocDoCham: '0.75×',
@@ -613,6 +624,7 @@ export const en: TuDien = {
         matMangChung: 'No topics are downloaded yet. When you are online, open a topic and choose “{nut}” to learn without a connection.',
         tamNgung: 'Suspend',
         daTamNgung: '{tu} is suspended. Resume it from your Notebook.',
+        latLai: 'Flip back',
     },
     xongL: {
         xongChuDe: 'Topic complete!',
@@ -2529,6 +2541,9 @@ export const en: TuDien = {
         hienNghia: 'Show meaning',
         cacTu: 'Words of this lesson',
         cauHayDung: 'Key phrases',
+        theTruoc: 'Previous card',
+        theSau: 'Next card',
+        hocLaiChuaNho: 'Study {k} not-yet words again',
     },
     // Lộ trình học đợt 4: bài kiểm tra xếp trình độ
     xepTrinhDo: {

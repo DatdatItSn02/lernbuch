@@ -25,9 +25,9 @@ import { XemVietLai } from '../thi/VietLai';
 
 const ICON: Record<KyNang, LucideIcon> = { listen: Headphones, read: BookOpen, write: PencilLine, speak: Mic };
 const KHUNG = 'mx-auto w-full max-w-[40rem] px-5';
-const TO = 'rounded-[18px] bg-sheet shadow-sheet';
+const TO = 'rounded-md bg-sheet shadow-sheet';
 const NHAN_O = 'text-label font-bold text-ink-2';
-const KHUNG_BAI = 'rounded-[10px] border-[1.5px] px-3.5 py-3 leading-[1.55] whitespace-pre-line';
+const KHUNG_BAI = 'rounded-sm border-[1.5px] px-3.5 py-3 leading-[1.55] whitespace-pre-line';
 const SO = /^[1-9]\d{0,17}$/;
 
 export function KetQuaThi() {
@@ -124,14 +124,14 @@ function KetQua({ de, luot }: { de: DeChiTiet; luot: LuotDe }) {
                 {luot.passed !== null && (
                     <p
                         data-dau-kq={luot.passed ? 'dat' : 'rot'}
-                        className={`inline-flex -rotate-3 items-center gap-2 rounded-[8px] border-[2.5px] border-current py-[5px] pr-3 pl-[9px] font-display font-extrabold tracking-[0.06em] uppercase ${luot.passed ? 'text-success-ink' : 'text-danger-ink'}`}
+                        className={`inline-flex -rotate-3 items-center gap-2 rounded-sm border-[2.5px] border-current py-[5px] pr-3 pl-[9px] font-display font-extrabold tracking-[0.06em] uppercase ${luot.passed ? 'text-success-ink' : 'text-danger-ink'}`}
                     >
                         {luot.passed ? <Check size={20} aria-hidden="true" /> : <X size={20} aria-hidden="true" />}
                         <span lang="de">{luot.passed ? DAT : CHUA_DAT}</span>
                         <span className="sr-only">{`(${luot.passed ? t('deLuyen.dat') : t('deLuyen.chuaDat')})`}</span>
                     </p>
                 )}
-                <p data-diem-lon className="mt-3.5 font-display text-[4rem] leading-none font-extrabold tracking-[-0.04em] tabular-nums md:text-[5rem]">
+                <p data-diem-lon className="mt-3.5 font-display text-[3rem] leading-none font-extrabold tracking-[-0.04em] tabular-nums">
                     {so(diem)}
                     <small className="text-[1.4rem] font-bold tracking-normal text-ink-2">{luot.scaled ? ` /${so(max)}` : '%'}</small>
                 </p>
@@ -284,7 +284,7 @@ function XemTeil({ p, pl, luu }: { p: PhanThi; pl: PhanLuot; luu: KetQuaLuu | nu
             {p.skill === 'write' && p.kieu === 'form' && review && (
                 <div className="mt-3.5 grid gap-1.5">
                     {(review as KetQuaOThi[]).map((o) => (
-                        <p key={o.id} data-o={o.correct ? 'dung' : 'sai'} className={`grid min-h-11 grid-cols-[minmax(0,1fr)_auto] items-center gap-2.5 rounded-[10px] border-[1.5px] px-3 py-2 ${o.correct ? 'border-success-ink bg-gp-meo-nen' : 'border-danger-ink bg-danger-tint'}`}>
+                        <p key={o.id} data-o={o.correct ? 'dung' : 'sai'} className={`grid min-h-11 grid-cols-[minmax(0,1fr)_auto] items-center gap-2.5 rounded-sm border-[1.5px] px-3 py-2 ${o.correct ? 'border-success-ink bg-gp-meo-nen' : 'border-danger-ink bg-danger-tint'}`}>
                             <span className="min-w-0">
                                 <span lang="de" className="block text-label text-ink-2">
                                     {o.label}
@@ -406,7 +406,7 @@ function XemAi({ p, pl }: { p: PhanTuDo; pl: PhanLuot }) {
                 </ul>
             )}
             {(sua || meo) && (
-                <p className="grid grid-cols-[20px_minmax(0,1fr)] gap-2.5 rounded-[10px] bg-gp-chu-y-nen px-3 py-2.5 text-[0.9375rem] font-semibold text-gp-chu-y">
+                <p className="grid grid-cols-[20px_minmax(0,1fr)] gap-2.5 rounded-sm bg-gp-chu-y-nen px-3 py-2.5 text-[0.9375rem] font-semibold text-gp-chu-y">
                     <TriangleAlert size={20} aria-hidden="true" className="mt-px" />
                     {sua ? (
                         <span>

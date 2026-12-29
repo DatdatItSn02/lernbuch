@@ -2,6 +2,9 @@
    Nạp riêng qua resources/js/trang-chu.ts để gói app học không mang thêm CSS này. Màu, phông, bo góc lấy từ design/tokens.css. */
 @import './bac-thang.css';
 
+/* Trang giới thiệu giữ bo góc cũ (người dùng 30/12: trang chủ đã ổn, không chỉnh sửa) */
+html:root { --radius-sm: 6px; --radius-md: 12px; --radius-lg: 20px; }
+
 .lb-tc {
     --tc-le: clamp(20px, 5vw, 32px);
     --tc-ease: cubic-bezier(0.16, 1, 0.3, 1);

@@ -171,7 +171,7 @@ export function CauHoiTungCau({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiX
                 {ketQua ? (
                     <div className="overflow-y-auto px-5 pb-6 md:px-6 md:pt-3">
                         <h2 ref={dau} tabIndex={-1} className="font-display font-extrabold outline-none">
-                            <span className="block text-[3rem] leading-none tabular-nums">
+                            <span className="block text-display leading-none tabular-nums">
                                 {so(ketQua.correct)}/{so(ketQua.total)}
                             </span>{' '}
                             <span className="mt-1 block text-title">{t('doc.cauDung')}</span>
@@ -187,7 +187,7 @@ export function CauHoiTungCau({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiX
                         <form id={`${id}-f`} onSubmit={nopForm} className="min-h-0 flex-1 overflow-y-auto px-5 pb-4 md:px-6 md:pt-3">
                             {vt === 0 && lanTruoc && !kq && <p className="mb-1 text-label text-ink-2 tabular-nums">{t('doc.lanTruoc', { x: so(lanTruoc.correct), n: so(lanTruoc.total) })}</p>}
                             {q.kind === 'vocab' && <p className="mb-1 text-label text-ink-2">{t('doc.tuVungHuongDan')}</p>}
-                            <h2 ref={dau} id={`${id}-h`} tabIndex={-1} lang="de" className="font-display text-title leading-snug font-bold break-words outline-none md:text-[1.375rem]">
+                            <h2 ref={dau} id={`${id}-h`} tabIndex={-1} lang="de" className="font-display text-title leading-snug font-bold break-words outline-none">
                                 {q.type === 'gap' ? q.question.split(/_{3,}/).join(CHO_TRONG) : q.question}
                             </h2>
                             <div className="mt-3">

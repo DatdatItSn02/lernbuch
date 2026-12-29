@@ -200,7 +200,7 @@ function TraLai() {
             {o.map((x) => (
                 <li key={x.to}>
                     <Link to={x.to} className="flex min-h-14 items-center gap-3 rounded-md border border-line bg-sheet px-3 leading-tight font-bold transition-colors duration-200 hover:border-line-strong">
-                        <span className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-tim-tint">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-sm bg-tim-tint">
                             <x.Hinh size={20} aria-hidden="true" />
                         </span>
                         {x.ten}

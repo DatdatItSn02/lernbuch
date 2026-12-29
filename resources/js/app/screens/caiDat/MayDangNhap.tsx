@@ -96,7 +96,7 @@ export function MayDangNhap() {
                         const Hinh = HINH[p.device_type] ?? Laptop;
                         return (
                             <li key={`${p.last_active_at}-${i}`} className="flex items-center gap-3 py-2.5">
-                                <span aria-hidden="true" className={`grid size-10 shrink-0 place-items-center rounded-[10px] ${p.is_current ? 'bg-tim-tint' : 'bg-sunken'}`}>
+                                <span aria-hidden="true" className={`grid size-10 shrink-0 place-items-center rounded-sm ${p.is_current ? 'bg-tim-tint' : 'bg-sunken'}`}>
                                     <Hinh size={20} />
                                 </span>
                                 <div className="min-w-0 flex-1">

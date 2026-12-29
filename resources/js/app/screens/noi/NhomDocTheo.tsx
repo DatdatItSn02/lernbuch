@@ -129,7 +129,7 @@ function Nhom({ d }: { d: ChiTietNhomDocTheo }) {
             ) : (
                 <section
                     aria-labelledby={`${id}-cau`}
-                    className={`${LE} py-6 lg:py-9`}
+                    className={`${LE} py-6`}
                 >
                     <h2 id={`${id}-cau`} className="sr-only">
                         {t("docTheo.viTri", {
@@ -137,7 +137,7 @@ function Nhom({ d }: { d: ChiTietNhomDocTheo }) {
                             n: so(ds.length),
                         })}
                     </h2>
-                    <p lang="de" className="font-display text-title leading-snug font-bold break-words lg:text-[2rem]">
+                    <p lang="de" className="font-display text-title leading-snug font-bold break-words lg:text-headline">
                         {c.text}
                     </p>
                     <p lang={tiengDich(c.en)} className="mt-1 text-ink-2">

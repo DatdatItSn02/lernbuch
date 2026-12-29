@@ -145,7 +145,7 @@ function CongThuc({ chu, phu }: { chu: string; phu?: ReactNode }) {
                     <Fragment key={i}>
                         {i > 0 && <span className={dau === ' + ' ? 'text-ink-2' : 'sr-only'}>{dau.trim()}</span>}
                         <span
-                            className={`rounded-[10px] px-3 py-2 leading-snug break-words ${
+                            className={`rounded-sm px-3 py-2 leading-snug break-words ${
                                 giong[i] ? MAU_GIONG[giong[i]] : phan.length > 1 && LA_DONG_TU.test(x) ? 'bg-gp-verb-nen text-gp-verb' : 'bg-sunken'
                             }`}
                         >
@@ -162,7 +162,7 @@ function CongThuc({ chu, phu }: { chu: string; phu?: ReactNode }) {
 /** Nhãn đứng trước câu ví dụ (ngôi, giống): ô nhỏ; nhãn là một giống thì có màu của giống đó. */
 function NhanViDu({ chu }: { chu: string }) {
     const g = chu === 'der' || chu === 'die' || chu === 'das' ? MAU_GIONG[chu] : 'bg-sheet text-ink-2';
-    return <span className={`mr-2 rounded-[6px] px-1.5 py-0.5 text-label font-semibold ${g}`}>{chu}</span>;
+    return <span className={`mr-2 rounded-sm px-1.5 py-0.5 text-label font-semibold ${g}`}>{chu}</span>;
 }
 
 /** Các màu bài dùng, cho dòng chú giải ở đầu bài. */
@@ -283,7 +283,7 @@ function Nhom({ loai, nhom, langs }: { loai: 'li' | 'kv' | 'ex'; nhom: Khoi[]; l
     }
     if (loai === 'kv') {
         return (
-            <dl className="mt-3.5 divide-y divide-line rounded-[12px] border border-line bg-sheet px-4 first:mt-0">
+            <dl className="mt-3.5 divide-y divide-line rounded-md border border-line bg-sheet px-4 first:mt-0">
                 {nhom.map((x, n) => {
                     if (x.t !== 'kv') return null;
                     const khoa = tachTieng(x.k ?? '');

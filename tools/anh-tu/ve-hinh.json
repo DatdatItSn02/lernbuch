@@ -1,0 +1,1527 @@
+[
+{
+"card_key": "lw-v-02123-1",
+"de": "das Geburtsdatum",
+"ve": "@cal"
+},
+{
+"card_key": "lw-s-6d70caf81a3dc9c72e83",
+"de": "Welches Datum haben wir?",
+"ve": "@cal"
+},
+{
+"card_key": "lw-s-dcf24e5dc9652908af8c",
+"de": "sämtliche",
+"ve": "@cmp alle"
+},
+{
+"card_key": "lw-v-00814-1",
+"de": "als",
+"ve": "@cmp als"
+},
+{
+"card_key": "lw-x-00141-1",
+"de": "beide",
+"ve": "@cmp beide"
+},
+{
+"card_key": "lw-x-00140-1",
+"de": "einige",
+"ve": "@cmp einige"
+},
+{
+"card_key": "lw-s-9eebc3ba55fed020a609",
+"de": "einige",
+"ve": "@cmp einige"
+},
+{
+"card_key": "lw-v-01113-1",
+"de": "jeder, jede, jedes",
+"ve": "@cmp jeder"
+},
+{
+"card_key": "lw-s-daf41448248166997626",
+"de": "jeder / jede / jedes",
+"ve": "@cmp jeder"
+},
+{
+"card_key": "lw-v-00812-1",
+"de": "mehr",
+"ve": "@cmp mehr"
+},
+{
+"card_key": "lw-s-e85bc7fc5b0f3499f92e",
+"de": "etliche",
+"ve": "@cmp mehr"
+},
+{
+"card_key": "lw-v-00918-1",
+"de": "viel / wenig",
+"ve": "@cmp viel"
+},
+{
+"card_key": "lw-s-36e6b1e411d5fc22a839",
+"de": "wenige",
+"ve": "@cmp wenig"
+},
+{
+"card_key": "lw-v-00813-1",
+"de": "weniger",
+"ve": "@cmp weniger"
+},
+{
+"card_key": "lw-v-00815-1",
+"de": "wie",
+"ve": "@cmp wie"
+},
+{
+"card_key": "lw-v-01867-1",
+"de": "gleich",
+"ve": "@cmp wie"
+},
+{
+"card_key": "lw-v-02181-1",
+"de": "genauso",
+"ve": "@cmp wie"
+},
+{
+"card_key": "lw-v-00711-1",
+"de": "der Süden",
+"ve": "@compass S"
+},
+{
+"card_key": "lw-v-00963-2",
+"de": "der Süden",
+"ve": "@compass S"
+},
+{
+"card_key": "lw-v-00423-1",
+"de": "gestern",
+"ve": "@day -1"
+},
+{
+"card_key": "lw-s-7dc05368b20b1224ab2e",
+"de": "Seit gestern.",
+"ve": "@day -1"
+},
+{
+"card_key": "lw-v-00994-1",
+"de": "vorgestern",
+"ve": "@day -2"
+},
+{
+"card_key": "lw-v-00996-1",
+"de": "vor drei Tagen",
+"ve": "@day -3"
+},
+{
+"card_key": "lw-v-00421-1",
+"de": "heute",
+"ve": "@day 0"
+},
+{
+"card_key": "lw-v-00422-1",
+"de": "morgen",
+"ve": "@day 1"
+},
+{
+"card_key": "lw-s-7d7b5ab6a8f24505ba19",
+"de": "übermorgen",
+"ve": "@day 2"
+},
+{
+"card_key": "lw-v-01520-1",
+"de": "bis spätestens",
+"ve": "@deadline"
+},
+{
+"card_key": "lw-v-02177-1",
+"de": "der Artikel",
+"ve": "@der"
+},
+{
+"card_key": "lw-v-00724-1",
+"de": "abbiegen",
+"ve": "@dir abbiegen"
+},
+{
+"card_key": "lw-v-01305-1",
+"de": "dahin",
+"ve": "@dir dahin"
+},
+{
+"card_key": "lw-v-01306-1",
+"de": "dorthin",
+"ve": "@dir dorthin"
+},
+{
+"card_key": "lw-v-00721-1",
+"de": "geradeaus",
+"ve": "@dir geradeaus"
+},
+{
+"card_key": "lw-v-01304-1",
+"de": "hierhin",
+"ve": "@dir hierhin"
+},
+{
+"card_key": "lw-v-00764-1",
+"de": "hin und zurück",
+"ve": "@dir hinzurück"
+},
+{
+"card_key": "lw-v-00722-1",
+"de": "links",
+"ve": "@dir links"
+},
+{
+"card_key": "lw-v-00637-1",
+"de": "oben",
+"ve": "@dir oben"
+},
+{
+"card_key": "lw-v-01309-1",
+"de": "rauf",
+"ve": "@dir rauf"
+},
+{
+"card_key": "lw-v-01308-1",
+"de": "raus",
+"ve": "@dir raus"
+},
+{
+"card_key": "lw-v-00723-1",
+"de": "rechts",
+"ve": "@dir rechts"
+},
+{
+"card_key": "lw-v-01307-1",
+"de": "rein",
+"ve": "@dir rein"
+},
+{
+"card_key": "lw-v-01310-1",
+"de": "runter",
+"ve": "@dir runter"
+},
+{
+"card_key": "lw-v-01311-1",
+"de": "rüber",
+"ve": "@dir rüber"
+},
+{
+"card_key": "lw-v-00638-1",
+"de": "unten",
+"ve": "@dir unten"
+},
+{
+"card_key": "lw-v-00732-1",
+"de": "zurück",
+"ve": "@dir zurück"
+},
+{
+"card_key": "lw-v-00424-1",
+"de": "halb",
+"ve": "@frac 1/2"
+},
+{
+"card_key": "lw-s-3af0ee0b9098533fba25",
+"de": "ein halber / ein halbes / eine halbe",
+"ve": "@frac 1/2"
+},
+{
+"card_key": "lw-s-f656853cdd16abefdd29",
+"de": "ein Drittel",
+"ve": "@frac 1/3"
+},
+{
+"card_key": "lw-v-00425-1",
+"de": "das Viertel",
+"ve": "@frac 1/4"
+},
+{
+"card_key": "lw-s-38c9794a37cf48fe2ad4",
+"de": "ein Viertel",
+"ve": "@frac 1/4"
+},
+{
+"card_key": "lw-s-20573879c6eb1910a4b7",
+"de": "ein Fünftel",
+"ve": "@frac 1/5"
+},
+{
+"card_key": "lw-s-5df125efbed1cbef8e25",
+"de": "ein Achtel",
+"ve": "@frac 1/8"
+},
+{
+"card_key": "lw-s-8d3d9bd6a376a808f5eb",
+"de": "zwei Siebzehntel",
+"ve": "@frac 2/17"
+},
+{
+"card_key": "lw-s-b1802e8a8b8e7c74e4ea",
+"de": "zwei Fünftel",
+"ve": "@frac 2/5"
+},
+{
+"card_key": "lw-s-d6b8617b58783c82e87d",
+"de": "drei Viertel",
+"ve": "@frac 3/4"
+},
+{
+"card_key": "lw-v-00469-1",
+"de": "nie",
+"ve": "@freq 0"
+},
+{
+"card_key": "lw-v-01001-1",
+"de": "noch nie",
+"ve": "@freq 0"
+},
+{
+"card_key": "lw-s-1b29e483597178109827",
+"de": "niemals",
+"ve": "@freq 0"
+},
+{
+"card_key": "lw-v-00468-1",
+"de": "selten",
+"ve": "@freq 1"
+},
+{
+"card_key": "lw-v-00467-1",
+"de": "manchmal",
+"ve": "@freq 3"
+},
+{
+"card_key": "lw-v-00466-1",
+"de": "oft",
+"ve": "@freq 5"
+},
+{
+"card_key": "lw-v-02180-1",
+"de": "häufig",
+"ve": "@freq 5"
+},
+{
+"card_key": "lw-x-00052-1",
+"de": "meistens",
+"ve": "@freq 6"
+},
+{
+"card_key": "lw-v-00465-1",
+"de": "immer",
+"ve": "@freq 7"
+},
+{
+"card_key": "lw-v-02117-1",
+"de": "gültig ↔ ungültig",
+"ve": "@hop"
+},
+{
+"card_key": "lw-v-01517-1",
+"de": "pro Monat",
+"ve": "@month 0"
+},
+{
+"card_key": "lw-v-01518-1",
+"de": "im Monat",
+"ve": "@month 0"
+},
+{
+"card_key": "lw-v-02077-1",
+"de": "monatlich",
+"ve": "@month 0"
+},
+{
+"card_key": "lw-v-00068-1",
+"de": "null",
+"ve": "@n 0"
+},
+{
+"card_key": "lw-s-c5da88b695059b92a184",
+"de": "null",
+"ve": "@n 0"
+},
+{
+"card_key": "lw-v-00069-1",
+"de": "eins",
+"ve": "@n 1"
+},
+{
+"card_key": "lw-v-01686-1",
+"de": "einmal",
+"ve": "@n 1"
+},
+{
+"card_key": "lw-s-582e19b72dd2e003c7cd",
+"de": "eins",
+"ve": "@n 1"
+},
+{
+"card_key": "lw-s-ec7da7d137a5b4715396",
+"de": "tausend",
+"ve": "@n 1.000"
+},
+{
+"card_key": "lw-s-69d209d90bd83d7b9e9b",
+"de": "eine Million",
+"ve": "@n 1.000.000"
+},
+{
+"card_key": "lw-s-4585c771eec0163f91a3",
+"de": "eine Million",
+"ve": "@n 1.000.000"
+},
+{
+"card_key": "lw-s-6fb0cdb07d37023b8798",
+"de": "eine Milliarde",
+"ve": "@n 1.000.000.000"
+},
+{
+"card_key": "lw-s-87e6fdda01526979611d",
+"de": "eine Billion",
+"ve": "@n 1.000.000.000.000"
+},
+{
+"card_key": "lw-v-00078-1",
+"de": "zehn",
+"ve": "@n 10"
+},
+{
+"card_key": "lw-s-907b03133832e2a10a11",
+"de": "zehn",
+"ve": "@n 10"
+},
+{
+"card_key": "lw-s-aedb3a1401c181be93bf",
+"de": "zehntausend",
+"ve": "@n 10.000"
+},
+{
+"card_key": "lw-v-00113-1",
+"de": "(ein)hundert",
+"ve": "@n 100"
+},
+{
+"card_key": "lw-s-9d90bd7b1af08a15caa5",
+"de": "hundert",
+"ve": "@n 100"
+},
+{
+"card_key": "lw-s-4714a5f8f8fb3e3a6652",
+"de": "hunderttausend",
+"ve": "@n 100.000"
+},
+{
+"card_key": "lw-v-00079-1",
+"de": "elf",
+"ve": "@n 11"
+},
+{
+"card_key": "lw-s-2ddf7b69eb00eee03013",
+"de": "elf",
+"ve": "@n 11"
+},
+{
+"card_key": "lw-v-00080-1",
+"de": "zwölf",
+"ve": "@n 12"
+},
+{
+"card_key": "lw-s-1dd5193662c51cf76652",
+"de": "zwölf",
+"ve": "@n 12"
+},
+{
+"card_key": "lw-v-00081-1",
+"de": "dreizehn",
+"ve": "@n 13"
+},
+{
+"card_key": "lw-s-7d37625510d347c4150d",
+"de": "dreizehn",
+"ve": "@n 13"
+},
+{
+"card_key": "lw-v-00082-1",
+"de": "vierzehn",
+"ve": "@n 14"
+},
+{
+"card_key": "lw-s-cb8da9eb3cd43b7ca5fc",
+"de": "vierzehn",
+"ve": "@n 14"
+},
+{
+"card_key": "lw-v-00083-1",
+"de": "fünfzehn",
+"ve": "@n 15"
+},
+{
+"card_key": "lw-s-fd0cf75b4c47ca4d2a11",
+"de": "fünfzehn",
+"ve": "@n 15"
+},
+{
+"card_key": "lw-v-00084-1",
+"de": "sechzehn",
+"ve": "@n 16"
+},
+{
+"card_key": "lw-s-5aafde07378b5ff21b8d",
+"de": "sechzehn",
+"ve": "@n 16"
+},
+{
+"card_key": "lw-v-00085-1",
+"de": "siebzehn",
+"ve": "@n 17"
+},
+{
+"card_key": "lw-s-ef3a06c3915e24c9744a",
+"de": "siebzehn",
+"ve": "@n 17"
+},
+{
+"card_key": "lw-v-00086-1",
+"de": "achtzehn",
+"ve": "@n 18"
+},
+{
+"card_key": "lw-s-ce103994d551a5ab738a",
+"de": "achtzehn",
+"ve": "@n 18"
+},
+{
+"card_key": "lw-v-00087-1",
+"de": "neunzehn",
+"ve": "@n 19"
+},
+{
+"card_key": "lw-s-7b82255d0920440319db",
+"de": "neunzehn",
+"ve": "@n 19"
+},
+{
+"card_key": "lw-v-00070-1",
+"de": "zwei (zwo)",
+"ve": "@n 2"
+},
+{
+"card_key": "lw-x-00147-1",
+"de": "zweimal",
+"ve": "@n 2"
+},
+{
+"card_key": "lw-s-dc53543b079975896772",
+"de": "zwei",
+"ve": "@n 2"
+},
+{
+"card_key": "lw-v-00088-1",
+"de": "zwanzig",
+"ve": "@n 20"
+},
+{
+"card_key": "lw-s-b3f71c607022d0e483d6",
+"de": "zwanzig",
+"ve": "@n 20"
+},
+{
+"card_key": "lw-s-465adb6b63d0181e3d77",
+"de": "zwanzigtausend",
+"ve": "@n 20.000"
+},
+{
+"card_key": "lw-v-00101-1",
+"de": "einundzwanzig",
+"ve": "@n 21"
+},
+{
+"card_key": "lw-s-3f7c6e45ed727478cf9c",
+"de": "einundzwanzig",
+"ve": "@n 21"
+},
+{
+"card_key": "lw-v-00102-1",
+"de": "zweiundzwanzig",
+"ve": "@n 22"
+},
+{
+"card_key": "lw-s-04f123a52232ef262797",
+"de": "zweiundzwanzig",
+"ve": "@n 22"
+},
+{
+"card_key": "lw-s-88e6ec2863d1d11cd47c",
+"de": "zweihundertzweiundzwanzig",
+"ve": "@n 222"
+},
+{
+"card_key": "lw-v-00103-1",
+"de": "dreiundzwanzig",
+"ve": "@n 23"
+},
+{
+"card_key": "lw-s-260251fc501d14422be7",
+"de": "dreiundzwanzig",
+"ve": "@n 23"
+},
+{
+"card_key": "lw-v-00104-1",
+"de": "vierundzwanzig",
+"ve": "@n 24"
+},
+{
+"card_key": "lw-v-00105-1",
+"de": "fünfundzwanzig",
+"ve": "@n 25"
+},
+{
+"card_key": "lw-v-00071-1",
+"de": "drei",
+"ve": "@n 3"
+},
+{
+"card_key": "lw-v-00893-1",
+"de": "dreimal",
+"ve": "@n 3"
+},
+{
+"card_key": "lw-s-dfdea269f93e0c535baf",
+"de": "drei",
+"ve": "@n 3"
+},
+{
+"card_key": "lw-s-4e4185e856b1bd63392d",
+"de": "drei",
+"ve": "@n 3"
+},
+{
+"card_key": "lw-v-00106-1",
+"de": "dreißig",
+"ve": "@n 30"
+},
+{
+"card_key": "lw-s-4508a9a7256fcc4dc8ec",
+"de": "dreißig",
+"ve": "@n 30"
+},
+{
+"card_key": "lw-v-00072-1",
+"de": "vier",
+"ve": "@n 4"
+},
+{
+"card_key": "lw-s-2920f574385b93dd8b32",
+"de": "vier",
+"ve": "@n 4"
+},
+{
+"card_key": "lw-s-79173d92f9ab7503e0b5",
+"de": "vier",
+"ve": "@n 4"
+},
+{
+"card_key": "lw-v-00107-1",
+"de": "vierzig",
+"ve": "@n 40"
+},
+{
+"card_key": "lw-s-170f489abb20bf949aee",
+"de": "vierzig",
+"ve": "@n 40"
+},
+{
+"card_key": "lw-v-00073-1",
+"de": "fünf",
+"ve": "@n 5"
+},
+{
+"card_key": "lw-s-b157ed698d37be017e07",
+"de": "fünf",
+"ve": "@n 5"
+},
+{
+"card_key": "lw-v-00108-1",
+"de": "fünfzig",
+"ve": "@n 50"
+},
+{
+"card_key": "lw-s-5ab9c4ded60a4de9fa21",
+"de": "fünfzig",
+"ve": "@n 50"
+},
+{
+"card_key": "lw-s-0fa52ffe980013372bc3",
+"de": "fünfzigtausend",
+"ve": "@n 50.000"
+},
+{
+"card_key": "lw-s-d83d5aa50060ad8fcd6e",
+"de": "fünfundfünfzigtausend",
+"ve": "@n 55.000"
+},
+{
+"card_key": "lw-v-00074-1",
+"de": "sechs",
+"ve": "@n 6"
+},
+{
+"card_key": "lw-s-ba34d839635079d12a38",
+"de": "sechs",
+"ve": "@n 6"
+},
+{
+"card_key": "lw-v-00109-1",
+"de": "sechzig",
+"ve": "@n 60"
+},
+{
+"card_key": "lw-s-9dd5edda53277cd27889",
+"de": "sechzig",
+"ve": "@n 60"
+},
+{
+"card_key": "lw-v-00075-1",
+"de": "sieben",
+"ve": "@n 7"
+},
+{
+"card_key": "lw-s-264c74472adf213093b7",
+"de": "sieben",
+"ve": "@n 7"
+},
+{
+"card_key": "lw-v-00110-1",
+"de": "siebzig",
+"ve": "@n 70"
+},
+{
+"card_key": "lw-s-c5825c9562ac060600ba",
+"de": "siebzig",
+"ve": "@n 70"
+},
+{
+"card_key": "lw-v-00076-1",
+"de": "acht",
+"ve": "@n 8"
+},
+{
+"card_key": "lw-s-2c73c4ad9633a2d3e993",
+"de": "acht",
+"ve": "@n 8"
+},
+{
+"card_key": "lw-v-00111-1",
+"de": "achtzig",
+"ve": "@n 80"
+},
+{
+"card_key": "lw-s-832826d2366d090884e3",
+"de": "achtzig",
+"ve": "@n 80"
+},
+{
+"card_key": "lw-v-00077-1",
+"de": "neun",
+"ve": "@n 9"
+},
+{
+"card_key": "lw-s-1282073572f4e552c52f",
+"de": "neun",
+"ve": "@n 9"
+},
+{
+"card_key": "lw-v-00112-1",
+"de": "neunzig",
+"ve": "@n 90"
+},
+{
+"card_key": "lw-s-b70a22e4ca89fac72c93",
+"de": "neunzig",
+"ve": "@n 90"
+},
+{
+"card_key": "lw-s-a1b0b4262ea12636973e",
+"de": "letzte(r, s)",
+"ve": "@ord -1"
+},
+{
+"card_key": "lw-s-93e590708cd67cde0109",
+"de": "vorletzte(r, s)",
+"ve": "@ord -2"
+},
+{
+"card_key": "lw-v-00736-1",
+"de": "erste, zweite, dritte",
+"ve": "@ord 0"
+},
+{
+"card_key": "lw-s-9e061c442d0ae61b7d2e",
+"de": "erste(r, s)",
+"ve": "@ord 1"
+},
+{
+"card_key": "lw-s-145aacafc4c369ce0584",
+"de": "zehnte(r, s)",
+"ve": "@ord 10"
+},
+{
+"card_key": "lw-s-8da1bde742b3ce2711d1",
+"de": "hundertste(r, s)",
+"ve": "@ord 100"
+},
+{
+"card_key": "lw-s-41375da298f88bc53bab",
+"de": "tausendste(r, s)",
+"ve": "@ord 1000"
+},
+{
+"card_key": "lw-s-af553764100953acb631",
+"de": "zehntausendste(r, s)",
+"ve": "@ord 10000"
+},
+{
+"card_key": "lw-s-78fc1f2ddf1494f675e6",
+"de": "millionste(r, s)",
+"ve": "@ord 1000000"
+},
+{
+"card_key": "lw-s-01aa8712e161e4ef1dde",
+"de": "zehnmillionste(r, s)",
+"ve": "@ord 10000000"
+},
+{
+"card_key": "lw-s-8e5aa1674fbe9fc0b88a",
+"de": "elfte(r, s)",
+"ve": "@ord 11"
+},
+{
+"card_key": "lw-s-32232e7239c11784b6b8",
+"de": "zwölfte(r, s)",
+"ve": "@ord 12"
+},
+{
+"card_key": "lw-s-306a43326ecbd0119b07",
+"de": "dreizehnte(r, s)",
+"ve": "@ord 13"
+},
+{
+"card_key": "lw-s-3bf4d74453883eebd2bf",
+"de": "vierzehnte(r, s)",
+"ve": "@ord 14"
+},
+{
+"card_key": "lw-s-efdd8b99f112be1082fe",
+"de": "fünfzehnte(r, s)",
+"ve": "@ord 15"
+},
+{
+"card_key": "lw-s-6963145c52bbfdbc567f",
+"de": "sechzehnte(r, s)",
+"ve": "@ord 16"
+},
+{
+"card_key": "lw-s-ec9e17c25ccb0f48daf4",
+"de": "siebzehnte(r, s)",
+"ve": "@ord 17"
+},
+{
+"card_key": "lw-s-807e2b214bfa5b28ed31",
+"de": "achtzehnte(r, s)",
+"ve": "@ord 18"
+},
+{
+"card_key": "lw-s-1662c5c8374691c378bc",
+"de": "neunzehnte(r, s)",
+"ve": "@ord 19"
+},
+{
+"card_key": "lw-s-0f2bbdeffb58bdf6d33d",
+"de": "zweite(r, s)",
+"ve": "@ord 2"
+},
+{
+"card_key": "lw-s-75a041865a11d2f29e84",
+"de": "zwanzigste(r, s)",
+"ve": "@ord 20"
+},
+{
+"card_key": "lw-s-7d4c8c3ca437ed62c696",
+"de": "zweihunderterste(r, s)",
+"ve": "@ord 201"
+},
+{
+"card_key": "lw-s-0bc0810b5864a8f10785",
+"de": "einundzwanzigste(r, s)",
+"ve": "@ord 21"
+},
+{
+"card_key": "lw-s-1f7e0a3cc53bcafac90c",
+"de": "zweiundzwanzigste(r, s)",
+"ve": "@ord 22"
+},
+{
+"card_key": "lw-s-e6cf605dd49ce182dc20",
+"de": "zweihundertfünfundzwanzigste(r, s)",
+"ve": "@ord 225"
+},
+{
+"card_key": "lw-s-b2707a7492026dbde687",
+"de": "dritte(r, s)",
+"ve": "@ord 3"
+},
+{
+"card_key": "lw-s-a1b455d823a557a36c85",
+"de": "dreißigste(r, s)",
+"ve": "@ord 30"
+},
+{
+"card_key": "lw-s-ab2540daf33e7dd8a831",
+"de": "dreihundertste(r, s)",
+"ve": "@ord 300"
+},
+{
+"card_key": "lw-s-d13d0989d255c7d7bc67",
+"de": "vierte(r, s)",
+"ve": "@ord 4"
+},
+{
+"card_key": "lw-s-3cb3b5c66a4f1806d9d0",
+"de": "vierzigste(r, s)",
+"ve": "@ord 40"
+},
+{
+"card_key": "lw-s-46c5080893f7a6ad1d80",
+"de": "fünfte(r, s)",
+"ve": "@ord 5"
+},
+{
+"card_key": "lw-s-11fa8acadc967dd66423",
+"de": "fünfzigste(r, s)",
+"ve": "@ord 50"
+},
+{
+"card_key": "lw-s-791c4a175f48d5976ca0",
+"de": "sechste(r, s)",
+"ve": "@ord 6"
+},
+{
+"card_key": "lw-s-c201ac0d1d41d09155d3",
+"de": "sechzigste(r, s)",
+"ve": "@ord 60"
+},
+{
+"card_key": "lw-s-375b26e3e9d1d5efbda3",
+"de": "siebte(r, s)",
+"ve": "@ord 7"
+},
+{
+"card_key": "lw-s-5ffaccf8ce6364df10d6",
+"de": "siebzigste(r, s)",
+"ve": "@ord 70"
+},
+{
+"card_key": "lw-s-06c1df90b6688e32710c",
+"de": "achte(r, s)",
+"ve": "@ord 8"
+},
+{
+"card_key": "lw-s-f24e68c062c451305b0a",
+"de": "achtzigste(r, s)",
+"ve": "@ord 80"
+},
+{
+"card_key": "lw-s-48c16eda0682a3f6c3b0",
+"de": "neunte(r, s)",
+"ve": "@ord 9"
+},
+{
+"card_key": "lw-s-37a3026606b6e12e11a0",
+"de": "neunzigste(r, s)",
+"ve": "@ord 90"
+},
+{
+"card_key": "lw-v-00644-1",
+"de": "an",
+"ve": "@prep an"
+},
+{
+"card_key": "lw-v-00645-1",
+"de": "auf",
+"ve": "@prep auf"
+},
+{
+"card_key": "lw-v-00727-1",
+"de": "durch",
+"ve": "@prep durch"
+},
+{
+"card_key": "lw-v-00726-1",
+"de": "entlang",
+"ve": "@prep entlang"
+},
+{
+"card_key": "lw-v-00714-1",
+"de": "gegenüber",
+"ve": "@prep gegenüber"
+},
+{
+"card_key": "lw-v-01272-1",
+"de": "hinten",
+"ve": "@prep hinten"
+},
+{
+"card_key": "lw-v-00647-1",
+"de": "hinter",
+"ve": "@prep hinter"
+},
+{
+"card_key": "lw-v-00064-1",
+"de": "in",
+"ve": "@prep in"
+},
+{
+"card_key": "lw-v-00643-1",
+"de": "in",
+"ve": "@prep in"
+},
+{
+"card_key": "lw-v-00646-1",
+"de": "neben",
+"ve": "@prep neben"
+},
+{
+"card_key": "lw-v-00650-1",
+"de": "unter",
+"ve": "@prep unter"
+},
+{
+"card_key": "lw-v-01271-1",
+"de": "vorn",
+"ve": "@prep vorn"
+},
+{
+"card_key": "lw-v-00648-1",
+"de": "zwischen",
+"ve": "@prep zwischen"
+},
+{
+"card_key": "lw-v-00649-1",
+"de": "über",
+"ve": "@prep über"
+},
+{
+"card_key": "lw-v-00440-1",
+"de": "von … bis",
+"ve": "@range"
+},
+{
+"card_key": "lw-v-01057-1",
+"de": "von … bis …",
+"ve": "@range"
+},
+{
+"card_key": "lw-v-00460-1",
+"de": "zuerst",
+"ve": "@seq 1"
+},
+{
+"card_key": "lw-v-00461-1",
+"de": "dann",
+"ve": "@seq 2"
+},
+{
+"card_key": "lw-v-00462-1",
+"de": "danach",
+"ve": "@seq 3"
+},
+{
+"card_key": "lw-v-01988-1",
+"de": "übernächst-",
+"ve": "@seq 3"
+},
+{
+"card_key": "lw-v-00463-1",
+"de": "später",
+"ve": "@seq 4"
+},
+{
+"card_key": "lw-v-00464-1",
+"de": "zuletzt",
+"ve": "@seq 5"
+},
+{
+"card_key": "lw-s-ee4e61960f6244631733",
+"de": "Mitternacht",
+"ve": "@t 0:00"
+},
+{
+"card_key": "lw-s-ebdc69ba525f5db62d07",
+"de": "Es ist zehn Uhr (morgens).",
+"ve": "@t 10:00"
+},
+{
+"card_key": "lw-s-4bb8c695e7a16c98a3cd",
+"de": "zehn Uhr",
+"ve": "@t 10:00"
+},
+{
+"card_key": "lw-s-b3c8a571bd276bd2bde6",
+"de": "halb elf",
+"ve": "@t 10:30"
+},
+{
+"card_key": "lw-s-32025c5d1928c9fedd3a",
+"de": "elf Uhr",
+"ve": "@t 11:00"
+},
+{
+"card_key": "lw-s-56ed3723d6e50587b8a3",
+"de": "zwölf Uhr mittags",
+"ve": "@t 12:00"
+},
+{
+"card_key": "lw-s-4e968875f67b8e803d27",
+"de": "fünf nach zwölf",
+"ve": "@t 12:05"
+},
+{
+"card_key": "lw-s-5497de2ce23d4b2be497",
+"de": "dreizehn Uhr",
+"ve": "@t 13:00"
+},
+{
+"card_key": "lw-s-08c9efcc1accda1bbb13",
+"de": "vierzehn Uhr",
+"ve": "@t 14:00"
+},
+{
+"card_key": "lw-s-4c8faa0ce67d0704e921",
+"de": "fünfzehn Uhr",
+"ve": "@t 15:00"
+},
+{
+"card_key": "lw-s-4859c191caf1a44abd71",
+"de": "sechzehn Uhr",
+"ve": "@t 16:00"
+},
+{
+"card_key": "lw-s-5cf324b0806bc152ea5e",
+"de": "siebzehn Uhr",
+"ve": "@t 17:00"
+},
+{
+"card_key": "lw-s-2014547208a2e55a30cf",
+"de": "achtzehn Uhr",
+"ve": "@t 18:00"
+},
+{
+"card_key": "lw-s-7416c78bb786504ee71d",
+"de": "neunzehn Uhr",
+"ve": "@t 19:00"
+},
+{
+"card_key": "lw-s-4f58cf1343477564c172",
+"de": "ein Uhr",
+"ve": "@t 1:00"
+},
+{
+"card_key": "lw-s-99db4e78676345125a66",
+"de": "zwanzig Uhr",
+"ve": "@t 20:00"
+},
+{
+"card_key": "lw-s-2e482b32f7306dc52182",
+"de": "einundzwanzig Uhr",
+"ve": "@t 21:00"
+},
+{
+"card_key": "lw-s-8ff5421f3bf0308fdebb",
+"de": "zweiundzwanzig Uhr",
+"ve": "@t 22:00"
+},
+{
+"card_key": "lw-s-4b8030b3f5269c53cde7",
+"de": "dreiundzwanzig Uhr",
+"ve": "@t 23:00"
+},
+{
+"card_key": "lw-s-30b7d9609af3b99938c5",
+"de": "zwei Uhr",
+"ve": "@t 2:00"
+},
+{
+"card_key": "lw-s-04ce7eb02c0bea322555",
+"de": "Es ist zwei Uhr.",
+"ve": "@t 2:00"
+},
+{
+"card_key": "lw-s-7007a93c55200c0d44d0",
+"de": "drei Uhr",
+"ve": "@t 3:00"
+},
+{
+"card_key": "lw-s-548a8428500ae046da12",
+"de": "vier Uhr",
+"ve": "@t 4:00"
+},
+{
+"card_key": "lw-s-ac68c196540fb4872a79",
+"de": "Es ist fünf Uhr (abends).",
+"ve": "@t 5:00"
+},
+{
+"card_key": "lw-s-b3e1c71924696fbcc526",
+"de": "fünf Uhr",
+"ve": "@t 5:00"
+},
+{
+"card_key": "lw-s-0258c76ef229c218bb55",
+"de": "Es ist siebzehn Uhr dreißig.",
+"ve": "@t 5:30"
+},
+{
+"card_key": "lw-s-f13b7305968824041dbf",
+"de": "sechs Uhr",
+"ve": "@t 6:00"
+},
+{
+"card_key": "lw-s-66e1f36259bad32d93b2",
+"de": "zwanzig vor sieben",
+"ve": "@t 6:40"
+},
+{
+"card_key": "lw-s-d33e2d6daa548532cde3",
+"de": "sieben Uhr",
+"ve": "@t 7:00"
+},
+{
+"card_key": "lw-s-f1424f33d900bd009392",
+"de": "Um sieben Uhr.",
+"ve": "@t 7:00"
+},
+{
+"card_key": "lw-s-8db8ba287b596a051c5c",
+"de": "acht Uhr",
+"ve": "@t 8:00"
+},
+{
+"card_key": "lw-v-00426-1",
+"de": "vor",
+"ve": "@t 8:50"
+},
+{
+"card_key": "lw-s-d3cd095239d7994c17c3",
+"de": "Es ist neun Uhr.",
+"ve": "@t 9:00"
+},
+{
+"card_key": "lw-s-22881c67dd66feebc4ff",
+"de": "neun Uhr",
+"ve": "@t 9:00"
+},
+{
+"card_key": "lw-v-00427-1",
+"de": "nach",
+"ve": "@t 9:10"
+},
+{
+"card_key": "lw-s-84a733401f184fdf44b8",
+"de": "Es ist zehn nach neun.",
+"ve": "@t 9:10"
+},
+{
+"card_key": "lw-s-49b2b16cac89b261935c",
+"de": "Es ist Viertel nach neun.",
+"ve": "@t 9:15"
+},
+{
+"card_key": "lw-s-49f424615513d18ddca8",
+"de": "Viertel nach neun",
+"ve": "@t 9:15"
+},
+{
+"card_key": "lw-s-8f07bcbe48823b0df0d4",
+"de": "Es ist fünf vor halb zehn.",
+"ve": "@t 9:25"
+},
+{
+"card_key": "lw-s-4e4f9f1b6bd1f836ac8a",
+"de": "Es ist halb zehn.",
+"ve": "@t 9:30"
+},
+{
+"card_key": "lw-s-ccf1948ba3c41b713a2b",
+"de": "Es ist zwanzig vor zehn.",
+"ve": "@t 9:40"
+},
+{
+"card_key": "lw-s-b85b5b5b5c8771bdd9cf",
+"de": "Es ist Viertel vor zehn.",
+"ve": "@t 9:45"
+},
+{
+"card_key": "lw-s-0da51d7fe5c4c6aaef40",
+"de": "Es ist fünf vor zehn.",
+"ve": "@t 9:55"
+},
+{
+"card_key": "lw-v-02073-1",
+"de": "das Prozent",
+"ve": "@txt %"
+},
+{
+"card_key": "lw-s-5029c1eec14fd455ffa5",
+"de": "das Prozent",
+"ve": "@txt %"
+},
+{
+"card_key": "lw-s-d8b1793d3bd59a6544a3",
+"de": "addieren",
+"ve": "@txt +"
+},
+{
+"card_key": "lw-v-00099-1",
+"de": "der Punkt",
+"ve": "@txt ."
+},
+{
+"card_key": "lw-s-b5c4f461eb87b7730fdc",
+"de": "die Ziffer",
+"ve": "@txt 0 – 9"
+},
+{
+"card_key": "lw-s-5d67d769f3c947ccdee9",
+"de": "einfach",
+"ve": "@txt 1 ×"
+},
+{
+"card_key": "lw-s-33e8cf5b9d5c93978165",
+"de": "doppelt / zweifach",
+"ve": "@txt 2 ×"
+},
+{
+"card_key": "lw-s-955372ee9cc9979cf46c",
+"de": "im Jahr 2019",
+"ve": "@txt 2019"
+},
+{
+"card_key": "lw-s-de75e688704115de81e8",
+"de": "dreifach",
+"ve": "@txt 3 ×"
+},
+{
+"card_key": "lw-s-0dc2a81e5482725da00a",
+"de": "der Dezimalpunkt (das Dezimalkomma)",
+"ve": "@txt 3,14"
+},
+{
+"card_key": "lw-s-b1f8d639082c0b774dfb",
+"de": "viermal",
+"ve": "@txt 4 ×"
+},
+{
+"card_key": "lw-s-4088008d5b95a9e1a3fd",
+"de": "vierfach",
+"ve": "@txt 4 ×"
+},
+{
+"card_key": "lw-s-ebff2da4be03cdf3c3ee",
+"de": "fünffach",
+"ve": "@txt 5 ×"
+},
+{
+"card_key": "lw-s-88515a23149ed8c9c53c",
+"de": "fünf und drei Achtel",
+"ve": "@txt 5 ⅜"
+},
+{
+"card_key": "lw-s-488de208f98581df05c2",
+"de": "sechsfach",
+"ve": "@txt 6 ×"
+},
+{
+"card_key": "lw-s-f7ed46e8e7f89cec569d",
+"de": "siebeneinhalb",
+"ve": "@txt 7 ½"
+},
+{
+"card_key": "lw-s-5f0a690a7c001ce0eff5",
+"de": "der 9. September 2014",
+"ve": "@txt 9. 9. 2014"
+},
+{
+"card_key": "lw-s-827aafeaf5eb6bf7ad32",
+"de": "ist gleich",
+"ve": "@txt ="
+},
+{
+"card_key": "lw-v-00100-1",
+"de": "das At-Zeichen",
+"ve": "@txt @"
+},
+{
+"card_key": "lw-s-3b73612ce96068708253",
+"de": "multiplizieren",
+"ve": "@txt ×"
+},
+{
+"card_key": "lw-v-01072-1",
+"de": "der Umlaut",
+"ve": "@txt ä ö ü"
+},
+{
+"card_key": "lw-s-d81935699e49e8170392",
+"de": "dividieren",
+"ve": "@txt ÷"
+},
+{
+"card_key": "lw-s-9ec4feb2afcde0e4a067",
+"de": "subtrahieren",
+"ve": "@txt −"
+},
+{
+"card_key": "lw-s-81db8a6dbfed4ba795ae",
+"de": "die Quadratwurzel",
+"ve": "@txt √"
+},
+{
+"card_key": "lw-v-00067-1",
+"de": "und",
+"ve": "@und"
+},
+{
+"card_key": "lw-v-00568-1",
+"de": "und",
+"ve": "@und"
+},
+{
+"card_key": "lw-v-01863-1",
+"de": "nicht nur … sondern auch",
+"ve": "@und"
+},
+{
+"card_key": "lw-v-00404-1",
+"de": "der Montag",
+"ve": "@wd 1"
+},
+{
+"card_key": "lw-s-3b0cef8125de5154eecf",
+"de": "Montag",
+"ve": "@wd 1"
+},
+{
+"card_key": "lw-s-b4265e2243a86dd42574",
+"de": "montags",
+"ve": "@wd 1"
+},
+{
+"card_key": "lw-v-00405-1",
+"de": "der Dienstag",
+"ve": "@wd 2"
+},
+{
+"card_key": "lw-s-63eb4518e9c330c1fc88",
+"de": "Dienstag",
+"ve": "@wd 2"
+},
+{
+"card_key": "lw-v-00406-1",
+"de": "der Mittwoch",
+"ve": "@wd 3"
+},
+{
+"card_key": "lw-s-7fd1ea239dc025887c09",
+"de": "Mittwoch",
+"ve": "@wd 3"
+},
+{
+"card_key": "lw-v-00407-1",
+"de": "der Donnerstag",
+"ve": "@wd 4"
+},
+{
+"card_key": "lw-s-a89a44ca6b6bff1feb7f",
+"de": "Donnerstag",
+"ve": "@wd 4"
+},
+{
+"card_key": "lw-s-222d20653eb16957f003",
+"de": "am letzten / nächsten Donnerstag",
+"ve": "@wd 4"
+},
+{
+"card_key": "lw-v-00408-1",
+"de": "der Freitag",
+"ve": "@wd 5"
+},
+{
+"card_key": "lw-s-64bc3b1e16fcaa26d9e2",
+"de": "Freitag",
+"ve": "@wd 5"
+},
+{
+"card_key": "lw-v-00409-1",
+"de": "der Samstag",
+"ve": "@wd 6"
+},
+{
+"card_key": "lw-s-631dd39d70569d5fce45",
+"de": "Samstag",
+"ve": "@wd 6"
+},
+{
+"card_key": "lw-s-6c31b736580ffdf2ee39",
+"de": "Sonntag",
+"ve": "@wd 7"
+},
+{
+"card_key": "lw-s-8d5a706d3ed1a93d3313",
+"de": "jeden Sonntag",
+"ve": "@wd 7"
+},
+{
+"card_key": "lw-v-00995-1",
+"de": "letzte Woche",
+"ve": "@week -1"
+},
+{
+"card_key": "lw-s-61d5f9d0dad626701eff",
+"de": "die vorletzte Woche",
+"ve": "@week -2"
+},
+{
+"card_key": "lw-v-01516-1",
+"de": "pro Woche",
+"ve": "@week 0"
+},
+{
+"card_key": "lw-s-04827811fc696b819880",
+"de": "der Wochentag",
+"ve": "@week 0"
+},
+{
+"card_key": "lw-s-8c1a67d64caadf024c4b",
+"de": "die übernächste Woche",
+"ve": "@week 2"
+},
+{
+"card_key": "lw-s-a8e54cbf1a51639ae6cd",
+"de": "zwei Wochen",
+"ve": "@weeks 2"
+},
+{
+"card_key": "lw-s-33237aba0dfe950f05d2",
+"de": "alle zwei Wochen",
+"ve": "@weeks 3"
+},
+{
+"card_key": "lw-v-01126-1",
+"de": "nächstes Jahr",
+"ve": "@year 1"
+}
+]

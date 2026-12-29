@@ -71,6 +71,9 @@ describe('CauHoiCaTrang', () => {
         fireEvent.click(cau(0).getAllByRole('button').find((b) => /xuống/i.test(b.getAttribute('aria-label') ?? '') && !(b as HTMLButtonElement).disabled)!);
         fireEvent.click(cau(0).getByRole('button', { name: 'Kiểm tra' }));
         await waitFor(() => expect(kiem).toHaveBeenCalledWith({ question_id: 4, order: ['B.', 'A.'] }));
+        // 30/12: câu ghép, xếp thứ tự đứng một mình một trang
+        expect(screen.queryByRole('combobox')).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: 'Các câu sau' }));
         const nut = screen.getAllByRole<HTMLButtonElement>('button', { name: 'Kiểm tra' }).at(-1)!;
         fireEvent.change(screen.getByRole('combobox', { name: /Mia/ }), { target: { value: 'y' } });
         expect(nut.disabled).toBe(true);
@@ -113,5 +116,29 @@ describe('CauHoiCaTrang', () => {
         fireEvent.click(within(bao).getByRole('button'));
         expect(await screen.findByRole('heading', { level: 2, name: /^2\/3/ })).toBeTruthy();
         expect(nop).toHaveBeenCalledTimes(2);
+    });
+
+    it('30/12: mỗi trang ba câu, tự bấm qua trang; câu đã làm giữ nguyên khi lật lại; xong thì bấm số câu sai là về trang của câu đó', async () => {
+        const bay = Array.from({ length: 7 }, (_, i) => ({ id: 30 + i, kind: 'detail', question: `Frage ${i + 1}?`, options: ['a', 'b'] })) as unknown as CauHoiDoc[];
+        mo({ kiem: (tl) => Promise.resolve({ question_id: tl.question_id, correct: tl.question_id !== 34, answer: 'a', evidence: null }) as never, nop: (async () => ({ correct: 6, total: 7, results: [] })) as never }, bay);
+        const thay = () => screen.getAllByRole('heading', { level: 3 }).map((x) => x.textContent);
+        const lam3 = async () => {
+            for (const b of screen.getAllByRole('button', { name: 'a' })) fireEvent.click(b);
+            await waitFor(() => expect(screen.getAllByRole<HTMLButtonElement>('button', { name: 'a' }).every((b) => b.disabled)).toBe(true));
+        };
+        expect(thay()).toEqual(['Frage 1?', 'Frage 2?', 'Frage 3?']);
+        expect(screen.getByText('Câu 1–3 trên 7')).toBeTruthy();
+        expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Các câu trước' }).disabled).toBe(true);
+        await lam3();
+        fireEvent.click(screen.getByRole('button', { name: 'Các câu sau' }));
+        expect(thay()).toEqual(['Frage 4?', 'Frage 5?', 'Frage 6?']);
+        fireEvent.click(screen.getByRole('button', { name: 'Các câu trước' }));
+        expect(screen.getAllByRole<HTMLButtonElement>('button', { name: 'a' }).every((b) => b.disabled)).toBe(true);
+        fireEvent.click(screen.getByRole('button', { name: 'Các câu sau' }));
+        await lam3();
+        fireEvent.click(screen.getByRole('button', { name: 'Các câu sau' }));
+        fireEvent.click(screen.getByRole('button', { name: 'a' }));
+        fireEvent.click(await screen.findByRole('button', { name: 'Câu 5/7' }));
+        expect(thay()).toEqual(['Frage 4?', 'Frage 5?', 'Frage 6?']);
     });
 });

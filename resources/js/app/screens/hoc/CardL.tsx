@@ -1,4 +1,4 @@
-import { CirclePause } from 'lucide-react';
+import { CirclePause, RotateCcw } from 'lucide-react';
 import { useState } from 'react';
 import { NutGiaiThichTu } from '../../components/ai/NutGiaiThichTu';
 import { DangTungDong } from '../../components/Article';
@@ -39,7 +39,7 @@ export function CardL(props: CardProps) {
 
     return (
         <>
-            <main className="mx-auto flex w-full max-w-[640px] flex-1 flex-col justify-center px-4 pt-1 pb-3 lg:max-w-[60rem]">
+            <main className="mx-auto flex w-full max-w-[640px] flex-1 flex-col justify-center px-4 pt-1 pb-3 lg:max-w-[52rem]">
                 <article data-the-l data-lat={lat} data-co-anh={card.image_url ? '' : undefined} className="lb-the-hoc lb-doi flex flex-col rounded-lg bg-sheet p-4 shadow-raised md:p-6">
                     {/* Máy tính (29/12): ảnh chiếm nửa trái của thẻ, chữ ở nửa phải */}
                     {card.image_url && (
@@ -52,6 +52,11 @@ export function CardL(props: CardProps) {
                         <div className="flex shrink-0 gap-1.5">
                             <AudioButton text={card.front} url={card.audio} shortcut="P" iconOnly />
                             <AudioButton text={card.front} url={card.audio} slow shortcut="S" iconOnly />
+                            {revealed && !reviewing && (
+                                <button type="button" onClick={props.onHide} aria-label={t('hoc.latLai')} title={t('hoc.latLai')} className="grid size-11 place-items-center rounded-md border border-line-strong transition-colors duration-200 hover:bg-sunken">
+                                    <RotateCcw size={18} aria-hidden="true" />
+                                </button>
+                            )}
                         </div>
                     </div>
                     <div aria-hidden="true" className="lb-gian" data-lat={lat} />
@@ -117,7 +122,7 @@ export function CardL(props: CardProps) {
             </main>
 
             <footer className="sticky bottom-0 z-10 border-t border-line bg-sheet pb-[env(safe-area-inset-bottom)]">
-                <div className="mx-auto max-w-[640px] px-4 py-3 lg:max-w-[60rem]">
+                <div className="mx-auto max-w-[640px] px-4 py-3 lg:max-w-[52rem]">
                     {reviewing ? (
                         <button type="button" onClick={props.onBack} className="flex min-h-14 w-full items-center justify-center gap-3 rounded-md border-[1.5px] border-line-strong bg-sheet font-bold hover:bg-sunken">
                             {t('hoc.veTheDangHoc')} <Kbd>→</Kbd>

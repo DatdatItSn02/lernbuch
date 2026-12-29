@@ -22,21 +22,20 @@ function KhungAnh({ anh, sizes, uuTien, className }: { anh: string; sizes: strin
 }
 
 /**
- * Đợt 19: ô một kỹ năng của màn Kỹ năng: ảnh ở trên, tên Đức ở dưới; nghiêng nhẹ, rê chuột thì thẳng lại. Đợt 27 (người dùng
+ * Đợt 19: ô một kỹ năng của màn Kỹ năng: ảnh ở trên, tên Đức ở dưới; 30/12: đứng thẳng hàng, không còn nghiêng. Đợt 27 (người dùng
  * 23/12): không còn chữ nhỏ dưới tên; tên theo ngôn ngữ giao diện (ten) chỉ cho trình đọc màn hình.
  */
-export function OKyNang({ to, anh, duc, ten, nenLuyen, goc, rong = false }: { to: string; anh: string; duc: string; ten: string; nenLuyen: boolean; goc: number; rong?: boolean }) {
+export function OKyNang({ to, anh, duc, ten, nenLuyen, rong = false }: { to: string; anh: string; duc: string; ten: string; nenLuyen: boolean; rong?: boolean }) {
     return (
         <Link
             to={to}
             data-o-ky-nang
-            style={{ '--goc': `${goc}deg` } as React.CSSProperties}
-            className={`flex h-full flex-col overflow-hidden rounded-md border border-line bg-paper shadow-sheet [rotate:var(--goc)] hover:-translate-y-1 hover:shadow-raised hover:[rotate:0deg] focus-visible:[rotate:0deg] ${NHAC} ${VIEN_FOCUS}`}
+            className={`flex h-full flex-col overflow-hidden rounded-md border border-line bg-paper shadow-sheet hover:-translate-y-1 hover:shadow-raised ${NHAC} ${VIEN_FOCUS}`}
         >
             <KhungAnh anh={anh} sizes={rong ? '50vw' : '(min-width: 768px) 25vw, 50vw'} uuTien className={`aspect-[4/3] ${rong ? 'md:aspect-[5/2]' : ''}`} />
             <span className="flex flex-1 items-center justify-between gap-1.5 px-3 pt-2.5 pb-3">
                 <span className="min-w-0">
-                    <span lang="de" className="block font-display text-[1.25rem] leading-tight font-extrabold break-words">
+                    <span lang="de" className="block font-display text-title leading-tight font-extrabold break-words">
                         {duc}
                     </span>{' '}
                     <span className="sr-only">{ten}</span>{' '}
@@ -56,7 +55,7 @@ export function OThiThu() {
             className={`grid grid-cols-[1fr_7rem] overflow-hidden rounded-md bg-box text-on-box hover:-translate-y-1 hover:shadow-raised md:grid-cols-[1fr_12rem] ${NHAC} ${VIEN_FOCUS}`}
         >
             <span className="block px-4 pt-4 pb-5">
-                <span lang="de" className="block font-display text-[1.5rem] leading-tight font-extrabold">
+                <span lang="de" className="block font-display text-headline leading-tight font-extrabold">
                     {TEN_DUC}
                 </span>{' '}
                 <span className="mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-sm bg-nhan px-4 text-label font-bold text-on-nhan">

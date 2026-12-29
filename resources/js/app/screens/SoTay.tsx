@@ -158,7 +158,7 @@ export function SoTay() {
                                         }
                                     >
                                         {the.bookmark.note && (
-                                            <p className="mt-1.5 flex w-fit items-start gap-1.5 rounded-[8px] bg-gp-nho-nen px-2 py-1 text-label">
+                                            <p className="mt-1.5 flex w-fit items-start gap-1.5 rounded-sm bg-gp-nho-nen px-2 py-1 text-label">
                                                 <NotebookPen size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
                                                 <span className="min-w-0 break-words whitespace-pre-line">
                                                     <span className="sr-only">{t('soTay.ghiChuRieng')} </span>
@@ -182,7 +182,7 @@ export function SoTay() {
                 ].map((x) => (
                     <li key={x.to}>
                         <Link to={x.to} state={{ tu }} className="flex min-h-14 items-center gap-3 rounded-md border border-line bg-sheet px-3 leading-tight font-bold transition-colors duration-200 hover:border-line-strong">
-                            <span className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-tim-tint">
+                            <span className="grid size-9 shrink-0 place-items-center rounded-sm bg-tim-tint">
                                 <x.Hinh size={20} aria-hidden="true" />
                             </span>
                             {x.ten}

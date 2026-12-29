@@ -62,3 +62,30 @@ export function xepMan(ds: Pick<Phan, 'rong' | 'nua' | 'ca'>[], tran: number): n
     }
     return ra;
 }
+
+/**
+ * Bài đọc trên máy tính (30/12): gom các đoạn liền nhau thành trang không cao hơn `tran` (px); đoạn cao hơn cả trang thì đứng riêng. Tiêu đề phụ
+ * không nằm trơ ở cuối trang; trang cuối chỉ còn một mẩu ngắn thì nhập vào trang trước khi quá không đáng kể.
+ */
+export function chiaTrang(cao: number[], tran: number, laDe: boolean[] = [], cach = 16): number[][] {
+    const ra: number[][] = [];
+    let tong = 0;
+    cao.forEach((c, i) => {
+        const cuoi = ra[ra.length - 1];
+        // Tiêu đề phụ đi cùng đoạn kế
+        const can = c + (laDe[i] && i + 1 < cao.length ? cach + Math.min(cao[i + 1], tran / 3) : 0);
+        if (cuoi && tong + cach + can <= tran) {
+            cuoi.push(i);
+            tong += cach + c;
+        } else {
+            ra.push([i]);
+            tong = c;
+        }
+    });
+    if (ra.length > 1) {
+        const [a, b] = ra.slice(-2);
+        const t = (g: number[]) => g.reduce((n, i) => n + cao[i] + cach, -cach);
+        if (t(a) + cach + t(b) <= tran * 1.12) ra.splice(-2, 2, [...a, ...b]);
+    }
+    return ra;
+}

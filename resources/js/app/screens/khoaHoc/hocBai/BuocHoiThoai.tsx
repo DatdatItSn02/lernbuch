@@ -38,8 +38,8 @@ export function BuocHoiThoai({
                     <ChuMd chu={hoi.canh} />
                 </p>
             )}
-            <div className={kin ? "mt-4 flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg bg-box text-on-box" : "-mx-5 mt-4 bg-box text-on-box sm:mx-0 sm:rounded-lg"}>
-                <div className={kin ? "min-h-0 flex-1 overflow-y-auto overscroll-contain px-7 py-6 [scrollbar-color:var(--color-box-2)_transparent]" : "px-5 py-4"}>
+            <div className={kin ? "mt-3 flex min-h-0 max-h-[36rem] flex-1 flex-col overflow-hidden rounded-lg bg-box text-on-box" : "-mx-5 mt-4 bg-box text-on-box sm:mx-0 sm:rounded-lg"}>
+                <div className={kin ? "min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-5 [scrollbar-color:var(--color-box-2)_transparent]" : "px-5 py-4"}>
                     <div className="mx-auto max-w-[62rem]">
                         {clip?.audio_url && (
                             <NgheFile

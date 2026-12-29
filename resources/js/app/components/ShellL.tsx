@@ -141,7 +141,7 @@ export function ShellL({ children }: { children: ReactNode }) {
             <a href="#noi-dung" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-sheet focus:px-4 focus:py-2">
                 {t('khung.boQua')}
             </a>
-            <header className="sticky top-0 z-20 border-b border-line bg-paper print:hidden">
+            <header className="lb-bo-cu sticky top-0 z-20 border-b border-line bg-paper print:hidden">
                 <div className="relative mx-auto flex h-14 max-w-[var(--sheet-max)] items-center gap-3 px-4 md:h-16 md:gap-6 md:px-6">
                     <span className="flex items-center gap-2">
                         <NavLink to="/hom-nay" className="lb-logo text-title text-ink">

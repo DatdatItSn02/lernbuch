@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import { chupDu, dangNhap, emailHoc } from './phien';
-import { laCaTrang, moCauHoi, thuCauHoi } from './tungCau';
+import { laCaTrang, moCauHoi, sangChang, thuCauHoi } from './tungCau';
 
 // G5 tuần 5, mục tự kiểm 11 trên trình duyệt thật, hai cỡ màn hình, tài khoản 29 (NguoiHocThuSeeder xoá tiến độ bài đọc và
 // sổ tay mỗi lần chạy; bài mẫu ở NoiDungThuSeeder::baiDocMau): từ Bài tập vào Bài đọc; lọc Tin; mở "Im Supermarkt", bấm chữ
@@ -105,10 +105,13 @@ test('vào Bài đọc từ Bài tập; lọc Tin; đọc "Im Supermarkt", tra c
     await chonBangPhim(page, 'Was findet Anna nicht?', 'die Milch');
     await chonBangPhim(page, 'Wie bezahlt Anna?', 'bar');
     await expect(page.getByRole('heading', { name: '2/3 câu đúng' })).toBeVisible();
+    // Máy tính: bấm số của câu sai thì về đúng câu đó
+    if (await laCaTrang(page)) await page.getByRole('button', { name: 'Câu 3/3' }).click();
     await expect(page.getByText('Wie bezahlt Anna?').first()).toBeVisible();
     await kiem(page, info, 'bai');
     await thuCauHoi(page);
 
+    await sangChang(page, /^Bài đọc/);
     // Nộp xong đã là đã đọc; bỏ rồi đánh dấu lại
     const nut = page.getByRole('button', { name: 'Đã đọc (bấm để bỏ)' });
     await expect(nut).toHaveAttribute('aria-pressed', 'true');

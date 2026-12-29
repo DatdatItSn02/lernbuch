@@ -85,7 +85,8 @@ export function BaiNguPhap() {
     }
     const nhom = tachPhan(bai.blocks);
     // Máy tính (29/12): mỗi lúc vài điểm vừa một màn (lib/xepPhan.ts), chọn ở mục lục bên trái; điện thoại vẫn đọc nối tiếp cả bài
-    const man = xepMan(nhom, Math.max(520, window.innerHeight - 220));
+    // 30/12: phần bài rộng 47rem nên các điểm xếp một cột, dễ đọc hơn hai cột hẹp
+    const man = xepMan(nhom.map((x) => ({ ...x, rong: true })), Math.max(520, window.innerHeight - 220));
     const iMan = Math.min(manNay.slug === slug ? manNay.i : 0, man.length - 1);
     const cot = rong ? man[iMan] : [nhom.map((_, i) => i)];
     const hien = cot.flat();
@@ -122,7 +123,7 @@ export function BaiNguPhap() {
                                             }}
                                             className={`inline-flex min-h-11 w-full items-center gap-2.5 rounded-md py-1.5 pr-3.5 pl-2.5 text-label leading-snug font-semibold transition-colors duration-200 max-lg:whitespace-nowrap ${rong && hien.includes(i + dauTien) ? 'bg-on-box text-box' : 'bg-on-box/10 hover:bg-on-box/18'}`}
                                         >
-                                            <OSo so={i + 1} className="size-6 rounded-[7px] bg-nhan text-label text-on-nhan" />
+                                            <OSo so={i + 1} className="size-6 rounded-sm bg-nhan text-label text-on-nhan" />
                                             <span className="min-w-0">{chuMucLuc(p.chu)}</span>
                                         </a>
                                     </li>
@@ -145,7 +146,7 @@ export function BaiNguPhap() {
                     {cot.map((c, i) => (
                         <div key={i} className="grid min-w-0 content-start gap-4">
                             {c.map((k) => (
-                                <div key={k} className="min-w-0 rounded-lg border border-line bg-sheet p-4 md:p-6 lg:p-7">
+                                <div key={k} className="min-w-0 rounded-lg border border-line bg-sheet p-4 md:p-6">
                                     <KhoiNguPhap
                                         khoi={nhom[k].khoi}
                                         tu={nhom[k].tu}
@@ -251,8 +252,8 @@ function XuongBai() {
                 <Xuong className="h-11 w-36" />
             </div>
             <Xuong className="mt-8 h-8 w-1/2" />
-            <Xuong className="mt-4 h-52 rounded-[12px]" />
-            <Xuong className="mt-4 h-20 rounded-[12px]" />
+            <Xuong className="mt-4 h-52 rounded-md" />
+            <Xuong className="mt-4 h-20 rounded-md" />
         </KhungXuong>
     );
 }

@@ -168,7 +168,7 @@ function MotCau({ cau: c, khach, daBo, dat, noiNay }: { cau: Cau; khach: boolean
 /** Một câu trả lời: dấu và nền màu nói đúng hay sai, nhãn chữ chỉ dành cho trình đọc màn hình. */
 function TraLoi({ Hinh, nhan, chu, mau, children }: { Hinh: LucideIcon; nhan: string; chu: string | null; mau: string; children?: ReactNode }) {
     return (
-        <div className={`flex items-start gap-2 rounded-[8px] px-2.5 py-1.5 ${mau}`}>
+        <div className={`flex items-start gap-2 rounded-sm px-2.5 py-1.5 ${mau}`}>
             <dt className="mt-[0.2em] shrink-0">
                 <Hinh size={18} strokeWidth={2.75} aria-hidden="true" />
                 <span className="sr-only">{nhan}</span>

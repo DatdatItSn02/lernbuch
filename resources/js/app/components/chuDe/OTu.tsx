@@ -99,7 +99,7 @@ export function OTu({ the, che, moRa }: { the: TheTomTat; che: Che; moRa: () => 
                     </p>
                 )}
             </div>
-            {che !== 'vi' && <AnhNho the={the} className="rounded-[9px]" />}
+            {che !== 'vi' && <AnhNho the={the} className="rounded-sm" />}
             {che !== 'de' && (
                 <button
                     type="button"

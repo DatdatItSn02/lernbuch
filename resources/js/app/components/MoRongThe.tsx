@@ -54,7 +54,7 @@ export function KhoiMoRong({ m }: { m: MoRong }) {
                     <h2 className={TEN_PHAN}>{t('theTu.cumTu')}</h2>
                     <ul className="flex flex-wrap gap-1.5">
                         {m.cumTu.map((c) => (
-                            <li key={c} lang="de" className="max-w-full rounded-[8px] bg-sunken px-2.5 py-1.5 text-label leading-snug font-semibold break-words">
+                            <li key={c} lang="de" className="max-w-full rounded-sm bg-sunken px-2.5 py-1.5 text-label leading-snug font-semibold break-words">
                                 {c}
                             </li>
                         ))}

@@ -291,7 +291,7 @@ function BangDiem({ kq }: { kq: KetQuaPhatAm }) {
             {am && (
                 <ul id={`${id}-am`} lang="de-fonipa" className="lb-doi mt-2 flex flex-wrap gap-1 text-label tabular-nums">
                     {am.map((p, i) => (
-                        <li key={i} className={`rounded-[6px] px-1.5 py-1 ${p.score < AM_YEU ? 'bg-danger-tint font-semibold text-danger-ink' : 'border border-line bg-sheet'}`}>
+                        <li key={i} className={`rounded-sm px-1.5 py-1 ${p.score < AM_YEU ? 'bg-danger-tint font-semibold text-danger-ink' : 'border border-line bg-sheet'}`}>
                             {p.p} {p.score}
                         </li>
                     ))}
@@ -301,7 +301,7 @@ function BangDiem({ kq }: { kq: KetQuaPhatAm }) {
     );
 }
 
-const NHAN_TU = 'inline-flex min-h-9 flex-wrap items-center gap-x-1.5 rounded-[8px] border px-2.5 py-1';
+const NHAN_TU = 'inline-flex min-h-9 flex-wrap items-center gap-x-1.5 rounded-sm border px-2.5 py-1';
 
 function TuAzure({ w, mo, hang, onBam }: { w: TuCham; mo: boolean; hang: string; onBam: () => void }) {
     const loi = w.error !== 'none' ? t(`phatAm.loi_${w.error}` as Khoa) : null;

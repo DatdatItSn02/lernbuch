@@ -56,7 +56,7 @@ export function DauKetQua({ b, className = '' }: { b: BaiThuVien; className?: st
     return (
         <span
             aria-hidden="true"
-            className={`inline-flex h-7 min-w-7 shrink-0 items-center justify-center gap-1 rounded-[8px] px-1.5 text-label font-bold tabular-nums ${b.xong && !thap ? 'bg-gp-meo-nen text-success-ink' : thap ? 'bg-sunken text-ink' : 'bg-sheet text-ink-2'} ${className}`}
+            className={`inline-flex h-7 min-w-7 shrink-0 items-center justify-center gap-1 rounded-sm px-1.5 text-label font-bold tabular-nums ${b.xong && !thap ? 'bg-gp-meo-nen text-success-ink' : thap ? 'bg-sunken text-ink' : 'bg-sheet text-ink-2'} ${className}`}
         >
             {!b.xong ? <Lock size={16} /> : !thap && <Check size={16} strokeWidth={3} />}
             {b.xong && b.ketQua && <span data-ket-qua={thap ? 'thap' : 'dat'}>{b.ketQua}</span>}

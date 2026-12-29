@@ -57,7 +57,7 @@ export function HomNayL() {
 
     if (!d) {
         return (
-            <div className="md:-mt-6">
+            <div className="lb-bo-cu md:-mt-6">
                 <h1 className="sr-only">{t('khung.homNay')}</h1>
                 {loi ? (
                     <div className={`${LE} pt-6`}>
@@ -85,7 +85,7 @@ export function HomNayL() {
     const coBai = tiep !== null || d.course?.level === null;
 
     return (
-        <div data-hom-nay-l className="md:-mt-6">
+        <div data-hom-nay-l className="lb-bo-cu md:-mt-6">
             <DaiDieuKhoan />
             <DaiBaoMoBan />
             {anh ? (

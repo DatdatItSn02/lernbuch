@@ -85,14 +85,14 @@ function TaiChuong({ ma }: { ma: string }) {
                 <div className={`mt-1 grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 gap-y-4 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-x-6 ${c.grammar.length > 0 ? 'lg:grid-cols-[17rem_minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-x-7' : 'lg:grid-cols-[17rem_minmax(0,1fr)]'}`}>
                     <div className="relative min-h-26 overflow-hidden rounded-md md:min-h-52 md:rounded-lg">
                         <BiaLon b={biaChuong(c.code)} nhan={so(soChuong(c.code))} sizes="(min-width: 64rem) 17rem, 13rem" uuTien />
-                        <span aria-hidden="true" className="absolute top-2 left-2 grid h-8 min-w-8 place-items-center rounded-[9px] bg-nhan px-1.5 font-display font-extrabold text-on-nhan tabular-nums md:top-3 md:left-3 md:h-9 md:min-w-9 md:text-title">
+                        <span aria-hidden="true" className="absolute top-2 left-2 grid h-8 min-w-8 place-items-center rounded-sm bg-nhan px-1.5 font-display font-extrabold text-on-nhan tabular-nums md:top-3 md:left-3 md:h-9 md:min-w-9 md:text-title">
                             {so(soChuong(c.code))}
                         </span>
                     </div>
                     {/* Điện thoại: tên cạnh ảnh, tiến độ và nút xuống hàng dưới hết bề ngang */}
                     <div className="contents md:flex md:min-w-0 md:flex-col md:items-start">
                         <div className="min-w-0 self-center md:self-auto">
-                            <h1 lang="de" className="text-headline leading-tight font-bold break-words hyphens-auto md:text-[calc(2rem*var(--type-scale))]">
+                            <h1 lang="de" className="text-headline leading-tight font-bold break-words hyphens-auto">
                                 {c.title_de}
                             </h1>
                             {phu && <p className="mt-1 leading-snug text-on-box-2 md:mt-1.5">{phu}</p>}
@@ -144,7 +144,7 @@ function TaiChuong({ ma }: { ma: string }) {
                                     return (
                                         <section key={g.n} aria-labelledby={`${uid}-n${g.n}`} data-nhom={g.n}>
                                             <h2 id={`${uid}-n${g.n}`} className="flex items-center gap-2.5 text-title font-bold">
-                                                <span aria-hidden="true" className={`grid size-7 place-items-center rounded-[8px] text-label ${het ? 'bg-gp-meo-nen text-success-ink' : 'bg-ink text-paper'}`}>
+                                                <span aria-hidden="true" className={`grid size-7 place-items-center rounded-sm text-label ${het ? 'bg-gp-meo-nen text-success-ink' : 'bg-ink text-paper'}`}>
                                                     {het ? <Check size={17} strokeWidth={3} /> : g.n}
                                                 </span>
                                                 {t(`khoaHoc.nhomPhanNgan.${g.n}` as Khoa)}

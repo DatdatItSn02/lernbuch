@@ -33,7 +33,7 @@ export function ChuDeIndex({ kieu = 'chu-de' }: { kieu?: Kieu }) {
                         key={ma}
                         to={KIEU[ma].duong}
                         aria-current={on ? 'page' : undefined}
-                        className={`inline-flex min-h-11 items-center justify-center rounded-[10px] px-3.5 text-label font-bold whitespace-nowrap transition-colors duration-200 ${on ? 'bg-sheet text-ink shadow-raised' : 'text-ink-2 hover:text-ink'}`}
+                        className={`inline-flex min-h-11 items-center justify-center rounded-sm px-3.5 text-label font-bold whitespace-nowrap transition-colors duration-200 ${on ? 'bg-sheet text-ink shadow-raised' : 'text-ink-2 hover:text-ink'}`}
                     >
                         {t(KIEU[ma].chu)}
                     </Link>

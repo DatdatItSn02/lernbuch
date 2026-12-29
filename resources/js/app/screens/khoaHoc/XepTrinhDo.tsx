@@ -144,7 +144,7 @@ export function XepTrinhDo() {
                 {c && dang && <p className="mt-1 text-label text-ink-2">{t('xepTrinhDo.viTri', { cap: tenCap(dang.level), i: so(dang.vt + 1), n: so(dang.cau.length) })}</p>}
             </header>
 
-            <main className={`${KHUNG} flex-1 pt-3 pb-8 lg:flex lg:flex-col lg:justify-center lg:text-[1.125rem]`}>
+            <main className={`${KHUNG} flex-1 pt-3 pb-8 lg:flex lg:flex-col lg:justify-center`}>
                 {buoc === 'mo-dau' && (
                     <div className="lg:grid lg:grid-cols-2 lg:items-center lg:gap-12">
                         <div aria-hidden="true" className="mb-5 h-40 rounded-lg bg-sunken bg-cover bg-center lg:mb-0 lg:h-[min(28rem,56dvh)]" style={{ backgroundImage: 'url(/img/chang/2-1600.jpg)' }} />
@@ -194,7 +194,7 @@ export function XepTrinhDo() {
                             </p>
                         )}
                         <fieldset>
-                            <legend ref={de} tabIndex={-1} lang="de" className="text-title font-bold break-words outline-none lg:text-[2.125rem] lg:leading-tight">
+                            <legend ref={de} tabIndex={-1} lang="de" className="text-title font-bold break-words outline-none lg:text-headline">
                                 {tachDe(c.prompt).map((m, i) =>
                                     m.kieu === 'dam' ? (
                                         <strong key={i}>{m.chu}</strong>

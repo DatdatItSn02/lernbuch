@@ -16,15 +16,15 @@ const HOP: Record<LoaiGhiChu | 'tom-tat' | 'nhac-lai' | 'loi-hay-gap', { nhan: K
 export function HopGhiChu({ loai, lang, children }: { loai: keyof typeof HOP | null; lang?: string; children: ReactNode }) {
     if (!loai) {
         return (
-            <aside lang={lang} className="mt-3.5 rounded-[12px] bg-sunken px-4 py-3 first:mt-0">
+            <aside lang={lang} className="mt-3.5 rounded-md bg-sunken px-4 py-3 first:mt-0">
                 {children}
             </aside>
         );
     }
     const { nhan, Icon, nen, chu } = HOP[loai];
     return (
-        <aside data-ghi-chu={loai} className={`mt-3.5 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 rounded-[12px] px-3.5 py-3 first:mt-0 ${nen}`}>
-            <span className={`mt-0.5 grid size-8 place-items-center rounded-[8px] bg-sheet ${chu}`}>
+        <aside data-ghi-chu={loai} className={`mt-3.5 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 rounded-md px-3.5 py-3 first:mt-0 ${nen}`}>
+            <span className={`mt-0.5 grid size-8 place-items-center rounded-sm bg-sheet ${chu}`}>
                 <Icon size={18} aria-hidden="true" />
             </span>
             <div className="min-w-0">

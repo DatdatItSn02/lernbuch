@@ -19,7 +19,7 @@ export function TieuDeSo({
     const The = cap === 2 ? 'h2' : 'h3';
     return (
         <The id={id} lang={lang} className={`flex scroll-mt-20 items-start gap-3 text-title leading-snug font-bold ${className}`}>
-            <OSo so={so} className="size-8.5 rounded-[9px] bg-tim text-title text-on-tim" />
+            <OSo so={so} className="size-8.5 rounded-sm bg-tim text-title text-on-tim" />
             <span className="min-w-0 pt-[3px] break-words">{children}</span>
         </The>
     );

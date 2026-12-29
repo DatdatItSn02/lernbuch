@@ -45,7 +45,7 @@ export function TeilNoi({
                 {p.y.length > 0 && (
                     <ul lang="de" className="mt-3.5 grid grid-cols-2 gap-2">
                         {p.y.map((y, i) => (
-                            <li key={i} className="grid min-h-14 place-items-center rounded-[10px] border-[1.5px] border-line-strong p-2 text-center font-display text-[1.05rem] leading-snug font-bold">
+                            <li key={i} className="grid min-h-14 place-items-center rounded-sm border-[1.5px] border-line-strong p-2 text-center font-display text-[1.05rem] leading-snug font-bold">
                                 {y}
                             </li>
                         ))}
@@ -53,7 +53,7 @@ export function TeilNoi({
                 )}
                 <div className="mt-[18px]">
                     {daNoiXong && !da ? (
-                        <p data-khoi-ghi data-o="tu-noi" className="rounded-[20px] bg-box px-4 py-3.5 font-semibold text-on-box">
+                        <p data-khoi-ghi data-o="tu-noi" className="rounded-md bg-box px-4 py-3.5 font-semibold text-on-box">
                             {t('thi.noi.daTuNoi')}
                         </p>
                     ) : (

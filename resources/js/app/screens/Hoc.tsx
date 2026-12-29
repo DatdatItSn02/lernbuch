@@ -238,11 +238,12 @@ function Phien({ phien, chuDe, chiOn, onExit }: { phien: PhienHoc; chuDe: string
             if (k === 'arrowleft') return setLookBack((n) => Math.min(done.length, n + 1));
             if (k === 'arrowright') return setLookBack((n) => Math.max(0, n - 1));
             if (!card) return;
-            if ((k === ' ' || k === 'enter') && onControl(e.target)) return;
+            if (k === ' ' && onControl(e.target)) return;
             if (k === ' ' || k === 'spacebar') {
                 e.preventDefault();
                 if (reviewing) return setLookBack(0);
-                return revealed ? doGrade('tot') : setRevealed(true);
+                // 30/12: Space lật ra mặt sau rồi lật lại mặt trước; sang thẻ mới chỉ khi người học tự chấm
+                return setRevealed((x) => !x);
             }
             const g = GRADES.find((x) => x.key === k);
             if (g && revealed) return doGrade(g.id);
@@ -302,6 +303,7 @@ function Phien({ phien, chuDe, chiOn, onExit }: { phien: PhienHoc; chuDe: string
                     focusReveal={done.length > 0}
                     langs={settings.langs}
                     onReveal={() => setRevealed(true)}
+                    onHide={() => setRevealed(false)}
                     onGrade={doGrade}
                     onBack={() => setLookBack(0)}
                     onSuspend={coTamNgung && !reviewing ? () => void tamNgung() : undefined}

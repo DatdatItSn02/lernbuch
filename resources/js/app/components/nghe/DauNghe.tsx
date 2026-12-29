@@ -89,7 +89,7 @@ function TabNghe({ bai, nay }: { bai: BaiNgheChiTiet; nay: CachNghe }) {
                             replace
                             state={state as unknown}
                             aria-current={x.ma === nay ? 'page' : undefined}
-                            className={`flex min-h-11 items-center justify-center rounded-[10px] px-2 text-center text-label leading-tight font-bold transition-colors duration-200 ${x.ma === nay ? 'bg-on-box text-box' : 'text-on-box-2 hover:text-on-box'}`}
+                            className={`flex min-h-11 items-center justify-center rounded-sm px-2 text-center text-label leading-tight font-bold transition-colors duration-200 ${x.ma === nay ? 'bg-on-box text-box' : 'text-on-box-2 hover:text-on-box'}`}
                         >
                             {x.ten}
                         </Link>

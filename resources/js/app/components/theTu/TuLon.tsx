@@ -4,7 +4,7 @@ import { TuDuc } from '../Article';
 
 const CO = {
     the: 'text-[clamp(1.375rem,100cqi/var(--n)/0.6,2rem*var(--type-scale))] min-[56rem]:text-[clamp(1.375rem,100cqi/var(--n)/0.6,2.5rem*var(--type-scale))]',
-    hoc: 'text-[clamp(1.5rem,100cqi/var(--n)/0.58,2.875rem*var(--type-scale))] md:text-[clamp(1.5rem,100cqi/var(--n)/0.58,3.5rem*var(--type-scale))]',
+    hoc: 'text-[clamp(1.5rem,100cqi/var(--n)/0.58,2.25rem*var(--type-scale))]',
 };
 /** Cả mạo từ lẫn từ ngắn hơn chừng này chữ cái thì nằm chung một dòng ở thẻ học. */
 const MOT_DONG = 18;

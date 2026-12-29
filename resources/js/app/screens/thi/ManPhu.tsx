@@ -45,7 +45,7 @@ export function DauPhanThi({ de, m, truoc, onBatDau, tieuDe }: { de: DeThi; m: M
         <TamGiay className="overflow-hidden pt-0">
             <AnhKyNang kyNang={m.skill} sizes="(min-width: 480px) 460px, 100vw" className="-mx-5 mb-[18px] h-[124px]" />
             {truoc && (
-                <p className="mb-3 inline-flex items-center gap-2 rounded-[8px] bg-gp-meo-nen py-1.5 pr-3 pl-2.5 text-[0.9375rem] font-bold text-success-ink">
+                <p className="mb-3 inline-flex items-center gap-2 rounded-sm bg-gp-meo-nen py-1.5 pr-3 pl-2.5 text-[0.9375rem] font-bold text-success-ink">
                     <Check size={20} aria-hidden="true" />
                     {t('thi.vao.daNop', { ten: t(`deLuyen.kyNang.${truoc}`) })}
                 </p>
@@ -125,7 +125,7 @@ export function DangCham({ ds, ai, coMay, tieuDe }: { ds: PhanThi[]; ai: Record<
 const MUC: readonly MucDuc[] = [0, 1, 2];
 const CHU_MUC: Record<MucDuc, 'thi.cham.muc0' | 'thi.cham.muc1' | 'thi.cham.muc2'> = { 0: 'thi.cham.muc0', 1: 'thi.cham.muc1', 2: 'thi.cham.muc2' };
 const NHAN_O = 'text-label font-bold text-ink-2';
-const KHUNG_BAI = 'rounded-[10px] border-[1.5px] px-3.5 py-3 leading-[1.55] whitespace-pre-line';
+const KHUNG_BAI = 'rounded-sm border-[1.5px] px-3.5 py-3 leading-[1.55] whitespace-pre-line';
 
 /** Nghe lại bản ghi của mình ở bước tự chấm (bản ghi chỉ còn khi chưa tải lại trang). */
 function NgheBanGhi({ url, giay }: { url: string | null; giay: number }) {
@@ -200,9 +200,9 @@ export function TuCham({
                             type="button"
                             aria-pressed={co}
                             onClick={() => onDoi({ ...tc, y: tc.y.map((v, i) => (i === k ? !v : v)) })}
-                            className={`grid min-h-12 grid-cols-[28px_minmax(0,1fr)] items-center gap-2.5 rounded-[10px] border-[1.5px] py-2 pr-3 pl-2.5 text-left font-semibold transition-colors duration-150 ${co ? 'border-success-ink bg-gp-meo-nen' : 'border-line'}`}
+                            className={`grid min-h-12 grid-cols-[28px_minmax(0,1fr)] items-center gap-2.5 rounded-sm border-[1.5px] py-2 pr-3 pl-2.5 text-left font-semibold transition-colors duration-150 ${co ? 'border-success-ink bg-gp-meo-nen' : 'border-line'}`}
                         >
-                            <i className={`grid size-7 place-items-center rounded-[7px] border-[1.5px] ${co ? 'border-success-ink bg-success-ink text-sheet' : 'border-line-strong'}`}>
+                            <i className={`grid size-7 place-items-center rounded-sm border-[1.5px] ${co ? 'border-success-ink bg-success-ink text-sheet' : 'border-line-strong'}`}>
                                 <Check size={18} strokeWidth={3} aria-hidden="true" className={co ? '' : 'opacity-0'} />
                             </i>
                             {y.length > 0 ? <span lang="de">{y[k]}</span> : <span>{t('tuChamDe.daLam')}</span>}
@@ -220,7 +220,7 @@ export function TuCham({
                             role="radio"
                             aria-checked={tc.nn === m}
                             onClick={() => onDoi({ ...tc, nn: m })}
-                            className={`min-h-11 rounded-[9px] px-1.5 py-1 text-center text-label leading-tight font-bold transition-colors duration-150 ${tc.nn === m ? 'bg-sheet text-ink shadow-sheet' : 'text-ink-2'}`}
+                            className={`min-h-11 rounded-sm px-1.5 py-1 text-center text-label leading-tight font-bold transition-colors duration-150 ${tc.nn === m ? 'bg-sheet text-ink shadow-sheet' : 'text-ink-2'}`}
                         >
                             {t(CHU_MUC[m])}
                         </button>
@@ -278,7 +278,7 @@ export function BangTraLoi({ de, bai, mo, onToi, onNop }: { de: DeThi; bai: BaiT
                                                 type="button"
                                                 onClick={() => onToi(pi, c.id)}
                                                 aria-label={chon ? t('thi.phieu.cauCo', { n: c.so, kyHieu, chon }) : t('thi.phieu.cauTrong', { n: c.so })}
-                                                className={`grid w-full justify-items-center rounded-[9px] border-[1.5px] pt-1 pb-1.5 ${chon ? 'border-tim bg-tim-tint' : 'border-dashed border-line-strong'}`}
+                                                className={`grid w-full justify-items-center rounded-sm border-[1.5px] pt-1 pb-1.5 ${chon ? 'border-tim bg-tim-tint' : 'border-dashed border-line-strong'}`}
                                             >
                                                 <small className="text-[0.75rem] font-semibold text-ink-2 tabular-nums">{c.so}</small>{' '}
                                                 <b className={`font-display text-[1.1rem] leading-tight ${chon ? 'font-extrabold' : 'font-semibold text-ink-2'}`}>{chon ? kyHieu : '–'}</b>
@@ -303,7 +303,7 @@ export function BangTraLoi({ de, bai, mo, onToi, onNop }: { de: DeThi; bai: BaiT
                             ? t('thi.phieu.daNoi')
                             : t('thi.phieu.chuaGhi');
                 return (
-                    <button key={p.id} type="button" onClick={() => onToi(pi)} className="mt-1.5 flex min-h-12 w-full items-center justify-between gap-3 rounded-[10px] border-[1.5px] border-line px-3.5 text-left font-semibold first:mt-3.5">
+                    <button key={p.id} type="button" onClick={() => onToi(pi)} className="mt-1.5 flex min-h-12 w-full items-center justify-between gap-3 rounded-sm border-[1.5px] border-line px-3.5 text-left font-semibold first:mt-3.5">
                         <span lang="de" className="min-w-0">
                             {tenTeil(p)}
                         </span>

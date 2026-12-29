@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { useParams } from 'react-router';
+import { ArrowLeft, ArrowRight, Volume2 } from 'lucide-react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useLocation, useParams, useSearchParams } from 'react-router';
 import { CauBamDuoc } from '../../components/CauBamDuoc';
 import { BiaLon } from '../../components/chuDe/BiaLon';
 import { CauHoiCaTrang } from '../../components/CauHoiCaTrang';
@@ -11,6 +12,7 @@ import { LoiApi } from '../../lib/api';
 import { bia, biaBaiDoc } from '../../lib/bia';
 import { apiDoc, type BaiDocChiTiet, type MucTuDoc } from '../../lib/doc';
 import { MAN_HOC, useKhopMan } from '../../lib/khopMan';
+import { chiaTrang } from '../../lib/xepPhan';
 import { tiengDich } from '../../lib/soanMd';
 import { useNghe } from '../../lib/useNghe';
 import { useApi } from '../../lib/useApi';
@@ -25,6 +27,8 @@ import { dongPhu } from './DanhSachDoc';
 const LE = 'px-5 md:px-8';
 const NUT_VIEN =
     'inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong px-4 font-semibold transition-colors duration-200 hover:bg-sunken disabled:opacity-60';
+
+const NUT_CHINH = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-nhan px-5 font-bold text-on-nhan transition-colors duration-200 hover:bg-nhan-strong';
 
 const la404 = (x: unknown) => x instanceof LoiApi && x.trangThai === 404;
 
@@ -57,6 +61,14 @@ function TaiBai({ id }: { id: number }) {
     return <DocBai bai={bai} />;
 }
 
+type Chang = 'tu' | 'bai' | 'hoi';
+type Sang = { doan: number; tu: number; den: number };
+
+/**
+ * Một bài đọc, mỗi lúc một việc (30/12, người dùng: "nhiều thông tin trong một trang thế này thì quá ngộp"): từ cần biết, rồi bài đọc, rồi
+ * câu hỏi. Chặng nằm trên địa chỉ (?chang=). Máy tính: bài dài chia thành trang vừa màn, chặng câu hỏi có bài bên trái và mỗi lúc vài câu.
+ * Điện thoại: chặng câu hỏi là bài với ngăn kéo từng câu.
+ */
 function DocBai({ bai }: { bai: BaiDocChiTiet }) {
     const khach = useTaiKhoan().toi?.guest === true;
     const [daDoc, setDaDoc] = useState(bai.read);
@@ -64,11 +76,34 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
     // Bài vừa bị gỡ (da-doc hay tra-loi trả 404): thay cả thân bằng câu báo
     const [daGo, setDaGo] = useState(false);
     // Đức–Anh đợt 4: câu chứng minh đang tô sáng (đoạn, vị trí đầu, cuối)
-    const [sang, setSang] = useState<{ doan: number; tu: number; den: number } | null>(null);
-    const than = useRef<HTMLDivElement>(null);
+    const [sang, setSang] = useState<Sang | null>(null);
+    const [tim, datTim] = useSearchParams();
+    const { state } = useLocation();
     const rong = useKhopMan(MAN_HOC);
+    const dau = useRef<HTMLHeadingElement>(null);
     const cauDong = bai.questions.filter((q) => q.type !== 'open');
     const cauMo = bai.questions.filter((q) => q.type === 'open');
+    const coTu = (bai.glossary?.length ?? 0) > 0;
+    const coHoi = bai.questions.length > 0;
+    const cac: Chang[] = [...(coTu ? (['tu'] as const) : []), 'bai', ...(coHoi ? (['hoi'] as const) : [])];
+    const xin = tim.get('chang') as Chang | null;
+    const nay: Chang = xin && cac.includes(xin) ? xin : coTu && !bai.read ? 'tu' : 'bai';
+    // Đã mở câu hỏi thì giữ khung đó (ẩn đi) khi lật về bài: không mất câu đã làm
+    const [daMoHoi, setDaMoHoi] = useState(false);
+    if (nay === 'hoi' && !daMoHoi) setDaMoHoi(true);
+
+    const sangChang = (c: Chang) => {
+        datTim(
+            (cu) => {
+                const moi = new URLSearchParams(cu);
+                moi.set('chang', c);
+                return moi;
+            },
+            { replace: true, state: state as unknown },
+        );
+        window.scrollTo(0, 0);
+        dau.current?.focus({ preventScroll: true });
+    };
 
     const xemDanChung = (cau: string) => {
         for (const [i, d] of bai.paragraphs.entries()) {
@@ -79,11 +114,6 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
             return;
         }
     };
-
-    // Đưa câu chứng minh lên nửa trên của màn: nửa dưới là ngăn kéo câu hỏi (điện thoại)
-    useEffect(() => {
-        if (sang) than.current?.querySelector('[data-sang]')?.scrollIntoView?.({ block: 'start', behavior: giamChuyenDong() ? 'auto' : 'smooth' });
-    }, [sang]);
 
     const doiDaDoc = async () => {
         const moi = !daDoc;
@@ -100,159 +130,251 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
         }
     };
 
-    const canh = (
-        <DauBai ma={bai.code}>
-            <p className="text-label text-on-box/80 tabular-nums">{dongPhu(bai)}</p>
-            <h1 lang="de" className="mt-1 text-headline leading-tight font-bold break-words hyphens-auto">
-                {bai.title}
-            </h1>
-            {bai.objective && (
-                <p className="mt-1.5 text-label leading-snug text-on-box/80">
-                    {t('doc.mucTieu')} <span lang={tiengDich(bai.objective)}>{bai.objective}</span>
-                </p>
+    const nhan = (c: Chang) => (c === 'tu' ? t('doc.changTu') : c === 'bai' ? t('doc.changBai') : `${t('doc.cauHoi')} · ${so(bai.questions.length)}`);
+    const dauBai = (
+        <header className="flex flex-wrap items-center gap-x-4 gap-y-3 border-b border-line px-5 py-3 lg:px-6">
+            <NutVe macDinh="/doc" nhan={t('doc.veDanhSach')} />
+            <div className="min-w-0 flex-1 basis-60">
+                <h1 ref={dau} tabIndex={-1} lang="de" className="text-title leading-tight font-bold break-words hyphens-auto outline-none">
+                    {bai.title}
+                </h1>
+                <p className="text-label text-ink-2 tabular-nums">{dongPhu(bai)}</p>
+            </div>
+            {!daGo && cac.length > 1 && (
+                <nav aria-label={t('doc.cacChang')} className="max-md:w-full">
+                    <ol className="flex gap-0.5 rounded-md bg-sunken p-1">
+                        {cac.map((c) => (
+                            <li key={c} className="flex-auto">
+                                <button
+                                    type="button"
+                                    aria-current={c === nay ? 'step' : undefined}
+                                    onClick={() => sangChang(c)}
+                                    className={`min-h-11 w-full rounded-sm px-3.5 text-label font-bold whitespace-nowrap tabular-nums transition-colors duration-200 ${c === nay ? 'bg-sheet shadow-sheet' : 'text-ink-2 hover:text-ink'}`}
+                                >
+                                    {nhan(c)}
+                                </button>
+                            </li>
+                        ))}
+                    </ol>
+                </nav>
             )}
-            {bai.intro && !daGo && <p className="mt-2 text-on-box/80">{bai.intro}</p>}
-        </DauBai>
+        </header>
     );
+    const KHUNG = 'mx-auto w-full max-w-[60rem] bg-sheet md:rounded-lg md:border md:border-line md:shadow-sheet';
 
     if (daGo) {
         return (
-            <Sheet>
-                {canh}
+            <div className={KHUNG}>
+                {dauBai}
                 <div role="alert" className={`${LE} py-5`}>
                     <p>{t('doc.daGo')}</p>
                     <LinkVe macDinh="/doc" nhan={t('doc.veDanhSach')} className={`${NUT_VIEN} mt-3`} />
                 </div>
-            </Sheet>
+            </div>
         );
     }
 
-    // Máy tính (28/12, người dùng: trang bị tràn): hai khung cao đúng phần còn lại của màn hình. Bài đọc cuộn trong khung của nó nên câu
-    // hỏi luôn ở trước mắt, không phải kéo cả trang.
-    const haiKhung = cauDong.length > 0;
     const KhungHoi = rong ? CauHoiCaTrang : CauHoiTungCau;
     return (
-        <div data-hai-khung={haiKhung || undefined} className={haiKhung ? 'md:-mb-6 md:grid md:h-[max(27rem,calc(100dvh-7rem))] md:grid-cols-[minmax(0,1.55fr)_minmax(19rem,1fr)] lg:grid-cols-[minmax(0,1.45fr)_minmax(24rem,1fr)] md:gap-5 lg:gap-6' : ''}>
-            {/* Điện thoại: chừa chỗ cho ngăn kéo câu hỏi đang thu gọn */}
-            <div className={`min-w-0 bg-sheet md:rounded-lg md:border md:border-line ${haiKhung ? 'lb-chua-ngan md:flex md:min-h-0 md:flex-col md:overflow-hidden' : ''}`}>
-                {canh}
-                <article lang="de" tabIndex={haiKhung ? 0 : undefined} aria-label={haiKhung ? bai.title : undefined} className={`${LE} py-5 ${haiKhung ? 'md:min-h-0 md:flex-1 md:overflow-y-auto md:overscroll-contain md:focus-visible:-outline-offset-3' : ''}`}>
-                    {bai.glossary && bai.glossary.length > 0 && <TuTruocKhiDoc ds={bai.glossary} />}
-                    <p className="mb-3 text-label text-ink-2">{t('doc.bamDeTra')}</p>
-                    <div ref={than} className="mx-auto max-w-[70ch] space-y-4 leading-relaxed lg:text-[1.125rem] lg:leading-[1.75]">
-                        {bai.paragraphs.map((d, i) =>
-                            laTieuDePhu(d) ? (
-                                <h2 key={i} data-doan={i} className="pt-2 text-title font-bold">
-                                    {d.slice(3)}
-                                </h2>
-                            ) : (
-                                <div key={i} data-doan={i}>
-                                    <CauBamDuoc cau={d} className="block" chuDauLon={i === 0} sang={sang?.doan === i ? [sang.tu, sang.den] : undefined} />
-                                </div>
-                            ),
-                        )}
-                    </div>
-                    {!khach && (
-                        <button type="button" aria-pressed={daDoc} disabled={dangGhi} onClick={() => void doiDaDoc()} className={`${NUT_VIEN} mt-5`} lang="vi">
-                            {daDoc ? t('doc.boDanhDau') : t('doc.danhDau')}
-                        </button>
-                    )}
-                    <Nguon bai={bai} />
-                </article>
-                {cauDong.length === 0 && <CauHoiMo cauHoi={cauMo} />}
-            </div>
-            {haiKhung && (
-                <KhungHoi
-                    {...(rong ? {} : { kin: true })}
-                    cauHoi={cauDong}
-                    khiXemDanChung={xemDanChung}
-                    khiLamLai={() => setSang(null)}
-                    lanTruoc={bai.quiz}
-                    kiem={(tl) => apiDoc.kiemCau(bai.id, tl)}
-                    nop={async (answers) => (await apiDoc.traLoi(bai.id, answers)).data}
-                    khiGo={() => setDaGo(true)}
-                    khiNop={() => setDaDoc(true)}
-                    sauKetQua={
-                        <>
-                            <LinkVe macDinh="/doc" nhan={t('doc.baiKhac')} className={`${NUT_VIEN} mt-5 ml-2`} />
-                            {cauMo.length > 0 && (
-                                <div className="-mx-5 mt-5 md:-mx-6">
-                                    <CauHoiMo cauHoi={cauMo} />
-                                </div>
+        <>
+            <div className={`${nay === 'hoi' && rong ? KHUNG.replace('60rem', 'var(--lam-max)') : KHUNG} ${nay === 'hoi' ? 'lb-chua-ngan' : ''}`}>
+                {dauBai}
+                {nay === 'tu' && bai.glossary && (
+                    <div className="lb-doi lg:grid lg:grid-cols-[18rem_minmax(0,1fr)]">
+                        <div className="relative h-40 overflow-hidden lg:h-auto lg:min-h-96">
+                            <BiaLon b={biaBaiDoc(bai.code) ?? bia('lt-doc')} nhan="" sizes="(min-width: 64rem) 18rem, 100vw" uuTien />
+                        </div>
+                        <div className="flex flex-col p-5 lg:p-6">
+                            {bai.objective && (
+                                <p className="mb-3 text-ink-2">
+                                    {t('doc.mucTieu')} <span lang={tiengDich(bai.objective)}>{bai.objective}</span>
+                                </p>
                             )}
-                        </>
-                    }
-                />
-            )}
-        </div>
-    );
-}
-
-/**
- * Đầu bài đọc (28/12): ảnh riêng của bài cạnh tên bài trên một dải thấp, để thân bài vào ngay màn đầu. Điện thoại: ảnh là dải ngang
- * trên cùng. Chữ không nằm trên ảnh.
- */
-function DauBai({ ma, children }: { ma: string | null | undefined; children: ReactNode }) {
-    return (
-        <header data-canh className="shrink-0 overflow-hidden bg-box text-on-box md:grid md:grid-cols-[minmax(9rem,14rem)_minmax(0,1fr)] md:rounded-t-lg">
-            <div data-canh-anh className="relative h-32 overflow-hidden md:h-auto md:min-h-34">
-                <BiaLon b={biaBaiDoc(ma) ?? bia('lt-doc')} nhan="" sizes="(min-width: 768px) 14rem, 100vw" uuTien />
-                <div className="relative p-3">
-                    <NutVe tren="canh" macDinh="/doc" nhan={t('doc.veDanhSach')} />
-                </div>
+                            <TuTruocKhiDoc ds={bai.glossary} />
+                            <button type="button" onClick={() => sangChang('bai')} className={`${NUT_CHINH} mt-5 self-end max-lg:w-full`}>
+                                {t('doc.vaoBai')}
+                                <ArrowRight size={18} aria-hidden="true" />
+                            </button>
+                        </div>
+                    </div>
+                )}
+                {nay === 'bai' && (
+                    <article aria-label={bai.title} className="lb-doi px-5 py-5 lg:px-6">
+                        <div className="mx-auto max-w-[42rem]">
+                            {bai.intro && <p className="mb-3 text-ink-2">{bai.intro}</p>}
+                            {!daDoc && <p className="mb-3 text-label text-ink-2">{t('doc.bamDeTra')}</p>}
+                            <CacTrang doan={bai.paragraphs} tru={bai.intro ? 390 : 330} rong={rong} phim />
+                            <Nguon bai={bai} />
+                            <div className="mt-6 flex flex-wrap items-center justify-end gap-2">
+                                {!khach && (
+                                    <button type="button" aria-pressed={daDoc} disabled={dangGhi} onClick={() => void doiDaDoc()} className={`${NUT_VIEN} min-h-12 max-lg:w-full max-lg:justify-center`}>
+                                        {daDoc ? t('doc.boDanhDau') : t('doc.danhDau')}
+                                    </button>
+                                )}
+                                {coHoi && (
+                                    <button type="button" onClick={() => sangChang('hoi')} className={`${NUT_CHINH} max-lg:w-full`}>
+                                        {t('doc.lamCauHoi')}
+                                        <ArrowRight size={18} aria-hidden="true" />
+                                    </button>
+                                )}
+                            </div>
+                        </div>
+                    </article>
+                )}
+                {(nay === 'hoi' || (daMoHoi && rong)) &&
+                    (cauDong.length === 0 ? (
+                        nay === 'hoi' && <CauHoiMo cauHoi={cauMo} />
+                    ) : (
+                        <div data-hai-khung hidden={nay !== 'hoi'} className={nay === 'hoi' ? 'md:grid md:grid-cols-[minmax(0,1fr)_minmax(19rem,1fr)] lg:h-[min(38rem,calc(100dvh-14rem))]' : ''}>
+                            <article aria-label={bai.title} className="min-w-0 px-5 py-5 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:border-r lg:border-line lg:px-6">
+                                <CacTrang doan={bai.paragraphs} tru={300} rong={rong} sang={sang} />
+                            </article>
+                            <KhungHoi
+                                {...(rong ? { tran: true } : { kin: true })}
+                                cauHoi={cauDong}
+                                khiXemDanChung={xemDanChung}
+                                khiLamLai={() => setSang(null)}
+                                lanTruoc={bai.quiz}
+                                kiem={(tl) => apiDoc.kiemCau(bai.id, tl)}
+                                nop={async (answers) => (await apiDoc.traLoi(bai.id, answers)).data}
+                                khiGo={() => setDaGo(true)}
+                                khiNop={() => setDaDoc(true)}
+                                sauKetQua={
+                                    <>
+                                        <LinkVe macDinh="/doc" nhan={t('doc.baiKhac')} className={`${NUT_VIEN} mt-5`} />
+                                        {cauMo.length > 0 && (
+                                            <div className="-mx-5 mt-5 md:-mx-6">
+                                                <CauHoiMo cauHoi={cauMo} />
+                                            </div>
+                                        )}
+                                    </>
+                                }
+                            />
+                        </div>
+                    ))}
             </div>
-            <div data-canh-chu className="self-center px-5 py-4">
-                {children}
-            </div>
-        </header>
+        </>
     );
 }
 
 /** Đoạn tiêu đề phụ của bài nhập (bắt đầu bằng "## "). */
 const laTieuDePhu = (d: string) => d.startsWith('## ');
 
-/** Số từ hiện sẵn trước bài đọc; còn lại sau một nút. */
-const TU_SAN = 6;
-
 /**
- * Từ của bài, xem trước khi đọc (người dùng 29/12: "phần từ vựng để cuối bài hoặc đầu bài trước khi đọc"). Từ trọng tâm đứng trước; mỗi từ một
- * ô, bấm là nghe. Định nghĩa tiếng Đức chỉ hiện khi mở hết.
+ * Thân bài. Máy tính: đo từng đoạn rồi chia thành trang vừa phần còn lại của màn (tru: phần đã có thứ khác, px), lật bằng nút hay phím ← →;
+ * câu chứng minh ở trang nào thì lật tới trang đó. Điện thoại: cả bài nối liền. Chưa đo được thì hiện cả bài.
  */
+function CacTrang({ doan, tru, rong, sang, phim = false }: { doan: string[]; tru: number; rong: boolean; sang?: Sang | null; phim?: boolean }) {
+    const than = useRef<HTMLDivElement>(null);
+    const [trang, datTrang] = useState<number[][] | null>(null);
+    const [chon, datChon] = useState<{ i: number; theo: Sang | null }>({ i: 0, theo: null });
+
+    useLayoutEffect(() => {
+        if (!rong || trang !== null) return;
+        const cao = [...(than.current?.children ?? [])].map((x) => x.getBoundingClientRect().height);
+        if (cao.every((x) => x === 0)) return;
+        // Đo một lần sau khi vẽ cả bài rồi chia trang trước khi trình duyệt kịp hiện: không thấy nháy
+        datTrang(chiaTrang(cao, Math.min(560, Math.max(260, window.innerHeight - tru)), doan.map(laTieuDePhu)));
+    }, [rong, trang, tru, doan]);
+
+    const cac = rong && trang ? trang : [doan.map((_, i) => i)];
+    // Vừa bấm "Xem trong bài" thì trang của câu đó thắng; lật tay thì theo tay
+    const i = sang && chon.theo !== sang ? Math.max(0, cac.findIndex((g) => g.includes(sang.doan))) : Math.min(chon.i, cac.length - 1);
+    const den = (k: number) => datChon({ i: Math.max(0, Math.min(cac.length - 1, k)), theo: sang ?? null });
+    const lat = useRef(den);
+    useEffect(() => {
+        lat.current = (d) => den(i + d);
+    });
+    useEffect(() => {
+        if (!phim || cac.length < 2) return;
+        const nghePhim = (e: KeyboardEvent) => {
+            if (e.altKey || e.ctrlKey || e.metaKey || (e.target instanceof HTMLElement && e.target.closest('input, textarea, select, [role="group"]'))) return;
+            if (e.key === 'ArrowLeft') lat.current(-1);
+            if (e.key === 'ArrowRight') lat.current(1);
+        };
+        window.addEventListener('keydown', nghePhim);
+        return () => window.removeEventListener('keydown', nghePhim);
+    }, [phim, cac.length]);
+    // Đưa câu chứng minh lên nửa trên của màn: nửa dưới là ngăn kéo câu hỏi (điện thoại)
+    useEffect(() => {
+        if (sang) than.current?.querySelector('[data-sang]')?.scrollIntoView?.({ block: rong ? 'nearest' : 'start', behavior: giamChuyenDong() ? 'auto' : 'smooth' });
+    }, [sang, rong]);
+
+    const NUT = 'grid size-11 place-items-center rounded-md border border-line-strong transition-colors duration-200 hover:bg-sunken disabled:opacity-35';
+    return (
+        <>
+            <div ref={than} lang="de" key={trang ? i : 'do'} className={`space-y-4 leading-[1.7] ${trang ? 'lb-doi' : ''}`}>
+                {cac[i].map((k) =>
+                    laTieuDePhu(doan[k]) ? (
+                        <h2 key={k} data-doan={k} className="pt-1 font-bold">
+                            {doan[k].slice(3)}
+                        </h2>
+                    ) : (
+                        <div key={k} data-doan={k}>
+                            <CauBamDuoc cau={doan[k]} className="block" sang={sang?.doan === k ? [sang.tu, sang.den] : undefined} />
+                        </div>
+                    ),
+                )}
+            </div>
+            {cac.length > 1 && (
+                <nav aria-label={t('doc.cacTrang')} className="mt-4 flex items-center justify-center gap-3">
+                    <button type="button" disabled={i === 0} onClick={() => den(i - 1)} aria-label={t('hocBai.trangTruoc')} className={NUT}>
+                        <ArrowLeft size={18} aria-hidden="true" />
+                    </button>
+                    <span role="status" className="text-label font-semibold text-ink-2 tabular-nums">
+                        {t('hocBai.trang', { x: so(i + 1), n: so(cac.length) })}
+                    </span>
+                    <button type="button" disabled={i === cac.length - 1} onClick={() => den(i + 1)} aria-label={t('doc.trangSau')} className={NUT}>
+                        <ArrowRight size={18} aria-hidden="true" />
+                    </button>
+                </nav>
+            )}
+        </>
+    );
+}
+
+/** Số từ hiện sẵn trước bài đọc; còn lại sau một nút. */
+const TU_SAN = 10;
+
+/** Từ của bài, xem trước khi đọc. Từ trọng tâm đứng trước; bấm một dòng là nghe. Định nghĩa tiếng Đức chỉ hiện khi mở hết. */
 function TuTruocKhiDoc({ ds }: { ds: MucTuDoc[] }) {
     const [het, setHet] = useState(false);
     const { dang, phat, loi } = useNghe();
     const xep = [...ds.filter((m) => m.focus), ...ds.filter((m) => !m.focus)];
     const con = xep.length - TU_SAN;
     return (
-        <section aria-label={t('doc.tuCuaBai', { n: so(ds.length) })} data-tu-truoc className="mb-5 rounded-lg bg-tim-tint p-3.5 lg:p-4">
-            <div className="flex items-center justify-between gap-3">
-                <h2 className="font-display font-bold">{t('doc.tuCanBiet')}</h2>
+        <section aria-label={t('doc.tuCuaBai', { n: so(ds.length) })} data-tu-truoc className="flex-1">
+            <div className="flex min-h-11 items-center justify-between gap-3">
+                <h2 className="font-bold">{t('doc.tuCanBiet')}</h2>
                 {con > 0 && (
                     <button type="button" aria-expanded={het} onClick={() => setHet((x) => !x)} className="min-h-11 rounded-md px-2 text-label font-bold underline underline-offset-2">
                         {het ? t('doc.thuTu') : t('doc.hienHetTu', { n: so(ds.length) })}
                     </button>
                 )}
             </div>
-            <ul className="mt-1.5 grid grid-cols-2 gap-1.5 md:grid-cols-3">
+            <ul className="grid gap-x-6 sm:grid-cols-2">
                 {(het ? xep : xep.slice(0, TU_SAN)).map((m) => (
-                    <li key={m.de}>
+                    <li key={m.de} className="border-t border-line">
                         <button
                             type="button"
                             onClick={() => void phat(m.de)}
-                            className={`h-full min-h-12 w-full rounded-md px-3 py-1.5 text-left leading-tight transition-colors duration-200 ${dang === m.de ? 'bg-nhan text-on-nhan' : 'bg-sheet hover:bg-nhan hover:text-on-nhan'}`}
+                            className={`flex min-h-12 w-full items-center gap-2 rounded-sm px-1.5 py-1.5 text-left leading-tight transition-colors duration-200 ${dang === m.de ? 'bg-tim-tint' : 'hover:bg-sunken'}`}
                         >
-                            <span className="sr-only">{t('nguPhap.ngheCau', { cau: '' })}</span>
-                            <span lang="de" className="block font-bold break-words">
-                                {m.de}
-                            </span>{' '}
-                            <span lang={tiengDich(m.en)} className="mt-0.5 block text-label break-words opacity-80">
-                                {m.en}
-                            </span>
-                            {het && m.def && (
-                                <span lang="de" className="mt-1 block text-label leading-snug break-words opacity-80">
-                                    {m.def}
+                            <span className="min-w-0 flex-1">
+                                <span className="sr-only">{t('nguPhap.ngheCau', { cau: '' })}</span>
+                                <span lang="de" className="block font-bold break-words">
+                                    {m.de}
+                                </span>{' '}
+                                <span lang={tiengDich(m.en)} className="block text-label break-words text-ink-2">
+                                    {m.en}
                                 </span>
-                            )}
+                                {het && m.def && (
+                                    <span lang="de" className="mt-0.5 block text-label leading-snug break-words text-ink-2">
+                                        {m.def}
+                                    </span>
+                                )}
+                            </span>
+                            <Volume2 size={17} aria-hidden="true" className="shrink-0 text-ink-2" />
                         </button>
                     </li>
                 ))}

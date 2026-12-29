@@ -95,7 +95,7 @@ export function LoiBaiHat({
                             <p className={`pointer-events-none flex items-center gap-2 text-label text-on-box-2 ${lienNguoi && haiPhia ? 'sr-only' : ''}`}>
                                 <span
                                     aria-hidden="true"
-                                    className={`grid size-[22px] place-items-center rounded-[6px] font-bold ${phai ? 'bg-nhan text-on-nhan' : 'bg-on-box text-box'}`}
+                                    className={`grid size-[22px] place-items-center rounded-sm font-bold ${phai ? 'bg-nhan text-on-nhan' : 'bg-on-box text-box'}`}
                                 >
                                     {d.ai.slice(0, 1).toUpperCase()}
                                 </span>
@@ -105,7 +105,7 @@ export function LoiBaiHat({
                         <div
                             lang="de"
                             className={`font-display leading-snug font-bold break-words transition-[font-size,opacity] duration-300 motion-reduce:transition-none ${
-                                la ? (haiPhia ? 'text-[1.5rem]' : 'text-[1.75rem]') : `pointer-events-none ${haiPhia ? 'text-[1.125rem]' : 'text-[1.25rem]'}`
+                                la ? (haiPhia ? 'text-title' : 'text-headline') : `pointer-events-none ${haiPhia ? 'text-body' : 'text-[1.125rem]'}`
                             } ${o === 'da' ? 'opacity-70' : o === 'chua' ? 'opacity-55' : ''} ${d.ai && !(lienNguoi && haiPhia) ? 'mt-1' : ''}`}
                         >
                             {la && dang ? <ChuDangDoc chu={d.chu} kyTu={kyTu} /> : la && cauNay ? <div className="pointer-events-none relative [&_[data-o]]:pointer-events-auto [&_[data-o][aria-expanded=false]:hover]:bg-on-box/15! [&_[role=region]]:pointer-events-auto">{cauNay(d, i)}</div> : (d.hien ?? d.chu)}
@@ -129,7 +129,7 @@ function ChuDangDoc({ chu, kyTu }: { chu: string; kyTu: number }) {
                 x.o === 'trang' ? (
                     x.chu
                 ) : (
-                    <span key={i} data-chu={x.o} className={x.o === 'nay' ? 'rounded-[6px] bg-nhan text-on-nhan shadow-[0_0_0_3px_var(--color-nhan)]' : x.o === 'chua' ? 'text-on-box-2' : ''}>
+                    <span key={i} data-chu={x.o} className={x.o === 'nay' ? 'rounded-sm bg-nhan text-on-nhan shadow-[0_0_0_3px_var(--color-nhan)]' : x.o === 'chua' ? 'text-on-box-2' : ''}>
                         {x.chu}
                     </span>
                 ),

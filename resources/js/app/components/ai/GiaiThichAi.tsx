@@ -214,7 +214,7 @@ export function KhoiGiaiThichAi({ the, onCo }: { the: TheChiTiet; onCo: (d: Giai
                         aria-haspopup={ai?.state === 'ready' ? undefined : 'dialog'}
                         className="flex min-h-16 w-full items-center gap-3 rounded-md border border-line-strong bg-sheet py-2 pr-3.5 pl-2 text-left transition-colors duration-200 hover:bg-sunken"
                     >
-                        <span className="grid size-11 shrink-0 place-items-center rounded-[8px] bg-tim-tint text-lua">
+                        <span className="grid size-11 shrink-0 place-items-center rounded-sm bg-tim-tint text-lua">
                             <Sparkles size={22} aria-hidden="true" />
                         </span>
                         <span className="min-w-0">

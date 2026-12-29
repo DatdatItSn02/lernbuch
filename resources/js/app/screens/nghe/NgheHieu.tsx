@@ -58,7 +58,7 @@ function Hieu({ bai }: { bai: BaiNgheChiTiet }) {
     const rong = useKhopMan(MAN_HOC);
     const KhungHoi = rong ? CauHoiCaTrang : CauHoiTungCau;
     return (
-        <div className={coHoi ? 'md:grid md:grid-cols-[minmax(0,1fr)_minmax(18rem,26rem)] md:gap-6 lg:-mb-6 lg:h-[max(27rem,calc(100dvh-7rem))] lg:grid-cols-[minmax(0,1fr)_minmax(24rem,1.1fr)] lg:gap-8' : ''}>
+        <div className={coHoi ? 'md:grid md:grid-cols-[minmax(0,1fr)_minmax(18rem,26rem)] md:gap-5 lg:mx-auto lg:max-h-[min(40rem,calc(100dvh-7rem))] lg:max-w-[var(--lam-max)] lg:grid-cols-[24rem_minmax(0,1fr)]' : 'lg:mx-auto lg:max-w-[var(--lam-max)]'}>
             <div className={`min-w-0 self-start ${coHoi ? 'lb-chua-ngan lb-canh-day' : ''}`}>
                 {/* Đợt 27e: tên bài và máy phát là một khối; điện thoại không có dải ảnh để cả máy phát nằm trên khay câu hỏi */}
                 <DauNghe bai={bai} nay="cau-hoi" gon={coHoi} />

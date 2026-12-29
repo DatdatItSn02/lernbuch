@@ -193,7 +193,7 @@ function TopicPage({ slug }: { slug: string }) {
                 </div>
                 <div className="relative -mt-3 px-5 pb-5 md:grid md:grid-cols-[minmax(0,1fr)_minmax(16rem,20rem)] md:items-end md:gap-8 lg:block">
                     <div className="min-w-0">
-                        <h1 lang={nghiaTen ? 'de' : undefined} className="text-headline leading-tight font-bold break-words hyphens-auto lg:text-[calc(1.875rem*var(--type-scale))]">
+                        <h1 lang={nghiaTen ? 'de' : undefined} className="text-headline leading-tight font-bold break-words hyphens-auto">
                             {ten}
                         </h1>
                         {phu && (

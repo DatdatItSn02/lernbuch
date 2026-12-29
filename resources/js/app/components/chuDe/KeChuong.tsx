@@ -27,7 +27,7 @@ export function KeChuong({ ds, k, onChon, doc }: { ds: MucXem[]; k: number; onCh
                                 {m.bia && (
                                     <span
                                         aria-hidden="true"
-                                        className={`absolute top-2 left-2 grid h-7 min-w-7 place-items-center rounded-[8px] px-1.5 font-display text-label font-extrabold tabular-nums ${
+                                        className={`absolute top-2 left-2 grid h-7 min-w-7 place-items-center rounded-sm px-1.5 font-display text-label font-extrabold tabular-nums ${
                                             nay ? 'bg-ink text-paper shadow-[0_0_0_1.5px_var(--color-paper)]' : `shadow-[0_1px_5px_rgb(15_18_28/0.3)] ${xong ? 'bg-gp-meo-nen text-success-ink' : 'bg-paper text-ink'}`
                                         }`}
                                     >
@@ -44,7 +44,7 @@ export function KeChuong({ ds, k, onChon, doc }: { ds: MucXem[]; k: number; onCh
                                     <Lock size={17} aria-hidden="true" className="mt-0.5 shrink-0 text-ink-2" />
                                 ) : (
                                     xong && (
-                                        <span aria-hidden="true" className="grid size-5.5 shrink-0 place-items-center rounded-[6px] bg-gp-meo-nen text-success-ink">
+                                        <span aria-hidden="true" className="grid size-5.5 shrink-0 place-items-center rounded-sm bg-gp-meo-nen text-success-ink">
                                             <Check size={14} strokeWidth={3} />
                                         </span>
                                     )

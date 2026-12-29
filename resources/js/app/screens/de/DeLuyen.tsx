@@ -202,10 +202,10 @@ function Bia({ de, taiLai }: { de: DeChiTiet; taiLai: () => void }) {
         <div className={`${KHUNG} ${HAI_COT} pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-12 lg:pb-0`}>
             <div className="lg:col-start-1 lg:row-start-1">
             <div className="relative -mx-5 mb-4 md:mx-0 md:mt-5 md:mb-[22px] lg:mt-0">
-                <AnhKyNang kyNang="de" sizes="(min-width: 64rem) 44rem, (min-width: 768px) 620px, 100vw" className="h-[148px] md:h-[200px] md:rounded-[18px] lg:h-[min(24rem,40dvh)]" />
+                <AnhKyNang kyNang="de" sizes="(min-width: 64rem) 44rem, (min-width: 768px) 620px, 100vw" className="h-[148px] md:h-[200px] md:rounded-md lg:h-[min(24rem,40dvh)]" />
                 <NutVe macDinh="/de-luyen" nhan={t('deLuyen.veDanhSach')} tren="canh" className="absolute top-2.5 left-3" />
             </div>
-            <h1 lang="de" className="font-display text-[2.1rem] leading-[1.12] font-extrabold tracking-[-0.02em] break-words md:text-[2.6rem]">
+            <h1 lang="de" className="font-display text-[2rem] leading-[1.12] font-extrabold tracking-[-0.02em] break-words">
                 {ten}
             </h1>
             {soDe && (
@@ -219,7 +219,7 @@ function Bia({ de, taiLai }: { de: DeChiTiet; taiLai: () => void }) {
             {thi ? (
                 <>
                     {moDun.length > 1 && <Ray ds={moDun.map((m) => ({ phut: phutVe(thi, m), o: 'chua' as const }))} className="mt-[22px] lg:mt-0" />}
-                    <ol data-phan-thi className={`rounded-[18px] bg-sheet shadow-sheet ${moDun.length > 1 ? 'mt-3' : 'mt-[22px] lg:mt-0'}`}>
+                    <ol data-phan-thi className={`rounded-md bg-sheet shadow-sheet ${moDun.length > 1 ? 'mt-3' : 'mt-[22px] lg:mt-0'}`}>
                         {moDun.map((m, k) => (
                             <li key={k} className={`grid grid-cols-[52px_minmax(0,1fr)_auto] items-center gap-3 py-2.5 pr-4 pl-2.5 ${k > 0 ? 'border-t border-line' : ''}`}>
                                 <AnhKyNang kyNang={m.skill} sizes="52px" className="size-[52px] rounded-md" />

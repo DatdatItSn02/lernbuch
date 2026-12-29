@@ -38,7 +38,7 @@ function Khoi({ k, nguPhap, cap, am = false }: Kieu & { k: KhoiVe }) {
                 <Ds className={`mt-3.5 first:mt-0 ${k.so ? 'space-y-2.5' : 'space-y-2'}`}>
                     {k.muc.map((m, i) => (
                         <li key={i} lang={nguPhap ? tiengCua(m.chu) : undefined} className={k.so ? 'flex gap-2.5' : 'relative pl-4.5 before:absolute before:top-[0.62em] before:left-0.5 before:size-[7px] before:rounded-[2px] before:bg-nhan-strong'}>
-                            {k.so && <OSo so={i + 1} className="mt-px size-6 rounded-[7px] bg-nhan text-label text-on-nhan" />}
+                            {k.so && <OSo so={i + 1} className="mt-px size-6 rounded-sm bg-nhan text-label text-on-nhan" />}
                             <div className="min-w-0 flex-1 break-words">
                                 {m.cau ? <CacViDu cau={m.cau} /> : m.phu ? <strong className="font-semibold"><ChuMd chu={m.chu} /></strong> : <ChuMd chu={m.chu} but={but} />}
                                 {m.phu && (

@@ -52,7 +52,7 @@ export function DongThe({ the, onMo, nhan = [], children, sau, ngheHep = true }:
                 {cacNhan.length > 0 && (
                     <span className="mt-1 flex flex-wrap gap-1.5">
                         {cacNhan.map((x, i) => (
-                            <span key={i} className="rounded-[6px] bg-tim-tint px-1.5 text-label font-semibold">
+                            <span key={i} className="rounded-sm bg-tim-tint px-1.5 text-label font-semibold">
                                 {x}
                             </span>
                         ))}
@@ -66,7 +66,7 @@ export function DongThe({ the, onMo, nhan = [], children, sau, ngheHep = true }:
                     </p>
                 )}
             </div>
-            <AnhNho the={the} className="mr-0.5 rounded-[9px]" />
+            <AnhNho the={the} className="mr-0.5 rounded-sm" />
             <NutNgheThe the={the} dang={dang !== null} onNghe={() => void phat(the.front, { url: the.audio })} className={ngheHep ? '' : 'max-sm:hidden'} />
             {sau}
         </li>

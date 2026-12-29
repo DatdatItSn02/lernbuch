@@ -232,12 +232,37 @@ it('url ảnh của thẻ: p-… ra /anh-tu/<mã>.jpg, mã OpenMoji thì null', 
         ->and(config('filesystems.disks.anh-tu.url'))->toBe('/anh-tu');
 });
 
-it('file dữ liệu thật: mỗi thẻ một mục, giấy phép được nhận, ảnh Pixabay có file trong repo, ảnh Wikimedia là địa chỉ của Wikimedia', function () {
+it('hình tự vẽ (số, giờ, thứ): nguồn lernbuch, chỉ nhận file ve-….jpg trong kho với giấy phép Lernbuch', function () {
+    $ve = collect(glob(base_path('database/data/anh-tu/ve-*.jpg')))->map(fn ($d) => 'database/data/anh-tu/'.basename($d))->first();
+    expect($ve)->not->toBeNull();
+    $id = theAnhTu('lw-v-00001-1');
+    $muc = ['card_key' => 'lw-v-00001-1', 'nguon' => 'lernbuch', 'url' => $ve, 'giay_phep' => 'Lernbuch'];
+
+    foreach ([['url' => 'https://anh.example/ve-1.jpg'], ['url' => 'database/data/anh-tu/../../.env'], ['giay_phep' => 'CC BY'], ['nguon' => 'khac'], ['nguon' => ['x']]] as $sai) {
+        $this->artisan('app:nap-anh-tu', ['file' => fileAnhTu([[...$muc, ...$sai]])])->assertSuccessful()->expectsOutputToContain('Gắn 0, đã có ảnh 0, bỏ qua 1');
+    }
+    expect(DB::table('cards')->find($id)->image)->toBeNull();
+
+    $this->artisan('app:nap-anh-tu', ['file' => fileAnhTu([$muc])])->assertSuccessful()->expectsOutputToContain('Gắn 1');
+    $tep = DB::table('media_assets')->where('kind', 'image')->first();
+    expect(DB::table('cards')->find($id)->image)->toStartWith('p-')
+        ->and(DB::table('content_sources')->where('id', $tep->source_id)->value('code'))->toBe('lernbuch-hinh');
+});
+
+it('file dữ liệu thật: mỗi thẻ một mục, giấy phép được nhận, ảnh Pixabay và hình tự vẽ có file trong repo, ảnh Wikimedia là địa chỉ của Wikimedia', function () {
     $ds = json_decode((string) file_get_contents(base_path('database/data/anh-tu.json')), true);
     expect(count($ds))->toBeGreaterThan(2000)->and(array_unique(array_column($ds, 'card_key')))->toHaveCount(count($ds));
     $loi = [];
 
     foreach ($ds as $m) {
+        if (($m['nguon'] ?? null) === 'lernbuch') {
+            if (preg_match('#^database/data/anh-tu/ve-[a-z0-9-]+\.jpg$#', $m['url']) !== 1 || ! is_file(base_path($m['url'])) || $m['giay_phep'] !== 'Lernbuch') {
+                $loi[] = "{$m['card_key']} {$m['de']}";
+            }
+
+            continue;
+        }
+
         $pixabay = ($m['nguon'] ?? 'wikimedia') === 'pixabay';
         $duoc = $pixabay
             ? preg_match('#^database/data/anh-tu/pixabay-\d+\.jpg$#', $m['url']) === 1 && is_file(base_path($m['url']))

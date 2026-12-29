@@ -30,7 +30,7 @@ export function DanhSachChuong({ ds, k, onChon, doc }: { ds: MucXem[]; k: number
                             onClick={() => onChon(i)}
                             className={`lb-hang flex min-h-14 w-full items-center gap-3 rounded-md py-1.5 pr-2.5 pl-1.5 text-left ${nay ? 'bg-tim-tint' : 'hover:bg-sunken'}`}
                         >
-                            <AnhBia b={m.bia} chu={coAnh ? null : m.nhan} className="size-11 rounded-[9px]" />
+                            <AnhBia b={m.bia} chu={coAnh ? null : m.nhan} className="size-11 rounded-sm" />
                             {coAnh && (
                                 <span aria-hidden="true" className={`w-[1.4em] shrink-0 text-right font-display font-extrabold tabular-nums ${nay ? 'text-ink' : 'text-ink-2'}`}>
                                     {m.nhan}
@@ -43,7 +43,7 @@ export function DanhSachChuong({ ds, k, onChon, doc }: { ds: MucXem[]; k: number
                             {m.khoa ? (
                                 <Lock size={18} aria-hidden="true" className="shrink-0 text-ink-2" />
                             ) : xongMuc(m) ? (
-                                <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-[8px] bg-gp-meo-nen text-success-ink">
+                                <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-sm bg-gp-meo-nen text-success-ink">
                                     <Check size={16} strokeWidth={3} />
                                 </span>
                             ) : (

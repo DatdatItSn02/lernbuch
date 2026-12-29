@@ -151,7 +151,7 @@ export function XemChuong({ ds, viTri, laChuong, thamSo, dem, children, cuoi }: 
                         {muc.bia && n > 1 && (
                             <span
                                 aria-hidden="true"
-                                className={`absolute top-3.5 left-3.5 grid h-9 min-w-9 place-items-center rounded-[10px] px-2 font-display text-title font-extrabold tabular-nums shadow-[0_1px_5px_rgb(15_18_28/0.3)] max-[56rem]:hidden ${
+                                className={`absolute top-3.5 left-3.5 grid h-9 min-w-9 place-items-center rounded-sm px-2 font-display text-title font-extrabold tabular-nums shadow-[0_1px_5px_rgb(15_18_28/0.3)] max-[56rem]:hidden ${
                                     xongMuc(muc) ? 'bg-gp-meo-nen text-success-ink' : 'bg-paper text-ink'
                                 }`}
                             >
@@ -243,7 +243,7 @@ export function XuongXemChuong() {
         <KhungXuong>
             <div className={`${KHUNG}`}>
                 <div>
-                    <Xuong className="mx-auto mt-3.5 aspect-video w-[60vw] max-w-[23rem] rounded-[16px] min-[56rem]:mx-0 min-[56rem]:mt-0 min-[56rem]:aspect-[16/10] min-[56rem]:w-full min-[56rem]:max-w-none min-[56rem]:rounded-lg" />
+                    <Xuong className="mx-auto mt-3.5 aspect-video w-[60vw] max-w-[23rem] rounded-md min-[56rem]:mx-0 min-[56rem]:mt-0 min-[56rem]:aspect-[16/10] min-[56rem]:w-full min-[56rem]:max-w-none min-[56rem]:rounded-lg" />
                     <Xuong className="mt-4 h-1.5" />
                 </div>
                 <div>

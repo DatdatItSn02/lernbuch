@@ -58,7 +58,7 @@ export function DayChon<T extends string | number>({
                     <span
                         aria-hidden="true"
                         style={{ width: o.w, height: o.h, transform: `translate(${o.x}px, ${o.y}px)` }}
-                        className={`absolute top-0 left-0 -z-1 rounded-[10px] bg-sheet shadow-raised dark:bg-[color-mix(in_oklch,var(--color-ink)_18%,var(--color-sheet))] ${truot ? 'transition-[transform,width] duration-300 ease-[var(--ease-lo-xo)] motion-reduce:transition-none' : ''}`}
+                        className={`absolute top-0 left-0 -z-1 rounded-sm bg-sheet shadow-raised dark:bg-[color-mix(in_oklch,var(--color-ink)_18%,var(--color-sheet))] ${truot ? 'transition-[transform,width] duration-300 ease-[var(--ease-lo-xo)] motion-reduce:transition-none' : ''}`}
                     />
                 )}
                 {options.map((x) => {
@@ -67,7 +67,7 @@ export function DayChon<T extends string | number>({
                         <label
                             key={String(x.value)}
                             data-chon={on || undefined}
-                            className={`relative flex min-h-11 min-w-max flex-1 cursor-pointer items-center justify-center rounded-[10px] px-2 text-center text-label leading-tight font-bold whitespace-nowrap transition-colors duration-200 has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-focus ${
+                            className={`relative flex min-h-11 min-w-max flex-1 cursor-pointer items-center justify-center rounded-sm px-2 text-center text-label leading-tight font-bold whitespace-nowrap transition-colors duration-200 has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-focus ${
                                 on ? `text-ink ${o ? '' : 'bg-sheet'}` : 'text-ink-2 hover:text-ink'
                             }`}
                         >

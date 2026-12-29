@@ -123,13 +123,13 @@ export function DaiChuong({ ds, k, onChon }: { ds: MucXem[]; k: number; onChon: 
                     aria-current={i === k || undefined}
                     aria-label={`${m.nhan}. ${m.ten}`}
                     onClick={() => onChon(i)}
-                    className={`lb-yen relative aspect-video w-[var(--o)] shrink-0 snap-center overflow-hidden rounded-[16px] transition-[scale] duration-300 motion-reduce:transition-none ${i === k ? 'shadow-sheet' : 'scale-[0.94]'}`}
+                    className={`lb-yen relative aspect-video w-[var(--o)] shrink-0 snap-center overflow-hidden rounded-md transition-[scale] duration-300 motion-reduce:transition-none ${i === k ? 'shadow-sheet' : 'scale-[0.94]'}`}
                 >
                     <BiaLon b={m.bia} nhan={m.nhan} sizes="(min-width: 38rem) 23rem, 60vw" uuTien={Math.abs(i - k) <= 1} mo={i !== k} />
                     {m.bia && (
                         <span
                             aria-hidden="true"
-                            className={`absolute top-2.5 left-2.5 grid h-7.5 min-w-7.5 place-items-center rounded-[8px] px-2 font-display font-extrabold tabular-nums shadow-[0_1px_5px_rgb(15_18_28/0.3)] ${xongMuc(m) ? 'bg-gp-meo-nen text-success-ink' : 'bg-paper text-ink'}`}
+                            className={`absolute top-2.5 left-2.5 grid h-7.5 min-w-7.5 place-items-center rounded-sm px-2 font-display font-extrabold tabular-nums shadow-[0_1px_5px_rgb(15_18_28/0.3)] ${xongMuc(m) ? 'bg-gp-meo-nen text-success-ink' : 'bg-paper text-ink'}`}
                         >
                             {m.nhan}
                         </span>

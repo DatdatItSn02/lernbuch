@@ -76,7 +76,7 @@ test('bài đọc ở câu 2, thẻ tra chữ đang mở: hai cột từ 768px, 
     await expect(page.getByRole('heading', { level: 1, name: 'Ein Tag im Park' })).toBeVisible();
     await moCauHoi(page);
     await chonDap(page, 'in den Park');
-    // Máy tính: chọn là chấm ngay, các câu khác nằm sẵn bên dưới
+    // Máy tính: chọn là chấm ngay, ba câu một trang
     if (await laCaTrang(page)) await expect(page.locator('[data-cau]').getByText('Đúng', { exact: true }).first()).toBeAttached();
     else {
         await cham(page, true);

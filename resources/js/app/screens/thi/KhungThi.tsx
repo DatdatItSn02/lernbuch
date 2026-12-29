@@ -76,7 +76,7 @@ export function PhongThi({
         <div data-phong-thi data-vua-vao={vuaVao ? '' : undefined} className="flex min-h-dvh flex-col bg-box text-on-box">
             <header data-dai-thi className="lb-thi-dai sticky top-0 z-20 bg-box">
                 <div className="mx-auto grid h-13 max-w-[70rem] grid-cols-[44px_minmax(0,1fr)_auto] items-center gap-1 pr-3 pl-1 min-[60rem]:h-15 min-[60rem]:px-4">
-                    <button type="button" onClick={onThoat} aria-label={t('thi.roi')} className="grid size-11 place-items-center rounded-[10px] text-on-box-2 transition-colors duration-200 hover:bg-box-2 hover:text-on-box focus-visible:outline-on-box">
+                    <button type="button" onClick={onThoat} aria-label={t('thi.roi')} className="grid size-11 place-items-center rounded-sm text-on-box-2 transition-colors duration-200 hover:bg-box-2 hover:text-on-box focus-visible:outline-on-box">
                         <X size={20} aria-hidden="true" />
                     </button>
                     <p className="min-w-0 truncate font-display font-bold">
@@ -88,7 +88,7 @@ export function PhongThi({
                             role="timer"
                             aria-label={t('thi.conLai')}
                             data-gap={gap ? '' : undefined}
-                            className={`inline-flex min-h-8 items-center gap-1.5 rounded-[8px] px-2.5 font-display font-bold tabular-nums ${gap ? 'bg-nhan text-on-nhan' : 'bg-box-2'}`}
+                            className={`inline-flex min-h-8 items-center gap-1.5 rounded-sm px-2.5 font-display font-bold tabular-nums ${gap ? 'bg-nhan text-on-nhan' : 'bg-box-2'}`}
                         >
                             {gap ? <TriangleAlert size={16} aria-hidden="true" /> : <Clock size={16} aria-hidden="true" className="text-on-box-2" />}
                             {phutGiay(con)}
@@ -106,7 +106,7 @@ export function PhongThi({
 export function TamGiay({ children, rong = false, coChan = false, giua = true, className = '' }: { children: ReactNode; rong?: boolean; coChan?: boolean; giua?: boolean; className?: string }) {
     return (
         <main className={`grid flex-1 px-4 pt-2 ${giua ? 'content-center' : 'content-start'} ${coChan ? 'pb-[calc(5.5rem+env(safe-area-inset-bottom))]' : 'pb-[calc(1.5rem+env(safe-area-inset-bottom))]'}`}>
-            <section data-tam-giay className={`lb-thi-troi mx-auto w-full rounded-[18px] bg-sheet px-5 pt-6 pb-5 text-ink ${rong ? 'max-w-[53.75rem] min-[60rem]:px-8 min-[60rem]:py-7' : 'max-w-[28.75rem]'} ${className}`}>{children}</section>
+            <section data-tam-giay className={`lb-thi-troi mx-auto w-full rounded-md bg-sheet px-5 pt-6 pb-5 text-ink ${rong ? 'max-w-[53.75rem] min-[60rem]:px-8 min-[60rem]:py-7' : 'max-w-[28.75rem]'} ${className}`}>{children}</section>
         </main>
     );
 }

@@ -126,7 +126,7 @@ export function KhoaHoc() {
         <div data-lo-trinh>
             <TranNgang aria-label={t('khoaHoc.tieuDeLoTrinh')} className="bg-box py-4.5 text-on-box md:py-6">
                 <div className="flex items-center justify-between gap-3">
-                    <h1 className="text-headline leading-tight font-bold md:text-[calc(2.1rem*var(--type-scale))]">
+                    <h1 className="text-headline leading-tight font-bold">
                         {tenCap(capSo)} · {t(`khoaHoc.capTen.${capSo}` as Khoa)}
                     </h1>
                     <NutCap ref={nut} toi onClick={() => datMoPhieu(true)} aria-label={t('khoaHoc.doiChangXem')}>
@@ -318,7 +318,7 @@ function DongChuong({
     const chu = c.locked ? t('goi.khoa') : tt === 'xong' ? t('khoaHoc.daXong') : tt === 'dang' ? t('khoaHoc.dangHocCap') : null;
     return (
         <li aria-current={next ? 'step' : undefined} className={`relative flex items-center gap-x-3 border-t border-line px-4 py-2 md:gap-x-4 md:px-6 ${next ? 'flex-wrap bg-tim-tint sm:flex-nowrap' : 'hover:bg-sunken'} ${className}`}>
-            <AnhBia b={biaChuong(c.code)} chu={n} className={`size-14 rounded-[10px] lg:size-16 ${c.locked ? 'opacity-60' : ''}`} />
+            <AnhBia b={biaChuong(c.code)} chu={n} className={`size-14 rounded-sm lg:size-16 ${c.locked ? 'opacity-60' : ''}`} />
             {coSo && (
                 <span aria-hidden="true" className={`w-[1.6em] text-right font-display font-bold tabular-nums ${next ? 'text-ink' : 'text-ink-2'}`}>
                     {so(n)}
@@ -344,7 +344,7 @@ function DongChuong({
             ) : c.locked ? (
                 <Lock size={18} aria-hidden="true" className="shrink-0 text-ink-2" />
             ) : tt === 'xong' ? (
-                <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-[8px] bg-gp-meo-nen text-success-ink">
+                <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-sm bg-gp-meo-nen text-success-ink">
                     <Check size={16} strokeWidth={3} />
                 </span>
             ) : (

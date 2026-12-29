@@ -15,7 +15,7 @@ use Throwable;
 /**
  * Gắn ảnh chụp thật (Wikimedia, CC0 hoặc phạm vi công cộng) cho thẻ từ hệ thống, từ một file JSON đã duyệt
  * (docs/ke-hoach-anh-tu-vung.md). Mỗi mục: card_key, url (https hoặc đường dẫn tính từ gốc dự án), giay_phep; tuỳ chọn nguon
- * (wikimedia mặc định, hoặc pixabay), file_commons, tac_gia, trang, tam [x, y] (điểm giữ khi cắt khung 4:3, phần trăm). Thẻ đã có ảnh p-… thì bỏ qua, trừ --tai-lai.
+ * (wikimedia mặc định, pixabay, hay lernbuch: hình tự vẽ cho số, giờ, thứ, hướng, công cụ tools/anh-tu/ve_hinh.mjs), file_commons, tac_gia, trang, tam [x, y] (điểm giữ khi cắt khung 4:3, phần trăm). Thẻ đã có ảnh p-… thì bỏ qua, trừ --tai-lai.
  * Mục có thay_cho (trang gốc của ảnh cũ không hợp) thì thay đúng ảnh đó; thẻ đang dùng ảnh khác (người quản trị tự chọn, hay đã thay rồi) thì để yên. Một mục hỏng thì bỏ qua mục đó, làm tiếp. --thu: chỉ kiểm, không tải, không ghi.
  * Không hiện nguồn cho người học: nguồn, giấy phép, tác giả nằm ở media_assets.text_content và content_sources (wikimedia-commons, pixabay).
  */
@@ -47,7 +47,7 @@ class NapAnhTu extends Command
 
         $dem = ['gan' => 0, 'thay' => 0, 'co_roi' => 0, 'bo' => 0];
         $bang = [];
-        $nguonId = $this->option('thu') ? ['wikimedia' => null, 'pixabay' => null] : ['wikimedia' => self::nguon('wikimedia'), 'pixabay' => self::nguon('pixabay')];
+        $nguonId = $this->option('thu') ? array_fill_keys(array_keys(self::NGUON), null) : array_map(self::nguon(...), array_combine(array_keys(self::NGUON), array_keys(self::NGUON)));
 
         foreach ($ds as $i => $muc) {
             $khoa = is_array($muc) && is_string($muc['card_key'] ?? null) ? $muc['card_key'] : "#{$i}";
@@ -80,7 +80,7 @@ class NapAnhTu extends Command
             }
 
             try {
-                $nguon = ($muc['nguon'] ?? 'wikimedia') === 'pixabay' ? 'pixabay' : 'wikimedia';
+                $nguon = $muc['nguon'] ?? 'wikimedia';
                 $tam = is_array($muc['tam'] ?? null) ? array_values($muc['tam']) : [50, 50];
                 $kq = KhoAnhTu::nhan($this->tai((string) $muc['url']), $nguonId[$nguon], self::ghiChu($muc, $nguon), $tam);
                 $cu = (string) $the->image;
@@ -123,8 +123,14 @@ class NapAnhTu extends Command
             return 'thiếu url';
         }
 
-        if (isset($m['nguon']) && ! in_array($m['nguon'], ['wikimedia', 'pixabay'], true)) {
-            return 'nguồn phải là wikimedia hay pixabay';
+        if (isset($m['nguon']) && ! (is_string($m['nguon']) && isset(self::NGUON[$m['nguon']]))) {
+            return 'nguồn phải là wikimedia, pixabay hay lernbuch';
+        }
+
+        // Hình tự vẽ chỉ lấy từ kho mã nguồn và không mang giấy phép của ai khác
+        if (($m['nguon'] ?? null) === 'lernbuch') {
+            return ($m['giay_phep'] ?? null) === 'Lernbuch' && preg_match('#^database/data/anh-tu/ve-[a-z0-9-]+\.jpg$#', $m['url']) === 1
+                ? null : 'hình tự vẽ phải là file database/data/anh-tu/ve-….jpg, giấy phép Lernbuch';
         }
 
         if (! KhoAnhTu::giayPhepDuoc(is_string($m['giay_phep'] ?? null) ? $m['giay_phep'] : null)) {
@@ -160,6 +166,7 @@ class NapAnhTu extends Command
     public const NGUON = [
         'wikimedia' => ['code' => 'wikimedia-commons', 'name' => 'Wikimedia Commons', 'license' => 'CC0 / phạm vi công cộng', 'url' => 'https://commons.wikimedia.org'],
         'pixabay' => ['code' => 'pixabay', 'name' => 'Pixabay', 'license' => 'Pixabay Content License', 'url' => 'https://pixabay.com'],
+        'lernbuch' => ['code' => 'lernbuch-hinh', 'name' => 'Lernbuch', 'license' => 'Tự vẽ', 'url' => null],
     ];
 
     private static function nguon(string $loai): int

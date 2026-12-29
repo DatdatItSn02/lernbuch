@@ -28,7 +28,7 @@ export function DauTeil({ p, tieuDe }: { p: PhanThi; tieuDe: RefObject<HTMLHeadi
 
 export function CauLenh({ children }: { children: ReactNode }) {
     return (
-        <p lang="de" className="mt-3 rounded-[10px] bg-sunken px-3.5 py-2.5 text-[0.9375rem]">
+        <p lang="de" className="mt-3 rounded-sm bg-sunken px-3.5 py-2.5 text-[0.9375rem]">
             {children}
         </p>
     );
@@ -38,7 +38,7 @@ export function CauLenh({ children }: { children: ReactNode }) {
 export function ToGiay({ children, chua = 'thuong' }: { children: ReactNode; chua?: 'thuong' | 'ngan-thu' | 'ngan-mo' }) {
     const duoi = chua === 'ngan-mo' ? 'pb-[calc(46dvh+6rem+env(safe-area-inset-bottom))]' : chua === 'ngan-thu' ? 'pb-[calc(10rem+env(safe-area-inset-bottom))]' : 'pb-[calc(6.5rem+env(safe-area-inset-bottom))]';
     return (
-        <main data-to-de className={`lb-thi-troi flex-1 rounded-t-[16px] bg-sheet px-5 pt-[22px] text-ink ${duoi} min-[60rem]:rounded-[16px] min-[60rem]:px-8 min-[60rem]:pt-7 min-[60rem]:pb-8`}>
+        <main data-to-de className={`lb-thi-troi flex-1 rounded-t-md bg-sheet px-5 pt-[22px] text-ink ${duoi} min-[60rem]:rounded-md min-[60rem]:px-8 min-[60rem]:pt-7 min-[60rem]:pb-8`}>
             {children}
         </main>
     );
@@ -102,7 +102,7 @@ export function TeilDoc({ p, tl, onChon, tieuDe }: { p: PhanDoc; tl: Record<stri
             <aside
                 data-ngan-cau
                 data-mo={mo ? '' : undefined}
-                className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-[18] flex max-h-[46dvh] flex-col rounded-t-[16px] border-t border-line bg-sheet text-ink shadow-[0_-10px_30px_-14px_oklch(10%_0.02_268/0.45)] min-[60rem]:sticky min-[60rem]:top-[4.75rem] min-[60rem]:bottom-auto min-[60rem]:z-auto min-[60rem]:max-h-[calc(100dvh-10.5rem)] min-[60rem]:rounded-[16px] min-[60rem]:border-0 min-[60rem]:shadow-none"
+                className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-[18] flex max-h-[46dvh] flex-col rounded-t-md border-t border-line bg-sheet text-ink shadow-[0_-10px_30px_-14px_oklch(10%_0.02_268/0.45)] min-[60rem]:sticky min-[60rem]:top-[4.75rem] min-[60rem]:bottom-auto min-[60rem]:z-auto min-[60rem]:max-h-[calc(100dvh-10.5rem)] min-[60rem]:rounded-md min-[60rem]:border-0 min-[60rem]:shadow-none"
             >
                 <button
                     type="button"

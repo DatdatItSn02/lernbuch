@@ -62,7 +62,7 @@ export function ChonTocDo({
                     <span
                         aria-hidden="true"
                         style={{ transform: `translateX(${vt * 100}%)` }}
-                        className={`absolute inset-y-0.5 left-0.5 -z-1 w-[calc((100%-0.25rem)/5)] rounded-[8px] transition-transform duration-300 ease-[var(--ease-lo-xo)] motion-reduce:transition-none ${toi ? 'bg-on-box' : 'bg-sheet shadow-raised'}`}
+                        className={`absolute inset-y-0.5 left-0.5 -z-1 w-[calc((100%-0.25rem)/5)] rounded-sm transition-transform duration-300 ease-[var(--ease-lo-xo)] motion-reduce:transition-none ${toi ? 'bg-on-box' : 'bg-sheet shadow-raised'}`}
                     />
                     {CAC_TOC_DO.map((x, i) => (
                         <button
@@ -76,7 +76,7 @@ export function ChonTocDo({
                             tabIndex={i === vt ? 0 : -1}
                             onClick={() => doi(i)}
                             {...(giuO ? { onPointerDown: khongMatO, onMouseDown: khongMatO } : {})}
-                            className={`min-h-11 min-w-0 rounded-[8px] text-label font-bold whitespace-nowrap tabular-nums transition-colors duration-200 ${
+                            className={`min-h-11 min-w-0 rounded-sm text-label font-bold whitespace-nowrap tabular-nums transition-colors duration-200 ${
                                 i === vt ? (toi ? 'text-box' : 'text-ink') : toi ? 'text-on-box-2 hover:text-on-box' : 'text-ink-2 hover:text-ink'
                             }`}
                         >

@@ -24,7 +24,7 @@ export function KhungCuon({ lang, className = '', children }: { lang?: string; c
     }, []);
 
     return (
-        <div lang={lang} className={`relative mt-3.5 overflow-hidden rounded-[12px] border border-line bg-sheet first:mt-0 ${className}`}>
+        <div lang={lang} className={`relative mt-3.5 overflow-hidden rounded-md border border-line bg-sheet first:mt-0 ${className}`}>
             <div
                 ref={khung}
                 data-khung-cuon

@@ -46,7 +46,7 @@ export function DongMuc({ chu, ten, langTen, title, doc, to, state, kieu = 'thuo
                 kieu === 'tiep' ? 'border-ink shadow-raised' : 'border-line hover:border-line-strong'
             } ${className}`}
         >
-            <span aria-hidden="true" className={`grid shrink-0 place-items-center font-display font-extrabold tabular-nums ${gon ? 'size-8 rounded-[9px] text-label' : 'size-9 rounded-[10px]'} ${MAU_O[kieu]}`}>
+            <span aria-hidden="true" className={`grid shrink-0 place-items-center font-display font-extrabold tabular-nums ${gon ? 'size-8 rounded-sm text-label' : 'size-9 rounded-sm'} ${MAU_O[kieu]}`}>
                 {chu}
             </span>
             <span className="min-w-0 flex-1">
@@ -82,7 +82,7 @@ export function DongMuc({ chu, ten, langTen, title, doc, to, state, kieu = 'thuo
                 <span aria-hidden="true" className="flex shrink-0 items-center gap-1.5 text-label font-bold text-ink-2 tabular-nums">
                     {cuoi}
                     {kieu === 'xong' ? (
-                        <span className="grid size-7 shrink-0 place-items-center rounded-[8px] bg-gp-meo-nen text-success-ink">
+                        <span className="grid size-7 shrink-0 place-items-center rounded-sm bg-gp-meo-nen text-success-ink">
                             <Check size={16} strokeWidth={3} />
                         </span>
                     ) : (

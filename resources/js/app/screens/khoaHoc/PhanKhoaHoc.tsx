@@ -73,7 +73,7 @@ function TaiPhan({ chuong, phan }: { chuong: string; phan: string }) {
                 </h1>
                 <ul className="mt-2.5 flex flex-wrap gap-1.5 text-label font-semibold">
                     {[t('khoaHoc.chuongSo', { n: so(soChuong(chuong)) }), baiChu ? t('nguPhap.baiMa', { ma: baiChu }) : t(`khoaHoc.loaiPhan.${p.kind}`)].map((x) => (
-                        <li key={x} className="rounded-[6px] bg-sunken px-2 py-1">
+                        <li key={x} className="rounded-sm bg-sunken px-2 py-1">
                             {x}
                         </li>
                     ))}

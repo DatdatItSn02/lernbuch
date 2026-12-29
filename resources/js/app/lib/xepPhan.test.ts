@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { BaiNguPhap } from './baiTap';
-import { tachPhan, xepMan } from './xepPhan';
+import { chiaTrang, tachPhan, xepMan } from './xepPhan';
 
 const p = (nua: number, rong = false, ca = Math.round(nua * 0.7)) => ({ nua, ca, rong });
 
@@ -33,5 +33,18 @@ describe('tachPhan', () => {
         expect(g.map((x) => [x.khoi.length, x.tu, x.rong])).toEqual([[1, 0, false], [2, 0, true], [2, 1, false]]);
         expect(g[2].nua).toBeGreaterThan(g[1].nua);
         expect(g[2].ca).toBeLessThan(g[2].nua);
+    });
+});
+
+describe('chiaTrang (bài đọc trên máy tính, 30/12)', () => {
+    it('gom đoạn tới khi hết chỗ; đoạn cao hơn cả trang thì đứng riêng', () => {
+        expect(chiaTrang([100, 100, 100, 100], 220)).toEqual([[0, 1], [2, 3]]);
+        expect(chiaTrang([100, 900, 100], 300)).toEqual([[0], [1], [2]]);
+        expect(chiaTrang([100, 100], 500)).toEqual([[0, 1]]);
+        expect(chiaTrang([], 500)).toEqual([]);
+    });
+    it('tiêu đề phụ không nằm trơ cuối trang; mẩu cuối quá ngắn thì nhập vào trang trước', () => {
+        expect(chiaTrang([200, 30, 250], 300, [false, true, false])).toEqual([[0], [1, 2]]);
+        expect(chiaTrang([200, 80, 20], 300)).toEqual([[0, 1, 2]]);
     });
 });

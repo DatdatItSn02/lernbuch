@@ -1,11 +1,12 @@
-import { Check, RotateCcw } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, List, RotateCcw } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AudioButton } from '../../../components/AudioButton';
+import { Kbd } from '../../../components/Kbd';
+import { Phieu, useDongPhieu } from '../../../components/Phieu';
 import { DangTai } from '../../../components/TaiNoiDung';
 import { ChuMd } from '../../../components/VanBanMd';
 import { chuDoc, maoTu, type TuCuaBai } from '../../../lib/hocBai';
 import type { TheCuaBai } from '../../../lib/khoaHoc';
-import { MAN_HOC, useKhopMan } from '../../../lib/khopMan';
 import { rung } from '../../../lib/rung';
 import { tiengDich } from '../../../lib/soanMd';
 import { useApi } from '../../../lib/useApi';
@@ -15,7 +16,8 @@ import { BuocTheTu } from './BuocTheTu';
 
 const MAU_MAO = { der: 'text-der', die: 'text-die', das: 'text-das' } as const;
 /** Nút của thẻ: nền mực, vì nút màu mơ của màn là nút sang bước kế. */
-const NUT_THE = 'inline-flex min-h-13 items-center justify-center gap-2 rounded-md px-4 font-bold transition-colors duration-200';
+const NUT_THE = 'inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-md px-4 font-bold transition-colors duration-200';
+const NUT_VUONG = 'grid size-12 shrink-0 place-items-center rounded-md border border-line-strong bg-sheet transition-colors duration-200 hover:bg-sunken disabled:opacity-35';
 
 /**
  * Bước từ vựng. Lộ trình học đợt 3b: khối có chủ đề thì dùng thẻ thật của bài (chấm thẻ chưa học vào hàng ôn);
@@ -48,7 +50,7 @@ function TheTheoChuDe({ tu, chuong, phan, daCham, onCham }: { tu: TuCuaBai[]; ch
     return <BuocTheTu cards={cards} tu={tu} daCham={daCham} onCham={onCham} />;
 }
 
-/** Chế độ bảng (đợt 2): thẻ lật từng từ của bảng, "Chưa nhớ" đưa thẻ về cuối hàng, "Nhớ rồi" tăng đếm (chỉ trên màn). */
+/** Chế độ bảng (đợt 2): thẻ lật từng từ của bảng; Nhớ rồi, Chưa nhớ chỉ đếm trên màn. */
 function TheTuBang({ tu }: { tu: TuCuaBai[] }) {
     return (
         <HangThe
@@ -67,7 +69,7 @@ function TheTuBang({ tu }: { tu: TuCuaBai[] }) {
                     )}
                 </>
             )}
-            nghe={(x) => <AudioButton text={chuDoc(x.de)} />}
+            nghe={(x) => <AudioButton text={chuDoc(x.de)} iconOnly />}
             o={(x) => ({ tu: <TuBang de={x.de} nho />, nghia: <ChuMd chu={x.nghia} />, lang: tiengDich(x.nghia), doc: chuDoc(x.de) })}
         />
     );
@@ -76,8 +78,9 @@ function TheTuBang({ tu }: { tu: TuCuaBai[] }) {
 export type OTuCuaBai = { tu: ReactNode; nghia: ReactNode; lang?: string; doc: string; url?: string | null; anh?: ReactNode };
 
 /**
- * Hàng thẻ lật dùng chung cho hai chế độ. Làm lại 29/12: thẻ lớn (có ảnh thì ảnh chiếm phần trên) bên trái, mọi từ của bài thành ô bên phải;
- * bấm một ô là nghe từ đó và đưa thẻ của nó lên. Điện thoại: các ô nằm dưới thẻ, sau một nút. onTraLoi gọi trước khi thẻ rời hàng.
+ * Hàng thẻ lật dùng chung cho hai chế độ. Làm lại 30/12 (người dùng: "bên tay phải quá nhiều chữ", "để người học tự bấm qua"): mỗi lúc một
+ * thẻ giữa màn, danh sách mọi từ nằm trong phiếu. Người học tự sang thẻ bằng nút trái, phải; Space lật ra sau rồi lật lại phía trước; Enter
+ * không bao giờ sang thẻ mới (sang thẻ xong tiêu điểm về chính tấm thẻ). Hết vòng thì học lại riêng những từ chưa nhớ.
  */
 export function HangThe<T>({
     ds,
@@ -94,7 +97,7 @@ export function HangThe<T>({
     ds: T[];
     khoa: (x: T, i: number) => number;
     /** Ảnh của thẻ; thẻ không có ảnh thì null. */
-    anh?: (x: T, lat: boolean) => ReactNode;
+    anh?: (x: T) => ReactNode;
     matTruoc: (x: T) => ReactNode;
     matSau: (x: T) => ReactNode;
     nghe: (x: T) => ReactNode;
@@ -103,71 +106,195 @@ export function HangThe<T>({
     onTraLoi?: (x: T, nho: boolean, lucHien: number) => void;
     hetThem?: ReactNode;
 }) {
-    const dau = () => ds.map((_, i) => i);
-    const [hang, datHang] = useState<number[]>(dau);
-    const [daNho, datDaNho] = useState<ReadonlySet<number>>(() => new Set());
+    const tatCa = () => ds.map((_, i) => i);
+    const [vong, datVong] = useState<number[]>(tatCa);
+    const [vt, datVt] = useState(0);
+    const [tl, datTl] = useState<Record<number, boolean>>({});
     const [lat, datLat] = useState(false);
-    const [moO, datMoO] = useState(false);
-    const rong = useKhopMan(MAN_HOC);
-    const { phat } = useNghe();
-    const nay = hang.length > 0 ? hang[0] : null;
+    const [moDs, datMoDs] = useState(false);
+    const nutDs = useRef<HTMLButtonElement>(null);
+    const oThe = useRef<HTMLButtonElement>(null);
+    const nay = vt < vong.length ? vong[vt] : null;
     const the = nay !== null ? ds[nay] : null;
+    const soNho = Object.values(tl).filter(Boolean).length;
+    const chuaNho = vong.filter((i) => tl[i] === false);
     // Lúc thẻ đang hiện bắt đầu hiện (để tính thời gian một lượt chấm)
     const lucHien = useRef(0);
+    const daDi = useRef(false);
     useEffect(() => {
         lucHien.current = Date.now();
-    }, [hang]);
+        // Tiêu điểm về tấm thẻ: Space hay Enter bấm tiếp chỉ lật thẻ, không sang từ mới
+        if (daDi.current) oThe.current?.focus({ preventScroll: true });
+    }, [vong, vt]);
 
-    const sang = (moi: number[]) => {
-        datHang(moi);
+    const den = (i: number, moi = vong) => {
+        daDi.current = true;
+        datVong(moi);
+        datVt(Math.max(0, Math.min(moi.length, i)));
         datLat(false);
+    };
+    const latThe = () => {
+        datLat((x) => !x);
+        oThe.current?.focus({ preventScroll: true });
     };
     const traLoi = (nho: boolean) => {
         if (the === null || nay === null) return;
         rung(nho ? 'dung' : 'cham');
         onTraLoi?.(the, nho, lucHien.current);
-        if (nho) datDaNho((s) => new Set(s).add(nay));
-        sang(nho ? hang.slice(1) : [...hang.slice(1), nay]);
-    };
-    const xemLai = () => {
-        datDaNho(new Set());
-        sang(dau());
-    };
-    /** Bấm một ô: thẻ của từ đó lên đầu hàng (kể cả từ đã nhớ) và đọc từ. */
-    const len = (i: number) => {
-        const x = o(ds[i]);
-        void phat(x.doc, { url: x.url ?? null });
-        if (i !== nay) sang([i, ...hang.filter((k) => k !== i)]);
+        datTl((x) => ({ ...x, [nay]: nho }));
+        den(vt + 1);
     };
 
-    const cacO = (
-        <ul aria-label={t('hocBai.cacTu')} className="grid grid-cols-2 gap-2 xl:grid-cols-3" data-o-tu-bai>
+    const phim = (e: KeyboardEvent) => {
+        if (moDs || the === null || e.ctrlKey || e.metaKey || e.altKey) return;
+        const o = e.target instanceof HTMLElement ? e.target : null;
+        if (o?.closest('input, textarea, select, [role="dialog"]')) return;
+        if (e.key === ' ') {
+            // Nút khác đang có tiêu điểm (người dùng bàn phím) thì để trình duyệt bấm chính nút đó
+            if (o?.closest('button, a, summary')) return;
+            e.preventDefault();
+            latThe();
+        } else if (e.key === 'ArrowLeft' && vt > 0) den(vt - 1);
+        else if (e.key === 'ArrowRight') den(vt + 1);
+        else if (lat && (e.key === '1' || e.key === '2')) traLoi(e.key === '2');
+    };
+    const phimMoi = useRef(phim);
+    useEffect(() => {
+        phimMoi.current = phim;
+    });
+    useEffect(() => {
+        const nghePhim = (e: KeyboardEvent) => phimMoi.current(e);
+        window.addEventListener('keydown', nghePhim);
+        return () => window.removeEventListener('keydown', nghePhim);
+    }, []);
+
+    const hinh = the !== null ? anh?.(the) : null;
+    const daCo = nay !== null ? tl[nay] : undefined;
+
+    return (
+        <div data-hang-the>
+            <div className="flex items-center gap-4">
+                <span className="shrink-0 font-semibold tabular-nums">{t('hocBai.theThu', { i: so(Math.min(vt + 1, vong.length)), n: so(vong.length) })}</span>
+                <span aria-hidden="true" className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-sm bg-line">
+                    <span className="block h-full rounded-sm bg-nhan-strong transition-[width] duration-300" style={{ width: `${(Math.min(vt, vong.length) / Math.max(1, vong.length)) * 100}%` }} />
+                </span>
+                <button ref={nutDs} type="button" aria-haspopup="dialog" onClick={() => datMoDs(true)} className="-mr-2 inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md px-2 text-label font-bold transition-colors duration-200 hover:bg-sunken">
+                    <List size={18} aria-hidden="true" />
+                    {t('hocBai.xemBang')}
+                </button>
+            </div>
+            {the !== null ? (
+                <>
+                    <div className="relative mt-2">
+                        <button
+                            ref={oThe}
+                            key={khoa(the, nay ?? 0)}
+                            type="button"
+                            aria-pressed={lat}
+                            onClick={latThe}
+                            className={`lb-doi flex min-h-88 w-full flex-col overflow-hidden rounded-lg border border-line bg-sheet text-center shadow-sheet transition-shadow duration-200 hover:shadow-raised lg:min-h-80 ${hinh ? 'lg:grid lg:grid-cols-2' : ''}`}
+                        >
+                            {hinh}
+                            <span className="flex w-full flex-1 flex-col items-center justify-center px-5 pt-12 pb-6">
+                                {matTruoc(the)}
+                                {lat && (
+                                    <span className="lb-reveal mt-4 block w-full border-t border-line pt-4">{matSau(the)}</span>
+                                )}
+                            </span>
+                        </button>
+                        <span className="absolute top-2 right-2">{nghe(the)}</span>
+                    </div>
+                    <div className="mt-3 flex gap-2">
+                        <button type="button" disabled={vt === 0} onClick={() => den(vt - 1)} aria-label={t('hocBai.theTruoc')} className={NUT_VUONG}>
+                            <ArrowLeft size={20} aria-hidden="true" />
+                        </button>
+                        {lat ? (
+                            <>
+                                <button type="button" aria-keyshortcuts="1" onClick={() => traLoi(false)} className={`${NUT_THE} border ${daCo === false ? 'border-ink bg-sunken' : 'border-line-strong bg-sheet hover:bg-sunken'}`}>
+                                    {t('hocBai.chuaNho')} <span aria-hidden="true"><Kbd>1</Kbd></span>
+                                </button>
+                                <button type="button" aria-keyshortcuts="2" onClick={() => traLoi(true)} className={`${NUT_THE} bg-tim text-on-tim hover:bg-tim-strong`}>
+                                    {daCo === true && <Check size={18} strokeWidth={3} aria-hidden="true" />}
+                                    {t('hocBai.nhoRoi')} <span aria-hidden="true"><Kbd>2</Kbd></span>
+                                </button>
+                            </>
+                        ) : (
+                            <button type="button" aria-keyshortcuts="Space" onClick={latThe} className={`${NUT_THE} bg-tim text-on-tim hover:bg-tim-strong`}>
+                                {t('hocBai.hienNghia')} <span aria-hidden="true"><Kbd>{t('phim.space')}</Kbd></span>
+                            </button>
+                        )}
+                        <button type="button" onClick={() => den(vt + 1)} aria-label={t('hocBai.theSau')} className={NUT_VUONG}>
+                            <ArrowRight size={20} aria-hidden="true" />
+                        </button>
+                    </div>
+                    {dongPhu && <p className="mt-2 text-center text-label text-ink-2">{dongPhu(the)}</p>}
+                </>
+            ) : (
+                <div className="lb-doi mt-2 grid min-h-72 place-content-center justify-items-center rounded-lg border border-line bg-sheet p-6 text-center shadow-sheet">
+                    <p className="font-display text-headline font-bold">{t('hocBai.daNho', { k: so(soNho) })}</p>
+                    <p className="mt-1 text-ink-2">{t('hocBai.hetThe', { n: so(ds.length) })}</p>
+                    {hetThem}
+                    <div className="mt-5 flex flex-wrap justify-center gap-2">
+                        {chuaNho.length > 0 && (
+                            <button type="button" onClick={() => den(0, chuaNho)} className={`${NUT_THE} flex-none! bg-tim text-on-tim hover:bg-tim-strong`}>
+                                {t('hocBai.hocLaiChuaNho', { k: so(chuaNho.length) })}
+                            </button>
+                        )}
+                        <button
+                            type="button"
+                            onClick={() => {
+                                datTl({});
+                                den(0, tatCa());
+                            }}
+                            className={`${NUT_THE} flex-none! border border-line-strong bg-sheet hover:bg-sunken`}
+                        >
+                            <RotateCcw size={18} aria-hidden="true" />
+                            {t('hocBai.xemLai')}
+                        </button>
+                    </div>
+                </div>
+            )}
+            {moDs && (
+                <Phieu tieuDe={t('hocBai.cacTu')} onDong={() => datMoDs(false)} nut={nutDs} className="md:max-w-[46rem]!">
+                    <DanhSachTu ds={ds} khoa={khoa} o={o} nay={nay} tl={tl} onChon={(i) => den(i, tatCa())} />
+                </Phieu>
+            )}
+        </div>
+    );
+}
+
+/** Mọi từ của bài trong phiếu: bấm một dòng là nghe từ đó và về đúng thẻ của nó. */
+function DanhSachTu<T>({ ds, khoa, o, nay, tl, onChon }: { ds: T[]; khoa: (x: T, i: number) => number; o: (x: T) => OTuCuaBai; nay: number | null; tl: Record<number, boolean>; onChon: (i: number) => void }) {
+    const dong = useDongPhieu();
+    const { phat } = useNghe();
+    return (
+        <ul aria-label={t('hocBai.cacTu')} className="grid gap-x-6 md:grid-cols-2" data-o-tu-bai>
             {ds.map((x, i) => {
                 const v = o(x);
-                const xong = daNho.has(i);
                 return (
-                    <li key={khoa(x, i)}>
+                    <li key={khoa(x, i)} className="border-b border-line">
                         <button
                             type="button"
                             aria-current={i === nay ? 'true' : undefined}
-                            onClick={() => len(i)}
-                            className={`lb-hang flex h-full min-h-14 w-full items-center gap-2.5 rounded-md border bg-sheet py-1.5 pr-2 pl-3 text-left transition-colors duration-200 ${
-                                i === nay ? 'border-ink shadow-raised' : xong ? 'border-transparent bg-gp-meo-nen' : 'border-line hover:border-line-strong'
-                            }`}
+                            onClick={() => {
+                                void phat(v.doc, { url: v.url ?? null });
+                                onChon(i);
+                                dong();
+                            }}
+                            className={`flex min-h-13 w-full items-center gap-3 rounded-sm px-2 py-1.5 text-left transition-colors duration-200 hover:bg-sunken ${i === nay ? 'bg-tim-tint' : ''}`}
                         >
-                            <span className="min-w-0 flex-1">
-                                <span className="block leading-tight font-bold break-words hyphens-auto">{v.tu}</span>
+                            {v.anh}
+                            <span className="min-w-0 flex-1 leading-tight">
+                                <span className="block font-bold break-words">{v.tu}</span>
                                 <span lang={v.lang} className="mt-0.5 line-clamp-1 text-label text-ink-2">
                                     {v.nghia}
                                 </span>
                             </span>
-                            {xong ? (
-                                <span className="grid size-6 shrink-0 place-items-center rounded-[7px] text-success-ink">
-                                    <Check size={17} strokeWidth={3} aria-hidden="true" />
+                            {tl[i] === true && (
+                                <span className="shrink-0 text-success-ink">
+                                    <Check size={18} strokeWidth={3} aria-hidden="true" />
                                     <span className="sr-only">{t('hocBai.nhoRoi')}</span>
                                 </span>
-                            ) : (
-                                v.anh
                             )}
                         </button>
                     </li>
@@ -175,90 +302,12 @@ export function HangThe<T>({
             })}
         </ul>
     );
-
-    return (
-        <div className="grid gap-6 lg:h-full lg:min-h-0 lg:grid-cols-[minmax(20rem,5fr)_minmax(0,7fr)] lg:gap-8">
-            <div className="flex min-h-0 flex-col">
-                <div className="flex items-center justify-between gap-3 text-label font-semibold text-ink-2">
-                    <span>{the !== null ? t('hocBai.theThu', { i: so(ds.length - hang.length + 1), n: so(ds.length) }) : '\u00a0'}</span>
-                    <span>{t('hocBai.daNho', { k: so(daNho.size) })}</span>
-                </div>
-                <div aria-hidden="true" className="mt-2 h-1.5 overflow-hidden rounded-sm bg-line">
-                    <span className="block h-full rounded-sm bg-nhan-strong transition-[width] duration-400" style={{ width: `${(daNho.size / Math.max(1, ds.length)) * 100}%` }} />
-                </div>
-                {the !== null ? (
-                    <>
-                        <button
-                            key={khoa(the, nay ?? 0)}
-                            type="button"
-                            aria-pressed={lat}
-                            onClick={() => datLat((x) => !x)}
-                            className="lb-doi mt-3 flex min-h-80 w-full flex-1 flex-col overflow-hidden rounded-lg border border-line bg-sheet text-center shadow-sheet transition-shadow duration-200 hover:shadow-raised"
-                        >
-                            {anh?.(the, lat)}
-                            <span className="flex w-full flex-1 flex-col items-center justify-center px-5 py-5">
-                                {matTruoc(the)}
-                                {lat ? (
-                                    <span className="lb-reveal block w-full">
-                                        <span aria-hidden="true" className="mx-auto my-3.5 block h-0.5 w-10 rounded-pill bg-line" />
-                                        {matSau(the)}
-                                    </span>
-                                ) : (
-                                    <span className="mt-3 block text-label text-ink-2">{t('hocBai.chamDeXem')}</span>
-                                )}
-                            </span>
-                        </button>
-                        <div className="mt-3 grid grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)] gap-2 [&>span>button]:min-h-13">
-                            {nghe(the)}
-                            {lat ? (
-                                <>
-                                    <button type="button" onClick={() => traLoi(false)} className={`${NUT_THE} border border-line-strong bg-sheet hover:bg-sunken`}>
-                                        {t('hocBai.chuaNho')}
-                                    </button>
-                                    <button type="button" onClick={() => traLoi(true)} className={`${NUT_THE} bg-tim text-on-tim hover:bg-tim-strong`}>
-                                        {t('hocBai.nhoRoi')}
-                                    </button>
-                                </>
-                            ) : (
-                                <button type="button" onClick={() => datLat(true)} className={`${NUT_THE} col-span-2 bg-tim text-on-tim hover:bg-tim-strong`}>
-                                    {t('hocBai.hienNghia')}
-                                </button>
-                            )}
-                        </div>
-                        {dongPhu && <p className="mt-2 text-center text-label text-ink-2">{dongPhu(the)}</p>}
-                    </>
-                ) : (
-                    <div className="lb-doi mt-3 grid min-h-60 flex-1 place-content-center justify-items-center rounded-lg bg-gp-meo-nen p-6 text-center">
-                        <span aria-hidden="true" className="lb-bat grid size-14 place-items-center rounded-lg bg-sheet text-success-ink">
-                            <Check size={30} strokeWidth={3} />
-                        </span>
-                        <p className="mt-3 font-display text-title font-bold">{t('hocBai.hetThe', { n: so(ds.length) })}</p>
-                        {hetThem}
-                        <button type="button" onClick={xemLai} className={`${NUT_THE} mt-4 border border-line-strong bg-sheet hover:bg-sunken`}>
-                            <RotateCcw size={18} aria-hidden="true" />
-                            {t('hocBai.xemLai')}
-                        </button>
-                    </div>
-                )}
-            </div>
-            {rong ? (
-                <div className="-m-1 min-h-0 overflow-y-auto overscroll-contain p-1">{cacO}</div>
-            ) : (
-                <div>
-                    <button type="button" aria-expanded={moO} onClick={() => datMoO((x) => !x)} className={`${NUT_THE} w-full border border-line-strong bg-sheet hover:bg-sunken`}>
-                        {t('hocBai.xemBang')}
-                    </button>
-                    {moO && <div className="lb-doi mt-3">{cacO}</div>}
-                </div>
-            )}
-        </div>
-    );
 }
 
 function TuBang({ de, nho = false }: { de: string; nho?: boolean }) {
     const { mao, con } = maoTu(de);
     return (
-        <span lang="de" className={nho ? undefined : 'block text-study-word font-bold break-words lg:text-[clamp(2.25rem,3.2vw,3.5rem)] lg:leading-tight'}>
+        <span lang="de" className={nho ? undefined : 'block text-[2rem] leading-tight font-bold break-words'}>
             {mao && <span className={MAU_MAO[mao]}>{mao} </span>}
             <ChuMd chu={con} />
         </span>

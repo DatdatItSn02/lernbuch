@@ -227,7 +227,7 @@ function VietThe({ id, sauKhiLuu }: { id: number; sauKhiLuu: () => void }) {
     }, [vuaLuu?.lan]);
     return (
         <div ref={khung}>
-            <p role="status" className="mb-3 rounded-[8px] bg-gp-meo-nen px-3 py-2 font-semibold text-success-ink empty:hidden">
+            <p role="status" className="mb-3 rounded-sm bg-gp-meo-nen px-3 py-2 font-semibold text-success-ink empty:hidden">
                 {vuaLuu && t('boThe.daLuuThe', { tu: vuaLuu.tu })}
             </p>
             <FormTheRieng

@@ -54,6 +54,8 @@ async function moLai(bai = {}) {
     await screen.findByRole('heading', { level: 1, name: 'Im Supermarkt' });
     return kq;
 }
+/** 30/12: câu hỏi là một chặng riêng, bấm mới mở. */
+const vaoHoi = () => fireEvent.click(screen.getByRole('button', { name: /^Câu hỏi · / }));
 const KIEM = { 'POST /api/v1/doc/5/kiem-cau': kiemTheo(ketQua) };
 const nopDuoc = (goi: { method: string; url: string; body: unknown }[]) => goi.filter((g) => g.url.endsWith('/tra-loi')).map((g) => g.body);
 const lamHet = async () => {
@@ -128,6 +130,7 @@ describe('Bài đọc: một bài', () => {
 
     it('từng câu: chưa chọn thì nút tắt; chấm xong tô đúng sai, khoá lựa chọn; hết câu mới gửi đủ một lần; kết quả, câu sai, Làm lại', async () => {
         const goi = await mo({ ...KIEM, 'POST /api/v1/doc/5/tra-loi': ketQua });
+        vaoHoi();
         expect(nutKiem().disabled).toBe(true);
         expect(screen.queryByText('Was findet Anna nicht?')).toBeNull();
         await lamCau(chonO('Brot'), false);
@@ -157,7 +160,6 @@ describe('Bài đọc: một bài', () => {
         ]);
         expect(screen.getByText(/^Đáp án:/).textContent).toBe('Đáp án: die Milch');
         expect(screen.queryByText('Was kauft Anna?')).toBeNull();
-        expect(screen.getByRole('button', { name: 'Đã đọc (bấm để bỏ)' })).toBeTruthy();
 
         fireEvent.click(screen.getByRole('button', { name: 'Làm lại' }));
         expect(screen.getByRole('heading', { name: 'Was kauft Anna?' })).toBeTruthy();
@@ -167,7 +169,7 @@ describe('Bài đọc: một bài', () => {
 
     it('điện thoại: ngăn kéo câu hỏi thu sẵn, bấm tay nắm để mở; rời màn thì trả lại thanh điều hướng', async () => {
         giaNoiDung({ 'GET /api/v1/doc/5': tuyenBai() });
-        const { unmount } = renderApp('/doc/5');
+        const { unmount } = renderApp('/doc/5?chang=hoi');
         const nut = await screen.findByRole('button', { name: /Mở câu hỏi/ });
         expect(nut.getAttribute('aria-expanded')).toBe('false');
         expect(document.documentElement.dataset.lamBai).toBe('thu');
@@ -181,6 +183,7 @@ describe('Bài đọc: một bài', () => {
     it('chấm một câu lỗi: báo, giữ lựa chọn, bấm lại được', async () => {
         let loi = true;
         await mo({ 'POST /api/v1/doc/5/kiem-cau': (b, u) => (loi ? { status: 500, json: {} } : kiemTheo(ketQua)(b, u)) });
+        vaoHoi();
         chonO('Brot')();
         fireEvent.click(nutKiem());
         expect((await screen.findByRole('alert')).textContent).toBe('Chưa nộp được, thử lại.');
@@ -194,6 +197,7 @@ describe('Bài đọc: một bài', () => {
     it('gửi kết quả lỗi: giữ câu trả lời, có nút Gửi lại', async () => {
         let loi = true;
         const goi = await mo({ ...KIEM, 'POST /api/v1/doc/5/tra-loi': (b, u) => (loi ? { status: 422, json: { message: 'x', errors: { answers: ['x'] } } } : ketQua(b, u)) });
+        vaoHoi();
         await lamHet();
         expect((await screen.findByRole('alert')).textContent).toBe('Chưa nộp được, thử lại.');
         loi = false;
@@ -204,6 +208,7 @@ describe('Bài đọc: một bài', () => {
 
     it('chấm nhận 404 (bài vừa bị gỡ): thay thân bằng câu báo và link về danh sách', async () => {
         await mo({ 'POST /api/v1/doc/5/kiem-cau': () => ({ status: 404, json: { code: 'khong_thay' } }) });
+        vaoHoi();
         chonO('Brot')();
         fireEvent.click(nutKiem());
         expect((await screen.findByRole('alert')).textContent).toContain('Bài này vừa được gỡ khỏi thư viện.');
@@ -218,11 +223,13 @@ describe('Bài đọc: một bài', () => {
             await screen.findByRole('heading', { level: 1 });
             return r;
         })();
-        expect(screen.getByText('Lần trước: 2/2 câu.')).toBeTruthy();
         expect(screen.getByRole('button', { name: 'Đã đọc (bấm để bỏ)' })).toBeTruthy();
+        vaoHoi();
+        expect(screen.getByText('Lần trước: 2/2 câu.')).toBeTruthy();
         unmount();
 
         await mo({}, { questions: [] });
+        expect(screen.queryByRole('navigation', { name: 'Các phần của bài' })).toBeNull();
         expect(screen.queryByRole('region', { name: 'Câu hỏi' })).toBeNull();
         expect(screen.queryByRole('button', { name: 'Kiểm tra' })).toBeNull();
     });
@@ -243,6 +250,7 @@ describe('Bài đọc: một bài', () => {
         await screen.findByRole('heading', { level: 1, name: 'Im Supermarkt' });
         expect(screen.queryByText(/Bạn đang làm một đề luyện/)).toBeNull();
         expect(screen.queryByRole('link', { name: 'Quay lại đề' })).toBeNull();
+        vaoHoi();
         await lamHet();
         await screen.findByRole('heading', { name: '1/2 câu đúng' });
         expect(goi.some((g) => g.url.endsWith('/kiem-cau'))).toBe(true);
@@ -278,6 +286,7 @@ describe('Bài đọc: một bài', () => {
 
         it('vẽ đúng từng loại; nút lên xuống đổi thứ tự, đầu cuối khoá; chưa điền từ thì nút khoá; gửi đúng thân; kết quả', async () => {
             const goi = await mo({ 'POST /api/v1/doc/5/kiem-cau': kiemTheo(ketQuaBon), 'POST /api/v1/doc/5/tra-loi': ketQuaBon }, { questions: BON });
+            vaoHoi();
             await lamCau(chonO('Brot'));
             // tfn: nhãn tiếng Việt, gửi mã
             expect(screen.getByRole('radio', { name: 'Đúng' })).toBeTruthy();

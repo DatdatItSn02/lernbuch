@@ -66,21 +66,26 @@ async function mo(doi: Record<string, Tuyen> = {}) {
     return goi;
 }
 
+const sang = (ten: RegExp) => fireEvent.click(within(screen.getByRole('navigation', { name: 'Các phần của bài' })).getByRole('button', { name: ten }));
+
 describe('Bài đọc nhập (Đức–Anh đợt 4)', () => {
-    it('mục tiêu, tiêu đề phụ thành h2, từ cần biết đứng trước bài đọc (29/12): từ trọng tâm lên đầu, sáu từ, bấm thì hiện hết kèm định nghĩa', async () => {
-        const tu = [...Array.from({ length: 6 }, (_, i) => ({ de: `Wort ${i}`, en: `word ${i}`, def: i === 0 ? 'ein Wort' : undefined })), { de: 'der See', en: 'lake', focus: true }];
+    it('mục tiêu, tiêu đề phụ thành h2, từ vựng là chặng đầu (30/12): từ trọng tâm lên đầu, mười từ, bấm thì hiện hết kèm định nghĩa', async () => {
+        const tu = [...Array.from({ length: 10 }, (_, i) => ({ de: `Wort ${i}`, en: `word ${i}`, def: i === 0 ? 'ein Wort' : undefined })), { de: 'der See', en: 'lake', focus: true }];
         await mo({ 'GET /api/v1/doc/7': () => ({ json: { data: { ...baiMau, glossary: tu } } }) });
         expect(screen.getByText('Understand a day at the lake.').getAttribute('lang')).toBe('en');
-        expect(screen.getByRole('heading', { level: 2, name: 'Am See' })).toBeTruthy();
-        const khoi = within(screen.getByRole('region', { name: 'Từ của bài (7)' }));
+        expect(screen.queryByRole('heading', { level: 2, name: 'Am See' })).toBeNull();
+        const khoi = within(screen.getByRole('region', { name: 'Từ của bài (11)' }));
         const cacTu = () => khoi.getAllByRole('listitem').map((x) => x.querySelector('[lang="de"]')?.textContent);
-        expect(cacTu()).toEqual(['der See', 'Wort 0', 'Wort 1', 'Wort 2', 'Wort 3', 'Wort 4']);
+        expect(cacTu()).toEqual(['der See', 'Wort 0', 'Wort 1', 'Wort 2', 'Wort 3', 'Wort 4', 'Wort 5', 'Wort 6', 'Wort 7', 'Wort 8']);
         expect(khoi.queryByText('ein Wort')).toBeNull();
-        fireEvent.click(khoi.getByRole('button', { name: 'Cả 7 từ' }));
-        expect(cacTu()).toHaveLength(7);
+        fireEvent.click(khoi.getByRole('button', { name: 'Cả 11 từ' }));
+        expect(cacTu()).toHaveLength(11);
         expect(khoi.getByText('ein Wort').getAttribute('lang')).toBe('de');
-        // Đứng trước bài đọc
-        expect(khoi.getByRole('heading', { name: 'Từ cần biết trước' }).compareDocumentPosition(screen.getByRole('heading', { level: 2, name: 'Am See' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        fireEvent.click(screen.getByRole('button', { name: 'Đọc bài' }));
+        expect(screen.getByRole('heading', { level: 2, name: 'Am See' })).toBeTruthy();
+        expect(screen.queryByRole('region', { name: /Từ của bài/ })).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: 'Làm câu hỏi' }));
+        expect(screen.getByRole('region', { name: 'Câu hỏi' })).toBeTruthy();
     });
 
     const ghep = (ten: RegExp, value: string) => fireEvent.change(screen.getByRole('combobox', { name: ten }), { target: { value } });
@@ -88,6 +93,7 @@ describe('Bài đọc nhập (Đức–Anh đợt 4)', () => {
 
     it('câu ghép: lựa chọn đã dùng thì khoá ở dòng khác; đủ thì gửi pairs theo thứ tự vế trái; câu mở không gửi', async () => {
         const goi = await mo(lam);
+        sang(/^Câu hỏi/);
         await lamCau(chonO('Không có trong bài'), false);
         expect(screen.getByText('No sister is mentioned.')).toBeTruthy();
         fireEvent.click(screen.getByRole('button', { name: 'Câu tiếp' }));
@@ -120,6 +126,7 @@ describe('Bài đọc nhập (Đức–Anh đợt 4)', () => {
         const kq: Tuyen = () => ({ json: { data: { correct: 1, total: 1, saved: true, results: [{ question_id: 23, correct: true, answer: 'lake', evidence: null, note: 'Bài có nói đến hồ.' }] } } });
         const goi = await mo({ 'GET /api/v1/doc/7': () => ({ json: { data: dich } }), 'POST /api/v1/doc/7/kiem-cau': kiemTheo(kq), 'POST /api/v1/doc/7/tra-loi': kq });
         expect(screen.getByText('Hiểu một ngày ở bên hồ.').getAttribute('lang')).toBe('vi');
+        sang(/^Câu hỏi/);
         expect(screen.queryByRole('radio', { name: 'lake' })).toBeNull();
         await lamCau(chonO('hồ'));
         await screen.findByRole('heading', { name: '1/1 câu đúng' });
@@ -138,6 +145,7 @@ describe('Bài đọc nhập (Đức–Anh đợt 4)', () => {
 
     it('Xem trong bài tô sáng đúng các chữ của câu chứng minh; Làm lại thì bỏ', async () => {
         await mo(lam);
+        sang(/^Câu hỏi/);
         await lamHet();
         fireEvent.click(screen.getAllByRole('button', { name: 'Xem trong bài' })[1]);
         await waitFor(() => expect(document.querySelectorAll('[data-sang]').length).toBeGreaterThan(0));
@@ -150,6 +158,7 @@ describe('Bài đọc nhập (Đức–Anh đợt 4)', () => {
 
     it('câu mở: bài mẫu chỉ hiện sau khi bấm, có tiêu chí tự kiểm; nằm sau kết quả', async () => {
         await mo(lam);
+        sang(/^Câu hỏi/);
         expect(screen.queryByRole('region', { name: 'Câu hỏi mở' })).toBeNull();
         await lamHet();
         const mo2 = screen.getByRole('region', { name: 'Câu hỏi mở' });

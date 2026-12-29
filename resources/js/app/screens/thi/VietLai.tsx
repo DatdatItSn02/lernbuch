@@ -41,7 +41,7 @@ export function TeilVietLai({ p, tl, onGo, tieuDe }: { p: PhanVietLai; tl: Recor
                         <div className="mt-1.5 ml-[30px]">
                             <p className="text-label text-ink-2">
                                 {t('baiViet.tuKhoa', { x: '' })}
-                                <b lang="de" className="rounded-[6px] bg-sunken px-1.5 py-0.5 text-[0.9375rem] font-bold text-ink">
+                                <b lang="de" className="rounded-sm bg-sunken px-1.5 py-0.5 text-[0.9375rem] font-bold text-ink">
                                     {c.keyword}
                                 </b>
                             </p>
@@ -77,7 +77,7 @@ function SoVoiMau({ so: stt, c, cuaBan, coTu, children }: { so: number; c: CauVi
         <li data-cau-viet-lai={c.id}>
             <CauGoc so={stt} chu={c.sentence} />
             <div className="mt-2 ml-[30px] grid gap-2">
-                <div className="overflow-clip rounded-[10px] border-[1.5px] border-line leading-[1.55]">
+                <div className="overflow-clip rounded-sm border-[1.5px] border-line leading-[1.55]">
                     {cuaBan !== null && (
                         <div data-cua-ban data-o={thieu ? 'sai' : undefined} className={`px-3.5 py-2.5 ${thieu ? 'bg-danger-tint' : ''}`}>
                             <p>
@@ -105,7 +105,7 @@ function SoVoiMau({ so: stt, c, cuaBan, coTu, children }: { so: number; c: CauVi
     );
 }
 
-const O_TU_KIEM = 'grid min-h-12 w-full grid-cols-[28px_minmax(0,1fr)] items-center gap-2.5 rounded-[10px] border-[1.5px] py-2 pr-3 pl-2.5 text-left font-semibold transition-colors duration-150';
+const O_TU_KIEM = 'grid min-h-12 w-full grid-cols-[28px_minmax(0,1fr)] items-center gap-2.5 rounded-sm border-[1.5px] py-2 pr-3 pl-2.5 text-left font-semibold transition-colors duration-150';
 
 /**
  * Bước tự kiểm sau khi nộp: từng câu của mình cạnh câu mẫu; câu có từ bắt buộc thì đánh dấu các ô tự kiểm, câu thiếu từ hay bỏ
@@ -130,7 +130,7 @@ export function TuKiemVietLai({ p, bai, onDoi, tieuDe }: { p: PhanVietLai; bai: 
                                     const bat = danh.includes(o.id);
                                     return (
                                         <button key={o.id} type="button" aria-pressed={bat} onClick={() => onDoi(c.id, bat ? danh.filter((x) => x !== o.id) : [...danh, o.id])} className={`${O_TU_KIEM} ${bat ? 'border-success-ink bg-gp-meo-nen' : 'border-line-strong'}`}>
-                                            <i className={`grid size-7 place-items-center rounded-[7px] border-[1.5px] ${bat ? 'border-success-ink bg-success-ink text-sheet' : 'border-line-strong'}`}>
+                                            <i className={`grid size-7 place-items-center rounded-sm border-[1.5px] ${bat ? 'border-success-ink bg-success-ink text-sheet' : 'border-line-strong'}`}>
                                                 <Check size={18} strokeWidth={3} aria-hidden="true" className={bat ? '' : 'opacity-0'} />
                                             </i>
                                             <span>{o.desc}</span>

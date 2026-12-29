@@ -209,7 +209,7 @@ function VietDe({ de }: { de: DeVietChiTiet }) {
                                 onKeyDown={phim}
                                 aria-invalid={quaDai || loiO ? true : undefined}
                                 aria-describedby={`${id}-dem${quaDai || loiO ? ` ${id}-loi` : ''}`}
-                                className="mt-2 block w-full rounded-md border border-line-strong bg-paper px-4 py-3 lg:min-h-[clamp(14rem,calc(100dvh-26rem),34rem)] lg:text-[1.125rem] lg:leading-relaxed"
+                                className="mt-2 block w-full rounded-md border border-line-strong bg-paper px-4 py-3 lg:min-h-[clamp(12rem,calc(100dvh-27rem),21rem)] lg:leading-relaxed"
                             />
                             <div className="mt-2 flex items-center gap-3">
                                 {toiThieu > 0 && (
@@ -299,7 +299,7 @@ function KetQua({ bai, bang = false, thang }: { bai: BaiNop; bang?: boolean; tha
         <div className="space-y-5">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
                 <p aria-label={t('baiViet.tong', { x: so(bai.score), m: so(bai.max) })} className="font-display leading-none font-extrabold tabular-nums">
-                    <span className="text-[3.75rem]">{so(bai.score)}</span>
+                    <span className="text-display">{so(bai.score)}</span>
                     <span className="text-title text-ink-2">/{so(bai.max)}</span>
                 </p>
                 <div className="min-w-[16rem] flex-1">

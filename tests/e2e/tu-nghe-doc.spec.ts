@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page, type TestInfo, type Locator } from '@playwright/test';
 import { chupDu, dangNhap, emailHoc, NGHE_LE } from './phien';
-import { chonDap, laCaTrang, moCauHoi, sangCau } from './tungCau';
+import { chonDap, hienCau, laCaTrang, moCauHoi, sangCau } from './tungCau';
 
 // Việc từ, nghe, đọc (docs/viec-tu-nghe-doc.md mục 5) trên trình duyệt thật, hai cỡ màn hình, tài khoản 38 (NguoiHocThuSeeder:
 // Premium, xoá tiến độ đọc và nghe mỗi lần chạy): màn lời thoại "Im Café" bằng phím, phím tắt ở Chép chính tả, bài đọc
@@ -147,9 +147,10 @@ test('bài đọc "Ein Tag im Park": trả lời bốn loại (đổi thứ tự
     const trac = { 'Wohin gehen Lena und Tim': 'in den Park', 'Tim schießt drei Tore': 'Sai' };
     const caTrang = await laCaTrang(page);
     for (let n = 1; n <= 4; n++) {
-        // Máy tính (29/12): câu thứ n nằm sẵn trong khung
+        // Máy tính : câu thứ n ở trang của nó
         const cau = caTrang ? khung.locator('[data-cau]').nth(n - 1) : khung;
-        if (!caTrang) await expect(khung.getByText(`Câu ${n}/4`).filter({ visible: true })).toBeVisible();
+        if (caTrang) await hienCau(page, cau);
+        else await expect(khung.getByText(`Câu ${n}/4`).filter({ visible: true })).toBeVisible();
         const hoi = (await cau.getByRole('heading').first().textContent()) ?? '';
         const dap = Object.entries(trac).find(([q]) => hoi.includes(q))?.[1];
         const go = !dap && (await cau.getByRole('textbox').count()) > 0;

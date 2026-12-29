@@ -82,7 +82,7 @@ export function TeilNghe({
             <div
                 data-may-nghe
                 data-o={tt.tt === 'xong' ? 'xong' : dangPhat ? 'dang' : 'cho'}
-                className="sticky top-16 z-[15] grid min-h-[68px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 bg-box-2 pt-2.5 pr-3 pb-3 pl-4 min-[60rem]:top-[4.75rem] min-[60rem]:rounded-[16px] min-[60rem]:py-3.5 min-[60rem]:pr-4 min-[60rem]:pl-5 min-[60rem]:shadow-[0_0_0_16px_var(--color-box)]"
+                className="sticky top-16 z-[15] grid min-h-[68px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 bg-box-2 pt-2.5 pr-3 pb-3 pl-4 min-[60rem]:top-[4.75rem] min-[60rem]:rounded-md min-[60rem]:py-3.5 min-[60rem]:pr-4 min-[60rem]:pl-5 min-[60rem]:shadow-[0_0_0_16px_var(--color-box)]"
             >
                 {tt.tt === 'xong' ? (
                     <>

@@ -198,7 +198,7 @@ function Xem({ bai }: { bai: BaiNgheChiTiet }) {
             )}
 
             <div className="lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain lg:[scrollbar-color:var(--color-box-2)_transparent]">
-            <div className={`mx-auto max-w-[46rem] ${LE} py-5 lg:max-w-[58rem]`}>
+            <div className={`mx-auto max-w-[46rem] ${LE} py-5`}>
                 {!coMoc ? (
                     <>
                         <p className="text-on-box-2">{t('nghe.khongMoc')}</p>

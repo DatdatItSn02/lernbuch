@@ -44,7 +44,7 @@ export function MayPhatDay({
             data-may-phat
             data-an-khi-go
             style={dinh ? { bottom: day } : undefined}
-            className={`@container ${dinh ? 'sticky z-10' : ''} rounded-t-[20px] bg-box-2 px-3 pt-3.5 text-on-box sm:px-4 ${dinh && day === '0px' ? 'pb-[max(0.75rem,env(safe-area-inset-bottom))]' : 'pb-3'}`}
+            className={`@container ${dinh ? 'sticky z-10' : ''} rounded-t-md bg-box-2 px-3 pt-3.5 text-on-box sm:px-4 ${dinh && day === '0px' ? 'pb-[max(0.75rem,env(safe-area-inset-bottom))]' : 'pb-3'}`}
         >
             <div aria-hidden="true" data-vach-cau className="flex gap-1">
                 {Array.from({ length: tong }, (_, i) => (
@@ -74,7 +74,7 @@ export function MayPhatDay({
                         onClick={onPhatDung}
                         aria-label={dang ? t('nghe.dung') : t('nghe.phat')}
                         aria-keyshortcuts="Space"
-                        className="grid size-[60px] shrink-0 place-items-center rounded-[20px] bg-nhan text-on-nhan transition-colors duration-200 hover:bg-nhan-strong disabled:opacity-50"
+                        className="grid size-[60px] shrink-0 place-items-center rounded-md bg-nhan text-on-nhan transition-colors duration-200 hover:bg-nhan-strong disabled:opacity-50"
                     >
                         {dang ? <Pause size={28} fill="currentColor" aria-hidden="true" /> : <Play size={28} fill="currentColor" aria-hidden="true" />}
                     </button>

@@ -111,7 +111,7 @@ export function DayChu({ cac }: { cac: string[] }) {
     return (
         <ul className="mt-3.5 flex flex-wrap gap-1.5 first:mt-0">
             {cac.map((o, i) => (
-                <li key={i} className="rounded-[8px] border border-line bg-sheet px-3 py-1.5 font-semibold">
+                <li key={i} className="rounded-sm border border-line bg-sheet px-3 py-1.5 font-semibold">
                     <ChuMd chu={o} />
                 </li>
             ))}

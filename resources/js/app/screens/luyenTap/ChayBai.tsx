@@ -455,7 +455,7 @@ function MotCau({
             {(hienNhom || onLai) && (
                 <p className="mb-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-label text-on-box/80">
                     {hienNhom && <span>{c.nhom}</span>}
-                    {onLai && <span className="rounded-[6px] bg-nhan px-2 py-0.5 font-bold text-on-nhan">{t('hoc.onLai')}</span>}
+                    {onLai && <span className="rounded-sm bg-nhan px-2 py-0.5 font-bold text-on-nhan">{t('hoc.onLai')}</span>}
                 </p>
             )}
             <h1 className="leading-snug font-semibold break-words" data-loi-dan={c.loiDan ? '' : undefined}>
@@ -479,7 +479,7 @@ function MotCau({
                 <DaySo c={c} ds={day} daGo={soTu(go)} manh={manh} />
             ) : (
                 c.prompt && (
-                    <p lang="de" className="mt-2 font-display text-headline font-bold break-words lg:text-[2.125rem] lg:leading-tight [&_span]:border-on-box">
+                    <p lang="de" className="mt-2 font-display text-headline font-bold break-words [&_span]:border-on-box">
                         <De chu={c.prompt} />
                     </p>
                 )
@@ -519,7 +519,7 @@ function MotCau({
 
                     <div className={c.truoc ? 'mt-3' : ''}>
                         {tn ? (
-                            <div role="group" aria-label={t('lamBai.cacDapAn')} className="grid gap-2 lg:gap-3">
+                            <div role="group" aria-label={t('lamBai.cacDapAn')} className="grid gap-2">
                                 {(c.options ?? []).map((chu, i) => {
                                     const laDung = kq !== null && c.answers.includes(chu);
                                     const laSai = kq?.chon === i && !laDung;
@@ -530,7 +530,7 @@ function MotCau({
                                             onClick={() => tra(chu, i)}
                                             disabled={kq !== null}
                                             aria-keyshortcuts={String(i + 1)}
-                                            className={`flex min-h-12 items-center gap-3 rounded-md border-[1.5px] px-3 py-2 text-left lg:min-h-16 lg:gap-4 lg:px-5 lg:text-[1.1875rem] lg:font-semibold transition-colors duration-200 ${
+                                            className={`flex min-h-12 items-center gap-3 rounded-md border-[1.5px] px-3 py-2 text-left lg:min-h-13 lg:px-4 transition-colors duration-200 ${
                                                 laDung ? 'border-success-ink bg-gp-meo-nen font-bold' : laSai ? 'border-danger bg-danger-tint' : 'border-line bg-sheet hover:border-line-strong hover:bg-sunken'
                                             } disabled:cursor-default`}
                                         >

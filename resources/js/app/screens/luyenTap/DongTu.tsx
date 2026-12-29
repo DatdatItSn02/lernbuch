@@ -196,7 +196,7 @@ function Bang({ ds, mo, onMo, hienCap }: { ds: DongTuApi[]; mo: string | null; o
                         {t('dongTu.cotNghia')}
                     </th>
                     {DANG.map((d) => (
-                        <th key={d.khoa} role="columnheader" scope="col" lang="de" className={`${d.lop} rounded-[8px] px-2 py-1.5 text-left text-label leading-tight font-bold hyphens-auto max-[24rem]:px-1.5`}>
+                        <th key={d.khoa} role="columnheader" scope="col" lang="de" className={`${d.lop} rounded-sm px-2 py-1.5 text-left text-label leading-tight font-bold hyphens-auto max-[24rem]:px-1.5`}>
                             {d.ten}
                         </th>
                     ))}
@@ -217,7 +217,7 @@ function DongDongTu({ v, mo, onMo, hienCap }: { v: DongTuApi; mo: boolean; onMo:
     const ten = (
         <>
             <ChuTach chu={v.infinitive} tienTo={tienTo} />
-            {hienCap && v.level && <span className="ml-1.5 inline-block rounded-[6px] bg-tim-tint px-1.5 text-label font-bold tabular-nums">{v.level}</span>}
+            {hienCap && v.level && <span className="ml-1.5 inline-block rounded-sm bg-tim-tint px-1.5 text-label font-bold tabular-nums">{v.level}</span>}
             {tienTo && <span className="sr-only">, {t('dongTu.tach')}</span>}
         </>
     );
@@ -240,7 +240,7 @@ function DongDongTu({ v, mo, onMo, hienCap }: { v: DongTuApi; mo: boolean; onMo:
                     <CacTieng o={v.meanings} langs={settings.langs} />
                 </td>
                 {DANG.map((d) => (
-                    <td key={d.khoa} role="cell" className={`${d.lop} flex min-h-9 items-center rounded-[8px] px-2 py-1 leading-tight font-semibold break-words hyphens-auto max-[24rem]:px-1.5 max-[24rem]:text-label`}>
+                    <td key={d.khoa} role="cell" className={`${d.lop} flex min-h-9 items-center rounded-sm px-2 py-1 leading-tight font-semibold break-words hyphens-auto max-[24rem]:px-1.5 max-[24rem]:text-label`}>
                         <span className="min-w-0">
                             <ChuTach chu={v[d.khoa]} tienTo={tienTo} />
                         </span>
@@ -304,7 +304,7 @@ function ChiTiet({ v, tienTo }: { v: DongTuApi; tienTo: string | null }) {
             {mau.length > 0 && (
                 <ul aria-label={t('dongTu.mau')} className="grid gap-1.5">
                     {mau.map((m, i) => (
-                        <li key={i} className="rounded-[10px] bg-gp-verb-nen px-3 py-2">
+                        <li key={i} className="rounded-sm bg-gp-verb-nen px-3 py-2">
                             <b lang="de" className="text-gp-verb">
                                 {m.pattern}
                             </b>
@@ -324,7 +324,7 @@ function ChiTiet({ v, tienTo }: { v: DongTuApi; tienTo: string | null }) {
                 </p>
             )}
             {c && (
-                <div className="overflow-x-auto overflow-y-hidden rounded-[10px] border border-line">
+                <div className="overflow-x-auto overflow-y-hidden rounded-sm border border-line">
                     <table className="w-full border-collapse text-left" lang="de">
                         <caption className="sr-only">{t('dongTu.bangChia', { tu: v.infinitive })}</caption>
                         <thead>

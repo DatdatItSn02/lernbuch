@@ -72,10 +72,26 @@ test('Học tiếp vào trình học, đi từng bước tới Xong bài; bướ
     // Từ vựng: lật một thẻ, Nhớ rồi
     await expect(h1(page)).toHaveText('Từ vựng của bài');
     await expect(page).toHaveURL(/\?b=2$/);
-    await page.getByRole('main').getByRole('button', { pressed: false }).first().click();
+    const the = page.locator('[data-hang-the] button[aria-pressed]');
+    await the.click();
     await page.getByRole('button', { name: 'Nhớ rồi' }).click();
     await expect(page.getByText('Đã nhớ 1')).toBeVisible();
+    await page.getByRole('button', { name: 'Xem lại từ đầu' }).click();
+    // 30/12: Space lật ra sau rồi lật lại phía trước; Enter chỉ lật thẻ, không sang từ mới
+    await expect(the).toBeFocused();
+    await page.keyboard.press('Space');
+    await expect(the).toHaveAttribute('aria-pressed', 'true');
+    await page.keyboard.press('Space');
+    await expect(the).toHaveAttribute('aria-pressed', 'false');
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Enter');
+    await expect(page.getByText(/^Thẻ 1 trên/)).toBeVisible();
+    await page.keyboard.press('Space');
     await kiem(page, info, 'tu-vung');
+    await page.getByRole('button', { name: 'Xem cả bảng từ' }).click();
+    await kiem(page, info, 'tu-vung-bang');
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
     await page.getByRole('button', { name: 'Tiếp: Hội thoại' }).click();
 
     // Hội thoại: lời thoại trên nền tối, máy phát dính trên nút Tiếp (Chromium ở CI không có giọng Đức nên không bấm phát)

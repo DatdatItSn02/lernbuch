@@ -248,7 +248,7 @@ function TheKhop({ the, onMo, sao }: { the: KetQuaTra; onMo: () => void; sao: Re
                         {the.meanings[l]}
                     </p>
                 ))}
-                {sacThai && <span className="mt-1.5 inline-block rounded-[6px] bg-tim-tint px-1.5 text-label font-semibold">{sacThai}</span>}
+                {sacThai && <span className="mt-1.5 inline-block rounded-sm bg-tim-tint px-1.5 text-label font-semibold">{sacThai}</span>}
                 {!!the.box && <VachThuoc muc={the.box} />}
                 {loi && (
                     <p role="status" className="mt-1 text-label text-danger-ink">

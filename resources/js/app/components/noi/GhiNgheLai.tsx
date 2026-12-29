@@ -52,7 +52,7 @@ export function GhiNgheLai({ toiDaGiay, mau = null, onGhiXong }: { toiDaGiay: nu
     const cauNay = may.nay.i;
 
     return (
-        <div role="group" aria-label={t('ghiNghe.khoi')} data-ghi-nghe={tt.o} className="mx-auto max-w-[40rem] rounded-[20px] bg-box p-4 text-on-box sm:p-5">
+        <div role="group" aria-label={t('ghiNghe.khoi')} data-ghi-nghe={tt.o} className="mx-auto max-w-[40rem] rounded-md bg-box p-4 text-on-box sm:p-5">
             <div className="flex items-baseline justify-between gap-3">
                 <p className="font-display leading-none font-extrabold tabular-nums">
                     <span className="text-[2.25rem]">{dongHo(tt.o === 'ghi' || tt.o === 'xong' ? tt.giay : 0)}</span>

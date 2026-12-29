@@ -259,7 +259,7 @@ describe("Trình học: khung", () => {
 });
 
 describe("Trình học: từ vựng", () => {
-    it("lật thẻ, Chưa nhớ đưa về cuối, Nhớ rồi tăng đếm, hết thẻ, xem lại; mạo từ có màu; bảng trong details", async () => {
+    it("lật thẻ rồi tự sang thẻ; hết vòng thì học lại từ chưa nhớ; mạo từ có màu; mọi từ nằm trong phiếu", async () => {
         mo(phan());
         renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=2");
         expect((await h1()).textContent).toBe("Từ vựng của bài");
@@ -267,31 +267,60 @@ describe("Trình học: từ vựng", () => {
         const the = () => screen.getByRole("button", { pressed: false });
         expect(the().querySelector(".text-der")?.textContent).toBe("der ");
         expect(screen.queryByRole("button", { name: "Nhớ rồi" })).toBeNull();
+        expect(screen.getByRole<HTMLButtonElement>("button", { name: "Thẻ trước" }).disabled).toBe(true);
         fireEvent.click(the());
-        expect(
-            screen.getByRole("button", { pressed: true }).textContent,
-        ).toContain("name");
+        expect(screen.getByRole("button", { pressed: true }).textContent).toContain("name");
         fireEvent.click(screen.getByRole("button", { name: "Chưa nhớ" }));
-        expect(screen.getByText("Thẻ 1 trên 3")).toBeTruthy();
+        expect(screen.getByText("Thẻ 2 trên 3")).toBeTruthy();
         expect(the().querySelector(".text-die")?.textContent).toBe("die ");
-        for (let i = 0; i < 3; i++) {
-            fireEvent.click(screen.getByRole("button", { pressed: false }));
+        for (let i = 0; i < 2; i++) {
+            fireEvent.click(the());
             fireEvent.click(screen.getByRole("button", { name: "Nhớ rồi" }));
         }
-        expect(screen.getByText("Đã nhớ 3")).toBeTruthy();
+        expect(screen.getByText("Đã nhớ 2")).toBeTruthy();
         expect(screen.getByText("Đã xem hết 3 từ.")).toBeTruthy();
+        fireEvent.click(screen.getByRole("button", { name: "Học lại 1 từ chưa nhớ" }));
+        expect(screen.getByText("Thẻ 1 trên 1")).toBeTruthy();
+        fireEvent.click(the());
+        fireEvent.click(screen.getByRole("button", { name: "Nhớ rồi" }));
+        expect(screen.getByText("Đã nhớ 3")).toBeTruthy();
+        expect(screen.queryByRole("button", { name: /Học lại/ })).toBeNull();
         fireEvent.click(screen.getByRole("button", { name: "Xem lại từ đầu" }));
         expect(screen.getByText("Thẻ 1 trên 3")).toBeTruthy();
-        expect(screen.getByText("Đã nhớ 0")).toBeTruthy();
-        // 29/12: mọi từ của bài là một ô; bấm ô nào thì thẻ của từ đó lên đầu. Không còn link sang trang chủ đề
+        // 30/12: danh sách từ chỉ hiện khi mở phiếu; bấm một từ thì về đúng thẻ của nó
         expect(screen.queryByRole("list", { name: "Từ của bài" })).toBeNull();
         fireEvent.click(screen.getByRole("button", { name: "Xem cả bảng từ" }));
         const oTu = within(screen.getByRole("list", { name: "Từ của bài" })).getAllByRole("button");
         expect(oTu).toHaveLength(3);
         fireEvent.click(oTu[2]);
-        expect(oTu[2].getAttribute("aria-current")).toBe("true");
+        expect(screen.getByText("Thẻ 3 trên 3")).toBeTruthy();
         expect(document.querySelector("button[aria-pressed=false]")?.textContent).toContain("Hallo!");
         expect(screen.queryByRole("link", { name: "Học từ của bài" })).toBeNull();
+    });
+
+    it("phím (30/12): Space lật ra sau rồi lật lại phía trước; Enter không sang từ mới; mũi tên đổi thẻ; 1, 2 chỉ chấm khi đã lật", async () => {
+        mo(phan());
+        renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=2");
+        await screen.findByText("Thẻ 1 trên 3");
+        const go = (key: string) => fireEvent.keyDown(document.activeElement ?? document.body, { key });
+        (document.activeElement as HTMLElement | null)?.blur();
+        go(" ");
+        expect(screen.getByRole("button", { pressed: true })).toBeTruthy();
+        // Tiêu điểm nằm ở tấm thẻ: Enter hay Space của trình duyệt chỉ bấm chính tấm thẻ
+        expect(document.activeElement).toBe(screen.getByRole("button", { pressed: true }));
+        fireEvent.click(document.activeElement!);
+        expect(screen.getByRole("button", { pressed: false })).toBeTruthy();
+        go("Enter");
+        go("2");
+        expect(screen.getByText("Thẻ 1 trên 3")).toBeTruthy();
+        go("ArrowRight");
+        expect(screen.getByText("Thẻ 2 trên 3")).toBeTruthy();
+        expect(document.activeElement).toBe(screen.getByRole("button", { pressed: false }));
+        go("ArrowLeft");
+        expect(screen.getByText("Thẻ 1 trên 3")).toBeTruthy();
+        fireEvent.click(screen.getByRole("button", { pressed: false }));
+        go("2");
+        expect(screen.getByText("Thẻ 2 trên 3")).toBeTruthy();
     });
 
     it("khối từ vựng không có bảng: hiện markdown như bước thường", async () => {
@@ -607,7 +636,8 @@ describe("Trình học: thẻ thật của bài (đợt 3b)", () => {
         fireEvent.click(screen.getByRole("button", { name: "Chưa nhớ" }));
         await waitFor(async () => expect(await cacLuot()).toHaveLength(2));
         expect((await cacLuot())[1]).toMatchObject({ card_id: 2, rating: 0 });
-        // Thẻ về cuối hàng: gặp lại thì đã trong hàng ôn, bấm không ghi
+        // Học lại từ chưa nhớ: gặp lại thì đã trong hàng ôn, bấm không ghi
+        fireEvent.click(screen.getByRole("button", { name: "Học lại 1 từ chưa nhớ" }));
         expect(await screen.findByText("Từ này đã ở trong hàng ôn.")).toBeTruthy();
         lat();
         fireEvent.click(screen.getByRole("button", { name: "Nhớ rồi" }));
@@ -878,10 +908,10 @@ describe("Trình học trên máy tính (29/12)", () => {
         expect(await screen.findByText(/Erste Seite/)).toBeTruthy();
     });
 
-    it("bước từ vựng: các ô từ hiện sẵn cạnh thẻ", async () => {
+    it("bước từ vựng (30/12): cũng chỉ một thẻ, danh sách từ sau một nút", async () => {
         mo(phan());
         renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=2");
-        expect(within(await screen.findByRole("list", { name: "Từ của bài" })).getAllByRole("button")).toHaveLength(3);
-        expect(screen.queryByRole("button", { name: "Xem cả bảng từ" })).toBeNull();
+        expect(await screen.findByRole("button", { name: "Xem cả bảng từ" })).toBeTruthy();
+        expect(screen.queryByRole("list", { name: "Từ của bài" })).toBeNull();
     });
 });

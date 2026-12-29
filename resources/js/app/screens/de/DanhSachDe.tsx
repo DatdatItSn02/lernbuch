@@ -72,7 +72,7 @@ export function DanhSachDe() {
                         {loi.ma === 'mat_mang' && <p className="mt-1 text-ink-2">{t('deLuyen.canMang')}</p>}
                     </LoiTai>
                 ) : (
-                    <XuongDauLon luoi={LUOI_TO} cao="aspect-[4/5] md:aspect-square" n={5} />
+                    <XuongDauLon luoi={LUOI_TO} cao="aspect-[4/5] md:aspect-[3/2]" n={5} />
                 )
             ) : tatCa.length === 0 ? (
                 <p className="mt-6 text-ink-2">{t('deLuyen.trong')}</p>
@@ -165,7 +165,7 @@ function DaiPhan({ d }: { d: DeTomTat }) {
                 const Hinh = HINH[p.skill];
                 return (
                     <li key={i} className="min-w-0 text-center min-[24rem]:min-w-15" style={{ flex: `${coPhut ? p.minutes : 1} 1 0` }}>
-                        <span aria-hidden="true" className="grid h-11 place-items-center rounded-[10px] bg-tim-tint">
+                        <span aria-hidden="true" className="grid h-11 place-items-center rounded-sm bg-tim-tint">
                             <Hinh size={20} />
                         </span>
                         <span lang="de" className="mt-1.5 block truncate text-label leading-tight font-bold max-[28rem]:text-[0.75rem] max-[22rem]:sr-only">
@@ -186,7 +186,7 @@ function DaiPhan({ d }: { d: DeTomTat }) {
 
 /** Kết quả ở cuối dòng: đang làm, hay phần trăm cao nhất (chưa đạt thì chữ đỏ). Chưa làm thì không ghi gì. */
 function KetQuaDe({ d }: { d: DeTomTat }) {
-    if (d.doing) return <span className="rounded-[7px] bg-nhan px-2 py-1 font-bold text-on-nhan">{t('deLuyen.dangLam')}</span>;
+    if (d.doing) return <span className="rounded-sm bg-nhan px-2 py-1 font-bold text-on-nhan">{t('deLuyen.dangLam')}</span>;
     if (!d.best) return null;
     return (
         <span data-ket-qua={d.best.passed === false ? 'chua' : 'dat'} className={d.best.passed === false ? 'text-danger-ink' : 'text-ink'}>
@@ -272,7 +272,7 @@ function KhoiGap({ ten, ds, mo, tiep, thanh }: { ten: string; ds: DeTomTat[]; mo
     return (
         <details key={String(mo)} open={mo} className="group/gap">
             <summary className="flex min-h-[3.875rem] cursor-pointer list-none items-center gap-3 rounded-md border border-line bg-sheet px-3 py-2 font-bold transition-colors duration-200 hover:border-line-strong [&::-webkit-details-marker]:hidden">
-                <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-tim-tint">
+                <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-sm bg-tim-tint">
                     <PencilLine size={18} />
                 </span>
                 <span className="min-w-0 flex-1 leading-tight">
@@ -325,24 +325,24 @@ function ToNho({ d, ten, so: soDe }: { d: DeTomTat; ten: string; so: number }) {
             to={`/de-luyen/${d.id}`}
             state={{ tu }}
             title={[d.level, t('deLuyen.soPhut', { n: d.minutes }), t('deLuyen.soPhan', { n: d.parts })].filter(Boolean).join(' · ')}
-            className={`relative flex aspect-[4/5] flex-col md:aspect-square justify-between overflow-hidden rounded-md border border-line bg-sheet p-2.5 shadow-sheet transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-raised motion-reduce:transition-none md:p-4 ${d.locked ? 'text-ink-2' : ''}`}
+            className={`relative flex aspect-[4/5] flex-col md:aspect-[3/2] justify-between overflow-hidden rounded-md border border-line bg-sheet p-2.5 shadow-sheet transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-raised motion-reduce:transition-none md:p-4 ${d.locked ? 'text-ink-2' : ''}`}
         >
             <span lang="de" className="block text-label leading-tight font-bold break-words">
-                {ten} <span className="mt-0.5 block font-display text-[calc(3.5rem*var(--type-scale))] leading-none font-extrabold tracking-tight tabular-nums md:text-[calc(4.75rem*var(--type-scale))]">{soDe}</span>
+                {ten} <span className="mt-0.5 block font-display text-display leading-none font-extrabold tracking-tight tabular-nums">{soDe}</span>
             </span>
             <span className="sr-only">, {[dongPhuDeLuyen(d), d.locked ? t('goi.khoa') : null].filter(Boolean).join(', ')}</span>
             <span aria-hidden="true" className="flex min-h-7 items-center justify-between gap-1 text-label font-bold tabular-nums">
                 {d.locked ? (
                     <Lock size={18} />
                 ) : d.doing ? (
-                    <span className="flex min-h-8 w-full items-center justify-center rounded-[8px] bg-nhan text-on-nhan">
+                    <span className="flex min-h-8 w-full items-center justify-center rounded-sm bg-nhan text-on-nhan">
                         <DangLam />
                     </span>
                 ) : (
                     <KetQuaDe d={d} />
                 )}
                 {xong && (
-                    <span className="grid size-7 shrink-0 place-items-center rounded-[8px] bg-gp-meo-nen text-success-ink">
+                    <span className="grid size-7 shrink-0 place-items-center rounded-sm bg-gp-meo-nen text-success-ink">
                         <Check size={16} strokeWidth={3} />
                     </span>
                 )}
@@ -381,7 +381,7 @@ function BangBoDe({ bo }: { bo: DeTomTat[][] }) {
             <ul className="mt-1.5 grid gap-1.5 md:gap-2.5">
                 {bo.map((ds) => (
                     <li key={ds[0].series} className={`${COT_BANG} items-center`}>
-                        <h3 lang="de" className="font-display text-headline leading-none font-extrabold tabular-nums md:text-[calc(2rem*var(--type-scale))]">
+                        <h3 lang="de" className="font-display text-headline leading-none font-extrabold tabular-nums">
                             <span className="sr-only">{TEN_DE}</span>{' '}
                             {ds[0].no}
                         </h3>
@@ -410,7 +410,7 @@ function OMoDun({ d, ten }: { d: DeTomTat; ten: string }) {
     const tu = useDuongNay();
     const mau = d.doing ? 'bg-nhan text-on-nhan hover:bg-nhan-strong' : xong ? 'bg-gp-meo-nen text-success-ink hover:text-ink' : d.best ? 'bg-danger-tint text-danger-ink hover:text-ink' : 'bg-tim-tint hover:bg-nhan';
     return (
-        <Link to={`/de-luyen/${d.id}`} state={{ tu }} className={`flex min-h-13 min-w-0 items-center justify-center gap-1 rounded-[10px] px-1 text-center text-label leading-tight font-bold tabular-nums transition-colors duration-200 ${mau}`}>
+        <Link to={`/de-luyen/${d.id}`} state={{ tu }} className={`flex min-h-13 min-w-0 items-center justify-center gap-1 rounded-sm px-1 text-center text-label leading-tight font-bold tabular-nums transition-colors duration-200 ${mau}`}>
             <span className="sr-only">
                 <span lang="de">{ten}</span>,{' '}
             </span>

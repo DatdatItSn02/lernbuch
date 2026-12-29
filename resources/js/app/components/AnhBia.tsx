@@ -4,7 +4,7 @@ import { duongBia } from '../lib/bia';
 /**
  * Ảnh bìa nhỏ của một chương hay chủ đề (đợt 27), chỉ để trang trí; chưa có ảnh thì ô mang số hay chữ. className: cỡ và bo góc của ô.
  */
-export function AnhBia({ b, chu, className = 'size-14 rounded-[10px]' }: { b: Bia | null; chu: string | number | null; className?: string }) {
+export function AnhBia({ b, chu, className = 'size-14 rounded-sm' }: { b: Bia | null; chu: string | number | null; className?: string }) {
     return (
         <span
             aria-hidden="true"

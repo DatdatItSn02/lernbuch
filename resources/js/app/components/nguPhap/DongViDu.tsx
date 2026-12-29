@@ -8,7 +8,7 @@ import { t } from '../../i18n';
 
 /** Khung các dòng ví dụ (đợt 27): một khối nền chìm, mỗi câu một dòng, ngăn bằng kẻ mảnh. */
 export function KhungViDu({ children }: { children: ReactNode }) {
-    return <ul className="mt-3.5 divide-y divide-line overflow-hidden rounded-[12px] bg-sunken first:mt-0">{children}</ul>;
+    return <ul className="mt-3.5 divide-y divide-line overflow-hidden rounded-md bg-sunken first:mt-0">{children}</ul>;
 }
 
 /** Một câu ví dụ: câu tiếng Đức, nghĩa hay lời giải thích nhỏ bên dưới, nút nghe ở cuối dòng. chu là chữ để đọc. */

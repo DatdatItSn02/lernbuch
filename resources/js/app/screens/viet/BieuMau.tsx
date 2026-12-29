@@ -149,7 +149,7 @@ export function BieuMau({ de }: { de: DeVietChiTiet }) {
                                             [o.id]: e.target.value,
                                         }))
                                     }
-                                    className="mt-1.5 block min-h-13 w-full rounded-md border border-line-strong bg-paper px-3.5 lg:text-[1.0625rem]"
+                                    className="mt-1.5 block min-h-13 w-full rounded-md border border-line-strong bg-paper px-3.5"
                                 />
                                 <DuoiO oId={`${id}-${o.id}`} giaTri={giaTri[o.id] ?? ""} />
                             </div>

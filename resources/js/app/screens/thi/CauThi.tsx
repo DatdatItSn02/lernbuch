@@ -11,7 +11,7 @@ import { t } from '../../i18n';
 /** Cách xếp các lựa chọn: đúng sai và danh sách cụm từ dài thì hai cột; lựa chọn có mã thì lưới năm cột chỉ in chữ cái. */
 const lopLuoi = (c: Cau) => (c.coMa ? 'grid-cols-5' : c.kieu === 'rf' || c.o.length > 4 ? 'grid-cols-2' : 'grid-cols-1');
 
-const O_KY_HIEU = 'grid size-[30px] shrink-0 place-items-center rounded-[7px] border-[1.5px] font-display text-[0.9375rem] font-bold not-italic transition-colors duration-150';
+const O_KY_HIEU = 'grid size-[30px] shrink-0 place-items-center rounded-sm border-[1.5px] font-display text-[0.9375rem] font-bold not-italic transition-colors duration-150';
 
 export function SoCau({ so, dangNghe = false }: { so: number; dangNghe?: boolean }) {
     return (
@@ -55,7 +55,7 @@ export function CauThi({ c, chon, onChon, dangNghe = false }: { c: Cau; chon: st
                                 rung('cham');
                                 onChon(o);
                             }}
-                            className={`group grid min-h-12 items-center rounded-[10px] border-[1.5px] text-left transition-colors duration-150 ${
+                            className={`group grid min-h-12 items-center rounded-sm border-[1.5px] text-left transition-colors duration-150 ${
                                 gon ? 'justify-items-center px-1 py-2' : `grid-cols-[30px_minmax(0,1fr)] gap-2.5 py-2 pr-3 pl-2 ${c.coMa ? 'col-span-full' : ''}`
                             } ${duoc ? 'border-tim bg-tim-tint font-bold' : 'border-line bg-sheet'}`}
                         >
@@ -91,7 +91,7 @@ export function CauXemLai({ c, chon, kq }: { c: Cau; chon: string | undefined; k
                             <p
                                 key={o}
                                 data-o={dung ? 'dung' : sai ? 'sai' : undefined}
-                                className={`grid min-h-11 grid-cols-[30px_minmax(0,1fr)_auto] items-center gap-2.5 rounded-[10px] border-[1.5px] py-2 pr-3 pl-2 ${
+                                className={`grid min-h-11 grid-cols-[30px_minmax(0,1fr)_auto] items-center gap-2.5 rounded-sm border-[1.5px] py-2 pr-3 pl-2 ${
                                     dung ? 'border-success-ink bg-gp-meo-nen' : sai ? 'border-danger-ink bg-danger-tint' : 'border-line bg-sheet'
                                 }`}
                             >
@@ -111,7 +111,7 @@ export function CauXemLai({ c, chon, kq }: { c: Cau; chon: string | undefined; k
             </div>
             {chon === undefined && <p className="mt-1.5 ml-[30px] text-label font-semibold text-gp-chu-y">{t('thi.chuaTraLoi')}</p>}
             {kq?.evidence && (
-                <p lang="de" className="mt-2 ml-[30px] rounded-[8px] bg-gp-nho-nen px-3 py-2 text-[0.9375rem] text-gp-nho">
+                <p lang="de" className="mt-2 ml-[30px] rounded-sm bg-gp-nho-nen px-3 py-2 text-[0.9375rem] text-gp-nho">
                     {kq.evidence}
                 </p>
             )}

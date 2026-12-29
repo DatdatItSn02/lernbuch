@@ -17,7 +17,7 @@ const hoaDau = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
 const HAI_COT = 520;
 /** Các khối của bài không bị cắt đôi giữa hai cột. */
 const LOP_HAI_COT = "lg:columns-2 lg:gap-x-10 lg:[&>*]:break-inside-avoid";
-const TO = "rounded-lg lg:border lg:border-line lg:bg-sheet lg:p-7 lg:shadow-sheet";
+const TO = "rounded-lg lg:border lg:border-line lg:bg-sheet lg:p-6 lg:shadow-sheet";
 
 /**
  * Bước nội dung chung. Làm lại 29/12 (người dùng: "không gian dư quá nhiều", "bài học nhiều chữ"): trên máy tính, hai điểm ngắn đứng cạnh nhau,
@@ -60,7 +60,7 @@ export function BuocNoiDung({
                     <BuocMucTieu body={khoi.body} />
                 ) : (
                     !khoi.set && (
-                        <div className={`${TO} lg:text-[1.125rem] lg:leading-relaxed`}>
+                        <div className={TO}>
                             <VanBanMd chu={khoi.body} lang="de" className={uocCao(khoi.body) > HAI_COT && soanMd(khoi.body).length > 2 ? LOP_HAI_COT : "lg:mx-auto lg:max-w-[44rem]"} />
                         </div>
                     )
@@ -73,7 +73,6 @@ export function BuocNoiDung({
 function CacDiem({ kieu, ds }: { kieu: string; ds: TrangHoc[] }) {
     const nguPhap = kieu === "grammar";
     const am = kieu === "pronunciation";
-    const vanHoa = kieu === "culture";
     const doi = ds.length > 1;
     const p = ds[0];
     const than = (x: TrangHoc, lop = "") => (
@@ -83,10 +82,10 @@ function CacDiem({ kieu, ds }: { kieu: string; ds: TrangHoc[] }) {
         return (
             <div className="grid gap-5 lg:grid-cols-2 lg:items-stretch">
                 {ds.map((x, i) => (
-                    <section key={i} className={vanHoa ? `rounded-lg p-1 lg:min-h-[min(24rem,50dvh)] lg:p-8 lg:text-[1.125rem] lg:leading-relaxed ${i % 2 === 0 ? "lg:bg-gp-nho-nen" : "lg:bg-gp-meo-nen"}` : TO}>
+                    <section key={i} className={TO}>
                         {x.ten && (
-                            <h2 className={`mb-4 flex items-start gap-3 font-bold ${vanHoa ? "text-headline leading-tight" : "text-title"}`}>
-                                {x.so !== null && <OSo so={x.so} className="size-8.5 rounded-[9px] bg-tim text-title text-on-tim" />}
+                            <h2 className="mb-3 flex items-start gap-3 text-title font-bold">
+                                {x.so !== null && <OSo so={x.so} className="size-8.5 rounded-sm bg-tim text-title text-on-tim" />}
                                 <span lang={tiengCua(x.ten)} className="min-w-0 pt-[3px]">
                                     <ChuMd chu={x.ten} />
                                 </span>
@@ -101,7 +100,7 @@ function CacDiem({ kieu, ds }: { kieu: string; ds: TrangHoc[] }) {
     const dai = uocCao(p.body) > HAI_COT;
     // Bảng chữ cái, bảng âm: các ô nghe trải hết bề ngang
     if ((am && /^\s*\|/m.test(p.body)) || (nguPhap && coBangCap(p.body))) return than(p);
-    return <div className={TO}>{than(p, dai ? LOP_HAI_COT : "lg:mx-auto lg:max-w-[44rem] lg:text-[1.125rem]")}</div>;
+    return <div className={TO}>{than(p, dai ? LOP_HAI_COT : "lg:mx-auto lg:max-w-[44rem]")}</div>;
 }
 
 /** Bộ bài tập đã làm (hay bài tự kiểm có mức đạt): ảnh chương, số câu đúng thật lớn, ôn câu sai. Bộ chưa làm thì vào thẳng câu đầu. */
@@ -110,14 +109,14 @@ function KetQuaBoBai({ khoi, xong, ve, kq }: { khoi: KhoiKhoaHoc; xong: boolean;
     const daLam = !!kq && kq.answered > 0;
     const phan = daLam && kq.scored > 0 ? kq.correct / kq.scored : 0;
     return (
-        <div className="overflow-hidden rounded-lg border border-line bg-sheet shadow-sheet lg:grid lg:min-h-[min(26rem,56dvh)] lg:grid-cols-2">
+        <div className="overflow-hidden rounded-lg border border-line bg-sheet shadow-sheet lg:mx-auto lg:grid lg:min-h-80 lg:max-w-[48rem] lg:grid-cols-2">
             <div className="relative h-40 lg:h-auto">
                 <BiaLon b={bia("lt-bai-tap")} nhan="" sizes="(min-width: 64rem) 40rem, 100vw" uuTien />
             </div>
-            <div className="flex flex-col justify-center p-5 lg:p-10">
+            <div className="flex flex-col justify-center p-5 lg:p-7">
                 {daLam && kq.scored > 0 ? (
                     <p aria-label={t("hocBai.dung", { x: so(kq.correct), n: so(kq.scored) })} className="font-display leading-none font-extrabold tabular-nums">
-                        <span className="text-[4.5rem]">{so(kq.correct)}</span>
+                        <span className="text-display">{so(kq.correct)}</span>
                         <span className="text-headline text-ink-2">/{so(kq.scored)}</span>
                     </p>
                 ) : (

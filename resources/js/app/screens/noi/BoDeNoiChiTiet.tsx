@@ -76,7 +76,7 @@ function Bo({ b }: { b: BoDeChiTiet }) {
                                     onClick={() => setNay(i)}
                                     className={`flex min-h-12 w-full items-center gap-3 rounded-md px-3 py-1.5 text-left leading-snug font-semibold transition-colors duration-200 ${i === nay ? "bg-on-box text-box" : "bg-on-box/12 hover:bg-on-box/18"}`}
                                 >
-                                    <span aria-hidden="true" className={`grid size-7 shrink-0 place-items-center rounded-[8px] text-label font-extrabold ${i === nay ? "bg-nhan text-on-nhan" : "bg-on-box/12"}`}>
+                                    <span aria-hidden="true" className={`grid size-7 shrink-0 place-items-center rounded-sm text-label font-extrabold ${i === nay ? "bg-nhan text-on-nhan" : "bg-on-box/12"}`}>
                                         {so(p.part)}
                                     </span>
                                     <span lang="de" className="min-w-0 break-words">
@@ -263,7 +263,7 @@ function BuocNoi({ nay, tuCham }: { nay: number; tuCham: boolean }) {
                 >
                     <span
                         aria-hidden="true"
-                        className={`grid size-6 place-items-center rounded-[6px] tabular-nums ${i === nay ? "bg-nhan text-on-nhan" : "bg-sunken"}`}
+                        className={`grid size-6 place-items-center rounded-sm tabular-nums ${i === nay ? "bg-nhan text-on-nhan" : "bg-sunken"}`}
                     >
                         {i + 1}
                     </span>

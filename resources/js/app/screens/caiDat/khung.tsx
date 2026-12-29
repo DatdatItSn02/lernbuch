@@ -36,7 +36,7 @@ export function DongLink({ to, icon: Hinh, children }: { to: string; icon: Lucid
     const tu = useDuongNay();
     return (
         <Link to={to} state={{ tu }} className="lb-hang -mx-2 flex min-h-13 items-center gap-3 rounded-md px-2 font-semibold hover:bg-sunken">
-            <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-tim-tint">
+            <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-sm bg-tim-tint">
                 <Hinh size={18} />
             </span>
             <span className="min-w-0 flex-1 break-words">{children}</span>

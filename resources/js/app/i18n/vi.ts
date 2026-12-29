@@ -323,6 +323,17 @@ export const vi = {
         thuTu: 'Thu gọn',
         daLam: '{x}/{n}',
         dungTren: 'Đúng {x} trên {n} câu đã làm',
+        changTu: 'Từ vựng',
+        changBai: 'Bài đọc',
+        cacChang: 'Các phần của bài',
+        vaoBai: 'Đọc bài',
+        lamCauHoi: 'Làm câu hỏi',
+        cacTrang: 'Các trang của bài',
+        trangSau: 'Trang sau',
+        cacTrangCau: 'Các trang câu hỏi',
+        cauTruoc: 'Các câu trước',
+        cauSau: 'Các câu sau',
+        cauTuDen: 'Câu {a}–{b} trên {n}',
     },
     nghe: {
         tocDoCham: '0,75×',
@@ -611,6 +622,7 @@ export const vi = {
         matMangChung: 'Chưa có chủ đề nào tải về máy. Khi có mạng, mở một chủ đề và bấm “{nut}” để học cả khi không có mạng.',
         tamNgung: 'Tạm ngưng',
         daTamNgung: 'Đã tạm ngưng {tu}. Mở lại ở Sổ tay.',
+        latLai: 'Lật lại mặt trước',
     },
     xongL: {
         xongChuDe: 'Xong chủ đề!',
@@ -2528,6 +2540,9 @@ export const vi = {
         hienNghia: 'Xem nghĩa',
         cacTu: 'Từ của bài',
         cauHayDung: 'Câu hay dùng',
+        theTruoc: 'Thẻ trước',
+        theSau: 'Thẻ sau',
+        hocLaiChuaNho: 'Học lại {k} từ chưa nhớ',
     },
     // Lộ trình học đợt 4: bài kiểm tra xếp trình độ
     xepTrinhDo: {

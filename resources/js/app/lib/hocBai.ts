@@ -244,15 +244,15 @@ export function uocCao(body: string): number {
         if (s === "" || laDongGach(s)) continue;
         if (laDongBang(s)) {
             const o = oCuaDong(s);
-            const kyTu = 62 / Math.max(1, o.length);
+            const kyTu = 54 / Math.max(1, o.length);
             cao += 20 + 26 * Math.max(1, ...o.map((x) => Math.ceil(x.replace(/\*/g, "").length / kyTu)));
-        } else cao += (s.startsWith(">") ? 34 : 14) + 27 * Math.ceil(s.length / 66);
+        } else cao += (s.startsWith(">") ? 34 : 14) + 27 * Math.ceil(s.length / 58);
     }
     return cao;
 }
 
 /** Màn rộng: hai điểm ngữ pháp liền nhau, đều vừa một cột, thì đứng cạnh nhau. Trả các nhóm chỉ số trang. */
-export function gomTrang(ds: TrangHoc[], rong: boolean, caoCot = 620): number[][] {
+export function gomTrang(ds: TrangHoc[], rong: boolean, caoCot = 540): number[][] {
     const ra: number[][] = [];
     for (let i = 0; i < ds.length; i++) {
         const cap = rong && i + 1 < ds.length && uocCao(ds[i].body) <= caoCot && uocCao(ds[i + 1].body) <= caoCot;

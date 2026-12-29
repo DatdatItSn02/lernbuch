@@ -41,10 +41,10 @@ export function BuocTheTu({
         <HangThe
             ds={cards}
             khoa={(c) => c.id}
-            anh={(c, lat) => c.image_url && <AnhThe key={c.id} the={c} className={`aspect-auto! shrink-0 rounded-none! transition-[height] duration-300 motion-reduce:transition-none ${lat ? 'h-32 lg:h-[clamp(7rem,18dvh,12rem)]' : 'h-44 lg:h-[clamp(10rem,36dvh,24rem)]'}`} />}
+            anh={(c) => c.image_url && <AnhThe key={c.id} the={c} className="aspect-auto! h-48 shrink-0 rounded-none! lg:h-full" />}
             matTruoc={(c) => (
                 <>
-                    <TuDuc the={c} className="block text-study-word font-bold break-words lg:text-[clamp(2.25rem,3.2vw,3.5rem)] lg:leading-tight" />
+                    <TuDuc the={c} className="block text-[2rem] leading-tight font-bold break-words" />
                     <span className="mt-1 block text-ink-2">
                         <DongDang the={c} />
                     </span>
@@ -83,7 +83,7 @@ export function BuocTheTu({
                     </>
                 );
             }}
-            nghe={(c) => <AudioButton text={c.front} url={c.audio} />}
+            nghe={(c) => <AudioButton text={c.front} url={c.audio} iconOnly />}
             dongPhu={khach ? undefined : (c) => (daTrongHang(c) ? t('hocBai.daTrongHangOn') : t('hocBai.seVaoHangOn'))}
             onTraLoi={(c, nho, lucHien) => {
                 if (khach || c.box !== 0 || daCham.has(c.id)) return;
@@ -92,7 +92,7 @@ export function BuocTheTu({
             }}
             o={(c) => {
                 const l = cacNghiaHien(c, settings.langs)[0];
-                return { tu: <TuDuc the={c} />, nghia: nghiaChinh(c, settings.langs), lang: l, doc: c.front, url: c.audio, anh: <AnhNho the={c} className="size-10! rounded-[8px]!" /> };
+                return { tu: <TuDuc the={c} />, nghia: nghiaChinh(c, settings.langs), lang: l, doc: c.front, url: c.audio, anh: <AnhNho the={c} className="size-10! rounded-sm!" /> };
             }}
             hetThem={soDaCham > 0 ? <p className="mt-2">{t('hocBai.daVaoHangOn', { k: so(soDaCham) })}</p> : undefined}
         />

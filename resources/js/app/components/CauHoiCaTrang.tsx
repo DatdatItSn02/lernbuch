@@ -1,6 +1,6 @@
-// Câu hỏi bài đọc, nghe hiểu trên máy tính (29/12, người dùng: "câu hỏi có thể hiển thị nhiều câu trong một màn hình"): mọi câu nằm trong một
-// khung cuộn riêng, chọn là chấm ngay (kiem-cau), làm hết thì tự gửi một lần để lưu điểm (tra-loi). Điện thoại vẫn từng câu (CauHoiTungCau).
-import { ArrowDown, ArrowUp, Check, RotateCcw, X } from 'lucide-react';
+// Câu hỏi bài đọc, nghe hiểu trên máy tính. 29/12 bày mọi câu trong một khung cuộn; 30/12 (người dùng: "quá ngộp") mỗi trang ba câu, tự bấm
+// qua trang. Chọn là chấm ngay (kiem-cau), làm hết thì tự gửi một lần để lưu điểm (tra-loi). Điện thoại vẫn từng câu (CauHoiTungCau).
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Check, RotateCcw, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { LoiApi } from '../lib/api';
 import { chuLuaChon } from '../lib/baiTap';
@@ -15,7 +15,11 @@ const la404 = (x: unknown) => x instanceof LoiApi && x.trangThai === 404;
 const NUT_KIEM = 'inline-flex min-h-11 items-center justify-center rounded-md bg-tim px-4 font-bold text-on-tim transition-colors duration-200 hover:bg-tim-strong disabled:bg-sunken disabled:text-ink-2';
 const NUT_NHO = 'grid size-11 shrink-0 place-items-center rounded-sm border border-line-strong transition-colors duration-200 hover:bg-sunken disabled:opacity-40';
 
-export function CauHoiCaTrang({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiXemDanChung, khiLamLai, sauKetQua }: Omit<PropsCauHoi, 'moSan' | 'kin'>) {
+export function CauHoiCaTrang({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiXemDanChung, khiLamLai, sauKetQua, tran = false }: Omit<PropsCauHoi, 'moSan' | 'kin'> & { /** Nằm liền trong khung của bài đọc: không viền, không bóng riêng. */ tran?: boolean }) {
+    const [trang, setTrang] = useState(0);
+    const [xemKq, setXemKq] = useState(false);
+    const khungCuon = useRef<HTMLDivElement>(null);
+    const cacTrang = gomCau(cauHoi);
     const [cham, setCham] = useState<Record<number, Cham>>({});
     const [ketQua, setKetQua] = useState<KetQuaTracNghiem | null>(null);
     const [loi, setLoi] = useState<string | null>(null);
@@ -45,6 +49,7 @@ export function CauHoiCaTrang({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiX
         try {
             const r = await nop(cauHoi.map((q) => cham[q.id].tl));
             setKetQua(r);
+            setXemKq(true);
             khiNop(r);
             dau.current?.focus();
         } catch (x) {
@@ -66,15 +71,24 @@ export function CauHoiCaTrang({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiX
     const lamLai = () => {
         setCham({});
         setKetQua(null);
+        setXemKq(false);
+        setTrang(0);
         setLoi(null);
         setLan((n) => n + 1);
         khiLamLai?.();
     };
 
+    const den = (i: number) => {
+        setXemKq(false);
+        setTrang(i);
+        if (khungCuon.current) khungCuon.current.scrollTop = 0;
+    };
+    const cuoi = trang === cacTrang.length - 1;
+
     return (
-        <section aria-label={t('doc.cauHoi')} data-cau-hoi-ca-trang className="flex max-h-full min-h-0 flex-col self-start overflow-hidden rounded-lg border border-line bg-sheet shadow-sheet">
-            <div className="flex shrink-0 items-center gap-3 border-b border-line px-5 py-4">
-                <h2 ref={dau} tabIndex={-1} className="shrink-0 font-display text-title font-extrabold tabular-nums outline-none">
+        <section aria-label={t('doc.cauHoi')} data-cau-hoi-ca-trang className={`flex min-h-0 flex-col overflow-hidden bg-sheet ${tran ? 'h-full' : 'max-h-full self-start rounded-lg border border-line shadow-sheet'}`}>
+            <div className="flex shrink-0 items-center gap-3 border-b border-line px-5 py-2.5">
+                <h2 ref={dau} tabIndex={-1} className={`shrink-0 min-h-11 content-center font-bold tabular-nums outline-none ${xemKq ? 'sr-only' : ''}`}>
                     {ketQua ? (
                         <>
                             {so(ketQua.correct)}/{so(ketQua.total)} <span className="text-label">{t('doc.cauDung')}</span>
@@ -93,7 +107,7 @@ export function CauHoiCaTrang({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiX
                     </button>
                 )}
             </div>
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+            <div ref={khungCuon} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
                 {!ketQua && daLam === 0 && lanTruoc && <p className="px-5 pt-3 text-label text-ink-2 tabular-nums">{t('doc.lanTruoc', { x: so(lanTruoc.correct), n: so(lanTruoc.total) })}</p>}
                 {loi && (
                     <p role="alert" className="flex flex-wrap items-center gap-3 px-5 pt-3 text-danger-ink">
@@ -108,18 +122,75 @@ export function CauHoiCaTrang({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiX
                 <p role="status" className="sr-only">
                     {daLam > 0 && t('doc.dungTren', { x: so(dung), n: so(daLam) })}
                 </p>
-                <ol key={lan} className="divide-y divide-line px-5">
+                <ol key={lan} hidden={xemKq} className="divide-y divide-line px-5">
                     {cauHoi.map((q, i) => (
-                        <MotCau key={q.id} q={q} thu={i + 1} cham={cham[q.id]} kiem={kiemCau} xem={khiXemDanChung} />
+                        <MotCau key={q.id} an={!cacTrang[trang].includes(i)} q={q} thu={i + 1} cham={cham[q.id]} kiem={kiemCau} xem={khiXemDanChung} />
                     ))}
                 </ol>
-                {ketQua && sauKetQua && <div className="border-t border-line px-5 pb-6">{sauKetQua}</div>}
+                {ketQua && xemKq && (
+                    <div className="lb-doi px-5 py-6">
+                        <p aria-hidden="true" className="font-display text-display leading-none font-extrabold tabular-nums">
+                            {so(ketQua.correct)}
+                            <span className="text-headline text-ink-2">/{so(ketQua.total)}</span>
+                        </p>
+                        <p aria-hidden="true" className="mt-1 text-ink-2">{t('doc.cauDung')}</p>
+                        {ketQua.correct < ketQua.total && (
+                            <div className="mt-4 flex flex-wrap items-center gap-2">
+                                <span className="w-full font-semibold">{t('doc.cauSai')}</span>
+                                {cauHoi.map(
+                                    (q, i) =>
+                                        !cham[q.id]?.kq.correct && (
+                                            <button key={q.id} type="button" onClick={() => den(cacTrang.findIndex((g) => g.includes(i)))} aria-label={t('doc.cauThu', { i: so(i + 1), n: so(cauHoi.length) })} className="grid size-11 place-items-center rounded-md border border-line-strong font-bold tabular-nums transition-colors duration-200 hover:bg-sunken">
+                                                {so(i + 1)}
+                                            </button>
+                                        ),
+                                )}
+                            </div>
+                        )}
+                        {sauKetQua}
+                    </div>
+                )}
             </div>
+            {(cacTrang.length > 1 || ketQua) && !xemKq && (
+                <nav aria-label={t('doc.cacTrangCau')} className="flex shrink-0 items-center justify-between gap-3 border-t border-line px-5 py-2.5">
+                    <button type="button" disabled={trang === 0} onClick={() => den(trang - 1)} aria-label={t('doc.cauTruoc')} className={NUT_NHO}>
+                        <ArrowLeft size={18} aria-hidden="true" />
+                    </button>
+                    <span role="status" className="text-label font-semibold text-ink-2 tabular-nums">
+                        {t('doc.cauTuDen', { a: so(cacTrang[trang][0] + 1), b: so(cacTrang[trang][cacTrang[trang].length - 1] + 1), n: so(cauHoi.length) })}
+                    </span>
+                    {cuoi && ketQua ? (
+                        <button type="button" onClick={() => setXemKq(true)} className={NUT_KIEM}>
+                            {t('doc.xemKetQua')}
+                        </button>
+                    ) : (
+                        <button type="button" disabled={cuoi} onClick={() => den(trang + 1)} aria-label={t('doc.cauSau')} className={NUT_NHO}>
+                            <ArrowRight size={18} aria-hidden="true" />
+                        </button>
+                    )}
+                </nav>
+            )}
         </section>
     );
 }
 
-function MotCau({ q, thu, cham, kiem, xem }: { q: CauHoiDoc; thu: number; cham?: Cham; kiem: (tl: TraLoiDoc) => Promise<void>; xem?: (cau: string) => void }) {
+/** Mỗi trang ba câu; câu ghép cặp, xếp thứ tự cao gấp ba nên đứng một mình. */
+function gomCau(ds: CauHoiDoc[]): number[][] {
+    const ra: number[][] = [];
+    let nang = 3;
+    ds.forEach((q, i) => {
+        const w = q.type === 'match' || q.type === 'order' ? 3 : 1;
+        if (nang + w > 3) {
+            ra.push([]);
+            nang = 0;
+        }
+        ra[ra.length - 1].push(i);
+        nang += w;
+    });
+    return ra;
+}
+
+function MotCau({ an, q, thu, cham, kiem, xem }: { an: boolean; q: CauHoiDoc; thu: number; cham?: Cham; kiem: (tl: TraLoiDoc) => Promise<void>; xem?: (cau: string) => void }) {
     const id = useId();
     const [dang, setDang] = useState(false);
     const [chon, setChon] = useState('');
@@ -142,9 +213,9 @@ function MotCau({ q, thu, cham, kiem, xem }: { q: CauHoiDoc; thu: number; cham?:
     const mau = !kq ? 'bg-sunken' : kq.correct ? 'bg-success-ink text-paper' : 'bg-pen text-paper';
 
     return (
-        <li data-cau={q.id} className="py-4">
+        <li data-cau={q.id} hidden={an} className="py-4">
             <div className="flex items-start gap-3">
-                <span aria-hidden="true" className={`grid size-7 shrink-0 place-items-center rounded-[8px] text-label font-extrabold tabular-nums ${mau}`}>
+                <span aria-hidden="true" className={`grid size-7 shrink-0 place-items-center rounded-sm text-label font-extrabold tabular-nums ${mau}`}>
                     {!kq ? thu : kq.correct ? <Check size={16} strokeWidth={3} /> : <X size={16} strokeWidth={3} />}
                 </span>
                 <div className="min-w-0 flex-1">

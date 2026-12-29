@@ -112,7 +112,7 @@ function DanhSach({ cac, mo }: { cac: MaNhom[]; mo: MaNhom | null }) {
                                 aria-current={on ? 'page' : undefined}
                                 className={`lb-hang flex min-h-17 items-center gap-3.5 rounded-md border bg-sheet px-3 py-2 transition-colors duration-200 ${on ? 'border-ink shadow-raised' : 'border-line hover:border-line-strong'}`}
                             >
-                                <span aria-hidden="true" className={`grid size-11 shrink-0 place-items-center rounded-[12px] transition-colors duration-200 ${on ? 'bg-ink text-paper' : 'bg-tim-tint'}`}>
+                                <span aria-hidden="true" className={`grid size-11 shrink-0 place-items-center rounded-md transition-colors duration-200 ${on ? 'bg-ink text-paper' : 'bg-tim-tint'}`}>
                                     <Hinh size={22} />
                                 </span>
                                 <span className="min-w-0 flex-1">

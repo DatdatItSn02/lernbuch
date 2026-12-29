@@ -11,7 +11,7 @@ import { DaiSong } from './GhiNgheLai';
 import { CHU_MICRO, dongHo, gomSong, SO_COT } from './useGhiNghe';
 
 /** Khối mực chứa đồng hồ, dải sóng, nút và ô chữ. scroll-mb: cuộn vào màn thì nằm trên thanh dưới. */
-export const KHUNG_GHI = 'grid max-w-[34rem] scroll-mt-28 scroll-mb-24 gap-3 rounded-[20px] bg-box px-3.5 pt-3.5 pb-4 text-on-box';
+export const KHUNG_GHI = 'grid max-w-[34rem] scroll-mt-28 scroll-mb-24 gap-3 rounded-md bg-box px-3.5 pt-3.5 pb-4 text-on-box';
 const NUT_SANG = 'inline-flex min-h-13 w-full items-center justify-center gap-2.5 rounded-md bg-on-box px-5 text-[1.0625rem] font-bold text-box transition-colors duration-200 hover:bg-on-box/85 focus-visible:outline-on-box';
 const NUT_MO = 'inline-flex min-h-13 w-full items-center justify-center gap-2.5 rounded-md bg-nhan px-5 text-[1.0625rem] font-bold text-on-nhan transition-colors duration-200 hover:bg-nhan-strong focus-visible:outline-on-box disabled:opacity-60';
 const NUT_VIEN_TOI = 'inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-md border border-on-box/40 px-4 font-semibold transition-colors duration-200 hover:bg-on-box/12 focus-visible:outline-on-box';

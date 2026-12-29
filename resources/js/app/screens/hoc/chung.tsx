@@ -37,6 +37,8 @@ export type CardProps = {
     focusReveal: boolean;
     langs: { vi: boolean; en: boolean; zh: boolean };
     onReveal: () => void;
+    /** Lật lại mặt trước (30/12). */
+    onHide: () => void;
     onGrade: (g: Grade) => void;
     onBack: () => void;
     /** Tạm ngưng thẻ đang học (G3 tuần 5); không có thì không hiện nút (xem lại, phiên trên máy, khách). */

@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import { chupDu, dangNhap, emailHoc } from './phien';
-import { chonDap, laCaTrang, moCauHoi } from './tungCau';
+import { chonDap, hienCau, laCaTrang, moCauHoi, sangChang } from './tungCau';
 
 // Đức–Anh đợt 4 (docs/viec-de-en-dot-4.md mục 6): bài đọc nhập từ mẫu tests/fixtures/lernweb/lesen (nhập ở .github/scripts/web-checks.sh),
 // hai cỡ màn hình, tài khoản 40 (NguoiHocThuSeeder: xoá tiến độ đọc mỗi lần chạy). Mục tiêu, tiêu đề phụ, bảng từ, trả lời đủ sáu
@@ -44,9 +44,11 @@ test('bài đọc nhập: mục tiêu, bảng từ, sáu dạng câu, nộp, xem
     await page.getByRole('link', { name: /^Ein Tag am See/ }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Ein Tag am See' })).toBeVisible();
     await expect(page.getByText(/Understand a short story/)).toBeVisible();
-    await expect(page.getByRole('heading', { level: 2, name: 'Am See' })).toBeVisible();
-    // 29/12: từ cần biết đứng trước bài đọc, không còn bảng gập ở cuối
+    // 30/12: từ vựng là chặng đầu, bài đọc là chặng kế
     await expect(page.getByRole('region', { name: 'Từ của bài (6)' }).getByText('bicycle')).toBeVisible();
+    await kiem(page, info, 'tu');
+    await sangChang(page, /^Bài đọc/);
+    await expect(page.getByRole('heading', { level: 2, name: 'Am See' })).toBeVisible();
     await kiem(page, info, 'bai');
 
     await moCauHoi(page);
@@ -64,9 +66,10 @@ test('bài đọc nhập: mục tiêu, bảng từ, sáu dạng câu, nộp, xem
     let oDien = 0;
     let daXem = false;
     for (let i = 1; i <= 10; i++) {
-        // Máy tính: câu thứ i nằm sẵn trong khung; điện thoại: khung chỉ có câu đang hiện
+        // Máy tính: câu thứ i ở trang của nó; điện thoại: khung chỉ có câu đang hiện
         const cau = caTrang ? khung.locator('[data-cau]').nth(i - 1) : khung;
-        if (!caTrang) await expect(khung.getByText(`Câu ${i}/10`).filter({ visible: true })).toBeVisible();
+        if (caTrang) await hienCau(page, cau);
+        else await expect(khung.getByText(`Câu ${i}/10`).filter({ visible: true })).toBeVisible();
         const go = (await cau.getByRole('textbox').count()) > 0;
         const lc = cau.locator('[data-lc]');
         let tuCham = go;

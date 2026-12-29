@@ -60,12 +60,12 @@ export function CacBuocHoc({ ten, buoc, vi, xong, toiBuoc, trang, dangXem = [], 
                             to={toiBuoc(i)}
                             onClick={onChon}
                             aria-current={nay ? 'step' : undefined}
-                            className={`lb-hang flex min-h-12 items-center gap-3 rounded-md px-2 font-bold transition-colors duration-200 ${
+                            className={`lb-hang flex min-h-11 items-center gap-2.5 rounded-md px-2 text-label font-bold transition-colors duration-200 ${
                                 toi ? (nay ? 'bg-on-box/10 text-on-box' : 'text-on-box-2 hover:bg-on-box/6 hover:text-on-box') : nay ? 'bg-tim-tint' : 'hover:bg-sunken'
                             }`}
                         >
-                            <span aria-hidden="true" className={`grid size-8 shrink-0 place-items-center rounded-[9px] ${o}`}>
-                                {x ? <Check size={18} strokeWidth={3} /> : <Hinh size={17} />}
+                            <span aria-hidden="true" className={`grid size-7 shrink-0 place-items-center rounded-sm ${o}`}>
+                                {x ? <Check size={16} strokeWidth={3} /> : <Hinh size={16} />}
                             </span>
                             <span className="min-w-0 flex-1 leading-tight">{b.loai === 'mo-dau' ? <span lang="de">{ten}</span> : tenCuaBuoc(b)}</span>
                             {x && <span className="sr-only">, {t('khoaHoc.daXong')}</span>}
@@ -103,10 +103,10 @@ export function CacBuocHoc({ ten, buoc, vi, xong, toiBuoc, trang, dangXem = [], 
                     to={toiBuoc('xong')}
                     onClick={onChon}
                     aria-current={vi === 'xong' ? 'step' : undefined}
-                    className={`lb-hang flex min-h-12 items-center gap-3 rounded-md px-2 font-bold transition-colors duration-200 ${toi ? (vi === 'xong' ? 'bg-on-box/10 text-on-box' : 'text-on-box-2 hover:bg-on-box/6 hover:text-on-box') : vi === 'xong' ? 'bg-tim-tint' : 'hover:bg-sunken'}`}
+                    className={`lb-hang flex min-h-11 items-center gap-2.5 rounded-md px-2 text-label font-bold transition-colors duration-200 ${toi ? (vi === 'xong' ? 'bg-on-box/10 text-on-box' : 'text-on-box-2 hover:bg-on-box/6 hover:text-on-box') : vi === 'xong' ? 'bg-tim-tint' : 'hover:bg-sunken'}`}
                 >
-                    <span aria-hidden="true" className={`grid size-8 shrink-0 place-items-center rounded-[9px] ${vi === 'xong' ? 'bg-nhan text-on-nhan' : toi ? 'bg-on-box/10 text-on-box' : 'bg-sunken text-ink'}`}>
-                        <Flag size={17} />
+                    <span aria-hidden="true" className={`grid size-7 shrink-0 place-items-center rounded-sm ${vi === 'xong' ? 'bg-nhan text-on-nhan' : toi ? 'bg-on-box/10 text-on-box' : 'bg-sunken text-ink'}`}>
+                        <Flag size={16} />
                     </span>
                     {t('hocBai.xongBai')}
                 </Link>
@@ -120,8 +120,8 @@ export function CotBuoc({ chuong, ...con }: Props & { chuong: string }) {
     const n = con.buoc.filter((b) => daXong(b, con.xong)).length;
     return (
         <aside aria-label={t('hocBai.baiNay')} className="sticky top-0 flex h-dvh flex-col overflow-hidden bg-box text-on-box" data-cot-buoc>
-            <div className="relative h-[clamp(7rem,22dvh,13rem)] shrink-0">
-                <BiaLon b={biaChuong(chuong)} nhan={so(soChuong(chuong))} sizes="20rem" uuTien />
+            <div className="relative h-28 shrink-0">
+                <BiaLon b={biaChuong(chuong)} nhan={so(soChuong(chuong))} sizes="16rem" uuTien />
                 <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_45%,var(--color-box))]" />
                 <Link
                     to={`/khoa-hoc/${chuong}`}
@@ -131,8 +131,8 @@ export function CotBuoc({ chuong, ...con }: Props & { chuong: string }) {
                     <X size={22} aria-hidden="true" />
                 </Link>
             </div>
-            <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-5">
-                <p lang="de" className="px-2 font-display text-[1.375rem] leading-tight font-extrabold break-words">
+            <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-5">
+                <p lang="de" className="px-2 font-display text-title leading-tight font-extrabold break-words">
                     {con.ten}
                 </p>
                 <div aria-hidden="true" className="mx-2 mt-3 mb-4 h-1.5 overflow-hidden rounded-sm bg-on-box/15">
