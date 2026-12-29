@@ -15,7 +15,7 @@ permissions:
 jobs:
   pixabay:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - name: Đọc việc cần chạy
@@ -28,7 +28,8 @@ jobs:
           python3 -m pip install -q pillow
           set -- $VIEC
           echo "VIEC_TEN=$1" >> "$GITHUB_ENV"
-          python3 tools/anh-tu/tim_pixabay_dot2.py "$1" /tmp/ra "$2" 1/1 2>&1 | tee /tmp/thu-anh-pixabay.log
+          if [ "$1" = day ]; then python3 tools/anh-tu/tim_day.py /tmp/ra "$2" 2>&1 | tee /tmp/thu-anh-pixabay.log
+          else python3 tools/anh-tu/tim_pixabay_dot2.py "$1" /tmp/ra "$2" 1/1 2>&1 | tee /tmp/thu-anh-pixabay.log; fi
       - name: Ghi kết quả vào nhánh ci-results
         if: always()
         env:
