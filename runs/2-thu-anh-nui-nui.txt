@@ -1,0 +1,11 @@
+workflow: thu-anh-nui  job: nui  status: success
+commit: 9843796b3b92dfd20caa748d796e71168edabce8  ref: thu/anh-tu-vung  run: 52587903236
+
+
+----- cuối log -----
+b4 (2560, 1711)
+b58 (2560, 1799)
+b109 (2560, 1709)
+b119 (2560, 1707)
+b148 (2560, 1419)
+b170 (2560, 1707)
