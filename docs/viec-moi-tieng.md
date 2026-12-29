@@ -56,7 +56,7 @@ Bản `1cbd3ae` (người dùng đồng ý 11:33). Đã nhập đủ sáu gói, 
 
 Đọc báo cáo nhập: `git fetch origin ci-results` rồi `git show FETCH_HEAD:latest-nhap-lernweb-nhap-lernweb.txt` (bản sao repo chỉ theo một nhánh thì `origin/ci-results` là bản cũ).
 
-## Bước 6: 935 động từ (lên `main` 28/12, bản `7ad5fdba`; gói `cum-tu`, `ban-dich` trên web thật chờ người dùng đồng ý `ghi`)
+## Bước 6: 935 động từ (lên `main` 28/12, bản `7ad5fdba`; đã ghi vào web thật 29/12)
 
 Trang Bảng động từ có tiếng Việt cho mọi động từ: nghĩa, câu ví dụ, ghi chú ngữ pháp, nghĩa của mẫu giới từ. Tìm được bằng nghĩa tiếng Việt, không cần dấu.
 
@@ -90,7 +90,7 @@ Trang Bảng động từ có tiếng Việt cho mọi động từ: nghĩa, câ
 
 **Sửa một câu tiếng Đức sai** của dữ liệu gốc ("Im Tierhandlung" thành "In der Tierhandlung", thẻ `lw-s-c8dc…`): `lernweb-tu-sua.json` nay sửa được cả thẻ của gói `tu-chu-de`.
 
-**Trên web thật sau khi lên `main`:** `tu-chu-de` (một câu), `cum-tu`, `tu-vi`, `khoa-hoc` (tên bài), `ban-dich`, `viet`.
+**Lên `main` 28/12 (bản `2bcb64a0`); sáu gói đã ghi vào database của web thật 29/12** (thẻ: 13.679 nghĩa mới, 16.091 câu ví dụ; kho bản dịch: 27.416 mảnh mới; 935 động từ; 47 tên bài; 60 bộ dịch): `tu-chu-de` (một câu), `cum-tu`, `tu-vi`, `khoa-hoc` (tên bài), `ban-dich`, `viet`.
 
 ## Cách nhập lại trên web thật (hỏi người dùng)
 
