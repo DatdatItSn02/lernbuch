@@ -81,4 +81,4 @@ Chưa có gì trên web thật. Nhánh thử `thu/anh-tu-vung` (không chạy CI
 - Ảnh của Bing có bản quyền của người chụp và hãng ảnh nên chỉ tham khảo phong cách (phong cảnh, ánh sáng, một chủ thể rõ); file lấy từ Wikimedia Commons (CC0) và Pixabay.
 - Kết quả: **838 thẻ mới, tổng 2.976 thẻ có hình**. 910 cụm tìm cho 981 thẻ: 459 cụm chọn trong kho Commons đã lập ở đợt 2, 451 cụm tìm Pixabay. Lần này có tên nước, tháng, màu, và danh từ trừu tượng khi có hình quen thuộc (die Hoffnung, die Entscheidung).
 - Xem hai lần như đợt 2. Bỏ thẻ mà ảnh đúng chữ nhưng sai nghĩa của thẻ (der Rock là nhạc rock, das Herz là chất cơ, die Säule là cột biểu đồ), ảnh quá tối, chủ đề nhạy cảm (tị nạn, biểu tình).
-- Chưa ghi vào web thật: sau khi lên `main` chạy `nap-anh-tu` `chay-thu`, rồi hỏi người dùng trước khi `ghi`.
+- **Đã ghi vào web thật 30/12** (người dùng đồng ý 04:52; chạy thử run 52629283909, ghi run 52629492168, 7 phút): gắn 838, giữ 2.138, bỏ qua 0; kho ảnh 149 trên 300 MB.
