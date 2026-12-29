@@ -1,19 +1,24 @@
 workflow: nhap-lernweb  job: nhap-lernweb  status: success
-commit: a0756c268dc5182843a52d8ce7276bc9cfd7757f  ref: main  run: 52562166445
+commit: e203488f46f8f40405d2fcc9824d6772464b1851  ref: main  run: 52577746646
 
 
 ----- cuối log -----
-== app:nhap-lernweb viet (ghi, nháp: khong), bản 20261228125830-2bcb64a
-Gói viet: /home/lernbuch/lernbuch/shared/lernweb/schreiben/Lernweb_Schreiben_A1-C2_v4.json
-Đọc được: bang_tieu_chi 16 · de 97 · de form 6 · cap A1 16 · de free 85 · cap A2 16 · cap B1 18 · cap B2 17 · cap C1 15 · de rewrite 6 · cap C2 15 · bo_dich 60 · cau_dich 3.000 · dap_an_dich 6.127 · de_luyen 90 · de_luyen A1 15 · phan_de_luyen 195 · de_luyen A2 15 · de_luyen B1 15 · de_luyen B2 15 · de_luyen C1 15 · de_luyen C2 15 · cau_khong_con_trong_file 0
-Nguồn: lernweb-schreiben (đã có, quyền dùng allowed)
+Chép raw_v7 từ work/raw-lernweb (276ac15, 7763805 byte)
+Có 92 file trong raw_v7
+== app:nhap-lernweb khoa-hoc (ghi, nháp: khong), bản 20261229174144-e203488
+Gói khoa-hoc: /home/lernbuch/lernbuch/shared/lernweb/lo-trinh/raw_v7
+Đọc được: chuong 72 · cap A1 12 · bai_ngu_phap 216 · sua_cau 130 · sua_bo_bai 16 · phan 577 · khoi goals 216 · khoi vocab 216 · khoi dialog 216 · khoi grammar 216 · khoi exercises 432 · bo 720 · bo_co_ngu_canh 152 · bo_co_loi_thoai 72 · cau mc 6.419 · cau_tu_cham 2.200 · cau fill 4.994 · cau order 574 · cau open 1.487 · khoi reading 72 · khoi listening 72 · khoi script 72 · khoi writing 72 · khoi speaking 72 · cau_an 5 · sua_doan 27 · cap A2 12 · cap B1 12 · khoi text 135 · cap B2 12 · cap C1 12 · cap C2 12 · cau_khong_con_trong_file 0
+Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
 Đã ghi vào database:
-  Bảng tiêu chí: mới 0, sửa 0, giữ nguyên 16
-  Đề viết: mới 0, sửa 0, giữ nguyên 97
-  Bộ dịch: mới 0, sửa 60, giữ nguyên 0
-  Câu dịch: mới 0, sửa 0, giữ nguyên 3.000
-  Đề luyện: mới 0, sửa 0, giữ nguyên 90
-  Phần của đề luyện: mới 0, sửa 0, giữ nguyên 195
+  Khoá học: mới 0, sửa 0, giữ nguyên 1
+  Chương ngữ pháp: mới 0, sửa 0, giữ nguyên 72
+  Chương khoá học: mới 0, sửa 0, giữ nguyên 72
+  Bài ngữ pháp: mới 0, sửa 4, giữ nguyên 212
+  Phần: mới 0, sửa 0, giữ nguyên 577
+  Bộ bài: mới 0, sửa 0, giữ nguyên 720
+  Câu bài tập: mới 0, sửa 0, giữ nguyên 13.474
+  Khối: mới 0, sửa 0, giữ nguyên 1.791
+  Câu ẩn theo file sửa: mới 0, sửa 0, giữ nguyên 5
 == app:soat-cap
 == A1
   Thẻ từ: tong 1.217 · nghia_vi 1.217 · nghia_en 1.217 · co_vi_du 1.217 · vi_du_vi 1.217 · vi_du_en 1.217 · cau_thieu_vi 0 · cau_thieu_en 0 · danh_tu 619 · co_meo 345 · co_anh 510 · danh_tu_chua_anh 224
