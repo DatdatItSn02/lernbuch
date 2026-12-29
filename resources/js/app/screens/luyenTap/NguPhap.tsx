@@ -17,6 +17,7 @@ import type { BaiNguPhap as BaiApi, Chuong } from '../../lib/baiTap';
 import { kemVe, useDuongNay, useVe } from '../../lib/duongVe';
 import { soChuong } from '../../lib/khoaHoc';
 import { MAN_HOC, useKhopMan } from '../../lib/khopMan';
+import { tachPhan, xepMan } from '../../lib/xepPhan';
 import { chuMucLuc, danhDauDaDoc, tenBai } from '../../lib/nguPhap';
 import { tachTen, truyVan } from '../../lib/noiDung';
 import { bia, biaChuong } from '../../lib/bia';
@@ -83,10 +84,11 @@ export function BaiNguPhap() {
         );
     }
     const nhom = tachPhan(bai.blocks);
-    // Máy tính (29/12): mỗi lúc một điểm, hay hai điểm ngắn cạnh nhau, chọn ở mục lục bên trái; điện thoại vẫn đọc nối tiếp cả bài
-    const man = ghepPhan(nhom);
+    // Máy tính (29/12): mỗi lúc vài điểm vừa một màn (lib/xepPhan.ts), chọn ở mục lục bên trái; điện thoại vẫn đọc nối tiếp cả bài
+    const man = xepMan(nhom, Math.max(520, window.innerHeight - 220));
     const iMan = Math.min(manNay.slug === slug ? manNay.i : 0, man.length - 1);
-    const hien = rong ? man[iMan] : nhom.map((_, i) => i);
+    const cot = rong ? man[iMan] : [nhom.map((_, i) => i)];
+    const hien = cot.flat();
     const sangMan = (i: number) => {
         setManNay({ slug, i });
         window.scrollTo({ top: 0, behavior: giamChuyenDong() ? 'auto' : 'smooth' });
@@ -116,7 +118,7 @@ export function BaiNguPhap() {
                                             onClick={(e) => {
                                                 if (!rong) return nhayToi(p.id)(e);
                                                 e.preventDefault();
-                                                sangMan(man.findIndex((g) => g.includes(i + dauTien)));
+                                                sangMan(man.findIndex((g) => g.flat().includes(i + dauTien)));
                                             }}
                                             className={`inline-flex min-h-11 w-full items-center gap-2.5 rounded-md py-1.5 pr-3.5 pl-2.5 text-label leading-snug font-semibold transition-colors duration-200 max-lg:whitespace-nowrap ${rong && hien.includes(i + dauTien) ? 'bg-on-box text-box' : 'bg-on-box/10 hover:bg-on-box/18'}`}
                                         >
@@ -138,16 +140,20 @@ export function BaiNguPhap() {
                     <BanDichCuaBai translation={bai.translation ?? null} xemGoc={xemGoc} doi={() => setGoc({ slug, bat: !xemGoc })} />
                 </div>
                 {/* 29/12: mỗi điểm ngữ pháp một thẻ; máy tính xếp hai thẻ một hàng, điểm dài thì hết hàng */}
-                <article lang={xemGoc ? 'vi' : undefined} key={rong ? iMan : undefined} className={`mt-3 grid gap-4 text-pretty ${rong ? 'lb-doi' : ''} ${hien.length > 1 ? 'lg:grid-cols-2' : ''}`}>
+                <article lang={xemGoc ? 'vi' : undefined} key={rong ? iMan : undefined} className={`mt-3 grid gap-4 text-pretty ${rong ? 'lb-doi' : ''} ${cot.length > 1 ? 'lg:grid-cols-2' : ''}`}>
                     {coAi && phan.length === 0 && <HoiNguPhap slug={bai.slug} phan={0} ten="" />}
-                    {hien.map((k) => [k, nhom[k]] as const).map(([k, g]) => (
-                        <div key={k} className="min-w-0 rounded-lg border border-line bg-sheet p-4 md:p-6 lg:p-7">
-                            <KhoiNguPhap
-                                khoi={g.khoi}
-                                tu={g.tu}
-                                langs={settings.langs}
-                                bocTieuDe={coAi ? (n, ten, tieuDe) => <HoiNguPhap slug={bai.slug} phan={n} ten={ten} tieuDe={tieuDe} /> : undefined}
-                            />
+                    {cot.map((c, i) => (
+                        <div key={i} className="grid min-w-0 content-start gap-4">
+                            {c.map((k) => (
+                                <div key={k} className="min-w-0 rounded-lg border border-line bg-sheet p-4 md:p-6 lg:p-7">
+                                    <KhoiNguPhap
+                                        khoi={nhom[k].khoi}
+                                        tu={nhom[k].tu}
+                                        langs={settings.langs}
+                                        bocTieuDe={coAi ? (n, ten, tieuDe) => <HoiNguPhap slug={bai.slug} phan={n} ten={ten} tieuDe={tieuDe} /> : undefined}
+                                    />
+                                </div>
+                            ))}
                         </div>
                     ))}
                 </article>
@@ -195,35 +201,6 @@ export function BaiNguPhap() {
             </div>
         </KhungLam>
     );
-}
-
-/** Chia các khối của bài theo tiêu đề phần; phần dài (nhiều chữ hay bảng rộng) chiếm cả hàng. */
-function tachPhan(khoi: BaiApi['blocks']): { khoi: BaiApi['blocks']; tu: number; dai: boolean }[] {
-    const ra: { khoi: BaiApi['blocks']; tu: number; dai: boolean }[] = [];
-    let so = 0;
-    for (const k of khoi) {
-        if (k.t === 'h2' || ra.length === 0) {
-            ra.push({ khoi: [], tu: so, dai: false });
-            if (k.t === 'h2') so++;
-        }
-        ra[ra.length - 1].khoi.push(k);
-    }
-    // Bảng từ bốn cột cũng cần hết bề ngang
-    return ra.map((g) => {
-        const chu = JSON.stringify(g.khoi);
-        return { ...g, dai: chu.length > 1400 || /\\n\|(?:[^|\\]*\|){4,}/.test(chu) };
-    });
-}
-
-/** Các màn trên máy tính: hai phần ngắn liền nhau đi cùng nhau, phần dài đứng riêng. */
-function ghepPhan(ds: { dai: boolean }[]): number[][] {
-    const ra: number[][] = [];
-    for (let i = 0; i < ds.length; i++) {
-        const cap = i + 1 < ds.length && !ds[i].dai && !ds[i + 1].dai;
-        ra.push(cap ? [i, i + 1] : [i]);
-        if (cap) i++;
-    }
-    return ra;
 }
 
 /** Việc chính của bài, nằm trong khối tối đầu bài (29/12: máy tính luôn thấy, không phải cuộn tới cuối): một bộ thì một nút, nhiều bộ thì mỗi bộ một dòng. Bài chưa có bộ (trừ bài tra cứu) thì một dòng báo. */
