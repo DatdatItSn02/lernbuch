@@ -1,11 +1,11 @@
 workflow: thu-anh-nui  job: nui  status: success
-commit: 9843796b3b92dfd20caa748d796e71168edabce8  ref: thu/anh-tu-vung  run: 52587903236
+commit: c00ec1c0d4903378ee50cfd6f089dc316735f46d  ref: thu/anh-tu-vung  run: 52590760089
 
+KẾT QUẢ 352 hỏng 0
 
 ----- cuối log -----
-b4 (2560, 1711)
-b58 (2560, 1799)
-b109 (2560, 1709)
-b119 (2560, 1707)
-b148 (2560, 1419)
-b170 (2560, 1707)
+tờ 1
+tờ 2
+tờ 3
+tờ 4
+KẾT QUẢ 352 hỏng 0
