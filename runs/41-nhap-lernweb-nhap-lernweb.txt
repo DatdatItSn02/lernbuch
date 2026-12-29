@@ -1,0 +1,31 @@
+workflow: nhap-lernweb  job: nhap-lernweb  status: success
+commit: a0756c268dc5182843a52d8ce7276bc9cfd7757f  ref: main  run: 52561223450
+
+
+----- cuối log -----
+Chép raw_v7 từ work/raw-lernweb (276ac15, 7763805 byte)
+Có 92 file trong raw_v7
+== app:nhap-lernweb cum-tu (ghi, nháp: khong), bản 20261228125830-2bcb64a
+Gói cum-tu: /home/lernbuch/lernbuch/shared/lernweb/lo-trinh/raw_v7/phrase/lernweb_de_en.json
+Đọc được: cau 856 · kind phrase 774 · kind qa 52 · kind pattern 30 · chu_de_cau 41 · mau 225 · mau verb 181 · mau adjective 33 · mau noun 11 · chu_de_mau 10 · sua_tu 3 · dong_tu_vi_du_vi 935 · dong_tu 935 · dong_tu cap A1 276 · dong_tu_vi 935 · dong_tu_tach 289 · dong_tu_bat_quy_tac 341 · dong_tu_sein 118 · dong_tu_co_ghi_chu 557 · dong_tu_noi_the 613 · dong_tu_chua_noi_the 322 · dong_tu cap A2 353 · dong_tu cap B1 181 · dong_tu cap B2 121 · dong_tu cap C1 4 · the_nhan_mau 121 · mau_khong_noi_the 109 · dong_tu_bo_sung 0 · dong_tu_da_xoa 0
+Nguồn: lernweb-phrasen (đã có, quyền dùng allowed)
+Nguồn: Dữ liệu: phrase 2.2.1
+Đã ghi vào database:
+  Chủ đề câu: nhóm: mới 0, sửa 0, giữ nguyên 1
+  Chủ đề câu: vừa: mới 0, sửa 0, giữ nguyên 3
+  Chủ đề câu: nhỏ: mới 0, sửa 0, giữ nguyên 41
+  Thẻ câu giao tiếp: mới 0, sửa 0, giữ nguyên 856
+  Chủ đề mẫu: nhóm: mới 0, sửa 0, giữ nguyên 1
+  Chủ đề mẫu: loại từ: mới 0, sửa 0, giữ nguyên 3
+  Chủ đề mẫu: cấp: mới 0, sửa 0, giữ nguyên 10
+  Thẻ mẫu giới từ: mới 0, sửa 0, giữ nguyên 225
+  Động từ: mới 0, sửa 935, giữ nguyên 0
+  Thẻ từ nhận mẫu giới từ: mới 0, sửa 0, giữ nguyên 121
+== app:soat-cap
+== A1
+  Thẻ từ: tong 1.217 · nghia_vi 1.217 · nghia_en 1.217 · co_vi_du 1.217 · vi_du_vi 1.217 · vi_du_en 1.217 · cau_thieu_vi 947 · cau_thieu_en 0 · danh_tu 619 · co_meo 345 · co_anh 510 · danh_tu_chua_anh 224
+  Khoá học: chuong 12 · chuong_ten_vi 12 · phan 96 · khoi 276 · bo 120 · cau 1.523 · khoi_bo_trong không · khoi_khong_noi_dung không · mo_cho_free không
+== A2
+  Thẻ từ: tong 1.168 · nghia_vi 1.168 · nghia_en 1.168 · co_vi_du 1.168 · vi_du_vi 1.168 · vi_du_en 1.168 · cau_thieu_vi 722 · cau_thieu_en 0 · danh_tu 604 · co_meo 388 · co_anh 296 · danh_tu_chua_anh 376
+  Khoá học: chuong 12 · chuong_ten_vi 12 · phan 97 · khoi 276 · bo 120 · cau 1.919 · khoi_bo_trong không · khoi_khong_noi_dung không · mo_cho_free không
+Sau khi chạy: /up của web thật trả 200
