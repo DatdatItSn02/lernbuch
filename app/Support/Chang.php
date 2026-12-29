@@ -5,17 +5,18 @@ namespace App\Support;
 /**
  * Sáu chặng từ A1 đến C2 kể như một lần leo núi, dùng chung cho các trang trước khi vào app: trang giới thiệu (lộ trình),
  * trang ngữ pháp công khai và bảng giá. Mỗi chặng một đoạn của cùng dãy núi, thấp dần lên cao, và một câu tiếng Đức nói được ở chặng đó.
- * Ảnh: public/img/chang/day-nui-*.jpg (nguồn ở design/anh-day-nui.json); giọng đọc của câu: public/am-thanh.
+ * Ảnh: public/img/chang/day-nui6-*.jpg (nguồn ở design/anh-day-nui.json); giọng đọc của câu: public/am-thanh.
  */
 final class Chang
 {
     public const CAC = [1, 2, 3, 4, 5, 6];
 
     /**
-     * Một tấm ảnh dãy núi cho cả sáu chặng, sườn núi đi lên từ trái sang phải (người dùng 30/12): bậc thứ n là ô cửa nhìn vào phần thứ n
-     * của tấm ảnh, chỗ cắt ở resources/css/bac-thang.css. Đổi ảnh thì đặt tên file mới và chỉnh lại các số ở đó theo sườn núi mới.
+     * Dãy núi cho cả sáu chặng, đi lên từ trái sang phải (người dùng 30/12): sáu ảnh khác nhau ghép thành một file bằng
+     * tools/anh-chang/ghep_day_nui.py, sườn núi ảnh này nối vào ảnh kế. Bậc thứ n là ô cửa nhìn vào phần thứ n, chỗ cắt ở
+     * resources/css/bac-thang.css. Đổi ảnh thì đặt tên file mới.
      */
-    public const DAY_NUI = ['rong' => [800, 1600, 2304], 'ti' => [2304, 1711], 'mau' => '#415d72'];
+    public const DAY_NUI = ['rong' => [800, 1600, 2304], 'ti' => [2304, 1711], 'mau' => '#686f64'];
 
     /** Câu tiếng Đức của từng chặng: cùng một người, từ ly cà phê đầu tiên tới lúc nghe ra điều không được nói. */
     public const CAU = [
@@ -36,7 +37,7 @@ final class Chang
     /** Địa chỉ file ảnh dãy núi, rộng $rong px (một trong DAY_NUI['rong']). */
     public static function dayNui(int $rong): string
     {
-        return asset("img/chang/day-nui-{$rong}.jpg");
+        return asset("img/chang/day-nui6-{$rong}.jpg");
     }
 
     /** Việc làm được ở chặng này; chuỗi rỗng khi ngoài thang. */

@@ -303,7 +303,7 @@ Kèm theo, từ các góp ý trước của người dùng: không hình tròn; 
 
 ### Sửa 30/12 (người dùng 30/12 01:25: "sử dụng ảnh nghệ thuật để minh hoạ cho toàn bộ website", "1 dãy núi từ thấp đến cao đi lên")
 
-1. **A1 đến C2 là một dãy núi liền qua sáu bậc**, không phải sáu ảnh rời: cùng một ảnh, cắt theo bậc, đỉnh ở C2. Bậc đang chọn sáng lên, không nở ra.
+1. **A1 đến C2 là một dãy núi liền qua sáu bậc**, ghép từ sáu ảnh khác nhau: thung lũng xanh, đồi, rừng thu, rồi núi tuyết, đỉnh ở C2; sườn núi ảnh này nối vào ảnh kế. Bậc đang chọn sáng lên, không nở ra.
 2. **Màn trống và màn chỉ có chữ thì có một ảnh nghệ thuật** (`AnhPhu`, `KhoiCoAnh`): một ảnh một màn, đứng cạnh chữ, không nằm dưới chữ.
 
 ### Sửa 29/12 (người dùng 29/12 01:17: "không gian dư quá nhiều", "nhiều chữ gây nhàm chán", "kéo lên kéo xuống gây bất tiện")

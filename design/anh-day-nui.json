@@ -1,9 +1,74 @@
 {
-    "file": "public/img/chang/day-nui-{800,1600,2304}.jpg",
-    "ten": "Snowy peaks in Jasper (Unsplash)",
-    "goc": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Snowy_peaks_in_Jasper_%28Unsplash%29.jpg",
-    "giay_phep": "CC0",
-    "noi_lay": "Wikimedia Commons",
-    "cat": "bỏ 10 % bên phải để đỉnh núi rơi vào bậc C2",
-    "dung_o": "bậc thang A1–C2: trang giới thiệu, ngữ pháp công khai, bảng giá (30/12/2026)"
+    "file": "public/img/chang/day-nui6-{800,1600,2304}.jpg",
+    "ghi_chu": "Sáu ảnh khác nhau (người dùng 30/12 04:52) ghép thành một dãy núi bằng tools/anh-chang/ghep_day_nui.py; ảnh gốc tải bản rộng 2560px. Dùng cho bậc thang A1–C2 của trang giới thiệu, ngữ pháp công khai, bảng giá.",
+    "anh": [
+        {
+            "cap": "A1",
+            "ma": "s1018",
+            "x": 156,
+            "rong": 190,
+            "ten": "David Popa 2015 (Unsplash).jpg",
+            "trang": "https://commons.wikimedia.org/wiki/File:David_Popa_2015_(Unsplash).jpg",
+            "goc": "https://upload.wikimedia.org/wikipedia/commons/0/06/David_Popa_2015_%28Unsplash%29.jpg",
+            "giay_phep": "CC0 / phạm vi công cộng"
+        },
+        {
+            "cap": "A2",
+            "ma": "s653",
+            "x": 248,
+            "rong": 130,
+            "ten": "Green mountain on savannah (Unsplash).jpg",
+            "trang": "https://commons.wikimedia.org/wiki/File:Green_mountain_on_savannah_(Unsplash).jpg",
+            "goc": "https://upload.wikimedia.org/wikipedia/commons/d/de/Green_mountain_on_savannah_%28Unsplash%29.jpg",
+            "giay_phep": "CC0 / phạm vi công cộng"
+        },
+        {
+            "cap": "B1",
+            "ma": "s566",
+            "x": 704,
+            "rong": 250,
+            "ten": "Lake Jasna in Slovenia 2015.jpg",
+            "trang": "https://commons.wikimedia.org/wiki/File:Lake_Jasna_in_Slovenia_2015.jpg",
+            "goc": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Lake_Jasna_in_Slovenia_2015.jpg",
+            "giay_phep": "CC0 / phạm vi công cộng"
+        },
+        {
+            "cap": "B2",
+            "ma": "s698",
+            "x": 340,
+            "rong": 120,
+            "y": [
+                355,
+                305
+            ],
+            "ten": "Picturesque mountain valley (Unsplash).jpg",
+            "trang": "https://commons.wikimedia.org/wiki/File:Picturesque_mountain_valley_(Unsplash).jpg",
+            "goc": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Picturesque_mountain_valley_%28Unsplash%29.jpg",
+            "giay_phep": "CC0 / phạm vi công cộng"
+        },
+        {
+            "cap": "C1",
+            "ma": "s1231",
+            "x": 480,
+            "rong": 110,
+            "ten": "Vomp, Austria (Unsplash).jpg",
+            "trang": "https://commons.wikimedia.org/wiki/File:Vomp,_Austria_(Unsplash).jpg",
+            "goc": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Vomp%2C_Austria_%28Unsplash%29.jpg",
+            "giay_phep": "CC0 / phạm vi công cộng"
+        },
+        {
+            "cap": "C2",
+            "ma": "s168",
+            "x": 424,
+            "rong": 144,
+            "y": [
+                116,
+                81
+            ],
+            "ten": "Snow covered mountains in Mount Robson (Unsplash).jpg",
+            "trang": "https://commons.wikimedia.org/wiki/File:Snow_covered_mountains_in_Mount_Robson_(Unsplash).jpg",
+            "goc": "https://upload.wikimedia.org/wikipedia/commons/5/55/Snow_covered_mountains_in_Mount_Robson_%28Unsplash%29.jpg",
+            "giay_phep": "CC0 / phạm vi công cộng"
+        }
+    ]
 }
