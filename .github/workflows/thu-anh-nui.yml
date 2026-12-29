@@ -14,11 +14,10 @@ jobs:
       - run: |
           set -o pipefail
           python3 -m pip install -q pillow
-          python3 tools/nui/tai.py /tmp/ra tools/nui/lon.json 2>&1 | tee /tmp/nui.log
-          [ -f tools/nui/nui2.json ] && python3 tools/anh-tu/kiem.py /tmp/ra tools/nui/nui2.json 2>&1 | tee -a /tmp/nui.log || true
+          python3 tools/anh-tu/kiem.py /tmp/ra tools/nui/soat.json 2>&1 | tee /tmp/nui.log
       - if: always()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPORT_FILES: /tmp/ra
-          REPORT_FILES_TO: anh-nui
+          REPORT_FILES_TO: anh-tu-soat3
         run: bash .github/scripts/report.sh nui "${{ job.status }}" /tmp/nui.log

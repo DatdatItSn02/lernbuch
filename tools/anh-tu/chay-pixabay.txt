@@ -1,2 +1,2 @@
-# đợt 3 (người dùng 30/12): từ mà kho ảnh trên Commons không có đủ ứng viên
-tim tools/anh-tu/pixabay4.json
+# đợt 3 (người dùng 30/12): tải ảnh đã chọn
+tai tools/anh-tu/chon-pixabay4.json
