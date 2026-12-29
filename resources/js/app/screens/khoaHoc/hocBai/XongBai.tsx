@@ -69,7 +69,7 @@ export function XongBai({
     const xongHet = khoi.length > 0 && daXong === khoi.length && !chuaDat;
 
     return (
-        <div>
+        <div className="lb-hai-xong mx-auto w-full max-w-xl flex-1">
             <MungXong
                 bia={biaChuong(chuong) ?? bia("dinh-nui")}
                 tua={t("hocBai.xongBai")}
@@ -79,7 +79,7 @@ export function XongBai({
                 dong={{ to: chuongDay }}
                 tenDong={t("hocBai.thoat")}
             />
-            <div className="px-5 pt-3.5 md:px-0">
+            <div className="px-5 pt-3.5 md:px-0" data-xong-chi-tiet>
             {o.length > 0 && <OSoLieu ds={o} />}
             {soVaoHangOn > 0 && (
                 <p className="mt-4">

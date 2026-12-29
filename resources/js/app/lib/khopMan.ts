@@ -2,6 +2,8 @@ import { useCallback, useSyncExternalStore } from 'react';
 
 /** Màn đủ rộng cho hai khung cạnh nhau: cùng mốc với min-[56rem]: trong CSS. */
 export const MAN_RONG = '(min-width: 56rem)';
+/** Màn đủ rộng cho trình học hai vùng (29/12): cùng mốc với lg: trong CSS. */
+export const MAN_HOC = '(min-width: 64rem)';
 /** Máy đang để nền tối. */
 export const MAY_TOI = '(prefers-color-scheme: dark)';
 

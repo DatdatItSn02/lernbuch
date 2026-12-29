@@ -192,7 +192,7 @@ export function TraTu() {
                             )}
                         </>
                     ) : ketQua ? (
-                        <ul className={`grid gap-1.5 transition-opacity duration-200 md:grid-cols-2 ${kq.dangTai ? 'opacity-60' : ''}`}>
+                        <ul className={`grid gap-1.5 transition-opacity duration-200 md:grid-cols-2 xl:grid-cols-3 ${kq.dangTai ? 'opacity-60' : ''}`}>
                             {ketQua.map((the, i) => {
                                 const mo = () => ghiLichSu(q, the.id);
                                 const sao = <NutSaoThe bat={the.starred} nhan={t('traTu.themSao', { tu: the.front })} onBam={() => void batSao(the)} />;
@@ -227,7 +227,7 @@ function TheKhop({ the, onMo, sao }: { the: KetQuaTra; onMo: () => void; sao: Re
     const sacThai = tenSacThai(the);
     const loai = [tenLoaiTu(the.pos), the.level].filter(Boolean).join(' · ');
     return (
-        <li data-the-khop className="relative flex items-start gap-3 rounded-lg border border-line bg-sheet p-4 shadow-sheet transition-colors duration-200 has-[[data-phu]:active]:bg-sunken hover:border-line-strong not-last:mb-1.5 md:col-span-2 md:gap-5 md:p-5">
+        <li data-the-khop className="relative flex items-start gap-3 rounded-lg border border-line bg-sheet p-4 shadow-sheet transition-colors duration-200 has-[[data-phu]:active]:bg-sunken hover:border-line-strong not-last:mb-1.5 md:col-span-2 md:gap-5 xl:col-span-3 md:p-5">
             <div className="min-w-0 flex-1">
                 <LinkThe id={the.id} data-phu onClick={onMo} className="lb-yen block font-display text-headline leading-tight font-bold break-words hyphens-auto after:absolute after:inset-0 after:content-['']">
                     <TuDuc the={the} />
@@ -302,7 +302,7 @@ function LichSuTra({ lichSu, onChon }: { lichSu: KetQuaApi<{ data: MucLichSu[] }
             ) : ds.length === 0 ? (
                 <p className="mt-1 text-ink-2">{t('traTu.chuaCoLichSu')}</p>
             ) : (
-                <ul className="mt-1.5 grid gap-1.5 md:grid-cols-2">
+                <ul className="mt-1.5 grid gap-1.5 md:grid-cols-2 xl:grid-cols-3">
                     {ds.map((m) => (
                         <li key={m.id} className="relative flex min-h-13 items-center gap-2.5 rounded-md border border-line bg-sheet pr-1 pl-3.5 transition-colors duration-200 hover:border-line-strong">
                             <History size={18} aria-hidden="true" className="shrink-0 text-ink-2" />

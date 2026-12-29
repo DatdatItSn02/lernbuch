@@ -142,11 +142,15 @@ export function DsLoi({ ds }: { ds: LoiSua[] }) {
     return (
         <ul className="space-y-2">
             {ds.map((l, i) => (
-                <li key={i}>
-                    <p>
-                        <s lang="de">{l.wrong}</s> → <strong lang="de">{l.right}</strong>
+                <li key={i} className="overflow-hidden rounded-md border border-line">
+                    <p lang="de" className="bg-danger-tint px-3.5 py-2 break-words">
+                        <s>{l.wrong}</s>
                     </p>
-                    {l.why && <p className="text-ink-2">{l.why}</p>}
+                    <p lang="de" className="bg-gp-meo-nen px-3.5 py-2 font-bold break-words">
+                        <span className="sr-only">→ </span>
+                        {l.right}
+                    </p>
+                    {l.why && <p className="px-3.5 py-2 text-label text-ink-2">{l.why}</p>}
                 </li>
             ))}
         </ul>

@@ -39,8 +39,14 @@ export function CardL(props: CardProps) {
 
     return (
         <>
-            <main className="mx-auto flex w-full max-w-[640px] flex-1 flex-col justify-center px-4 pt-1 pb-3">
-                <article data-the-l data-lat={lat} className="lb-the-hoc lb-doi flex flex-col rounded-lg bg-sheet p-4 shadow-raised md:p-6">
+            <main className="mx-auto flex w-full max-w-[640px] flex-1 flex-col justify-center px-4 pt-1 pb-3 lg:max-w-[60rem]">
+                <article data-the-l data-lat={lat} data-co-anh={card.image_url ? '' : undefined} className="lb-the-hoc lb-doi flex flex-col rounded-lg bg-sheet p-4 shadow-raised md:p-6">
+                    {/* Máy tính (29/12): ảnh chiếm nửa trái của thẻ, chữ ở nửa phải */}
+                    {card.image_url && (
+                        <div data-anh-ben className="hidden lg:block">
+                            <AnhThe the={card} className="aspect-auto! h-full rounded-none!" />
+                        </div>
+                    )}
                     <div className="flex items-start justify-between gap-2">
                         <NhanThe the={card} level={level} onLai={props.onLai} />
                         <div className="flex shrink-0 gap-1.5">
@@ -51,7 +57,7 @@ export function CardL(props: CardProps) {
                     <div aria-hidden="true" className="lb-gian" data-lat={lat} />
                     <div className="@container">
                         {/* Ảnh chụp thật ở nửa trên thẻ (chỉ Flashcard: từ đã hiện, ảnh không lộ đáp án của chế độ đoán) */}
-                        <div className="lb-anh-hoc mt-3" data-lat={lat}>
+                        <div className="lb-anh-hoc mt-3 lg:hidden" data-lat={lat}>
                             <AnhThe the={card} className="aspect-auto! h-full" />
                         </div>
                         <div className="mt-4 text-center">
@@ -111,7 +117,7 @@ export function CardL(props: CardProps) {
             </main>
 
             <footer className="sticky bottom-0 z-10 border-t border-line bg-sheet pb-[env(safe-area-inset-bottom)]">
-                <div className="mx-auto max-w-[640px] px-4 py-3">
+                <div className="mx-auto max-w-[640px] px-4 py-3 lg:max-w-[60rem]">
                     {reviewing ? (
                         <button type="button" onClick={props.onBack} className="flex min-h-14 w-full items-center justify-center gap-3 rounded-md border-[1.5px] border-line-strong bg-sheet font-bold hover:bg-sunken">
                             {t('hoc.veTheDangHoc')} <Kbd>→</Kbd>

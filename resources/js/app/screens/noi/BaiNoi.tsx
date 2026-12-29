@@ -6,15 +6,16 @@ import { AudioButton } from '../../components/AudioButton';
 import { chuLoi, CongAi } from '../../components/ai/CongAi';
 import { BangDiemL } from '../../components/BangDiemL';
 import { ConLuotAi, DsLoi, gioMoi, NUT_AI } from '../../components/ai/KetQuaAi';
-import { CanhBai } from '../../components/CanhBai';
+import { DeBai, KhungLam } from '../../components/KhungLam';
 import { GhiNgheLai, NutNgheLai } from '../../components/noi/GhiNgheLai';
 import { DauGhi, KHUNG_GHI, ONgheDuoc, SongDangGhi, type NhanMuc } from '../../components/noi/KhoiGhiAm';
-import { NutVe, LinkVe } from '../../components/NutVe';
+import { LinkVe } from '../../components/NutVe';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { coTabAi } from '../../lib/ai';
 import { laGiaoDienL } from '../../lib/giaoDien';
 import { LoiApi } from '../../lib/api';
+import { bia } from '../../lib/bia';
 import { batDauGhi, coMicro, LoiGhiAm, sangWav16k, type LoiMicro, type PhienGhi } from '../../lib/ghiAm';
 import { taoNgheTam, type NgheTam } from '../../lib/ngheTam';
 import { coNhanGiong, nhanGiong } from '../../lib/nhanGiong';
@@ -338,41 +339,21 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
     };
 
     return (
-        <Sheet>
-            <CanhBai ten="lt-noi" rong dau={<NutVe tren="canh" macDinh="/noi" nhan={t('baiNoi.veDanhSach')} />}>
-                <h1 lang="de" className="text-headline font-bold break-words">
-                    {de.title}
-                </h1>
-                <p className="mt-1 text-label text-on-box/80 tabular-nums">{[de.level, t('baiNoi.soGiay', { n: de.max_seconds })].filter(Boolean).join(' · ')}</p>
-            </CanhBai>
+        <KhungLam
+            anh={bia('lt-noi')}
+            ve={{ to: '/noi', nhan: t('baiNoi.veDanhSach') }}
+            ten={de.title}
+            nhan={[de.level, t('baiNoi.soGiay', { n: de.max_seconds })]}
+            de={<DeBai de={de.prompt} y={de.points} nhanY={t('baiNoi.cacY')} them={de.note && <p className="mt-3 text-label text-on-box-2">{de.note}</p>} />}
+        >
             {daGo ? (
-                <div role="alert" className={`border-t border-line ${LE} py-5`}>
+                <div role="alert" className={`${LE} py-5`}>
                     <p>{t('baiNoi.daGo')}</p>
                     <LinkVe macDinh="/noi" nhan={t('baiNoi.veDanhSach')} className={`${NUT_VIEN} mt-3`} />
                 </div>
             ) : (
                 <>
-                    <section aria-labelledby={`${id}-de`} className={`border-t border-line ${LE} py-5`}>
-                        <h2 id={`${id}-de`} className={TIEU_DE_2}>
-                            {t('baiNoi.de')}
-                        </h2>
-                        <p lang="de" className="mt-2 max-w-prose whitespace-pre-line">
-                            {de.prompt}
-                        </p>
-                        {de.note && <p className="mt-2 max-w-prose text-ink-2">{de.note}</p>}
-                        {de.points.length > 0 && (
-                            <>
-                                <p className="mt-3 font-semibold">{t('baiNoi.cacY')}</p>
-                                <ul lang="de" className="mt-1 list-disc space-y-1 pl-6">
-                                    {de.points.map((y) => (
-                                        <li key={y}>{y}</li>
-                                    ))}
-                                </ul>
-                            </>
-                        )}
-                    </section>
-
-                    <section className={`border-t border-line ${LE} py-5`}>
+                    <section className={`${LE} py-5`}>
                         {!coAi ? tuGhi('baiNoi.khongAi') : <CongAi>{khoiNoi()}</CongAi>}
                     </section>
 
@@ -410,7 +391,7 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
                     )}
                 </>
             )}
-        </Sheet>
+        </KhungLam>
     );
 }
 

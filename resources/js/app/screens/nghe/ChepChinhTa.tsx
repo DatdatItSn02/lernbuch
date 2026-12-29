@@ -193,7 +193,7 @@ function LamBai({ bai, sauKhiSua }: { bai: BaiNgheChiTiet; sauKhiSua: (b: BaiNgh
     const soCauGoc = (c: CauNghe) => bai.segments.findIndex((x) => x.id === c.id) + 1;
 
     return (
-        <Sheet>
+        <Sheet className="lb-cot-canh lg:border-0 lg:bg-transparent">
             <DauNghe bai={bai} nay="chep" onSua={bai.own && !sua ? () => setSua(true) : undefined} />
 
             {sua ? (
@@ -206,7 +206,7 @@ function LamBai({ bai, sauKhiSua }: { bai: BaiNgheChiTiet; sauKhiSua: (b: BaiNgh
                     }}
                 />
             ) : (
-                <div className="flex flex-col gap-4 border-t border-line px-5 py-5 md:px-8">
+                <div className="flex flex-col gap-4 border-t border-line px-5 py-5 md:px-8 lg:justify-center lg:rounded-lg lg:border lg:bg-sheet lg:p-10">
                     <TrinhPhat
                         bai={bai}
                         onMay={(m) => {
@@ -302,7 +302,7 @@ function LamBai({ bai, sauKhiSua }: { bai: BaiNgheChiTiet; sauKhiSua: (b: BaiNgh
                                         {...O_GO_DUC}
                                         enterKeyHint={daKiem ? 'next' : 'done'}
                                         maxLength={600}
-                                        className="mt-1 min-h-11 w-full rounded-md border border-line-strong bg-paper px-3 read-only:bg-sunken"
+                                        className="mt-1 min-h-11 w-full rounded-md border border-line-strong bg-paper px-3 read-only:bg-sunken lg:min-h-16 lg:px-5 lg:text-[1.375rem]"
                                     />
                                     <DuoiO oRef={oGo} giaTri={go} khoa={daKiem !== null} />
                                 </div>

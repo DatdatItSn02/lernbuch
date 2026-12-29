@@ -3,9 +3,9 @@ import { useParams } from "react-router";
 import { AudioButton } from "../../components/AudioButton";
 import { CongAi } from "../../components/ai/CongAi";
 import { NutPhatAm, useCoMayCham } from "../../components/ai/ChamPhatAm";
-import { CanhBai } from "../../components/CanhBai";
+import { KhungLam } from "../../components/KhungLam";
+import { bia } from "../../lib/bia";
 import { GhiNgheLai } from "../../components/noi/GhiNgheLai";
-import { NutVe } from "../../components/NutVe";
 import { Sheet } from "../../components/Shell";
 import { DangTai, LoiTai } from "../../components/TaiNoiDung";
 import {
@@ -100,47 +100,36 @@ function Nhom({ d }: { d: ChiTietNhomDocTheo }) {
     };
 
     return (
-        <Sheet>
-            <CanhBai
-                ten="lt-noi"
-                rong
-                dau={
-                    <NutVe tren="canh" macDinh="/noi/doc-theo" nhan={t('docTheo.tieuDe')} />
-                }
-            >
-                <h1 lang={tiengDich(d.topic)} className="text-headline font-bold">
-                    {d.topic}
-                </h1>
-                <p className="mt-1 text-label text-on-box/80 tabular-nums">
-                    {[
-                        d.level,
-                        t("docTheo.viTri", {
-                            x: so(hien + 1),
-                            n: so(ds.length),
-                        }),
-                        t("docTheo.daDat", { x: so(soDat), n: so(cau.length) }),
-                    ]
-                        .filter(Boolean)
-                        .join(" · ")}
-                </p>
-                <label className="mt-3 flex min-h-11 items-center gap-2">
+        <KhungLam
+            anh={bia("lt-noi")}
+            ve={{ to: "/noi/doc-theo", nhan: t("docTheo.tieuDe") }}
+            ten={d.topic}
+            langTen={tiengDich(d.topic)}
+            nhan={[
+                d.level,
+                t("docTheo.viTri", { x: so(hien + 1), n: so(ds.length) }),
+                t("docTheo.daDat", { x: so(soDat), n: so(cau.length) }),
+            ]}
+            de={
+                <label className="mt-3 flex min-h-11 items-center gap-2.5 font-semibold">
                     <input
                         type="checkbox"
-                        className="size-5"
+                        className="size-5 accent-nhan"
                         checked={chiChua}
                         onChange={(e) => setChiChua(e.target.checked)}
                     />
                     {t("docTheo.chiChuaDat")}
                 </label>
-            </CanhBai>
+            }
+        >
             {!c ? (
-                <p className={`border-t border-line ${LE} py-5`}>
+                <p className={`${LE} py-5`}>
                     {t("docTheo.hetCau")}
                 </p>
             ) : (
                 <section
                     aria-labelledby={`${id}-cau`}
-                    className={`border-t border-line ${LE} py-6`}
+                    className={`${LE} py-6 lg:py-9`}
                 >
                     <h2 id={`${id}-cau`} className="sr-only">
                         {t("docTheo.viTri", {
@@ -148,7 +137,7 @@ function Nhom({ d }: { d: ChiTietNhomDocTheo }) {
                             n: so(ds.length),
                         })}
                     </h2>
-                    <p lang="de" className="text-title font-bold break-words">
+                    <p lang="de" className="font-display text-title leading-snug font-bold break-words lg:text-[2rem]">
                         {c.text}
                     </p>
                     <p lang={tiengDich(c.en)} className="mt-1 text-ink-2">
@@ -231,6 +220,6 @@ function Nhom({ d }: { d: ChiTietNhomDocTheo }) {
                     </div>
                 </section>
             )}
-        </Sheet>
+        </KhungLam>
     );
 }

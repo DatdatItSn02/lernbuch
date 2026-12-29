@@ -247,6 +247,10 @@ export const vi = {
         theoThang: 'Theo thang của kỳ thi: {x} ({a}–{b} điểm)',
         // 27/12: tên nhóm đề ở danh sách
         kieuTuDo: 'Thư và bài luận',
+        // 29/12
+        haiMat: 'Bài viết và kết quả',
+        matKetQua: 'Kết quả {x}/{m}',
+        demTren: '{n}/{m} từ',
     },
     doc: {
         cauThu: 'Câu {i}/{n}',
@@ -313,6 +317,12 @@ export const vi = {
         baiMau: 'Bài mẫu',
         tuKiem: 'Tự kiểm',
         mucTieu: 'Mục tiêu:',
+        // 29/12: từ trước khi đọc, mọi câu hỏi trên một khung
+        tuCanBiet: 'Từ cần biết trước',
+        hienHetTu: 'Cả {n} từ',
+        thuTu: 'Thu gọn',
+        daLam: '{x}/{n}',
+        dungTren: 'Đúng {x} trên {n} câu đã làm',
     },
     nghe: {
         tocDoCham: '0,75×',
@@ -1269,6 +1279,7 @@ export const vi = {
         dongTim: 'Đóng ô tìm',
         vongBai: '{x}/{n} bài',
         timThay: 'Tìm thấy {n} bài',
+        phanKe: 'Phần kế',
     },
     deLuyen: {
         tieuDe: 'Đề luyện',
@@ -2445,6 +2456,7 @@ export const vi = {
         tongTuCham: 'Điểm thô {x}/{m} · quy đổi {y}/{n}',
         chuaDuNhom: 'Chấm đủ mọi nhóm để có điểm quy đổi.',
         daTuCham: 'tự chấm {x}/{m}',
+        cacPhan: 'Các phần của bộ đề',
     },
     // Lộ trình học đợt 2: trình học từng bước
     hocBai: {
@@ -2510,6 +2522,12 @@ export const vi = {
         xemCaBaiTrang: 'Xem cả bài trên một trang',
         tenThanh: '{ma}. {buoc}',
         tenDem: '{ten} {i}/{m}',
+        // 29/12: trình học hai vùng trên máy tính
+        cacBuoc: 'Các bước của bài',
+        baiNay: 'Bài này',
+        hienNghia: 'Xem nghĩa',
+        cacTu: 'Từ của bài',
+        cauHayDung: 'Câu hay dùng',
     },
     // Lộ trình học đợt 4: bài kiểm tra xếp trình độ
     xepTrinhDo: {

@@ -1,0 +1,110 @@
+import { Volume2 } from 'lucide-react';
+import { ChuMd } from './ChuMau';
+import { chuTron, type BangMau } from '../../lib/mauNguPhap';
+import { tiengCua } from '../../lib/soanMd';
+import { useNghe } from '../../lib/useNghe';
+import { t } from '../../i18n';
+
+/** Bảng xếp cặp nhiều lần theo bề ngang ("Letter | Name | Letter | Name …"): trả từng cặp theo cột, đọc hết cặp cột này rồi tới cột sau. */
+export function capCuaBang(b: Pick<BangMau, 'dau' | 'hang'>): { dau: [string, string]; cap: [string, string][] } | null {
+    const d = b.dau;
+    if (!d || d.length < 4 || d.length % 2 !== 0 || d[0].trim() === '') return null;
+    for (let j = 2; j < d.length; j += 2) if (d[j] !== d[0] || d[j + 1] !== d[1]) return null;
+    const cap: [string, string][] = [];
+    for (let j = 0; j < d.length; j += 2) for (const h of b.hang) if ((h[j] ?? '').trim() !== '') cap.push([h[j], h[j + 1] ?? '']);
+    // Chữ riêng của tiếng Đức (Ä, ß) bị xếp vào chỗ trống cuối cột: đưa xuống cuối, sau Z
+    const rieng = (x: [string, string]) => /^[^A-Za-z\d]/.test(chuTron(x[0]));
+    return { dau: [d[0], d[1]], cap: [...cap.filter((x) => !rieng(x)), ...cap.filter(rieng)] };
+}
+
+const NEN = ['bg-gp-nho-nen', 'bg-gp-meo-nen', 'bg-gp-chu-y-nen', 'bg-die-nen'];
+
+/** Bảng chữ cái, bảng số (29/12): mỗi chữ một ô lớn, chạm là nghe, thay cho bảng dài phải cuộn. */
+export function LuoiCap({ cap }: { cap: [string, string][] }) {
+    const { dang, phat, loi } = useNghe();
+    return (
+        <div className="mt-3.5 first:mt-0">
+            <ul className="grid grid-cols-[repeat(auto-fill,minmax(4.5rem,1fr))] gap-2 lg:grid-cols-[repeat(auto-fill,minmax(7rem,1fr))] lg:gap-3" data-luoi-cap>
+                {cap.map(([a, b], i) => {
+                    // Số thì đọc chữ của số, chữ cái thì đọc chính chữ đó
+                    const doc = /^\d/.test(chuTron(a)) ? chuTron(b) : chuTron(a);
+                    return (
+                        <li key={i} className={a.length + b.length > 16 ? 'col-span-2' : ''}>
+                            <button
+                                type="button"
+                                onClick={() => void phat(doc, { khoa: String(i) })}
+                                aria-label={t('nguPhap.ngheCau', { cau: `${chuTron(a)}, ${chuTron(b)}` })}
+                                className={`flex h-full min-h-19 w-full lg:min-h-26 flex-col items-center justify-center rounded-md px-1.5 py-2 text-center transition-colors duration-200 ${dang === String(i) ? 'bg-nhan text-on-nhan' : `${NEN[i % NEN.length]} hover:bg-nhan hover:text-on-nhan`}`}
+                            >
+                                <span lang="de" className="font-display text-[1.625rem] leading-none font-extrabold lg:text-[2.25rem]">
+                                    <ChuMd chu={a} />
+                                </span>
+                                <span lang="de" className="mt-1.5 text-label leading-tight font-semibold break-words opacity-80">
+                                    <ChuMd chu={b} />
+                                </span>
+                            </button>
+                        </li>
+                    );
+                })}
+            </ul>
+            {loi && (
+                <p role="status" className="mt-2 text-label text-danger-ink">
+                    {loi}
+                </p>
+            )}
+        </div>
+    );
+}
+
+/** Tách các ví dụ của một ô ("Tag, Name · Mann, kann"), không cắt dấu phẩy nằm trong ngoặc. */
+export const tachTu = (o: string) =>
+    o
+        .split(/\s·\s|;\s|,\s(?![^(]*\))/)
+        .map((x) => x.trim())
+        .filter((x) => chuTron(x) !== '');
+
+/** Bảng phát âm (cách viết, âm, ví dụ): mỗi âm một ô có chữ thật lớn; ví dụ là các nút nghe. */
+export function LuoiAm({ b }: { b: Pick<BangMau, 'hang'> }) {
+    const { dang, phat, loi } = useNghe();
+    return (
+        <div className="mt-3.5 first:mt-0">
+            <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-[repeat(auto-fill,minmax(13.5rem,1fr))] lg:gap-2.5" data-luoi-am>
+                {b.hang.map((h, i) => (
+                    <li key={i} className={`flex flex-col rounded-md px-3 pt-2.5 pb-3 lg:px-4 ${NEN[i % NEN.length]}`}>
+                        <p lang="de" className="font-display text-[1.125rem] leading-tight font-semibold [&_strong]:text-[1.875rem] [&_strong]:font-extrabold">
+                            <ChuMd chu={h[0]} />
+                        </p>
+                        <p lang={tiengCua(h[1])} className="mt-1 leading-snug">
+                            <ChuMd chu={h[1]} />
+                        </p>
+                        <ul className="mt-auto flex flex-wrap gap-1.5 pt-2.5">
+                            {tachTu(h[2] ?? '').map((x, j) => {
+                                const khoa = `${i}-${j}`;
+                                return (
+                                    <li key={j}>
+                                        <button
+                                            type="button"
+                                            onClick={() => void phat(chuTron(x).replace(/\s*\(.*\)$/, ''), { khoa })}
+                                            aria-label={t('nguPhap.ngheCau', { cau: chuTron(x) })}
+                                            className={`inline-flex min-h-10 items-center gap-1.5 rounded-sm px-2.5 text-left font-semibold transition-colors duration-200 ${dang === khoa ? 'bg-nhan text-on-nhan' : 'bg-sheet hover:bg-nhan hover:text-on-nhan'}`}
+                                        >
+                                            <Volume2 size={15} aria-hidden="true" className="shrink-0 opacity-60" />
+                                            <span lang="de">
+                                                <ChuMd chu={x} but="het" />
+                                            </span>
+                                        </button>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </li>
+                ))}
+            </ul>
+            {loi && (
+                <p role="status" className="mt-2 text-label text-danger-ink">
+                    {loi}
+                </p>
+            )}
+        </div>
+    );
+}

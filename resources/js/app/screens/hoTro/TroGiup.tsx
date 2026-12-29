@@ -13,7 +13,7 @@ export default function TroGiup() {
     const ds = faq.duLieu?.data.items;
 
     return (
-        <Sheet className="mx-auto max-w-[720px] px-5 py-6 md:px-8">
+        <Sheet className="px-5 py-6 md:px-8">
             <h1 className="text-headline font-bold">{faq.duLieu?.data.title ?? t('hoTro.faq')}</h1>
             {faq.loi && !faq.duLieu ? (
                 faq.loi.trangThai === 404 ? (
@@ -24,7 +24,7 @@ export default function TroGiup() {
             ) : !ds ? (
                 <DangTai className="mt-4" />
             ) : (
-                <div className="mt-4 divide-y divide-line border-y border-line">
+                <div className="mt-4 items-start gap-x-10 border-t border-line lg:grid lg:grid-cols-2 [&>details]:border-b [&>details]:border-line">
                     {ds.map((c, i) => (
                         <details key={i} className="group py-1">
                             <summary className="lb-gap flex min-h-12 cursor-pointer items-center py-2 font-semibold">{c.q}</summary>

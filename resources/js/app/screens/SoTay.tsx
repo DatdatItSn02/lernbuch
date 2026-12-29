@@ -131,7 +131,7 @@ export function SoTay() {
                         ) : ds.length === 0 ? (
                             <SoTayTrong chu={tamNgung ? (tim.trim() ? t('soTay.khongKhop') : t('soTay.chuaTamNgung')) : meta.counts.all === 0 ? t('soTay.trong') : t('soTay.khongKhop')} moi={meta.counts.all === 0 && !tamNgung} />
                         ) : (
-                            <ul className={`grid gap-1.5 transition-opacity duration-200 md:grid-cols-2 ${dangTai ? 'opacity-60' : ''}`}>
+                            <ul className={`grid gap-1.5 transition-opacity duration-200 md:grid-cols-2 xl:grid-cols-3 ${dangTai ? 'opacity-60' : ''}`}>
                                 {ds.map((the) => (
                                     <DongThe
                                         key={the.id}

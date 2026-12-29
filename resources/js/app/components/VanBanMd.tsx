@@ -2,15 +2,16 @@ import { BangMd, DayChu } from './nguPhap/BangMd';
 import { ChuMd } from './nguPhap/ChuMau';
 import { CacViDu } from './nguPhap/DongViDu';
 import { HopGhiChu } from './nguPhap/HopGhiChu';
+import { capCuaBang, LuoiAm, LuoiCap } from './nguPhap/LuoiNghe';
 import { OSo, TieuDeSo } from './nguPhap/TieuDeSo';
 import { ThuatNguMd } from './nguPhap/ThuatNguMd';
 import { soanMd, tiengCua, tiengDich, type KhoiVe } from '../lib/soanMd';
 
 export { ChuMd };
 
-type Kieu = { nguPhap: boolean; cap: 2 | 3 };
+type Kieu = { nguPhap: boolean; cap: 2 | 3; am?: boolean };
 
-function Khoi({ k, nguPhap, cap }: Kieu & { k: KhoiVe }) {
+function Khoi({ k, nguPhap, cap, am = false }: Kieu & { k: KhoiVe }) {
     const but = nguPhap ? 'cau' : undefined;
     switch (k.kieu) {
         case 'diem':
@@ -51,8 +52,12 @@ function Khoi({ k, nguPhap, cap }: Kieu & { k: KhoiVe }) {
                 </Ds>
             );
         }
-        case 'bang':
+        case 'bang': {
+            if (am && k.bang.dau?.length === 3) return <LuoiAm b={k.bang} />;
+            const cap2 = nguPhap ? capCuaBang(k.bang) : null;
+            if (cap2) return <LuoiCap cap={cap2.cap} />;
             return <BangMd b={k.bang} mau={nguPhap} />;
+        }
         case 'day-chu':
             return <DayChu cac={k.cac} />;
         case 'thuat-ngu':
@@ -70,15 +75,15 @@ function Khoi({ k, nguPhap, cap }: Kieu & { k: KhoiVe }) {
 
 /**
  * Vẽ markdown nhỏ của nội dung khoá học (lib/md.ts, lib/soanMd.ts): đoạn, danh sách, bảng, ô ghi chú. nguPhap (đợt 27): bài ngữ pháp, có màu theo cột,
- * bút dạ quang ở chỗ cần nhớ, câu ví dụ thành dòng có nút nghe, điểm có số thành tiêu đề cấp cap. boDiem: tiêu đề của điểm đầu đã hiện ở nơi khác.
+ * bút dạ quang ở chỗ cần nhớ, câu ví dụ thành dòng có nút nghe, điểm có số thành tiêu đề cấp cap. am: bài phát âm, bảng âm thành các ô nghe. boDiem: tiêu đề của điểm đầu đã hiện ở nơi khác.
  */
-export function VanBanMd({ chu, lang, className = '', nguPhap = false, cap = 3, boDiem = false }: { chu: string; lang?: string; className?: string; boDiem?: boolean } & Partial<Kieu>) {
+export function VanBanMd({ chu, lang, className = '', nguPhap = false, cap = 3, boDiem = false, am = false }: { chu: string; lang?: string; className?: string; boDiem?: boolean } & Partial<Kieu>) {
     const khoi = soanMd(chu, nguPhap);
     const ve = boDiem && khoi[0]?.kieu === 'diem' ? khoi.slice(1) : khoi;
     return (
         <div lang={lang} className={className}>
             {ve.map((k, i) => (
-                <Khoi key={i} k={k} nguPhap={nguPhap} cap={cap} />
+                <Khoi key={i} k={k} nguPhap={nguPhap} cap={cap} am={am} />
             ))}
         </div>
     );

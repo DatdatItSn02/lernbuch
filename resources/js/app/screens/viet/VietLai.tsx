@@ -82,7 +82,7 @@ export function VietLai({ de }: { de: DeVietChiTiet }) {
             <KhungDeLe de={de} phu={t("baiViet.kieuRewrite")}>
                 <section
                     aria-labelledby={`${id}-kq`}
-                    className={`border-t border-line ${LE} py-5`}
+                    className={`${LE} py-5`}
                 >
                     <h2
                         id={`${id}-kq`}
@@ -138,12 +138,12 @@ export function VietLai({ de }: { de: DeVietChiTiet }) {
         <KhungDeLe de={de} phu={t("baiViet.kieuRewrite")}>
             <section
                 aria-labelledby={`${id}-cc`}
-                className={`border-t border-line ${LE} py-5`}
+                className={`${LE} py-5`}
             >
                 <h2 id={`${id}-cc`} className="text-title font-bold">
                     {t("baiViet.caccau")}
                 </h2>
-                <ol className="mt-3 max-w-prose space-y-6">
+                <ol className="mt-4 space-y-5 [&_[data-hang-phim]]:hidden [&_li:focus-within_[data-hang-phim]]:block">
                     {cacCau.map((c, i) => (
                         <li key={c.id}>
                             <p className="text-label font-semibold text-ink-2">

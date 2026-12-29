@@ -1,5 +1,6 @@
 // Giao diện L, đợt 18b: lời thoại kiểu lời bài hát trên nền box (bản mẫu design/mau/luyen-tap.html màn 2). Câu đang đọc lớn, sáng,
 // chữ đang đọc có nền mơ; bản dịch mở ngay dưới câu đó. Bấm một câu là nghe từ câu đó.
+// 29/12: hội thoại hai người thành hai phía như đang nhắn tin: nhìn là biết ai nói, và dùng hết bề ngang màn máy tính.
 import { useEffect, useRef, type ReactNode } from 'react';
 import { chuTheoViTri } from '../../lib/docDong';
 import { tiengDich } from '../../lib/soanMd';
@@ -59,10 +60,14 @@ export function LoiBaiHat({
     }, [nay]);
 
     return (
-        <ol aria-label={t('nghe.dsCau')} className="space-y-1">
+        <ol aria-label={t('nghe.dsCau')} className={nguoi.length > 1 ? 'grid gap-2' : 'space-y-1'}>
             {ds.map((d, i) => {
                 const la = i === nay;
                 const o = la ? 'nay' : dang && nay !== null ? (i < nay ? 'da' : 'chua') : 'nghi';
+                const phia = d.ai ? nguoi.indexOf(d.ai) : -1;
+                const phai = phia === 1;
+                const lienNguoi = i > 0 && ds[i - 1].ai === d.ai;
+                const haiPhia = nguoi.length > 1 && phia >= 0;
                 return (
                     <li
                         key={d.id}
@@ -71,20 +76,26 @@ export function LoiBaiHat({
                         }}
                         aria-current={la ? 'true' : undefined}
                         data-dong={o}
-                        className="relative rounded-md py-2.5 transition-colors duration-200 hover:bg-on-box/6"
+                        className={
+                            haiPhia
+                                ? `relative w-fit max-w-[88%] min-w-28 rounded-lg px-4 py-2.5 transition-colors duration-200 md:max-w-[78%] ${phai ? 'justify-self-end rounded-br-[5px]' : 'rounded-bl-[5px]'} ${
+                                      la ? 'bg-on-box/16 shadow-[inset_0_0_0_2px_var(--color-nhan)]' : phai ? 'bg-on-box/12 hover:bg-on-box/18' : 'bg-on-box/6 hover:bg-on-box/12'
+                                  } ${lienNguoi ? '' : 'mt-1 first:mt-0'}`
+                                : 'relative rounded-md py-2.5 transition-colors duration-200 hover:bg-on-box/6'
+                        }
                     >
                         <button
                             type="button"
                             disabled={khoa}
                             onClick={() => onBam(i)}
                             aria-label={t('nghe.ngheTuCau', { n: so(i + 1) })}
-                            className="absolute inset-0 rounded-md disabled:cursor-default"
+                            className="absolute inset-0 rounded-[inherit] disabled:cursor-default"
                         />
                         {d.ai && (
-                            <p className="pointer-events-none flex items-center gap-2 text-label text-on-box-2">
+                            <p className={`pointer-events-none flex items-center gap-2 text-label text-on-box-2 ${lienNguoi && haiPhia ? 'sr-only' : ''}`}>
                                 <span
                                     aria-hidden="true"
-                                    className={`grid size-[22px] place-items-center rounded-[6px] font-bold ${nguoi.indexOf(d.ai) === 1 ? 'bg-nhan text-on-nhan' : 'bg-on-box text-box'}`}
+                                    className={`grid size-[22px] place-items-center rounded-[6px] font-bold ${phai ? 'bg-nhan text-on-nhan' : 'bg-on-box text-box'}`}
                                 >
                                     {d.ai.slice(0, 1).toUpperCase()}
                                 </span>
@@ -94,8 +105,8 @@ export function LoiBaiHat({
                         <div
                             lang="de"
                             className={`font-display leading-snug font-bold break-words transition-[font-size,opacity] duration-300 motion-reduce:transition-none ${
-                                la ? 'text-[1.75rem]' : 'pointer-events-none text-[1.25rem]'
-                            } ${o === 'da' ? 'opacity-62' : o === 'chua' ? 'opacity-45' : ''} ${d.ai ? 'mt-1' : ''}`}
+                                la ? (haiPhia ? 'text-[1.5rem]' : 'text-[1.75rem]') : `pointer-events-none ${haiPhia ? 'text-[1.125rem]' : 'text-[1.25rem]'}`
+                            } ${o === 'da' ? 'opacity-70' : o === 'chua' ? 'opacity-55' : ''} ${d.ai && !(lienNguoi && haiPhia) ? 'mt-1' : ''}`}
                         >
                             {la && dang ? <ChuDangDoc chu={d.chu} kyTu={kyTu} /> : la && cauNay ? <div className="pointer-events-none relative [&_[data-o]]:pointer-events-auto [&_[data-o][aria-expanded=false]:hover]:bg-on-box/15! [&_[role=region]]:pointer-events-auto">{cauNay(d, i)}</div> : (d.hien ?? d.chu)}
                         </div>

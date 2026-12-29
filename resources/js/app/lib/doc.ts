@@ -1,7 +1,11 @@
 // Bài đọc (G5 tuần 5): kiểu dữ liệu và lời gọi API /doc. GET không bao giờ có đáp án; chấm ở máy chủ.
+import type { Khoa } from '../i18n';
 import { api } from './api';
 import type { KetQuaGhiDe, ThanDe } from './deLuyen';
 import { quenDaTai } from './useApi';
+
+/** Nhãn ba đáp án của câu Đúng / Sai / Không có trong bài. */
+export const NHAN_TFN: Record<string, Khoa> = { richtig: 'doc.tfnDung', falsch: 'doc.tfnSai', nicht: 'doc.tfnKhongCo' };
 
 export type KieuBaiDoc = 'story' | 'news';
 

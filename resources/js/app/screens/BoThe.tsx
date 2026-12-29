@@ -76,7 +76,7 @@ export function BoThe() {
                                 )}
                             </KhoiTrong>
                         ) : (
-                            <ul className="mt-3 grid gap-2 md:grid-cols-2">
+                            <ul className="mt-3 grid gap-2 md:grid-cols-2 xl:grid-cols-3">
                                 {ds.map((bo) => (
                                     <DongBo key={bo.id} bo={bo} tu={duongNay} />
                                 ))}

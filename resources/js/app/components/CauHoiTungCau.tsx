@@ -6,9 +6,8 @@ import { DaiKetQua } from '../screens/hoc/chung';
 import { LoiApi } from '../lib/api';
 import { O_GO_DUC, useAnDieuHuong, useNutNhap } from '../lib/banPhim';
 import { chuLuaChon } from '../lib/baiTap';
-import type { CauHoiDoc, DiemDoc, KetQuaCauDoc, TraLoiDoc } from '../lib/doc';
+import { NHAN_TFN, type CauHoiDoc, type DiemDoc, type KetQuaCauDoc, type TraLoiDoc } from '../lib/doc';
 import { tiengDich } from '../lib/soanMd';
-import type { Khoa } from '../i18n';
 import { so, t } from '../i18n';
 import { CauBamDuoc } from './CauBamDuoc';
 import { DuoiO } from './ThanhNhap';
@@ -22,8 +21,6 @@ export type KetQuaTracNghiem = {
 
 const la404 = (x: unknown) => x instanceof LoiApi && x.trangThai === 404;
 
-/** Nhãn ba đáp án của câu Đúng / Sai / Không có trong bài. */
-const NHAN_TFN: Record<string, Khoa> = { richtig: 'doc.tfnDung', falsch: 'doc.tfnSai', nicht: 'doc.tfnKhongCo' };
 const CHO_TRONG = '___';
 const NUT_NHO =
     'inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-line-strong transition-colors duration-200 hover:bg-sunken disabled:opacity-40';
@@ -32,7 +29,7 @@ const NUT_CHINH =
 const NUT_VIEN =
     'inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong px-4 font-semibold transition-colors duration-200 hover:bg-sunken disabled:opacity-60';
 
-type Props = {
+export type PropsCauHoi = {
     cauHoi: CauHoiDoc[];
     lanTruoc: DiemDoc | null;
     /** Chấm một câu, không ghi. */
@@ -52,7 +49,7 @@ type Props = {
     sauKetQua?: ReactNode;
 };
 
-export function CauHoiTungCau({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiXemDanChung, khiLamLai, moSan = false, kin = false, sauKetQua }: Props) {
+export function CauHoiTungCau({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiXemDanChung, khiLamLai, moSan = false, kin = false, sauKetQua }: PropsCauHoi) {
     const id = useId();
     const [mo, setMo] = useState(moSan);
     const [vt, setVt] = useState(0);
@@ -290,7 +287,7 @@ export function CauHoiTungCau({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiX
 }
 
 /** Mỗi câu một đoạn: đúng, sai, đang làm, chưa làm. */
-function VachDoan({ cau, daCham, vt }: { cau: CauHoiDoc[]; daCham: KetQuaCauDoc[]; vt: number }) {
+export function VachDoan({ cau, daCham, vt }: { cau: CauHoiDoc[]; daCham: KetQuaCauDoc[]; vt: number }) {
     return (
         <span aria-hidden="true" data-vach className="flex min-w-0 flex-1 gap-1">
             {cau.map((q, i) => {
@@ -334,7 +331,7 @@ function LuaChon({ q, chon, kq, ten, nhan, onChon }: { q: CauHoiDoc; chon: strin
 }
 
 /** Sau khi chấm: đáp án (câu không có lựa chọn để tô), giải thích, câu chứng minh. */
-function GiaiThichCau({ kq, xem, dapAn = false }: { kq: KetQuaCauDoc; xem?: (cau: string) => void; dapAn?: boolean }) {
+export function GiaiThichCau({ kq, xem, dapAn = false }: { kq: KetQuaCauDoc; xem?: (cau: string) => void; dapAn?: boolean }) {
     const chuDapAn = kq.type === 'tfn' ? <span>{t(NHAN_TFN[kq.answer] ?? 'doc.tfnKhongCo')}</span> : <span lang="de">{kq.answer}</span>;
     return (
         <div className="mt-4 space-y-2">

@@ -1,7 +1,8 @@
-import { BookOpen, ChevronRight, Eye, EyeOff, Search, X } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff, Search, Table2, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Link, useLocation, useParams, useSearchParams } from 'react-router';
+import { BiaLon } from '../components/chuDe/BiaLon';
 import { NutHoc, NutHocDinh } from '../components/chuDe/NutHoc';
 import { OTu, type Che } from '../components/chuDe/OTu';
 import { ThanhThuoc } from '../components/chuDe/ThanhThuoc';
@@ -12,7 +13,9 @@ import { PhanTrang } from '../components/PhanTrang';
 import { LoiTai } from '../components/TaiNoiDung';
 import { NUT_ICON, TaiVeMay } from '../components/TaiVeMay';
 import { useDuongNay, useVe } from '../lib/duongVe';
+import { biaTheoChuDe } from '../lib/bia';
 import { tenBai } from '../lib/nguPhap';
+import { docMaBai } from '../lib/theoChuong';
 import {
     demThe,
     docCap,
@@ -130,7 +133,7 @@ function TopicPage({ slug }: { slug: string }) {
     if (loi?.trangThai === 404) {
         return <KhongThay title={t('chuDe.khongCo')} message={t('chuDe.khongCoMoTa')} back={{ to: '/chu-de', label: t('chung.veDanhSachChuDe') }} />;
     }
-    if (!dl || !meta) return <div className={`${LE} pt-1.5 md:pt-0`}>{loi ? <LoiTai loi={loi} taiLai={taiLai} /> : <XuongChuDe />}</div>;
+    if (!dl || !meta) return <div className={`${LE} lg:px-0`}>{loi ? <LoiTai loi={loi} taiLai={taiLai} /> : <XuongChuDe />}</div>;
 
     const bo = dl.topic.collection.code;
     const laCau = bo === 'comm';
@@ -167,40 +170,49 @@ function TopicPage({ slug }: { slug: string }) {
     const soTu = filtered ? t('chuDe.khopLoc', { khop: so(meta.total), tong: so(dl.topic.card_count) }) : demThe(bo, dl.topic.card_count);
 
     return (
-        <div className={`${LE} pt-1.5 md:pt-0`}>
-            <nav aria-label={t('chung.viTri')}>
-                {/* Về đúng chương ở trang Chủ đề (?muc=) khi biết nhóm và mục */}
-                <NutVe
-                    macDinh={
-                        dl.group && dl.parent
-                            ? `${danhSach.to}?nhom=${encodeURIComponent(dl.group.slug)}&muc=${encodeURIComponent(dl.parent.slug)}`
-                            : dl.group
-                              ? `${danhSach.to}?nhom=${encodeURIComponent(dl.group.slug)}`
-                              : danhSach.to
-                    }
-                    nhan={dl.parent ? tachTen(dl.parent.name, '·')[0] : (dl.group?.name ?? t(danhSach.khoa))}
-                />
-            </nav>
-            <header className="grid gap-4 pb-4.5 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-10">
-                <div className="min-w-0">
-                    <h1 lang={nghiaTen ? 'de' : undefined} className="text-headline leading-tight font-bold break-words hyphens-auto min-[56rem]:text-[calc(2.1rem*var(--type-scale))]">
-                        {ten}
-                    </h1>
-                    {phu && (
-                        <p lang={nghiaTen ? undefined : 'en'} className="mt-0.5 text-ink-2">
-                            {phu}
-                        </p>
-                    )}
-                    <ThanhThuoc tienDo={dl.progress} className="mt-3.5 md:max-w-[26rem]" />
+        <div className={`${LE} lg:grid lg:grid-cols-[minmax(18rem,23rem)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-8 lg:px-0`}>
+            {/* 29/12: ảnh chương, tên, tiến độ và nút học thành một khối tối; máy tính đứng yên bên trái, danh sách từ dùng hết phần còn lại */}
+            <header data-dau-chu-de className="-mx-5 mb-4 overflow-hidden bg-box text-on-box md:mx-0 md:rounded-lg lg:mb-0">
+                <div className="relative h-36 md:h-44 lg:h-52">
+                    <BiaLon b={biaTheoChuDe(dl.parent?.slug ?? dl.topic.slug) ?? biaTheoChuDe(dl.topic.slug)} nhan="" sizes="(min-width: 64rem) 23rem, 100vw" uuTien />
+                    <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_45%,var(--color-box))]" />
+                    <nav aria-label={t('chung.viTri')} className="absolute top-3 left-3">
+                        {/* Về đúng chương ở trang Chủ đề (?muc=) khi biết nhóm và mục */}
+                        <NutVe
+                            tren="canh"
+                            macDinh={
+                                dl.group && dl.parent
+                                    ? `${danhSach.to}?nhom=${encodeURIComponent(dl.group.slug)}&muc=${encodeURIComponent(dl.parent.slug)}`
+                                    : dl.group
+                                      ? `${danhSach.to}?nhom=${encodeURIComponent(dl.group.slug)}`
+                                      : danhSach.to
+                            }
+                            nhan={dl.parent ? tachTen(dl.parent.name, '·')[0] : (dl.group?.name ?? t(danhSach.khoa))}
+                        />
+                    </nav>
                 </div>
-                <div>
-                    <NutHoc goc={nutHoc} slug={dl.topic.slug} tienDo={dl.progress} laCau={laCau} het={t('chuDe.daHocHet')} />
+                <div className="relative -mt-3 px-5 pb-5 md:grid md:grid-cols-[minmax(0,1fr)_minmax(16rem,20rem)] md:items-end md:gap-8 lg:block">
+                    <div className="min-w-0">
+                        <h1 lang={nghiaTen ? 'de' : undefined} className="text-headline leading-tight font-bold break-words hyphens-auto lg:text-[calc(1.875rem*var(--type-scale))]">
+                            {ten}
+                        </h1>
+                        {phu && (
+                            <p lang={nghiaTen ? undefined : 'en'} className="mt-1 text-on-box-2">
+                                {phu}
+                            </p>
+                        )}
+                        <ThanhThuoc tienDo={dl.progress} toi className="mt-4" />
+                    </div>
+                    <div className="mt-4">
+                        <NutHoc goc={nutHoc} slug={dl.topic.slug} tienDo={dl.progress} laCau={laCau} het={t('chuDe.daHocHet')} toi />
+                    </div>
                 </div>
             </header>
 
+            <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <section aria-labelledby={`${uid}-ds`} aria-busy={dangTai}>
                 <div ref={dauDs} className="scroll-mt-14 md:scroll-mt-16" />
-                <div data-thanh-cong-cu className="sticky top-14 z-10 -mx-5 border-y border-line bg-paper px-5 md:top-16 md:mx-0 md:px-0">
+                <div data-thanh-cong-cu className="sticky top-14 z-10 -mx-5 border-y border-line bg-paper px-5 md:top-16 md:mx-0 md:px-0 lg:border-t-0">
                     <div className="flex min-h-14 flex-wrap items-center gap-x-1">
                         <h2 id={`${uid}-ds`} ref={listRef} tabIndex={-1} aria-live="polite" className={moLoc ? 'sr-only' : 'min-w-0 flex-1 font-bold tabular-nums outline-none'}>
                             {soTu}
@@ -345,7 +357,7 @@ function TopicPage({ slug }: { slug: string }) {
                         </button>
                     </div>
                 ) : (
-                    <ul aria-label={t('chuDeL.cacTu')} className={`mt-3 grid gap-2 transition-opacity duration-200 md:grid-cols-2 md:gap-2.5 ${laCau ? '' : 'min-[56rem]:grid-cols-3'} ${dangTai ? 'opacity-60' : ''}`}>
+                    <ul aria-label={t('chuDeL.cacTu')} className={`mt-3 grid gap-2 transition-opacity duration-200 md:grid-cols-2 md:gap-2.5 ${laCau ? '' : 'xl:grid-cols-3'} ${dangTai ? 'opacity-60' : ''}`}>
                         {rows.map((w) => (
                             <OTu key={w.id} the={w} che={shown[w.id] ? 'none' : che} moRa={() => setShown((s) => ({ ...s, [w.id]: true }))} />
                         ))}
@@ -354,32 +366,19 @@ function TopicPage({ slug }: { slug: string }) {
             </section>
 
             <PhanTrang trang={page} tong={meta.pages} den={pageLink} state={quaTrang} className="mt-4" />
+            </div>
 
             {dl.grammar && dl.grammar.length > 0 && (
-                <section aria-labelledby={`${uid}-ngu-phap`} className="mt-7">
-                    <h2 id={`${uid}-ngu-phap`} className="font-bold">
+                <section aria-labelledby={`${uid}-ngu-phap`} className="mt-7 min-w-0 lg:col-start-1 lg:row-start-2 lg:mt-4">
+                    <h2 id={`${uid}-ngu-phap`} className="sr-only">
                         {t('chuDe.nguPhapLienQuan')}
                     </h2>
-                    <ul className="mt-2 grid gap-2 md:grid-cols-2">
-                        {dl.grammar.map((g) => {
-                            const tb = tenBai(g);
-                            return (
-                                <li key={g.slug}>
-                                    <Link to={`/ngu-phap/${g.slug}`} state={{ tu: duongNay }} className="lb-hang flex min-h-14 items-center gap-3 rounded-md border border-line bg-sheet px-3 py-2 hover:border-line-strong">
-                                        <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-sunken">
-                                            <BookOpen size={18} />
-                                        </span>
-                                        <span className="min-w-0 flex-1 leading-tight">
-                                            <span lang={tb.duc ? 'de' : undefined} className="font-bold break-words">
-                                                {tb.chinh}
-                                            </span>
-                                            {tb.phu && <span className="block text-label text-ink-2">{tb.phu}</span>}
-                                        </span>
-                                        <ChevronRight size={18} aria-hidden="true" className="shrink-0 text-line-strong" />
-                                    </Link>
-                                </li>
-                            );
-                        })}
+                    <ul className="grid gap-2">
+                        {dl.grammar.map((g) => (
+                            <li key={g.slug}>
+                                <TheNguPhap g={g} tu={duongNay} />
+                            </li>
+                        ))}
                     </ul>
                 </section>
             )}
@@ -388,17 +387,52 @@ function TopicPage({ slug }: { slug: string }) {
     );
 }
 
+/** Tối đa chừng này điểm trên thẻ ngữ pháp; mở bài thì thấy đủ. */
+const DIEM_NGU_PHAP = 4;
+
+/** Bài ngữ pháp đi cùng chủ đề (29/12): mỗi điểm một dòng ngắn, không còn một câu dài có mã bài nối bằng dấu chấm. */
+function TheNguPhap({ g, tu }: { g: Parameters<typeof tenBai>[0] & { slug: string }; tu: string }) {
+    const m = docMaBai(g.title);
+    const tb = tenBai(g);
+    const diem = m && !g.title_de ? m.ten.split(' · ').map((x) => x.replace(/\s*…$/, '').trim()).filter(Boolean) : [];
+    return (
+        <Link to={`/ngu-phap/${g.slug}`} state={{ tu }} className="lb-hang block rounded-lg bg-gp-nho-nen p-4 transition-shadow duration-200 hover:shadow-raised lg:p-5">
+            <span className="flex items-center gap-2.5 font-display font-bold text-gp-nho">
+                <Table2 size={19} aria-hidden="true" className="shrink-0" />
+                <span className="flex-1">{t('khung.nguPhap')}</span>
+                <ArrowRight size={19} aria-hidden="true" className="shrink-0" />
+            </span>
+            {diem.length > 0 ? (
+                <span role="list" className="mt-2.5 grid gap-1.5 sm:max-lg:grid-cols-2">
+                    {diem.slice(0, DIEM_NGU_PHAP).map((x) => (
+                        <span role="listitem" key={x} className="flex gap-2.5 leading-snug font-semibold">
+                            <i aria-hidden="true" className="mt-[0.45em] size-1.5 shrink-0 rounded-[2px] bg-gp-nho" />
+                            <span className="min-w-0 break-words">{x}</span>
+                        </span>
+                    ))}
+                </span>
+            ) : (
+                <span className="mt-2 block leading-snug">
+                    <span lang={tb.duc ? 'de' : undefined} className="font-bold break-words">
+                        {tb.chinh}
+                    </span>
+                    {tb.phu && <span className="block text-label text-ink-2">{tb.phu}</span>}
+                </span>
+            )}
+        </Link>
+    );
+}
+
 function XuongChuDe() {
     return (
         <KhungXuong>
-            <Xuong className="mt-3 h-5 w-28" />
-            <Xuong className="mt-4 h-8 w-56" />
-            <Xuong className="mt-3 h-2.5 max-w-[26rem]" />
-            <Xuong className="mt-6 h-12 md:max-w-72" />
-            <div className="mt-8 grid gap-2 md:grid-cols-2 min-[56rem]:grid-cols-3">
+            <div className="lg:grid lg:grid-cols-[minmax(18rem,23rem)_minmax(0,1fr)] lg:gap-8">
+            <Xuong className="-mx-5 h-80 rounded-none md:mx-0 md:rounded-lg lg:h-96" />
+            <div className="mt-8 grid content-start gap-2 md:grid-cols-2 lg:mt-14 xl:grid-cols-3">
                 {[0, 1, 2, 3, 4, 5].map((i) => (
                     <Xuong key={i} className="h-[4.25rem]" />
                 ))}
+            </div>
             </div>
         </KhungXuong>
     );

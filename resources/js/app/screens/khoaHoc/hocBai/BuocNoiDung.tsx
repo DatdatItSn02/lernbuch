@@ -1,23 +1,30 @@
-import { Check } from "lucide-react";
-import { AnhBia } from "../../../components/AnhBia";
+import { Check, RotateCcw } from "lucide-react";
+import { BiaLon } from "../../../components/chuDe/BiaLon";
 import { DocLoiThoai } from "../../../components/nghe/DocLoiThoai";
 import { NgheFile } from "../../../components/nghe/NgheFile";
-import { VanBanMd } from "../../../components/VanBanMd";
+import { OSo } from "../../../components/nguPhap/TieuDeSo";
+import { ChuMd, VanBanMd } from "../../../components/VanBanMd";
 import { bia } from "../../../lib/bia";
-import {
-    CAU_MOT_LUOT,
-    duongLamBo,
-    type KetQuaBo,
-    type KhoiKhoaHoc,
-} from "../../../lib/khoaHoc";
-import { duongOnSai, trangThaiTuKiem } from "../../../lib/hocBai";
+import { CAU_MOT_LUOT, duongLamBo, type KetQuaBo, type KhoiKhoaHoc } from "../../../lib/khoaHoc";
+import { coBangCap, duongOnSai, tachTongQuan, trangThaiTuKiem, uocCao, type TrangHoc } from "../../../lib/hocBai";
+import { soanMd, tiengCua } from "../../../lib/soanMd";
 import { so, t } from "../../../i18n";
 import { NutLink } from "../../luyenTap/chung";
+import { BuocMucTieu, BuocTongQuan } from "./BuocMoDau";
 
 const hoaDau = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
+/** Cao hơn chừng này (px, cột 540) thì trên máy tính chữ chảy thành hai cột. */
+const HAI_COT = 520;
+/** Các khối của bài không bị cắt đôi giữa hai cột. */
+const LOP_HAI_COT = "lg:columns-2 lg:gap-x-10 lg:[&>*]:break-inside-avoid";
+const TO = "rounded-lg lg:border lg:border-line lg:bg-sheet lg:p-7 lg:shadow-sheet";
 
-/** Bước nội dung chung: bước mở đầu, ngữ pháp (một trang mỗi lần), bài đọc, lời thoại, bài tập (thẻ giới thiệu). */
+/**
+ * Bước nội dung chung. Làm lại 29/12 (người dùng: "không gian dư quá nhiều", "bài học nhiều chữ"): trên máy tính, hai điểm ngắn đứng cạnh nhau,
+ * điểm dài chảy thành hai cột; điện thoại mỗi lúc một điểm.
+ */
 export function BuocNoiDung({
+    kieu,
     khoi,
     intro,
     trang,
@@ -25,125 +32,132 @@ export function BuocNoiDung({
     ve,
     kq,
 }: {
+    /** Loại của phần (lesson, pronunciation, culture, overview…). */
+    kieu: string;
     khoi?: KhoiKhoaHoc;
     intro: string | null;
-    trang: { ds: string[]; i: number } | null;
+    /** Các điểm đang hiện (một, hay hai trên máy tính). */
+    trang: TrangHoc[] | null;
     xong: boolean;
     ve: string;
     kq?: KetQuaBo;
 }) {
-    if (!khoi) return intro ? <VanBanMd chu={intro} lang="de" /> : null;
-    const body = trang ? trang.ds[trang.i] : khoi.body;
+    const tq = !khoi && kieu === "overview" && intro ? tachTongQuan(intro) : null;
+    if (tq) return <BuocTongQuan tq={tq} />;
+    if (trang && trang.length > 0) return <CacDiem kieu={khoi?.kind ?? kieu} ds={trang} />;
+    if (!khoi) return null;
     return (
         <div className="space-y-4">
-            {khoi.clip && (
-                <div className="space-y-2">
-                    {khoi.clip.audio_url ? (
-                        <NgheFile
-                            src={khoi.clip.audio_url}
-                            nhan={t("khoaHoc.ngheKhoi")}
-                        />
-                    ) : (
-                        <DocLoiThoai lines={khoi.clip.lines ?? []} />
-                    )}
-                    <NutLink to={`/nghe/${khoi.clip.id}`} ve={ve}>
-                        {t("khoaHoc.chepChinhTa")}
-                    </NutLink>
-                </div>
-            )}
-            {body &&
+            {khoi.clip &&
+                (khoi.clip.audio_url ? <NgheFile src={khoi.clip.audio_url} nhan={t("khoaHoc.ngheKhoi")} /> : <DocLoiThoai lines={khoi.clip.lines ?? []} />)}
+            {khoi.body &&
                 (khoi.hidden ? (
                     <details>
-                        <summary className="min-h-11 cursor-pointer py-2 font-semibold">
-                            {t("khoaHoc.loiThoai")}
-                        </summary>
-                        <VanBanMd chu={body} lang="de" className="mt-2" />
+                        <summary className="min-h-11 cursor-pointer py-2 font-semibold">{t("khoaHoc.loiThoai")}</summary>
+                        <VanBanMd chu={khoi.body} lang="de" className="mt-2" />
                     </details>
-                ) : khoi.kind === "grammar" ? (
-                    // Tên điểm ngữ pháp đã là tiêu đề của màn (HocBai)
-                    <VanBanMd chu={body} nguPhap boDiem cap={2} />
+                ) : khoi.kind === "goals" ? (
+                    <BuocMucTieu body={khoi.body} />
                 ) : (
-                    <VanBanMd chu={body} lang="de" />
+                    !khoi.set && (
+                        <div className={`${TO} lg:text-[1.125rem] lg:leading-relaxed`}>
+                            <VanBanMd chu={khoi.body} lang="de" className={uocCao(khoi.body) > HAI_COT && soanMd(khoi.body).length > 2 ? LOP_HAI_COT : "lg:mx-auto lg:max-w-[44rem]"} />
+                        </div>
+                    )
                 ))}
-            {khoi.set && (
-                // Đợt 27i: ảnh và một con số lớn thay cho khung chữ nhỏ
-                <div className="overflow-hidden rounded-lg border border-line bg-sheet shadow-sheet">
-                    <AnhBia b={bia("lt-bai-tap")} chu={null} className="aspect-[16/7] w-full" />
-                    <div className="p-4">
-                        <p className="font-display text-headline leading-tight font-bold tabular-nums">
-                            {kq && kq.answered > 0
-                                ? t("hocBai.dung", { x: so(kq.correct), n: so(kq.scored) })
-                                : t("hocBai.soCau", { n: so(khoi.set.items) })}
-                        </p>
-                        {kq && kq.answered > 0 && kq.answered < kq.items && (
-                            <p className="mt-1 text-ink-2">{hoaDau(t("hocBai.daLamMotPhan", { a: so(kq.answered), m: so(kq.items) }))}</p>
+            {khoi.set && <KetQuaBoBai khoi={khoi} xong={xong} ve={ve} kq={kq} />}
+        </div>
+    );
+}
+
+function CacDiem({ kieu, ds }: { kieu: string; ds: TrangHoc[] }) {
+    const nguPhap = kieu === "grammar";
+    const am = kieu === "pronunciation";
+    const vanHoa = kieu === "culture";
+    const doi = ds.length > 1;
+    const p = ds[0];
+    const than = (x: TrangHoc, lop = "") => (
+        <VanBanMd chu={x.body} nguPhap={nguPhap} am={am} boDiem={nguPhap && x.ten !== null} cap={doi ? 3 : 2} lang={nguPhap ? undefined : tiengCua(x.body)} className={lop} />
+    );
+    if (doi) {
+        return (
+            <div className="grid gap-5 lg:grid-cols-2 lg:items-stretch">
+                {ds.map((x, i) => (
+                    <section key={i} className={vanHoa ? `rounded-lg p-1 lg:min-h-[min(24rem,50dvh)] lg:p-8 lg:text-[1.125rem] lg:leading-relaxed ${i % 2 === 0 ? "lg:bg-gp-nho-nen" : "lg:bg-gp-meo-nen"}` : TO}>
+                        {x.ten && (
+                            <h2 className={`mb-4 flex items-start gap-3 font-bold ${vanHoa ? "text-headline leading-tight" : "text-title"}`}>
+                                {x.so !== null && <OSo so={x.so} className="size-8.5 rounded-[9px] bg-tim text-title text-on-tim" />}
+                                <span lang={tiengCua(x.ten)} className="min-w-0 pt-[3px]">
+                                    <ChuMd chu={x.ten} />
+                                </span>
+                            </h2>
                         )}
-                        {xong && (
-                            <p className="mt-1 flex items-center gap-1.5 font-semibold text-success-ink">
-                                <Check size={18} strokeWidth={2.75} aria-hidden="true" />
-                                {t("hocBai.daLam")}
-                            </p>
-                        )}
-                        {/* Lộ trình học đợt 3: bài tự kiểm có điểm đạt; nhãn bằng chữ, không chỉ màu */}
-                        {kq?.need !== undefined &&
-                            (trangThaiTuKiem(kq) === "chua-lam" ? (
-                                <p className="mt-1">
-                                    {t("hocBai.canDat", {
-                                        need: so(kq.need),
-                                        n: so(kq.scored),
-                                    })}
-                                </p>
-                            ) : (
-                                <p className="mt-1 font-bold">
-                                    {kq.passed
-                                        ? t("hocBai.dat")
-                                        : t("hocBai.chuaDat", { need: so(kq.need) })}
-                                </p>
-                            ))}
+                        {than(x)}
+                    </section>
+                ))}
+            </div>
+        );
+    }
+    const dai = uocCao(p.body) > HAI_COT;
+    // Bảng chữ cái, bảng âm: các ô nghe trải hết bề ngang
+    if ((am && /^\s*\|/m.test(p.body)) || (nguPhap && coBangCap(p.body))) return than(p);
+    return <div className={TO}>{than(p, dai ? LOP_HAI_COT : "lg:mx-auto lg:max-w-[44rem] lg:text-[1.125rem]")}</div>;
+}
+
+/** Bộ bài tập đã làm (hay bài tự kiểm có mức đạt): ảnh chương, số câu đúng thật lớn, ôn câu sai. Bộ chưa làm thì vào thẳng câu đầu. */
+function KetQuaBoBai({ khoi, xong, ve, kq }: { khoi: KhoiKhoaHoc; xong: boolean; ve: string; kq?: KetQuaBo }) {
+    if (!khoi.set) return null;
+    const daLam = !!kq && kq.answered > 0;
+    const phan = daLam && kq.scored > 0 ? kq.correct / kq.scored : 0;
+    return (
+        <div className="overflow-hidden rounded-lg border border-line bg-sheet shadow-sheet lg:grid lg:min-h-[min(26rem,56dvh)] lg:grid-cols-2">
+            <div className="relative h-40 lg:h-auto">
+                <BiaLon b={bia("lt-bai-tap")} nhan="" sizes="(min-width: 64rem) 40rem, 100vw" uuTien />
+            </div>
+            <div className="flex flex-col justify-center p-5 lg:p-10">
+                {daLam && kq.scored > 0 ? (
+                    <p aria-label={t("hocBai.dung", { x: so(kq.correct), n: so(kq.scored) })} className="font-display leading-none font-extrabold tabular-nums">
+                        <span className="text-[4.5rem]">{so(kq.correct)}</span>
+                        <span className="text-headline text-ink-2">/{so(kq.scored)}</span>
+                    </p>
+                ) : (
+                    <p className="font-display text-headline leading-tight font-bold tabular-nums">{t("hocBai.soCau", { n: so(khoi.set.items) })}</p>
+                )}
+                {daLam && kq.scored > 0 && (
+                    <div aria-hidden="true" className="mt-4 h-2.5 overflow-hidden rounded-sm bg-line">
+                        <span className={`block h-full rounded-sm ${phan >= 0.7 ? "bg-success-ink" : "bg-nhan-strong"}`} style={{ width: `${phan * 100}%` }} />
+                    </div>
+                )}
+                {daLam && kq.answered < kq.items && <p className="mt-2 text-ink-2">{hoaDau(t("hocBai.daLamMotPhan", { a: so(kq.answered), m: so(kq.items) }))}</p>}
+                {xong && (
+                    <p className="mt-2 flex items-center gap-1.5 font-semibold text-success-ink">
+                        <Check size={18} strokeWidth={2.75} aria-hidden="true" />
+                        {t("hocBai.daLam")}
+                    </p>
+                )}
+                {/* Lộ trình học đợt 3: bài tự kiểm có điểm đạt; nhãn bằng chữ, không chỉ màu */}
+                {kq?.need !== undefined &&
+                    (trangThaiTuKiem(kq) === "chua-lam" ? (
+                        <p className="mt-1">{t("hocBai.canDat", { need: so(kq.need), n: so(kq.scored) })}</p>
+                    ) : (
+                        <p className="mt-1 font-bold">{kq.passed ? t("hocBai.dat") : t("hocBai.chuaDat", { need: so(kq.need) })}</p>
+                    ))}
+                {(!!kq?.wrong || khoi.set.items > CAU_MOT_LUOT) && (
+                    <div className="mt-5 flex flex-wrap gap-2">
                         {kq && kq.wrong > 0 && (
-                            <NutLink to={duongOnSai([kq.slug], ve)} className="mt-3">
+                            <NutLink to={duongOnSai([kq.slug], ve)}>
+                                <RotateCcw size={18} aria-hidden="true" />
                                 {t("hocBai.onSai", { k: so(kq.wrong) })}
                             </NutLink>
                         )}
                         {khoi.set.items > CAU_MOT_LUOT && (
-                            <NutLink
-                                to={duongLamBo(
-                                    khoi.set.slug,
-                                    khoi.set.items,
-                                    ve,
-                                    CAU_MOT_LUOT,
-                                )}
-                                className="mt-3"
-                            >
-                                {t("khoaHoc.cauTu", {
-                                    a: so(CAU_MOT_LUOT + 1),
-                                    b: so(khoi.set.items),
-                                })}
+                            <NutLink to={duongLamBo(khoi.set.slug, khoi.set.items, ve, CAU_MOT_LUOT)}>
+                                {t("khoaHoc.cauTu", { a: so(CAU_MOT_LUOT + 1), b: so(khoi.set.items) })}
                             </NutLink>
                         )}
                     </div>
-                </div>
-            )}
-            {(khoi.lesson || khoi.topic) && (
-                <div className="flex flex-wrap gap-2">
-                    {khoi.lesson && (
-                        <NutLink
-                            to={`/ngu-phap/${encodeURIComponent(khoi.lesson.slug)}`}
-                            ve={ve}
-                        >
-                            {t("khoaHoc.moBaiNguPhap")}
-                        </NutLink>
-                    )}
-                    {khoi.topic && (
-                        <NutLink
-                            to={`/chu-de/${encodeURIComponent(khoi.topic.slug)}`}
-                            ve={ve}
-                        >
-                            {t("khoaHoc.hocTuCuaBai")}
-                        </NutLink>
-                    )}
-                </div>
-            )}
+                )}
+            </div>
         </div>
     );
 }

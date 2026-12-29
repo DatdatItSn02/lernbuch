@@ -1,13 +1,15 @@
 import { ChevronLeft, LayoutList, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { DangTai, LoiTai } from "../../../components/TaiNoiDung";
 import {
     buocMacDinh,
     cacBuoc,
+    cacTrang,
     docBuoc,
+    gomTrang,
     tachHoiThoai,
-    tachTrang,
+    tachTongQuan,
     tachTuVung,
     tenBuoc,
     tenKhoi,
@@ -20,9 +22,9 @@ import {
     type KetQuaBo,
     type PhanChiTiet,
 } from "../../../lib/khoaHoc";
-import { kemVe } from "../../../lib/duongVe";
+import { MAN_HOC, useKhopMan } from "../../../lib/khopMan";
 import { useApi } from "../../../lib/useApi";
-import { tachDiem, tiengCua } from "../../../lib/soanMd";
+import { tiengCua } from "../../../lib/soanMd";
 import { useTitle } from "../../../lib/useTitle";
 import { so, t } from "../../../i18n";
 import { LOP_NUT_CHINH, LOP_NUT_PHU, NutLink } from "../../luyenTap/chung";
@@ -31,16 +33,21 @@ import { MA_CHUONG } from "../ChuongKhoaHoc";
 import { NUT_TREN_CANH } from "../../../components/CanhBai";
 import { ChuMd } from "../../../components/nguPhap/ChuMau";
 import { OSo } from "../../../components/nguPhap/TieuDeSo";
+import { Phieu } from "../../../components/Phieu";
 import { ThanhDoan } from "../../../components/ThanhDoan";
 import { BuocBaiTap, type KetQuaNhung } from "./BuocBaiTap";
 import { BuocHoiThoai } from "./BuocHoiThoai";
 import { BuocNoiDung } from "./BuocNoiDung";
 import { BuocTuVung } from "./BuocTuVung";
+import { CotBuoc, PhieuBuoc } from "./CacBuocHoc";
 import { XongBai } from "./XongBai";
 
-const KHUNG = "mx-auto w-full max-w-xl px-5";
+const KHUNG = "mx-auto w-full max-w-xl px-5 lg:max-w-[78rem] lg:px-10";
 
-/** Trình học một bài (lộ trình học đợt 2): mỗi bước một màn, thanh tiến độ trên, nút "Tiếp" dưới tự đánh dấu bước đã xong. */
+/**
+ * Trình học một bài (lộ trình học đợt 2): mỗi bước một màn, nút "Tiếp" dưới tự đánh dấu bước đã xong. Làm lại 29/12: máy tính dùng cả bề ngang,
+ * các bước của bài nằm sẵn ở cột trái; điện thoại có thanh tiến độ và một phiếu các bước. Trong bài không còn link sang phần khác của web.
+ */
 export function HocBai() {
     const { chuong = "", phan = "" } = useParams();
     if (!MA_CHUONG.test(chuong) || !/^S\d{2}$/.test(phan)) return <KhongThay />;
@@ -102,13 +109,21 @@ function TrinhHoc({
         buoc.length === 0 ? "xong" : (doc ?? buocMacDinh(buoc, xong));
     const b: BuocHoc | null = vi === "xong" ? null : buoc[vi];
     const khoi = b?.khoi;
-    const trangNP =
-        khoi?.kind === "grammar" && khoi.body && !khoi.set
-            ? tachTrang(khoi.body)
-            : null;
-    // Trang đang xem của bước Ngữ pháp nằm trên địa chỉ (?t=), để đi xem bài khác rồi về thì vẫn đúng trang này
+    const rong = useKhopMan(MAN_HOC);
+    const [moBuoc, datMoBuoc] = useState(false);
+    const nutBuoc = useRef<HTMLButtonElement>(null);
+    // Các điểm của bước Ngữ pháp, Phát âm, Landeskunde; máy tính xếp hai điểm ngắn cạnh nhau
+    const trangNP = useMemo(() => {
+        if (khoi?.kind === "grammar" && khoi.body && !khoi.set) return cacTrang("grammar", khoi.body);
+        if (b?.loai !== "mo-dau" || !p.intro || (p.kind === "overview" && tachTongQuan(p.intro))) return null;
+        return cacTrang(p.kind, p.intro);
+    }, [khoi, b?.loai, p.intro, p.kind]);
+    const nhomTrang = useMemo(() => gomTrang(trangNP ?? [], rong), [trangNP, rong]);
+    // Điểm đang xem nằm trên địa chỉ (?t=), để tải lại hay lùi về thì vẫn đúng điểm này
     const doT = docBuoc(tim.get("t"), trangNP?.length ?? 0);
-    const trang = typeof doT === "number" ? doT : 0;
+    const iNhom = Math.max(0, nhomTrang.findIndex((g) => g.includes(typeof doT === "number" ? doT : 0)));
+    const dangXem = nhomTrang[iNhom] ?? [];
+    const trang = dangXem[0] ?? 0;
     const [dangGui, datDangGui] = useState(false);
     const [loiGhi, datLoiGhi] = useState(false);
     const h1 = useRef<HTMLHeadingElement>(null);
@@ -130,7 +145,7 @@ function TrinhHoc({
     const day = `/khoa-hoc/${chuong}/${phan}`;
     const toiBuoc = (i: number | "xong", t = 0) =>
         `${day}/hoc?b=${i === "xong" ? "xong" : i + 1}${t > 0 ? `&t=${t + 1}` : ""}`;
-    // Chỗ đang học: mọi link rời trình học mang theo để quay về đúng đây
+    // Chỗ đang học: ôn câu sai xong thì quay về đúng đây
     const noiNay = toiBuoc(vi, trang);
     const soNhom = buoc[0]?.soNhom ?? 0;
     const nhomXong = (g: number) =>
@@ -163,23 +178,37 @@ function TrinhHoc({
         }
         sang(ke);
     };
+    /** Bài nghe: làm xong câu hỏi thì khối lời thoại đi kèm cũng xong. */
+    const xongKem = async () => {
+        if (!b?.kem || xong.has(b.kem.code)) return;
+        try {
+            datXong((await danhDauKhoi(chuong, phan, true, maCuoi(b.kem.code))).data.done);
+        } catch {
+            // Không ghi được thì lần làm sau ghi lại; bài nghe vẫn đã xong
+        }
+    };
 
     const ma = p.lesson_code ?? phan;
     const kq = khoi ? sets?.[khoi.code] : undefined;
-    // Lộ trình học đợt 5: ?lam=1 ở bước có bộ bài tập thì làm bài ngay trong trình học
-    const dangLam = tim.get("lam") === "1" && !!khoi?.set;
+    // Lộ trình học đợt 5: ?lam=1 ở bước có bộ bài tập thì làm bài ngay trong trình học. 29/12: bộ chưa làm thì vào thẳng câu đầu, không qua
+    // một màn chỉ ghi số câu (trừ bài tự kiểm: người học cần biết mức đạt trước khi làm)
+    const tuVao =
+        !!khoi?.set && !xong.has(khoi.code) && !(kq && kq.answered > 0) && kq?.need === undefined && vuaLam?.code !== khoi.code;
+    const dangLam = !!khoi?.set && (tim.get("lam") === "1" || tuVao);
     const toiLam = `${toiBuoc(vi)}&lam=1`;
     const xongLam = (k: KetQuaNhung) => {
         if (khoi) datVuaLam({ ...k, code: khoi.code });
+        void xongKem();
         taiLai();
         navigate(toiBuoc(vi), { replace: true });
     };
     const tuVung = khoi?.kind === "vocab" ? tachTuVung(khoi.body) : null;
     const hoiThoai = khoi?.kind === "dialog" ? tachHoiThoai(khoi.body) : null;
-    const nhieuTrang = trangNP !== null && trangNP.length > 1;
-    const conTrang = nhieuTrang && trang < trangNP.length - 1;
-    // Giao diện L đợt 27: trang ngữ pháp lấy tên của điểm ngữ pháp ("1 Sie or du?") làm tiêu đề, thân bài không lặp lại tên đó
-    const diem = trangNP ? tachDiem(trangNP[trang].split("\n", 1)[0]) : null;
+    const nhieuTrang = nhomTrang.length > 1;
+    const conTrang = nhieuTrang && iNhom < nhomTrang.length - 1;
+    // Giao diện L đợt 27: trang ngữ pháp lấy tên của điểm ngữ pháp ("1 Sie or du?") làm tiêu đề, thân bài không lặp lại tên đó. Hai điểm cạnh
+    // nhau thì mỗi điểm giữ tên của nó, tiêu đề là tên bước
+    const diem = trangNP && dangXem.length === 1 && trangNP[trang].ten !== null ? trangNP[trang] : null;
     // Hai bộ bài tập liền nhau: "Bài tập 1/2"
     const coDem = (ten: string) =>
         b && b.trongNhom[1] > 1
@@ -193,12 +222,14 @@ function TrinhHoc({
     else if (diem)
         tieuDe = (
             <span className="flex items-start gap-3">
-                <OSo
-                    so={diem.so}
-                    className="size-9.5 rounded-[10px] bg-tim text-title text-on-tim"
-                />
-                <span lang={tiengCua(diem.ten)} className="min-w-0 pt-0.5">
-                    <ChuMd chu={diem.ten} />
+                {diem.so !== null && (
+                    <OSo
+                        so={diem.so}
+                        className="size-9.5 rounded-[10px] bg-tim text-title text-on-tim"
+                    />
+                )}
+                <span lang={tiengCua(diem.ten ?? "")} className="min-w-0 pt-0.5">
+                    <ChuMd chu={diem.ten ?? ""} />
                 </span>
             </span>
         );
@@ -209,12 +240,12 @@ function TrinhHoc({
 
     const sangTrang = (t: number) => navigate(toiBuoc(vi, t), { replace: true });
     const lui = () => {
-        if (nhieuTrang && trang > 0) sangTrang(trang - 1);
+        if (nhieuTrang && iNhom > 0) sangTrang(nhomTrang[iNhom - 1][0]);
         else if (vi === "xong") sang(buoc.length - 1);
         else if (vi > 0) sang(vi - 1);
     };
     const coLui =
-        (nhieuTrang && trang > 0) || (vi === "xong" ? buoc.length > 0 : vi > 0);
+        (nhieuTrang && iNhom > 0) || (vi === "xong" ? buoc.length > 0 : vi > 0);
     const tenKe =
         ke === "xong"
             ? t("hocBai.xongBaiNut")
@@ -230,10 +261,29 @@ function TrinhHoc({
                   : t("hocBai.xongBai"),
     });
 
+    const cot = { buoc, vi, ten: p.title_de, xong, toiBuoc, trang: trangNP ?? undefined, dangXem };
+    // Bước đứng gọn trong một màn máy tính, phần nào dài thì cuộn riêng: thẻ từ và hội thoại
+    const kin = rong && (!!tuVung || !!hoiThoai);
+    const nutBuocNay = (lop: string) => (
+        <button
+            ref={nutBuoc}
+            type="button"
+            aria-haspopup="dialog"
+            aria-label={t("hocBai.cacBuoc")}
+            title={t("hocBai.cacBuoc")}
+            onClick={() => datMoBuoc(true)}
+            className={lop}
+        >
+            <LayoutList size={21} aria-hidden="true" />
+        </button>
+    );
+
     return (
-        <div className="flex min-h-dvh flex-col bg-paper">
+        <div className={`min-h-dvh bg-paper ${rong ? "lb-co-cot" : ""}`}>
+            {rong && <CotBuoc {...cot} chuong={chuong} />}
+            <div className="flex min-h-dvh min-w-0 flex-col">
             {/* Lộ trình học đợt 5: màn Xong bài không có đầu trang (MungXong có nút đóng về trang chương) */}
-            {b && !dangLam && (
+            {b && !dangLam && !rong && (
             <header className={`${KHUNG} pt-3`}>
                 <div className="flex items-center gap-3">
                     <Link
@@ -261,21 +311,13 @@ function TrinhHoc({
                             {so(b ? b.nhom : soNhom)}/{so(soNhom)}
                         </span>
                     )}
-                    <Link
-                        to={kemVe(day, noiNay)}
-                        state={{ tu: noiNay }}
-                        aria-label={t("hocBai.xemCaBaiTrang")}
-                        title={t("hocBai.xemCaBaiTrang")}
-                        className="-mr-2 inline-flex size-11 shrink-0 items-center justify-center rounded-md text-ink-2 hover:bg-sunken hover:text-ink"
-                    >
-                        <LayoutList size={21} aria-hidden="true" />
-                    </Link>
+                    {nutBuocNay("-mr-2 inline-flex size-11 shrink-0 items-center justify-center rounded-md text-ink-2 hover:bg-sunken hover:text-ink")}
                 </div>
             </header>
             )}
 
             {!b ? (
-                <main className="mx-auto w-full max-w-xl flex-1 pb-8">
+                <main className="flex w-full flex-1 flex-col pb-8 lg:pb-0">
                     <XongBai
                         chuong={chuong}
                         p={p}
@@ -291,9 +333,11 @@ function TrinhHoc({
                     key={khoi.code}
                     slug={khoi.set.slug}
                     items={khoi.set.items}
+                    kieu={khoi.kind}
                     ve={toiBuoc(vi)}
                     onXong={xongLam}
                     dau={
+                        rong ? undefined : (
                         <>
                             <Link to={`/khoa-hoc/${chuong}`} aria-label={t("hocBai.thoat")} className={NUT_TREN_CANH}>
                                 <X size={22} aria-hidden="true" />
@@ -314,49 +358,47 @@ function TrinhHoc({
                                     {so(b.nhom)}/{so(soNhom)}
                                 </span>
                             )}
-                            <Link to={kemVe(day, noiNay)} state={{ tu: noiNay }} aria-label={t("hocBai.xemCaBaiTrang")} title={t("hocBai.xemCaBaiTrang")} className={NUT_TREN_CANH}>
-                                <LayoutList size={21} aria-hidden="true" />
-                            </Link>
+                            {nutBuocNay(NUT_TREN_CANH)}
                         </>
+                        )
                     }
                 />
             ) : (
-            <main className={`${KHUNG} flex-1 pt-5 pb-8`}>
-                {nhieuTrang && (
+            <main className={`${KHUNG} flex-1 pt-5 pb-8 lg:flex lg:flex-col lg:pt-9 ${kin ? "lg:h-[calc(100dvh-5.0625rem)] lg:flex-none" : ""}`}>
+                {nhieuTrang && !rong && (
                     <p className="mb-2 text-label font-semibold text-ink-2 tabular-nums">
                         {t("hocBai.trang", {
-                            x: so(trang + 1),
-                            n: so(trangNP.length),
+                            x: so(iNhom + 1),
+                            n: so(nhomTrang.length),
                         })}
                     </p>
                 )}
                 <h1
                     ref={h1}
                     tabIndex={-1}
-                    className="text-headline leading-tight font-bold break-words outline-none"
+                    className="text-headline leading-tight font-bold break-words outline-none lg:text-[calc(2.125rem*var(--type-scale))]"
                 >
                     {tieuDe}
                 </h1>
-                <div className="mt-4">
+                <div key={choDang} className={`lb-doi mt-4 ${kin ? "min-h-0 flex-1 lg:mt-6" : "lg:my-auto lg:py-6"}`}>
                     {tuVung && khoi ? (
                         <BuocTuVung
                             key={khoi.code}
                             tuVung={tuVung}
-                            body={khoi.body ?? ""}
                             topic={khoi.topic}
                             chuong={chuong}
                             phan={phan}
                             daCham={daCham}
                             onCham={(id) => datDaCham((s) => new Set(s).add(id))}
-                            ve={noiNay}
                         />
                     ) : hoiThoai && khoi ? (
-                        <BuocHoiThoai hoi={hoiThoai} clip={khoi.clip} ve={noiNay} />
+                        <BuocHoiThoai hoi={hoiThoai} clip={khoi.clip} kin={kin} />
                     ) : (
                         <BuocNoiDung
+                            kieu={p.kind}
                             khoi={khoi}
                             intro={b.loai === "mo-dau" ? p.intro : null}
-                            trang={trangNP ? { ds: trangNP, i: trang } : null}
+                            trang={trangNP ? dangXem.map((i) => trangNP[i]) : null}
                             xong={khoi ? xong.has(khoi.code) : false}
                             ve={noiNay}
                             kq={kq}
@@ -379,14 +421,14 @@ function TrinhHoc({
                                 {t("hocBai.vuaLam", { x: so(vuaLam.dung), n: so(vuaLam.tong) })}
                             </p>
                         )}
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2 lg:justify-end">
                             {coLui && (
                                 <button
                                     type="button"
                                     disabled={dangGui}
                                     onClick={lui}
                                     aria-label={
-                                        nhieuTrang && trang > 0
+                                        nhieuTrang && iNhom > 0
                                             ? t("hocBai.trangTruoc")
                                             : t("hocBai.buocTruoc")
                                     }
@@ -408,7 +450,7 @@ function TrinhHoc({
                                     <NutLink
                                         chinh
                                         to={toiLam}
-                                        className="min-h-12 flex-1"
+                                        className="min-h-12 flex-1 lg:min-w-80 lg:flex-none"
                                     >
                                         {/* Lộ trình học đợt 3: bài tự kiểm đã làm mà chưa đạt thì nút chính là Làm lại */}
                                         {kq && kq.need !== undefined && kq.answered > 0
@@ -438,10 +480,10 @@ function TrinhHoc({
                                         disabled={dangGui}
                                         onClick={
                                             conTrang
-                                                ? () => sangTrang(trang + 1)
+                                                ? () => sangTrang(nhomTrang[iNhom + 1][0])
                                                 : () => void tiep()
                                         }
-                                        className={`${LOP_NUT_CHINH} min-h-12 min-w-0 flex-1`}
+                                        className={`${LOP_NUT_CHINH} min-h-12 min-w-0 flex-1 lg:min-w-80 lg:flex-none`}
                                     >
                                         {conTrang ? t("hocBai.trangKe") : tenKe}
                                     </button>
@@ -450,6 +492,12 @@ function TrinhHoc({
                         </div>
                     </div>
                 </footer>
+            )}
+            </div>
+            {moBuoc && (
+                <Phieu tieuDe={p.title_de} langTieuDe="de" onDong={() => datMoBuoc(false)} nut={nutBuoc}>
+                    <PhieuBuoc {...cot} />
+                </Phieu>
             )}
         </div>
     );

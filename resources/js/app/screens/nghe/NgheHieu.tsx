@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react';
 import { useParams } from 'react-router';
+import { CauHoiCaTrang } from '../../components/CauHoiCaTrang';
 import { CauHoiTungCau } from '../../components/CauHoiTungCau';
+import { MAN_HOC, useKhopMan } from '../../lib/khopMan';
 import { ChonTocDo } from '../../components/nghe/ChonTocDo';
 import { DauNghe } from '../../components/nghe/DauNghe';
 import { MayPhatDay } from '../../components/nghe/MayPhatDay';
@@ -53,9 +55,11 @@ function Hieu({ bai }: { bai: BaiNgheChiTiet }) {
     const cauHoi = bai.questions ?? [];
 
     const coHoi = !daGo && cauHoi.length > 0;
+    const rong = useKhopMan(MAN_HOC);
+    const KhungHoi = rong ? CauHoiCaTrang : CauHoiTungCau;
     return (
-        <div className={coHoi ? 'md:grid md:grid-cols-[minmax(0,1fr)_minmax(18rem,26rem)] md:gap-6 lg:gap-8' : ''}>
-            <div className={`min-w-0 self-start ${coHoi ? 'lb-chua-ngan' : ''}`}>
+        <div className={coHoi ? 'md:grid md:grid-cols-[minmax(0,1fr)_minmax(18rem,26rem)] md:gap-6 lg:-mb-6 lg:h-[max(27rem,calc(100dvh-7rem))] lg:grid-cols-[minmax(0,1fr)_minmax(24rem,1.1fr)] lg:gap-8' : ''}>
+            <div className={`min-w-0 self-start ${coHoi ? 'lb-chua-ngan lb-canh-day' : ''}`}>
                 {/* Đợt 27e: tên bài và máy phát là một khối; điện thoại không có dải ảnh để cả máy phát nằm trên khay câu hỏi */}
                 <DauNghe bai={bai} nay="cau-hoi" gon={coHoi} />
                 {!coHoi ? (
@@ -71,10 +75,10 @@ function Hieu({ bai }: { bai: BaiNgheChiTiet }) {
                 )}
             </div>
             {coHoi && (
-                <CauHoiTungCau
+                <KhungHoi
+                    {...(rong ? {} : { moSan: true })}
                     cauHoi={cauHoi}
                     lanTruoc={null}
-                    moSan
                     kiem={(tl) => apiNghe.kiemCau(bai.id, tl)}
                     nop={async (answers) => (await apiNghe.traLoi(bai.id, answers)).data}
                     khiGo={() => setDaGo(true)}

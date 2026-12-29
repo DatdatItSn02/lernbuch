@@ -17,12 +17,12 @@ type Langs = Record<NgonNguNghia, boolean>;
 /** Phần lớn (tiêu đề h2) của bài, để làm mục lục. */
 export type Phan = { id: string; chu: string; /** Tiêu đề chưa dịch, còn tiếng Việt trong giao diện tiếng khác. */ lang?: 'vi' };
 
-export function cacPhan(khoi: Khoi[]): Phan[] {
+export function cacPhan(khoi: Khoi[], tu = 0): Phan[] {
     const ds: Phan[] = [];
     for (const k of khoi) {
         if (k.t === 'h2') {
             const chu = tieuDePhan(k.x);
-            ds.push({ id: maPhan(chu, ds.length), chu, ...(k.vi ? { lang: 'vi' as const } : {}) });
+            ds.push({ id: maPhan(chu, tu + ds.length), chu, ...(k.vi ? { lang: 'vi' as const } : {}) });
         }
     }
     return ds;
@@ -184,10 +184,10 @@ export function mauCuaBai(khoi: Khoi[]): MauBai[] {
  * công thức, ví dụ (câu tiếng Đức và bản dịch theo thứ tiếng người học bật), mẹo, nhắc lại, chú ý, bảng, Markdown của khoá học.
  * bocTieuDe: bọc mỗi tiêu đề h2 (thêm nút Hỏi AI về phần này), số phần đếm từ 0 như DoanNguPhap ở máy chủ.
  */
-export function KhoiNguPhap({ khoi, langs, bocTieuDe }: { khoi: Khoi[]; langs: Langs; bocTieuDe?: (soPhan: number, ten: string, tieuDe: ReactNode) => ReactNode }) {
-    const phan = cacPhan(khoi);
+export function KhoiNguPhap({ khoi, tu = 0, langs, bocTieuDe }: { khoi: Khoi[]; /** Số phần đứng trước, khi bài được chia thành nhiều thẻ. */ tu?: number; langs: Langs; bocTieuDe?: (soPhan: number, ten: string, tieuDe: ReactNode) => ReactNode }) {
+    const phan = cacPhan(khoi, tu);
     const ra: ReactNode[] = [];
-    let soPhan = 0;
+    let soPhan = tu;
 
     for (let i = 0; i < khoi.length; i++) {
         const k = khoi[i];
@@ -205,7 +205,7 @@ export function KhoiNguPhap({ khoi, langs, bocTieuDe }: { khoi: Khoi[]; langs: L
         switch (k.t) {
             case 'h2': {
                 const so = soPhan++;
-                const p = phan[so];
+                const p = phan[so - tu];
                 const tieuDe = (
                     <TieuDeSo so={so + 1} id={p.id} lang={lang}>
                         {p.chu.replace(/^\d+\.\s+/, '').replace(/:$/, '')}

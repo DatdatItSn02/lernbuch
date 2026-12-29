@@ -1,6 +1,7 @@
 // Lộ trình học đợt 2: trình học từng bước (docs/viec-lo-trinh-hoc-dot-2.md mục 1, 3). Hàm thuần.
 import { t, type Khoa } from "../i18n";
 import type { KetQuaBo, KhoiKhoaHoc, PhanChiTiet } from "./khoaHoc";
+import { tachDiem } from "./soanMd";
 
 const LOAI_BUOC = [
     "goals",
@@ -42,6 +43,8 @@ export const tenKhoi = (k: {
 export type BuocHoc = {
     loai: "mo-dau" | "khoi";
     khoi?: KhoiKhoaHoc;
+    /** Lời thoại của bài nghe (29/12): không còn là một bước riêng, nghe và làm câu hỏi ở cùng một màn; xong bước này là xong cả hai. */
+    kem?: KhoiKhoaHoc;
     /** Nhóm (khối liền nhau cùng loại), đếm từ 1; bước mở đầu là 0. */
     nhom: number;
     soNhom: number;
@@ -49,6 +52,9 @@ export type BuocHoc = {
     trongNhom: [number, number];
     kind: string;
 };
+
+/** Lời mở đầu chỉ là một câu ngắn (cách tổ chức chương) thì không đứng thành một màn riêng. */
+const MO_DAU_NGAN = 160;
 
 /** Các bước của một phần: bước mở đầu (khi có intro) rồi mỗi khối một bước. */
 export function cacBuoc(
@@ -58,6 +64,11 @@ export function cacBuoc(
     let nhom = 0;
     let truoc: string | null = null;
     for (const k of p.blocks) {
+        const cuoi = ds[ds.length - 1];
+        if (k.kind === "script" && cuoi?.kind === "listening" && cuoi.khoi?.set && !cuoi.kem) {
+            cuoi.kem = k;
+            continue;
+        }
         if (k.kind !== truoc) nhom++;
         truoc = k.kind;
         ds.push({
@@ -74,7 +85,8 @@ export function cacBuoc(
         b.soNhom = nhom;
         b.trongNhom = [cung.indexOf(b) + 1, cung.length];
     }
-    if (p.intro && p.intro.trim() !== "")
+    const moDau = p.intro?.trim() ?? "";
+    if (moDau !== "" && (ds.length === 0 || moDau.length > MO_DAU_NGAN))
         ds.unshift({
             loai: "mo-dau",
             nhom: 0,
@@ -184,6 +196,90 @@ export function tachTrang(body: string): string[] {
             .join("\n")
             .trim(),
     );
+}
+
+/** Một trang của bước Ngữ pháp, Phát âm hay Landeskunde: tên của điểm (hay của mục) và nội dung của nó. */
+export type TrangHoc = { so: number | null; ten: string | null; body: string };
+
+/** Đoạn mở đầu bằng tên in đậm có dấu chấm ("**Opening hours (Öffnungszeiten).** Many shops …"). */
+const TEN_MUC = /^\*\*(?!\d+\.\s)((?:[^*]|\*(?!\*))+?[.!?])\*\*(?:\s+(.*))?$/;
+
+/** Bài Phát âm, Landeskunde: mỗi tên in đậm đầu đoạn mở một mục. Dưới hai mục thì cả bài là một trang. */
+function tachMuc(body: string): TrangHoc[] {
+    const ra: TrangHoc[] = [];
+    let dauDoan = true;
+    for (const d of body.trim().split("\n")) {
+        const m = dauDoan ? TEN_MUC.exec(d.trim()) : null;
+        if (m) ra.push({ so: null, ten: m[1].replace(/\.$/, ""), body: m[2] ?? "" });
+        else if (ra.length === 0) ra.push({ so: null, ten: null, body: d });
+        else ra[ra.length - 1].body += `\n${d}`;
+        dauDoan = d.trim() === "";
+    }
+    const gon = ra.map((x) => ({ ...x, body: x.body.trim() })).filter((x) => x.ten !== null || x.body !== "");
+    return gon.filter((x) => x.ten !== null).length < 2 ? [{ so: null, ten: null, body: body.trim() }] : gon;
+}
+
+/** Các trang của một bước đọc. Bài ngữ pháp giữ dòng tên ở đầu body (VanBanMd bỏ bằng boDiem). */
+export function cacTrang(kieu: string, body: string): TrangHoc[] {
+    if (kieu !== "grammar") return tachMuc(body);
+    return tachTrang(body).map((x) => {
+        const d = tachDiem(x.split("\n", 1)[0]);
+        return { so: d?.so ?? null, ten: d?.ten ?? null, body: x };
+    });
+}
+
+/** Bài có bảng xếp cặp nhiều lần theo bề ngang ("Letter | Name | Letter | Name"): vẽ thành lưới ô nghe (LuoiNghe.tsx). */
+export function coBangCap(body: string): boolean {
+    const d = tachBang(body)?.dau ?? [];
+    return d.length >= 4 && d.length % 2 === 0 && d[0] !== "" && d.every((x, j) => x === d[j % 2]);
+}
+
+/** Ước chiều cao (px) của một đoạn Markdown trong cột rộng chừng 540px, để biết hai điểm có đứng cạnh nhau được trên một màn không. */
+export function uocCao(body: string): number {
+    // Lưới ô cần hết bề ngang màn: không xếp cạnh điểm khác
+    if (coBangCap(body)) return 2000;
+    let cao = 0;
+    for (const d of body.split("\n")) {
+        const s = d.trim();
+        if (s === "" || laDongGach(s)) continue;
+        if (laDongBang(s)) {
+            const o = oCuaDong(s);
+            const kyTu = 62 / Math.max(1, o.length);
+            cao += 20 + 26 * Math.max(1, ...o.map((x) => Math.ceil(x.replace(/\*/g, "").length / kyTu)));
+        } else cao += (s.startsWith(">") ? 34 : 14) + 27 * Math.ceil(s.length / 66);
+    }
+    return cao;
+}
+
+/** Màn rộng: hai điểm ngữ pháp liền nhau, đều vừa một cột, thì đứng cạnh nhau. Trả các nhóm chỉ số trang. */
+export function gomTrang(ds: TrangHoc[], rong: boolean, caoCot = 620): number[][] {
+    const ra: number[][] = [];
+    for (let i = 0; i < ds.length; i++) {
+        const cap = rong && i + 1 < ds.length && uocCao(ds[i].body) <= caoCot && uocCao(ds[i + 1].body) <= caoCot;
+        ra.push(cap ? [i, i + 1] : [i]);
+        if (cap) i++;
+    }
+    return ra;
+}
+
+export type TongQuan = { dau: string; tomTat: string | null; lam: string[]; cau: { chu: string; dap: boolean }[] };
+
+/**
+ * Bài Überblick (29/12): lời dẫn, các việc làm được sau chương, các câu hay dùng (hỏi rồi đáp). Các hàng khác của bảng (Ngữ pháp, Thời gian, Kỳ
+ * thi) không vẽ ở đây: trang chương đã có phần ngữ pháp. Bài không theo khuôn đó thì null (vẽ như Markdown thường).
+ */
+export function tachTongQuan(body: string): TongQuan | null {
+    const b = tachBang(body);
+    if (!b || b.dau.some((o) => o !== "")) return null;
+    const lam = (b.dong[0]?.[1] ?? "").split(" · ").map((x) => x.trim()).filter(Boolean);
+    const cau = b.sau.split("\n").flatMap((d) => {
+        const chu = /^[-*]\s+(.+)$/.exec(d.trim())?.[1];
+        if (!chu) return [];
+        const phan = chu.split(/\s+—\s+/).filter((x) => x.trim() !== "");
+        return phan.map((x, i) => ({ chu: x.trim(), dap: i > 0 && phan[0].trim().endsWith("?") }));
+    });
+    const tomTat = /^\*(?:In short|Tóm tắt):\s*(.+)\*$/m.exec(b.sau)?.[1] ?? null;
+    return lam.length > 1 && cau.length > 1 && b.truoc !== "" ? { dau: b.truoc, tomTat, lam, cau } : null;
 }
 
 /** Mạo từ đứng đầu (der, die, das) và phần còn lại. */

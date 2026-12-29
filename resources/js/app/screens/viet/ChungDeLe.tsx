@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { NutVe } from "../../components/NutVe";
-import { Sheet } from "../../components/Shell";
+import { DeBai, KhungLam } from "../../components/KhungLam";
+import { bia } from "../../lib/bia";
 import type { DeVietChiTiet, LanNop } from "../../lib/viet";
 import { so, t } from "../../i18n";
 
@@ -22,41 +22,34 @@ export function KhungDeLe({
 }) {
     const lan: LanNop | undefined = de.submissions[0];
     return (
-        <Sheet>
-            <div className={`${LE} pt-6 pb-4`}>
-                <NutVe macDinh="/viet" nhan={t("baiViet.veDanhSach")} />
-                <h1 lang="de" className="text-headline font-bold break-words">
-                    {de.title}
-                </h1>
-                <p className="mt-1 text-label text-ink-2 tabular-nums">
-                    {[
-                        de.level,
-                        phu,
-                        lan
-                            ? t("baiViet.daNop", {
-                                  n: de.submissions.length,
-                                  x: so(lan.score),
-                                  m: so(lan.max),
-                              })
-                            : null,
-                    ]
-                        .filter(Boolean)
-                        .join(" · ")}
-                </p>
-            </div>
-            <section className={`border-t border-line ${LE} py-5`}>
-                <h2 className="text-title font-bold">{t("baiViet.de")}</h2>
-                <p lang="de" className="mt-2 max-w-prose whitespace-pre-line">
-                    {de.prompt}
-                </p>
-                {de.note && (
-                    <p className="mt-2 max-w-prose text-ink-2">{de.note}</p>
-                )}
-                <p className="mt-2 text-label text-ink-2">
-                    {t("baiViet.khongDungAi")}
-                </p>
-            </section>
+        <KhungLam
+            anh={bia("lt-viet")}
+            ve={{ to: "/viet", nhan: t("baiViet.veDanhSach") }}
+            ten={de.title}
+            nhan={[
+                de.level,
+                phu,
+                lan &&
+                    t("baiViet.daNop", {
+                        n: de.submissions.length,
+                        x: so(lan.score),
+                        m: so(lan.max),
+                    }),
+            ]}
+            de={
+                <DeBai
+                    de={de.prompt}
+                    y={[]}
+                    nhanY=""
+                    them={
+                        de.note && (
+                            <p className="mt-3 text-label text-on-box-2">{de.note}</p>
+                        )
+                    }
+                />
+            }
+        >
             {children}
-        </Sheet>
+        </KhungLam>
     );
 }

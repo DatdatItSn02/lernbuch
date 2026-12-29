@@ -10,11 +10,10 @@ import {
     TrangThaiHoi,
     useHoiAi,
 } from "../../components/ai/KetQuaAi";
-import { CanhBai } from "../../components/CanhBai";
+import { DeBai, KhungLam, PhanGap } from "../../components/KhungLam";
 import { GhiNgheLai } from "../../components/noi/GhiNgheLai";
-import { NutVe } from "../../components/NutVe";
-import { Sheet } from "../../components/Shell";
 import { coTabAi } from "../../lib/ai";
+import { bia } from "../../lib/bia";
 import { coMicro } from "../../lib/ghiAm";
 import { demTu } from "../../lib/viet";
 import { coNhanGiong, nhanGiongDai } from "../../lib/nhanGiong";
@@ -126,104 +125,58 @@ export function NoiDai({ de }: { de: DeNoiChiTiet }) {
     );
 
     return (
-        <Sheet>
-            <CanhBai
-                ten="lt-noi"
-                rong
-                dau={<NutVe tren="canh" macDinh="/noi" nhan={t('baiNoi.veDanhSach')} />}
-            >
-                <h1 lang="de" className="text-headline font-bold break-words">
-                    {de.title}
-                </h1>
-                <p className="mt-1 text-label text-on-box/80 tabular-nums">
-                    {[
-                        de.level,
-                        t("baiNoi.noiDai"),
-                        chuThoiLuong(de.min_seconds ?? 0, maxS),
-                        soLan > 0
-                            ? t("baiNoi.soLuotNoi", { n: so(soLan) })
-                            : null,
-                    ]
-                        .filter(Boolean)
-                        .join(" · ")}
-                </p>
-            </CanhBai>
-
-            <section
-                aria-labelledby={`${id}-de`}
-                className={`border-t border-line ${LE} py-5`}
-            >
-                <h2 id={`${id}-de`} className={TIEU_DE_2}>
-                    {t("baiNoi.de")}
-                </h2>
-                <p lang="de" className="mt-2 max-w-prose whitespace-pre-line">
-                    {de.prompt}
-                </p>
-                {de.points.length > 0 && (
-                    <ul lang="de" className="mt-3 list-disc space-y-1 pl-6">
-                        {de.points.map((y) => (
-                            <li key={y}>{y}</li>
-                        ))}
-                    </ul>
-                )}
-                <p className="mt-3 text-label text-ink-2">
-                    {t("baiNoi.goiYDai", {
-                        tg: chuThoiLuong(de.min_seconds ?? 0, maxS),
-                        n: minW,
-                    })}
-                </p>
-                {(de.criteria ?? []).length > 0 && (
-                    <details className="mt-3">
-                        <summary className="lb-gap inline-flex min-h-11 cursor-pointer items-center font-semibold">
-                            {t("baiViet.tieuChi")}
-                        </summary>
-                        <ul className="mt-1 space-y-2">
-                            {(de.criteria ?? []).map((c) => (
-                                <li key={c.code}>
-                                    <span className="font-semibold">
-                                        {c.name}
-                                    </span>{" "}
-                                    <span className="text-ink-2 tabular-nums">
-                                        ({t("baiViet.toiDa", { n: c.max })})
-                                    </span>
-                                    {c.desc && (
-                                        <span className="block text-ink-2">
-                                            {c.desc}
-                                        </span>
-                                    )}
-                                </li>
-                            ))}
-                        </ul>
-                    </details>
-                )}
-                {de.sample && (
-                    <details className="mt-1">
-                        <summary className="lb-gap inline-flex min-h-11 cursor-pointer items-center font-semibold">
-                            {t("baiNoi.baiMauDai")}
-                        </summary>
-                        <p
-                            lang="de"
-                            className="mt-1 max-w-prose whitespace-pre-line"
-                        >
-                            {de.sample}
-                        </p>
-                    </details>
-                )}
-                {de.set && (
-                    <p className="mt-2">
-                        <Link
-                            to={`/noi/bo-de/${de.set.code}`}
-                            className="font-semibold underline underline-offset-2"
-                        >
-                            {t("baiNoi.xemBoDe", { x: de.set.title })}
-                        </Link>
-                    </p>
-                )}
-            </section>
-
+        <KhungLam
+            anh={bia("lt-noi")}
+            ve={{ to: "/noi", nhan: t("baiNoi.veDanhSach") }}
+            ten={de.title}
+            nhan={[
+                de.level,
+                t("baiNoi.goiYDai", { tg: chuThoiLuong(de.min_seconds ?? 0, maxS), n: minW }),
+                soLan > 0 && t("baiNoi.soLuotNoi", { n: so(soLan) }),
+            ]}
+            de={
+                <DeBai
+                    de={de.prompt}
+                    y={de.points}
+                    nhanY={t("baiNoi.cacY")}
+                    them={
+                        <>
+                            {de.note && <p className="mt-3 text-label text-on-box-2">{de.note}</p>}
+                            {(de.criteria ?? []).length > 0 && (
+                                <PhanGap ten={t("baiViet.tieuChi")}>
+                                    <ul className="space-y-2">
+                                        {(de.criteria ?? []).map((c) => (
+                                            <li key={c.code}>
+                                                <span className="font-semibold text-on-box">{c.name}</span>{" "}
+                                                <span className="tabular-nums">({t("baiViet.toiDa", { n: c.max })})</span>
+                                                {c.desc && <span className="block text-label">{c.desc}</span>}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </PhanGap>
+                            )}
+                            {de.sample && (
+                                <PhanGap ten={t("baiNoi.baiMauDai")}>
+                                    <p lang="de" className="whitespace-pre-line text-on-box">
+                                        {de.sample}
+                                    </p>
+                                </PhanGap>
+                            )}
+                            {de.set && (
+                                <p className="mt-3">
+                                    <Link to={`/noi/bo-de/${de.set.code}`} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-2">
+                                        {t("baiNoi.xemBoDe", { x: de.set.title })}
+                                    </Link>
+                                </p>
+                            )}
+                        </>
+                    }
+                />
+            }
+        >
             <section
                 aria-labelledby={`${id}-noi`}
-                className={`border-t border-line ${LE} py-5`}
+                className={`${LE} py-5`}
             >
                 <h2 id={`${id}-noi`} className={TIEU_DE_2}>
                     {t("baiNoi.phanNoi")}
@@ -371,7 +324,7 @@ export function NoiDai({ de }: { de: DeNoiChiTiet }) {
                     <KetQuaDai luot={luot} />
                 </section>
             )}
-        </Sheet>
+        </KhungLam>
     );
 }
 

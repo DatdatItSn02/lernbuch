@@ -9,6 +9,9 @@ import { t } from "../../../i18n";
 import { ChayBai, type KetQuaCau } from "../../luyenTap/ChayBai";
 import { gui, tuCau } from "../../luyenTap/LamBai";
 
+/** Ảnh cạnh câu hỏi theo kỹ năng của bộ. */
+const ANH: Record<string, string> = { reading: "lt-doc", listening: "lt-nghe", writing: "lt-viet", speaking: "lt-noi" };
+
 export type KetQuaNhung = { dung: number; tong: number; sai: number };
 
 /**
@@ -17,12 +20,14 @@ export type KetQuaNhung = { dung: number; tong: number; sai: number };
  */
 export function BuocBaiTap({
     slug,
+    kieu = "exercises",
     items,
     ve,
     onXong,
     dau,
 }: {
     slug: string;
+    kieu?: string;
     items: number;
     ve: string;
     onXong: (kq: KetQuaNhung) => void;
@@ -53,7 +58,7 @@ export function BuocBaiTap({
             }),
         [slug],
     );
-    const canh = <CanhBai ten="lt-bai-tap" dau={dau} />;
+    const canh = <CanhBai ten={ANH[kieu] ?? "lt-bai-tap"} dau={dau} />;
 
     if (!cau) {
         return (
@@ -81,7 +86,7 @@ export function BuocBaiTap({
             ve={ve}
             onXong={guiKq}
             onLamLai={() => {}}
-            nhung={{ onXong, dau }}
+            nhung={{ onXong, dau, anh: ANH[kieu] }}
         />
     );
 }

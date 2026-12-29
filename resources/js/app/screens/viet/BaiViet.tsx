@@ -3,13 +3,14 @@ import { useParams } from 'react-router';
 import { CongAi } from '../../components/ai/CongAi';
 import { BangDiemL } from '../../components/BangDiemL';
 import { ConLuotAi, DsLoi, NUT_AI, TrangThaiHoi, useHoiAi } from '../../components/ai/KetQuaAi';
-import { NutVe, LinkVe } from '../../components/NutVe';
+import { DeBai, KhungLam, PhanGap } from '../../components/KhungLam';
+import { LinkVe } from '../../components/NutVe';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { DuoiO } from '../../components/ThanhNhap';
 import { coTabAi } from '../../lib/ai';
 import { O_GO_DUC } from '../../lib/banPhim';
-import { laGiaoDienL } from '../../lib/giaoDien';
+import { bia } from '../../lib/bia';
 import { LoiApi } from '../../lib/api';
 import { soSanhTu } from '../../lib/soSanh';
 import { useApi } from '../../lib/useApi';
@@ -75,6 +76,8 @@ function VietDe({ de }: { de: DeVietChiTiet }) {
     const { dangHoi, loi, hoi, thuLai } = useHoiAi<KetQuaNop>();
     const tieuDeKq = useRef<HTMLHeadingElement>(null);
     const [lanDua, setLanDua] = useState(0);
+    // 29/12: ô viết và kết quả là hai mặt của cùng một chỗ, chấm xong thì sang mặt kết quả, không nối dài trang
+    const [mat, setMat] = useState<'viet' | 'kq'>('viet');
 
     // Lưu nháp sau khi ngừng gõ nửa giây
     useEffect(() => {
@@ -115,6 +118,7 @@ function VietDe({ de }: { de: DeVietChiTiet }) {
         setLan((cu) => [r.data, ...cu.filter((l) => l.id !== r.data.id)].slice(0, 10));
         setQuota(r.quota);
         setXem(r.data.id);
+        setMat('kq');
         setLanDua((n) => n + 1);
     };
     const phim = (e: KeyboardEvent<HTMLTextAreaElement>) => {
@@ -127,139 +131,157 @@ function VietDe({ de }: { de: DeVietChiTiet }) {
     const baiXem = xem !== null ? daTai[xem] : undefined;
     const baiTruoc = truoc ? daTai[truoc.id] : undefined;
 
+    const kyThi = de.rubric ? [de.rubric.certificate, de.rubric.part ? `Teil ${de.rubric.part}` : null].filter(Boolean).join(' · ') : null;
+    const toiThieu = de.min_words ?? 0;
+    const soTu = demTu(chu);
+
     return (
-        <Sheet>
-            <div className={`${LE} pt-6 pb-4`}>
-                <NutVe macDinh="/viet" nhan={t('baiViet.veDanhSach')} />
-                <h1 lang="de" className="text-headline font-bold break-words">
-                    {de.title}
-                </h1>
-                <p className="mt-1 text-label text-ink-2 tabular-nums">{[de.level, chuSoTu(de.min_words, de.max_words)].filter(Boolean).join(' · ')}</p>
-                {de.rubric && <p className="mt-1 text-label text-ink-2">{[de.rubric.certificate, de.rubric.part ? `Teil ${de.rubric.part}` : null].filter(Boolean).join(' · ')}</p>}
-            </div>
+        <KhungLam
+            anh={bia('lt-viet')}
+            ve={{ to: '/viet', nhan: t('baiViet.veDanhSach') }}
+            ten={de.title}
+            nhan={[de.level, kyThi, !toiThieu && chuSoTu(de.min_words, de.max_words)]}
+            de={
+                <DeBai
+                    de={de.prompt}
+                    y={de.points}
+                    nhanY={t('baiViet.cacY')}
+                    them={
+                        <>
+                            {/* Ghi chú chỉ nhắc lại tên kỳ thi thì đã có ở nhãn */}
+                            {de.note && de.note !== kyThi && <p className="mt-3 text-label text-on-box-2">{de.note}</p>}
+                            <PhanGap ten={t('baiViet.tieuChi')}>
+                                <ul className="space-y-2">
+                                    {de.criteria.map((c) => (
+                                        <li key={c.code}>
+                                            <span className="font-semibold text-on-box">{c.name}</span> <span className="tabular-nums">({t('baiViet.toiDa', { n: c.max })})</span>
+                                            {c.desc && <span className="block text-label">{c.desc}</span>}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </PhanGap>
+                            {de.sample && (
+                                <PhanGap ten={t('baiViet.baiMau')}>
+                                    <p lang="de" className="whitespace-pre-line text-on-box">
+                                        {de.sample}
+                                    </p>
+                                </PhanGap>
+                            )}
+                        </>
+                    }
+                />
+            }
+        >
             {daGo || la404(loi) ? (
-                <div role="alert" className={`border-t border-line ${LE} py-5`}>
+                <div role="alert" className={`${LE} py-5`}>
                     <p>{t('baiViet.daGo')}</p>
                     <LinkVe macDinh="/viet" nhan={t('baiViet.veDanhSach')} className={`${NUT_VIEN} mt-3`} />
                 </div>
             ) : (
                 <>
-                    <section aria-labelledby={`${id}-de`} className={`border-t border-line ${LE} py-5`}>
-                        <h2 id={`${id}-de`} className={TIEU_DE_2}>
-                            {t('baiViet.de')}
-                        </h2>
-                        <p lang="de" className="mt-2 max-w-prose whitespace-pre-line">
-                            {de.prompt}
-                        </p>
-                        {de.note && <p className="mt-2 max-w-prose text-ink-2">{de.note}</p>}
-                        {de.points.length > 0 && (
-                            <>
-                                <p className="mt-3 font-semibold">{t('baiViet.cacY')}</p>
-                                <ul lang="de" className="mt-1 list-disc space-y-1 pl-6">
-                                    {de.points.map((y) => (
-                                        <li key={y}>{y}</li>
-                                    ))}
-                                </ul>
-                            </>
-                        )}
-                        <details className="mt-4">
-                            <summary className="lb-gap inline-flex min-h-11 cursor-pointer items-center font-semibold">{t('baiViet.tieuChi')}</summary>
-                            <ul className="mt-1 space-y-2">
-                                {de.criteria.map((c) => (
-                                    <li key={c.code}>
-                                        <span className="font-semibold">{c.name}</span> <span className="text-ink-2 tabular-nums">({t('baiViet.toiDa', { n: c.max })})</span>
-                                        {c.desc && <span className="block text-ink-2">{c.desc}</span>}
-                                    </li>
-                                ))}
-                            </ul>
-                        </details>
-                        {de.sample && (
-                            <details className="mt-1">
-                                <summary className="lb-gap inline-flex min-h-11 cursor-pointer items-center font-semibold">{t('baiViet.baiMau')}</summary>
-                                <p lang="de" className="mt-1 max-w-prose whitespace-pre-line">
-                                    {de.sample}
-                                </p>
-                            </details>
-                        )}
-                    </section>
-
-                    <section className={`border-t border-line ${LE} py-5`}>
-                        <label htmlFor={`${id}-chu`} className={`block ${TIEU_DE_2}`}>
-                            {t('baiViet.oViet')}
-                        </label>
-                        <textarea
-                            id={`${id}-chu`}
-                            ref={oViet}
-                            {...O_GO_DUC}
-                            rows={10}
-                            value={chu}
-                            onChange={(e) => setChu(e.target.value)}
-                            onKeyDown={phim}
-                            aria-invalid={quaDai || loiO ? true : undefined}
-                            aria-describedby={`${id}-dem${quaDai || loiO ? ` ${id}-loi` : ''}`}
-                            className="mt-2 block w-full rounded-md border border-line-strong bg-paper px-3 py-2"
-                        />
-                        <DuoiO oRef={oViet} giaTri={chu} />
-                        <p id={`${id}-dem`} className="mt-1 text-label text-ink-2 tabular-nums">
-                            {t('baiViet.demTu', { n: demTu(chu) })} · {t('baiViet.nhapDaLuu')}
-                        </p>
-                        {(quaDai || loiO) && (
-                            <p id={`${id}-loi`} className="mt-1 text-label text-danger-ink">
-                                {quaDai ? t('baiViet.daiQua', { n: BAI_TOI_DA }) : loiO}
-                            </p>
-                        )}
-                        {!coAi ? (
-                            <p className="mt-3 text-ink-2">{t('baiViet.khongAi')}</p>
-                        ) : (
-                            <CongAi>
-                                {chuaSua && <p className="mt-3 text-ink-2">{t('baiViet.chuaSua')}</p>}
-                                <button type="button" onClick={() => void nop()} disabled={dangHoi || sach === '' || quaDai || chuaSua} className={`mt-3 ${NUT_AI}`}>
-                                    {moiNhat ? t('baiViet.nopLai') : t('baiViet.nop')}
-                                </button>
-                                {quota.limit >= 0 && (
-                                    <p className="mt-2 text-label text-ink-2">{t('baiViet.conLuot', { n: Math.max(0, quota.limit - quota.used) })}</p>
-                                )}
-                                <TrangThaiHoi dangHoi={dangHoi} loi={loiO || la404(loi) ? null : loi} onThuLai={() => void thuLai()} />
-                            </CongAi>
-                        )}
-                    </section>
-
                     {xem !== null && (
-                        <section aria-labelledby={`${id}-kq`} className={`border-t border-line ${LE} py-5`}>
-                            <h2 id={`${id}-kq`} ref={tieuDeKq} tabIndex={-1} className={`${TIEU_DE_2} outline-none`}>
-                                {t('baiViet.ketQua', { n: lan[viTri]?.attempt ?? 1 })}
-                            </h2>
-                            {loiTai && !baiXem && <p role="alert">{loiTai}</p>}
-                            {!baiXem ? !loiTai && <DangTai /> : <KetQua bai={baiXem} bang={de.rubric !== undefined} thang={de.rubric?.thresholds} />}
-                            {baiXem && baiTruoc && <SoSanh truoc={baiTruoc} sau={baiXem} />}
-                            {baiXem && <ConLuotAi meta={null} />}
+                        <div role="group" aria-label={t('baiViet.haiMat')} className={`${LE} flex gap-1.5 pt-4`}>
+                            {(['viet', 'kq'] as const).map((m) => (
+                                <button
+                                    key={m}
+                                    type="button"
+                                    aria-pressed={mat === m}
+                                    onClick={() => setMat(m)}
+                                    className={`min-h-11 rounded-md px-4 font-bold tabular-nums transition-colors duration-200 ${mat === m ? 'bg-tim text-on-tim' : 'bg-sunken text-ink-2 hover:text-ink'}`}
+                                >
+                                    {m === 'viet' ? t('baiViet.oViet') : t('baiViet.matKetQua', { x: so(lan[0]?.score ?? 0), m: so(lan[0]?.max ?? 0) })}
+                                </button>
+                            ))}
+                        </div>
+                    )}
+                    {(xem === null || mat === 'viet') && (
+                        <section className={`${LE} py-5`}>
+                            <label htmlFor={`${id}-chu`} className={xem === null ? `block ${TIEU_DE_2}` : 'sr-only'}>
+                                {t('baiViet.oViet')}
+                            </label>
+                            <textarea
+                                id={`${id}-chu`}
+                                ref={oViet}
+                                {...O_GO_DUC}
+                                rows={10}
+                                value={chu}
+                                onChange={(e) => setChu(e.target.value)}
+                                onKeyDown={phim}
+                                aria-invalid={quaDai || loiO ? true : undefined}
+                                aria-describedby={`${id}-dem${quaDai || loiO ? ` ${id}-loi` : ''}`}
+                                className="mt-2 block w-full rounded-md border border-line-strong bg-paper px-4 py-3 lg:min-h-[clamp(14rem,calc(100dvh-26rem),34rem)] lg:text-[1.125rem] lg:leading-relaxed"
+                            />
+                            <div className="mt-2 flex items-center gap-3">
+                                {toiThieu > 0 && (
+                                    <span aria-hidden="true" className="h-2 min-w-0 flex-1 overflow-hidden rounded-sm bg-line">
+                                        <span className={`block h-full rounded-sm transition-[width] duration-300 ${soTu >= toiThieu ? 'bg-success-ink' : 'bg-nhan-strong'}`} style={{ width: `${Math.min(1, soTu / toiThieu) * 100}%` }} />
+                                    </span>
+                                )}
+                                <p id={`${id}-dem`} className="text-label font-semibold text-ink-2 tabular-nums">
+                                    {toiThieu > 0 ? t('baiViet.demTren', { n: so(soTu), m: so(toiThieu) }) : t('baiViet.demTu', { n: soTu })}
+                                </p>
+                            </div>
+                            <DuoiO oRef={oViet} giaTri={chu} />
+                            {(quaDai || loiO) && (
+                                <p id={`${id}-loi`} className="mt-1 text-label text-danger-ink">
+                                    {quaDai ? t('baiViet.daiQua', { n: BAI_TOI_DA }) : loiO}
+                                </p>
+                            )}
+                            {!coAi ? (
+                                <p className="mt-3 text-ink-2">{t('baiViet.khongAi')}</p>
+                            ) : (
+                                <CongAi>
+                                    <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                                        <button type="button" onClick={() => void nop()} disabled={dangHoi || sach === '' || quaDai || chuaSua} className={NUT_AI}>
+                                            {moiNhat ? t('baiViet.nopLai') : t('baiViet.nop')}
+                                        </button>
+                                        {chuaSua ? (
+                                            <p className="text-label text-ink-2">{t('baiViet.chuaSua')}</p>
+                                        ) : (
+                                            quota.limit >= 0 && <p className="text-label text-ink-2">{t('baiViet.conLuot', { n: Math.max(0, quota.limit - quota.used) })}</p>
+                                        )}
+                                    </div>
+                                    <TrangThaiHoi dangHoi={dangHoi} loi={loiO || la404(loi) ? null : loi} onThuLai={() => void thuLai()} />
+                                </CongAi>
+                            )}
                         </section>
                     )}
 
-                    {lan.length > 1 && (
-                        <section aria-labelledby={`${id}-ls`} className={`border-t border-line ${LE} py-5`}>
-                            <h2 id={`${id}-ls`} className={TIEU_DE_2}>
-                                {t('baiViet.lichSu')}
+                    {xem !== null && mat === 'kq' && (
+                        <section aria-labelledby={`${id}-kq`} className={`lb-doi ${LE} py-5`}>
+                            <h2 id={`${id}-kq`} ref={tieuDeKq} tabIndex={-1} className="sr-only">
+                                {t('baiViet.ketQua', { n: lan[viTri]?.attempt ?? 1 })}
                             </h2>
-                            <ul className="mt-2 flex flex-wrap gap-2">
-                                {lan.map((l) => (
-                                    <li key={l.id}>
-                                        <button
-                                            type="button"
-                                            aria-current={l.id === xem ? 'true' : undefined}
-                                            onClick={() => setXem(l.id)}
-                                            className={`${NUT_VIEN} tabular-nums ${l.id === xem ? 'border-tim bg-sunken' : ''}`}
-                                        >
-                                            {t('baiViet.lan', { n: l.attempt, x: so(l.score), m: so(l.max), ngay: ngayNgan(l.created_at) })}
-                                        </button>
-                                    </li>
-                                ))}
-                            </ul>
+                            {lan.length > 1 && (
+                                <ul aria-label={t('baiViet.lichSu')} className="mb-4 flex flex-wrap gap-1.5">
+                                    {lan.map((l) => (
+                                        <li key={l.id}>
+                                            <button
+                                                type="button"
+                                                aria-current={l.id === xem ? 'true' : undefined}
+                                                onClick={() => setXem(l.id)}
+                                                className={`inline-flex min-h-11 items-center rounded-md border px-3 text-label font-semibold tabular-nums transition-colors duration-200 ${l.id === xem ? 'border-ink bg-tim-tint' : 'border-line text-ink-2 hover:border-line-strong'}`}
+                                            >
+                                                {t('baiViet.lan', { n: l.attempt, x: so(l.score), m: so(l.max), ngay: ngayNgan(l.created_at) })}
+                                            </button>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                            {loiTai && !baiXem && <p role="alert">{loiTai}</p>}
+                            {!baiXem ? !loiTai && <DangTai /> : <KetQua bai={baiXem} bang={de.rubric !== undefined} thang={de.rubric?.thresholds} />}
+                            {baiXem && baiTruoc && (
+                                <details className="mt-5 border-t border-line">
+                                    <summary className="lb-gap flex min-h-12 cursor-pointer items-center font-semibold">{t('baiViet.soSanh', { n: baiTruoc.attempt })}</summary>
+                                    <SoSanh truoc={baiTruoc} sau={baiXem} />
+                                </details>
+                            )}
+                            {baiXem && <ConLuotAi meta={null} />}
                         </section>
                     )}
                 </>
             )}
-        </Sheet>
+        </KhungLam>
     );
 }
 
@@ -274,73 +296,50 @@ function KetQua({ bai, bang = false, thang }: { bai: BaiNop; bang?: boolean; tha
     // Đức–Anh đợt 8: mức theo thang của kỳ thi (vd DTZ)
     const muc = thang?.find((m) => bai.score >= m.min && bai.score <= m.max);
     return (
-        <div className="mt-2 space-y-5">
-            <p className="text-label font-semibold text-ink-2">{t('baiViet.nhanAi')}</p>
-            <div>
-                <p className="text-title font-bold tabular-nums">{t('baiViet.tong', { x: so(bai.score), m: so(bai.max) })}</p>
-                {bai.zero && <p className="mt-1">{t('baiViet.khongDiem')}</p>}
-                {muc && <p className="mt-1 font-semibold">{t('baiViet.theoThang', { x: muc.label, a: so(muc.min), b: so(muc.max) })}</p>}
-                {bang && <p className="mt-1 text-label text-ink-2">{t('baiViet.uocLuong')}</p>}
-            </div>
-            {laGiaoDienL() ? (
-                <BangDiemL
-                    nhan={t('baiViet.bangDiem')}
-                    cot={[t('baiViet.cotTieuChi'), t('baiViet.cotDiem'), t('baiViet.cotNhanXet')]}
-                    dong={bai.criteria.map((c) => ({ ma: c.code, ten: c.name, diem: diemTieuChi(c), nhanXet: c.comment }))}
-                />
-            ) : (
-                <table className="w-full table-fixed border-collapse text-left">
-                    <caption className="sr-only">{t('baiViet.bangDiem')}</caption>
-                    <thead>
-                        <tr className="border-b border-line-strong text-label text-ink-2">
-                            <th scope="col" className="w-2/5 py-2 pr-3 font-semibold sm:w-1/4">
-                                {t('baiViet.cotTieuChi')}
-                            </th>
-                            <th scope="col" className="w-16 py-2 pr-3 font-semibold">
-                                {t('baiViet.cotDiem')}
-                            </th>
-                            <th scope="col" className="py-2 font-semibold">
-                                {t('baiViet.cotNhanXet')}
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {bai.criteria.map((c) => (
-                            <tr key={c.code} className="border-b border-line align-top">
-                                <th scope="row" className="py-2 pr-3 font-semibold break-words">
-                                    {c.name}
-                                </th>
-                                <td className="py-2 pr-3 tabular-nums">{diemTieuChi(c)}</td>
-                                <td className="py-2 break-words">{c.comment}</td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            )}
-            <div>
-                <h3 className="font-bold">{t('baiViet.nhanXet')}</h3>
-                <p className="mt-1 max-w-prose">{bai.summary}</p>
-            </div>
-            <div>
-                <h3 className="font-bold">{t('baiViet.cacLoi')}</h3>
-                <div className="mt-1">{bai.errors.length > 0 ? <DsLoi ds={bai.errors} /> : <p>{t('baiViet.khongLoi')}</p>}</div>
-            </div>
-            <div>
-                <h3 className="font-bold">{t('baiViet.daSua')}</h3>
-                <p lang="de" className="mt-1 max-w-prose whitespace-pre-line">
-                    {bai.corrected}
+        <div className="space-y-5">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                <p aria-label={t('baiViet.tong', { x: so(bai.score), m: so(bai.max) })} className="font-display leading-none font-extrabold tabular-nums">
+                    <span className="text-[3.75rem]">{so(bai.score)}</span>
+                    <span className="text-title text-ink-2">/{so(bai.max)}</span>
                 </p>
-            </div>
-            {bai.tips.length > 0 && (
-                <div>
-                    <h3 className="font-bold">{t('baiViet.goiY')}</h3>
-                    <ul className="mt-1 list-disc space-y-1 pl-6">
-                        {bai.tips.map((g) => (
-                            <li key={g}>{g}</li>
-                        ))}
-                    </ul>
+                <div className="min-w-[16rem] flex-1">
+                    {bai.zero && <p className="font-semibold">{t('baiViet.khongDiem')}</p>}
+                    {muc && <p className="font-semibold">{t('baiViet.theoThang', { x: muc.label, a: so(muc.min), b: so(muc.max) })}</p>}
+                    <p className="leading-snug">{bai.summary}</p>
                 </div>
-            )}
+            </div>
+            <BangDiemL
+                nhan={t('baiViet.bangDiem')}
+                cot={[t('baiViet.cotTieuChi'), t('baiViet.cotDiem'), t('baiViet.cotNhanXet')]}
+                dong={bai.criteria.map((c) => ({ ma: c.code, ten: c.name, diem: diemTieuChi(c), nhanXet: c.comment }))}
+            />
+            <div className="grid gap-5 xl:grid-cols-2">
+                <div>
+                    <h3 className="mb-2 font-bold">{t('baiViet.cacLoi')}</h3>
+                    {bai.errors.length > 0 ? <DsLoi ds={bai.errors} /> : <p>{t('baiViet.khongLoi')}</p>}
+                </div>
+                <div>
+                    <h3 className="mb-2 font-bold">{t('baiViet.daSua')}</h3>
+                    <p lang="de" className="rounded-md bg-gp-meo-nen px-4 py-3 whitespace-pre-line">
+                        {bai.corrected}
+                    </p>
+                    {bai.tips.length > 0 && (
+                        <>
+                            <h3 className="mt-4 mb-2 font-bold">{t('baiViet.goiY')}</h3>
+                            <ul className="space-y-1.5">
+                                {bai.tips.map((g) => (
+                                    <li key={g} className="relative pl-4.5 leading-snug before:absolute before:top-[0.5em] before:left-0.5 before:size-[7px] before:rounded-[2px] before:bg-nhan-strong">
+                                        {g}
+                                    </li>
+                                ))}
+                            </ul>
+                        </>
+                    )}
+                </div>
+            </div>
+            <p className="text-label text-ink-2">
+                {t('baiViet.nhanAi')} {bang && t('baiViet.uocLuong')}
+            </p>
         </div>
     );
 }
@@ -360,9 +359,8 @@ function SoSanh({ truoc, sau }: { truoc: BaiNop; sau: BaiNop }) {
     const manh = soSanhTu(truoc.text, sau.text);
 
     return (
-        <div className="mt-6">
-            <h3 className="font-bold">{t('baiViet.soSanh', { n: truoc.attempt })}</h3>
-            <table className="mt-2 w-full table-fixed border-collapse text-left tabular-nums">
+        <div>
+            <table className="mt-1 w-full table-fixed border-collapse text-left tabular-nums">
                 <thead>
                     <tr className="border-b border-line-strong text-label text-ink-2">
                         <th scope="col" className="w-2/5 py-2 pr-3 font-semibold">

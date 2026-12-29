@@ -1,10 +1,10 @@
 import { useId, useState } from "react";
 import { Link, useParams } from "react-router";
-import { CanhBai } from "../../components/CanhBai";
+import { KhungLam, PhanGap } from "../../components/KhungLam";
 import { GhiNgheLai } from "../../components/noi/GhiNgheLai";
-import { NutVe } from "../../components/NutVe";
 import { Sheet } from "../../components/Shell";
 import { DangTai, LoiTai } from "../../components/TaiNoiDung";
+import { bia } from "../../lib/bia";
 import { coMicro } from "../../lib/ghiAm";
 import { apiNoi, chuBaiMau, type BangThiNoi, type BoDeChiTiet, type KetQuaTuCham, type PhanBoDe, type TongTuCham } from "../../lib/noi";
 import { tiengDich } from "../../lib/soanMd";
@@ -47,6 +47,7 @@ function TaiBo({ ma }: { ma: string }) {
 function Bo({ b }: { b: BoDeChiTiet }) {
     // Đức–Anh đợt 8: tổng tự chấm cập nhật sau mỗi lần lưu một nhóm
     const [tong, setTong] = useState<TongTuCham | undefined>(b.self);
+    const [nay, setNay] = useState(0);
     const daLuu = (kq: KetQuaTuCham) => setTong(kq.self);
     const gio = [
         b.time.prep ? t("boDeNoi.chuanBi", { n: b.time.prep }) : null,
@@ -57,60 +58,57 @@ function Bo({ b }: { b: BoDeChiTiet }) {
     ].filter(Boolean);
 
     return (
-        <Sheet>
-            <CanhBai
-                ten="lt-noi"
-                rong
-                dau={
-                    <NutVe tren="canh" macDinh="/noi/bo-de" nhan={t('boDeNoi.tieuDe')} />
-                }
-            >
-                <h1 lang="de" className="text-headline font-bold break-words">
-                    {b.title}
-                </h1>
-                <p className="mt-1 text-label text-on-box/80">
-                    {[b.level, b.certificate].filter(Boolean).join(" · ")}
-                </p>
-                {gio.length > 0 && (
-                    <p className="mt-1 text-label text-on-box/80">
-                        {gio.join(" · ")}
-                    </p>
-                )}
-                <p className="mt-2 max-w-prose text-on-box/80">
-                    {t("boDeNoi.huongDan")}
-                </p>
-            </CanhBai>
-            {b.parts.map((p) => (
-                <Phan
-                    key={p.part}
-                    ma={b.code}
-                    p={p}
-                    nhom={b.rubric?.groups.find((n) => n.part === p.part)?.criteria}
-                    daLuu={daLuu}
-                />
-            ))}
-            {b.rubric && tong && <KetQuaTuChamBo ma={b.code} bang={b.rubric} tong={tong} daLuu={daLuu} />}
-            {b.tasks.length > 0 && (
-                <section className={`border-t border-line ${LE} py-5`}>
-                    <h2 className="text-title font-bold">
-                        {t("boDeNoi.deDai")}
-                    </h2>
-                    <ul className="mt-2 space-y-1">
-                        {b.tasks.map((d) => (
-                            <li key={d.id}>
-                                <Link
-                                    to={`/noi/${d.id}`}
-                                    lang="de"
-                                    className="inline-flex min-h-11 items-center font-semibold underline underline-offset-2"
+        <KhungLam
+            anh={bia("lt-noi")}
+            ve={{ to: "/noi/bo-de", nhan: t("boDeNoi.tieuDe") }}
+            ten={b.title}
+            nhan={[b.level, b.certificate, ...gio]}
+            de={
+                <>
+                    <p className="mt-2 text-label text-on-box-2">{t("boDeNoi.huongDan")}</p>
+                    {/* 29/12: mỗi lúc một phần, chọn ở đây; trước kia cả ba phần nối thành một trang dài */}
+                    <ul aria-label={t("boDeNoi.cacPhan")} className="mt-3.5 grid gap-1.5">
+                        {b.parts.map((p, i) => (
+                            <li key={p.part}>
+                                <button
+                                    type="button"
+                                    aria-current={i === nay ? "true" : undefined}
+                                    onClick={() => setNay(i)}
+                                    className={`flex min-h-12 w-full items-center gap-3 rounded-md px-3 py-1.5 text-left leading-snug font-semibold transition-colors duration-200 ${i === nay ? "bg-on-box text-box" : "bg-on-box/12 hover:bg-on-box/18"}`}
                                 >
-                                    {d.title}
-                                </Link>
+                                    <span aria-hidden="true" className={`grid size-7 shrink-0 place-items-center rounded-[8px] text-label font-extrabold ${i === nay ? "bg-nhan text-on-nhan" : "bg-on-box/12"}`}>
+                                        {so(p.part)}
+                                    </span>
+                                    <span lang="de" className="min-w-0 break-words">
+                                        {p.title}
+                                    </span>
+                                </button>
                             </li>
                         ))}
                     </ul>
-                </section>
-            )}
-        </Sheet>
+                    {b.tasks.length > 0 && (
+                        <PhanGap ten={t("boDeNoi.deDai")}>
+                            <ul>
+                                {b.tasks.map((d) => (
+                                    <li key={d.id}>
+                                        <Link to={`/noi/${d.id}`} lang="de" className="inline-flex min-h-11 items-center font-semibold text-on-box underline underline-offset-2">
+                                            {d.title}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </PhanGap>
+                    )}
+                </>
+            }
+        >
+            {b.parts.map((p, i) => (
+                <div key={p.part} hidden={i !== nay}>
+                    <Phan ma={b.code} p={p} nhom={b.rubric?.groups.find((n) => n.part === p.part)?.criteria} daLuu={daLuu} />
+                </div>
+            ))}
+            {b.rubric && tong && <KetQuaTuChamBo ma={b.code} bang={b.rubric} tong={tong} daLuu={daLuu} />}
+        </KhungLam>
     );
 }
 
@@ -150,14 +148,14 @@ function Phan({
     return (
         <section
             aria-labelledby={`${id}-p`}
-            className={`border-t border-line ${LE} py-5`}
+            className={`${LE} py-5`}
         >
             <h2 id={`${id}-p`} className="text-title font-bold">
                 {t("boDeNoi.teil", { n: so(p.part) })} ·{" "}
                 <span lang="de">{p.title}</span>
             </h2>
-            {/* Từ máy tính bảng: đề và thẻ gợi ý bên trái, ghi âm bên phải */}
-            <div className="md:grid md:grid-cols-2 md:gap-8">
+            {/* Màn rất rộng: đề và thẻ gợi ý bên trái, ghi âm bên phải */}
+            <div className="xl:grid xl:grid-cols-2 xl:gap-8">
                 <div className="min-w-0">
                     <p lang="de" className="mt-2 max-w-prose whitespace-pre-line">
                         {p.instructions}
@@ -171,7 +169,7 @@ function Phan({
                         <KhoiNoi ds={p.blocks} />
                     </div>
                 </div>
-                <div className="min-w-0 md:-mt-3">
+                <div className="min-w-0 xl:-mt-3">
                     <BuocNoi
                         nay={!daGhi ? 0 : 1}
                         tuCham={!!nhom && nhom.length > 0}

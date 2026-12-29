@@ -27,6 +27,8 @@ import { NUT_GIAY_CHINH, NUT_GIAY_MUC, NUT_GIAY_VIEN, Ray } from '../thi/KhungTh
 import { AnhKyNang } from '../thi/ManPhu';
 
 const KHUNG = 'mx-auto w-full max-w-[38.75rem] px-5';
+/** Trang bìa trên máy tính (29/12): ảnh và nút vào thi bên trái, các phần thi và luật bên phải, thấy hết không phải cuộn. */
+const HAI_COT = 'lg:grid lg:max-w-none lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:px-0';
 
 export function DeLuyen() {
     const { id = '' } = useParams();
@@ -197,9 +199,10 @@ function Bia({ de, taiLai }: { de: DeChiTiet; taiLai: () => void }) {
     const phanDangDo = bai && thi ? (hetPhanThi(bai, thi) ? t('thi.bia.choCham') : t('thi.bia.dangDoPhan', { ten: t(`deLuyen.kyNang.${thi.moDun[bai.mo]?.skill ?? 'read'}`) })) : null;
 
     return (
-        <div className={`${KHUNG} pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-12`}>
-            <div className="relative -mx-5 mb-4 md:mx-0 md:mt-5 md:mb-[22px]">
-                <AnhKyNang kyNang="de" sizes="(min-width: 768px) 620px, 100vw" className="h-[148px] md:h-[200px] md:rounded-[18px]" />
+        <div className={`${KHUNG} ${HAI_COT} pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-12 lg:pb-0`}>
+            <div className="lg:col-start-1 lg:row-start-1">
+            <div className="relative -mx-5 mb-4 md:mx-0 md:mt-5 md:mb-[22px] lg:mt-0">
+                <AnhKyNang kyNang="de" sizes="(min-width: 64rem) 44rem, (min-width: 768px) 620px, 100vw" className="h-[148px] md:h-[200px] md:rounded-[18px] lg:h-[min(24rem,40dvh)]" />
                 <NutVe macDinh="/de-luyen" nhan={t('deLuyen.veDanhSach')} tren="canh" className="absolute top-2.5 left-3" />
             </div>
             <h1 lang="de" className="font-display text-[2.1rem] leading-[1.12] font-extrabold tracking-[-0.02em] break-words md:text-[2.6rem]">
@@ -210,11 +213,13 @@ function Bia({ de, taiLai }: { de: DeChiTiet; taiLai: () => void }) {
                     {soDe}
                 </p>
             )}
+            </div>
 
+            <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
             {thi ? (
                 <>
-                    {moDun.length > 1 && <Ray ds={moDun.map((m) => ({ phut: phutVe(thi, m), o: 'chua' as const }))} className="mt-[22px]" />}
-                    <ol data-phan-thi className={`rounded-[18px] bg-sheet shadow-sheet ${moDun.length > 1 ? 'mt-3' : 'mt-[22px]'}`}>
+                    {moDun.length > 1 && <Ray ds={moDun.map((m) => ({ phut: phutVe(thi, m), o: 'chua' as const }))} className="mt-[22px] lg:mt-0" />}
+                    <ol data-phan-thi className={`rounded-[18px] bg-sheet shadow-sheet ${moDun.length > 1 ? 'mt-3' : 'mt-[22px] lg:mt-0'}`}>
                         {moDun.map((m, k) => (
                             <li key={k} className={`grid grid-cols-[52px_minmax(0,1fr)_auto] items-center gap-3 py-2.5 pr-4 pl-2.5 ${k > 0 ? 'border-t border-line' : ''}`}>
                                 <AnhKyNang kyNang={m.skill} sizes="52px" className="size-[52px] rounded-md" />
@@ -328,6 +333,9 @@ function Bia({ de, taiLai }: { de: DeChiTiet; taiLai: () => void }) {
                 </p>
             )}
 
+            </div>
+
+            <div className="lg:col-start-1 lg:row-start-2">
             {loi && (
                 <div role="alert" className="mt-4">
                     <p className="font-semibold text-danger-ink">{loi.chu}</p>
@@ -359,6 +367,7 @@ function Bia({ de, taiLai }: { de: DeChiTiet; taiLai: () => void }) {
                         )}
                     </>
                 )}
+            </div>
             </div>
 
             {phieu === 'giong' && (

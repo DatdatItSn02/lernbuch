@@ -250,6 +250,10 @@ export const en: TuDien = {
         theoThang: 'On the exam scale: {x} ({a}–{b} points)',
         // 27/12: tên nhóm đề ở danh sách
         kieuTuDo: 'Letters and essays',
+        // 29/12
+        haiMat: 'Text and result',
+        matKetQua: 'Result {x}/{m}',
+        demTren: '{n}/{m} words',
     },
     doc: {
         cauThu: 'Question {i}/{n}',
@@ -316,6 +320,12 @@ export const en: TuDien = {
         baiMau: 'Model answer',
         tuKiem: 'Self-check',
         mucTieu: 'Goal:',
+        // 29/12: từ trước khi đọc, mọi câu hỏi trên một khung
+        tuCanBiet: 'Words to know first',
+        hienHetTu: 'All {n} words',
+        thuTu: 'Show less',
+        daLam: '{x}/{n}',
+        dungTren: '{x} of {n} correct so far',
     },
     nghe: {
         tocDoCham: '0.75×',
@@ -1271,6 +1281,7 @@ export const en: TuDien = {
         dongTim: 'Close search',
         vongBai: '{x}/{n} lessons',
         timThay: '{n} lesson found||{n} lessons found',
+        phanKe: 'Next part',
     },
     deLuyen: {
         tieuDe: 'Practice tests',
@@ -2446,6 +2457,7 @@ export const en: TuDien = {
         tongTuCham: 'Raw score {x}/{m} · converted {y}/{n}',
         chuaDuNhom: 'Score every group to get a converted score.',
         daTuCham: 'self-scored {x}/{m}',
+        cacPhan: 'Parts of this set',
     },
     // Lộ trình học đợt 2: trình học từng bước
     hocBai: {
@@ -2511,6 +2523,12 @@ export const en: TuDien = {
         xemCaBaiTrang: 'See the whole lesson on one page',
         tenThanh: '{ma}. {buoc}',
         tenDem: '{ten} {i}/{m}',
+        // 29/12: trình học hai vùng trên máy tính
+        cacBuoc: 'Steps of this lesson',
+        baiNay: 'This lesson',
+        hienNghia: 'Show meaning',
+        cacTu: 'Words of this lesson',
+        cauHayDung: 'Key phrases',
     },
     // Lộ trình học đợt 4: bài kiểm tra xếp trình độ
     xepTrinhDo: {

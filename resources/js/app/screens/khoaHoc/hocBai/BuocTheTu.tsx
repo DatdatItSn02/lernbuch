@@ -1,6 +1,9 @@
+import { AnhNho, AnhThe } from '../../../components/AnhTu';
 import { DongDang, TuDuc } from '../../../components/Article';
 import { AudioButton } from '../../../components/AudioButton';
 import { MeoGiong } from '../../../components/theTu/MeoGiong';
+import { ChuMd } from '../../../components/VanBanMd';
+import { chuDoc, type TuCuaBai } from '../../../lib/hocBai';
 import type { TheHoc } from '../../../lib/hoc';
 import { cacNghiaHien, dichCau, nghiaChinh } from '../../../lib/luyen';
 import { useStore } from '../../../state/store';
@@ -16,33 +19,32 @@ import { HangThe } from './BuocTuVung';
  */
 export function BuocTheTu({
     cards,
+    tu,
     daCham,
     onCham,
-    body,
-    topic,
-    ve,
 }: {
     cards: TheHoc[];
+    /** Bảng từ của bài: ghi chú của từ ("informal, any time") hiện ở mặt sau thẻ. */
+    tu: TuCuaBai[];
     daCham: ReadonlySet<number>;
     onCham: (id: number) => void;
-    body: string;
-    topic?: { slug: string; name: string };
-    ve: string;
 }) {
     const { settings } = useStore();
     const { toi } = useTaiKhoan();
     const khach = toi?.guest === true;
     const { ghi } = useGhiLuot(null, 'flashcard', false);
     const soDaCham = cards.filter((c) => daCham.has(c.id)).length;
+    const ghiChu = new Map(tu.filter((x) => x.ghiChu !== '').map((x) => [chuDoc(x.de), x.ghiChu]));
     const daTrongHang = (c: TheHoc) => c.box > 0 || daCham.has(c.id);
 
     return (
         <HangThe
             ds={cards}
             khoa={(c) => c.id}
+            anh={(c, lat) => c.image_url && <AnhThe key={c.id} the={c} className={`aspect-auto! shrink-0 rounded-none! transition-[height] duration-300 motion-reduce:transition-none ${lat ? 'h-32 lg:h-[clamp(7rem,18dvh,12rem)]' : 'h-44 lg:h-[clamp(10rem,36dvh,24rem)]'}`} />}
             matTruoc={(c) => (
                 <>
-                    <TuDuc the={c} className="block text-study-word font-bold break-words" />
+                    <TuDuc the={c} className="block text-study-word font-bold break-words lg:text-[clamp(2.25rem,3.2vw,3.5rem)] lg:leading-tight" />
                     <span className="mt-1 block text-ink-2">
                         <DongDang the={c} />
                     </span>
@@ -60,6 +62,11 @@ export function BuocTheTu({
                                 {n}
                             </span>
                         ))}
+                        {ghiChu.has(chuDoc(c.front)) && (
+                            <span className="mt-1 block text-label text-ink-2">
+                                <ChuMd chu={ghiChu.get(chuDoc(c.front)) ?? ''} />
+                            </span>
+                        )}
                         <MeoGiong the={c} className="mt-3" />
                         {c.example?.sentence && (
                             <span className="mt-3 block leading-snug">
@@ -83,10 +90,11 @@ export function BuocTheTu({
                 ghi(c, nho ? 'tot' : 'quen', lucHien);
                 onCham(c.id);
             }}
+            o={(c) => {
+                const l = cacNghiaHien(c, settings.langs)[0];
+                return { tu: <TuDuc the={c} />, nghia: nghiaChinh(c, settings.langs), lang: l, doc: c.front, url: c.audio, anh: <AnhNho the={c} className="size-10! rounded-[8px]!" /> };
+            }}
             hetThem={soDaCham > 0 ? <p className="mt-2">{t('hocBai.daVaoHangOn', { k: so(soDaCham) })}</p> : undefined}
-            body={body}
-            topic={topic}
-            ve={ve}
         />
     );
 }

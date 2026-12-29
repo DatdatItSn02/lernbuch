@@ -9,15 +9,15 @@ import { demThe, tachTen, type CayChuDe, type NhomChuDe } from '../lib/noiDung';
 import { rung } from '../lib/rung';
 import { so, t } from '../i18n';
 import { DongChuDe } from './chuDe/DongChuDe';
-import { XemChuong, XuongXemChuong } from './chuDe/XemChuong';
+import { luoiDong, XemChuong, XuongXemChuong } from './chuDe/XemChuong';
 import { Xuong } from './KhungXuong';
 import { useDongPhieu } from './Phieu';
 import { NutCap, PhieuTrinhDo } from './PhieuTrinhDo';
 import { TaiVeMay } from './TaiVeMay';
 
-/** Nhiều chủ đề hơn chừng này thì dòng thấp lại, và máy tính xếp hai cột. */
+/** Nhiều chủ đề hơn chừng này thì dòng thấp lại. */
 const NHIEU = 6;
-/** Nhiều hơn chừng này (28/12, "Alltag und Themen" có 27): máy tính xếp ba cột hết bề ngang; điện thoại hiện trước chừng này dòng. */
+/** Nhiều hơn chừng này (28/12, "Alltag und Themen" có 27): máy tính xếp ba cột; điện thoại hiện trước chừng này dòng. */
 const RAT_NHIEU = 12;
 const SAN_DIEN_THOAI = 8;
 
@@ -123,7 +123,6 @@ function NhomTheoChuDe({ ds, nay, bo, coTieuDe, onChon }: { ds: NhomChuDe[]; nay
 /** Một nhóm: từng chương với các chủ đề nhỏ của nó. viTri: chương theo địa chỉ hay mở sẵn. */
 function MotNhom({ nhom, viTri, bo }: { nhom: NhomChuDe; viTri: number; bo: string }) {
     const laCau = bo === 'comm';
-    const nhieu = (k: number) => nhom.parents[k].topics.length > NHIEU;
     return (
         <XemChuong
             ds={nhom.parents.map(mucXem)}
@@ -131,8 +130,6 @@ function MotNhom({ nhom, viTri, bo }: { nhom: NhomChuDe; viTri: number; bo: stri
             laChuong={capCuaNhom(nhom) !== null}
             thamSo={(muc) => ({ nhom: nhom.slug, muc })}
             dem={(m) => ({ chu: t(laCau ? 'chuDeL.vongCau' : 'chuDeL.vong', { x: so(m.daHoc), n: so(m.tong) }), doc: t(laCau ? 'chuDeL.daHocCauSr' : 'chuDeL.daHocSr', { x: so(m.daHoc), n: so(m.tong) }) })}
-            rong={nhieu}
-            day={(k) => nhom.parents[k].topics.length > RAT_NHIEU}
             cuoi={(k) => <TaiVeMay slugs={nhom.parents[k].topics.map((cd) => cd.slug)} gon />}
         >
             {(k, tu) => <CacChuDe key={k} chuong={nhom.parents[k]} tu={tu} laCau={laCau} />}
@@ -140,7 +137,7 @@ function MotNhom({ nhom, viTri, bo }: { nhom: NhomChuDe; viTri: number; bo: stri
     );
 }
 
-/** Các chủ đề nhỏ của một chương. Rất nhiều thì điện thoại hiện vài dòng đầu (luôn có dòng nên học lúc này) và nút xem hết. */
+/** Các chủ đề nhỏ của một chương. Giao tiếp: mọi chương cùng ba cột và cùng một dáng dòng (người dùng 29/12), dù 27 hay 5 chủ đề. Rất nhiều thì điện thoại hiện vài dòng đầu (luôn có dòng nên học lúc này) và nút xem hết. */
 function CacChuDe({ chuong, tu, laCau }: { chuong: NhomChuDe['parents'][number]; tu: string; laCau: boolean }) {
     const manRong = useKhopMan(MAN_RONG);
     const [het, setHet] = useState(false);
@@ -149,12 +146,11 @@ function CacChuDe({ chuong, tu, laCau }: { chuong: NhomChuDe['parents'][number];
     const tiep = chuDeTiep(chuong);
     const dau = Math.max(SAN_DIEN_THOAI, topics.findIndex((cd) => cd === tiep) + 3);
     const gap = n > RAT_NHIEU && !manRong && !het && dau < n;
-    const cot = n > RAT_NHIEU ? 'md:grid-cols-2 min-[56rem]:grid-cols-3' : n > NHIEU ? 'md:grid-cols-2' : '';
     return (
         <>
-            <ul className={`grid gap-1.5 ${cot}`}>
+            <ul className={luoiDong(n, laCau || n > RAT_NHIEU)}>
                 {(gap ? topics.slice(0, dau) : topics).map((cd, i) => (
-                    <DongChuDe key={cd.slug} cd={cd} chu={n > 26 ? String(i + 1) : String.fromCharCode(65 + i)} tiep={cd === tiep} thap={n > NHIEU} gon={n > RAT_NHIEU} tu={tu} laCau={laCau} />
+                    <DongChuDe key={cd.slug} cd={cd} chu={n > 26 ? String(i + 1) : String.fromCharCode(65 + i)} tiep={cd === tiep} thap={laCau || n > NHIEU} gon={laCau || n > RAT_NHIEU} tu={tu} laCau={laCau} />
                 ))}
             </ul>
             {gap && (

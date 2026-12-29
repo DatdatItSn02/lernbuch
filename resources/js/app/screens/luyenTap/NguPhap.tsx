@@ -9,14 +9,17 @@ import { KhoiNguPhap, cacPhan, mauCuaBai } from '../../components/KhoiNguPhap';
 import { KhungXuong, Xuong } from '../../components/KhungXuong';
 import { ChuGiaiMau } from '../../components/nguPhap/ChuGiaiMau';
 import { OSo } from '../../components/nguPhap/TieuDeSo';
+import { KhungLam } from '../../components/KhungLam';
 import { NutVe } from '../../components/NutVe';
 import { Sheet } from '../../components/Shell';
 import { LoiTai } from '../../components/TaiNoiDung';
 import type { BaiNguPhap as BaiApi, Chuong } from '../../lib/baiTap';
 import { kemVe, useDuongNay, useVe } from '../../lib/duongVe';
 import { soChuong } from '../../lib/khoaHoc';
+import { MAN_HOC, useKhopMan } from '../../lib/khopMan';
 import { chuMucLuc, danhDauDaDoc, tenBai } from '../../lib/nguPhap';
-import { truyVan } from '../../lib/noiDung';
+import { tachTen, truyVan } from '../../lib/noiDung';
+import { bia, biaChuong } from '../../lib/bia';
 import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
 import { giamChuyenDong, useStore } from '../../state/store';
@@ -68,128 +71,177 @@ export function BaiNguPhap() {
     const dau = bai ? dauBai(bai) : null;
     const ve = useVe();
     const duongNay = useDuongNay();
+    const rong = useKhopMan(MAN_HOC);
+    const [manNay, setManNay] = useState({ slug, i: 0 });
 
-    return (
-        <Sheet className="px-5 py-5 md:px-8 md:py-6">
-            <div className="mx-auto max-w-[760px]">
+    if (!bai || !dau) {
+        return (
+            <Sheet className="px-5 py-5 md:px-8 md:py-6">
                 <NutVe macDinh="/ngu-phap" nhan={t('nguPhap.veDanhSach')} />
-                {!bai || !dau ? (
-                    loi ? (
-                        loi.trangThai === 404 ? (
-                            <p className="mt-6 font-semibold">{t('nguPhap.khongCoBai')}</p>
-                        ) : (
-                            <LoiTai loi={loi} taiLai={taiLai} />
-                        )
-                    ) : (
-                        <XuongBai />
-                    )
-                ) : (
-                    <>
-                        <h1 lang={dau.duc ? 'de' : undefined} className="mt-1 text-headline leading-tight font-bold text-balance">
-                            {dau.ten}
-                        </h1>
-                        {dau.phu && <p className="mt-0.5 text-ink-2">{dau.phu}</p>}
-                        {dau.nhan.length > 0 && (
-                            <ul className="mt-2.5 flex flex-wrap gap-1.5 text-label font-semibold">
-                                {dau.nhan.map((x) => (
-                                    <li key={x} className="rounded-[6px] bg-sunken px-2 py-1">
-                                        {x}
+                {loi ? loi.trangThai === 404 ? <p className="mt-6 font-semibold">{t('nguPhap.khongCoBai')}</p> : <LoiTai loi={loi} taiLai={taiLai} /> : <XuongBai />}
+            </Sheet>
+        );
+    }
+    const nhom = tachPhan(bai.blocks);
+    // Máy tính (29/12): mỗi lúc một điểm, hay hai điểm ngắn cạnh nhau, chọn ở mục lục bên trái; điện thoại vẫn đọc nối tiếp cả bài
+    const man = ghepPhan(nhom);
+    const iMan = Math.min(manNay.slug === slug ? manNay.i : 0, man.length - 1);
+    const hien = rong ? man[iMan] : nhom.map((_, i) => i);
+    const sangMan = (i: number) => {
+        setManNay({ slug, i });
+        window.scrollTo({ top: 0, behavior: giamChuyenDong() ? 'auto' : 'smooth' });
+    };
+    const dauTien = nhom.length > phan.length ? 1 : 0;
+    return (
+        <KhungLam
+            anh={biaChuong(bai.course?.chapter ?? '') ?? bia('lt-ngu-phap')}
+            ve={{ to: '/ngu-phap', nhan: t('nguPhap.veDanhSach') }}
+            ten={dau.ten}
+            langTen={dau.duc ? 'de' : undefined}
+            nhan={dau.nhan}
+            tran
+            hep
+            de={
+                <>
+                    {dau.phu && <p className="mt-1 text-on-box-2">{dau.phu}</p>}
+                    {phan.length > 1 && (
+                        <nav aria-label={t('nguPhap.mucLuc')} className="mt-3.5 max-lg:-mx-5 max-lg:overflow-x-auto max-lg:[scrollbar-width:none]">
+                            <ul lang={xemGoc ? 'vi' : undefined} className="flex w-max gap-1.5 max-lg:px-5 lg:grid lg:w-auto">
+                                {phan.map((p, i) => (
+                                    <li key={p.id}>
+                                        <a
+                                            href={`#${p.id}`}
+                                            lang={p.lang}
+                                            aria-current={rong && hien.includes(i + dauTien) ? 'true' : undefined}
+                                            onClick={(e) => {
+                                                if (!rong) return nhayToi(p.id)(e);
+                                                e.preventDefault();
+                                                sangMan(man.findIndex((g) => g.includes(i + dauTien)));
+                                            }}
+                                            className={`inline-flex min-h-11 w-full items-center gap-2.5 rounded-md py-1.5 pr-3.5 pl-2.5 text-label leading-snug font-semibold transition-colors duration-200 max-lg:whitespace-nowrap ${rong && hien.includes(i + dauTien) ? 'bg-on-box text-box' : 'bg-on-box/10 hover:bg-on-box/18'}`}
+                                        >
+                                            <OSo so={i + 1} className="size-6 rounded-[7px] bg-nhan text-label text-on-nhan" />
+                                            <span className="min-w-0">{chuMucLuc(p.chu)}</span>
+                                        </a>
                                     </li>
                                 ))}
                             </ul>
-                        )}
-                        <ChuGiaiMau mau={mau} className="mt-3.5" />
-
-                        {phan.length > 1 && (
-                            <nav aria-label={t('nguPhap.mucLuc')} className="-mx-5 mt-4 overflow-x-auto overflow-y-hidden [scrollbar-width:none] md:mx-0 [&::-webkit-scrollbar]:hidden">
-                                <ul lang={xemGoc ? 'vi' : undefined} className="flex w-max gap-1.5 px-5 md:w-auto md:flex-wrap md:px-0">
-                                    {phan.map((p, i) => (
-                                        <li key={p.id}>
-                                            <a
-                                                href={`#${p.id}`}
-                                                lang={p.lang}
-                                                onClick={nhayToi(p.id)}
-                                                className="inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-line bg-sheet pr-3 pl-2.5 text-label font-semibold whitespace-nowrap transition-colors duration-200 hover:border-line-strong"
-                                            >
-                                                <OSo so={i + 1} className="size-5.5 rounded-[6px] bg-tim text-label text-on-tim" />
-                                                {chuMucLuc(p.chu)}
-                                            </a>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </nav>
-                        )}
-
-                        <BanDichCuaBai translation={bai.translation ?? null} xemGoc={xemGoc} doi={() => setGoc({ slug, bat: !xemGoc })} />
-                        <article lang={xemGoc ? 'vi' : undefined} className="mt-7 text-pretty">
-                            {coAi && phan.length === 0 && <HoiNguPhap slug={bai.slug} phan={0} ten="" />}
+                        </nav>
+                    )}
+                    <LuyenBai bai={bai} />
+                </>
+            }
+        >
+            <div className="max-md:px-5 max-md:py-5">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                    <ChuGiaiMau mau={mau} />
+                    <BanDichCuaBai translation={bai.translation ?? null} xemGoc={xemGoc} doi={() => setGoc({ slug, bat: !xemGoc })} />
+                </div>
+                {/* 29/12: mỗi điểm ngữ pháp một thẻ; máy tính xếp hai thẻ một hàng, điểm dài thì hết hàng */}
+                <article lang={xemGoc ? 'vi' : undefined} key={rong ? iMan : undefined} className={`mt-3 grid gap-4 text-pretty ${rong ? 'lb-doi' : ''} ${hien.length > 1 ? 'lg:grid-cols-2' : ''}`}>
+                    {coAi && phan.length === 0 && <HoiNguPhap slug={bai.slug} phan={0} ten="" />}
+                    {hien.map((k) => [k, nhom[k]] as const).map(([k, g]) => (
+                        <div key={k} className="min-w-0 rounded-lg border border-line bg-sheet p-4 md:p-6 lg:p-7">
                             <KhoiNguPhap
-                                khoi={bai.blocks}
+                                khoi={g.khoi}
+                                tu={g.tu}
                                 langs={settings.langs}
                                 bocTieuDe={coAi ? (n, ten, tieuDe) => <HoiNguPhap slug={bai.slug} phan={n} ten={ten} tieuDe={tieuDe} /> : undefined}
                             />
-                        </article>
-
-                        <LuyenBai bai={bai} />
-                        <div className="mt-4 flex flex-wrap items-center gap-x-4">
-                            {!toi?.guest && <NutDaDoc key={bai.slug} slug={bai.slug} read={!!bai.read} />}
-                            {bai.id !== undefined && <NutBaoLoi loai="grammar_lesson" ma={bai.id} />}
                         </div>
-
-                        {bai.topics && bai.topics.length > 0 && (
-                            <section aria-labelledby="tu-vung-lien-quan" className="mt-7">
-                                <h2 id="tu-vung-lien-quan" className="font-bold">
-                                    {t('nguPhap.tuVungLienQuan')}
-                                </h2>
-                                <ul className="mt-2 flex flex-wrap gap-2">
-                                    {bai.topics.map((c) => (
-                                        <li key={c.slug}>
-                                            <NutLink to={`/chu-de/${c.slug}`} tu={duongNay}>{c.name}</NutLink>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </section>
+                    ))}
+                </article>
+                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                    {!toi?.guest && <NutDaDoc key={bai.slug} slug={bai.slug} read={!!bai.read} />}
+                    {bai.id !== undefined && <NutBaoLoi loai="grammar_lesson" ma={bai.id} />}
+                    <nav aria-label={t('nguPhap.chuyenBai')} className="ml-auto flex gap-2">
+                        {rong && iMan > 0 ? (
+                            <button type="button" onClick={() => sangMan(iMan - 1)} aria-label={t('hocBai.trangTruoc')} className="grid size-12 place-items-center rounded-md border border-line-strong transition-colors duration-200 hover:bg-sunken">
+                                <ArrowLeft size={18} aria-hidden="true" />
+                            </button>
+                        ) : bai.prev && (
+                            <NutLink to={kemVe(`/ngu-phap/${bai.prev.slug}`, ve)}>
+                                <ArrowLeft size={18} aria-hidden="true" />
+                                {t('nguPhap.baiTruoc')}
+                            </NutLink>
                         )}
-
-                        <nav aria-label={t('nguPhap.chuyenBai')} className="mt-7 flex justify-between gap-3 border-t border-line pt-4">
-                            {bai.prev ? (
-                                <NutLink to={kemVe(`/ngu-phap/${bai.prev.slug}`, ve)}>
-                                    <ArrowLeft size={18} aria-hidden="true" />
-                                    {t('nguPhap.baiTruoc')}
-                                </NutLink>
-                            ) : (
-                                <span />
-                            )}
-                            {bai.next && (
-                                <NutLink to={kemVe(`/ngu-phap/${bai.next.slug}`, ve)}>
-                                    {t('nguPhap.baiSau')}
-                                    <ArrowRight size={18} aria-hidden="true" />
-                                </NutLink>
-                            )}
-                        </nav>
-                    </>
+                        {rong && iMan < man.length - 1 ? (
+                            <button type="button" onClick={() => sangMan(iMan + 1)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-tim px-5 font-bold text-on-tim transition-colors duration-200 hover:bg-tim-strong">
+                                {t('nguPhap.phanKe')}
+                                <ArrowRight size={18} aria-hidden="true" />
+                            </button>
+                        ) : bai.next && (
+                            <NutLink to={kemVe(`/ngu-phap/${bai.next.slug}`, ve)}>
+                                {t('nguPhap.baiSau')}
+                                <ArrowRight size={18} aria-hidden="true" />
+                            </NutLink>
+                        )}
+                    </nav>
+                </div>
+                {bai.topics && bai.topics.length > 0 && (!rong || iMan === man.length - 1) && (
+                    <section aria-labelledby="tu-vung-lien-quan" className="mt-5">
+                        <h2 id="tu-vung-lien-quan" className="font-bold">
+                            {t('nguPhap.tuVungLienQuan')}
+                        </h2>
+                        <ul className="mt-2 flex flex-wrap gap-2">
+                            {bai.topics.map((c) => (
+                                <li key={c.slug}>
+                                    <NutLink to={`/chu-de/${c.slug}`} tu={duongNay}>{tachTen(c.name, '—')[0]}</NutLink>
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
                 )}
             </div>
-        </Sheet>
+        </KhungLam>
     );
 }
 
-/** Việc chính sau khi đọc bài: khối tối cuối bài, một bộ thì một nút, nhiều bộ thì mỗi bộ một dòng. Bài chưa có bộ (trừ bài tra cứu) thì một dòng báo. */
+/** Chia các khối của bài theo tiêu đề phần; phần dài (nhiều chữ hay bảng rộng) chiếm cả hàng. */
+function tachPhan(khoi: BaiApi['blocks']): { khoi: BaiApi['blocks']; tu: number; dai: boolean }[] {
+    const ra: { khoi: BaiApi['blocks']; tu: number; dai: boolean }[] = [];
+    let so = 0;
+    for (const k of khoi) {
+        if (k.t === 'h2' || ra.length === 0) {
+            ra.push({ khoi: [], tu: so, dai: false });
+            if (k.t === 'h2') so++;
+        }
+        ra[ra.length - 1].khoi.push(k);
+    }
+    // Bảng từ bốn cột cũng cần hết bề ngang
+    return ra.map((g) => {
+        const chu = JSON.stringify(g.khoi);
+        return { ...g, dai: chu.length > 1400 || /\\n\|(?:[^|\\]*\|){4,}/.test(chu) };
+    });
+}
+
+/** Các màn trên máy tính: hai phần ngắn liền nhau đi cùng nhau, phần dài đứng riêng. */
+function ghepPhan(ds: { dai: boolean }[]): number[][] {
+    const ra: number[][] = [];
+    for (let i = 0; i < ds.length; i++) {
+        const cap = i + 1 < ds.length && !ds[i].dai && !ds[i + 1].dai;
+        ra.push(cap ? [i, i + 1] : [i]);
+        if (cap) i++;
+    }
+    return ra;
+}
+
+/** Việc chính của bài, nằm trong khối tối đầu bài (29/12: máy tính luôn thấy, không phải cuộn tới cuối): một bộ thì một nút, nhiều bộ thì mỗi bộ một dòng. Bài chưa có bộ (trừ bài tra cứu) thì một dòng báo. */
 function LuyenBai({ bai }: { bai: BaiApi }) {
     const duongNay = useDuongNay();
     const den = (s: { slug: string }) => `/bai-tap/lam${truyVan({ bo: s.slug, n: 20, ve: duongNay })}`;
     if (bai.sets.length === 0) {
-        return bai.role !== undefined && bai.role !== 'reference' ? <p className="mt-9 rounded-[12px] bg-sunken px-4 py-3 text-ink-2">{t('nguPhap.chuaCoLuyen')}</p> : null;
+        return bai.role !== undefined && bai.role !== 'reference' ? <p className="mt-4 text-label text-on-box-2">{t('nguPhap.chuaCoLuyen')}</p> : null;
     }
     const mot = bai.sets.length === 1 ? bai.sets[0] : null;
     return (
-        <section aria-labelledby="luyen-bai" className="mt-9 rounded-lg bg-box p-4.5 text-on-box md:px-6 md:py-5">
-            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <section aria-labelledby="luyen-bai" className="mt-5">
+            <div className="grid gap-2.5">
                 <h2 id="luyen-bai" className="text-title font-bold">
                     {mot ? t('nguPhap.luyenNCau', { n: mot.count }) : t('nguPhap.luyenBaiNay')}
                 </h2>
                 {mot && (
-                    <Link to={den(mot)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-nhan px-5 font-bold text-on-nhan hover:bg-nhan-strong max-sm:w-full">
+                    <Link to={den(mot)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-nhan px-5 font-bold text-on-nhan hover:bg-nhan-strong">
                         {t('nguPhap.lamBaiTap')}
                         <ArrowRight size={20} aria-hidden="true" />
                     </Link>

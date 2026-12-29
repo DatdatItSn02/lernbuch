@@ -10,6 +10,7 @@ import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { useAnDieuHuong } from '../../lib/banPhim';
 import { useDoc, useMocVaoMay } from '../../lib/docDong';
+import { MAN_HOC, useKhopMan } from '../../lib/khopMan';
 import { cauDangPhat, type BaiNgheChiTiet } from '../../lib/nghe';
 import { tiengDich } from '../../lib/soanMd';
 import { tenBaiNghe } from '../../lib/theoChuong';
@@ -69,6 +70,7 @@ function Xem({ bai }: { bai: BaiNgheChiTiet }) {
     const [chon, setChon] = useState(0);
     const [lap, setLap] = useState(false);
     const [tocDo, datTocDo] = useTocDo();
+    const rong = useKhopMan(MAN_HOC);
     // Phím S: qua lại giữa 0,75× và mốc trước đó
     const truocCham = useRef<TocDo>(1);
     // Người học vừa bấm dừng (khi đó không lặp lại); đã phát ít nhất một lần (Phát thì phát tiếp thay vì phát câu)
@@ -171,9 +173,10 @@ function Xem({ bai }: { bai: BaiNgheChiTiet }) {
     const dong = cau.map((c) => ({ id: c.id, ai: c.speaker, chu: c.text, dich: c.translation }));
 
     return (
-        <div className="bg-box text-on-box md:rounded-lg">
+        <div className="lb-cot-canh bg-box text-on-box md:rounded-lg lg:bg-transparent">
             <DauNghe bai={bai} nay="loi-thoai" />
 
+            <div className="lg:flex lg:min-h-0 lg:flex-col lg:overflow-hidden lg:rounded-lg lg:bg-box">
             <div className={bai.kind === 'youtube' ? `bg-sheet text-ink ${LE} py-5` : `mx-auto max-w-[46rem] ${LE} [&_p]:text-on-box-2!`}>
                 <TrinhPhat
                     bai={bai}
@@ -194,7 +197,8 @@ function Xem({ bai }: { bai: BaiNgheChiTiet }) {
                 </p>
             )}
 
-            <div className={`mx-auto max-w-[46rem] ${LE} py-5`}>
+            <div className="lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain lg:[scrollbar-color:var(--color-box-2)_transparent]">
+            <div className={`mx-auto max-w-[46rem] ${LE} py-5 lg:max-w-[58rem]`}>
                 {!coMoc ? (
                     <>
                         <p className="text-on-box-2">{t('nghe.khongMoc')}</p>
@@ -236,8 +240,10 @@ function Xem({ bai }: { bai: BaiNgheChiTiet }) {
                     </>
                 )}
             </div>
+            </div>
             {coMoc && (
                 <MayPhatDay
+                    dinh={!rong}
                     so={cau.length}
                     nay={chon}
                     phan={kyTu / Math.max(1, cau[chon]?.text.length ?? 1)}
@@ -251,6 +257,7 @@ function Xem({ bai }: { bai: BaiNgheChiTiet }) {
                     onLap={doiLap}
                 />
             )}
+            </div>
         </div>
     );
 }

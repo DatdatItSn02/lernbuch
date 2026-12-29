@@ -23,11 +23,11 @@ type Props = Omit<ComponentProps<'li'>, 'children' | 'title'> & {
     kieu?: KieuDong;
     /** Danh sách dài: dòng thấp lại. */
     thap?: boolean;
-    /** Danh sách rất dài (28/12): chưa học thì không có thanh rỗng, ô đầu dòng nhỏ lại. */
+    /** Danh sách rất dài (28/12): ô đầu dòng nhỏ lại. */
     gon?: boolean;
     /** Dòng thứ hai dưới tên. */
     duoi?: ReactNode;
-    /** 0 đến 1; không đưa thì không có thanh. */
+    /** 0 đến 1; chưa học gì thì không vẽ thanh rỗng. */
     tienDo?: number;
     /** Kết quả cuối dòng ("12/42", "16/20"); không có thì chỉ có mũi tên. */
     cuoi?: ReactNode;
@@ -42,11 +42,11 @@ export function DongMuc({ chu, ten, langTen, title, doc, to, state, kieu = 'thuo
     return (
         <li
             {...li}
-            className={`relative flex items-center gap-3 rounded-md border bg-sheet pr-2.5 pl-3 transition-colors duration-200 has-[a:active]:bg-sunken ${gon ? (nut ? 'min-h-11 py-1' : 'min-h-11') : 'py-1.5'} ${gon ? '' : thap ? 'min-h-13' : 'min-h-[3.875rem]'} ${
+            className={`relative flex items-center gap-3 rounded-md border bg-sheet pr-2.5 pl-3 transition-colors duration-200 has-[a:active]:bg-sunken ${gon ? 'min-h-14 py-1' : `py-1.5 ${thap ? 'min-h-13' : 'min-h-[3.875rem]'}`} ${
                 kieu === 'tiep' ? 'border-ink shadow-raised' : 'border-line hover:border-line-strong'
             } ${className}`}
         >
-            <span aria-hidden="true" className={`grid shrink-0 place-items-center font-display font-extrabold tabular-nums ${gon ? 'size-7 rounded-[8px] text-label' : 'size-9 rounded-[10px]'} ${MAU_O[kieu]}`}>
+            <span aria-hidden="true" className={`grid shrink-0 place-items-center font-display font-extrabold tabular-nums ${gon ? 'size-8 rounded-[9px] text-label' : 'size-9 rounded-[10px]'} ${MAU_O[kieu]}`}>
                 {chu}
             </span>
             <span className="min-w-0 flex-1">
@@ -61,7 +61,7 @@ export function DongMuc({ chu, ten, langTen, title, doc, to, state, kieu = 'thuo
                     {doc && <span className="sr-only">, {doc}</span>}
                 </Link>
                 {duoi}
-                {tienDo !== undefined && kieu !== 'khoa' && !(gon && tienDo === 0) && (
+                {!!tienDo && kieu !== 'khoa' && (
                     <span aria-hidden="true" className="mt-1.5 block h-[5px] max-w-37 overflow-hidden rounded-sm bg-line">
                         <span className="block h-full rounded-sm bg-nhan-strong" style={{ width: `${Math.max(0, Math.min(1, tienDo)) * 100}%` }} />
                     </span>

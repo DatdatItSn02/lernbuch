@@ -22,9 +22,11 @@ import { KeChuong } from './KeChuong';
 /** Ngừng đổi chương chừng này thì mới ghi lên địa chỉ (Safari giới hạn số lần đổi địa chỉ, mà vuốt nhanh thì qua nhiều chương). */
 export const CHO_GHI_DUONG_MS = 250;
 
-/** Khung xem trên máy tính: ảnh bìa bên trái, tên và các phần bên phải. Mục nhiều dòng (xếp hai cột) thì nhường chỗ cho cột phải. */
-const KHUNG = 'min-[56rem]:mt-6 min-[56rem]:grid min-[56rem]:items-start min-[56rem]:gap-x-10';
-const COT = { thuong: 'min-[56rem]:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]', het: 'min-[56rem]:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]', mot: 'min-[56rem]:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]', day: 'min-[56rem]:!mt-4 min-[56rem]:grid-cols-[9rem_minmax(0,1fr)] min-[56rem]:gap-x-6' };
+/** Khung xem trên máy tính (29/12): mọi nhóm, mọi chương cùng một bố cục: ảnh bìa bên trái, tên và các phần bên phải, dùng hết bề ngang. */
+const KHUNG = 'min-[56rem]:mt-6 min-[56rem]:grid min-[56rem]:grid-cols-[minmax(17rem,25rem)_minmax(0,1fr)] min-[56rem]:items-start min-[56rem]:gap-x-10';
+/** Các dòng của một chương: ít dòng thì dòng cao, cả cụm cao bằng ảnh; nhiều dòng thì hai, ba cột. */
+export const luoiDong = (n: number, baCot = false) =>
+    `grid gap-1.5 min-[56rem]:gap-2 ${baCot ? 'md:grid-cols-2 xl:grid-cols-3' : n > 4 ? 'md:grid-cols-2' : 'min-[56rem]:min-h-60 min-[56rem]:auto-rows-fr'}`;
 const NUT_QUA = 'grid size-11 shrink-0 place-items-center rounded-md text-ink-2 transition-colors duration-200 hover:bg-sunken hover:text-ink disabled:pointer-events-none disabled:opacity-30';
 
 type Props = {
@@ -37,17 +39,13 @@ type Props = {
     thamSo: (ma: string) => Record<string, string>;
     /** Số cạnh tên ("28/126 từ") và câu cho trình đọc màn hình. */
     dem: (m: MucXem) => { chu: string; doc: string };
-    /** Mục có nhiều dòng: trên máy tính dùng hết bề ngang cột phải. */
-    rong?: (k: number) => boolean;
-    /** Mục có rất nhiều dòng (28/12): trên máy tính ảnh thu nhỏ cạnh tên, các dòng xếp hết bề ngang trang để vừa một màn hình. */
-    day?: (k: number) => boolean;
     /** Nội dung của mục đang chọn; tu là đường quay lại đúng mục này. */
     children: (k: number, tu: string) => ReactNode;
     /** Nút thêm ở cuối hàng dưới (tải về máy). */
     cuoi?: (k: number) => ReactNode;
 };
 
-export function XemChuong({ ds, viTri, laChuong, thamSo, dem, rong, day, children, cuoi }: Props) {
+export function XemChuong({ ds, viTri, laChuong, thamSo, dem, children, cuoi }: Props) {
     const [, setParams] = useSearchParams();
     const { pathname, state } = useLocation();
     const [k, setK] = useState(viTri);
@@ -89,8 +87,6 @@ export function XemChuong({ ds, viTri, laChuong, thamSo, dem, rong, day, childre
         setDoc(ds[i].ten);
     };
 
-    const het = rong?.(k) ?? false;
-    const kin = manRong && (day?.(k) ?? false);
     const so_ = dem(muc);
     const doc_ = (m: MucXem) => dem(m).doc;
     const tenKe = t(laChuong ? 'chuDeL.tatCa' : 'chuDeL.tatCaMuc');
@@ -124,7 +120,7 @@ export function XemChuong({ ds, viTri, laChuong, thamSo, dem, rong, day, childre
     );
 
     const thanh = n > 1 && (
-        <div className={`flex items-center gap-1.5 ${kin ? '' : 'mt-2 min-[56rem]:mt-2.5'}`}>
+        <div className="mt-2 flex items-center gap-1.5 min-[56rem]:mt-2.5">
             {manRong && truoc}
             <ThanhDoan
                 xong={ds.map(xongMuc)}
@@ -142,17 +138,17 @@ export function XemChuong({ ds, viTri, laChuong, thamSo, dem, rong, day, childre
             {/* Mở một dòng khi địa chỉ chưa kịp ghi chương vừa vuốt tới: ghi ngay, để nút lùi về đúng chương này */}
             <section
                 ref={khung}
-                className={`min-w-0 scroll-mt-44 ${KHUNG} ${kin ? COT.day : n === 1 ? COT.mot : het ? COT.het : COT.thuong}`}
+                className={`min-w-0 scroll-mt-44 ${KHUNG}`}
                 onClickCapture={(e) => (e.target as Element).closest('a') && ghiDuong()}
             >
-                <div className={`min-w-0 ${kin ? '' : 'min-[56rem]:sticky min-[56rem]:top-24'}`}>
+                <div className="min-w-0 min-[56rem]:sticky min-[56rem]:top-24">
                     {n > 1 && <DaiChuong ds={ds} k={k} onChon={chon} />}
                     <div
                         key={`bia-${muc.ma}`}
                         className={`lb-doi relative aspect-video overflow-hidden rounded-lg shadow-sheet min-[56rem]:aspect-[16/10] ${n > 1 ? 'max-[56rem]:hidden' : 'max-[56rem]:mx-auto max-[56rem]:mt-3 max-[56rem]:w-[60vw]'}`}
                     >
                         <BiaLon b={muc.bia} nhan={muc.nhan} sizes="(min-width: 56rem) 30rem, 100vw" uuTien />
-                        {muc.bia && n > 1 && !kin && (
+                        {muc.bia && n > 1 && (
                             <span
                                 aria-hidden="true"
                                 className={`absolute top-3.5 left-3.5 grid h-9 min-w-9 place-items-center rounded-[10px] px-2 font-display text-title font-extrabold tabular-nums shadow-[0_1px_5px_rgb(15_18_28/0.3)] max-[56rem]:hidden ${
@@ -163,13 +159,13 @@ export function XemChuong({ ds, viTri, laChuong, thamSo, dem, rong, day, childre
                             </span>
                         )}
                     </div>
-                    {!kin && thanh}
+                    {thanh}
                     <p aria-live="polite" className="sr-only">
                         {doc}
                     </p>
                 </div>
-                <div key={muc.ma} className={kin ? 'contents' : 'min-w-0'}>
-                    <div className={`lb-doi mt-3.5 flex flex-wrap items-baseline justify-between gap-x-3 min-[56rem]:mt-0 min-[56rem]:items-center ${kin ? 'min-w-0 self-center' : ''}`}>
+                <div key={muc.ma} className="min-w-0">
+                    <div className="lb-doi mt-3.5 flex flex-wrap items-baseline justify-between gap-x-3 min-[56rem]:mt-0 min-[56rem]:items-center">
                         <h2
                             ref={tieuDe}
                             tabIndex={-1}
@@ -184,9 +180,8 @@ export function XemChuong({ ds, viTri, laChuong, thamSo, dem, rong, day, childre
                         </span>
                         <span className="sr-only">{so_.doc}</span>
                         {manRong && cuoi?.(k)}
-                        {kin && <div className="-ml-2.5 w-full"><div className="max-w-sm">{thanh}</div></div>}
                     </div>
-                    <div className={`lb-doi mt-3 [animation-delay:40ms] min-[56rem]:mt-4 ${kin ? 'col-span-2' : ''}`}>{children(k, tu)}</div>
+                    <div className="lb-doi mt-3 [animation-delay:40ms]">{children(k, tu)}</div>
                     {!manRong && (
                         <div className="lb-doi mt-2 flex flex-wrap items-center justify-end gap-1 [animation-delay:80ms]">
                             {n > 1 && (
@@ -246,7 +241,7 @@ function TrongPhieu({ onChon, ...con }: { ds: MucXem[]; k: number; onChon: (k: n
 export function XuongXemChuong() {
     return (
         <KhungXuong>
-            <div className={`${KHUNG} ${COT.thuong}`}>
+            <div className={`${KHUNG}`}>
                 <div>
                     <Xuong className="mx-auto mt-3.5 aspect-video w-[60vw] max-w-[23rem] rounded-[16px] min-[56rem]:mx-0 min-[56rem]:mt-0 min-[56rem]:aspect-[16/10] min-[56rem]:w-full min-[56rem]:max-w-none min-[56rem]:rounded-lg" />
                     <Xuong className="mt-4 h-1.5" />

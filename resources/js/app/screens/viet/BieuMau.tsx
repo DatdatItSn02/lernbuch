@@ -57,7 +57,7 @@ export function BieuMau({ de }: { de: DeVietChiTiet }) {
             {kq?.fields ? (
                 <section
                     aria-labelledby={`${id}-kq`}
-                    className={`border-t border-line ${LE} py-5`}
+                    className={`${LE} py-5`}
                 >
                     <h2
                         id={`${id}-kq`}
@@ -67,7 +67,7 @@ export function BieuMau({ de }: { de: DeVietChiTiet }) {
                     >
                         {t("baiViet.tong", { x: so(kq.score), m: so(kq.max) })}
                     </h2>
-                    <ul className="mt-3 divide-y divide-line">
+                    <ul className="mt-3 grid gap-x-8 md:grid-cols-2 [&>li]:border-b [&>li]:border-line">
                         {kq.fields.map((f) => (
                             <li
                                 key={f.id}
@@ -123,12 +123,12 @@ export function BieuMau({ de }: { de: DeVietChiTiet }) {
                 <form
                     onSubmit={(e) => void nop(e)}
                     noValidate
-                    className={`border-t border-line ${LE} py-5`}
+                    className={`${LE} py-5`}
                 >
                     <h2 className="text-title font-bold">
                         {t("baiViet.oBieuMau")}
                     </h2>
-                    <div className="mt-3 grid max-w-prose gap-4">
+                    <div className="mt-4 grid gap-4 md:grid-cols-2 lg:gap-x-6 lg:gap-y-5 [&_[data-hang-phim]]:hidden [&_div:focus-within>[data-hang-phim]]:block">
                         {cacO.map((o) => (
                             <div key={o.id}>
                                 <label
@@ -149,7 +149,7 @@ export function BieuMau({ de }: { de: DeVietChiTiet }) {
                                             [o.id]: e.target.value,
                                         }))
                                     }
-                                    className="mt-1 block min-h-11 w-full rounded-md border border-line-strong bg-paper px-3"
+                                    className="mt-1.5 block min-h-13 w-full rounded-md border border-line-strong bg-paper px-3.5 lg:text-[1.0625rem]"
                                 />
                                 <DuoiO oId={`${id}-${o.id}`} giaTri={giaTri[o.id] ?? ""} />
                             </div>

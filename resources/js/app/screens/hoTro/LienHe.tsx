@@ -19,13 +19,15 @@ export default function LienHe() {
     const ds = useApi<{ data: YeuCau[] }>('/lien-he');
 
     return (
-        <Sheet className="mx-auto max-w-[720px] px-5 py-6 md:px-8">
+        <Sheet className="px-5 py-6 md:px-8 lg:grid lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-x-12 lg:py-8">
+            <div>
             <h1 className="text-headline font-bold">{t('hoTro.lienHe')}</h1>
             <p className="mt-2 text-ink-2">{t('hoTro.lienHeMoTa')}</p>
 
             {laKhachChung(toi) ? <p className="mt-6 font-semibold">{t(toi?.shared ? 'hoTro.khachXemThu' : 'hoTro.khachDangNhap')}</p> : <FormYeuCau onDaGui={ds.taiLai} />}
+            </div>
 
-            <section aria-labelledby="yeu-cau-cua-ban" className="mt-10 border-t border-line pt-6">
+            <section aria-labelledby="yeu-cau-cua-ban" className="mt-10 border-t border-line pt-6 lg:mt-0 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">
                 <h2 id="yeu-cau-cua-ban" className="text-title font-bold">
                     {t('hoTro.yeuCauCuaBan')}
                 </h2>

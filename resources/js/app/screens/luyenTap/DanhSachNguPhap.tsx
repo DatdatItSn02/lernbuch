@@ -4,7 +4,7 @@ import { useDeferredValue, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Link, useSearchParams } from 'react-router';
 import { DongMuc } from '../../components/chuDe/DongMuc';
-import { XemChuong, XuongXemChuong } from '../../components/chuDe/XemChuong';
+import { luoiDong, XemChuong, XuongXemChuong } from '../../components/chuDe/XemChuong';
 import { TaiChuong } from '../../components/TaiChuong';
 import { LoiTai } from '../../components/TaiNoiDung';
 import { ChonCapXem } from '../../components/thuVien/ChonCapXem';
@@ -120,7 +120,7 @@ function CacBai({ muc, nhom, daDoc, tu }: { muc: MucKyNang<BaiNguPhapTomTat>; nh
             {xep.map((x) => (
                 <div key={x.ten ?? '-'} className="not-first:mt-4">
                     {x.ten && <h3 className="mb-1.5 text-label font-bold text-ink-2">{x.ten}</h3>}
-                    <ul className="grid gap-1.5">
+                    <ul className={luoiDong(x.bai.length)}>
                         {x.bai.map((b) => {
                             const chu = chuBaiNguPhap(b);
                             const den = `/ngu-phap/${b.slug}`;

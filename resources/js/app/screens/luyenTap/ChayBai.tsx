@@ -479,7 +479,7 @@ function MotCau({
                 <DaySo c={c} ds={day} daGo={soTu(go)} manh={manh} />
             ) : (
                 c.prompt && (
-                    <p lang="de" className="mt-2 font-display text-headline font-bold break-words [&_span]:border-on-box">
+                    <p lang="de" className="mt-2 font-display text-headline font-bold break-words lg:text-[2.125rem] lg:leading-tight [&_span]:border-on-box">
                         <De chu={c.prompt} />
                     </p>
                 )
@@ -498,7 +498,7 @@ function MotCau({
     );
 
     return (
-        <main className="mx-auto flex w-full max-w-[640px] flex-1 flex-col px-5 pt-4 pb-48 md:px-1">
+        <main data-tra-loi className="mx-auto flex w-full max-w-[640px] flex-1 flex-col px-5 pt-4 pb-48 md:px-1">
             {khungDe && createPortal(deBai, khungDe)}
             {c.ngCanhBo && (
                 <section aria-label={t('lamBai.docTruoc')} className="mb-4 rounded-md border border-line bg-sheet px-5 py-4" data-ngu-canh-bo>
@@ -519,7 +519,7 @@ function MotCau({
 
                     <div className={c.truoc ? 'mt-3' : ''}>
                         {tn ? (
-                            <div role="group" aria-label={t('lamBai.cacDapAn')} className="grid gap-2">
+                            <div role="group" aria-label={t('lamBai.cacDapAn')} className="grid gap-2 lg:gap-3">
                                 {(c.options ?? []).map((chu, i) => {
                                     const laDung = kq !== null && c.answers.includes(chu);
                                     const laSai = kq?.chon === i && !laDung;
@@ -530,7 +530,7 @@ function MotCau({
                                             onClick={() => tra(chu, i)}
                                             disabled={kq !== null}
                                             aria-keyshortcuts={String(i + 1)}
-                                            className={`flex min-h-12 items-center gap-3 rounded-md border-[1.5px] px-3 py-2 text-left transition-colors duration-200 ${
+                                            className={`flex min-h-12 items-center gap-3 rounded-md border-[1.5px] px-3 py-2 text-left lg:min-h-16 lg:gap-4 lg:px-5 lg:text-[1.1875rem] lg:font-semibold transition-colors duration-200 ${
                                                 laDung ? 'border-success-ink bg-gp-meo-nen font-bold' : laSai ? 'border-danger bg-danger-tint' : 'border-line bg-sheet hover:border-line-strong hover:bg-sunken'
                                             } disabled:cursor-default`}
                                         >
@@ -714,6 +714,8 @@ export function ChayBai({
         onXong: (kq: { dung: number; tong: number; sai: number }) => void;
         /** Đợt 18a: nút đóng, tiến độ, nút xem cả bài của trình học, đặt trên dải ảnh. */
         dau?: ReactNode;
+        /** Ảnh cạnh câu hỏi (tên ở lib/bia.ts). */
+        anh?: string;
     };
 }) {
     const navigate = useNavigate();
@@ -773,18 +775,21 @@ export function ChayBai({
 
     return (
         // Lộ trình học đợt 5: nhúng thì nằm trong khung của trình học (không chiếm cả màn, không nền riêng)
-        <div className={nhung ? 'flex flex-1 flex-col text-ink' : 'flex min-h-dvh flex-col bg-paper text-ink'}>
+        <div className={nhung ? `${het ? '' : 'lb-hai'} flex flex-1 flex-col text-ink` : `${het ? '' : 'lb-hai'} flex min-h-dvh flex-col bg-paper text-ink`}>
             {!het && (
                 <CanhBai
-                    ten="lt-bai-tap"
+                    ten={nhung?.anh ?? 'lt-bai-tap'}
                     dau={
-                        nhung ? (
+                        nhung?.dau ? (
                             nhung.dau
                         ) : (
                             <>
-                                <Link to={ve} aria-label={t('lamBai.thoat')} className={NUT_TREN_CANH}>
-                                    <X size={24} aria-hidden="true" />
-                                </Link>
+                                {/* Nhúng trong trình học trên máy tính: nút rời bài nằm ở cột các bước */}
+                                {!nhung && (
+                                    <Link to={ve} aria-label={t('lamBai.thoat')} className={NUT_TREN_CANH}>
+                                        <X size={24} aria-hidden="true" />
+                                    </Link>
+                                )}
                                 <div
                                     role="progressbar"
                                     aria-label={t('lamBai.tienDo')}
@@ -821,7 +826,7 @@ export function ChayBai({
                     <DongXu daGui={daGui} />
                 </main>
             ) : (
-                <main className="mx-auto w-full max-w-[640px] flex-1 pb-6">
+                <main className="lb-hai-xong mx-auto w-full max-w-[640px] flex-1 pb-6">
                     {/* Đợt 12: màn tổng kết có ảnh ăn mừng (design/mau/xong-phien.html); đúng hết thì bản lớn */}
                     <MungXong
                         bia={bia('dinh-nui')}
@@ -837,7 +842,7 @@ export function ChayBai({
                         dong={{ to: ve }}
                         tenDong={t('lamBai.thoat')}
                     />
-                    <div className="px-5 pt-3.5 md:px-0">
+                    <div className="px-5 pt-3.5 md:px-0" data-xong-chi-tiet>
                     {tinh.length > 0 && (
                         <OSoLieu
                             ds={[

@@ -715,7 +715,7 @@ function VongGhep({ muc, langs, onCham, onTiep }: { muc: MucGhep; langs: Langs; 
             daNoi ? 'border-transparent bg-gp-meo-nen' : dangRung ? 'border-danger bg-danger-tint' : dangChon ? 'border-ink bg-tim-tint font-bold' : 'border-line bg-sheet hover:border-line-strong hover:bg-sunken'
         }`;
     return (
-        <main className="mx-auto flex w-full max-w-[720px] flex-1 flex-col px-4 pt-6 pb-16">
+        <main className="mx-auto flex w-full max-w-[720px] flex-1 lg:max-w-[60rem] flex-col px-4 pt-6 pb-16">
             <h1 className="text-title font-bold">{t('luyen.hoiMatch')}</h1>
             <div className="mt-4 grid grid-cols-2 gap-3">
                 <div role="group" aria-label={t('luyen.cotTu')} className="grid content-start gap-2">

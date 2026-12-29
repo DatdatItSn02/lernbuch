@@ -16,13 +16,16 @@ export const LOP_NGHIA = 'mt-0.5 block text-label leading-snug break-words text-
 /** Phần bấm phủ hết ô, trừ nút nghe nằm trên. */
 export const PHU_O = "after:absolute after:inset-0 after:content-['']";
 
-/** Mức thuộc của một từ (0 đến 5) thành năm vạch: một lần nhớ đúng là thêm một vạch. */
+/**
+ * Mức thuộc của một từ (0 đến 5): một thanh liền, dài thêm sau mỗi lần nhớ đúng. Từ chưa học thì không vẽ gì (người dùng 29/12: "không hiển thị
+ * chấm đứt"), chỉ trình đọc màn hình nghe "chưa học".
+ */
 export function VachThuoc({ muc }: { muc: number }) {
+    const nhan = muc > 0 ? t('chuDeL.mucThuoc', { n: muc }) : t('tienDoThe.chuaHoc');
+    if (muc <= 0) return <span data-muc={0} className="sr-only">{nhan}</span>;
     return (
-        <span role="img" aria-label={muc > 0 ? t('chuDeL.mucThuoc', { n: muc }) : t('tienDoThe.chuaHoc')} data-muc={muc} className="mt-1.5 flex gap-0.5">
-            {[1, 2, 3, 4, 5].map((i) => (
-                <i key={i} className={`h-1 w-3.5 rounded-[2px] ${i <= muc ? 'bg-nhan-strong' : 'bg-line'}`} />
-            ))}
+        <span role="img" aria-label={nhan} data-muc={muc} className="mt-1.5 block h-1 w-20 overflow-hidden rounded-[2px] bg-line">
+            <span className="block h-full rounded-[2px] bg-nhan-strong" style={{ width: `${Math.min(5, muc) * 20}%` }} />
         </span>
     );
 }

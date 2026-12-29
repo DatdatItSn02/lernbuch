@@ -138,7 +138,7 @@ export function Header(props: { onExit: () => void; pos: number; total: number; 
     // Giao diện L, đợt 4b: phần đầy chạy bằng transform; đợt 12: nút thoát bo góc, không tròn
     return (
         <>
-            <header className="mx-auto flex w-full max-w-[640px] items-center gap-4 px-4 pt-3 pb-2">
+            <header className="mx-auto flex w-full max-w-[640px] items-center gap-4 px-4 pt-3 pb-2 lg:max-w-[60rem]">
                 <button
                     type="button"
                     onClick={onExit}
@@ -274,7 +274,7 @@ export function Summary(props: {
     const tenKe = ke ? tachTen(ke.name, '—')[0] : '';
 
     return (
-        <main className="mx-auto w-full max-w-[640px] flex-1 pb-6">
+        <main className="lb-hai-xong mx-auto w-full max-w-[640px] flex-1 pb-6">
             <MungXong
                 bia={biaTheoChuDe(chuDe) ?? bia('dinh-nui')}
                 tua={xongChuDe ? t('xongL.xongChuDe') : t('hoc.xongPhien')}
@@ -284,7 +284,7 @@ export function Summary(props: {
                 dong={{ onClick: onExit }}
                 tenDong={t('xongL.dong')}
             />
-            <div className="px-4 pt-3.5 md:px-0">
+            <div className="px-4 pt-3.5 md:px-0" data-xong-chi-tiet>
                 <OSoLieu
                     ds={[
                         { so: stats.total, nhan: t('xongL.theDaHoc') },
@@ -418,7 +418,7 @@ export function BaoKetQua({ diem, chu, phu }: { diem: 0 | 1 | 2 | null; chu: str
 export function NutDay({ onClick, children, nutRef, disabled = false }: { onClick: () => void; children: ReactNode; nutRef?: Ref<HTMLButtonElement>; disabled?: boolean }) {
     return (
         <footer data-an-khi-go className="fixed inset-x-0 bottom-0 border-t border-line bg-sheet pb-[env(safe-area-inset-bottom)]">
-            <div className="mx-auto max-w-[640px] px-4 py-3">
+            <div className="mx-auto max-w-[640px] px-4 py-3 lg:max-w-[60rem]">
                 <button
                     ref={nutRef}
                     type="button"
@@ -441,7 +441,7 @@ export function DaiKetQua({ tinh = false, diem, chu, phu, onTiep, nutRef, childr
             data-dai-ket-qua={diem}
             className={`${tinh ? 'shrink-0 md:rounded-b-lg' : 'fixed inset-x-0 bottom-0 z-10'} pb-[env(safe-area-inset-bottom)] ${diem === 2 ? 'bg-[oklch(43%_0.09_165)] text-[oklch(97.5%_0.008_75)]' : 'bg-box text-on-box'}`}
         >
-            <div className="mx-auto flex max-w-[640px] items-center gap-3 px-4 py-3">
+            <div className="mx-auto flex max-w-[640px] items-center gap-3 px-4 py-3 lg:max-w-[60rem]">
                 <div role="status" className="lb-len min-w-0 flex-1">
                     <p className="flex items-center gap-2 font-display text-title font-extrabold">
                         <Icon size={20} strokeWidth={3} aria-hidden="true" className="shrink-0" />

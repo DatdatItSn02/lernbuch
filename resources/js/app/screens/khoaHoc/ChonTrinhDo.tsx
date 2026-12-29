@@ -7,6 +7,15 @@ import { datTrinhDo, type HocTiep } from '../../lib/khoaHoc';
 import { TEN_CAP } from '../../lib/noiDung';
 import { t, type Khoa } from '../../i18n';
 
+const ANH_CHANG: Record<number, string> = {
+    1: '/img/chang/0-800.jpg',
+    2: '/img/chang/1-800.jpg',
+    3: '/img/chang/2-800.jpg',
+    4: '/img/chang/3-800.jpg',
+    5: '/img/chang/4-800.jpg',
+    6: '/anh/bia/dinh-nui-600.jpg',
+};
+
 export function ChonTrinhDo({ cac, khoaCap, onXong }: { cac: number[]; khoaCap: Set<number>; onXong: (level: number | null, next: HocTiep | null) => void }) {
     const uid = useId();
     const [chon, datChon] = useState<number | null>(cac.length > 0 ? Math.min(...cac) : null);
@@ -32,12 +41,14 @@ export function ChonTrinhDo({ cac, khoaCap, onXong }: { cac: number[]; khoaCap: 
         <form onSubmit={(e) => void gui(e)}>
             <fieldset>
                 <legend className="font-display text-headline font-bold">{t('khoaHoc.chonTrinhDo')}</legend>
-                <div className="mt-4 grid gap-2.5 md:grid-cols-2 md:gap-3.5">
+                <div className="mt-4 grid gap-2.5 md:grid-cols-2 md:gap-3.5 lg:mt-5 lg:grid-cols-3 lg:gap-5">
                     {cac.map((cap) => (
                         <label
                             key={cap}
-                            className={`flex min-h-19 cursor-pointer items-center gap-3.5 rounded-lg border-[1.5px] px-4 py-3 ${chon === cap ? 'border-ink bg-tim-tint' : 'border-line bg-sheet hover:border-line-strong'}`}
+                            className={`flex min-h-19 cursor-pointer flex-wrap items-center gap-x-3.5 overflow-hidden rounded-lg border-[1.5px] px-4 py-3 transition-shadow duration-200 lg:pt-0 lg:pb-4 ${chon === cap ? 'border-ink bg-tim-tint shadow-raised' : 'border-line bg-sheet hover:border-line-strong hover:shadow-sheet'}`}
                         >
+                            {/* 29/12: sáu chặng là sáu ảnh từ thung lũng lên đỉnh, như lộ trình ở trang giới thiệu; điện thoại chỉ có chữ cho gọn */}
+                            <span aria-hidden="true" className="-mx-4 mb-4 hidden h-[clamp(7rem,19dvh,12rem)] basis-[calc(100%+2rem)] bg-sunken bg-cover bg-center lg:block" style={{ backgroundImage: `url(${ANH_CHANG[cap] ?? ANH_CHANG[1]})` }} />
                             <input type="radio" name={`${uid}-cap`} value={cap} checked={chon === cap} onChange={() => datChon(cap)} className="size-5 shrink-0 accent-ink" />
                             <b className="w-10 shrink-0 font-display text-headline leading-none font-bold">{TEN_CAP[cap] ?? cap}</b>
                             <span className="min-w-0 flex-1 text-label leading-snug">

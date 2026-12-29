@@ -16,7 +16,7 @@ import { so, t, type Khoa } from '../../i18n';
 import { LOP_NUT_CHINH, LOP_NUT_PHU, NutLink } from '../luyenTap/chung';
 import { ThanhDoan } from '../../components/ThanhDoan';
 
-const KHUNG = 'mx-auto w-full max-w-xl px-5';
+const KHUNG = 'mx-auto w-full max-w-xl px-5 lg:max-w-4xl';
 const LINK = 'inline-flex min-h-11 items-center font-semibold underline underline-offset-2';
 
 type DangLam = { level: number; cau: CauBaiTap[]; need: number; vt: number; dung: number; sai: number };
@@ -144,9 +144,11 @@ export function XepTrinhDo() {
                 {c && dang && <p className="mt-1 text-label text-ink-2">{t('xepTrinhDo.viTri', { cap: tenCap(dang.level), i: so(dang.vt + 1), n: so(dang.cau.length) })}</p>}
             </header>
 
-            <main className={`${KHUNG} flex-1 pt-3 pb-8`}>
+            <main className={`${KHUNG} flex-1 pt-3 pb-8 lg:flex lg:flex-col lg:justify-center lg:text-[1.125rem]`}>
                 {buoc === 'mo-dau' && (
-                    <>
+                    <div className="lg:grid lg:grid-cols-2 lg:items-center lg:gap-12">
+                        <div aria-hidden="true" className="mb-5 h-40 rounded-lg bg-sunken bg-cover bg-center lg:mb-0 lg:h-[min(28rem,56dvh)]" style={{ backgroundImage: 'url(/img/chang/2-1600.jpg)' }} />
+                        <div>
                         <h1 className="text-headline font-bold">{t('xepTrinhDo.tieuDe')}</h1>
                         <p className="mt-2">{t('xepTrinhDo.moTa')}</p>
                         <ul className="mt-3 list-disc space-y-1 pl-5 text-ink-2">
@@ -162,7 +164,8 @@ export function XepTrinhDo() {
                                 {t('xepTrinhDo.tuChon')}
                             </Link>
                         </div>
-                    </>
+                        </div>
+                    </div>
                 )}
 
                 {buoc === 'dang-tai' && (loi ? <LoiTai loi={loi.loi} taiLai={() => void tai(loi.cap, vong)} /> : <DangTai />)}
@@ -191,7 +194,7 @@ export function XepTrinhDo() {
                             </p>
                         )}
                         <fieldset>
-                            <legend ref={de} tabIndex={-1} lang="de" className="text-title font-bold break-words outline-none">
+                            <legend ref={de} tabIndex={-1} lang="de" className="text-title font-bold break-words outline-none lg:text-[2.125rem] lg:leading-tight">
                                 {tachDe(c.prompt).map((m, i) =>
                                     m.kieu === 'dam' ? (
                                         <strong key={i}>{m.chu}</strong>
@@ -205,11 +208,11 @@ export function XepTrinhDo() {
                                     ),
                                 )}
                             </legend>
-                            <div className="mt-4 flex flex-col gap-2">
+                            <div className="mt-4 grid gap-2 lg:mt-8 lg:grid-cols-2 lg:gap-3">
                                 {(c.options ?? []).map((o) => (
                                     <label
                                         key={o}
-                                        className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-md border px-4 py-3 ${chon === o ? 'border-ink' : 'border-line'}`}
+                                        className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-md border-[1.5px] bg-sheet px-4 py-3 font-semibold transition-colors duration-200 lg:min-h-16 ${chon === o ? 'border-ink bg-tim-tint' : 'border-line hover:border-line-strong'}`}
                                     >
                                         <input
                                             type="radio"
