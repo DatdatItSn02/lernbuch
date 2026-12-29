@@ -1090,7 +1090,7 @@ dat	pest	-	tests/Feature/CauSaiTest.php	trả lời đúng hai lần liền thì
 dat	pest	-	tests/Feature/CauSaiTest.php	phân trang 20 câu, trang quá số trang thì về trang cuối
 dat	pest	-	tests/Feature/CauSaiTest.php	giao diện tiếng Anh: giải thích có bản dịch máy thì có cờ mt; chưa dịch thì vi
 dat	pest	-	tests/Feature/CauSaiTest.php	lỗi: câu chưa làm 404, thiếu dismissed 422, khách xem thử 403
-dat	pest	-	tests/Feature/ChangTest.php	sáu chặng: ảnh hai cỡ có file thật, điểm giữ trong 0–100, câu tiếng Đức có file đọc sẵn; cấp lạ thì không có gì
+dat	pest	-	tests/Feature/ChangTest.php	sáu chặng: một ảnh dãy núi đủ các cỡ, đúng tỉ lệ; câu tiếng Đức có file đọc sẵn; cấp lạ thì không có gì
 dat	pest	-	tests/Feature/ChangTest.php	public/am-thanh chỉ có file của các câu đang dùng: đổi câu thì tạo file mới và bỏ file cũ
 dat	pest	-	tests/Feature/ChangTest.php	mọi chuỗi __() của trang công khai và các thành phần dùng chung có bản tiếng Anh; khoá gia.* có ở cả hai tiếng
 dat	pest	-	tests/Feature/ChangTest.php	lang/vi/gia.php và lang/en/gia.php có cùng khoá
