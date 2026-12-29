@@ -1,13 +1,19 @@
 workflow: nhap-lernweb  job: nhap-lernweb  status: success
-commit: a0756c268dc5182843a52d8ce7276bc9cfd7757f  ref: main  run: 52561979286
+commit: a0756c268dc5182843a52d8ce7276bc9cfd7757f  ref: main  run: 52562166445
 
 
 ----- cuối log -----
-== app:nhap-lernweb ban-dich (ghi, nháp: khong), bản 20261228125830-2bcb64a
-Gói ban-dich: /home/lernbuch/lernbuch/releases/20261228125830-2bcb64a/database/data/ban-dich (trong mã nguồn; không đọc /home/lernbuch/lernbuch/shared/lernweb/lo-trinh)
-Đọc được: manh_vi 34.326
+== app:nhap-lernweb viet (ghi, nháp: khong), bản 20261228125830-2bcb64a
+Gói viet: /home/lernbuch/lernbuch/shared/lernweb/schreiben/Lernweb_Schreiben_A1-C2_v4.json
+Đọc được: bang_tieu_chi 16 · de 97 · de form 6 · cap A1 16 · de free 85 · cap A2 16 · cap B1 18 · cap B2 17 · cap C1 15 · de rewrite 6 · cap C2 15 · bo_dich 60 · cau_dich 3.000 · dap_an_dich 6.127 · de_luyen 90 · de_luyen A1 15 · phan_de_luyen 195 · de_luyen A2 15 · de_luyen B1 15 · de_luyen B2 15 · de_luyen C1 15 · de_luyen C2 15 · cau_khong_con_trong_file 0
+Nguồn: lernweb-schreiben (đã có, quyền dùng allowed)
 Đã ghi vào database:
-  Bản dịch tiếng Việt của nội dung tiếng Anh: mới 27.416, sửa 0, giữ nguyên 6.910
+  Bảng tiêu chí: mới 0, sửa 0, giữ nguyên 16
+  Đề viết: mới 0, sửa 0, giữ nguyên 97
+  Bộ dịch: mới 0, sửa 60, giữ nguyên 0
+  Câu dịch: mới 0, sửa 0, giữ nguyên 3.000
+  Đề luyện: mới 0, sửa 0, giữ nguyên 90
+  Phần của đề luyện: mới 0, sửa 0, giữ nguyên 195
 == app:soat-cap
 == A1
   Thẻ từ: tong 1.217 · nghia_vi 1.217 · nghia_en 1.217 · co_vi_du 1.217 · vi_du_vi 1.217 · vi_du_en 1.217 · cau_thieu_vi 0 · cau_thieu_en 0 · danh_tu 619 · co_meo 345 · co_anh 510 · danh_tu_chua_anh 224

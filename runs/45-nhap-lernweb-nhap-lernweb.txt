@@ -1,0 +1,24 @@
+workflow: nhap-lernweb  job: nhap-lernweb  status: success
+commit: a0756c268dc5182843a52d8ce7276bc9cfd7757f  ref: main  run: 52562166445
+
+
+----- cuối log -----
+== app:nhap-lernweb viet (ghi, nháp: khong), bản 20261228125830-2bcb64a
+Gói viet: /home/lernbuch/lernbuch/shared/lernweb/schreiben/Lernweb_Schreiben_A1-C2_v4.json
+Đọc được: bang_tieu_chi 16 · de 97 · de form 6 · cap A1 16 · de free 85 · cap A2 16 · cap B1 18 · cap B2 17 · cap C1 15 · de rewrite 6 · cap C2 15 · bo_dich 60 · cau_dich 3.000 · dap_an_dich 6.127 · de_luyen 90 · de_luyen A1 15 · phan_de_luyen 195 · de_luyen A2 15 · de_luyen B1 15 · de_luyen B2 15 · de_luyen C1 15 · de_luyen C2 15 · cau_khong_con_trong_file 0
+Nguồn: lernweb-schreiben (đã có, quyền dùng allowed)
+Đã ghi vào database:
+  Bảng tiêu chí: mới 0, sửa 0, giữ nguyên 16
+  Đề viết: mới 0, sửa 0, giữ nguyên 97
+  Bộ dịch: mới 0, sửa 60, giữ nguyên 0
+  Câu dịch: mới 0, sửa 0, giữ nguyên 3.000
+  Đề luyện: mới 0, sửa 0, giữ nguyên 90
+  Phần của đề luyện: mới 0, sửa 0, giữ nguyên 195
+== app:soat-cap
+== A1
+  Thẻ từ: tong 1.217 · nghia_vi 1.217 · nghia_en 1.217 · co_vi_du 1.217 · vi_du_vi 1.217 · vi_du_en 1.217 · cau_thieu_vi 0 · cau_thieu_en 0 · danh_tu 619 · co_meo 345 · co_anh 510 · danh_tu_chua_anh 224
+  Khoá học: chuong 12 · chuong_ten_vi 12 · phan 96 · khoi 276 · bo 120 · cau 1.523 · khoi_bo_trong không · khoi_khong_noi_dung không · mo_cho_free không
+== A2
+  Thẻ từ: tong 1.168 · nghia_vi 1.168 · nghia_en 1.168 · co_vi_du 1.168 · vi_du_vi 1.168 · vi_du_en 1.168 · cau_thieu_vi 0 · cau_thieu_en 0 · danh_tu 604 · co_meo 388 · co_anh 296 · danh_tu_chua_anh 376
+  Khoá học: chuong 12 · chuong_ten_vi 12 · phan 97 · khoi 276 · bo 120 · cau 1.919 · khoi_bo_trong không · khoi_khong_noi_dung không · mo_cho_free không
+Sau khi chạy: /up của web thật trả 200
