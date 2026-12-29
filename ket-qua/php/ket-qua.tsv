@@ -1094,8 +1094,6 @@ dat	pest	-	tests/Feature/ChangTest.php	sáu chặng: ảnh hai cỡ có file th�
 dat	pest	-	tests/Feature/ChangTest.php	public/am-thanh chỉ có file của các câu đang dùng: đổi câu thì tạo file mới và bỏ file cũ
 dat	pest	-	tests/Feature/ChangTest.php	mọi chuỗi __() của trang công khai và các thành phần dùng chung có bản tiếng Anh; khoá gia.* có ở cả hai tiếng
 dat	pest	-	tests/Feature/ChangTest.php	lang/vi/gia.php và lang/en/gia.php có cùng khoá
-dat	pest	-	tests/Feature/ChangTest.php	câu của phần Kỹ năng đổi theo ngày: hai ngày liền nhau khác câu, qua tháng, qua năm cũng vậy; bảy ngày thì đủ bảy câu
-dat	pest	-	tests/Feature/ChangTest.php	mỗi câu của phần Kỹ năng: ảnh có thật, file đọc có thật, mốc bảy từ tăng dần, chữ có ở cả hai tiếng
 dat	pest	-	tests/Feature/CheDoHocTest.php	Quiz: mỗi thẻ có 6 đáp án nhiễu; cùng loại từ, cùng chủ đề đứng trước; không trùng thẻ, mặt trước hay nghĩa
 dat	pest	-	tests/Feature/CheDoHocTest.php	chỉ Quiz, Ghép cặp, Hỗn hợp kèm đáp án nhiễu with data set "dataset "Flashcard""
 dat	pest	-	tests/Feature/CheDoHocTest.php	chỉ Quiz, Ghép cặp, Hỗn hợp kèm đáp án nhiễu with data set "dataset "Quiz""
