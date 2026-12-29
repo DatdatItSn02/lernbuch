@@ -90,7 +90,7 @@ Trang Bảng động từ có tiếng Việt cho mọi động từ: nghĩa, câ
 
 **Sửa một câu tiếng Đức sai** của dữ liệu gốc ("Im Tierhandlung" thành "In der Tierhandlung", thẻ `lw-s-c8dc…`): `lernweb-tu-sua.json` nay sửa được cả thẻ của gói `tu-chu-de`.
 
-**Lên `main` 28/12 (bản `2bcb64a0`); sáu gói đã ghi vào database của web thật 29/12** (thẻ: 13.679 nghĩa mới, 16.091 câu ví dụ; kho bản dịch: 27.416 mảnh mới; 935 động từ; 47 tên bài; 60 bộ dịch): `tu-chu-de` (một câu), `cum-tu`, `tu-vi`, `khoa-hoc` (tên bài), `ban-dich`, `viet`.
+**Lên `main` 28/12 (bản `2bcb64a0`); sáu gói đã ghi vào database của web thật 29/12** (thẻ: 13.679 nghĩa mới, 16.091 câu ví dụ; kho bản dịch: 27.416 mảnh mới; 935 động từ; 51 tên bài; 60 bộ dịch); 30/12 bản `e203488f` vá Livewire 4.4.14 (GHSA-cj62-77f8-5j8p), email-validator, nette, và bốn tên bài A1, A2 còn sót: `tu-chu-de` (một câu), `cum-tu`, `tu-vi`, `khoa-hoc` (tên bài), `ban-dich`, `viet`.
 
 ## Cách nhập lại trên web thật (hỏi người dùng)
 
