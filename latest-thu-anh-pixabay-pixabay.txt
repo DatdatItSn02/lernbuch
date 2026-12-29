@@ -1,38 +1,13 @@
 workflow: thu-anh-pixabay  job: pixabay  status: success
-commit: 5158791c828c97b162e9c73cd07865ab2b44f745  ref: thu/anh-tu-vung  run: 52632103091
+commit: 6a8036197c75189f706607c33ce4c3d6d36b239e  ref: thu/anh-tu-vung  run: 52639047185
 
 
 ----- cuối log -----
 0
+  Pixabay trả lỗi 429
 42
+  Pixabay trả lỗi 429
 84
+  Pixabay trả lỗi 429
 126
 168
-210
-252
-294
-336
-378
-420
-462
-504
-546
-588
-630
-672
-714
-756
-798
-840
-882
-924
-966
-1008
-1050
-1092
-1134
-1176
-1218
-1260
-1302
-1344
