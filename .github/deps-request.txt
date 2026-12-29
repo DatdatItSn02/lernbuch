@@ -1,1 +1,0 @@
-update egulias/email-validator livewire/livewire nette/php-generator nette/utils
