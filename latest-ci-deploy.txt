@@ -1,13 +1,11 @@
 workflow: ci  job: deploy  status: success
-commit: d6726effdad7b7004fd132178b6811996c50f424  ref: main  run: 52588351820
+commit: 195e2cd02e5da7949a4b641cad0ee1a3d136f62f  ref: main  run: 52625721020
 
-✔ Web đã chạy bản 20261229190823-d6726ef sau khoảng 0 giây
-✔ /up trả 200 (20261229190823-d6726ef)
+✔ Web đã chạy bản 20261229223709-195e2cd sau khoảng 0 giây
+✔ /up trả 200 (20261229223709-195e2cd)
 
 ----- cuối log -----
-cake/php-cors (v1.4.0)
-  - Downloading dragonmantank/cron-expression (v3.6.1)
-  - Downloading doctrine/inflector (2.1.1)
+tor (2.1.1)
   - Downloading laravel/framework (v13.46.0)
   - Downloading anourvalar/eloquent-serialize (1.3.12)
   - Downloading blade-ui-kit/blade-icons (1.11.0)
@@ -30,7 +28,7 @@ cake/php-cors (v1.4.0)
   - Downloading league/uri-components (7.10.1)
   - Downloading kirschbaum-development/eloquent-power-joins (4.4.1)
   - Downloading filament/support (v5.12.4)
-  - Downloading openspout/openspout (v4.33.0)
+  - Downloading openspout/openspout (v4.33.2)
   - Downloading league/csv (9.30.1)
   - Downloading filament/actions (v5.12.4)
   - Downloading filament/notifications (v5.12.4)
@@ -165,7 +163,7 @@ cake/php-cors (v1.4.0)
   - Installing league/uri-components (7.10.1): Extracting archive
   - Installing kirschbaum-development/eloquent-power-joins (4.4.1): Extracting archive
   - Installing filament/support (v5.12.4): Extracting archive
-  - Installing openspout/openspout (v4.33.0): Extracting archive
+  - Installing openspout/openspout (v4.33.2): Extracting archive
   - Installing league/csv (9.30.1): Extracting archive
   - Installing filament/actions (v5.12.4): Extracting archive
   - Installing filament/notifications (v5.12.4): Extracting archive
@@ -304,7 +302,7 @@ added 305 packages in 5s
 transforming...
 
 /logo/dau.svg referenced in /logo/dau.svg didn't resolve at build time, it will remain unchanged to be resolved at runtime
-✓ 2548 modules transformed.
+✓ 2549 modules transformed.
 rendering chunks...
 computing gzip size...
 public/build/assets/wix-madefor-text-vietnamese-400-italic-_YBtF83J.woff2       4.02 kB
@@ -352,61 +350,62 @@ public/build/assets/be-vietnam-pro-latin-600-normal-BZDkUTrt.woff2             2
 public/build/assets/be-vietnam-pro-latin-700-normal-DlW1Zbsh.woff2             22.15 kB
 public/build/assets/be-vietnam-pro-latin-800-normal-BpHZASpI.woff2             22.32 kB
 public/build/assets/patrick-hand-latin-400-normal-B7HHA2Vw.woff2               23.94 kB
-public/build/manifest.json                                                     28.53 kB │ gzip:   2.59 kB
-public/build/assets/cong-khai-QguUGDe9.css                                     23.68 kB │ gzip:   5.43 kB
-public/build/assets/trang-chu-NJ-xjjlc.css                                     27.71 kB │ gzip:   6.16 kB
-public/build/assets/app-BnPQo0Co.css                                          174.92 kB │ gzip:  30.42 kB
+public/build/manifest.json                                                     29.22 kB │ gzip:   2.64 kB
+public/build/assets/cong-khai-mk37Unh5.css                                     24.02 kB │ gzip:   5.51 kB
+public/build/assets/trang-chu-2BQSXyK8.css                                     27.69 kB │ gzip:   6.16 kB
+public/build/assets/app-Duebyg5e.css                                          175.49 kB │ gzip:  30.53 kB
 public/build/assets/theme-CQgohZUd.css                                        726.74 kB │ gzip:  73.76 kB
 public/build/assets/app-BvRk9kiK.js                                             0.00 kB │ gzip:   0.02 kB
-public/build/assets/chevron-left-cV8MRGJQ.js                                    0.16 kB │ gzip:   0.16 kB
-public/build/assets/book-open-BcDfd7If.js                                       0.32 kB │ gzip:   0.24 kB
-public/build/assets/duongVe-NtL0M39P.js                                         0.66 kB │ gzip:   0.43 kB
-public/build/assets/OAnh-BWhaFX1H.js                                            0.75 kB │ gzip:   0.53 kB
-public/build/assets/BoDeNoi-DO5ZOOUq.js                                         0.88 kB │ gzip:   0.48 kB
-public/build/assets/nghe-ZuoSRrgi.js                                            0.96 kB │ gzip:   0.52 kB
-public/build/assets/chung-qv_90WZE.js                                           1.24 kB │ gzip:   0.71 kB
-public/build/assets/TroGiup-C6aYjMvi.js                                         1.25 kB │ gzip:   0.61 kB
-public/build/assets/BangDiemL-ClelgoXE.js                                       1.46 kB │ gzip:   0.75 kB
-public/build/assets/NgheHieu-DYGNDbzJ.js                                        2.63 kB │ gzip:   1.32 kB
-public/build/assets/YeuCau-C41uQTLg.js                                          2.90 kB │ gzip:   1.35 kB
-public/build/assets/LienHe-DYhpGFA_.js                                          3.76 kB │ gzip:   1.58 kB
-public/build/assets/NhomDocTheo-BagTJuaN.js                                     3.79 kB │ gzip:   1.64 kB
-public/build/assets/DocTheo-BxZQnTsa.js                                         4.22 kB │ gzip:   1.98 kB
-public/build/assets/XemBaiHocAi-DE8PtfqC.js                                     4.57 kB │ gzip:   1.72 kB
-public/build/assets/CuocTroChuyen-DlgkC5LX.js                                   4.63 kB │ gzip:   1.73 kB
-public/build/assets/trang-chu-CXPD_mAy.js                                       4.65 kB │ gzip:   1.88 kB
-public/build/assets/LoiThoai-LrhmxnMt.js                                        4.77 kB │ gzip:   2.18 kB
-public/build/assets/TuVungBaiNghe-CtJp_xxO.js                                   6.21 kB │ gzip:   2.24 kB
-public/build/assets/KhoiGhiAm-PLdqdhjy.js                                       9.41 kB │ gzip:   3.44 kB
-public/build/assets/HoiAi-BvSPmhst.js                                           9.84 kB │ gzip:   3.27 kB
-public/build/assets/BoDeNoiChiTiet-BZsHq5L2.js                                 10.87 kB │ gzip:   3.52 kB
-public/build/assets/docDong-DVqFCKvt.js                                        13.74 kB │ gzip:   6.66 kB
-public/build/assets/BaiViet-CEDTkt1c.js                                        20.24 kB │ gzip:   6.13 kB
-public/build/assets/TrinhThi-Zok24Vh1.js                                       20.49 kB │ gzip:   7.41 kB
-public/build/assets/BaiNoi-BRHahPBc.js                                         21.23 kB │ gzip:   5.96 kB
-public/build/assets/Shell-npAxqqH2.js                                          50.54 kB │ gzip:  16.46 kB
+public/build/assets/chevron-left-CtTN9fmi.js                                    0.16 kB │ gzip:   0.16 kB
+public/build/assets/book-open-CqJH13FX.js                                       0.32 kB │ gzip:   0.24 kB
+public/build/assets/duongVe-CDlBruxq.js                                         0.66 kB │ gzip:   0.43 kB
+public/build/assets/OAnh-DGM5JZxi.js                                            0.75 kB │ gzip:   0.53 kB
+public/build/assets/BoDeNoi-CIw4t3NM.js                                         0.88 kB │ gzip:   0.48 kB
+public/build/assets/nghe-D-aCUUsn.js                                            0.95 kB │ gzip:   0.52 kB
+public/build/assets/chung-DyTImEZQ.js                                           1.24 kB │ gzip:   0.71 kB
+public/build/assets/BangDiemL-B64SkV1y.js                                       1.46 kB │ gzip:   0.75 kB
+public/build/assets/TroGiup-BVa8fRXf.js                                         1.47 kB │ gzip:   0.72 kB
+public/build/assets/NgheHieu-DMw_Cke5.js                                        2.67 kB │ gzip:   1.33 kB
+public/build/assets/YeuCau-CnpHHXAy.js                                          2.93 kB │ gzip:   1.36 kB
+public/build/assets/LienHe-WM5bD395.js                                          3.80 kB │ gzip:   1.59 kB
+public/build/assets/NhomDocTheo-hRNDrxLp.js                                     3.83 kB │ gzip:   1.64 kB
+public/build/assets/DocTheo-Cw38VB0H.js                                         4.22 kB │ gzip:   1.98 kB
+public/build/assets/XemBaiHocAi-DmALlcPk.js                                     4.61 kB │ gzip:   1.72 kB
+public/build/assets/trang-chu-CMCCxN9i.js                                       4.65 kB │ gzip:   1.88 kB
+public/build/assets/CuocTroChuyen-SCf5EhzO.js                                   4.66 kB │ gzip:   1.74 kB
+public/build/assets/LoiThoai-C6GZ05rJ.js                                        4.81 kB │ gzip:   2.19 kB
+public/build/assets/TuVungBaiNghe-CC4YgbIL.js                                   6.25 kB │ gzip:   2.25 kB
+public/build/assets/TaiNoiDung-ipckPOhr.js                                      8.11 kB │ gzip:   3.45 kB
+public/build/assets/KhoiGhiAm-DpNIE1ND.js                                       9.41 kB │ gzip:   3.44 kB
+public/build/assets/HoiAi-DATd-gDL.js                                           9.88 kB │ gzip:   3.27 kB
+public/build/assets/BoDeNoiChiTiet-DW9unphH.js                                 10.91 kB │ gzip:   3.52 kB
+public/build/assets/docDong-p7FNrv3M.js                                        13.74 kB │ gzip:   6.66 kB
+public/build/assets/BaiViet-DvYv9zHN.js                                        20.28 kB │ gzip:   6.10 kB
+public/build/assets/TrinhThi-c9h5MvrN.js                                       20.49 kB │ gzip:   7.42 kB
+public/build/assets/BaiNoi-DCADT4U_.js                                         21.27 kB │ gzip:   5.97 kB
+public/build/assets/Shell-CtI9CHkl.js                                          50.56 kB │ gzip:  16.50 kB
 public/build/assets/en-BhIFPi6r.js                                             92.28 kB │ gzip:  32.71 kB
-public/build/assets/useTitle-Uw3LMFvW.js                                      196.26 kB │ gzip:  67.27 kB
-public/build/assets/main-zoR3CdCq.js                                          993.65 kB │ gzip: 283.57 kB
+public/build/assets/useTitle-C4_HdN4S.js                                      188.10 kB │ gzip:  64.31 kB
+public/build/assets/main-CEQy0pBy.js                                          994.21 kB │ gzip: 283.68 kB
 
 [33m[plugin builtin:vite-reporter] 
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 1.89s[39m
+[32m✓ built in 1.62s[39m
 APP_URL='https://35-198-247-83.sslip.io'
 DB_HOST='127.0.0.1'
 MAIL_MAILER='log'
--rw-r--r-- 1 runner runner 95M Dec 29 19:08 /tmp/20261229190823-d6726ef.tgz
+-rw-r--r-- 1 runner runner 117M Dec 29 22:37 /tmp/20261229223709-195e2cd.tgz
 Trước deploy: /up trả 200
-Bản đang chạy: 20261229174144-e203488
-Dung lượng: 233M	releases/20261228125830-2bcb64a
+Bản đang chạy: 20261229190823-d6726ef
 Dung lượng: 233M	releases/20261229174144-e203488
+Dung lượng: 233M	releases/20261229190823-d6726ef
 Dung lượng: 1.4G	shared
 Dung lượng: 32K	.
 Nhịp trong 10 phút qua: 10/10 (cần ít nhất 9).
-== Giải nén 20261229190823-d6726ef
+== Giải nén 20261229223709-195e2cd
 == Cập nhật .env (giữ APP_KEY cũ)
 == Sao lưu database (khi có migration mới, giữ 7 bản)
 Không có migration mới, không sao lưu
@@ -422,14 +421,14 @@ Không có migration mới, không sao lưu
 
    INFO  Caching framework bootstrap, configuration, and metadata.  
 
-  config ........................................................ 43.56ms DONE
-  events ......................................................... 2.03ms DONE
-  routes ........................................................ 81.10ms DONE
-  views ........................................................ 402.03ms DONE
-  blade-icons .................................................... 3.27ms DONE
-  filament ....................................................... 5.90ms DONE
+  config ........................................................ 41.73ms DONE
+  events ......................................................... 2.05ms DONE
+  routes ........................................................ 61.09ms DONE
+  views ........................................................ 371.83ms DONE
+  blade-icons .................................................... 3.12ms DONE
+  filament ....................................................... 4.85ms DONE
 
-== Đổi current sang 20261229190823-d6726ef
+== Đổi current sang 20261229223709-195e2cd
 
    INFO  Broadcasting queue restart signal.  
 
@@ -439,7 +438,7 @@ Thư mục app: 1.9G
 Cả thư mục nhà: 1.9G
 Database: 107.4M (126 bảng)
 Nội dung: 16064 thẻ, 510 chủ đề nhỏ, 216 bài ngữ pháp, 16474 câu bài tập, 935 động từ, 57190 file audio
-Sao lưu: 7 bản, 58.0 MB
-Xong: 20261229190823-d6726ef
-✔ Web đã chạy bản 20261229190823-d6726ef sau khoảng 0 giây
-✔ /up trả 200 (20261229190823-d6726ef)
+Sao lưu: 7 bản, 65.2 MB
+Xong: 20261229223709-195e2cd
+✔ Web đã chạy bản 20261229223709-195e2cd sau khoảng 0 giây
+✔ /up trả 200 (20261229223709-195e2cd)
