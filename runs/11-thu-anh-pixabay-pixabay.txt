@@ -1,0 +1,456 @@
+workflow: thu-anh-pixabay  job: pixabay  status: success
+commit: fbc095234ceac9ff5f19739169bfb4deed353768  ref: thu/anh-tu-vung  run: 52586016940
+
+
+----- cuối log -----
+1. der 3D-Film (cinema audience 3d glasses): 4
+3. die Buchhaltung (calculator accounting desk): 4
+4. die Aktivität (hiking friends): 4
+6. das Abenteuer (adventure mountain hiker): 4
+7. die Anzeige (billboard advertising): 4
+8. das Inserat (newspaper classified): 4
+9. die Werbung (neon advertising): 4
+10. Afrika (africa savanna): 4
+12. die Maschine (airplane sky): 4
+13. die Fluggesellschaft (airplane tail airport): 4
+14. die Fluglinie (airline airplane): 4
+15. alpin (alpine meadow): 4
+22. der Jahrestag (anniversary couple): 4
+24. die App (smartphone apps): 4
+25. die Bewilligung (stamp document): 4
+28. Argentinien (patagonia argentina): 4
+30. die Kunsthalle (art gallery museum): 4
+31. der Künstler / die Künstlerin (artist painting studio): 4
+32. der Aschenbecher (ashtray): 4
+33. der Atlantische Ozean (atlantic ocean waves): 4
+34. der August (august wheat field summer): 4
+37. der Autor (writer typewriter): 4
+38. die Lawine (avalanche snow mountain): 4
+43. die Bilanz (balance stones): 4
+47. die Banknote (banknote): 4
+48. die Bar (bar drinks counter): 4
+49. der Gitterstab (prison bars): 4
+51. bellen (dog barking): 4
+53. der Baseballschläger (baseball bat): 4
+61. die Buche (beech forest): 4
+62. der Zapfhahn (beer tap): 4
+63. der Beginn (start line runner): 4
+71. blind (blind cane): 4
+72. der Blog (blogging laptop): 4
+77. der Blues (harmonica blues guitar): 4
+78. der Bluetooth®-Lautsprecher (bluetooth speaker): 4
+79. kochen (boiling water pot): 4
+80. buchen (booking laptop): 4
+86. die Grenze (border sign): 4
+87. geboren (newborn baby): 4
+91. der Bug (ship bow): 4
+92. der Bogen (archery bow): 4
+93. der Kasten (wooden crate): 4
+94. die Schachtel (gift box): 4
+98. das Gehirn (brain model): 4
+107. Bulgarien (sofia bulgaria): 4
+110. der Bunker (concrete bunker): 4
+113. die Kabine (phone booth): 4
+115. der Käfig (bird cage): 4
+116. die Kuchendekoration (cake decoration): 4
+118. das Kameragehäuse (camera body): 4
+119. zelten (camping tent): 4
+120. der Camper / die Camperin (camping tent campfire): 4
+124. die Hauptstadt (berlin capital): 4
+128. die Pflege (caregiver hands elderly): 4
+129. pflegen (holding elderly hands): 4
+130. der Wagen (horse carriage): 4
+132. fangen (catching ball baseball): 4
+135. die Feier (celebration confetti): 4
+136. das Zentrum (city center aerial): 4
+142. das Kapitel (open book chapter): 4
+144. der Käseteller (cheese platter): 4
+145. der Koch / die Köchin (chef cooking): 4
+146. das Schachbrett (chessboard): 4
+147. der / das Kaugummi (chewing gum): 4
+148. das Huhn (chicken hen): 4
+152. die Praline (chocolate praline): 4
+154. der Cidre (cider glass): 4
+160. das Klima (cracked dry earth): 4
+161. der Klimawandel (melting glacier): 4
+163. schließen (closing door): 4
+165. gesperrt (closed sign): 4
+167. die Nelke (cloves spice): 4
+168. der Reisebus (coach bus): 4
+169. der Untersetzer (coaster cup): 4
+174. die Erkältung (woman tissue cold): 4
+175. der Aufschnitt (cold cuts ham): 4
+176. der Aufschnitt (salami ham): 4
+177. das Halsband (dog collar): 4
+178. der Kragen (shirt collar): 4
+179. die Sammlung (collection vintage cameras): 4
+182. das Comicheft (comic books): 4
+184. die Kommunikation (tin can telephone): 4
+185. der Pendler / die Pendlerin (commuters train): 4
+186. die Konkurrenz (running race competition): 4
+187. der Zugbegleiter (train conductor): 4
+188. der Besprechungstisch (conference table): 4
+189. die Verbindung (network cables): 4
+190. die Konsole (game controller console): 4
+194. die Steuerung (cockpit controls): 4
+195. das Warentransportband (conveyor belt): 4
+196. das Kochbuch (cookbook): 4
+198. kühl (ice cubes): 4
+199. die Zusammenarbeit (teamwork hands): 4
+201. das Kostüm (costume carnival): 4
+203. die Theke (shop counter): 4
+204. das Land (countryside landscape): 4
+208. verrückt (crazy face funny): 4
+209. kreativ (creative colors paint): 4
+210. die Besatzung (boat crew sailing): 4
+214. die Crème brûlée (creme brulee): 4
+216. die Kultur (theatre opera hall): 4
+217. der Pokal (trophy): 4
+221. das Sofakissen (cushion sofa): 4
+222. der Kunde / die Kundin (customer shop): 4
+223. der Kundenservice (headset call center): 4
+224. der Fahrradweg (bike lane): 4
+229. die Gefahr (warning sign danger): 4
+232. das Darts (darts): 4
+233. die Daten (computer code screen): 4
+236. die Debatte (debate microphone): 4
+239. der Laubbaum (autumn oak tree): 4
+240. die Entscheidung (crossroads signpost): 4
+242. tief (deep ocean): 4
+243. der Abwehrspieler / die Abwehrspielerin (football defender): 4
+244. Dänemark (copenhagen nyhavn): 4
+246. die Abfahrt (departures board airport): 4
+247. die Abreise (suitcase leaving): 4
+248. die Gestaltung (graphic design desk): 4
+249. die Schreibtischlampe (desk lamp): 4
+251. die Diät (salad healthy diet): 4
+252. die Richtung (direction signpost): 4
+253. verschmutzt (muddy shoes): 4
+255. entdecken (compass map): 4
+256. die Diskussion (people discussion table): 4
+257. die Speise (gourmet dish plate): 4
+258. das Geschirr (dishes stack): 4
+260. anlegen (boat harbor pier): 4
+261. der Arzt / die Ärztin (doctor stethoscope): 4
+263. der Kontrabass (double bass): 4
+264. die Zeichnung (drawing pencil sketch): 4
+267. der Trinkbrunnen (drinking fountain): 4
+270. trocknen (clothes drying line): 4
+271. die Hantel (dumbbell): 4
+274. die E-Mail (email laptop): 4
+275. früh (sunrise early morning): 4
+277. der Osten (sunrise horizon): 4
+280. die Montage (video editing): 4
+281. Ägypten (pyramids egypt): 4
+283. die Elektrikerin (electrician): 4
+284. elektronisch (circuit board): 4
+289. die Einfahrt (driveway gate): 4
+294. Europa (europe old town): 4
+296. die Veranstaltung (event audience): 4
+297. die Übung (gym exercise): 4
+299. der Ausdruck (face expression): 4
+300. die Gesichtsbehandlung (facial spa): 4
+303. der Landwirtschaftsbetrieb (farm barn): 4
+306. der Bauer / die Bäuerin (farmer tractor): 4
+310. fechten (fencing sport): 4
+312. die Festspiele (festival crowd): 4
+313. der Kampf (boxing fight): 4
+314. das Filet (salmon fillet): 4
+316. das Finale (stadium final): 4
+322. die Angelrolle (fishing reel): 4
+323. die Kondition (fitness training): 4
+327. die Nahrungsmittel (groceries food): 4
+331. der Rahmen (picture frame): 4
+332. die Sommersprosse (freckles face): 4
+333. frei (woman arms open field): 4
+334. die Freiheit (freedom arms open): 4
+336. der arme Ritter (french toast): 4
+337. der Freund / die Freundin (two friends): 4
+340. das Frisbee® (frisbee): 4
+341. tiefgefroren (frozen berries): 4
+342. der Spaß (friends laughing): 4
+343. das Fell (fur animal): 4
+344. das Glücksspiel (poker chips): 4
+345. das Wild (deer wildlife): 4
+346. gärtnern (gardening): 4
+347. das Gartencenter (plant nursery): 4
+348. der Gartenweg (garden path): 4
+349. das Tor (garden gate): 4
+350. der Flugsteig (airport gate): 4
+351. die Gänge (Plural) (bicycle gears): 4
+359. die Abschlussfeier (graduation ceremony): 4
+360. das Getreide (wheat grain): 4
+363. die Dankbarkeit (thank you note): 4
+367. der Gemüseladen (vegetable stand): 4
+368. der Gruß (handshake): 4
+369. das Grau (grey wall): 4
+371. das Wachstum (seedling growth): 4
+372. die Guave (guava): 4
+373. der Gast (dinner guests): 4
+374. der Golf (gulf sea coast): 4
+376. der Frisör (hairdresser salon): 4
+377. die Hälfte (half orange): 4
+380. das Halloween (halloween pumpkin): 4
+382. das Handgepäck (carry on luggage): 4
+383. die Schlüsselübergabe (house keys hand): 4
+384. der Henkel (cup handle): 4
+386. der Lenker (bicycle handlebar): 4
+387. der Handstand (handstand): 4
+390. die Gesundheit (healthy lifestyle fruit): 4
+392. schwer (weightlifting): 4
+394. der Helfer (volunteers helping): 4
+396. die Flut (high tide waves): 4
+397. der Textmarker (highlighter pens): 4
+400. der Hip-Hop (breakdance hip hop): 4
+401. die historische Stätte (historic ruins): 4
+402. die Geschichte (old books history): 4
+403. das Hobby (hobby painting): 4
+406. das Zuhause (cozy home): 4
+408. hoffen (candle light hope): 4
+409. die Hoffnung (hope sunrise): 4
+411. das Horn (horn animal): 4
+415. die Jagd (hunting dog): 4
+416. der Hurrikan (storm hurricane): 4
+419. die Idee (light bulb idea): 4
+420. die Verbesserung (chart growth): 4
+421. das Einkommen (money coins): 4
+423. industriell (industrial factory): 4
+424. der Influencer (influencer phone selfie): 4
+425. die Auskunft (information sign): 4
+426. die Installation (art installation): 4
+427. das Internet (laptop internet): 4
+429. bügeln (ironing): 4
+430. das Eisen (iron metal): 4
+432. die Konfitüre (jam jar): 4
+436. das Juweliergeschäft (jewellery shop): 4
+437. die Stelle (office job): 4
+438. der Journalist (journalist microphone): 4
+439. der Journalist / die Journalistin (reporter camera): 4
+441. die Freude (joy jumping): 4
+443. Juli (july summer beach): 4
+446. der Juni (june strawberries): 4
+447. Juni (june meadow flowers): 4
+449. das Karate (karate): 4
+451. Kenia (kenya safari): 4
+453. der König (chess king): 4
+455. die Laborausrüstung (laboratory glassware): 4
+458. das Lammfleisch (lamb meat): 4
+459. landen (airplane landing): 4
+460. die Fahrspur (highway lanes): 4
+461. die Sprache (dictionary language): 4
+464. der Schmutzwäschekorb (laundry basket): 4
+465. die Leggings (leggings yoga): 4
+466. die Muße (hammock relaxing): 4
+469. der Buchstabe (letters typography): 4
+471. der Bahnübergang (railroad crossing): 4
+474. das Feuerzeug (lighter flame): 4
+477. die Linde (linden tree): 4
+478. die Linie (lines abstract): 4
+480. die Flüssigkeit (liquid pouring): 4
+484. die Lage (map pin): 4
+485. die Schleuse (canal lock): 4
+486. der Spind (lockers): 4
+487. die Einsamkeit (lonely bench): 4
+488. der Blick (eyes look): 4
+489. das Glück (four leaf clover): 4
+491. die Post (mailbox letters): 4
+495. Malta (malta valletta): 4
+496. das Säugetier (elephant mammal): 4
+497. die Handschrift (manuscript handwriting): 4
+500. der März (march crocus): 4
+501. März (crocus spring): 4
+505. die Maske (venetian mask): 4
+506. massieren (massage): 4
+507. die Matte (yoga mat): 4
+511. die Medien (newspapers media): 4
+512. das Arzneimittel (pills medicine): 4
+513. das Mittelmeer (mediterranean sea): 4
+514. die Versammlung (meeting office): 4
+518. die Nachricht (text message phone): 4
+519. der / das Meter (measuring tape): 4
+522. die Minze (mint leaves): 4
+524. das Protokoll (taking notes meeting): 4
+526. der Mischwald (mixed forest autumn): 4
+527. das Modell (architectural model): 4
+529. die Mongolei (mongolia yurt): 4
+530. der Monitor (monitor desk): 4
+533. der Anlegeplatz (boat mooring): 4
+536. der Muttertag (mothers day flowers): 4
+537. der Camper (motorhome): 4
+539. der Mozzarella (mozzarella): 4
+541. das Mehrkornbrot (bread seeds): 4
+543. das Musical (theatre stage musical): 4
+545. Myanmar (bagan myanmar): 4
+549. der Hals (neck necklace): 4
+550. die Nadel (needle thread): 4
+551. die Nachbarschaft (neighborhood houses): 4
+556. das Neujahr (new year fireworks): 4
+569. November (november autumn fog): 4
+571. die Mutter (nuts bolts): 4
+574. das Offroadfahren (off road jeep): 4
+577. alt (old door): 4
+578. öffnen (open door): 4
+579. eröffnen (opening ribbon): 4
+583. der Backofen (oven): 4
+587. der Überblick (aerial overview): 4
+589. paddeln (kayak paddling): 4
+590. das Paddel (paddle): 4
+591. die Seite (book pages): 4
+593. die Handfläche (hand palm): 4
+594. die Panna cotta (panna cotta): 4
+595. die Papiertüte (paper bag): 4
+596. der Karnevalsumzug (carnival parade): 4
+597. die Parkuhr (parking meter): 4
+599. der Passagier / die Passagierin (airplane passenger window): 4
+604. die Pfote (paw): 4
+605. zahlen (paying card): 4
+606. der Frieden (peace dove): 4
+612. die Leistung (performance stage): 4
+615. telefonieren (phone call): 4
+619. das Stück (piece of cake): 4
+624. der Zeltplatz (tent campsite): 4
+625. planen (planner calendar): 4
+626. die Planung (planning desk): 4
+627. pflanzen (planting): 4
+628. anpflanzen (planting seedling): 4
+629. die Plastiktüte (plastic bag): 4
+632. das Theaterstück (theatre stage): 4
+636. die Lyrik (poetry book): 4
+639. der Pollen (pollen flower bee): 4
+641. der Pop (pop concert singer): 4
+642. die Pappel (poplar trees): 4
+644. die Post (post office): 4
+645. das Postfahrzeug (mail van): 4
+646. das Poster (posters wall): 4
+647. die Haltung (yoga posture): 4
+648. der Puder (makeup powder): 4
+651. der Preis (price tags market): 4
+652. drucken (printer): 4
+653. das Produkt (cosmetics product): 4
+655. der Schutz (umbrella rain protection): 4
+659. schieben (pushing cart): 4
+662. die Dame (chess queen): 4
+663. die Frage (question mark): 4
+664. die Ruhe (quiet lake): 4
+669. der Rochen (manta ray): 4
+670. ablesen (reading meter): 4
+671. die Lesung (poetry reading audience): 4
+674. der Lesesaal (library reading room): 4
+676. die Rückleuchte (car taillight): 4
+677. der Kassenbon (receipt): 4
+678. der Empfang (hotel reception): 4
+680. das Rote Meer (red sea coral): 4
+683. der Flüchtling (refugees boat): 4
+684. die Probe (orchestra rehearsal): 4
+686. erholsam (relaxing hammock): 4
+687. die Religion (church candles): 4
+688. die Instandsetzung (repair workshop): 4
+689. die Forschung (microscope research): 4
+690. die Recherche (library research laptop): 4
+691. die Reservierung (reserved table): 4
+692. reich (luxury car): 4
+693. klingeln (door bell): 4
+698. der Rucola (arugula): 4
+700. Rumänien (romania castle): 4
+701. der Dachgepäckträger (car roof rack): 4
+702. der Raum (empty room): 4
+704. die Wurzel (tree roots): 4
+705. die Reiseroute (map route): 4
+706. die Reihe (row of chairs): 4
+707. die Sitzreihe (theatre seats): 4
+708. der Rubin (ruby): 4
+709. das Lineal (ruler): 4
+711. der Tischläufer (table runner): 4
+717. das Salz und der Pfeffer (salt pepper): 4
+721. sägen (saw wood): 4
+722. der Schulbus (school bus): 4
+723. die Schultasche (school bag): 4
+724. die Wissenschaft (science laboratory): 4
+726. die Jahreszeit (four seasons trees): 4
+727. würzen (spices seasoning): 4
+731. secondhand (vintage clothes shop): 4
+734. der Kern (avocado seed): 4
+735. der September (september harvest): 4
+736. September (september grapes vineyard): 4
+737. die Bedienung (waiter serving): 4
+739. die Seychellen (seychelles beach): 4
+740. der Farbton (color swatches): 4
+741. teilen (sharing food): 4
+743. der Versand (parcels shipping): 4
+745. das Einkaufen (shopping bags): 4
+749. der Beilagensalat (side salad): 4
+750. der Sightseeing-Bus (sightseeing bus): 4
+751. unterzeichnen (signing contract): 4
+752. die Unterschrift (signature pen): 4
+754. das Silber (silver cutlery): 4
+756. die Spüle (kitchen sink): 4
+757. der Spieß (skewers grill): 4
+758. der Skistock (ski poles): 4
+766. die Spiegelreflexkamera (dslr camera): 4
+768. verschneit (snowy village): 4
+771. weich (cotton wool soft): 4
+772. die Erde (hier:) (soil hands): 4
+775. das Lied (singing microphone): 4
+776. der Ton (sound waves music): 4
+777. die Quelle (spring water source): 4
+780. die Raumstation (space station): 4
+781. der Sprecher (speaker conference): 4
+782. der Redner (speaker microphone): 4
+783. die Lautsprecherbox (loudspeaker): 4
+784. das Tempolimit (speed limit sign): 4
+785. die Spirituose (whiskey): 4
+786. das Biskuit (sponge cake): 4
+791. anfangen (starting line): 4
+796. das Stethoskop (stethoscope): 4
+798. rühren (stirring pot): 4
+799. die Börse (stock market chart): 4
+800. der Riemen (strap leather): 4
+802. die Struktur (architecture structure): 4
+803. das Studium (student library): 4
+804. das Atelier (artist studio): 4
+808. das Sonnenschutzmittel (sunscreen beach): 4
+810. unterstützen (helping hand climbing): 4
+811. die Unterstützung (helping hand): 4
+813. die Chirurgie (surgery): 4
+817. der Schalter (light switch): 4
+818. der Drehstuhl (office chair): 4
+820. die Tagliatelle (tagliatelle): 4
+821. starten (airplane takeoff): 4
+823. das Geschirrtuch (tea towel): 4
+826. die Temperatur (thermometer): 4
+827. der Tequila (tequila): 4
+831. der Dorn (thorns): 4
+833. der Donner (lightning storm): 4
+834. das Toastbrot (toast bread): 4
+836. gemeinsam (together friends): 4
+837. der Tomatensaft (tomato juice): 4
+839. die Zahnbürste (toothbrush): 4
+840. die Zahnpasta (toothpaste): 4
+841. die Tortilla (tortilla): 4
+842. die Stadtmauer (city wall medieval): 4
+843. traditionell (traditional costume): 4
+849. Tunesien (tunisia sidi bou said): 4
+851. die Pute (turkey bird): 4
+852. die Rübe (turnip): 4
+855. tippen (typing keyboard): 4
+859. das Universum (universe stars): 4
+863. der Impfstoff (vaccine syringe): 4
+867. das Gewölbe (vault ceiling): 4
+868. das Pflanzenöl (oil bottle olive): 4
+870. die Jalousie (venetian blinds): 4
+878. das Wartezimmer (waiting room): 4
+880. die Tapete (wallpaper wall): 4
+883. winken (waving hand): 4
+884. die Woche (weekly calendar): 4
+886. willkommen (welcome mat): 4
+890. der Neoprenanzug (wetsuit surfer): 4
+896. das WLAN (wifi): 4
+898. die Weinhandlung (wine shop): 4
+899. die Tragfläche (airplane wing): 4
+900. der Flügel (bird wing): 4
+901. der Wunsch (dandelion wish): 4
+902. die Holzarbeit (carpentry wood): 4
+903. das Wort (scrabble letters words): 4
+905. der Workshop (workshop tools): 4
+906. das Handgelenk (wrist bracelet): 4
+909. die Jugend (youth teenagers): 4
