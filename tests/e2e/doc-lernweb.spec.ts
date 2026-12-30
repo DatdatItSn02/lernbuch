@@ -106,6 +106,7 @@ test('bài đọc nhập: mục tiêu, bảng từ, sáu dạng câu, nộp, xem
     await expect(page.getByRole('heading', { name: /^\d+\/10 câu đúng$/ })).toBeVisible();
     expect(daXem || caTrang, 'không câu nào có nút Xem trong bài').toBe(true);
 
+    if (caTrang) await page.getByRole('button', { name: 'Xem kết quả' }).click();
     const mo = page.getByRole('region', { name: 'Câu hỏi mở' });
     await mo.getByRole('textbox', { name: 'Câu trả lời của bạn' }).fill('Am Samstag lese ich.');
     await mo.getByRole('button', { name: 'Xem bài mẫu' }).click();

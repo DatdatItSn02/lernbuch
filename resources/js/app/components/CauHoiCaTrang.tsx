@@ -49,7 +49,7 @@ export function CauHoiCaTrang({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiX
         try {
             const r = await nop(cauHoi.map((q) => cham[q.id].tl));
             setKetQua(r);
-            setXemKq(true);
+            // Đứng yên ở câu vừa làm để thấy đúng hay sai; người học tự bấm Xem kết quả
             khiNop(r);
             dau.current?.focus();
         } catch (x) {
@@ -159,15 +159,18 @@ export function CauHoiCaTrang({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiX
                     <span role="status" className="text-label font-semibold text-ink-2 tabular-nums">
                         {cacTrang[trang].length === 1 ? t('doc.cauThu', { i: so(cacTrang[trang][0] + 1), n: so(cauHoi.length) }) : t('doc.cauTuDen', { a: so(cacTrang[trang][0] + 1), b: so(cacTrang[trang][cacTrang[trang].length - 1] + 1), n: so(cauHoi.length) })}
                     </span>
-                    {cuoi && ketQua ? (
-                        <button type="button" onClick={() => setXemKq(true)} className={NUT_KIEM}>
-                            {t('doc.xemKetQua')}
-                        </button>
-                    ) : (
-                        <button type="button" disabled={cuoi} onClick={() => den(trang + 1)} aria-label={t('doc.cauSau')} className={NUT_NHO}>
-                            <ArrowRight size={18} aria-hidden="true" />
-                        </button>
-                    )}
+                    <span className="flex gap-2">
+                        {(!cuoi || !ketQua) && (
+                            <button type="button" disabled={cuoi} onClick={() => den(trang + 1)} aria-label={t('doc.cauSau')} className={NUT_NHO}>
+                                <ArrowRight size={18} aria-hidden="true" />
+                            </button>
+                        )}
+                        {ketQua && (
+                            <button type="button" onClick={() => setXemKq(true)} className={NUT_KIEM}>
+                                {t('doc.xemKetQua')}
+                            </button>
+                        )}
+                    </span>
                 </nav>
             )}
         </section>

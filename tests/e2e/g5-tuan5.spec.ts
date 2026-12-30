@@ -105,8 +105,11 @@ test('vào Bài đọc từ Bài tập; lọc Tin; đọc "Im Supermarkt", tra c
     await chonBangPhim(page, 'Was findet Anna nicht?', 'die Milch');
     await chonBangPhim(page, 'Wie bezahlt Anna?', 'bar');
     await expect(page.getByRole('heading', { name: '2/3 câu đúng' })).toBeVisible();
-    // Máy tính: bấm số của câu sai thì về đúng câu đó
-    if (await laCaTrang(page)) await page.getByRole('button', { name: 'Câu 3/3' }).click();
+    // Máy tính: xem kết quả, rồi bấm số của câu sai thì về đúng câu đó
+    if (await laCaTrang(page)) {
+        await page.getByRole('button', { name: 'Xem kết quả' }).click();
+        await page.getByRole('button', { name: 'Câu 3/3' }).click();
+    }
     await expect(page.getByText('Wie bezahlt Anna?').first()).toBeVisible();
     await kiem(page, info, 'bai');
     await thuCauHoi(page);

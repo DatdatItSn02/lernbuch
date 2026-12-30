@@ -138,6 +138,10 @@ describe('CauHoiCaTrang', () => {
         await lam3();
         fireEvent.click(screen.getByRole('button', { name: 'Các câu sau' }));
         fireEvent.click(screen.getByRole('button', { name: 'a' }));
+        // Câu cuối vẫn đứng trên màn với dấu đúng, không tự nhảy sang kết quả
+        const xem = await screen.findByRole('button', { name: 'Xem kết quả' });
+        expect(thay()).toEqual(['Frage 7?']);
+        fireEvent.click(xem);
         fireEvent.click(await screen.findByRole('button', { name: 'Câu 5/7' }));
         expect(thay()).toEqual(['Frage 4?', 'Frage 5?', 'Frage 6?']);
     });
