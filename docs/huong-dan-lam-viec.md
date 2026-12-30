@@ -933,3 +933,8 @@ Mười ba chỗ người dùng nêu 29/12 01:17. Luật rút ra ở `DESIGN.md`
 - Luật ở `DESIGN.md` "Sửa 30/12 lần năm". Lên `main` và web thật 30/12 (bản `56edfbc`). Trang giới thiệu và Hôm nay không đổi.
 - `ChangTu` (`screens/doc/BaiDoc.tsx`): chặng từ cần biết, ảnh rộng 18rem bên trái; bấm xem hết từ thì bỏ ảnh, danh sách ba cột.
 - Bộ màu đêm sương (bốn tông theo artifact) chỉ là mô phỏng, người dùng không duyệt 30/12: giữ màu hiện tại, không hỏi lại.
+
+### Mẫu "không khung" (30/12, người dùng 18:30): CHỜ DUYỆT, chưa làm trong app
+
+- Yêu cầu: bỏ mọi khung bao quanh chữ, chỉ còn chữ và kí hiệu, cả web trừ trang giới thiệu và Hôm nay; Path và trang chương một cột dọc, thu gọn được; menu bài học mở, thu nhỏ, ẩn như YouTube; menu Settings không khung.
+- Mẫu làm bằng cách chạy `design/mau/khong-khung/{bo-khung,path-menu}.js` trên app thật rồi chụp. Nút việc chính của mỗi màn còn nền màu; ô nhập còn gạch chân. Chưa được đưa lên web thật.
