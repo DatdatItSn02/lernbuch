@@ -577,6 +577,17 @@ describe('Làm bài: chấm ngay từng câu', () => {
         vi.unstubAllGlobals();
     });
 
+    it.each([
+        ['Ngày mai chúng tôi đi thư viện.', 'Dịch sang tiếng Đức'],
+        ['We should clarify what happens.', 'Dịch sang tiếng Đức'],
+        ['Wir machen um zwölf Uhr Pause.', 'Viết câu trả lời'],
+        ['____ Buch ist interessant.', 'Điền vào chỗ trống'],
+    ])('30/12 lời dặn theo đề: "%s" là %s', async (prompt, nhan) => {
+        moBo('/bai-tap/lam?bo=bt-LB3&n=20', [{ ...CAU_LB3[1], prompt, label: null }]);
+        expect(await screen.findByText(nhan)).toBeTruthy();
+        if (!prompt.includes('_')) expect(screen.queryByText('Điền vào chỗ trống')).toBeNull();
+    });
+
     it('Luyện nhanh và Ôn câu sai gửi đúng loại lượt; Số nhiều là loại riêng', async () => {
         const goi = moBo('/bai-tap/lam?n=15&cap=1', [CAU_LB3[0]]);
         await screen.findByRole('group', { name: 'Các đáp án' });

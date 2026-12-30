@@ -1542,6 +1542,8 @@ export const en: TuDien = {
         tienDo: 'Progress',
         chonDapAn: 'Choose the right answer',
         dienChoTrong: 'Fill in the blank',
+        dichSangDuc: 'Translate into German',
+        vietTraLoi: 'Write your answer',
         sapXep: 'Put the sentence in order',
         suaLoi: 'Find and fix the mistake',
         dung: 'Correct',

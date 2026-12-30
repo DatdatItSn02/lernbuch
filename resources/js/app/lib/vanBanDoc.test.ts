@@ -46,6 +46,13 @@ describe('đoạn văn của khoá học', () => {
 
 describe('câu đúng để nghe sau khi trả lời', () => {
     const nghe = (kind: 'fill' | 'mc' | 'order' | 'fix' | 'open', prompt: string, ...answers: string[]) => cauDeNghe({ kind, prompt, answers });
+
+    it('đổi từ: "der Tisch → die ____" đọc cả cặp; đáp án lạ thì theo luật chung', () => {
+        expect(nghe('fill', 'der Tisch → die ____', 'Tische')).toBe('der Tisch, die Tische');
+        expect(nghe('fill', 'anmelden → die ____', 'Anmeldung')).toBe('anmelden, die Anmeldung');
+        expect(nghe('fill', 'der Tisch → die ____', '-e (Tische)')).toBeNull();
+        expect(nghe('fill', 'lesen → du', 'liest')).toBeNull();
+    });
     it('điền đáp án vào chỗ trống, bỏ lời gợi ý trong ngoặc và chữ đậm', () => {
         expect(nghe('fill', 'Das Bild hängt an ____ Wand.', 'der')).toBe('Das Bild hängt an der Wand.');
         expect(nghe('fill', '____ **Kaffee** ist gut. (stark)', 'Starker')).toBe('Starker Kaffee ist gut.');

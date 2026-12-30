@@ -233,19 +233,21 @@ function VietDe({ de }: { de: DeVietChiTiet }) {
                             {!coAi ? (
                                 <p className="mt-3 text-ink-2">{t('baiViet.khongAi')}</p>
                             ) : (
-                                <CongAi>
-                                    <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-                                        <button type="button" onClick={() => void nop()} disabled={dangHoi || sach === '' || quaDai || chuaSua} className={NUT_AI}>
-                                            {moiNhat ? t('baiViet.nopLai') : t('baiViet.nop')}
-                                        </button>
-                                        {chuaSua ? (
-                                            <p className="text-label text-ink-2">{t('baiViet.chuaSua')}</p>
-                                        ) : (
-                                            quota.limit >= 0 && <p className="text-label text-ink-2">{t('baiViet.conLuot', { n: Math.max(0, quota.limit - quota.used) })}</p>
-                                        )}
-                                    </div>
-                                    <TrangThaiHoi dangHoi={dangHoi} loi={loiO || la404(loi) ? null : loi} onThuLai={() => void thuLai()} />
-                                </CongAi>
+                                <div className="mt-4">
+                                    <CongAi>
+                                        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                                            <button type="button" onClick={() => void nop()} disabled={dangHoi || sach === '' || quaDai || chuaSua} className={NUT_AI}>
+                                                {moiNhat ? t('baiViet.nopLai') : t('baiViet.nop')}
+                                            </button>
+                                            {chuaSua ? (
+                                                <p className="text-label text-ink-2">{t('baiViet.chuaSua')}</p>
+                                            ) : (
+                                                quota.limit >= 0 && <p className="text-label text-ink-2">{t('baiViet.conLuot', { n: Math.max(0, quota.limit - quota.used) })}</p>
+                                            )}
+                                        </div>
+                                        <TrangThaiHoi dangHoi={dangHoi} loi={loiO || la404(loi) ? null : loi} onThuLai={() => void thuLai()} />
+                                    </CongAi>
+                                </div>
                             )}
                         </section>
                     )}

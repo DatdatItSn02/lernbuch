@@ -1540,6 +1540,8 @@ export const vi = {
         tienDo: 'Tiến độ',
         chonDapAn: 'Chọn đáp án đúng',
         dienChoTrong: 'Điền vào chỗ trống',
+        dichSangDuc: 'Dịch sang tiếng Đức',
+        vietTraLoi: 'Viết câu trả lời',
         sapXep: 'Sắp xếp thành câu',
         suaLoi: 'Tìm và sửa lỗi',
         dung: 'Đúng',

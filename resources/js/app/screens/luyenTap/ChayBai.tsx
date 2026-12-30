@@ -16,7 +16,7 @@ import { Kbd } from '../../components/Kbd';
 import { chamCau, chuLuaChon, deTron, laTracNghiem, tachDe, type Diem, type LoaiCau } from '../../lib/baiTap';
 import { tron } from '../../lib/luyen';
 import { rung } from '../../lib/rung';
-import { tiengDich } from '../../lib/soanMd';
+import { tiengCua, tiengDich } from '../../lib/soanMd';
 import { GiaiThichViet } from '../../components/ChiCoTiengViet';
 import { so, t } from '../../i18n';
 import { DaiKetQua, NutDay, laGo, laNut, phimNghe, useTieuDiemTiep } from '../hoc/chung';
@@ -84,8 +84,11 @@ export type KetQuaCau = { khoa: string; diem: Diem; traLoi: string; tuCham?: boo
 export type DaGui = { xu: number | null; quaNhanh: boolean; chuaGui: boolean; loi: boolean };
 
 
+/** Câu gõ chữ: đề có chỗ trống thì điền, đề tiếng Việt hay tiếng Anh thì dịch, còn lại (đổi câu, ghép từ) thì viết. */
+const nhanGo = (de: string) => t(/_{2,}/.test(de) ? 'lamBai.dienChoTrong' : tiengCua(de) === 'de' ? 'lamBai.vietTraLoi' : 'lamBai.dichSangDuc');
+
 const nhanCua = (c: CauChay) =>
-    (c.vi?.includes('label') ? null : c.label) ?? (c.kind === 'open' ? t(c.mo?.cach === 'say' ? 'lamBai.cauNoi' : 'lamBai.cauViet') : laTracNghiem(c) ? t('lamBai.chonDapAn') : c.kind === 'order' ? t('lamBai.sapXep') : c.kind === 'fix' ? t('lamBai.suaLoi') : t('lamBai.dienChoTrong'));
+    (c.vi?.includes('label') ? null : c.label) ?? (c.kind === 'open' ? t(c.mo?.cach === 'say' ? 'lamBai.cauNoi' : 'lamBai.cauViet') : laTracNghiem(c) ? t('lamBai.chonDapAn') : c.kind === 'order' ? t('lamBai.sapXep') : c.kind === 'fix' ? t('lamBai.suaLoi') : nhanGo(c.prompt));
 
 /** Lời dặn của sách có hai tiếng: "Ergänzen Sie. — Complete." là câu tiếng Đức rồi câu tiếng Anh (hay bản dịch của câu đó). */
 export function tachLoiDan(chu: string): [string, string | null] {

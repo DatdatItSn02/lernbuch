@@ -74,6 +74,9 @@ const TU_IT_NHAT = 3;
 export function cauDeNghe(c: { kind: LoaiCau; prompt: string; answers: readonly string[] }): string | null {
     const dap = (c.answers[0] ?? '').trim();
     if (dap === '' || c.kind === 'open') return null;
+    // "der Tisch → die ____", "anmelden → die ____": nghe cả cặp "der Tisch, die Tische"
+    const cap = /^((?:der |die |das )?\p{L}[\p{L}-]*) → (der|die|das) _{2,}$/u.exec(c.prompt.trim());
+    if (cap && /^\p{L}[\p{L}-]*$/u.test(dap)) return `${cap[1]}, ${cap[2]} ${dap}`;
     const trong = c.prompt.match(/_{2,}/g)?.length ?? 0;
     if (trong > 1 || (trong === 0 && c.kind === 'mc')) return null;
     const tho = (trong === 1 ? c.prompt.replace(/_{2,}/, () => (/^[-–]/.test(dap) ? dap.slice(1) : dap)).replace(/\s*\([^()]*\)/g, ' ') : dap)
