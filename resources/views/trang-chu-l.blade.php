@@ -313,7 +313,6 @@
                         @endforeach
                     </div>
                 </div>
-                <p class="lb-tc-them" data-hien>{{ __('Mất mạng vẫn học được: tiến độ tự gửi khi có mạng lại.') }}</p>
             </section>
         @endif
 

@@ -226,7 +226,6 @@ html:not(.js) .lb-tc-viec[data-ky='nghe'] p { display: none; }
 .lb-tc-nhan > p { grid-area: 1 / 1; }
 .lb-tc-nhan :is(.p-ein, .p-eine, .p-einen, .p-roi), .lb-tc-viec:has([name='dap']:checked) .p-dau, .lb-tc-viec:has([data-cham]:checked) .p-chua { visibility: hidden; }
 .lb-tc-viec:has([value='ein']:checked) .p-ein, .lb-tc-viec:has([value='eine']:checked) .p-eine, .lb-tc-viec:has([value='einen']:checked) .p-einen, .lb-tc-viec:has([data-cham]:checked) .p-roi { visibility: inherit; }
-.lb-tc-them { margin-top: 20px; color: var(--color-ink-2); }
 
 /* 5. Dải câu tiếng Đức: hai hàng trôi ngược chiều nhau theo độ cuộn (trang trí, aria-hidden) */
 .lb-tc-bang { overflow: hidden; padding-block: clamp(8px, 2vw, 24px) clamp(48px, 8vw, 96px); }
