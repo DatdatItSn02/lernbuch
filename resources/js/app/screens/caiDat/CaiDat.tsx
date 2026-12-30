@@ -109,16 +109,16 @@ function DanhSach({ cac, mo }: { cac: MaNhom[]; mo: MaNhom | null }) {
                                 to={`/cai-dat/${m}`}
                                 state={{ tu: '/cai-dat' }}
                                 aria-current={on ? 'page' : undefined}
-                                className={`flex min-h-14 items-center gap-4 py-1.5 transition-colors duration-200 ${on ? 'text-pen' : 'hover:text-pen'}`}
+                                className={`flex min-h-12 items-center gap-4 py-1 transition-colors duration-200 ${on ? 'text-pen' : 'hover:text-pen'}`}
                             >
                                 <span aria-hidden="true" className={`shrink-0 ${on ? '' : 'text-ink-2'}`}>
                                     <Hinh size={22} />
                                 </span>
                                 <span className="min-w-0 flex-1">
                                     <span className="block leading-tight font-bold">{t(NHOM[m].ten)}</span>
-                                    <span className="sr-only">: </span>
-                                    <span className="mt-0.5 line-clamp-2 text-label leading-snug break-words text-ink-2">
-                                        <TomTat nhom={m} />
+                                    {/* 31/12: chỉ hiện tên nhóm; giá trị đang đặt chỉ còn cho trình đọc màn hình */}
+                                    <span className="sr-only">
+                                        : <TomTat nhom={m} />
                                     </span>
                                 </span>
                             </Link>
