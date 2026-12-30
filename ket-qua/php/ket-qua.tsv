@@ -2610,6 +2610,9 @@ dat	pest	-	tests/Feature/TamNgungTest.php	ngưng thẻ chưa học: không là t
 dat	pest	-	tests/Feature/TamNgungTest.php	gói tải về có cờ suspended; Điền câu không lấy thẻ ngưng; người khác không bị ảnh hưởng
 dat	pest	-	tests/Feature/TamNgungTest.php	lượt chấm tới trễ của thẻ đang ngưng vẫn ghi nhưng không gỡ tạm ngưng
 dat	pest	-	tests/Feature/TamNgungTest.php	lỗi: thẻ không xem được 404, thiếu hoặc sai suspended 422, khách xem thử 403
+dat	pest	-	tests/Feature/TatTaiVeTest.php	tắt: xin gói tải chủ đề hay bài tập đều bị từ chối, bật lại thì tải được
+dat	pest	-	tests/Feature/TatTaiVeTest.php	tắt: tài khoản có no_downloads, không gói nào còn quyền lợi học offline
+dat	pest	-	tests/Feature/TatTaiVeTest.php	tắt: bảng giá công khai không nhắc tới tải về máy
 dat	pest	-	tests/Feature/ThanhToanQuanTriTest.php	nhân viên không có plans.manage không vào được; admin xem được; trang không lộ khoá
 dat	pest	-	tests/Feature/ThanhToanQuanTriTest.php	quản trị cao nhất lưu được; nhật ký có billing.settings
 dat	pest	-	tests/Feature/ThanhToanQuanTriTest.php	lỗi hiện ở ô, không lưu gì
