@@ -1,0 +1,530 @@
+workflow: ci  job: web  status: cancelled
+commit: 6ae9a3978d510ba1ceac0559ef877e272c28ff6d  ref: work/moi-tieng  run: 52685741127
+
+✔ Kiểm kiểu TypeScript
+✔ ESLint
+✔ npm audit (lỗ hổng mức cao của gói chạy trên trình duyệt)
+✔ Vitest
+✔ Build Vite (app học, trang chào, theme quản trị)
+✔ Mã Hỏi AI nằm trong gói tải riêng (manifest của Vite)
+✔ Tương phản màu WCAG AA (palette_check.py trên tokens.css)
+✔ Test palette_check (cả trường hợp lỗi)
+✔ Test sinh icon app (cả trường hợp lỗi)
+✔ Database cho test trình duyệt (migrate, dữ liệu khởi tạo, tài khoản người học thử, nội dung mẫu, bật lịch FSRS, hai ảnh mỗi ngày mẫu, khoá học, bài đọc, đề viết, đề nói và bài nghe Đức–Anh mẫu (giọng máy, không file))
+✘ Playwright: font, bố cục, đăng nhập, app học (bàn phím, axe WCAG 2.2 AA, sáng/tối) trên máy tính, điện thoại
+KẾT QUẢ: 10/11 bước đạt
+✘ lỗi: Playwright: font, bố cục, đăng nhập, app học (bàn phím, axe WCAG 2.2 AA, sáng/tối) trên máy tính, điện thoại
+
+----- cuối log -----
+G 2.2 AA (7.2s)
+  ✓  387 [dien-thoai] › tests/e2e/luyen-tap.spec.ts:95:1 › làm bài chấm ngay bằng bàn phím: chọn, gõ, câu sai quay lại; tổng kết; kết quả lên máy chủ (3.0s)
+  ✓  388 [dien-thoai] › tests/e2e/luyen-tap.spec.ts:178:1 › làm cả phiếu rồi chấm: Enter sang câu sau, Ctrl+Enter chấm, ghi nhớ (1.7s)
+  ✓  389 [dien-thoai] › tests/e2e/luyen-tap.spec.ts:213:1 › Chia động từ và Điền câu: xem đáp án, câu quay lại, tổng kết (2.8s)
+  -  391 [dien-thoai] › tests/e2e/nhap.spec.ts:30:1 › nhập file mẫu: chạy thử, duyệt, nhập nháp, audio, hoàn tác; trang xem đạt WCAG ở sáng và tối
+  ✓  392 [dien-thoai] › tests/e2e/noi-dung.spec.ts:37:5 › thẻ từ danh từ và động từ (sáng): không tràn ngang, không lỗi, đạt WCAG 2.2 AA ở mọi tab (4.4s)
+  ✓  390 [dien-thoai] › tests/e2e/nghe-khoa-hoc.spec.ts:63:1 › khối Dialog có nút nghe lời thoại (giọng máy), chép chính tả, lời thoại có người nói; bộ câu hỏi Hören có nút nghe (6.6s)
+  ✓  394 [dien-thoai] › tests/e2e/noi-dung.spec.ts:52:1 › thẻ từ: Tab tới dải tab, mũi tên đổi tab; bảng chia động từ (645ms)
+  ✓  395 [dien-thoai] › tests/e2e/noi-dung.spec.ts:61:1 › bấm một chữ trong câu ví dụ thì hiện nghĩa, có link mở thẻ; đạt WCAG khi bảng tra đang mở (1.6s)
+  ✓  393 [dien-thoai] › tests/e2e/noi-dung.spec.ts:37:5 › thẻ từ danh từ và động từ (tối): không tràn ngang, không lỗi, đạt WCAG 2.2 AA ở mọi tab (4.4s)
+  ✓  396 [dien-thoai] › tests/e2e/noi-dung.spec.ts:81:1 › sao và ghi chú được lưu trong tài khoản: tải lại trang vẫn còn, Sổ tay có thẻ; bỏ sao, xoá ghi chú thì hết (3.8s)
+  ✓  397 [dien-thoai] › tests/e2e/noi-dung.spec.ts:119:1 › tra từ: "zahlen" và "zählen" ra đúng thẻ đứng đầu; gõ không dấu tiếng Việt, tiếng Đức (mục tự kiểm 16) (3.3s)
+  ✓  398 [dien-thoai] › tests/e2e/noi-dung.spec.ts:142:1 › Chủ đề (đợt 27g): /cap-do về /chu-de; đổi nhóm trong phiếu, mở chủ đề nhỏ, lọc cấp sau nút Tìm và lọc, rồi quay lại đúng mục (1.1s)
+  ✓  399 [dien-thoai] › tests/e2e/noi-dung.spec.ts:169:1 › điều hướng (giao diện L): Chủ đề sáng cả khi đang ở Giao tiếp; có Luyện tập, Tra từ; Sổ tay và Cài đặt ở ô Tài khoản (672ms)
+  ✓  401 [dien-thoai] › tests/e2e/phat-am.spec.ts:25:1 › thẻ từ: ghi 2 giây rồi Dừng thì thấy điểm và từng từ; đọc câu ví dụ; Đọc lại (11.5s)
+  ✓  402 [dien-thoai] › tests/e2e/pwa.spec.ts:60:5 › cài app và học khi mất mạng › đủ điều kiện cài; mất mạng vẫn mở app và học tiếp chủ đề đã tải; có mạng lại thì gửi lượt chấm (3.6s)
+  ✓  403 [dien-thoai] › tests/e2e/pwa.spec.ts:128:5 › màn mới của PWA ở giao diện tối › ô tải chủ đề, dòng báo mất mạng, phiên học từ chủ đề đã tải, phần cài app: đạt WCAG 2.2 AA (2.3s)
+  ✘  400 [dien-thoai] › tests/e2e/noi-lernweb.spec.ts:64:1 › đọc theo, nói dài, bộ đề nói (25.0s)
+  ✓  404 [dien-thoai] › tests/e2e/quan-tri.spec.ts:109:5 › trang quản trị (sáng): không lỗi, không tràn ngang, đạt WCAG 2.2 AA (1.3m)
+  ✓  406 [dien-thoai] › tests/e2e/quan-tri.spec.ts:143:1 › Bài đọc: nút Hướng dẫn cho AI tải file .md; Nhập JSON chỉ kiểm báo số mục sẽ tạo (4.9s)
+  ✓  407 [dien-thoai] › tests/e2e/tai-khoan-app.spec.ts:8:1 › Cài đặt có phần tài khoản từ API: email, máy này; chọn mục tiêu thì gửi lên tài khoản (1.5s)
+  ✓  408 [dien-thoai] › tests/e2e/tai-khoan-app.spec.ts:37:1 › API trả 401 khi không có phiên đăng nhập, không lộ dữ liệu (48ms)
+  ✓  409 [dien-thoai] › tests/e2e/tai-khoan.spec.ts:17:5 › trang Đăng nhập: đạt WCAG 2.2 AA, không tràn ngang (616ms)
+  ✓  410 [dien-thoai] › tests/e2e/tai-khoan.spec.ts:17:5 › trang Tạo tài khoản: đạt WCAG 2.2 AA, không tràn ngang (755ms)
+  ✓  411 [dien-thoai] › tests/e2e/tai-khoan.spec.ts:17:5 › trang Quên mật khẩu: đạt WCAG 2.2 AA, không tràn ngang (599ms)
+  ✓  405 [dien-thoai] › tests/e2e/quan-tri.spec.ts:109:5 › trang quản trị (tối): không lỗi, không tràn ngang, đạt WCAG 2.2 AA (1.4m)
+  ✓  413 [dien-thoai] › tests/e2e/tai-khoan.spec.ts:45:1 › chưa đăng nhập mà mở app học thì về trang đăng nhập (265ms)
+  ✓  412 [dien-thoai] › tests/e2e/tai-khoan.spec.ts:28:1 › đăng ký xong thì tới trang Xác minh email: đạt WCAG 2.2 AA, không tràn ngang (1.3s)
+  ✓  414 [dien-thoai] › tests/e2e/tai-khoan.spec.ts:50:1 › sai mật khẩu thì báo lỗi ngay dưới ô email, giữ email đã gõ (697ms)
+  ✓  416 [dien-thoai] › tests/e2e/tieng-anh.spec.ts:102:1 › trang đăng nhập: cookie ngon_ngu=en thì tiếng Anh; bấm "Tiếng Việt" thì đổi sang tiếng Việt và ghi cookie (620ms)
+  ✓  417 [dien-thoai] › tests/e2e/trang-chu.spec.ts:17:5 › trang chủ (vi) (1.1s)
+  ✓  418 [dien-thoai] › tests/e2e/trang-chu.spec.ts:17:5 › trang chủ (en) (1.0s)
+  ✓  415 [dien-thoai] › tests/e2e/tieng-anh.spec.ts:53:1 › tài khoản tiếng Anh: Hôm nay, Chủ đề, bài ngữ pháp, Bài tập, Cài đặt bằng tiếng Anh (8.7s)
+  ✓  419 [dien-thoai] › tests/e2e/tu-nghe-doc.spec.ts:51:1 › lời thoại "Im Café": ba câu; → đổi câu đang chọn; Space phát rồi dừng; R bật lặp, S bật chậm (7.1s)
+  ✓  421 [dien-thoai] › tests/e2e/tu-nghe-doc.spec.ts:138:1 › bài đọc "Ein Tag im Park": trả lời bốn loại (đổi thứ tự bằng nút, điền từ), nộp, đúng 4/4 (4.2s)
+  ✓  422 [dien-thoai] › tests/e2e/tu-nghe-doc.spec.ts:176:1 › Quiz chủ đề số đếm: trả lời thẻ có lời giải thích thì khung đáp án mở sẵn và hiện lời giải thích (1.8s)
+  ✘  420 [dien-thoai] › tests/e2e/tu-nghe-doc.spec.ts:95:1 › Chép chính tả "Im Café": có danh sách phím tắt và hàng tab; gõ sai, Enter, Esc thì ô trống để gõ lại (16.3s)
+  ✓  423 [dien-thoai] › tests/e2e/tuan5.spec.ts:30:1 › trợ năng, lịch học, tạm ngưng, sổ tay câu sai (13.5s)
+  ✓  424 [dien-thoai] › tests/e2e/tuan6.spec.ts:27:1 › tra từ và thẻ từ mở rộng: gợi ý, dạng động từ, sắc thái, lọc theo tiến độ (6.9s)
+  ✓  426 [dien-thoai] › tests/e2e/tuan8.spec.ts:29:1 › chưa đồng ý điều khoản: Hôm nay có dải mời, đồng ý xong thì mất, tải lại không hiện lại (3.0s)
+  ✓  427 [dien-thoai] › tests/e2e/tuan8.spec.ts:43:1 › tải dữ liệu của tôi rồi xin xoá tài khoản; đăng nhập lại thì báo đang chờ xoá (4.6s)
+  ✓  428 [dien-thoai] › tests/e2e/tuan8.spec.ts:76:1 › đăng ký thiếu ô đồng ý thì bị chặn; hai trang pháp lý mở được và đạt WCAG; chưa có mã Google thì không có nút (2.1s)
+  ✓  425 [dien-thoai] › tests/e2e/tuan7.spec.ts:27:1 › mục tiêu ngày, nhắc học, thành tích, chuỗi và huy hiệu (15.0s)
+  ✓  429 [dien-thoai] › tests/e2e/tuan9.spec.ts:64:1 › tải chương "Danh từ & mạo từ" rồi mất mạng: đọc được bài, làm được bộ bài từ bản đã tải (3.1s)
+  ✓  431 [dien-thoai] › tests/e2e/tuan9.spec.ts:104:1 › đánh sao lúc mất mạng: giữ sao, không báo lỗi; có mạng lại thì máy chủ có sao (2.7s)
+  ✓  430 [dien-thoai] › tests/e2e/tuan9.spec.ts:82:1 › học một phiên lúc có mạng: chủ đề tự tải; mất mạng vẫn lập được phiên (chưa bấm Tải); Cài đặt đạt WCAG (4.4s)
+  ✓  432 [dien-thoai] › tests/e2e/tuan9.spec.ts:133:1 › lỗi trong trang hiện ở Sổ lỗi của nhân viên thử (1.9s)
+  ✓  434 [dien-thoai] › tests/e2e/xep-trinh-do.spec.ts:68:1 › từ màn chọn trình độ làm bài kiểm tra, được gợi ý A1, bắt đầu ở A1 thì lưu trình độ và về bản đồ (3.5s)
+  ✓  435 [khach] › tests/e2e/giong-lernbuch.spec.ts:59:1 › thẻ từ: bấm nghe phát file tính từ chữ, nghe chậm 0,75, câu ví dụ có file riêng; không dùng giọng của máy (1.9s)
+  ✓  436 [khach] › tests/e2e/giong-lernbuch.spec.ts:78:1 › chữ không có file: đọc bằng giọng của máy, bấm lần nữa không hỏi lại máy chủ (688ms)
+  ✓  437 [khach] › tests/e2e/giong-lernbuch.spec.ts:90:1 › hội thoại: người nữ giọng F4, người nam giọng M4, câu nào cũng phát file (1.7s)
+  ✓  433 [dien-thoai] › tests/e2e/viet-lernweb.spec.ts:38:1 › đề viết nhập: danh sách, biểu mẫu chấm ngay, viết lại câu tự kiểm (9.3s)
+  ✓  438 [khach] › tests/e2e/khach.spec.ts:14:1 › GET toi của khách: shared, không có guest, có chuỗi ngày, gói bậc 2 trở lên (47ms)
+  ✓  440 [may-tinh-bang] › tests/e2e/luyen-tap-ba-co.spec.ts:44:1 › ô điền đang gõ: máy chạm có thanh nhập đủ phím và nút, máy có chuột có hàng phím dưới ô (1.4s)
+  ✓  441 [may-tinh-bang] › tests/e2e/luyen-tap-ba-co.spec.ts:60:1 › lời thoại đang phát ở câu 2: máy phát dính đáy, câu 2 đang sáng (2.7s)
+  ✓  442 [may-tinh-bang] › tests/e2e/luyen-tap-ba-co.spec.ts:73:1 › bài đọc ở câu 2, thẻ tra chữ đang mở: hai cột từ 768px, ngăn kéo ở điện thoại (2.5s)
+  ✓  439 [khach] › tests/e2e/khach.spec.ts:26:1 › khách làm đề thi thử A1 ở chế độ thi: bật AI chấm từ trang bìa, bốn phần thi, AI chấm bài viết, kết quả và xem lại (9.5s)
+  ✓  443 [may-tinh-bang] › tests/e2e/luyen-tap-ba-co.spec.ts:102:1 › bộ đề nói sau khi ghi: có bản ghi và bài mẫu (4.8s)
+  ✓  445 [may-tinh-bang] › tests/e2e/luyen-tap-ba-co.spec.ts:114:1 › chép chính tả: đang gõ câu 1 (1.5s)
+  ✘  444 [khach] › tests/e2e/khach.spec.ts:110:1 › khách ở Cài đặt: lời dặn dữ liệu dùng chung, không có đăng xuất, không có nhắc học (15.3s)
+
+
+  1) [may-tinh] › tests/e2e/g4-tuan2.spec.ts:76:1 › thật, công tắc bật: Cài đặt có phần Gói ghi beta → màn Gói có câu beta và bảng 12 hàng; danh sách Đọc không có dấu khoá 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: /^Đi hết lộ trình, tới /, level: 1 })
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: /^Đi hết lộ trình, tới /, level: 1 }) with timeout 15000ms
+      - waiting for getByRole('heading', { name: /^Đi hết lộ trình, tới /, level: 1 })
+
+
+      84 |     await expect(page).toHaveURL(/\/app\/goi$/);
+      85 |     // Đợt 17a: h1 là câu ở ảnh đầu trang; bảng so sánh gập
+    > 86 |     await expect(page.getByRole('heading', { level: 1, name: /^Đi hết lộ trình, tới / })).toBeVisible();
+         |                                                                                           ^
+      87 |     await expect(page.getByText(/đang miễn phí trong thời gian beta/)).toBeVisible();
+      88 |     await page.getByText('Xem bảng so sánh đầy đủ').click();
+      89 |     await expect(page.getByRole('table').getByRole('rowheader')).toHaveCount(12);
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/g4-tuan2.spec.ts:86:91
+
+    Error Context: test-results/g4-tuan2-thật-công-tắc-bật-899d2--sách-Đọc-không-có-dấu-khoá-may-tinh/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/g4-tuan2-thật-công-tắc-bật-899d2--sách-Đọc-không-có-dấu-khoá-may-tinh/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/g4-tuan2-thật-công-tắc-bật-899d2--sách-Đọc-không-có-dấu-khoá-may-tinh/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [may-tinh] › tests/e2e/g5-tuan1.spec.ts:57:1 › tạo bộ, thêm "das Brot", viết thẻ; tải bộ rồi mất mạng vẫn học được; có mạng học bộ, về trang bộ 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: /^Đã tải về máy 2 / })
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: /^Đã tải về máy 2 / }) with timeout 30000ms
+      - waiting for getByRole('button', { name: /^Đã tải về máy 2 / })
+
+
+      110 |     // Tải bộ rồi mất mạng: phiên của bộ lập trên máy, đủ hai thẻ
+      111 |     await page.getByRole('button', { name: /^Tải về máy:/ }).click();
+    > 112 |     await expect(page.getByRole('button', { name: /^Đã tải về máy 2 / })).toBeVisible({ timeout: 30_000 });
+          |                                                                           ^
+      113 |     await expect.poll(() => page.evaluate(async () => !!(await caches.match('/app'))), { timeout: 30_000 }).toBe(true);
+      114 |     await matMang(context, true);
+      115 |     await page.goto(`/app/hoc?chu-de=bo-${id}`);
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/g5-tuan1.spec.ts:112:75
+
+    Error Context: test-results/g5-tuan1-tạo-bộ-thêm-das-B-53f6b--có-mạng-học-bộ-về-trang-bộ-may-tinh/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/g5-tuan1-tạo-bộ-thêm-das-B-53f6b--có-mạng-học-bộ-về-trang-bộ-may-tinh/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/g5-tuan1-tạo-bộ-thêm-das-B-53f6b--có-mạng-học-bộ-về-trang-bộ-may-tinh/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [may-tinh] › tests/e2e/giao-dien-l.spec.ts:542:1 › trang chủ đề, Tra từ, Sổ tay ở giao diện L: đạt WCAG, không tràn ở 320px 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: /^Đổi chế độ, đang là / })
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: /^Đổi chế độ, đang là / }) with timeout 15000ms
+      - waiting for getByRole('button', { name: /^Đổi chế độ, đang là / })
+
+
+      544 |     await page.goto('/app/chu-de/banh-mi-tu-vung');
+      545 |     const doi = page.getByRole('button', { name: /^Đổi chế độ, đang là / });
+    > 546 |     await expect(doi).toBeVisible();
+          |                       ^
+      547 |     await doi.click();
+      548 |     await expect(page.getByRole('navigation', { name: 'Chế độ học' }).getByRole('link')).toHaveCount(7);
+      549 |     await kiemMan(page, 'trang-chu-de-l');
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/giao-dien-l.spec.ts:546:23
+
+    Error Context: test-results/giao-dien-l-trang-chủ-đề-T-5f24b-đạt-WCAG-không-tràn-ở-320px-may-tinh/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/giao-dien-l-trang-chủ-đề-T-5f24b-đạt-WCAG-không-tràn-ở-320px-may-tinh/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/giao-dien-l-trang-chủ-đề-T-5f24b-đạt-WCAG-không-tràn-ở-320px-may-tinh/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [may-tinh] › tests/e2e/hoc-bai.spec.ts:56:1 › Học tiếp vào trình học, đi từng bước tới Xong bài; bước bài tập làm xong thì quay về đúng bước 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/^Thẻ 1 trên/)
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText(/^Thẻ 1 trên/) with timeout 15000ms
+      - waiting for getByText(/^Thẻ 1 trên/)
+
+
+      86 |     await page.keyboard.press('Enter');
+      87 |     await page.keyboard.press('Enter');
+    > 88 |     await expect(page.getByText(/^Thẻ 1 trên/)).toBeVisible();
+         |                                                 ^
+      89 |     await page.keyboard.press('Space');
+      90 |     await kiem(page, info, 'tu-vung');
+      91 |     await page.getByRole('button', { name: 'Xem cả bảng từ' }).click();
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/hoc-bai.spec.ts:88:49
+
+    Error Context: test-results/hoc-bai-Học-tiếp-vào-trình-045c2--xong-thì-quay-về-đúng-bước-may-tinh/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hoc-bai-Học-tiếp-vào-trình-045c2--xong-thì-quay-về-đúng-bước-may-tinh/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hoc-bai-Học-tiếp-vào-trình-045c2--xong-thì-quay-về-đúng-bước-may-tinh/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [may-tinh] › tests/e2e/noi-lernweb.spec.ts:64:1 › đọc theo, nói dài, bộ đề nói ────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/Đang chép .* · 17 từ/)
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText(/Đang chép .* · 17 từ/) with timeout 15000ms
+      - waiting for getByText(/Đang chép .* · 17 từ/)
+
+
+      93 |     await page.getByRole('link', { name: /^Mein Morgen/ }).click();
+      94 |     await page.getByRole('button', { name: 'Bắt đầu nói' }).click();
+    > 95 |     await expect(page.getByText(/Đang chép .* · 17 từ/)).toBeVisible();
+         |                                                          ^
+      96 |     await page.getByRole('button', { name: 'Dừng' }).click();
+      97 |     await expect(page.getByText('Nội dung bạn đã nói', { exact: true })).toBeVisible();
+      98 |     await page.getByRole('button', { name: 'Nộp cho AI chấm' }).click();
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/noi-lernweb.spec.ts:95:58
+
+    Error Context: test-results/noi-lernweb-đọc-theo-nói-dài-bộ-đề-nói-may-tinh/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/noi-lernweb-đọc-theo-nói-dài-bộ-đề-nói-may-tinh/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/noi-lernweb-đọc-theo-nói-dài-bộ-đề-nói-may-tinh/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [may-tinh] › tests/e2e/tu-nghe-doc.spec.ts:95:1 › Chép chính tả "Im Café": có danh sách phím tắt và hàng tab; gõ sai, Enter, Esc thì ô trống để gõ lại 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/1 từ sai/)
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText(/1 từ sai/) with timeout 15000ms
+      - waiting for getByText(/1 từ sai/)
+
+
+      113 |     await page.keyboard.type('Guten Abend');
+      114 |     await page.keyboard.press('Enter');
+    > 115 |     await expect(page.getByText(/1 từ sai/)).toBeVisible();
+          |                                              ^
+      116 |     await kiem(page, info, 'chep-phim-tat');
+      117 |     await o.press('Escape');
+      118 |     await expect(o).toHaveValue('');
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/tu-nghe-doc.spec.ts:115:46
+
+    Error Context: test-results/tu-nghe-doc-Chép-chính-tả--aa74b-r-Esc-thì-ô-trống-để-gõ-lại-may-tinh/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tu-nghe-doc-Chép-chính-tả--aa74b-r-Esc-thì-ô-trống-để-gõ-lại-may-tinh/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tu-nghe-doc-Chép-chính-tả--aa74b-r-Esc-thì-ô-trống-để-gõ-lại-may-tinh/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [dien-thoai] › tests/e2e/g4-tuan2.spec.ts:76:1 › thật, công tắc bật: Cài đặt có phần Gói ghi beta → màn Gói có câu beta và bảng 12 hàng; danh sách Đọc không có dấu khoá 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: /^Đi hết lộ trình, tới /, level: 1 })
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: /^Đi hết lộ trình, tới /, level: 1 }) with timeout 15000ms
+      - waiting for getByRole('heading', { name: /^Đi hết lộ trình, tới /, level: 1 })
+
+
+      84 |     await expect(page).toHaveURL(/\/app\/goi$/);
+      85 |     // Đợt 17a: h1 là câu ở ảnh đầu trang; bảng so sánh gập
+    > 86 |     await expect(page.getByRole('heading', { level: 1, name: /^Đi hết lộ trình, tới / })).toBeVisible();
+         |                                                                                           ^
+      87 |     await expect(page.getByText(/đang miễn phí trong thời gian beta/)).toBeVisible();
+      88 |     await page.getByText('Xem bảng so sánh đầy đủ').click();
+      89 |     await expect(page.getByRole('table').getByRole('rowheader')).toHaveCount(12);
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/g4-tuan2.spec.ts:86:91
+
+    Error Context: test-results/g4-tuan2-thật-công-tắc-bật-899d2--sách-Đọc-không-có-dấu-khoá-dien-thoai/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/g4-tuan2-thật-công-tắc-bật-899d2--sách-Đọc-không-có-dấu-khoá-dien-thoai/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/g4-tuan2-thật-công-tắc-bật-899d2--sách-Đọc-không-có-dấu-khoá-dien-thoai/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [dien-thoai] › tests/e2e/g5-tuan1.spec.ts:57:1 › tạo bộ, thêm "das Brot", viết thẻ; tải bộ rồi mất mạng vẫn học được; có mạng học bộ, về trang bộ 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: /^Đã tải về máy 2 / })
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: /^Đã tải về máy 2 / }) with timeout 30000ms
+      - waiting for getByRole('button', { name: /^Đã tải về máy 2 / })
+
+
+      110 |     // Tải bộ rồi mất mạng: phiên của bộ lập trên máy, đủ hai thẻ
+      111 |     await page.getByRole('button', { name: /^Tải về máy:/ }).click();
+    > 112 |     await expect(page.getByRole('button', { name: /^Đã tải về máy 2 / })).toBeVisible({ timeout: 30_000 });
+          |                                                                           ^
+      113 |     await expect.poll(() => page.evaluate(async () => !!(await caches.match('/app'))), { timeout: 30_000 }).toBe(true);
+      114 |     await matMang(context, true);
+      115 |     await page.goto(`/app/hoc?chu-de=bo-${id}`);
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/g5-tuan1.spec.ts:112:75
+
+    Error Context: test-results/g5-tuan1-tạo-bộ-thêm-das-B-53f6b--có-mạng-học-bộ-về-trang-bộ-dien-thoai/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/g5-tuan1-tạo-bộ-thêm-das-B-53f6b--có-mạng-học-bộ-về-trang-bộ-dien-thoai/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/g5-tuan1-tạo-bộ-thêm-das-B-53f6b--có-mạng-học-bộ-về-trang-bộ-dien-thoai/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:542:1 › trang chủ đề, Tra từ, Sổ tay ở giao diện L: đạt WCAG, không tràn ở 320px 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: /^Đổi chế độ, đang là / })
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: /^Đổi chế độ, đang là / }) with timeout 15000ms
+      - waiting for getByRole('button', { name: /^Đổi chế độ, đang là / })
+
+
+      544 |     await page.goto('/app/chu-de/banh-mi-tu-vung');
+      545 |     const doi = page.getByRole('button', { name: /^Đổi chế độ, đang là / });
+    > 546 |     await expect(doi).toBeVisible();
+          |                       ^
+      547 |     await doi.click();
+      548 |     await expect(page.getByRole('navigation', { name: 'Chế độ học' }).getByRole('link')).toHaveCount(7);
+      549 |     await kiemMan(page, 'trang-chu-de-l');
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/giao-dien-l.spec.ts:546:23
+
+    Error Context: test-results/giao-dien-l-trang-chủ-đề-T-5f24b-đạt-WCAG-không-tràn-ở-320px-dien-thoai/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/giao-dien-l-trang-chủ-đề-T-5f24b-đạt-WCAG-không-tràn-ở-320px-dien-thoai/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/giao-dien-l-trang-chủ-đề-T-5f24b-đạt-WCAG-không-tràn-ở-320px-dien-thoai/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [dien-thoai] › tests/e2e/hoc-bai.spec.ts:56:1 › Học tiếp vào trình học, đi từng bước tới Xong bài; bước bài tập làm xong thì quay về đúng bước 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/^Thẻ 1 trên/)
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText(/^Thẻ 1 trên/) with timeout 15000ms
+      - waiting for getByText(/^Thẻ 1 trên/)
+
+
+      86 |     await page.keyboard.press('Enter');
+      87 |     await page.keyboard.press('Enter');
+    > 88 |     await expect(page.getByText(/^Thẻ 1 trên/)).toBeVisible();
+         |                                                 ^
+      89 |     await page.keyboard.press('Space');
+      90 |     await kiem(page, info, 'tu-vung');
+      91 |     await page.getByRole('button', { name: 'Xem cả bảng từ' }).click();
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/hoc-bai.spec.ts:88:49
+
+    Error Context: test-results/hoc-bai-Học-tiếp-vào-trình-045c2--xong-thì-quay-về-đúng-bước-dien-thoai/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hoc-bai-Học-tiếp-vào-trình-045c2--xong-thì-quay-về-đúng-bước-dien-thoai/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hoc-bai-Học-tiếp-vào-trình-045c2--xong-thì-quay-về-đúng-bước-dien-thoai/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [dien-thoai] › tests/e2e/noi-lernweb.spec.ts:64:1 › đọc theo, nói dài, bộ đề nói ─────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/Đang chép .* · 17 từ/)
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText(/Đang chép .* · 17 từ/) with timeout 15000ms
+      - waiting for getByText(/Đang chép .* · 17 từ/)
+
+
+      93 |     await page.getByRole('link', { name: /^Mein Morgen/ }).click();
+      94 |     await page.getByRole('button', { name: 'Bắt đầu nói' }).click();
+    > 95 |     await expect(page.getByText(/Đang chép .* · 17 từ/)).toBeVisible();
+         |                                                          ^
+      96 |     await page.getByRole('button', { name: 'Dừng' }).click();
+      97 |     await expect(page.getByText('Nội dung bạn đã nói', { exact: true })).toBeVisible();
+      98 |     await page.getByRole('button', { name: 'Nộp cho AI chấm' }).click();
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/noi-lernweb.spec.ts:95:58
+
+    Error Context: test-results/noi-lernweb-đọc-theo-nói-dài-bộ-đề-nói-dien-thoai/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/noi-lernweb-đọc-theo-nói-dài-bộ-đề-nói-dien-thoai/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/noi-lernweb-đọc-theo-nói-dài-bộ-đề-nói-dien-thoai/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [dien-thoai] › tests/e2e/tu-nghe-doc.spec.ts:95:1 › Chép chính tả "Im Café": có danh sách phím tắt và hàng tab; gõ sai, Enter, Esc thì ô trống để gõ lại 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/1 từ sai/)
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText(/1 từ sai/) with timeout 15000ms
+      - waiting for getByText(/1 từ sai/)
+
+
+      113 |     await page.keyboard.type('Guten Abend');
+      114 |     await page.keyboard.press('Enter');
+    > 115 |     await expect(page.getByText(/1 từ sai/)).toBeVisible();
+          |                                              ^
+      116 |     await kiem(page, info, 'chep-phim-tat');
+      117 |     await o.press('Escape');
+      118 |     await expect(o).toHaveValue('');
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/tu-nghe-doc.spec.ts:115:46
+
+    Error Context: test-results/tu-nghe-doc-Chép-chính-tả--aa74b-r-Esc-thì-ô-trống-để-gõ-lại-dien-thoai/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tu-nghe-doc-Chép-chính-tả--aa74b-r-Esc-thì-ô-trống-để-gõ-lại-dien-thoai/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tu-nghe-doc-Chép-chính-tả--aa74b-r-Esc-thì-ô-trống-để-gõ-lại-dien-thoai/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [khach] › tests/e2e/khach.spec.ts:110:1 › khách ở Cài đặt: lời dặn dữ liệu dùng chung, không có đăng xuất, không có nhắc học 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/Bạn đang xem thử với đủ tính năng, không cần đăng nhập/)
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText(/Bạn đang xem thử với đủ tính năng, không cần đăng nhập/) with timeout 15000ms
+      - waiting for getByText(/Bạn đang xem thử với đủ tính năng, không cần đăng nhập/)
+
+
+      110 | test('khách ở Cài đặt: lời dặn dữ liệu dùng chung, không có đăng xuất, không có nhắc học', async ({ page }, info) => {
+      111 |     await page.goto('/app/cai-dat/tai-khoan');
+    > 112 |     await expect(page.getByText(/Bạn đang xem thử với đủ tính năng, không cần đăng nhập/)).toBeVisible();
+          |                                                                                            ^
+      113 |     await expect(page.getByRole('button', { name: 'Lưu tên' })).toHaveCount(0);
+      114 |     await chupDu(page, info, 'khach-cai-dat-tai-khoan');
+      115 |
+        at /home/runner/work/lernbuch/lernbuch/tests/e2e/khach.spec.ts:112:92
+
+    Error Context: test-results/khach-khách-ở-Cài-đặt-lời--f3a52-đăng-xuất-không-có-nhắc-học-khach/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/khach-khách-ở-Cài-đặt-lời--f3a52-đăng-xuất-không-có-nhắc-học-khach/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/khach-khách-ở-Cài-đặt-lời--f3a52-đăng-xuất-không-có-nhắc-học-khach/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13 failed
+    [may-tinh] › tests/e2e/g4-tuan2.spec.ts:76:1 › thật, công tắc bật: Cài đặt có phần Gói ghi beta → màn Gói có câu beta và bảng 12 hàng; danh sách Đọc không có dấu khoá 
+    [may-tinh] › tests/e2e/g5-tuan1.spec.ts:57:1 › tạo bộ, thêm "das Brot", viết thẻ; tải bộ rồi mất mạng vẫn học được; có mạng học bộ, về trang bộ 
+    [may-tinh] › tests/e2e/giao-dien-l.spec.ts:542:1 › trang chủ đề, Tra từ, Sổ tay ở giao diện L: đạt WCAG, không tràn ở 320px 
+    [may-tinh] › tests/e2e/hoc-bai.spec.ts:56:1 › Học tiếp vào trình học, đi từng bước tới Xong bài; bước bài tập làm xong thì quay về đúng bước 
+    [may-tinh] › tests/e2e/noi-lernweb.spec.ts:64:1 › đọc theo, nói dài, bộ đề nói ─────────────────
+    [may-tinh] › tests/e2e/tu-nghe-doc.spec.ts:95:1 › Chép chính tả "Im Café": có danh sách phím tắt và hàng tab; gõ sai, Enter, Esc thì ô trống để gõ lại 
+    [dien-thoai] › tests/e2e/g4-tuan2.spec.ts:76:1 › thật, công tắc bật: Cài đặt có phần Gói ghi beta → màn Gói có câu beta và bảng 12 hàng; danh sách Đọc không có dấu khoá 
+    [dien-thoai] › tests/e2e/g5-tuan1.spec.ts:57:1 › tạo bộ, thêm "das Brot", viết thẻ; tải bộ rồi mất mạng vẫn học được; có mạng học bộ, về trang bộ 
+    [dien-thoai] › tests/e2e/giao-dien-l.spec.ts:542:1 › trang chủ đề, Tra từ, Sổ tay ở giao diện L: đạt WCAG, không tràn ở 320px 
+    [dien-thoai] › tests/e2e/hoc-bai.spec.ts:56:1 › Học tiếp vào trình học, đi từng bước tới Xong bài; bước bài tập làm xong thì quay về đúng bước 
+    [dien-thoai] › tests/e2e/noi-lernweb.spec.ts:64:1 › đọc theo, nói dài, bộ đề nói ───────────────
+    [dien-thoai] › tests/e2e/tu-nghe-doc.spec.ts:95:1 › Chép chính tả "Im Café": có danh sách phím tắt và hàng tab; gõ sai, Enter, Esc thì ô trống để gõ lại 
+    [khach] › tests/e2e/khach.spec.ts:110:1 › khách ở Cài đặt: lời dặn dữ liệu dùng chung, không có đăng xuất, không có nhắc học 
+  1 skipped
+  431 passed (16.2m)
+✘ Playwright: font, bố cục, đăng nhập, app học (bàn phím, axe WCAG 2.2 AA, sáng/tối) trên máy tính, điện thoại
+::endgroup::
+
+KẾT QUẢ: 10/11 bước đạt
+✘ lỗi: Playwright: font, bố cục, đăng nhập, app học (bàn phím, axe WCAG 2.2 AA, sáng/tối) trên máy tính, điện thoại
