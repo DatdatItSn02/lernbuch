@@ -1,15 +1,15 @@
 workflow: giong-doc  job: gom  status: success
-commit: 3840e61a9c37dd24181dc19947670cd2d7b6e58a  ref: main  run: 52703050682
+commit: 3840e61a9c37dd24181dc19947670cd2d7b6e58a  ref: main  run: 52710205693
 
-✔ Nội dung 60495 dòng; 73132 chữ cần file, đã có 58343, còn phải tạo 14789
+✔ Nội dung 60495 dòng; 73132 chữ cần file, đã có 73132, còn phải tạo 0
 
 ----- cuối log -----
-Việc: tao, nguồn: may-chu, lượt đã tạo: 52676330982 52684723624, giới hạn: 0
+Việc: dem, nguồn: may-chu, lượt đã tạo: 51929182372 51936738661 51940508096 52676330982, giới hạn: 0
 Đã xuất: bai 160, bt 9234, cau 41709, doc 7000, khoi 1223, loi 343, mau 316, mo 144, noi 150, np 216.
-Web thật đã có 48724 file
-Lượt trước có 10271 file, 0 file phải tạo lại vì cách đọc đã đổi
-✔ Nội dung 60495 dòng; 73132 chữ cần file, đã có 58343, còn phải tạo 14789
-  st3-f4: 70614 chữ, 3196278 ký tự
+Web thật đã có 73173 file
+Lượt trước có 49560 file, 8 file phải tạo lại vì cách đọc đã đổi
+✔ Nội dung 60495 dòng; 73132 chữ cần file, đã có 73132, còn phải tạo 0
+  st3-f4: 70614 chữ, 3196283 ký tự
   st3-m4: 1057 chữ, 96999 ký tự
   st3-f1: 605 chữ, 72606 ký tự
   st3-m1: 291 chữ, 27013 ký tự
@@ -19,4 +19,4 @@ Lượt trước có 10271 file, 0 file phải tạo lại vì cách đọc đã
   st3-f2: 51 chữ, 4141 ký tự
   st3-m5: 28 chữ, 2438 ký tự
   st3-m2: 9 chữ, 578 ký tự
-14789 chữ, chia 8 phần
+0 chữ, chia 0 phần
