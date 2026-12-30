@@ -1,1 +1,1 @@
-tai tools/anh-tu/tai5.json
+tai tools/anh-tu/tai6.json
