@@ -229,7 +229,7 @@ Bật bằng `<html data-skin="l">` (trang quản trị "Giao diện website", h
 - `pen`: cam cháy, vẫn chỉ để chấm. Lề đỏ của trang vở ẩn (lớp `lb-le`).
 - Sáu mức thuộc đi từ ngà (hạt) tới nâu đậm (quả).
 - Phông: Wix Madefor Text cho chữ thường, Wix Madefor Display cho `h1` đến `h3` và từ đang học. Ký tự hai phông này không có (`→`, `✓`) rơi về phông kế tiếp; `→` không có cả trong Be Vietnam Pro nên hiện bằng phông của máy, như ở giao diện cũ.
-- Bo góc 6, 12, 20px (`rounded-sm`, `md`, `lg`); bóng mềm và dài hơn.
+- Bo góc 4, 6, 10px (`rounded-sm`, `md`, `lg`; trước 30/12 là 6, 12, 20px); bóng mềm và dài hơn.
 - Vòng tiêu điểm giữ màu xanh dương của giao diện cũ.
 - Khung app (`components/ShellL.tsx`, đợt 2): thanh trên nền ngà, 4 mục (Hôm nay, Chủ đề, Luyện tập, Tra từ) dạng viên thuốc, mục đang mở nền `tim-tint`; ô Tài khoản (Sổ tay, Hỏi AI, Thành tích, Cài đặt, Góp ý) là danh sách link trong `nav`, không phải `role="menu"`.
 - Điện thoại: thanh dưới 4 mục; biểu tượng của mục đang mở nằm trong viên `tim-tint`.
@@ -300,6 +300,18 @@ Kèm theo, từ các góp ý trước của người dùng: không hình tròn; 
 - **Rung nhẹ** ở các mốc có nghĩa (chọn, mở phiếu, đúng, sai, xong), chỉ trên máy có `navigator.vibrate` (Android); iPhone chỉ có phản hồi bằng hình. Có công tắc trong Cài đặt.
 - Mọi chuyển động tắt khi bật Giảm chuyển động. Không âm thanh.
 - Chi tiết và số liệu: `docs/viec-giao-dien-l-dot-27.md` mục 13, 14; bản thử: `design/mau/dot-27/` (`dong_goi.py` gộp thành một trang để chạm thử trên điện thoại).
+
+### Sửa 30/12 lần hai (người dùng 30/12 05:50: "tôi cần giao diện của website là trang FIT", "quá ngộp", "website đang ngày dần bo tròn")
+
+Thay cho phần "dùng hết bề ngang" của 29/12: thừa nền thì để thừa, không phóng to cho kín.
+
+1. **Vừa tầm mắt, không vừa cửa sổ.** Chỗ làm bài (bài học, đọc, nghe, viết, nói, ngữ pháp, thẻ từ) đứng giữa màn, rộng tối đa `--lam-max` (68rem); một thẻ hay một danh sách ngắn thì 44rem. Chiều cao theo nội dung và có mức tối đa. Màn 1920px và 1366px thấy cùng một cỡ. Trang duyệt (Chủ đề, Lộ trình, Hôm nay) vẫn theo `--sheet-max`.
+2. **Chữ chỉ có bốn cỡ:** 14px, 16px, 20px (`title`), 26px (`headline`, tiêu đề màn), như nhau trên điện thoại và máy tính. Ngoại lệ: từ đang học (32 đến 36px), con số kết quả (`display`). Không thêm `lg:text-[…]` để lấp chỗ.
+3. **Mỗi lúc một việc.** Bài đọc có ba chặng: Từ vựng, Bài đọc (dài thì lật trang), Câu hỏi (bài bên trái, ba câu một trang). Từ vựng trong bài học là một tấm thẻ; danh sách từ nằm trong phiếu.
+4. **Người học tự sang.** Space lật thẻ ra sau rồi lật lại phía trước, mũi tên sang thẻ; Enter không bao giờ sang từ mới. Sang thẻ xong thì tiêu điểm về chính tấm thẻ.
+5. **Bo góc 4, 6, 10px** (`rounded-sm`, `md`, `lg`), không ghi số lẻ. Trang giới thiệu, trang Hôm nay và thanh trên giữ 6, 12, 20px vì người dùng đã chốt hai trang đó (`lb-bo-cu`, đầu `trang-chu.css`).
+6. **Danh sách là danh sách:** dòng kẻ mảnh trong một tờ trắng, không phải mỗi dòng một khối màu. Ảnh cạnh chỗ làm chỉ là dải thấp (8 đến 9rem) nói đang ở bài nào.
+7. **Hình tự vẽ chỉ cho thứ ảnh chụp không nói được** (số, giờ, thứ, hướng, giới từ chỉ chỗ, phân số): nền ngà, nét mực, một màu mơ, vật cần nhìn là chỗ có màu; công cụ `tools/anh-tu/ve_hinh.mjs`.
 
 ### Sửa 30/12 (người dùng 30/12 01:25: "sử dụng ảnh nghệ thuật để minh hoạ cho toàn bộ website", "1 dãy núi từ thấp đến cao đi lên")
 

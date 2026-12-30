@@ -82,3 +82,11 @@ Chưa có gì trên web thật. Nhánh thử `thu/anh-tu-vung` (không chạy CI
 - Kết quả: **838 thẻ mới, tổng 2.976 thẻ có hình**. 910 cụm tìm cho 981 thẻ: 459 cụm chọn trong kho Commons đã lập ở đợt 2, 451 cụm tìm Pixabay. Lần này có tên nước, tháng, màu, và danh từ trừu tượng khi có hình quen thuộc (die Hoffnung, die Entscheidung).
 - Xem hai lần như đợt 2. Bỏ thẻ mà ảnh đúng chữ nhưng sai nghĩa của thẻ (der Rock là nhạc rock, das Herz là chất cơ, die Säule là cột biểu đồ), ảnh quá tối, chủ đề nhạy cảm (tị nạn, biểu tình).
 - **Đã ghi vào web thật 30/12** (người dùng đồng ý 04:52; chạy thử run 52629283909, ghi run 52629492168, 7 phút): gắn 838, giữ 2.138, bỏ qua 0; kho ảnh 149 trên 300 MB.
+
+## 10. Đợt 4: mọi thẻ A1, A2 đều có hình (người dùng 30/12 05:50: "các từ đơn giản như thứ ngày tháng thời gian màu sắc đến giờ này vẫn chưa có", "A1 và A2 trong hôm nay phải bổ sung toàn bộ hình ảnh")
+
+- **1.671 thẻ mới, tổng 4.647; 2.385 thẻ A1, A2 không thẻ nào thiếu.** Thêm các thẻ số, giờ, thứ, tháng, đơn vị đo của gói theo chủ đề (`tu-chu-de`).
+- **305 thẻ dùng hình tự vẽ** (228 hình): số, số thứ tự, giờ trên mặt đồng hồ, thứ, hôm qua hôm nay ngày mai, tuần, tháng, phân số, giới từ chỉ chỗ, hướng đi, mức thường xuyên, nhiều ít. Ảnh chụp không nói rõ các nghĩa này. Danh sách `tools/anh-tu/ve-hinh.json`, vẽ lại bằng `node tools/anh-tu/ve_hinh.mjs <thư mục ra>`. Nguồn mới `lernbuch` của `app:nap-anh-tu` chỉ nhận file `database/data/anh-tu/ve-….jpg`.
+- 1.366 thẻ dùng ảnh Pixabay: 1.361 cụm tìm, tờ duyệt dày (`tim_day.py`, nhánh `thu/anh-tu-vung`), 175 cụm tìm lại lần hai, xem lại lần cuối ở đúng khung cắt. Từ trừu tượng và câu nói (obwohl, Das kommt darauf an.) có ảnh gợi tình huống, không phải ảnh nói đúng từng chữ.
+- Bẫy: ảnh PNG nền trong của Pixabay ra JPEG thành sọc màu; thấy sọc thì chọn ảnh khác.
+

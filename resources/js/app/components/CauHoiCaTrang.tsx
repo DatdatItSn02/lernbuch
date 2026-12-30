@@ -157,7 +157,7 @@ export function CauHoiCaTrang({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiX
                         <ArrowLeft size={18} aria-hidden="true" />
                     </button>
                     <span role="status" className="text-label font-semibold text-ink-2 tabular-nums">
-                        {t('doc.cauTuDen', { a: so(cacTrang[trang][0] + 1), b: so(cacTrang[trang][cacTrang[trang].length - 1] + 1), n: so(cauHoi.length) })}
+                        {cacTrang[trang].length === 1 ? t('doc.cauThu', { i: so(cacTrang[trang][0] + 1), n: so(cauHoi.length) }) : t('doc.cauTuDen', { a: so(cacTrang[trang][0] + 1), b: so(cacTrang[trang][cacTrang[trang].length - 1] + 1), n: so(cauHoi.length) })}
                     </span>
                     {cuoi && ketQua ? (
                         <button type="button" onClick={() => setXemKq(true)} className={NUT_KIEM}>
