@@ -96,7 +96,7 @@ export function MayDangNhap() {
                         const Hinh = HINH[p.device_type] ?? Laptop;
                         return (
                             <li key={`${p.last_active_at}-${i}`} className="flex items-center gap-3 py-2.5">
-                                <span aria-hidden="true" className={`grid size-10 shrink-0 place-items-center rounded-sm ${p.is_current ? 'bg-tim-tint' : 'bg-sunken'}`}>
+                                <span aria-hidden="true" className={`shrink-0 ${p.is_current ? 'text-pen' : 'text-ink-2'}`}>
                                     <Hinh size={20} />
                                 </span>
                                 <div className="min-w-0 flex-1">
@@ -106,7 +106,7 @@ export function MayDangNhap() {
                                         {p.ip ? ` · ${p.ip}` : ''}
                                     </p>
                                 </div>
-                                {p.is_current && <span className="shrink-0 rounded-sm bg-tim-tint px-2 py-0.5 text-label font-semibold">{t('mayDangNhap.mayNay')}</span>}
+                                {p.is_current && <span className="shrink-0 text-label font-semibold text-pen">{t('mayDangNhap.mayNay')}</span>}
                             </li>
                         );
                     })}

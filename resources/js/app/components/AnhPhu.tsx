@@ -25,9 +25,9 @@ export function AnhPhu({ ten, className = '' }: { ten: string; className?: strin
 /** Khối báo chưa có gì: ảnh một bên, chữ và nút một bên; điện thoại thì ảnh đứng trên. */
 export function KhoiCoAnh({ ten, className = '', children }: { ten: string; className?: string; children: ReactNode }) {
     return (
-        <div className={`grid overflow-hidden rounded-lg border border-line bg-sheet md:grid-cols-2 ${className}`}>
-            <AnhPhu ten={ten} className="h-44 md:h-full md:max-h-[26rem] md:min-h-80" />
-            <div className="flex flex-col items-start justify-center p-5 md:p-8">{children}</div>
+        <div className={`grid gap-x-10 md:grid-cols-2 ${className}`}>
+            <AnhPhu ten={ten} className="h-44 rounded-lg md:h-full md:max-h-[26rem] md:min-h-80" />
+            <div className="flex flex-col items-start justify-center py-5">{children}</div>
         </div>
     );
 }

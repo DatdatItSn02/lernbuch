@@ -1,7 +1,7 @@
 // Giao diện L, đợt 27g: dải bìa các chương trên điện thoại, vuốt ngang có khớp. Bìa nào vào giữa thì chương đó được chọn
 // (bản mẫu design/mau/dot-27/chu-de.html). Quán tính và khớp là của trình duyệt, ở đây chỉ đọc chỗ đang cuộn.
 import { useCallback, useEffect, useLayoutEffect, useRef, type CSSProperties, type KeyboardEvent } from 'react';
-import { xongMuc, type MucXem } from '../../lib/cayChuDe';
+import type { MucXem } from '../../lib/cayChuDe';
 import { giamChuyenDong } from '../../lib/chang';
 import { t } from '../../i18n';
 import { BiaLon } from './BiaLon';
@@ -126,14 +126,6 @@ export function DaiChuong({ ds, k, onChon }: { ds: MucXem[]; k: number; onChon: 
                     className={`lb-yen relative aspect-video w-[var(--o)] shrink-0 snap-center overflow-hidden rounded-md transition-[scale] duration-300 motion-reduce:transition-none ${i === k ? 'shadow-sheet' : 'scale-[0.94]'}`}
                 >
                     <BiaLon b={m.bia} nhan={m.nhan} sizes="(min-width: 38rem) 23rem, 60vw" uuTien={Math.abs(i - k) <= 1} mo={i !== k} />
-                    {m.bia && (
-                        <span
-                            aria-hidden="true"
-                            className={`absolute top-2.5 left-2.5 grid h-7.5 min-w-7.5 place-items-center rounded-sm px-2 font-display font-extrabold tabular-nums shadow-[0_1px_5px_rgb(15_18_28/0.3)] ${xongMuc(m) ? 'bg-gp-meo-nen text-success-ink' : 'bg-paper text-ink'}`}
-                        >
-                            {m.nhan}
-                        </span>
-                    )}
                 </button>
             ))}
         </div>

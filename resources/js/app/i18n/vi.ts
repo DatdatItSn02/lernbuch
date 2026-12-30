@@ -315,7 +315,6 @@ export const vi = {
         xemBaiMau: 'Xem bài mẫu',
         baiMau: 'Bài mẫu',
         tuKiem: 'Tự kiểm tra',
-        mucTieu: 'Mục tiêu:',
         // 29/12: từ trước khi đọc, mọi câu hỏi trên một khung
         tuCanBiet: 'Từ nên biết trước',
         hienHetTu: 'Xem cả {n} từ',
@@ -1202,7 +1201,6 @@ export const vi = {
         nhomTaiKhoan: 'Gói và tài khoản',
         nhomApp: 'App và dữ liệu',
         theoMay: 'Theo máy',
-        chaoMau: 'Chào buổi sáng!',
         chuNho: 'Chữ nhỏ',
         chuVua: 'Chữ vừa',
         chuLon: 'Chữ lớn',
@@ -2542,6 +2540,9 @@ export const vi = {
         theTruoc: 'Thẻ trước',
         theSau: 'Thẻ sau',
         hocLaiChuaNho: 'Học lại {k} từ chưa nhớ',
+        menuNho: 'Thu nhỏ menu',
+        menuAn: 'Ẩn menu',
+        menuMo: 'Mở menu',
     },
     // Lộ trình học đợt 4: bài kiểm tra xếp trình độ
     xepTrinhDo: {

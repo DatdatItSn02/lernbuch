@@ -24,7 +24,6 @@ import { giamChuyenDong } from '../../state/store';
 import { useTaiKhoan } from '../../state/taiKhoan';
 import { KhongThay } from '../KhongThay';
 import { CauHoiMo } from './CauHoiMo';
-import { dongPhu } from './DanhSachDoc';
 
 const LE = 'px-5 md:px-8';
 const NUT_VIEN =
@@ -134,24 +133,23 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
 
     const nhan = (c: Chang) => (c === 'tu' ? t('doc.changTu') : c === 'bai' ? t('doc.changBai') : `${t('doc.cauHoi')} · ${so(bai.questions.length)}`);
     const dauBai = (
-        <header className="flex flex-wrap items-center gap-x-4 gap-y-3 border-b border-line px-5 py-3 lg:px-6">
+        <header className={`flex flex-wrap items-center gap-x-4 gap-y-3 px-5 py-3 ${nay === 'tu' ? 'md:px-0' : 'border-b border-line lg:px-6'}`}>
             <NutVe macDinh="/doc" nhan={t('doc.veDanhSach')} />
             <div className="min-w-0 flex-1 basis-60">
                 <h1 ref={dau} tabIndex={-1} lang="de" className="text-title leading-tight font-bold break-words hyphens-auto outline-none">
                     {bai.title}
                 </h1>
-                <p className="text-label text-ink-2 tabular-nums">{dongPhu(bai)}</p>
             </div>
             {!daGo && cac.length > 1 && (
                 <nav aria-label={t('doc.cacChang')} className="max-md:w-full">
-                    <ol className="flex gap-0.5 rounded-md bg-sunken p-1">
+                    <ol className={`flex ${nay === 'tu' ? 'gap-2' : 'gap-0.5 rounded-md bg-sunken p-1'}`}>
                         {cac.map((c) => (
                             <li key={c} className="flex-auto">
                                 <button
                                     type="button"
                                     aria-current={c === nay ? 'step' : undefined}
                                     onClick={() => sangChang(c)}
-                                    className={`min-h-11 w-full rounded-sm px-3.5 text-label font-bold whitespace-nowrap tabular-nums transition-colors duration-200 ${c === nay ? 'bg-sheet shadow-sheet' : 'text-ink-2 hover:text-ink'}`}
+                                    className={`min-h-11 w-full rounded-sm px-3.5 text-label font-bold whitespace-nowrap tabular-nums transition-colors duration-200 ${c === nay ? (nay === 'tu' ? 'text-pen' : 'bg-sheet shadow-sheet') : 'text-ink-2 hover:text-ink'}`}
                                 >
                                     {nhan(c)}
                                 </button>
@@ -179,7 +177,7 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
     const KhungHoi = rong ? CauHoiCaTrang : CauHoiTungCau;
     return (
         <>
-            <div className={`${nay === 'hoi' && rong ? KHUNG.replace('60rem', 'var(--lam-max)') : KHUNG} ${nay === 'hoi' ? 'lb-chua-ngan' : ''}`}>
+            <div className={`${nay === 'tu' ? 'mx-auto w-full max-w-[60rem]' : nay === 'hoi' && rong ? KHUNG.replace('60rem', 'var(--lam-max)') : KHUNG} ${nay === 'hoi' ? 'lb-chua-ngan' : ''}`}>
                 {dauBai}
                 {nay === 'tu' && bai.glossary && (
                     <ChangTu bai={bai} ds={bai.glossary} khiVaoBai={() => sangChang('bai')} />
@@ -247,16 +245,11 @@ function ChangTu({ bai, ds, khiVaoBai }: { bai: BaiDocChiTiet; ds: MucTuDoc[]; k
     return (
         <div className={`lb-doi ${het ? '' : 'lg:grid lg:grid-cols-[18rem_minmax(0,1fr)]'}`}>
             {!het && (
-                <div className="relative h-40 overflow-hidden lg:h-full lg:min-h-96">
+                <div className="relative h-40 overflow-hidden md:rounded-lg lg:h-full lg:min-h-96">
                     <BiaLon b={biaBaiDoc(bai.code) ?? bia('lt-doc')} nhan="" sizes="(min-width: 64rem) 18rem, 100vw" uuTien />
                 </div>
             )}
-            <div className="flex flex-col p-5 lg:p-6">
-                {bai.objective && (
-                    <p className="mb-3 text-ink-2">
-                        {t('doc.mucTieu')} <span lang={tiengDich(bai.objective)}>{bai.objective}</span>
-                    </p>
-                )}
+            <div className={`flex flex-col p-5 md:px-0 ${het ? '' : 'lg:py-0 lg:pr-0 lg:pl-8'}`}>
                 <TuTruocKhiDoc ds={ds} het={het} datHet={datHet} />
                 <button type="button" onClick={khiVaoBai} className={`${NUT_CHINH} mt-5 self-end max-lg:w-full`}>
                     {t('doc.vaoBai')}
@@ -396,7 +389,7 @@ function TuTruocKhiDoc({ ds, het, datHet }: { ds: MucTuDoc[]; het: boolean; datH
                         <button
                             type="button"
                             onClick={() => void phat(m.de)}
-                            className={`flex min-h-12 w-full items-center gap-2 rounded-sm px-1.5 py-1.5 text-left leading-tight transition-colors duration-200 ${dang === m.de ? 'bg-tim-tint' : 'hover:bg-sunken'}`}
+                            className={`flex min-h-12 w-full items-center gap-2 py-1.5 text-left leading-tight transition-colors duration-200 ${dang === m.de ? 'text-pen' : 'hover:text-pen'}`}
                         >
                             <span className="min-w-0 flex-1">
                                 <span className="sr-only">{t('nguPhap.ngheCau', { cau: '' })}</span>

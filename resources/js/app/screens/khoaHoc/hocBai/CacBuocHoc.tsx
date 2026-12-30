@@ -1,11 +1,9 @@
-import { AudioLines, BookOpen, Check, Flag, Goal, Headphones, Layers, MessagesSquare, Mic, PencilLine, PenLine, Sparkles, Table2, X, type LucideIcon } from 'lucide-react';
+import { AudioLines, BookOpen, Check, Flag, Goal, Headphones, Layers, Menu, MessagesSquare, Mic, PencilLine, PenLine, Sparkles, Table2, X, type LucideIcon } from 'lucide-react';
 import { Link } from 'react-router';
-import { BiaLon } from '../../../components/chuDe/BiaLon';
 import { ChuMd } from '../../../components/nguPhap/ChuMau';
 import { useDongPhieu } from '../../../components/Phieu';
-import { biaChuong } from '../../../lib/bia';
-import { soChuong } from '../../../lib/khoaHoc';
 import { tenBuoc, type BuocHoc, type TrangHoc } from '../../../lib/hocBai';
+import type { KieuMenu } from '../../../lib/menuBai';
 import { tiengCua } from '../../../lib/soanMd';
 import { so, t } from '../../../i18n';
 
@@ -42,12 +40,19 @@ const daXong = (b: BuocHoc, xong: ReadonlySet<string>) => !!b.khoi && xong.has(b
 const tenCuaBuoc = (b: BuocHoc) =>
     b.trongNhom[1] > 1 ? t('hocBai.tenDem', { ten: tenBuoc(b.kind), i: so(b.trongNhom[0]), m: so(b.trongNhom[1]) }) : tenBuoc(b.kind);
 
+/** Một dòng của danh sách bước; thu nhỏ thì kí hiệu trên, chữ nhỏ dưới. */
+const lopDong = (cot: 'mo' | 'nho' | undefined, nhieu: boolean) =>
+    cot === 'nho'
+        ? 'flex min-h-13 flex-col items-center justify-center gap-1 px-1 py-1.5 text-center text-[0.75rem] leading-tight font-semibold transition-colors duration-200'
+        : `flex ${!cot ? 'min-h-11' : nhieu ? 'min-h-8' : 'min-h-10'} items-center gap-3 text-label font-bold transition-colors duration-200`;
+
 /**
  * Danh sách bước của bài (người dùng 29/12: "hạn chế link qua các phần khác"): đi tới, đi lui đều ở trong bài. Nằm sẵn bên trái trên máy tính
- * (nền tối), trong một phiếu trên điện thoại (nền sáng).
+ * trong một phiếu trên điện thoại. Người dùng 30/12: chỉ kí hiệu và chữ, không ô màu; cột trái có ba kiểu như YouTube (mở, thu nhỏ, ẩn).
  */
-export function CacBuocHoc({ ten, buoc, vi, xong, toiBuoc, trang, dangXem = [], toi = false, onChon }: Props & { toi?: boolean; onChon?: () => void }) {
+export function CacBuocHoc({ ten, buoc, vi, xong, toiBuoc, trang, dangXem = [], cot, onChon }: Props & { /** Nằm ở cột trái máy tính; nho: chỉ kí hiệu với chữ nhỏ ở dưới. */ cot?: 'mo' | 'nho'; onChon?: () => void }) {
     // Cột trái máy tính: bài nhiều bước, nhiều điểm thì hàng thấp lại để cả danh sách nằm gọn trong màn
+    const nho = cot === 'nho';
     const nhieu = buoc.length + (trang && trang.length > 1 ? trang.length : 0) > 9;
     return (
         <ol aria-label={t('hocBai.cacBuoc')} className="grid gap-1">
@@ -55,25 +60,22 @@ export function CacBuocHoc({ ten, buoc, vi, xong, toiBuoc, trang, dangXem = [], 
                 const nay = i === vi;
                 const x = daXong(b, xong);
                 const Hinh = HINH[b.kind] ?? BookOpen;
-                const o = x ? 'bg-gp-meo-nen text-success-ink' : nay ? 'bg-nhan text-on-nhan' : toi ? 'bg-on-box/10 text-on-box' : 'bg-sunken text-ink';
                 return (
                     <li key={i}>
                         <Link
                             to={toiBuoc(i)}
                             onClick={onChon}
                             aria-current={nay ? 'step' : undefined}
-                            className={`lb-hang flex ${!toi ? 'min-h-11' : nhieu ? 'min-h-8' : 'min-h-9.5'} items-center gap-2.5 rounded-md px-2 text-label font-bold transition-colors duration-200 ${
-                                toi ? (nay ? 'bg-on-box/10 text-on-box' : 'text-on-box-2 hover:bg-on-box/6 hover:text-on-box') : nay ? 'bg-tim-tint' : 'hover:bg-sunken'
-                            }`}
+                            className={`${lopDong(cot, nhieu)} ${nay ? 'text-pen' : 'text-ink-2 hover:text-ink'}`}
                         >
-                            <span aria-hidden="true" className={`grid size-7 shrink-0 place-items-center rounded-sm ${o}`}>
-                                {x ? <Check size={16} strokeWidth={3} /> : <Hinh size={16} />}
+                            <span aria-hidden="true" className={`shrink-0 ${x ? (nay ? '' : 'text-success-ink') : ''}`}>
+                                {x ? <Check size={20} strokeWidth={2.6} /> : <Hinh size={20} />}
                             </span>
-                            <span className="min-w-0 flex-1 leading-tight">{b.loai === 'mo-dau' ? <span lang="de">{ten}</span> : tenCuaBuoc(b)}</span>
+                            <span className={nho ? 'line-clamp-2 max-w-full break-words' : 'min-w-0 flex-1 leading-tight'}>{b.loai === 'mo-dau' ? <span lang="de">{ten}</span> : tenCuaBuoc(b)}</span>
                             {x && <span className="sr-only">, {t('khoaHoc.daXong')}</span>}
                         </Link>
-                        {nay && trang && trang.length > 1 && (
-                            <ol className={`mt-1 mb-1.5 ml-6 grid gap-0.5 border-l-2 pl-3 ${toi ? 'border-on-box/15' : 'border-line'}`}>
+                        {!nho && nay && trang && trang.length > 1 && (
+                            <ol className="mb-1.5 ml-8 grid gap-0.5">
                                 {trang.map((p, k) => {
                                     const mo = dangXem.includes(k);
                                     return (
@@ -83,9 +85,7 @@ export function CacBuocHoc({ ten, buoc, vi, xong, toiBuoc, trang, dangXem = [], 
                                                 replace
                                                 onClick={onChon}
                                                 aria-current={mo ? 'true' : undefined}
-                                                className={`flex ${!toi ? 'min-h-11' : nhieu ? 'min-h-6.5' : 'min-h-8'} items-center gap-2 rounded-sm px-2 py-0.5 text-label leading-tight font-semibold ${
-                                                    mo ? (toi ? 'text-nhan' : 'text-ink') : toi ? 'text-on-box-2 hover:text-on-box' : 'text-ink-2 hover:text-ink'
-                                                }`}
+                                                className={`flex ${!cot ? 'min-h-11' : nhieu ? 'min-h-6.5' : 'min-h-8'} items-center py-0.5 text-label leading-tight font-semibold ${mo ? 'text-pen' : 'text-ink-2 hover:text-ink'}`}
                                             >
                                                 <span lang={p.ten ? tiengCua(p.ten) : undefined} className="min-w-0">
                                                     {p.ten ? <ChuMd chu={p.ten} /> : t('hocBai.moDau')}
@@ -105,11 +105,9 @@ export function CacBuocHoc({ ten, buoc, vi, xong, toiBuoc, trang, dangXem = [], 
                     to={toiBuoc('xong')}
                     onClick={onChon}
                     aria-current={vi === 'xong' ? 'step' : undefined}
-                    className={`lb-hang flex ${!toi ? 'min-h-11' : nhieu ? 'min-h-8' : 'min-h-9.5'} items-center gap-2.5 rounded-md px-2 text-label font-bold transition-colors duration-200 ${toi ? (vi === 'xong' ? 'bg-on-box/10 text-on-box' : 'text-on-box-2 hover:bg-on-box/6 hover:text-on-box') : vi === 'xong' ? 'bg-tim-tint' : 'hover:bg-sunken'}`}
+                    className={`${lopDong(cot, nhieu)} ${vi === 'xong' ? 'text-pen' : 'text-ink-2 hover:text-ink'}`}
                 >
-                    <span aria-hidden="true" className={`grid size-7 shrink-0 place-items-center rounded-sm ${vi === 'xong' ? 'bg-nhan text-on-nhan' : toi ? 'bg-on-box/10 text-on-box' : 'bg-sunken text-ink'}`}>
-                        <Flag size={16} />
-                    </span>
+                    <Flag size={20} aria-hidden="true" className="shrink-0" />
                     {t('hocBai.xongBai')}
                 </Link>
             </li>
@@ -117,31 +115,41 @@ export function CacBuocHoc({ ten, buoc, vi, xong, toiBuoc, trang, dangXem = [], 
     );
 }
 
-/** Cột trái của trình học trên máy tính: ảnh chương, nút rời bài, tên bài, các bước. */
-export function CotBuoc({ chuong, ...con }: Props & { chuong: string }) {
+const NUT_COT = 'grid size-11 shrink-0 place-items-center rounded-md bg-paper text-ink-2 transition-colors duration-200 hover:text-ink';
+
+/**
+ * Cột trái của trình học trên máy tính: nút menu, nút rời bài, tên bài, các bước. Nút menu đổi lần lượt mở, thu nhỏ, ẩn; máy nhớ kiểu đã
+ * chọn (lib/menuBai.ts). Ẩn thì chỉ còn hai nút ở góc màn.
+ */
+export function CotBuoc({ chuong, kieu, onDoiKieu, ...con }: Props & { chuong: string; kieu: KieuMenu; onDoiKieu: () => void }) {
     const n = con.buoc.filter((b) => daXong(b, con.xong)).length;
+    const nhan = t(kieu === 'mo' ? 'hocBai.menuNho' : kieu === 'nho' ? 'hocBai.menuAn' : 'hocBai.menuMo');
+    // Cùng một nút ở cả ba kiểu, nên bấm nhiều lần bằng bàn phím không mất tiêu điểm
     return (
-        <aside aria-label={t('hocBai.baiNay')} className="sticky top-0 flex h-dvh flex-col overflow-hidden bg-box text-on-box" data-cot-buoc>
-            <div className="relative h-[min(7rem,12dvh)] shrink-0">
-                <BiaLon b={biaChuong(chuong)} nhan={so(soChuong(chuong))} sizes="16rem" uuTien />
-                <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_45%,var(--color-box))]" />
-                <Link
-                    to={`/khoa-hoc/${chuong}`}
-                    aria-label={t('hocBai.thoat')}
-                    className="absolute top-3.5 left-3.5 grid size-11 place-items-center rounded-md bg-[color-mix(in_oklch,var(--color-box)_80%,transparent)] text-on-box transition-colors duration-200 hover:bg-box"
-                >
+        <aside aria-label={t('hocBai.baiNay')} className={kieu === 'an' ? 'fixed top-2 left-2 z-20' : 'sticky top-0 flex h-dvh flex-col border-r border-line bg-paper'} data-cot-buoc={kieu}>
+            <div className={`flex shrink-0 items-center gap-1 ${kieu === 'mo' ? 'px-2 pt-2' : kieu === 'nho' ? 'flex-col pt-2' : ''}`}>
+                <button type="button" onClick={onDoiKieu} aria-label={nhan} title={nhan} className={NUT_COT}>
+                    <Menu size={22} aria-hidden="true" />
+                </button>
+                <Link to={`/khoa-hoc/${chuong}`} aria-label={t('hocBai.thoat')} title={t('hocBai.thoat')} className={NUT_COT}>
                     <X size={22} aria-hidden="true" />
                 </Link>
             </div>
-            <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                <p lang="de" className="px-2 font-display text-title leading-tight font-extrabold break-words">
-                    {con.ten}
-                </p>
-                <div aria-hidden="true" className="mx-2 mt-2.5 mb-3 h-1.5 overflow-hidden rounded-sm bg-on-box/15">
-                    <span className="block h-full rounded-sm bg-nhan transition-[width] duration-500" style={{ width: `${con.buoc.length > 0 ? (n / con.buoc.length) * 100 : 0}%` }} />
+            {kieu !== 'an' && (
+                <div className={`min-h-0 flex-1 overflow-y-auto pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${kieu === 'mo' ? 'px-5 pt-2' : 'px-0.5'}`}>
+                    {kieu === 'mo' && (
+                        <>
+                            <p lang="de" className="leading-tight font-bold break-words">
+                                {con.ten}
+                            </p>
+                            <div aria-hidden="true" className="mt-2.5 mb-2.5 h-1 overflow-hidden rounded-sm bg-line">
+                                <span className="block h-full rounded-sm bg-nhan-strong transition-[width] duration-500" style={{ width: `${con.buoc.length > 0 ? (n / con.buoc.length) * 100 : 0}%` }} />
+                            </div>
+                        </>
+                    )}
+                    <CacBuocHoc {...con} cot={kieu} />
                 </div>
-                <CacBuocHoc {...con} toi />
-            </div>
+            )}
         </aside>
     );
 }

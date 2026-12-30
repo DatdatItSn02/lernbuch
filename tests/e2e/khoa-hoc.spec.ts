@@ -52,7 +52,11 @@ test('danh sách, đánh dấu khối, làm bộ thì khối xong, Học tiếp 
     await page.getByRole('link', { name: /^Chương 1: Hallo!/ }).click();
 
     await expect(page.getByRole('heading', { level: 1, name: 'Hallo!' })).toBeVisible();
-    await expect(page.getByRole('region', { name: 'Ngữ pháp' }).getByRole('listitem').first()).toBeVisible();
+    // 30/12: ngữ pháp là một phần gập, bấm tên thì mở
+    const np = page.locator('details').filter({ has: page.getByRole('heading', { name: 'Ngữ pháp' }) });
+    await expect(np.getByRole('listitem').first()).toBeHidden();
+    await np.locator('summary').click();
+    await expect(np.getByRole('listitem').first()).toBeVisible();
     await kiem(page, info, 'chuong');
     await page.locator('[data-chuong]').getByRole('link', { name: 'Bắt đầu bài 1' }).first().click();
     // Lộ trình học đợt 2: Học tiếp vào trình học từng bước. 29/12: trong bài không còn link sang trang cả bài; trang đó vẫn mở được bằng địa chỉ

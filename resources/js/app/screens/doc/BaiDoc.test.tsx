@@ -68,7 +68,8 @@ describe('Bài đọc: một bài', () => {
     it('đầu bài, các đoạn bấm được chữ để tra; không có dòng Nguồn, chỉ còn lời ghi công giấy phép đòi; truyện không có link bài gốc', async () => {
         await mo();
         expect(screen.getByRole('heading', { level: 1 }).getAttribute('lang')).toBe('de');
-        expect(screen.getByText('A1 · Truyện · 68 từ')).toBeTruthy();
+        // Người dùng 30/12 19:01: bỏ dòng "A1 · Truyện · 68 từ"
+        expect(screen.queryByText(/68 từ/)).toBeNull();
         expect(screen.getByText('Anna kauft ein.')).toBeTruthy();
         // Người dùng 30/12 14:29: bỏ dòng dặn, chữ trong bài vẫn bấm được
         expect(screen.queryByText('Bấm vào một từ để tra nghĩa.')).toBeNull();

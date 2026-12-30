@@ -14,7 +14,7 @@ import { tenThu } from '../../lib/thu';
 import { quenDaTai, useApi } from '../../lib/useApi';
 import { DAILY_GOALS, NEW_COUNTS, REVIEW_LIMITS, useStore, type Lang, type NewCount, type ReviewLimit } from '../../state/store';
 import { MUC_TIEU, useTaiKhoan, type HoSoMoi, type MucTieu } from '../../state/taiKhoan';
-import { DongLuu, LOP_LEGEND, LOP_NUT, LOP_O, OMuc, useTheoTaiKhoan, type Tin } from './khung';
+import { DongLuu, LOP_NUT, LOP_O, OMuc, useTheoTaiKhoan, type Tin } from './khung';
 
 const TIENG = [
     { id: 'vi', khoa: 'ngonNgu.vi' },
@@ -31,10 +31,10 @@ const TEN_MUC_TIEU = {
 } as const satisfies Record<MucTieu, Khoa>;
 const TRINH_DO = { 1: 'trinhDo.a1', 2: 'trinhDo.a2', 3: 'trinhDo.b1', 4: 'trinhDo.b2' } as const satisfies Record<number, Khoa>;
 
-/** Ô bấm bật tắt nhỏ (thứ tiếng của nghĩa, ngày trong tuần, mục đích học): bật thì viền đậm, nền ấm. */
+/** Ô bấm bật tắt nhỏ (thứ tiếng của nghĩa, ngày trong tuần, mục đích học): bật thì chữ đậm, màu nhấn. */
 const LOP_CHIP = (on: boolean) =>
-    `relative flex min-h-11 min-w-0 items-center justify-center rounded-md border-[1.5px] text-center text-label leading-tight font-semibold transition-colors duration-200 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus ${
-        on ? 'border-ink bg-tim-tint text-ink' : 'border-line text-ink-2 hover:border-line-strong hover:text-ink'
+    `relative flex min-h-11 min-w-0 items-center justify-center text-center text-label leading-tight transition-colors duration-200 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus ${
+        on ? 'font-extrabold text-pen' : 'text-ink-2 hover:text-ink'
     }`;
 const LOP_INPUT = 'absolute inset-0 appearance-none opacity-0';
 
@@ -72,41 +72,43 @@ export function ViecHoc() {
                     onChange={(newPerSession) => dispatch({ type: 'settings', patch: { newPerSession } })}
                     options={NEW_COUNTS.map((n) => ({ value: n, label: n === 'all' ? t('chung.tatCa') : String(n) }))}
                 />
-                <p className="mt-2 text-label text-ink-2">{t('caiDat.soTuMoiGiaiThich')}</p>
+                <p className="text-label text-ink-2">{t('caiDat.soTuMoiGiaiThich')}</p>
             </div>
 
             {theoTaiKhoan && <LichHoc />}
 
-            <fieldset className={LOP_O}>
-                <legend className={LOP_LEGEND}>{t('caiDat.nghiaTrenThe')}</legend>
-                <div className="clear-both grid grid-cols-3 gap-2">
-                    {TIENG.map((l) => {
-                        const on = settings.langs[l.id];
-                        return (
-                            <label key={l.id} className={`${LOP_CHIP(on)} cursor-pointer gap-x-1.5 gap-y-0.5 px-1.5 max-sm:min-h-13 max-sm:flex-col max-sm:py-1.5`}>
-                                <input
-                                    type="checkbox"
-                                    checked={on}
-                                    onChange={() => dispatch({ type: 'settings', patch: { langs: { ...settings.langs, [l.id]: !on } } })}
-                                    className={`${LOP_INPUT} cursor-pointer`}
-                                />
-                                {t(l.khoa)}
-                                <Check size={14} strokeWidth={3} aria-hidden="true" className={`shrink-0 ${on ? '' : 'invisible max-sm:block sm:hidden'}`} />
-                            </label>
-                        );
-                    })}
-                </div>
-            </fieldset>
+            <div className={LOP_O}>
+                <fieldset className="min-w-0 sm:flex sm:items-center sm:gap-6">
+                    <legend className="font-bold sm:float-left sm:flex-1">{t('caiDat.nghiaTrenThe')}</legend>
+                    <div className="-ml-2 flex flex-wrap gap-x-2 sm:-mr-2 sm:ml-0 sm:justify-end">
+                        {TIENG.map((l) => {
+                            const on = settings.langs[l.id];
+                            return (
+                                <label key={l.id} className={`${LOP_CHIP(on)} cursor-pointer gap-x-1.5 px-2`}>
+                                    <input
+                                        type="checkbox"
+                                        checked={on}
+                                        onChange={() => dispatch({ type: 'settings', patch: { langs: { ...settings.langs, [l.id]: !on } } })}
+                                        className={`${LOP_INPUT} cursor-pointer`}
+                                    />
+                                    {t(l.khoa)}
+                                    <Check size={14} strokeWidth={3} aria-hidden="true" className={`shrink-0 ${on ? '' : 'invisible'}`} />
+                                </label>
+                            );
+                        })}
+                    </div>
+                </fieldset>
+            </div>
 
             {khoa && (
                 <OMuc ten={t('caiDat.mucTieuHoc')}>
-                    <fieldset className="mt-3">
-                        <legend className="mb-2 text-label font-semibold text-ink-2">{t('caiDat.hocDeLam')}</legend>
-                        <div className="grid grid-cols-2 gap-2 md:grid-cols-3">
+                    <fieldset className="mt-1">
+                        <legend className="text-label font-semibold text-ink-2">{t('caiDat.hocDeLam')}</legend>
+                        <div className="grid grid-cols-2 gap-x-2 md:grid-cols-3">
                             {MUC_TIEU.map((m) => {
                                 const on = khoa.goal === m;
                                 return (
-                                    <label key={m} className={`${LOP_CHIP(on)} cursor-pointer gap-1.5 px-2 py-1.5`}>
+                                    <label key={m} className={`${LOP_CHIP(on)} cursor-pointer !justify-start gap-1.5 py-1.5 !text-left`}>
                                         <input type="radio" name={`${uid}-muc-dich`} checked={on} onChange={() => void luuHoSo({ goal: m })} className={`${LOP_INPUT} cursor-pointer`} />
                                         {on && <Check size={14} strokeWidth={3} aria-hidden="true" className="lb-nay shrink-0" />}
                                         {t(TEN_MUC_TIEU[m])}
@@ -170,8 +172,8 @@ function TrinhDoLoTrinh() {
 
     return (
         <OMuc ten={t('caiDat.trinhDoLoTrinh')}>
-            <div className="mt-3 flex items-center gap-3.5">
-                <span aria-hidden="true" className="grid size-13 shrink-0 place-items-center rounded-md bg-tim-tint font-display text-headline leading-none font-bold">
+            <div className="mt-1 flex items-center gap-3.5">
+                <span aria-hidden="true" className="shrink-0 font-display text-headline leading-none font-bold text-pen">
                     {TEN_CAP[cap] ?? cap}
                 </span>
                 <span className="min-w-0 flex-1">
@@ -183,7 +185,7 @@ function TrinhDoLoTrinh() {
                         {t('xepTrinhDo.loiVaoKhach')}
                     </Link>
                 </span>
-                <NutCap ref={nut} onClick={() => setMo(true)} aria-label={t('caiDat.doiTrinhDo')}>
+                <NutCap tran ref={nut} onClick={() => setMo(true)} aria-label={t('caiDat.doiTrinhDo')}>
                     {t('khoaHoc.doi')}
                 </NutCap>
             </div>
@@ -222,7 +224,7 @@ function LichHoc() {
 
     return (
         <OMuc ten={t('caiDat.lichHoc')}>
-            <div className="mt-3 grid gap-5">
+            <div className="mt-1 grid gap-3">
                 <div>
                     <DayChon<number>
                         ten={t('caiDat.mucTieuNgay')}
@@ -234,7 +236,7 @@ function LichHoc() {
                     <p className="mt-2 text-label text-ink-2">{t('caiDat.mucTieuNgayMoTa')}</p>
                 </div>
                 <fieldset aria-describedby={`${uid}-ngay-mo-ta`} className="min-w-0">
-                    <legend className="mb-2.5 font-semibold">{t('caiDat.ngayHocTrongTuan')}</legend>
+                    <legend className="font-semibold">{t('caiDat.ngayHocTrongTuan')}</legend>
                     <div className="grid grid-cols-7 gap-1.5">
                         {[1, 2, 3, 4, 5, 6, 7].map((thu) => {
                             const on = ngay.includes(thu);

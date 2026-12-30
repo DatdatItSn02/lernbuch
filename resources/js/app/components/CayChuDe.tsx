@@ -52,7 +52,7 @@ export function CayChuDeView({ cay, dau }: { cay: CayChuDe; dau?: ReactNode }) {
                 <div className={HANG_DAU}>
                     {dau ?? <span />}
                     {cay.groups.length > 1 && (
-                        <NutCap ref={nut} onClick={() => setMoPhieu(true)} aria-label={t('chuDeL.doiNhom', { ten: tenNhom })} className="min-w-0 bg-sheet">
+                        <NutCap ref={nut} onClick={() => setMoPhieu(true)} aria-label={t('chuDeL.doiNhom', { ten: tenNhom })} className="min-w-0" tran>
                             {/* Tên nhóm dài không đủ chỗ ở máy hẹp thì chỉ còn hình; tên vẫn là tên đọc của nút */}
                             {cap === null && <Shapes size={18} aria-hidden="true" className="hidden shrink-0 max-[24rem]:block" />}
                             <span lang={cap === null ? 'de' : undefined} className={cap === null ? 'truncate max-[24rem]:hidden' : ''}>
@@ -125,6 +125,7 @@ function MotNhom({ nhom, viTri, bo }: { nhom: NhomChuDe; viTri: number; bo: stri
     const laCau = bo === 'comm';
     return (
         <XemChuong
+            rongDs={laCau}
             ds={nhom.parents.map(mucXem)}
             viTri={viTri}
             laChuong={capCuaNhom(nhom) !== null}
@@ -154,7 +155,7 @@ function CacChuDe({ chuong, tu, laCau }: { chuong: NhomChuDe['parents'][number];
                 ))}
             </ul>
             {gap && (
-                <button type="button" onClick={() => setHet(true)} className="mt-2 inline-flex min-h-12 w-full items-center justify-center gap-1.5 rounded-md border border-line-strong font-bold transition-colors duration-200 hover:bg-sunken">
+                <button type="button" onClick={() => setHet(true)} className="mt-2 inline-flex min-h-12 w-full items-center justify-center gap-1.5 font-bold hover:text-pen">
                     {t('homNay.xemHet', { n: so(n) })}
                     <ChevronDown size={20} aria-hidden="true" />
                 </button>

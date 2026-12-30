@@ -1,5 +1,4 @@
 // Giao diện L, đợt 27h (docs/viec-giao-dien-l-dot-27.md mục 8; bản mẫu design/mau/dot-27/cai-dat.html): Cài đặt chia sáu nhóm.
-import { ChevronRight } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router';
 import { NutVe } from '../../components/NutVe';
@@ -48,7 +47,7 @@ export function CaiDat() {
 
     const noiDung = mo && (
         <RanhGioiLoi key={mo}>
-            <div className="lb-doi grid grid-cols-1 gap-4">
+            <div className="lb-doi grid grid-cols-1 gap-4 *:not-first:border-t *:not-first:border-line *:not-first:pt-4">
                 {mo === 'hien-thi' && <HienThi />}
                 {mo === 'viec-hoc' && <ViecHoc />}
                 {mo === 'nhac-hoc' && <NhacHoc />}
@@ -61,7 +60,7 @@ export function CaiDat() {
 
     if (rong) {
         return (
-            <div className="grid grid-cols-[21.25rem_minmax(0,38.75rem)] items-start gap-10 px-8">
+            <div className="grid grid-cols-[16rem_minmax(0,38.75rem)] items-start gap-14 px-8">
                 <div className="sticky top-20">
                     <h1 className="text-headline leading-tight font-bold">{t('khung.caiDat')}</h1>
                     <DanhSach cac={cac} mo={mo} />
@@ -100,7 +99,7 @@ export function CaiDat() {
 function DanhSach({ cac, mo }: { cac: MaNhom[]; mo: MaNhom | null }) {
     return (
         <nav aria-label={t('caiDat.cacNhom')} className="mt-4">
-            <ul className="grid grid-cols-1 gap-2">
+            <ul className="grid grid-cols-1">
                 {cac.map((m) => {
                     const Hinh = NHOM[m].hinh;
                     const on = m === mo;
@@ -110,19 +109,18 @@ function DanhSach({ cac, mo }: { cac: MaNhom[]; mo: MaNhom | null }) {
                                 to={`/cai-dat/${m}`}
                                 state={{ tu: '/cai-dat' }}
                                 aria-current={on ? 'page' : undefined}
-                                className={`lb-hang flex min-h-17 items-center gap-3.5 rounded-md border bg-sheet px-3 py-2 transition-colors duration-200 ${on ? 'border-ink shadow-raised' : 'border-line hover:border-line-strong'}`}
+                                className={`flex min-h-14 items-center gap-4 py-1.5 transition-colors duration-200 ${on ? 'text-pen' : 'hover:text-pen'}`}
                             >
-                                <span aria-hidden="true" className={`grid size-11 shrink-0 place-items-center rounded-md transition-colors duration-200 ${on ? 'bg-ink text-paper' : 'bg-tim-tint'}`}>
+                                <span aria-hidden="true" className={`shrink-0 ${on ? '' : 'text-ink-2'}`}>
                                     <Hinh size={22} />
                                 </span>
                                 <span className="min-w-0 flex-1">
-                                    <span className="block text-title leading-tight font-bold">{t(NHOM[m].ten)}</span>
+                                    <span className="block leading-tight font-bold">{t(NHOM[m].ten)}</span>
                                     <span className="sr-only">: </span>
-                                    <span className="mt-0.5 line-clamp-2 min-h-[1.4em] text-label leading-snug break-words text-ink-2">
+                                    <span className="mt-0.5 line-clamp-2 text-label leading-snug break-words text-ink-2">
                                         <TomTat nhom={m} />
                                     </span>
                                 </span>
-                                <ChevronRight size={20} aria-hidden="true" className="shrink-0 text-line-strong" />
                             </Link>
                         </li>
                     );

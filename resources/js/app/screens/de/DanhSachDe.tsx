@@ -201,6 +201,7 @@ function DongDe({ d, chu, ten, langTen, tiep }: { d: DeTomTat; chu: number; ten:
     const tu = useDuongNay();
     return (
         <DongMuc
+            khung
             chu={chu}
             ten={ten}
             langTen={langTen}

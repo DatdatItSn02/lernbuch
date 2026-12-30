@@ -23,7 +23,7 @@ export function DangXuat() {
     return (
         <form method="post" action="/dang-xuat" onSubmit={onSubmit} className="mt-3">
             <input type="hidden" name="_token" value={document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content ?? ''} />
-            <button type="submit" disabled={tinh === 'dang-don'} className="flex min-h-13 w-full items-center gap-3.5 rounded-md px-3.5 font-bold text-pen hover:bg-sunken disabled:opacity-60">
+            <button type="submit" disabled={tinh === 'dang-don'} className="flex min-h-13 w-full items-center gap-4 font-bold text-pen disabled:opacity-60">
                 <LogOut size={20} aria-hidden="true" className="shrink-0" />
                 {t('caiDat.dangXuat')}
             </button>

@@ -41,6 +41,7 @@ import { BuocBaiTap, type KetQuaNhung } from "./BuocBaiTap";
 import { BuocHoiThoai } from "./BuocHoiThoai";
 import { BuocNoiDung } from "./BuocNoiDung";
 import { BuocTuVung } from "./BuocTuVung";
+import { docMenu, ghiMenu, menuKe } from "../../../lib/menuBai";
 import { CotBuoc, PhieuBuoc } from "./CacBuocHoc";
 import { XongBai } from "./XongBai";
 
@@ -117,6 +118,12 @@ function TrinhHoc({
     const khoi = b?.khoi;
     const rong = useKhopMan(MAN_HOC);
     const [moBuoc, datMoBuoc] = useState(false);
+    const [menu, datMenu] = useState(docMenu);
+    const doiMenu = () => {
+        const k = menuKe(menu);
+        ghiMenu(k);
+        datMenu(k);
+    };
     const nutBuoc = useRef<HTMLButtonElement>(null);
     // Các điểm của bước Ngữ pháp, Phát âm, Landeskunde; máy tính xếp hai điểm ngắn cạnh nhau
     const trangNP = useMemo(() => {
@@ -285,8 +292,8 @@ function TrinhHoc({
     );
 
     return (
-        <div className={`min-h-dvh bg-paper ${rong ? "lb-co-cot" : ""}`}>
-            {rong && <CotBuoc {...cot} chuong={chuong} />}
+        <div data-menu={rong ? menu : undefined} className={`min-h-dvh bg-paper ${rong ? "lb-co-cot" : ""}`}>
+            {rong && <CotBuoc {...cot} chuong={chuong} kieu={menu} onDoiKieu={doiMenu} />}
             <div className="flex min-h-dvh min-w-0 flex-col">
             {/* Lộ trình học đợt 5: màn Xong bài không có đầu trang (MungXong có nút đóng về trang chương) */}
             {b && !dangLam && !rong && (

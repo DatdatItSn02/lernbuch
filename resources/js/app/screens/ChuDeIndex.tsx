@@ -25,7 +25,7 @@ export function ChuDeIndex({ kieu = 'chu-de' }: { kieu?: Kieu }) {
     const cay = duLieu?.data;
     const coThe = (ma: string) => (boThe.duLieu?.data ?? []).some((b) => b.code === ma && b.card_count > 0);
     const congTac = coThe('vocab') && coThe('comm') && (
-        <nav aria-label={t('chuDeL.loaiThe')} className="inline-grid shrink-0 grid-cols-2 gap-0.5 rounded-md bg-sunken p-0.5">
+        <nav aria-label={t('chuDeL.loaiThe')} className="flex shrink-0 gap-6">
             {(['chu-de', 'giao-tiep'] as const).map((ma) => {
                 const on = ma === kieu;
                 return (
@@ -33,7 +33,7 @@ export function ChuDeIndex({ kieu = 'chu-de' }: { kieu?: Kieu }) {
                         key={ma}
                         to={KIEU[ma].duong}
                         aria-current={on ? 'page' : undefined}
-                        className={`inline-flex min-h-11 items-center justify-center rounded-sm px-3.5 text-label font-bold whitespace-nowrap transition-colors duration-200 ${on ? 'bg-sheet text-ink shadow-raised' : 'text-ink-2 hover:text-ink'}`}
+                        className={`inline-flex min-h-11 items-center justify-center font-bold whitespace-nowrap transition-colors duration-200 ${on ? 'text-pen' : 'text-ink-2 hover:text-ink'}`}
                     >
                         {t(KIEU[ma].chu)}
                     </Link>

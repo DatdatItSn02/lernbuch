@@ -26,9 +26,9 @@ import { so, t } from '../i18n';
 import { KhongThay } from './KhongThay';
 
 const NUT = 'inline-flex min-h-11 items-center justify-center rounded-md px-4 font-bold transition-colors duration-200 disabled:opacity-60';
-const NUT_VIEN = `${NUT} border-[1.5px] border-line-strong hover:bg-sunken`;
+const NUT_VIEN = `${NUT} hover:text-pen`;
 const NUT_CHINH = `${NUT} bg-nhan text-on-nhan hover:bg-nhan-strong`;
-const NUT_XOA = `${NUT} border-[1.5px] border-danger text-danger-ink hover:bg-danger-tint`;
+const NUT_XOA = `${NUT} text-danger-ink hover:underline`;
 
 export function BoTheChiTiet() {
     const { id = '' } = useParams();
@@ -227,7 +227,7 @@ function VietThe({ id, sauKhiLuu }: { id: number; sauKhiLuu: () => void }) {
     }, [vuaLuu?.lan]);
     return (
         <div ref={khung}>
-            <p role="status" className="mb-3 rounded-sm bg-gp-meo-nen px-3 py-2 font-semibold text-success-ink empty:hidden">
+            <p role="status" className="mb-3 font-semibold text-success-ink empty:hidden">
                 {vuaLuu && t('boThe.daLuuThe', { tu: vuaLuu.tu })}
             </p>
             <FormTheRieng
@@ -315,7 +315,7 @@ function XoaBo({ bo, sauKhiXoa }: { bo: Bo; sauKhiXoa: () => void }) {
     );
 }
 
-const O = 'mt-1 min-h-12 w-full rounded-md border border-line-strong bg-paper px-3.5';
+const O = 'mt-1 min-h-12 w-full border-b-[1.5px] border-line-strong bg-transparent';
 
 function DoiTen({ bo, xong }: { bo: Bo; xong: () => void }) {
     const ma = useId();

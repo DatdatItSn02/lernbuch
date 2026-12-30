@@ -43,7 +43,8 @@ test('bài đọc nhập: mục tiêu, bảng từ, sáu dạng câu, nộp, xem
     await page.goto('/app/doc');
     await page.getByRole('link', { name: /^Ein Tag am See/ }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Ein Tag am See' })).toBeVisible();
-    await expect(page.getByText(/Understand a short story/)).toBeVisible();
+    // Người dùng 30/12: bỏ dòng mục tiêu
+    await expect(page.getByText(/Understand a short story/)).toHaveCount(0);
     // 30/12: từ vựng là chặng đầu, bài đọc là chặng kế
     await expect(page.getByRole('region', { name: 'Từ vựng trong bài (6)' }).getByText('bicycle')).toBeVisible();
     await kiem(page, info, 'tu');

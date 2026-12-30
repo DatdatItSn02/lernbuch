@@ -6,7 +6,7 @@ import { api } from '../../lib/api';
 import { KHO_API } from '../../lib/offline';
 import { batRung, coRung, datRung } from '../../lib/rung';
 import { doiTiengNghia, useStore, type FontSize, type Settings, type Theme } from '../../state/store';
-import { DongLuu, LOP_LEGEND, LOP_O, OMuc, useTheoTaiKhoan } from './khung';
+import { DongLuu, LOP_O, OMuc, useTheoTaiKhoan } from './khung';
 
 const NEN = [
     { value: 'light', khoa: 'caiDat.sang' },
@@ -19,10 +19,7 @@ const CO = [
     { value: 'lg', khoa: 'caiDat.lon', lop: 'text-[calc(1.125rem*var(--type-scale))]' },
 ] as const satisfies readonly { value: FontSize; khoa: string; lop: string }[];
 
-/** Câu tiếng Đức để thấy cỡ chữ; nghĩa của nó theo tiếng giao diện. */
-const CAU_MAU = 'Guten Morgen!';
-
-/** Nhóm Hiển thị: tiếng giao diện, sáng tối (ba ô có hình xem trước), cỡ chữ kèm câu mẫu, trợ năng. */
+/** Nhóm Hiển thị: tiếng giao diện, sáng tối, cỡ chữ (đổi là thấy ngay trên màn), trợ năng; mỗi mục một hàng. */
 export function HienThi() {
     const { settings, dispatch } = useStore();
     const uid = useId();
@@ -33,36 +30,16 @@ export function HienThi() {
         <>
             <NgonNguGiaoDien />
 
-            <fieldset className={LOP_O}>
-                <legend className={LOP_LEGEND}>{t('caiDat.giaoDien')}</legend>
-                <div className="clear-both grid grid-cols-3 gap-2">
-                    {NEN.map((x) => {
-                        const on = settings.theme === x.value;
-                        return (
-                            <label
-                                key={x.value}
-                                className={`relative flex min-w-0 cursor-pointer flex-col items-center gap-2 rounded-md border-[1.5px] p-2 pb-2.5 text-center text-label font-semibold transition-colors duration-200 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus ${
-                                    on ? 'border-ink bg-tim-tint' : 'border-line text-ink-2 hover:border-line-strong hover:text-ink'
-                                }`}
-                            >
-                                <input
-                                    type="radio"
-                                    name={`${uid}-giao-dien`}
-                                    checked={on}
-                                    onChange={() => set({ theme: x.value })}
-                                    className="absolute inset-0 cursor-pointer appearance-none opacity-0"
-                                />
-                                <span aria-hidden="true" data-xem={x.value} className="lb-xem-nen">
-                                    <i />
-                                    <b />
-                                </span>
-                                {t(x.khoa)}
-                            </label>
-                        );
-                    })}
-                </div>
-            </fieldset>
-
+            <div className={LOP_O}>
+                <DayChon<Theme>
+                    to
+                    ten={t('caiDat.giaoDien')}
+                    name={`${uid}-giao-dien`}
+                    value={settings.theme}
+                    onChange={(theme) => set({ theme })}
+                    options={NEN.map((x) => ({ value: x.value, label: t(x.khoa) }))}
+                />
+            </div>
             <div className={LOP_O}>
                 <DayChon<FontSize>
                     to
@@ -72,16 +49,10 @@ export function HienThi() {
                     onChange={(fontSize) => set({ fontSize })}
                     options={CO.map((x) => ({ value: x.value, label: <span className={x.lop}>{t(x.khoa)}</span> }))}
                 />
-                <div className="mt-3 rounded-md bg-sunken px-4 py-3">
-                    <p lang="de" className="font-display text-title leading-tight font-bold">
-                        {CAU_MAU}
-                    </p>
-                    <p className="mt-0.5 text-ink-2">{t('caiDat.chaoMau')}</p>
-                </div>
             </div>
 
             <OMuc ten={t('caiDat.troNang')}>
-                <div className="mt-1.5 divide-y divide-line">
+                <div className="mt-1">
                     <CongTac ten={t('caiDat.tuongPhanCao')} moTa={t('caiDat.tuongPhanCaoMoTa')} bat={settings.highContrast} onDoi={(highContrast) => set({ highContrast })} />
                     <CongTac ten={t('caiDat.giamChuyenDong')} moTa={t('caiDat.giamChuyenDongMoTa')} bat={settings.reducedMotion} onDoi={(reducedMotion) => set({ reducedMotion })} />
                     {coRung() && (

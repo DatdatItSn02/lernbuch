@@ -242,6 +242,7 @@ function DanhSach({ ten, tenDs, ds, theoCap, loc, hop, khongKhop, rieng }: { ten
                                 </li>
                             ) : (
                                 <DongMuc
+                                    khung
                                     key={b.id}
                                     chu={b.hinh ?? stt}
                                     ten={b.ten}

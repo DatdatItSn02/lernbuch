@@ -18,17 +18,19 @@ type Props = {
     dem: (cap: string) => string;
     /** Đang tìm trong mọi cấp: nút ẩn đi nhưng vẫn giữ chỗ, các nút bên cạnh không nhảy. */
     an?: boolean;
+    /** Nút không khung (30/12). */
+    tran?: boolean;
 };
 
 /** Nút trình độ của một danh sách luyện: mở phiếu trình độ, có thêm "Mọi cấp". Chỉ một cấp thì không có gì để đổi, không hiện. */
-export function ChonCapXem({ cac, cap, onChon, dangHoc, dem, an = false }: Props) {
+export function ChonCapXem({ cac, cap, onChon, dangHoc, dem, an = false, tran = false }: Props) {
     const [mo, setMo] = useState(false);
     const nut = useRef<HTMLButtonElement>(null);
     if (cac.length < 2) return null;
     const ten = cap || t('doc.tatCaCap');
     return (
         <>
-            <NutCap ref={nut} onClick={() => setMo(true)} aria-label={t('thuVien.doiCap', { ten })} className={`bg-sheet ${an ? 'invisible' : ''}`}>
+            <NutCap ref={nut} onClick={() => setMo(true)} aria-label={t('thuVien.doiCap', { ten })} tran={tran} className={`${tran ? '' : 'bg-sheet'} ${an ? 'invisible' : ''}`}>
                 {ten}
             </NutCap>
             {mo && (

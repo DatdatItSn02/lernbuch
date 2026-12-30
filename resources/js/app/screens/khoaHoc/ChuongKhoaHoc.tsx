@@ -1,12 +1,11 @@
-import { ArrowRight, Check, ChevronLeft, ChevronRight, Table2 } from 'lucide-react';
-import { useId, useRef } from 'react';
+import { ArrowRight, Check, ChevronDown, ChevronLeft, ChevronRight, Table2 } from 'lucide-react';
+import { useRef, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router';
 import { BiaLon } from '../../components/chuDe/BiaLon';
 import { KhungXuong, Xuong } from '../../components/KhungXuong';
 import { NutDinh } from '../../components/NutDinh';
 import { LoiTai } from '../../components/TaiNoiDung';
 import { ThanhDoan } from '../../components/ThanhDoan';
-import { TranNgang } from '../../components/TranNgang';
 import { biaChuong } from '../../lib/bia';
 import { gomBuoc, maCuoi, nhomPhan, phanDangHoc, soChuong, tenPhu, trangThaiPhan, type ChuongChiTiet } from '../../lib/khoaHoc';
 import { TEN_CAP } from '../../lib/noiDung';
@@ -15,7 +14,7 @@ import { useApi } from '../../lib/useApi';
 import { useTitle } from '../../lib/useTitle';
 import { ngonNgu, so, t, type Khoa } from '../../i18n';
 import { KhongThay } from '../KhongThay';
-import { LE } from './KhoaHoc';
+import { LE, MOT_COT } from './KhoaHoc';
 import { NutLink } from '../luyenTap/chung';
 
 export const MA_CHUONG = /^K\d{2,3}$/;
@@ -23,10 +22,11 @@ export const MA_CHUONG = /^K\d{2,3}$/;
 type Phan = ChuongChiTiet['data']['sections'][number];
 
 const NUT_CHINH = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-nhan px-5 font-bold text-on-nhan hover:bg-nhan-strong';
+const NUT_CHUONG = 'inline-flex min-h-11 items-center gap-1.5 font-bold hover:text-pen';
 
 /**
  * Một chương (đợt 27, người dùng 23/12; đầu trang làm lại 28/12 vì còn nhiều chỗ trống): ảnh của chương, tên chương với tiến độ và nút
- * học tiếp, các điểm ngữ pháp; trên máy tính ba phần cao bằng nhau, thẳng mép trên và mép dưới; bên dưới bốn chặng nhỏ của chương, mỗi bài một dòng, bài đang học có dãy bước.
+ * học tiếp; bên dưới là một cột dọc: ngữ pháp, rồi bốn chặng nhỏ của chương, mỗi phần gập lại được (30/12). Bài đang học có dãy bước.
  */
 export function ChuongKhoaHoc() {
     const { chuong = '' } = useParams();
@@ -35,7 +35,6 @@ export function ChuongKhoaHoc() {
 }
 
 function TaiChuong({ ma }: { ma: string }) {
-    const uid = useId();
     const nutTiep = useRef<HTMLAnchorElement>(null);
     const { duLieu, loi, taiLai } = useApi<ChuongChiTiet>(`/khoa-hoc/${ma}`);
     const c = duLieu?.data;
@@ -67,6 +66,8 @@ function TaiChuong({ ma }: { ma: string }) {
     const sets = duLieu.meta.sets;
     const kqChuong = tongKetQua(sets);
     const nhom = ([1, 2, 3, 4] as const).map((n) => ({ n, ds: c.sections.filter((p) => nhomPhan(p.kind) === n) })).filter((g) => g.ds.length > 0);
+    // Phần đang học mở sẵn, các phần khác gập lại; học hết chương thì mở phần Học để ôn
+    const nhomMo = nhom.find((g) => g.ds.some((p) => p.code === dang))?.n ?? 2;
     const duongHoc = (p: Phan) => `/khoa-hoc/${c.code}/${maCuoi(p.code)}/hoc`;
 
     const tiep = phanDang
@@ -77,33 +78,32 @@ function TaiChuong({ ma }: { ma: string }) {
 
     return (
         <div data-chuong>
-            <TranNgang aria-label={t('khoaHoc.chuongSo', { n: so(soChuong(c.code)) })} className="bg-box pt-1.5 pb-5 text-on-box md:pt-3 md:pb-7">
-                <Link to={`/khoa-hoc?cap=${cap}`} className="-ml-1.5 inline-flex min-h-11 items-center gap-0.5 pr-2 text-label font-semibold text-nhan">
+            <section aria-label={t('khoaHoc.chuongSo', { n: so(soChuong(c.code)) })} className={`${LE} ${MOT_COT} pt-1.5 md:pt-0`}>
+                <Link to={`/khoa-hoc?cap=${cap}`} className="-ml-1.5 inline-flex min-h-11 items-center gap-0.5 pr-2 text-label font-semibold text-ink-2 hover:text-ink">
                     <ChevronLeft size={20} aria-hidden="true" />
                     {t('khoaHoc.veChangNgan', { cap })}
                 </Link>
-                <div className={`mt-1 grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 gap-y-4 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-x-6 ${c.grammar.length > 0 ? 'lg:grid-cols-[17rem_minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-x-7' : 'lg:grid-cols-[17rem_minmax(0,1fr)]'}`}>
-                    <div className="relative min-h-26 overflow-hidden rounded-md md:min-h-52 md:rounded-lg">
+                <div className="mt-1 grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 gap-y-4 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-x-6">
+                    <div className="relative min-h-26 overflow-hidden rounded-md md:min-h-44 md:rounded-lg">
                         <BiaLon b={biaChuong(c.code)} nhan={so(soChuong(c.code))} sizes="(min-width: 64rem) 17rem, 13rem" uuTien />
-                        <span aria-hidden="true" className="absolute top-2 left-2 grid h-8 min-w-8 place-items-center rounded-sm bg-nhan px-1.5 font-display font-extrabold text-on-nhan tabular-nums md:top-3 md:left-3 md:h-9 md:min-w-9 md:text-title">
-                            {so(soChuong(c.code))}
-                        </span>
                     </div>
                     {/* Điện thoại: tên cạnh ảnh, tiến độ và nút xuống hàng dưới hết bề ngang */}
                     <div className="contents md:flex md:min-w-0 md:flex-col md:items-start">
                         <div className="min-w-0 self-center md:self-auto">
                             <h1 lang="de" className="text-headline leading-tight font-bold break-words hyphens-auto">
+                                <span aria-hidden="true" className="mr-2.5 text-pen tabular-nums">
+                                    {so(soChuong(c.code))}
+                                </span>
                                 {c.title_de}
                             </h1>
-                            {phu && <p className="mt-1 leading-snug text-on-box-2 md:mt-1.5">{phu}</p>}
+                            {phu && <p className="mt-1 leading-snug text-ink-2 md:mt-1.5">{phu}</p>}
                         </div>
                         <div className="col-span-2 md:mt-auto md:w-full md:pt-5">
                             {bai.length > 0 && (
-                                <div className="flex w-full items-center gap-2.5 text-label font-bold text-on-box-2">
+                                <div className="flex w-full items-center gap-2.5 text-label font-bold text-ink-2">
                                     <ThanhDoan
                                         xong={baiXong}
                                         dang={iDang}
-                                        nen="toi"
                                         nhan={t('khoaHoc.xongBai', { x: so(baiXong.filter(Boolean).length), n: so(bai.length) })}
                                         className="flex-1"
                                     />
@@ -121,7 +121,7 @@ function TaiChuong({ ma }: { ma: string }) {
                                         </Link>
                                     )}
                                     {hetChuong && (
-                                        <Link to={duongHoc(bai[0])} className="inline-flex min-h-12 flex-1 items-center justify-center rounded-md border-[1.5px] border-on-box/40 px-5 font-bold whitespace-nowrap text-on-box hover:bg-box-2">
+                                        <Link to={duongHoc(bai[0])} className="inline-flex min-h-12 flex-1 items-center justify-center px-3 font-bold whitespace-nowrap hover:text-pen">
                                             {t('khoaHoc.onChuong')}
                                         </Link>
                                     )}
@@ -129,61 +129,67 @@ function TaiChuong({ ma }: { ma: string }) {
                             )}
                         </div>
                     </div>
-                    {c.grammar.length > 0 && <ONguPhap ds={c.grammar} />}
                 </div>
-            </TranNgang>
+            </section>
 
-            {/* Máy tính: hai cột, đọc hết cột trái (khởi động, học) rồi sang cột phải (luyện, kiểm tra) */}
-            <div className={`${LE} grid items-start gap-6 pt-6 pb-10 lg:grid-cols-2`}>
-                {[nhom.filter((g) => g.n <= 2), nhom.filter((g) => g.n > 2)].map(
-                    (cot, k) =>
-                        cot.length > 0 && (
-                            <div key={k} className="grid gap-6">
-                                {cot.map((g) => {
-                                    const het = g.ds.every((p) => tt[p.code] === 'xong');
-                                    return (
-                                        <section key={g.n} aria-labelledby={`${uid}-n${g.n}`} data-nhom={g.n}>
-                                            <h2 id={`${uid}-n${g.n}`} className="flex items-center gap-2.5 text-title font-bold">
-                                                <span aria-hidden="true" className={`grid size-7 place-items-center rounded-sm text-label ${het ? 'bg-gp-meo-nen text-success-ink' : 'bg-ink text-paper'}`}>
-                                                    {het ? <Check size={17} strokeWidth={3} /> : g.n}
-                                                </span>
-                                                {t(`khoaHoc.nhomPhanNgan.${g.n}` as Khoa)}
-                                                {het && <span className="sr-only">, {t('khoaHoc.daXong')}</span>}
-                                            </h2>
-                                            <ul className="mt-2.5 grid gap-2.5">
-                                                {g.ds.map((p) => (
-                                                    <li key={p.code} aria-current={p.code === dang ? 'step' : undefined}>
-                                                        <DongBai p={p} to={duongHoc(p)} dang={p.code === dang} xong={tt[p.code] === 'xong'} da={xong} diem={nhanTuKiem(p, sets)} />
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </section>
-                                    );
-                                })}
-                            </div>
-                        ),
+            {/* Một cột dọc; mỗi phần gập lại được, mở sẵn phần đang học (người dùng 30/12) */}
+            <div className={`${LE} ${MOT_COT} pt-5 pb-8 md:pt-7`}>
+                {c.grammar.length > 0 && (
+                    <KhoiGap hinh={<Table2 size={19} />} ten={t('khoaHoc.nguPhapO')} dem={so(c.grammar.length)}>
+                        <ul lang="de" className="grid gap-x-8 gap-y-2 md:grid-cols-2">
+                            {c.grammar.map((x) => (
+                                <li key={x} className="flex gap-2.5 leading-snug">
+                                    <i aria-hidden="true" className="mt-[0.5em] size-1.5 shrink-0 rounded-[2px] bg-pen" />
+                                    <span className="min-w-0 break-words hyphens-auto">{x}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </KhoiGap>
                 )}
+                {nhom.map((g) => {
+                    const daXong = g.ds.filter((p) => tt[p.code] === 'xong').length;
+                    const het = daXong === g.ds.length;
+                    return (
+                        <KhoiGap
+                            key={g.n}
+                            data-nhom={g.n}
+                            mo={g.n === nhomMo}
+                            hinh={het ? <Check size={20} strokeWidth={3} className="text-success-ink" /> : <b className="font-display tabular-nums">{g.n}</b>}
+                            ten={t(`khoaHoc.nhomPhanNgan.${g.n}` as Khoa)}
+                            doc={het ? t('khoaHoc.daXong') : undefined}
+                            dem={`${so(daXong)}/${so(g.ds.length)}`}
+                        >
+                            <ul>
+                                {g.ds.map((p) => (
+                                    <li key={p.code} aria-current={p.code === dang ? 'step' : undefined}>
+                                        <DongBai p={p} to={duongHoc(p)} dang={p.code === dang} xong={tt[p.code] === 'xong'} da={xong} diem={nhanTuKiem(p, sets)} />
+                                    </li>
+                                ))}
+                            </ul>
+                        </KhoiGap>
+                    );
+                })}
             </div>
 
             {kqChuong.wrong > 0 && (
-                <div className={`${LE} pb-8`}>
+                <div className={`${LE} ${MOT_COT} pb-8`}>
                     <NutLink to={duongOnSai(kqChuong.slugSai, `/khoa-hoc/${c.code}`)}>{t('hocBai.onSaiChuong', { k: so(kqChuong.wrong) })}</NutLink>
                 </div>
             )}
 
             {(c.prev || c.next) && (
-                <nav aria-label={t('khoaHoc.tieuDe')} className={`${LE} flex justify-between gap-2.5 pb-10`}>
+                <nav aria-label={t('khoaHoc.tieuDe')} className={`${LE} ${MOT_COT} flex justify-between gap-2.5 pb-10`}>
                     {c.prev && (
-                        <NutLink to={`/khoa-hoc/${c.prev}`}>
+                        <Link to={`/khoa-hoc/${c.prev}`} className={NUT_CHUONG}>
                             <ChevronLeft size={18} aria-hidden="true" />
                             {t('khoaHoc.chuongSo', { n: so(soChuong(c.prev)) })}
-                        </NutLink>
+                        </Link>
                     )}
                     {c.next && (
-                        <NutLink to={`/khoa-hoc/${c.next}`} className="ml-auto">
+                        <Link to={`/khoa-hoc/${c.next}`} className={`${NUT_CHUONG} ml-auto`}>
                             {t('khoaHoc.chuongSo', { n: so(soChuong(c.next)) })}
                             <ChevronRight size={18} aria-hidden="true" />
-                        </NutLink>
+                        </Link>
                     )}
                 </nav>
             )}
@@ -200,23 +206,23 @@ function TaiChuong({ ma }: { ma: string }) {
     );
 }
 
-/** Các điểm ngữ pháp của chương, mỗi điểm một dòng (trước là một câu dài nối bằng dấu phẩy). */
-function ONguPhap({ ds }: { ds: string[] }) {
+/** Một phần của chương: dòng tên bấm để mở hay gập, số ở cuối dòng. */
+function KhoiGap({ hinh, ten, doc, dem, mo = false, children, ...con }: { hinh: ReactNode; ten: string; doc?: string; dem: string; mo?: boolean; children: ReactNode; 'data-nhom'?: number }) {
     return (
-        <section aria-labelledby="ch-np" className="col-span-2 border-t border-on-box/15 pt-3.5 lg:col-span-1 lg:rounded-lg lg:border-0 lg:bg-box-2 lg:px-5 lg:py-4">
-            <h2 id="ch-np" className="flex items-center gap-2 font-bold text-nhan">
-                <Table2 size={18} aria-hidden="true" className="shrink-0" />
-                {t('khoaHoc.nguPhapO')}
-            </h2>
-            <ul lang="de" className="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-2 md:grid-cols-3 lg:grid-cols-2">
-                {ds.map((x) => (
-                    <li key={x} className="flex gap-2 text-label leading-snug font-semibold">
-                        <i aria-hidden="true" className="mt-[0.42em] size-1.5 shrink-0 rounded-[2px] bg-nhan" />
-                        <span className="min-w-0 break-words hyphens-auto">{x}</span>
-                    </li>
-                ))}
-            </ul>
-        </section>
+        <details {...con} open={mo} className="group border-t border-line">
+            <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 hover:text-pen [&::-webkit-details-marker]:hidden">
+                <span aria-hidden="true" className="grid w-6 shrink-0 place-items-center text-ink-2">
+                    {hinh}
+                </span>
+                <h2 className="min-w-0 flex-1 text-title font-bold">
+                    {ten}
+                    {doc && <span className="sr-only">, {doc}</span>}
+                </h2>
+                <span className="text-label font-semibold text-ink-2 tabular-nums">{dem}</span>
+                <ChevronDown size={20} aria-hidden="true" className="shrink-0 text-ink-2 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" />
+            </summary>
+            <div className="pb-4 md:pl-9">{children}</div>
+        </details>
     );
 }
 
@@ -230,16 +236,16 @@ function nhanTuKiem(p: Phan, sets: ChuongChiTiet['meta']['sets']): string | null
     return tt === 'dat' ? t('hocBai.datNgan', so2) : tt === 'chua-dat' ? t('hocBai.chuaDatNgan', so2) : t('hocBai.canDatNgan', so2);
 }
 
-const BUOC = { xong: 'bg-gp-meo-nen text-success-ink', dang: 'bg-ink text-paper', chua: 'bg-sunken text-ink-2' } as const;
+const BUOC = { xong: 'text-success-ink', dang: 'font-extrabold text-pen', chua: 'text-ink-2' } as const;
 
-/** Một bài của chương: cả dòng là link vào trình học. Bài đang học có viền đậm và dãy bước. */
+/** Một bài của chương: cả dòng là link vào trình học. Bài đang học có màu nhấn và dãy bước. */
 function DongBai({ p, to, dang, xong, da, diem }: { p: Phan; to: string; dang: boolean; xong: boolean; da: Set<string>; diem: string | null }) {
     const buoc = dang ? gomBuoc(p.blocks, da) : [];
     const b = buoc.findIndex((x) => x.tt === 'dang');
     return (
         <Link
             to={to}
-            className={`lb-hang block rounded-md border bg-sheet px-4 py-3 ${dang ? 'border-ink shadow-raised' : 'border-line hover:border-line-strong hover:bg-sunken'}`}
+            className={`block py-2 ${dang ? 'text-pen' : 'hover:text-pen'}`}
         >
             <span className="flex min-h-7 items-center gap-3">
                 <span className="min-w-0 flex-1">
@@ -260,9 +266,9 @@ function DongBai({ p, to, dang, xong, da, diem }: { p: Phan; to: string; dang: b
             {buoc.length > 0 && (
                 <>
                     <span className="sr-only">{t('khoaHoc.buocThu', { x: so(b + 1), n: so(buoc.length), ten: tenBuoc(buoc[b]?.kind ?? '') })}</span>
-                    <span aria-hidden="true" className="mt-2 flex flex-wrap gap-1.5">
+                    <span aria-hidden="true" className="mt-0.5 flex flex-wrap gap-x-5">
                         {buoc.map((x, k) => (
-                            <span key={k} data-buoc={x.tt} className={`inline-flex min-h-6.5 items-center gap-1 rounded-sm px-2 text-label font-semibold whitespace-nowrap ${BUOC[x.tt]}`}>
+                            <span key={k} data-buoc={x.tt} className={`inline-flex min-h-6.5 items-center gap-1 text-label font-semibold whitespace-nowrap ${BUOC[x.tt]}`}>
                                 {x.tt === 'xong' && <Check size={14} strokeWidth={3} />}
                                 {tenBuoc(x.kind)}
                             </span>
@@ -277,19 +283,16 @@ function DongBai({ p, to, dang, xong, da, diem }: { p: Phan; to: string; dang: b
 function DangTaiChuong() {
     return (
         <KhungXuong>
-            <TranNgang className="bg-box pt-14 pb-7">
-                <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-6 lg:grid-cols-[17rem_minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-7">
-                    <Xuong className="h-26 rounded-md bg-box-2 md:h-52 md:rounded-lg" />
-                    <div>
-                        <Xuong className="h-8 w-40 max-w-full bg-box-2" />
-                        <Xuong className="mt-2 h-4 w-28 bg-box-2" />
-                    </div>
-                    <Xuong className="h-32 rounded-lg bg-box-2 max-lg:col-span-2 lg:h-52" />
+            <div className={`${LE} ${MOT_COT} grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 pt-13 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-6`}>
+                <Xuong className="h-26 rounded-md md:h-44 md:rounded-lg" />
+                <div>
+                    <Xuong className="h-8 w-40 max-w-full" />
+                    <Xuong className="mt-2 h-4 w-28" />
                 </div>
-            </TranNgang>
-            <div className={`${LE} grid gap-3 pt-6 pb-10 lg:grid-cols-2`}>
+            </div>
+            <div className={`${LE} ${MOT_COT} grid gap-3 pt-7 pb-10`}>
                 {[0, 1, 2, 3].map((i) => (
-                    <Xuong key={i} className="h-14" />
+                    <Xuong key={i} className="h-12" />
                 ))}
             </div>
         </KhungXuong>

@@ -354,7 +354,7 @@ describe('Một chương (bốn giai đoạn)', () => {
         meta: { ...chiTiet.meta, done: ['K01.S01.B00', 'K01.S01.B01', 'K01.S02.B00'] },
     };
 
-    it('đầu trang hai cột: tên chương, tên dịch, số bài; ngữ pháp mỗi điểm một dòng; không còn dòng chữ nhỏ số chương, số giờ', async () => {
+    it('đầu trang: tên chương, tên dịch, số bài; ngữ pháp mỗi điểm một dòng; không còn dòng chữ nhỏ số chương, số giờ', async () => {
         mo({ 'GET /api/v1/khoa-hoc/K01': () => ({ json: { ...bonGiaiDoan, data: { ...bonGiaiDoan.data, grammar: ['sein im Präsens', 'W-Fragen'] } } }) });
         renderAppCoTaiKhoan('/khoa-hoc/K01');
         expect((await screen.findByRole('heading', { level: 1, name: 'Hallo!' })).getAttribute('lang')).toBe('de');
@@ -363,7 +363,7 @@ describe('Một chương (bốn giai đoạn)', () => {
         // Überblick không có khối nào nên không tính là một bài
         expect(screen.getByRole('img', { name: 'Xong 1/4 bài' })).toBeTruthy();
         expect(screen.getByText('1/4 bài')).toBeTruthy();
-        const np = screen.getByRole('region', { name: 'Ngữ pháp' });
+        const np = screen.getByRole('heading', { name: 'Ngữ pháp' }).closest('details') as HTMLElement;
         expect(within(np).getAllByRole('listitem').map((x) => x.textContent)).toEqual(['sein im Präsens', 'W-Fragen']);
         expect(within(np).getByRole('list').getAttribute('lang')).toBe('de');
         expect(screen.queryByText(/Chương 1\/12|8 giờ|đang ở giai đoạn/)).toBeNull();
@@ -374,7 +374,7 @@ describe('Một chương (bốn giai đoạn)', () => {
         mo({ 'GET /api/v1/khoa-hoc/K01': () => ({ json: { ...bonGiaiDoan, data: { ...bonGiaiDoan.data, grammar: [] }, meta: { ...bonGiaiDoan.meta, done: [] } } }) });
         renderAppCoTaiKhoan('/khoa-hoc/K01');
         expect((await screen.findByRole('link', { name: 'Bắt đầu bài 1' })).getAttribute('href')).toBe('/khoa-hoc/K01/S01/hoc');
-        expect(screen.queryByRole('region', { name: 'Ngữ pháp' })).toBeNull();
+        expect(screen.queryByRole('heading', { name: 'Ngữ pháp' })).toBeNull();
         expect(screen.getByRole('link', { name: 'Überblick' })).toBeTruthy();
     });
 
@@ -385,9 +385,17 @@ describe('Một chương (bốn giai đoạn)', () => {
         expect(within(document.querySelector('[data-chuong]') as HTMLElement).getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
             'Ngữ pháp',
             'Khởi động, Đã xong',
-            '2Học',
-            '3Luyện',
-            '4Kiểm tra',
+            'Học',
+            'Luyện',
+            'Kiểm tra',
+        ]);
+        // Người dùng 30/12: một cột, mỗi phần gập lại được, chỉ phần đang học mở sẵn
+        expect([...document.querySelectorAll('details')].map((d) => [d.dataset.nhom ?? 'np', d.open])).toEqual([
+            ['np', false],
+            ['1', false],
+            ['2', true],
+            ['3', false],
+            ['4', false],
         ]);
         const bai = screen.getByRole('link', { name: /^Woher\?/ });
         expect(bai.closest('li')?.getAttribute('aria-current')).toBe('step');

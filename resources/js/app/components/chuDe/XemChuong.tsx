@@ -24,9 +24,10 @@ export const CHO_GHI_DUONG_MS = 250;
 
 /** Khung xem trên máy tính (29/12): mọi nhóm, mọi chương cùng một bố cục: ảnh bìa bên trái, tên và các phần bên phải, dùng hết bề ngang. */
 const KHUNG = 'min-[56rem]:mt-6 min-[56rem]:grid min-[56rem]:grid-cols-[minmax(17rem,25rem)_minmax(0,1fr)] min-[56rem]:items-start min-[56rem]:gap-x-10';
+const KHUNG_RONG = 'min-[56rem]:mt-6 min-[56rem]:grid min-[56rem]:grid-cols-[15rem_minmax(0,1fr)] min-[56rem]:items-start min-[56rem]:gap-x-12';
 /** Các dòng của một chương: ít dòng thì dòng cao, cả cụm cao bằng ảnh; nhiều dòng thì hai, ba cột. */
 export const luoiDong = (n: number, baCot = false) =>
-    `grid gap-1.5 min-[56rem]:gap-2 ${baCot ? 'md:grid-cols-2 xl:grid-cols-3' : n > 4 ? 'md:grid-cols-2' : 'min-[56rem]:min-h-60 min-[56rem]:auto-rows-fr'}`;
+    `grid gap-x-10 gap-y-0.5 ${baCot || n > 4 ? 'md:grid-cols-2' : 'min-[56rem]:min-h-60 min-[56rem]:auto-rows-fr'}`;
 const NUT_QUA = 'grid size-11 shrink-0 place-items-center rounded-md text-ink-2 transition-colors duration-200 hover:bg-sunken hover:text-ink disabled:pointer-events-none disabled:opacity-30';
 
 type Props = {
@@ -41,11 +42,13 @@ type Props = {
     dem: (m: MucXem) => { chu: string; doc: string };
     /** Nội dung của mục đang chọn; tu là đường quay lại đúng mục này. */
     children: (k: number, tu: string) => ReactNode;
+    /** Nhiều mục nhỏ (Hội thoại): ảnh hẹp lại, danh sách dùng phần lớn bề ngang. */
+    rongDs?: boolean;
     /** Nút thêm ở cuối hàng dưới (tải về máy). */
     cuoi?: (k: number) => ReactNode;
 };
 
-export function XemChuong({ ds, viTri, laChuong, thamSo, dem, children, cuoi }: Props) {
+export function XemChuong({ ds, viTri, laChuong, thamSo, dem, children, cuoi, rongDs = false }: Props) {
     const [, setParams] = useSearchParams();
     const { pathname, state } = useLocation();
     const [k, setK] = useState(viTri);
@@ -138,26 +141,16 @@ export function XemChuong({ ds, viTri, laChuong, thamSo, dem, children, cuoi }: 
             {/* Mở một dòng khi địa chỉ chưa kịp ghi chương vừa vuốt tới: ghi ngay, để nút lùi về đúng chương này */}
             <section
                 ref={khung}
-                className={`min-w-0 scroll-mt-44 ${KHUNG}`}
+                className={`min-w-0 scroll-mt-44 ${rongDs ? KHUNG_RONG : KHUNG}`}
                 onClickCapture={(e) => (e.target as Element).closest('a') && ghiDuong()}
             >
                 <div className="min-w-0 min-[56rem]:sticky min-[56rem]:top-24">
                     {n > 1 && <DaiChuong ds={ds} k={k} onChon={chon} />}
                     <div
                         key={`bia-${muc.ma}`}
-                        className={`lb-doi relative aspect-video overflow-hidden rounded-lg shadow-sheet min-[56rem]:aspect-[16/10] ${n > 1 ? 'max-[56rem]:hidden' : 'max-[56rem]:mx-auto max-[56rem]:mt-3 max-[56rem]:w-[60vw]'}`}
+                        className={`lb-doi relative aspect-video overflow-hidden rounded-lg ${rongDs ? 'min-[56rem]:aspect-[4/5]' : 'min-[56rem]:aspect-[16/10]'} ${n > 1 ? 'max-[56rem]:hidden' : 'max-[56rem]:mx-auto max-[56rem]:mt-3 max-[56rem]:w-[60vw]'}`}
                     >
                         <BiaLon b={muc.bia} nhan={muc.nhan} sizes="(min-width: 56rem) 30rem, 100vw" uuTien />
-                        {muc.bia && n > 1 && (
-                            <span
-                                aria-hidden="true"
-                                className={`absolute top-3.5 left-3.5 grid h-9 min-w-9 place-items-center rounded-sm px-2 font-display text-title font-extrabold tabular-nums shadow-[0_1px_5px_rgb(15_18_28/0.3)] max-[56rem]:hidden ${
-                                    xongMuc(muc) ? 'bg-gp-meo-nen text-success-ink' : 'bg-paper text-ink'
-                                }`}
-                            >
-                                {muc.nhan}
-                            </span>
-                        )}
                     </div>
                     {thanh}
                     <p aria-live="polite" className="sr-only">
@@ -166,6 +159,11 @@ export function XemChuong({ ds, viTri, laChuong, thamSo, dem, children, cuoi }: 
                 </div>
                 <div key={muc.ma} className="min-w-0">
                     <div className="lb-doi mt-3.5 flex flex-wrap items-baseline justify-between gap-x-3 min-[56rem]:mt-0 min-[56rem]:items-center">
+                        {muc.bia && n > 1 && (
+                            <span aria-hidden="true" className={`text-headline leading-tight font-bold tabular-nums ${xongMuc(muc) ? 'text-success-ink' : 'text-pen'}`}>
+                                {muc.nhan}
+                            </span>
+                        )}
                         <h2
                             ref={tieuDe}
                             tabIndex={-1}

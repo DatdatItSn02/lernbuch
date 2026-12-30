@@ -72,7 +72,7 @@ export function BuocNoiDung({
                     <BuocMucTieu body={khoi.body} />
                 ) : (
                     !khoi.set && (
-                        <div className={TO}>
+                        <div className={khoi.kind === "goals" ? "" : TO}>
                             <VanBanMd chu={khoi.body} lang="de" className={haiCot(khoi.body) ? LOP_HAI_COT : undefined} />
                         </div>
                     )

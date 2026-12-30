@@ -61,9 +61,9 @@ export function OTu({ the, che, moRa }: { the: TheTomTat; che: Che; moRa: () => 
     return (
         <li
             data-o-tu
-            className="relative flex min-h-[4.25rem] items-center gap-2.5 rounded-md border border-line bg-sheet pr-1 transition-colors duration-200 has-[[data-phu]:active]:bg-sunken hover:border-line-strong"
+            className="relative flex min-h-[4.25rem] items-center gap-2.5 rounded-md transition-colors duration-200 has-[[data-phu]:active]:bg-sunken"
         >
-            <div className="min-w-0 flex-1 py-2 pl-3.5">
+            <div className="min-w-0 flex-1 py-2">
                 {dangChe ? (
                     <button
                         type="button"

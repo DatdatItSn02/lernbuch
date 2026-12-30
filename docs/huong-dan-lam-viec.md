@@ -934,7 +934,11 @@ Mười ba chỗ người dùng nêu 29/12 01:17. Luật rút ra ở `DESIGN.md`
 - `ChangTu` (`screens/doc/BaiDoc.tsx`): chặng từ cần biết, ảnh rộng 18rem bên trái; bấm xem hết từ thì bỏ ảnh, danh sách ba cột.
 - Bộ màu đêm sương (bốn tông theo artifact) chỉ là mô phỏng, người dùng không duyệt 30/12: giữ màu hiện tại, không hỏi lại.
 
-### Mẫu "không khung" (30/12, người dùng 18:30): CHỜ DUYỆT, chưa làm trong app
+### Không khung quanh chữ (30/12, người dùng 18:30, duyệt từng màn 19:01, nhánh `work/may-ao`)
 
-- Yêu cầu: bỏ mọi khung bao quanh chữ, chỉ còn chữ và kí hiệu, cả web trừ trang giới thiệu và Hôm nay; Path và trang chương một cột dọc, thu gọn được; menu bài học mở, thu nhỏ, ẩn như YouTube; menu Settings không khung.
-- Mẫu làm bằng cách chạy `design/mau/khong-khung/{bo-khung,path-menu}.js` trên app thật rồi chụp. Nút việc chính của mỗi màn còn nền màu; ô nhập còn gạch chân. Chưa được đưa lên web thật.
+- Luật và danh sách màn ở `DESIGN.md` "Sửa 30/12 lần sáu". **Chưa lên `main`, chờ người dùng.**
+- `DongMuc` mặc định không khung; màn còn giữ khung (Đề luyện, thư viện) truyền `khung`. `NutCap`, `ChonCapXem`, `NutHoc` có `tran` cho nút không viền.
+- `XemChuong` có `rongDs` cho Hội thoại: ảnh hẹp, danh sách hai cột rộng.
+- `KhoiGap` (`ChuongKhoaHoc.tsx`): phần gập của trang chương, là `<details>`.
+- Bỏ: `TranNgang`, hình xem trước sáng tối ở Cài đặt, câu mẫu cỡ chữ, dòng "A1 · Truyện · 300 từ" và dòng mục tiêu của bài đọc.
+- Kiểm màn không được đổi bằng cách so từng điểm ảnh trước và sau.

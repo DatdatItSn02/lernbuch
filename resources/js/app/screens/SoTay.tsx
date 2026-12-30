@@ -132,7 +132,7 @@ export function SoTay() {
                         ) : ds.length === 0 ? (
                             <SoTayTrong chu={tamNgung ? (tim.trim() ? t('soTay.khongKhop') : t('soTay.chuaTamNgung')) : meta.counts.all === 0 ? t('soTay.trong') : t('soTay.khongKhop')} moi={meta.counts.all === 0 && !tamNgung} />
                         ) : (
-                            <ul className={`grid gap-1.5 transition-opacity duration-200 md:grid-cols-2 xl:grid-cols-3 ${dangTai ? 'opacity-60' : ''}`}>
+                            <ul className={`grid gap-x-10 gap-y-1 transition-opacity duration-200 md:grid-cols-2 xl:grid-cols-3 ${dangTai ? 'opacity-60' : ''}`}>
                                 {ds.map((the) => (
                                     <DongThe
                                         key={the.id}
@@ -158,7 +158,7 @@ export function SoTay() {
                                         }
                                     >
                                         {the.bookmark.note && (
-                                            <p className="mt-1.5 flex w-fit items-start gap-1.5 rounded-sm bg-gp-nho-nen px-2 py-1 text-label">
+                                            <p className="mt-1.5 flex w-fit items-start gap-1.5 text-label text-gp-nho">
                                                 <NotebookPen size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
                                                 <span className="min-w-0 break-words whitespace-pre-line">
                                                     <span className="sr-only">{t('soTay.ghiChuRieng')} </span>
@@ -181,8 +181,8 @@ export function SoTay() {
                     { to: '/nghe', Hinh: Headphones, ten: t('soTay.nghe') },
                 ].map((x) => (
                     <li key={x.to}>
-                        <Link to={x.to} state={{ tu }} className="flex min-h-14 items-center gap-3 rounded-md border border-line bg-sheet px-3 leading-tight font-bold transition-colors duration-200 hover:border-line-strong">
-                            <span className="grid size-9 shrink-0 place-items-center rounded-sm bg-tim-tint">
+                        <Link to={x.to} state={{ tu }} className="flex min-h-14 items-center gap-3 leading-tight font-bold transition-colors duration-200 hover:text-pen">
+                            <span className="shrink-0 text-ink-2">
                                 <x.Hinh size={20} aria-hidden="true" />
                             </span>
                             {x.ten}
@@ -205,7 +205,7 @@ function SoTayTrong({ chu, moi }: { chu: string; moi: boolean }) {
                 <Link to="/chu-de" className={`${nut} bg-nhan text-on-nhan hover:bg-nhan-strong`}>
                     {t('khung.chuDe')}
                 </Link>
-                <Link to="/tra-tu" className={`${nut} border-[1.5px] border-line-strong hover:bg-sunken`}>
+                <Link to="/tra-tu" className={`${nut} hover:text-pen`}>
                     {t('khung.traTu')}
                 </Link>
             </p>

@@ -1,7 +1,6 @@
 // Câu hỏi thường gặp: mỗi câu một khối details/summary (mở, đóng bằng bàn phím sẵn có), câu trả lời là chữ thường.
 import { Link } from 'react-router';
 import { AnhPhu } from '../../components/AnhPhu';
-import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { t } from '../../i18n';
 import type { CauHoiThuongGap } from '../../lib/hoTro';
@@ -14,8 +13,8 @@ export default function TroGiup() {
     const ds = faq.duLieu?.data.items;
 
     return (
-        <Sheet className="overflow-hidden px-5 pb-6 md:px-8">
-            <AnhPhu ten="ch-24" className="-mx-5 mb-6 h-40 max-w-none !w-[calc(100%+2.5rem)] md:-mx-8 md:h-52 md:!w-[calc(100%+4rem)]" />
+        <div className="px-5 pb-6 md:px-8">
+            <AnhPhu ten="ch-24" className="mb-6 h-40 rounded-lg md:h-52" />
             <h1 className="text-headline font-bold">{faq.duLieu?.data.title ?? t('hoTro.faq')}</h1>
             {faq.loi && !faq.duLieu ? (
                 faq.loi.trangThai === 404 ? (
@@ -41,6 +40,6 @@ export default function TroGiup() {
                     {t('hoTro.guiOLienHe')}
                 </Link>
             </p>
-        </Sheet>
+        </div>
     );
 }

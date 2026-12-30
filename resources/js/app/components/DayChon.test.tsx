@@ -39,20 +39,13 @@ describe('DayChon', () => {
         expect(document.querySelector('[data-day-chon] > span')).toBeNull();
     });
 
-    it('ô nền nằm đúng chỗ của ô đang chọn (đo từ trang)', () => {
-        const do_ = (ten: string, v: (e: HTMLElement) => number) => vi.spyOn(HTMLElement.prototype, ten as 'offsetWidth', 'get').mockImplementation(function (this: HTMLElement) {
-            return v(this);
-        });
-        do_('offsetWidth', () => 60);
-        do_('offsetHeight', () => 44);
-        do_('offsetLeft', (e) => (e.textContent === 'B1' ? 122 : 62));
-        do_('offsetTop', () => 2);
+    it('30/12: không khung, chỉ mục đang chọn có màu nhấn và gạch chân; đổi thì dấu chuyển sang mục mới', () => {
         render(<Thu />);
-        const nen = () => document.querySelector<HTMLElement>('[data-day-chon] > span')!.style;
-        expect([nen().transform, nen().width]).toEqual(['translate(62px, 2px)', '60px']);
+        const nhan = () => [...document.querySelectorAll('[data-day-chon] label')].filter((x) => x.className.includes('underline')).map((x) => x.textContent);
+        expect(document.querySelector('[data-day-chon]')?.className).not.toMatch(/bg-|border/);
+        expect(nhan()).toHaveLength(1);
         fireEvent.click(screen.getByRole('radio', { name: 'B1 · Trung cấp' }));
-        expect(nen().transform).toBe('translate(122px, 2px)');
-        vi.restoreAllMocks();
+        expect(nhan()).toEqual(['B1']);
     });
 });
 

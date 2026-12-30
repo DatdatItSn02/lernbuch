@@ -77,7 +77,7 @@ export function BoThe() {
                                 )}
                             </KhoiTrong>
                         ) : (
-                            <ul className="mt-3 grid gap-2 md:grid-cols-2 xl:grid-cols-3">
+                            <ul className="mt-3 grid gap-x-10 gap-y-0.5 md:grid-cols-2 xl:grid-cols-3">
                                 {ds.map((bo) => (
                                     <DongBo key={bo.id} bo={bo} tu={duongNay} />
                                 ))}
@@ -125,7 +125,7 @@ function KhoiTrong({ chu, children }: { chu: string; children?: ReactNode }) {
     );
 }
 
-const O = 'mt-1 min-h-12 w-full rounded-md border border-line-strong bg-paper px-3.5';
+const O = 'mt-1 min-h-12 w-full border-b-[1.5px] border-line-strong bg-transparent';
 
 /** Form tạo bộ: tên, mô tả (gon: chỉ ô tên, dùng ở Thêm vào bộ). Tạo xong gọi sauKhiTao. */
 export function FormTaoBo({ sauKhiTao, gon = false }: { sauKhiTao: (id: number, ten: string) => void; gon?: boolean }) {

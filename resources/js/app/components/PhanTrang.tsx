@@ -16,7 +16,7 @@ export function PhanTrang({ trang, tong, den, state, className = '' }: { trang: 
     );
 }
 
-/** Nút sang trang: có trang để sang thì là link viền, hết trang thì mờ và không bấm được. */
+/** Nút sang trang: có trang để sang thì là link, hết trang thì mờ và không bấm được. */
 function NutTrang({ to, state, chu, Hinh }: { to: To | null; state: unknown; chu: string; Hinh: typeof ChevronLeft }) {
     const lop = 'grid size-11 place-items-center rounded-md';
     if (!to) {
@@ -27,7 +27,7 @@ function NutTrang({ to, state, chu, Hinh }: { to: To | null; state: unknown; chu
         );
     }
     return (
-        <Link to={to} state={state} aria-label={chu} className={`${lop} border-[1.5px] border-line-strong bg-sheet hover:bg-sunken`}>
+        <Link to={to} state={state} aria-label={chu} className={`${lop} hover:text-pen`}>
             <Hinh size={20} aria-hidden="true" />
         </Link>
     );

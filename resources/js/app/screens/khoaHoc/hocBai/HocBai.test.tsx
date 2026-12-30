@@ -128,6 +128,51 @@ function mo(p: PhanChiTiet, them: Parameters<typeof giaApi>[0] = {}) {
 const duong = () => screen.getByTestId("duong-dan").textContent;
 const h1 = () => screen.findByRole("heading", { level: 1 });
 
+describe("Trình học: menu các bước trên máy tính (30/12)", () => {
+    afterEach(() => vi.unstubAllGlobals());
+    const cot = () => screen.getByRole("complementary", { name: "Bài này" });
+    const kieu = () => document.querySelector("[data-cot-buoc]")?.getAttribute("data-cot-buoc");
+
+    it("nút menu đổi lần lượt mở, thu nhỏ, ẩn rồi mở lại; kiểu nào cũng còn nút rời bài; mở lại trang thì nhớ kiểu", async () => {
+        giaManRong();
+        mo(phan({}, ["K01.S01.B00"]));
+        const { unmount } = renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=4");
+        await h1();
+        expect(kieu()).toBe("mo");
+        const buoc = () => screen.queryAllByRole("link", { current: "step" }).map((x) => x.textContent);
+        expect(buoc()).toEqual(["Ngữ pháp"]);
+        fireEvent.click(screen.getByRole("button", { name: "Thu nhỏ menu" }));
+        expect(kieu()).toBe("nho");
+        expect(buoc()).toEqual(["Ngữ pháp"]);
+        fireEvent.click(screen.getByRole("button", { name: "Ẩn menu" }));
+        expect(kieu()).toBe("an");
+        expect(buoc()).toEqual([]);
+        expect(screen.getByRole("link", { name: "Thoát bài, về trang chương" }).getAttribute("href")).toBe("/khoa-hoc/K01");
+        unmount();
+        renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=4");
+        await h1();
+        expect(kieu()).toBe("an");
+        fireEvent.click(screen.getByRole("button", { name: "Mở menu" }));
+        expect(kieu()).toBe("mo");
+        expect(cot()).toBeTruthy();
+    });
+
+    it("dữ liệu lưu lạ, hay trình duyệt chặn lưu: menu mở, vẫn đổi được", async () => {
+        giaManRong();
+        window.localStorage.setItem("lernbuch-menu-bai", "xyz");
+        vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+            throw new DOMException("x", "QuotaExceededError");
+        });
+        mo(phan());
+        renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=1");
+        await h1();
+        expect(kieu()).toBe("mo");
+        fireEvent.click(screen.getByRole("button", { name: "Thu nhỏ menu" }));
+        expect(kieu()).toBe("nho");
+        vi.restoreAllMocks();
+    });
+});
+
 describe("Trình học: khung", () => {
     it("không có ?b: vào bước chưa xong đầu tiên; thanh trên (mã bài, số bước chỉ còn trong tên đọc), nút xem cả bài", async () => {
         mo(phan({}, ["K01.S01.B00", "K01.S01.B01"]));

@@ -135,12 +135,12 @@ describe('Kệ chương', () => {
         expect(thanh(khoa)).toBeNull();
     });
 
-    it('chương đang xem: aria-current, ô số nền đậm; bấm ô nào gọi onChon với thứ tự ô đó', () => {
+    it('chương đang xem: aria-current, số và tên màu nhấn; bấm ô nào gọi onChon với thứ tự ô đó', () => {
         const chon = vi.fn();
         render(<KeChuong ds={DS} k={2} onChon={chon} doc={() => ''} />);
         const o = screen.getAllByRole('button');
         expect(o.map((x) => x.getAttribute('aria-current'))).toEqual([null, null, 'true', null]);
-        expect(o[2].querySelector('.bg-ink')?.textContent).toBe('3');
+        expect(o.map((x) => x.querySelector('.text-pen')?.textContent ?? null).map((x) => x?.startsWith('3') ?? false)).toEqual([false, false, true, false]);
         fireEvent.click(o[3]);
         expect(chon).toHaveBeenCalledWith(3);
     });

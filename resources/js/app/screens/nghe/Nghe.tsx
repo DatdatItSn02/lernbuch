@@ -54,7 +54,7 @@ export function Nghe() {
     return (
         <div className={KHUNG_THU_VIEN}>
             <DauThuVien ten={t('nghe.tenGon')}>
-                {cacCap.length > 1 && <ChonCapXem cac={cacCap} cap={cap} onChon={datCap} dangHoc={dangHoc?.level} dem={(c) => t('thuVien.soBai', { n: thuVien.filter((b) => b.level === c).length })} />}
+                {cacCap.length > 1 && <ChonCapXem tran cac={cacCap} cap={cap} onChon={datCap} dangHoc={dangHoc?.level} dem={(c) => t('thuVien.soBai', { n: thuVien.filter((b) => b.level === c).length })} />}
             </DauThuVien>
             {!duLieu ? (
                 loi ? (
@@ -136,7 +136,7 @@ function BaiCuaChuong({ bai, tu }: { bai: BaiNgheChuong[]; tu: string }) {
     const mo = bai.filter((x) => !x.b.locked && !xongCua(x.b));
     const tiep = mo.find((x) => x.b.passed > 0) ?? mo[0];
     return (
-        <ul className="grid grid-cols-[minmax(0,1fr)] gap-1.5">
+        <ul className="grid grid-cols-[minmax(0,1fr)] gap-0.5">
             {bai.map((x) => {
                 const { b } = x;
                 const chung = x.chu === '' && docMaBai(b.title) !== null;
@@ -241,7 +241,7 @@ function CuaToi({ ds, meta, daXoa }: { ds: BaiNgheTomTat[]; meta: DanhSachNghe['
                             />
                             {hoi === b.id && (
                                 <li>
-                                    <div role="group" aria-label={t('nghe.xoaTen', { ten: b.title })} className="rounded-md border border-line-strong bg-sheet p-3">
+                                    <div role="group" aria-label={t('nghe.xoaTen', { ten: b.title })} className="border-l-2 border-line-strong pl-3">
                                         <p>{t('nghe.xoaHoi', { ten: b.title })}</p>
                                         {loiXoa && (
                                             <p role="alert" className="mt-1 text-label text-danger-ink">
@@ -445,7 +445,7 @@ function FormThem({ sauKhiTao, coPhuDe, phutAiChep }: { sauKhiTao: (id: number) 
                 </p>
             )}
             {hoiThay && (
-                <div role="group" aria-label={t('nghe.thayLoiThoai')} className="rounded-md border border-line-strong p-3">
+                <div role="group" aria-label={t('nghe.thayLoiThoai')} className="border-l-2 border-line-strong pl-3">
                     <p>{t('nghe.thayLoiThoai')}</p>
                     <p className="mt-2 flex flex-wrap gap-2">
                         <button type="button" className={NUT_CHINH} onClick={() => void taiPhuDe()}>

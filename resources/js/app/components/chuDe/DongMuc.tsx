@@ -5,6 +5,8 @@ import { Link } from 'react-router';
 export type KieuDong = 'thuong' | 'tiep' | 'dang' | 'xong' | 'khoa';
 
 /** Ô nhỏ đầu dòng: chữ cái, số hay hình. */
+const CHU_O: Record<KieuDong, string> = { thuong: 'text-ink-2', tiep: 'text-pen', dang: 'text-pen', xong: 'text-success-ink', khoa: 'text-ink-2' };
+/** Còn khung (danh sách Đề luyện, thư viện). */
 const MAU_O: Record<KieuDong, string> = { thuong: 'bg-sunken', tiep: 'bg-nhan text-on-nhan', dang: 'bg-nhan text-on-nhan', xong: 'bg-gp-meo-nen text-success-ink', khoa: 'bg-sunken text-ink-2' };
 
 type Props = Omit<ComponentProps<'li'>, 'children' | 'title'> & {
@@ -21,6 +23,8 @@ type Props = Omit<ComponentProps<'li'>, 'children' | 'title'> & {
     state?: object;
     /** tiep: nên làm lúc này (viền đậm, ô màu mơ). dang: chỉ ô màu mơ (nút học nằm ở khối đầu trang). xong: ô xanh và dấu tích. khoa: ổ khoá. */
     kieu?: KieuDong;
+    /** Dòng còn viền và ô màu; mặc định chỉ có chữ và kí hiệu (người dùng 30/12). */
+    khung?: boolean;
     /** Danh sách dài: dòng thấp lại. */
     thap?: boolean;
     /** Danh sách rất dài (28/12): ô đầu dòng nhỏ lại. */
@@ -38,15 +42,15 @@ type Props = Omit<ComponentProps<'li'>, 'children' | 'title'> & {
 };
 
 /** Một dòng của danh sách học (đợt 27g, dùng chung từ 27i): bấm chỗ nào trên dòng cũng mở. */
-export function DongMuc({ chu, ten, langTen, title, doc, to, state, kieu = 'thuong', thap = false, gon = false, duoi, tienDo, cuoi, nut, sau, className = '', ...li }: Props) {
+export function DongMuc({ chu, ten, langTen, title, doc, to, state, kieu = 'thuong', khung = false, thap = false, gon = false, duoi, tienDo, cuoi, nut, sau, className = '', ...li }: Props) {
     return (
         <li
             {...li}
-            className={`relative flex items-center gap-3 rounded-md border bg-sheet pr-2.5 pl-3 transition-colors duration-200 has-[a:active]:bg-sunken ${gon ? 'min-h-14 py-1' : `py-1.5 ${thap ? 'min-h-13' : 'min-h-[3.875rem]'}`} ${
-                kieu === 'tiep' ? 'border-ink shadow-raised' : 'border-line hover:border-line-strong'
+            className={`relative flex items-center rounded-md transition-colors duration-200 has-[a:active]:bg-sunken ${gon ? 'min-h-14 py-1' : `py-1.5 ${thap ? 'min-h-13' : 'min-h-[3.875rem]'}`} ${
+                khung ? `gap-3 border bg-sheet pr-2.5 pl-3 ${kieu === 'tiep' ? 'border-ink shadow-raised' : 'border-line hover:border-line-strong'}` : 'gap-2.5 hover:text-pen'
             } ${className}`}
         >
-            <span aria-hidden="true" className={`grid shrink-0 place-items-center font-display font-extrabold tabular-nums ${gon ? 'size-8 rounded-sm text-label' : 'size-9 rounded-sm'} ${MAU_O[kieu]}`}>
+            <span aria-hidden="true" className={`grid shrink-0 font-display font-extrabold tabular-nums ${khung ? `place-items-center rounded-sm ${gon ? 'size-8 text-label' : 'size-9'} ${MAU_O[kieu]}` : `min-w-6 justify-items-start ${CHU_O[kieu]}`}`}>
                 {chu}
             </span>
             <span className="min-w-0 flex-1">
@@ -82,9 +86,13 @@ export function DongMuc({ chu, ten, langTen, title, doc, to, state, kieu = 'thuo
                 <span aria-hidden="true" className="flex shrink-0 items-center gap-1.5 text-label font-bold text-ink-2 tabular-nums">
                     {cuoi}
                     {kieu === 'xong' ? (
-                        <span className="grid size-7 shrink-0 place-items-center rounded-sm bg-gp-meo-nen text-success-ink">
-                            <Check size={16} strokeWidth={3} />
-                        </span>
+                        khung ? (
+                            <span className="grid size-7 shrink-0 place-items-center rounded-sm bg-gp-meo-nen text-success-ink">
+                                <Check size={16} strokeWidth={3} />
+                            </span>
+                        ) : (
+                            <Check size={20} strokeWidth={3} className="text-success-ink" />
+                        )
                     ) : (
                         <ChevronRight size={18} className="text-line-strong" />
                     )}

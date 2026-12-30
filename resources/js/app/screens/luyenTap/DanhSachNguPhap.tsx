@@ -72,7 +72,7 @@ export function NguPhap() {
                         >
                             {mo ? <X size={22} aria-hidden="true" /> : <Search size={22} aria-hidden="true" />}
                         </button>
-                        <ChonCapXem cac={cacCap} cap={cap} onChon={datCap} dangHoc={dangHoc?.level} dem={(c) => t('nguPhap.soBai', { n: duLieu?.data.lessons.filter((b) => b.level === c).length ?? 0 })} an={timTre.trim() !== ''} />
+                        <ChonCapXem tran cac={cacCap} cap={cap} onChon={datCap} dangHoc={dangHoc?.level} dem={(c) => t('nguPhap.soBai', { n: duLieu?.data.lessons.filter((b) => b.level === c).length ?? 0 })} an={timTre.trim() !== ''} />
                     </>
                 )}
             </DauThuVien>
@@ -161,7 +161,7 @@ function KetQuaTim({ ds, chu, daDoc }: { ds: BaiNguPhapTomTat[]; chu: string; da
             {nhom.map((x) => (
                 <div key={x.cap ?? '-'} className="mt-4">
                     <h2 className="mb-2 font-bold">{x.cap ?? t('nguPhap.chuyenDe')}</h2>
-                    <ul className="grid gap-1.5 md:grid-cols-2">
+                    <ul className="grid gap-x-10 gap-y-0.5 md:grid-cols-2">
                         {x.bai.map((b, i) => {
                             const c = chuBaiNguPhap(b, (diem) => fold(diem).includes(f));
                             return (
@@ -199,8 +199,8 @@ function TraLai() {
         <ul data-o-nhanh className="mt-6 grid gap-2 border-t border-line pt-5 sm:grid-cols-3 min-[56rem]:mt-9">
             {o.map((x) => (
                 <li key={x.to}>
-                    <Link to={x.to} className="flex min-h-14 items-center gap-3 rounded-md border border-line bg-sheet px-3 leading-tight font-bold transition-colors duration-200 hover:border-line-strong">
-                        <span className="grid size-9 shrink-0 place-items-center rounded-sm bg-tim-tint">
+                    <Link to={x.to} className="flex min-h-14 items-center gap-3 leading-tight font-bold transition-colors duration-200 hover:text-pen">
+                        <span className="shrink-0 text-ink-2">
                             <x.Hinh size={20} aria-hidden="true" />
                         </span>
                         {x.ten}

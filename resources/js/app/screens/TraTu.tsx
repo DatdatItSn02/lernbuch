@@ -5,7 +5,6 @@ import { coDang, DongDang, tenSacThai, TuDuc } from '../components/Article';
 import { TraTuAi } from '../components/ai/TraTuAi';
 import { PHU_O, VachThuoc } from '../components/chuDe/OTu';
 import { DayLoc, NhomLoc } from '../components/DayLoc';
-import { Kbd } from '../components/Kbd';
 import { KhungXuong, Xuong } from '../components/KhungXuong';
 import { AnhPhu } from '../components/AnhPhu';
 import { AnhThe } from '../components/AnhTu';
@@ -114,7 +113,7 @@ export function TraTu() {
         <div className={KHUNG_THU_VIEN}>
             <header className="flex min-h-11 items-center justify-between gap-3">
                 <h1 className="font-display text-headline leading-tight font-bold">{t('khung.traTu')}</h1>
-                <Link to="/so-tay" state={{ tu }} className="inline-flex min-h-11 items-center gap-2 rounded-md border border-line bg-sheet px-3.5 font-bold transition-colors duration-200 hover:border-line-strong">
+                <Link to="/so-tay" state={{ tu }} className="inline-flex min-h-11 items-center gap-2 font-bold hover:text-pen">
                     <Star size={18} aria-hidden="true" className="fill-nhan text-pen" />
                     {t('khung.soTay')}
                 </Link>
@@ -130,7 +129,7 @@ export function TraTu() {
                     }
                 }}
             >
-                <Search size={22} aria-hidden="true" className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-ink-2" />
+                <Search size={22} aria-hidden="true" className="pointer-events-none absolute top-1/2 left-0 -translate-y-1/2 text-ink-2" />
                 <input
                     ref={oTim}
                     type="search"
@@ -148,11 +147,11 @@ export function TraTu() {
                     placeholder={t('traTu.goiY')}
                     autoComplete="off"
                     spellCheck={false}
-                    className="h-14 w-full rounded-md border-[1.5px] border-line-strong bg-sheet pr-4 pl-12 text-title font-semibold placeholder:text-body placeholder:font-normal placeholder:text-ink-2"
+                    className="h-14 w-full border-b-[1.5px] border-line-strong bg-transparent pr-10 pl-9 text-title font-semibold placeholder:text-body placeholder:font-normal placeholder:text-ink-2"
                 />
                 {chu === '' && (
-                    <span className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-ink-2 pointer-coarse:hidden">
-                        <Kbd>/</Kbd>
+                    <span className="pointer-events-none absolute top-1/2 right-0 -translate-y-1/2 text-ink-2 pointer-coarse:hidden">
+                        /
                     </span>
                 )}
             </form>
@@ -180,7 +179,7 @@ export function TraTu() {
                                 <div className="flex flex-wrap items-center gap-1.5">
                                     <p className="mr-1">{t('traTu.coPhai')}</p>
                                     {goiY.map((tu) => (
-                                        <button key={tu} type="button" lang="de" onClick={() => chonGoiY(tu)} className="min-h-11 rounded-md border border-line bg-sheet px-3.5 font-bold transition-colors duration-200 hover:border-line-strong">
+                                        <button key={tu} type="button" lang="de" onClick={() => chonGoiY(tu)} className="min-h-11 px-2 font-bold text-pen underline underline-offset-4">
                                             {tu}
                                         </button>
                                     ))}
@@ -193,7 +192,7 @@ export function TraTu() {
                             )}
                         </>
                     ) : ketQua ? (
-                        <ul className={`grid gap-1.5 transition-opacity duration-200 md:grid-cols-2 xl:grid-cols-3 ${kq.dangTai ? 'opacity-60' : ''}`}>
+                        <ul className={`grid gap-x-10 gap-y-1 transition-opacity duration-200 md:grid-cols-2 xl:grid-cols-3 ${kq.dangTai ? 'opacity-60' : ''}`}>
                             {ketQua.map((the, i) => {
                                 const mo = () => ghiLichSu(q, the.id);
                                 const sao = <NutSaoThe bat={the.starred} nhan={t('traTu.themSao', { tu: the.front })} onBam={() => void batSao(the)} />;
@@ -233,7 +232,7 @@ function TheKhop({ the, onMo, sao }: { the: KetQuaTra; onMo: () => void; sao: Re
     const sacThai = tenSacThai(the);
     const loai = [tenLoaiTu(the.pos), the.level].filter(Boolean).join(' · ');
     return (
-        <li data-the-khop className="relative flex items-start gap-3 rounded-lg border border-line bg-sheet p-4 shadow-sheet transition-colors duration-200 has-[[data-phu]:active]:bg-sunken hover:border-line-strong not-last:mb-1.5 md:col-span-2 md:gap-5 xl:col-span-3 md:p-5">
+        <li data-the-khop className="relative flex items-start gap-3 rounded-md pb-4 has-[[data-phu]:active]:bg-sunken not-last:mb-2 not-last:border-b not-last:border-line md:col-span-2 md:gap-5 xl:col-span-3">
             <div className="min-w-0 flex-1">
                 <LinkThe id={the.id} data-phu onClick={onMo} className="lb-yen block font-display text-headline leading-tight font-bold break-words hyphens-auto after:absolute after:inset-0 after:content-['']">
                     <TuDuc the={the} />
@@ -248,7 +247,7 @@ function TheKhop({ the, onMo, sao }: { the: KetQuaTra; onMo: () => void; sao: Re
                         {the.meanings[l]}
                     </p>
                 ))}
-                {sacThai && <span className="mt-1.5 inline-block rounded-sm bg-tim-tint px-1.5 text-label font-semibold">{sacThai}</span>}
+                {sacThai && <span className="mt-1.5 inline-block text-label font-semibold text-pen">{sacThai}</span>}
                 {!!the.box && <VachThuoc muc={the.box} />}
                 {loi && (
                     <p role="status" className="mt-1 text-label text-danger-ink">
@@ -308,9 +307,9 @@ function LichSuTra({ lichSu, onChon }: { lichSu: KetQuaApi<{ data: MucLichSu[] }
             ) : ds.length === 0 ? (
                 <p className="mt-1 text-ink-2">{t('traTu.chuaCoLichSu')}</p>
             ) : (
-                <ul className="mt-1.5 grid gap-1.5 md:grid-cols-2">
+                <ul className="mt-1.5 grid gap-x-8 md:grid-cols-2">
                     {ds.map((m) => (
-                        <li key={m.id} className="relative flex min-h-13 items-center gap-2.5 rounded-md border border-line bg-sheet pr-1 pl-3.5 transition-colors duration-200 hover:border-line-strong">
+                        <li key={m.id} className="relative flex min-h-13 items-center gap-2.5">
                             <History size={18} aria-hidden="true" className="shrink-0 text-ink-2" />
                             <div className="min-w-0 flex-1 leading-tight">
                                 {m.card ? (

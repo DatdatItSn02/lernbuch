@@ -39,8 +39,8 @@ export function DongThe({ the, onMo, nhan = [], children, sau, ngheHep = true }:
     const tieng = (['vi', 'en', 'zh'] as const).find((l) => the.meanings[l] === nghia);
     const cacNhan = [tenSacThai(the), ...nhan].filter(Boolean);
     return (
-        <li className="relative flex min-h-[4.25rem] items-center gap-1 rounded-md border border-line bg-sheet pr-1 transition-colors duration-200 has-[[data-phu]:active]:bg-sunken hover:border-line-strong">
-            <div className="min-w-0 flex-1 py-2 pr-1.5 pl-3.5">
+        <li className="relative flex min-h-[4.25rem] items-center gap-1 rounded-md transition-colors duration-200 has-[[data-phu]:active]:bg-sunken">
+            <div className="min-w-0 flex-1 py-2 pr-1.5">
                 <LinkThe id={the.id} data-phu onClick={onMo} aria-describedby={`${uid}-nghia`} className={`lb-yen ${LOP_TU} ${PHU_O}`}>
                     <span id={`the-${the.id}`}>
                         <TuDuc the={the} />
@@ -52,7 +52,7 @@ export function DongThe({ the, onMo, nhan = [], children, sau, ngheHep = true }:
                 {cacNhan.length > 0 && (
                     <span className="mt-1 flex flex-wrap gap-1.5">
                         {cacNhan.map((x, i) => (
-                            <span key={i} className="rounded-sm bg-tim-tint px-1.5 text-label font-semibold">
+                            <span key={i} className="text-label font-semibold text-pen">
                                 {x}
                             </span>
                         ))}

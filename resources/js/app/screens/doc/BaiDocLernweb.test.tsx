@@ -69,10 +69,11 @@ async function mo(doi: Record<string, Tuyen> = {}) {
 const sang = (ten: RegExp) => fireEvent.click(within(screen.getByRole('navigation', { name: 'Các phần của bài' })).getByRole('button', { name: ten }));
 
 describe('Bài đọc nhập (Đức–Anh đợt 4)', () => {
-    it('mục tiêu, tiêu đề phụ thành h2, từ vựng là chặng đầu (30/12): từ trọng tâm lên đầu, mười từ, bấm thì hiện hết kèm định nghĩa', async () => {
+    it('tiêu đề phụ thành h2, từ vựng là chặng đầu (30/12): từ trọng tâm lên đầu, mười từ, bấm thì hiện hết kèm định nghĩa', async () => {
         const tu = [...Array.from({ length: 10 }, (_, i) => ({ de: `Wort ${i}`, en: `word ${i}`, def: i === 0 ? 'ein Wort' : undefined })), { de: 'der See', en: 'lake', focus: true }];
         await mo({ 'GET /api/v1/doc/7': () => ({ json: { data: { ...baiMau, glossary: tu } } }) });
-        expect(screen.getByText('Understand a day at the lake.').getAttribute('lang')).toBe('en');
+        // Người dùng 30/12 19:01: bỏ dòng mục tiêu
+        expect(screen.queryByText('Understand a day at the lake.')).toBeNull();
         expect(screen.queryByRole('heading', { level: 2, name: 'Am See' })).toBeNull();
         const khoi = within(screen.getByRole('region', { name: 'Từ vựng trong bài (11)' }));
         const cacTu = () => khoi.getAllByRole('listitem').map((x) => x.querySelector('[lang="de"]')?.textContent);
@@ -129,11 +130,10 @@ describe('Bài đọc nhập (Đức–Anh đợt 4)', () => {
         });
     });
 
-    it('giao diện có bản dịch: câu từ vựng hiện nghĩa đã dịch, gửi chấm vẫn là chữ gốc; mục tiêu, ghi chú gắn đúng tiếng', async () => {
+    it('giao diện có bản dịch: câu từ vựng hiện nghĩa đã dịch, gửi chấm vẫn là chữ gốc; ghi chú gắn đúng tiếng', async () => {
         const dich = { ...baiMau, objective: 'Hiểu một ngày ở bên hồ.', questions: [{ ...CAU[2], options_text: ['biển', 'hồ', 'sông', 'đồi'] }] };
         const kq: Tuyen = () => ({ json: { data: { correct: 1, total: 1, saved: true, results: [{ question_id: 23, correct: true, answer: 'lake', evidence: null, note: 'Bài có nói đến hồ.' }] } } });
         const goi = await mo({ 'GET /api/v1/doc/7': () => ({ json: { data: dich } }), 'POST /api/v1/doc/7/kiem-cau': kiemTheo(kq), 'POST /api/v1/doc/7/tra-loi': kq });
-        expect(screen.getByText('Hiểu một ngày ở bên hồ.').getAttribute('lang')).toBe('vi');
         sang(/^Câu hỏi/);
         expect(screen.queryByRole('radio', { name: 'lake' })).toBeNull();
         await lamCau(chonO('hồ'));

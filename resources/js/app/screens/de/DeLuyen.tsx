@@ -219,9 +219,9 @@ function Bia({ de, taiLai }: { de: DeChiTiet; taiLai: () => void }) {
             {thi ? (
                 <>
                     {moDun.length > 1 && <Ray ds={moDun.map((m) => ({ phut: phutVe(thi, m), o: 'chua' as const }))} className="mt-[22px] lg:mt-0" />}
-                    <ol data-phan-thi className={`rounded-md bg-sheet shadow-sheet ${moDun.length > 1 ? 'mt-3' : 'mt-[22px] lg:mt-0'}`}>
+                    <ol data-phan-thi className={`${moDun.length > 1 ? 'mt-3' : 'mt-[22px] lg:mt-0'}`}>
                         {moDun.map((m, k) => (
-                            <li key={k} className={`grid grid-cols-[52px_minmax(0,1fr)_auto] items-center gap-3 py-2.5 pr-4 pl-2.5 ${k > 0 ? 'border-t border-line' : ''}`}>
+                            <li key={k} className={`grid grid-cols-[52px_minmax(0,1fr)_auto] items-center gap-3 py-2.5 ${k > 0 ? 'border-t border-line' : ''}`}>
                                 <AnhKyNang kyNang={m.skill} sizes="52px" className="size-[52px] rounded-md" />
                                 <p className="min-w-0">
                                     <b lang="de" className="block font-display text-[1.05rem] leading-tight font-bold">
@@ -235,7 +235,7 @@ function Bia({ de, taiLai }: { de: DeChiTiet; taiLai: () => void }) {
                     </ol>
                     {/* Đề một phần thi: dòng của phần thi đã ghi số phút, không lặp lại "Cả đề … phút" */}
                     {(moDun.length > 1 || moDun[0]?.phut == null || dat) && (
-                        <p className="mt-2.5 flex flex-wrap justify-between gap-x-3 gap-y-0.5 pr-4 pl-3 font-bold tabular-nums">
+                        <p className="mt-2.5 flex flex-wrap justify-between gap-x-3 gap-y-0.5 border-t border-line pt-3 font-bold tabular-nums">
                             {(moDun.length > 1 || moDun[0]?.phut == null) && <span className="whitespace-nowrap">{t('thi.bia.caDe', { n: so(de.minutes) })}</span>}
                             {dat && <span className="whitespace-nowrap">{dat}</span>}
                         </p>
@@ -263,13 +263,13 @@ function Bia({ de, taiLai }: { de: DeChiTiet; taiLai: () => void }) {
             )}
 
             {dangDo && phanDangDo && (
-                <p data-dang-do className="mt-[18px] flex items-center gap-2.5 rounded-md bg-gp-nho-nen px-3.5 py-3 text-[0.9375rem] font-semibold text-gp-nho">
+                <p data-dang-do className="mt-[18px] flex items-center gap-2.5 py-1 text-[0.9375rem] font-semibold text-gp-nho">
                     <Timer size={20} aria-hidden="true" className="shrink-0" />
                     {phanDangDo}
                 </p>
             )}
             {oMayKhac && (
-                <p data-may-khac className="mt-[18px] flex items-center gap-2.5 rounded-md bg-gp-chu-y-nen px-3.5 py-3 text-[0.9375rem] font-semibold text-gp-chu-y">
+                <p data-may-khac className="mt-[18px] flex items-center gap-2.5 py-1 text-[0.9375rem] font-semibold text-gp-chu-y">
                     <Timer size={20} aria-hidden="true" className="shrink-0" />
                     {t('thi.bia.mayKhac')}
                 </p>
@@ -279,7 +279,7 @@ function Bia({ de, taiLai }: { de: DeChiTiet; taiLai: () => void }) {
                     type="button"
                     data-lan-truoc
                     onClick={() => navigate(`/de-luyen/${de.id}/ket-qua/${ganNhat.id}`)}
-                    className="mt-[18px] grid min-h-13 w-full grid-cols-[minmax(0,1fr)_auto_auto_20px] items-center gap-2.5 rounded-md bg-sheet pr-2.5 pl-4 text-left font-semibold shadow-sheet transition-colors duration-200 hover:bg-sunken"
+                    className="mt-[18px] grid min-h-13 w-full grid-cols-[minmax(0,1fr)_auto_auto_20px] items-center gap-2.5 border-y border-line text-left font-semibold hover:text-pen"
                 >
                     <span>{t('thi.bia.lanGanNhat')}</span>
                     <b className="font-display text-title font-extrabold tabular-nums">{`${so(ganNhat.percent)}%`}</b>
@@ -316,7 +316,7 @@ function Bia({ de, taiLai }: { de: DeChiTiet; taiLai: () => void }) {
 
             {coNghe && (
                 <div className="mt-[22px] flex items-center gap-3">
-                    <button type="button" onClick={() => void thuLoa()} disabled={loa === 'dang'} className={NUT_GIAY_VIEN}>
+                    <button type="button" onClick={() => void thuLoa()} disabled={loa === 'dang'} className="inline-flex min-h-11 items-center gap-2.5 font-semibold hover:text-pen">
                         <Volume2 size={20} aria-hidden="true" />
                         {t('thi.bia.thuLoa')}
                     </button>
@@ -345,7 +345,7 @@ function Bia({ de, taiLai }: { de: DeChiTiet; taiLai: () => void }) {
 
             <div data-an-khi-go className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-10 grid gap-1 border-t border-line bg-paper px-5 py-3 md:static md:mt-7 md:border-0 md:bg-transparent md:p-0 print:hidden">
                 {chiXem || khongLamDuoc ? (
-                    <p data-chi-xem={chiXem ? '' : undefined} data-khong-lam-duoc={chiXem ? undefined : ''} className="mx-auto w-full max-w-[32.5rem] rounded-md bg-sunken px-4 py-3 text-center font-semibold md:max-w-none">
+                    <p data-chi-xem={chiXem ? '' : undefined} data-khong-lam-duoc={chiXem ? undefined : ''} className="mx-auto w-full max-w-[32.5rem] py-3 font-semibold md:max-w-none">
                         {t(chiXem ? 'thi.bia.chiXem' : 'thi.bia.khongLamDuoc')}
                     </p>
                 ) : (

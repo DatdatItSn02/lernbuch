@@ -7,14 +7,14 @@ import { TEN_CAP } from '../lib/noiDung';
 // không màn nào bày sẵn dãy trình độ; một nút nhỏ mở phiếu này.
 
 /** Nút mở phiếu trình độ (hay phiếu chọn khác): chữ và mũi tên xuống. toi: nằm trên khối tối. */
-export function NutCap({ children, toi = false, className = '', ...thuoc }: ComponentProps<'button'> & { toi?: boolean }) {
+export function NutCap({ children, toi = false, tran = false, className = '', ...thuoc }: ComponentProps<'button'> & { toi?: boolean; /** Không khung (30/12): chỉ chữ và mũi tên. */ tran?: boolean }) {
     return (
         <button
             {...thuoc}
             type="button"
             aria-haspopup="dialog"
-            className={`inline-flex min-h-11 items-center gap-1 rounded-md border-[1.5px] pr-2.5 pl-3.5 font-bold whitespace-nowrap ${
-                toi ? 'border-on-box/40 text-on-box hover:bg-box-2' : 'border-line-strong text-ink hover:bg-sunken'
+            className={`inline-flex min-h-11 items-center gap-1 rounded-md font-bold whitespace-nowrap ${tran ? 'pl-2' : 'border-[1.5px] pr-2.5 pl-3.5'} ${
+                tran ? 'text-ink hover:text-pen' : toi ? 'border-on-box/40 text-on-box hover:bg-box-2' : 'border-line-strong text-ink hover:bg-sunken'
             } ${className}`}
         >
             {children}

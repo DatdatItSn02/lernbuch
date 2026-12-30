@@ -105,7 +105,7 @@ function MotCau({ cau: c, khach, daBo, dat, noiNay }: { cau: Cau; khach: boolean
 
     if (daBo) {
         return (
-            <li className="lb-doi flex min-h-14 flex-wrap items-center justify-between gap-x-3 rounded-md border border-dashed border-line-strong py-1 pr-1.5 pl-4">
+            <li className="lb-doi flex min-h-14 flex-wrap items-center justify-between gap-x-3 border-b border-dashed border-line-strong py-1">
                 <p id={`${id}-bo`} className="text-label">
                     {t('soTay.daBoCau')}
                 </p>
@@ -117,7 +117,7 @@ function MotCau({ cau: c, khach, daBo, dat, noiNay }: { cau: Cau; khach: boolean
         );
     }
     return (
-        <li className="flex flex-col rounded-md border border-line bg-sheet p-4 pb-2">
+        <li className="flex flex-col border-b border-line py-3">
             <p id={`${id}-de`} lang="de" className="leading-snug font-bold break-words">
                 {c.prompt}
             </p>
@@ -154,7 +154,7 @@ function MotCau({ cau: c, khach, daBo, dat, noiNay }: { cau: Cau; khach: boolean
                         disabled={dang}
                         onClick={() => void bam(true)}
                         aria-describedby={`${id}-de`}
-                        className="ml-auto inline-flex min-h-11 items-center rounded-md border-[1.5px] border-line-strong px-3.5 font-bold transition-colors duration-200 hover:bg-sunken disabled:opacity-60"
+                        className="ml-auto inline-flex min-h-11 items-center font-bold transition-colors duration-200 hover:text-pen disabled:opacity-60"
                     >
                         {t('soTay.daHieu')}
                     </button>

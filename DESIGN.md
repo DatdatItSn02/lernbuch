@@ -359,3 +359,16 @@ Người dùng 30/12 14:29: chữ "để thành 1 cục" trong khi bên cạnh c
 - Phần phụ (mẹo giống từ, bốn nút chấm) cỡ nhỏ, một hàng, cao tối thiểu 44px.
 - Không ghi câu dặn cách bấm chữ để tra.
 - `tools/soat-giao-dien/cuon.mjs` in thêm `phi`: đoạn chữ xuống dòng trong khi khung còn trống từ 140px. Bong bóng hội thoại và gạch đầu dòng ngắn là chủ ý.
+
+### Sửa 30/12 lần sáu: không khung quanh chữ
+
+Người dùng 30/12 18:30 và 19:01 duyệt theo từng màn. "Bỏ hết các khung bao quanh văn bản, chỉ hiển thị mỗi văn bản và kí hiệu."
+
+- **Màn không khung:** Path, trang chương, bước Mục tiêu, menu bài học, Cài đặt, Trợ giúp, Chủ đề, một chủ đề, Hội thoại, Nghe, Tra từ, từ cần biết của bài đọc, trang bìa một đề, Ngữ pháp (danh sách), Động từ, Sổ tay, Bộ thẻ.
+- **Màn giữ khung (đừng đổi):** nội dung trong bài học, thẻ từ, hội thoại, bài tập, trang của một từ, Kỹ năng, lời thoại, phần đọc của bài đọc, một bài ngữ pháp, thanh trên cùng, trang giới thiệu, Hôm nay.
+- **Khoan làm:** Gói, Tiến độ, Đọc, Viết, Nói, Đề luyện, bài tập theo chương, chọn trình độ.
+- Ở màn không khung: mục đang chọn có màu `text-pen` (thêm gạch chân nếu là dãy giá trị), mục đã xong là dấu ✓ xanh, ô nhập chỉ có gạch chân, dòng ngăn nhau bằng khoảng trống hoặc một vạch mảnh. Nút việc chính của màn vẫn có nền.
+- Chữ thẳng mép với ảnh ở trên nó; số chương đứng trước tên, không đè lên ảnh.
+- Path và trang chương là một cột dọc (`MOT_COT`, 46rem); trang chương chỉ mở phần đang học.
+- Menu bài học: mở, thu nhỏ, ẩn, đổi bằng một nút, máy nhớ (`lib/menuBai.ts`).
+- Công tắc kiểu YouTube: rãnh mảnh, núm tròn. Cài đặt: tên bên trái, giá trị bên phải, mỗi mục một hàng.

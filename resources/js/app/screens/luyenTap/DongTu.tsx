@@ -26,7 +26,6 @@ import { tiengDich } from '../../lib/soanMd';
 import { useTitle } from '../../lib/useTitle';
 import { useStore } from '../../state/store';
 import { so, t } from '../../i18n';
-import { LOP_CHIP } from './chung';
 
 const CHO_TIM_MS = 220;
 const NGOI = ['ich', 'du', 'er / sie / es', 'wir', 'ihr', 'sie / Sie'];
@@ -41,9 +40,9 @@ const O_DAU = 'col-span-9 min-[56rem]:col-span-1';
 const O_NGHIA = 'col-span-11 min-[56rem]:col-span-1';
 /** Ba dạng: chỗ trên lưới và màu nền suốt cột. Tên có gạch nối mềm để màn rất hẹp xuống hàng đúng chỗ. */
 const DANG = [
-    { khoa: 'form_er', ten: 'er / sie / es', lop: 'col-span-6 min-[56rem]:col-span-1 bg-sunken' },
-    { khoa: 'preterite', ten: 'Präte\u00ADritum', lop: 'col-span-6 min-[56rem]:col-span-1 bg-gp-nho-nen' },
-    { khoa: 'perfect', ten: 'Perfekt', lop: 'col-span-8 min-[56rem]:col-span-1 bg-gp-meo-nen' },
+    { khoa: 'form_er', ten: 'er / sie / es', lop: 'col-span-6 min-[56rem]:col-span-1' },
+    { khoa: 'preterite', ten: 'Präte\u00ADritum', lop: 'col-span-6 min-[56rem]:col-span-1' },
+    { khoa: 'perfect', ten: 'Perfekt', lop: 'col-span-8 min-[56rem]:col-span-1' },
 ] as const;
 
 export function DongTuBang() {
@@ -130,6 +129,7 @@ export function DongTuBang() {
                         rung('chon');
                         doi({ cap: c });
                     }}
+                    tran
                     dangHoc={meta?.current?.level}
                     dem={(c) => t('dongTu.soDongTu', { n: so(meta?.levels?.find((x) => x.level === soCuaCap(c))?.total ?? 0) })}
                     an={q !== ''}
@@ -144,7 +144,7 @@ export function DongTuBang() {
                     <PencilLine size={18} aria-hidden="true" className="shrink-0" />
                     {t('dongTu.luyenChia')}
                 </Link>
-                <button type="button" aria-pressed={tach} onClick={() => doi({ tach: !tach })} className={`${LOP_CHIP(tach)} min-h-11 leading-tight`}>
+                <button type="button" aria-pressed={tach} onClick={() => doi({ tach: !tach })} className={`min-h-11 px-2 text-label leading-tight font-semibold ${tach ? 'font-extrabold text-pen underline decoration-2 underline-offset-8' : 'text-ink-2 hover:text-ink'}`}>
                     {t('dongTu.dongTuTach')}
                 </button>
                 {/* Điện thoại: số động từ chỉ hiện khi đang tìm hay lọc, lúc đó người học mới cần biết còn bao nhiêu */}
@@ -172,7 +172,7 @@ export function DongTuBang() {
                             type="button"
                             onClick={() => void hienThem()}
                             disabled={dangThem}
-                            className="mt-3 flex min-h-12 w-full items-center justify-center rounded-md border-[1.5px] border-line-strong px-4 font-bold transition-colors duration-200 hover:bg-sunken disabled:opacity-60"
+                            className="mt-3 flex min-h-12 w-full items-center justify-center font-bold hover:text-pen disabled:opacity-60"
                         >
                             {t('dongTu.hienThem', { n: so(conLai) })}
                         </button>
@@ -189,7 +189,7 @@ function Bang({ ds, mo, onMo, hienCap }: { ds: DongTuApi[]; mo: string | null; o
         <table role="table" className="mt-3 block">
             <caption className="sr-only">{t('nguPhap.bangDongTu')}</caption>
             <thead role="rowgroup" className="sticky top-14 z-10 block bg-paper py-1.5 md:top-16">
-                <tr role="row" className={`${LUOI} px-2.5 min-[56rem]:pr-10`}>
+                <tr role="row" className={`${LUOI} min-[56rem]:pr-10`}>
                     <th role="columnheader" scope="col" className="self-center text-left text-label font-bold text-ink-2 max-[56rem]:sr-only">
                         {t('dongTu.cotNguyenMau')}
                     </th>
@@ -218,13 +218,13 @@ function DongDongTu({ v, mo, onMo, hienCap }: { v: DongTuApi; mo: boolean; onMo:
     const ten = (
         <>
             <ChuTach chu={v.infinitive} tienTo={tienTo} />
-            {hienCap && v.level && <span className="ml-1.5 inline-block rounded-sm bg-tim-tint px-1.5 text-label font-bold tabular-nums">{v.level}</span>}
+            {hienCap && v.level && <span className="ml-1.5 inline-block text-label font-bold text-ink-2 tabular-nums">{v.level}</span>}
             {tienTo && <span className="sr-only">, {t('dongTu.tach')}</span>}
         </>
     );
     return (
-        <tbody role="rowgroup" className="mt-1.5 block rounded-md border border-line bg-sheet transition-colors duration-200 hover:border-line-strong">
-            <tr role="row" className={`${LUOI} relative px-2.5 pt-2 pb-2.5 min-[56rem]:min-h-13 min-[56rem]:items-center min-[56rem]:py-1.5 min-[56rem]:pr-10 ${mo ? '' : 'rounded-md has-[button:active]:bg-sunken'}`}>
+        <tbody role="rowgroup" className="block border-b border-line">
+            <tr role="row" className={`${LUOI} relative pt-2 pb-2.5 min-[56rem]:min-h-13 min-[56rem]:items-center min-[56rem]:py-1.5 min-[56rem]:pr-10 ${mo ? '' : 'rounded-md has-[button:active]:bg-sunken'}`}>
                 <th role="rowheader" scope="row" className={`${O_DAU} text-left leading-tight font-bold break-words hyphens-auto`}>
                     {moDuoc ? (
                         <button type="button" aria-expanded={mo} aria-controls={mo ? id : undefined} onClick={onMo} className="lb-yen block w-full text-left after:absolute after:inset-0 after:content-['']">
@@ -234,7 +234,7 @@ function DongDongTu({ v, mo, onMo, hienCap }: { v: DongTuApi; mo: boolean; onMo:
                         ten
                     )}
                     {moDuoc && (
-                        <ChevronDown size={18} aria-hidden="true" className={`absolute top-2.5 right-2.5 text-ink-2 transition-transform duration-200 min-[56rem]:top-1/2 min-[56rem]:-mt-[9px] motion-reduce:transition-none ${mo ? 'rotate-180' : ''}`} />
+                        <ChevronDown size={18} aria-hidden="true" className={`absolute top-2.5 right-0 text-ink-2 transition-transform duration-200 min-[56rem]:top-1/2 min-[56rem]:-mt-[9px] motion-reduce:transition-none ${mo ? 'rotate-180' : ''}`} />
                     )}
                 </th>
                 <td role="cell" className={`${O_NGHIA} pr-6 leading-tight min-[56rem]:pr-0`}>
@@ -249,8 +249,8 @@ function DongDongTu({ v, mo, onMo, hienCap }: { v: DongTuApi; mo: boolean; onMo:
                 ))}
             </tr>
             {mo && (
-                <tr role="row" id={id} className="block border-t border-line">
-                    <td role="cell" colSpan={5} className="lb-doi block px-3 pt-3 pb-2 min-[56rem]:px-4">
+                <tr role="row" id={id} className="block">
+                    <td role="cell" colSpan={5} className="lb-doi block pt-2 pb-4">
                         <ChiTiet v={v} tienTo={tienTo} />
                     </td>
                 </tr>
@@ -305,7 +305,7 @@ function ChiTiet({ v, tienTo }: { v: DongTuApi; tienTo: string | null }) {
             {mau.length > 0 && (
                 <ul aria-label={t('dongTu.mau')} className="grid gap-1.5">
                     {mau.map((m, i) => (
-                        <li key={i} className="rounded-sm bg-gp-verb-nen px-3 py-2">
+                        <li key={i} className="py-1">
                             <b lang="de" className="text-gp-verb">
                                 {m.pattern}
                             </b>
@@ -333,9 +333,9 @@ function ChiTiet({ v, tienTo }: { v: DongTuApi; tienTo: string | null }) {
                                 <td className="px-3 py-2" />
                                 {(
                                     [
-                                        ['thiPres', 'bg-sunken'],
-                                        ['thiPrat', 'bg-gp-nho-nen'],
-                                        ['thiPerf', 'bg-gp-meo-nen'],
+                                        ['thiPres', ''],
+                                        ['thiPrat', ''],
+                                        ['thiPerf', ''],
                                     ] as const
                                 ).map(([k, nen]) => (
                                     <th key={k} scope="col" className={`py-2 font-bold ${nen}`}>

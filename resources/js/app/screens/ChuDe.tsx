@@ -172,10 +172,9 @@ function TopicPage({ slug }: { slug: string }) {
     return (
         <div className={`${LE} lg:grid lg:grid-cols-[minmax(18rem,23rem)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-8 lg:px-0`}>
             {/* 29/12: ảnh chương, tên, tiến độ và nút học thành một khối tối; máy tính đứng yên bên trái, danh sách từ dùng hết phần còn lại */}
-            <header data-dau-chu-de className="-mx-5 mb-4 overflow-hidden bg-box text-on-box md:mx-0 md:rounded-lg lg:mb-0">
-                <div className="relative h-36 md:h-44 lg:h-52">
+            <header data-dau-chu-de className="mb-4 lg:mb-0">
+                <div className="relative -mx-5 h-36 overflow-hidden md:mx-0 md:h-44 md:rounded-lg lg:h-52">
                     <BiaLon b={biaTheoChuDe(dl.parent?.slug ?? dl.topic.slug) ?? biaTheoChuDe(dl.topic.slug)} nhan="" sizes="(min-width: 64rem) 23rem, 100vw" uuTien />
-                    <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_45%,var(--color-box))]" />
                     <nav aria-label={t('chung.viTri')} className="absolute top-3 left-3">
                         {/* Về đúng chương ở trang Chủ đề (?muc=) khi biết nhóm và mục */}
                         <NutVe
@@ -191,20 +190,20 @@ function TopicPage({ slug }: { slug: string }) {
                         />
                     </nav>
                 </div>
-                <div className="relative -mt-3 px-5 pb-5 md:grid md:grid-cols-[minmax(0,1fr)_minmax(16rem,20rem)] md:items-end md:gap-8 lg:block">
+                <div className="mt-4 md:grid md:grid-cols-[minmax(0,1fr)_minmax(16rem,20rem)] md:items-end md:gap-8 lg:block">
                     <div className="min-w-0">
                         <h1 lang={nghiaTen ? 'de' : undefined} className="text-headline leading-tight font-bold break-words hyphens-auto">
                             {ten}
                         </h1>
                         {phu && (
-                            <p lang={nghiaTen ? undefined : 'en'} className="mt-1 text-on-box-2">
+                            <p lang={nghiaTen ? undefined : 'en'} className="mt-1 text-ink-2">
                                 {phu}
                             </p>
                         )}
-                        <ThanhThuoc tienDo={dl.progress} toi className="mt-4" />
+                        <ThanhThuoc tienDo={dl.progress} className="mt-4" />
                     </div>
                     <div className="mt-4">
-                        <NutHoc goc={nutHoc} slug={dl.topic.slug} tienDo={dl.progress} laCau={laCau} het={t('chuDe.daHocHet')} toi />
+                        <NutHoc goc={nutHoc} slug={dl.topic.slug} tienDo={dl.progress} laCau={laCau} het={t('chuDe.daHocHet')} tran />
                     </div>
                 </div>
             </header>
@@ -236,7 +235,7 @@ function TopicPage({ slug }: { slug: string }) {
                                     aria-label={t('chuDe.timTrong')}
                                     aria-keyshortcuts="/"
                                     placeholder={t('chuDe.timGoiY')}
-                                    className="min-h-11 w-full rounded-md border border-line-strong bg-sheet pr-3 pl-9 placeholder:text-ink-2"
+                                    className="min-h-11 w-full border-b-[1.5px] border-line-strong bg-transparent pr-3 pl-9 placeholder:text-ink-2"
                                 />
                             </div>
                         )}
@@ -262,7 +261,7 @@ function TopicPage({ slug }: { slug: string }) {
                             aria-label={t('chuDeL.che')}
                             title={t('chuDeL.che')}
                             onClick={() => doiChe(che === 'none' ? 'vi' : 'none')}
-                            className={`${NUT_ICON} ${che !== 'none' ? 'bg-ink text-paper hover:bg-ink hover:text-paper' : ''}`}
+                            className={`${NUT_ICON} ${che !== 'none' ? 'text-pen' : ''}`}
                         >
                             {che === 'none' ? <Eye size={20} aria-hidden="true" /> : <EyeOff size={20} aria-hidden="true" />}
                         </button>
@@ -352,12 +351,12 @@ function TopicPage({ slug }: { slug: string }) {
                 {rows.length === 0 ? (
                     <div className="py-10 text-center">
                         <p className="font-semibold">{t('chuDe.khongKhop')}</p>
-                        <button type="button" onClick={boLoc} className="mt-3 min-h-11 rounded-md border border-line-strong bg-sheet px-4 font-semibold hover:bg-sunken">
+                        <button type="button" onClick={boLoc} className="mt-3 min-h-11 font-semibold underline underline-offset-4">
                             {t('chuDe.boLoc')}
                         </button>
                     </div>
                 ) : (
-                    <ul aria-label={t('chuDeL.cacTu')} className={`mt-3 grid gap-2 transition-opacity duration-200 md:grid-cols-2 md:gap-2.5 ${laCau ? '' : 'xl:grid-cols-3'} ${dangTai ? 'opacity-60' : ''}`}>
+                    <ul aria-label={t('chuDeL.cacTu')} className={`mt-3 grid gap-x-10 gap-y-1 transition-opacity duration-200 md:grid-cols-2 ${laCau ? '' : 'xl:grid-cols-3'} ${dangTai ? 'opacity-60' : ''}`}>
                         {rows.map((w) => (
                             <OTu key={w.id} the={w} che={shown[w.id] ? 'none' : che} moRa={() => setShown((s) => ({ ...s, [w.id]: true }))} />
                         ))}
@@ -369,7 +368,7 @@ function TopicPage({ slug }: { slug: string }) {
             </div>
 
             {dl.grammar && dl.grammar.length > 0 && (
-                <section aria-labelledby={`${uid}-ngu-phap`} className="mt-7 min-w-0 lg:col-start-1 lg:row-start-2 lg:mt-4">
+                <section aria-labelledby={`${uid}-ngu-phap`} className="mt-7 min-w-0 lg:col-start-1 lg:row-start-2 lg:mt-7">
                     <h2 id={`${uid}-ngu-phap`} className="sr-only">
                         {t('chuDe.nguPhapLienQuan')}
                     </h2>
@@ -396,7 +395,7 @@ function TheNguPhap({ g, tu }: { g: Parameters<typeof tenBai>[0] & { slug: strin
     const tb = tenBai(g);
     const diem = m && !g.title_de ? m.ten.split(' · ').map((x) => x.replace(/\s*…$/, '').trim()).filter(Boolean) : [];
     return (
-        <Link to={`/ngu-phap/${g.slug}`} state={{ tu }} className="lb-hang block rounded-lg bg-gp-nho-nen p-4 transition-shadow duration-200 hover:shadow-raised lg:p-5">
+        <Link to={`/ngu-phap/${g.slug}`} state={{ tu }} className="lb-hang block rounded-md">
             <span className="flex items-center gap-2.5 font-display font-bold text-gp-nho">
                 <Table2 size={19} aria-hidden="true" className="shrink-0" />
                 <span className="flex-1">{t('khung.nguPhap')}</span>

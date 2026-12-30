@@ -54,7 +54,7 @@ function CaiApp() {
                             {t('caiDat.caiAppNut')}
                         </button>
                     ) : (
-                        <p className="mt-3 rounded-md bg-sunken px-3.5 py-3 text-label">{t(cach === 'ios' ? 'caiDat.caiAppIos' : 'caiDat.caiAppKhac')}</p>
+                        <p className="mt-2 text-label">{t(cach === 'ios' ? 'caiDat.caiAppIos' : 'caiDat.caiAppKhac')}</p>
                     )}
                 </>
             )}
@@ -181,7 +181,7 @@ function HocNgoaiTuyen() {
                 </div>
             )}
             {viec.kieu === 'hoi-xoa' && (
-                <div className="lb-doi mt-3 rounded-md bg-sunken p-3.5">
+                <div className="lb-doi mt-3">
                     <p className="font-semibold">{t('ngoaiTuyen.xoaHetHoi')}</p>
                     <div className="mt-3 flex flex-wrap gap-2">
                         <button type="button" onClick={() => void xoaHet()} className={LOP_NGUY}>
@@ -200,9 +200,9 @@ function HocNgoaiTuyen() {
             </p>
 
             {choGui > 0 && (
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-md bg-sunken p-3.5">
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                     <p className="min-w-0 flex-1 basis-48 text-label tabular-nums">{t('ngoaiTuyen.choGui', { luot: so(hang.cho), baiTap: so(baiTap), thayDoi: so(thayDoi) })}</p>
-                    <button type="button" onClick={() => void guiNgay()} disabled={hang.dangGui} className={`${LOP_NUT} bg-sheet`}>
+                    <button type="button" onClick={() => void guiNgay()} disabled={hang.dangGui} className={LOP_NUT}>
                         <Send size={16} aria-hidden="true" />
                         {t('ngoaiTuyen.guiNgay')}
                     </button>

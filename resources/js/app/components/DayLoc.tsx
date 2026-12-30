@@ -2,8 +2,8 @@ import { useEffect, useRef, type ReactNode } from 'react';
 
 /** Lớp của một ô lọc vuông bo (đợt 27g). */
 export const LOP_O_LOC = (on: boolean) =>
-    `flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border px-3 text-label font-semibold whitespace-nowrap transition-colors duration-200 ${
-        on ? 'border-ink bg-tim-tint text-ink' : 'border-line bg-sheet text-ink-2 hover:border-line-strong hover:text-ink'
+    `flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 bg-transparent px-2 text-label font-semibold whitespace-nowrap transition-colors duration-200 first:pl-0 ${
+        on ? 'font-extrabold text-pen underline decoration-2 underline-offset-8' : 'text-ink-2 hover:text-ink'
     }`;
 
 /**

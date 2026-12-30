@@ -10,11 +10,11 @@ import { t } from '../../i18n';
 /** Cấp tiêu đề của một mục: điện thoại, tên nhóm là h1 nên mục là h2; máy tính, "Cài đặt" là h1, tên nhóm là h2 nên mục là h3. */
 export const CapMuc = createContext<2 | 3>(2);
 
-export const LOP_O = 'min-w-0 rounded-lg border border-line bg-sheet p-4 md:px-5';
+export const LOP_O = 'min-w-0';
 /** Tên của một ô mà cả ô là một nhóm chọn (legend nằm trong ô chứ không đè lên viền); phần sau nó cần clear-both. */
-export const LOP_LEGEND = 'float-left mb-3 w-full text-title leading-tight font-bold';
+export const LOP_LEGEND = 'mb-1 font-bold';
 export const LOP_NUT = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-line-strong px-4 font-semibold hover:bg-sunken disabled:opacity-60';
-export const LOP_NHAP = 'mt-1.5 block min-h-11 w-full rounded-md border border-line-strong bg-sheet px-3 py-2 text-body';
+export const LOP_NHAP = 'mt-1 block min-h-11 w-full border-b-[1.5px] border-line-strong bg-transparent py-2 text-body';
 
 /** Một mục của nhóm: ô bo góc có tiêu đề. anTen: tiêu đề trùng tên nhóm ở ngay trên nên chỉ cho trình đọc màn hình. */
 export function OMuc({ ten, moTa, anTen = false, children }: { ten: string; moTa?: string; anTen?: boolean; children?: ReactNode }) {
@@ -22,7 +22,7 @@ export function OMuc({ ten, moTa, anTen = false, children }: { ten: string; moTa
     const The = useContext(CapMuc) === 3 ? 'h3' : 'h2';
     return (
         <section aria-labelledby={id} className={LOP_O}>
-            <The id={id} className={anTen ? 'sr-only' : 'text-title leading-tight font-bold'}>
+            <The id={id} className={anTen ? 'sr-only' : 'leading-tight font-bold'}>
                 {ten}
             </The>
             {moTa && <p className={`text-label text-ink-2 ${anTen ? '' : 'mt-1'}`}>{moTa}</p>}
@@ -35,9 +35,9 @@ export function OMuc({ ten, moTa, anTen = false, children }: { ten: string; moTa
 export function DongLink({ to, icon: Hinh, children }: { to: string; icon: LucideIcon; children: ReactNode }) {
     const tu = useDuongNay();
     return (
-        <Link to={to} state={{ tu }} className="lb-hang -mx-2 flex min-h-13 items-center gap-3 rounded-md px-2 font-semibold hover:bg-sunken">
-            <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-sm bg-tim-tint">
-                <Hinh size={18} />
+        <Link to={to} state={{ tu }} className="flex min-h-12 items-center gap-3 font-semibold hover:text-pen">
+            <span aria-hidden="true" className="shrink-0 text-ink-2">
+                <Hinh size={20} />
             </span>
             <span className="min-w-0 flex-1 break-words">{children}</span>
             <ChevronRight size={18} aria-hidden="true" className="shrink-0 text-line-strong" />
@@ -72,7 +72,7 @@ export function DongLuu({ tin = null }: { tin?: Tin | null }) {
     const loi = tin?.loai === 'loi' ? tin.chu : theoTaiKhoan && luu === 'loi' ? t('caiDat.luuLoi') : null;
     const xong = tin?.loai === 'xong' ? tin.chu : theoTaiKhoan && luu === 'da-luu' ? t('caiDat.daLuu') : null;
     return (
-        <div role="status" className={loi ? LOP_HONG : 'flex items-start gap-2 px-1 text-label text-ink-2'}>
+        <div role="status" className={loi ? LOP_HONG : 'flex items-start gap-2 text-label text-ink-2'}>
             {loi ?? (
                 <>
                     {xong && <Check size={18} aria-hidden="true" className="lb-nay shrink-0 text-success-ink" />}

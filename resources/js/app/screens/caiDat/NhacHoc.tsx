@@ -100,7 +100,7 @@ export function NhacHoc() {
                             value={d.time}
                             onChange={(e) => void luu(e.target.value, d.email)}
                             aria-describedby={`${uid}-mui-gio`}
-                            className="min-h-11 shrink-0 rounded-md border border-line-strong bg-sheet px-3 font-bold tabular-nums"
+                            className="min-h-11 shrink-0 border-b-[1.5px] border-line-strong bg-transparent px-1 font-bold tabular-nums"
                         >
                             {[...new Set([...GIO_NHAC, d.time])].sort().map((g) => (
                                 <option key={g} value={g}>

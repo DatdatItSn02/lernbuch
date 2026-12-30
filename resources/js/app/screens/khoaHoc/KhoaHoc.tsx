@@ -1,12 +1,11 @@
 import { ArrowRight, Check, ChevronDown, ChevronRight, Flag, FlagTriangleRight, Lock } from 'lucide-react';
-import { useId, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { AnhBia } from '../../components/AnhBia';
 import { KhungXuong, Xuong } from '../../components/KhungXuong';
 import { NutCap, PhieuTrinhDo } from '../../components/PhieuTrinhDo';
 import { LoiTai } from '../../components/TaiNoiDung';
 import { ThanhDoan } from '../../components/ThanhDoan';
-import { TranNgang } from '../../components/TranNgang';
 import { biaChuong } from '../../lib/bia';
 import { capMacDinh, chiaGiaiDoan, datTrinhDo, soChuong, trangThaiChuong, type ChuongTomTat, type DanhSachKhoaHoc, type GiaiDoan } from '../../lib/khoaHoc';
 import { useTaiKhoan } from '../../state/taiKhoan';
@@ -18,6 +17,8 @@ import { NutLink } from '../luyenTap/chung';
 import { ChonTrinhDo } from './ChonTrinhDo';
 
 export const LE = 'px-5 md:px-8';
+/** Path và trang chương: một cột dọc giữa màn (người dùng 30/12: "hiển thị dọc dài xuống không chia 2 cột"). */
+export const MOT_COT = 'mx-auto w-full max-w-[46rem]';
 
 const tenCap = (l: number) => TEN_CAP[l] ?? String(l);
 const lenDau = () => window.scrollTo({ top: 0 });
@@ -124,18 +125,18 @@ export function KhoaHoc() {
 
     return (
         <div data-lo-trinh>
-            <TranNgang aria-label={t('khoaHoc.tieuDeLoTrinh')} className="bg-box py-4.5 text-on-box md:py-6">
+            <section aria-label={t('khoaHoc.tieuDeLoTrinh')} className={`${LE} ${MOT_COT} pt-4 md:pt-0`}>
                 <div className="flex items-center justify-between gap-3">
                     <h1 className="text-headline leading-tight font-bold">
                         {tenCap(capSo)} · {t(`khoaHoc.capTen.${capSo}` as Khoa)}
                     </h1>
-                    <NutCap ref={nut} toi onClick={() => datMoPhieu(true)} aria-label={t('khoaHoc.doiChangXem')}>
+                    <NutCap ref={nut} tran onClick={() => datMoPhieu(true)} aria-label={t('khoaHoc.doiChangXem')}>
                         {t('khoaHoc.doi')}
                     </NutCap>
                 </div>
                 {capMinh !== null && capSo !== capMinh && (
                     <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">
-                        <button type="button" onClick={() => xemChang(capMinh)} className="min-h-11 text-label font-semibold text-nhan underline underline-offset-3">
+                        <button type="button" onClick={() => xemChang(capMinh)} className="min-h-11 text-label font-semibold text-pen underline underline-offset-3">
                             {t('khoaHoc.veChangMinh', { cap: tenCap(capMinh) })}
                         </button>
                         {!khach && !khoaCap.has(capSo) && (
@@ -159,15 +160,14 @@ export function KhoaHoc() {
                 <ThanhDoan
                     xong={xongChang}
                     dang={next ? cuaChang.findIndex((c) => c.code === next.chapter) : undefined}
-                    nen="toi"
                     nhan={t('khoaHoc.xongChuong', { x: so(xongChang.filter(Boolean).length), n: so(cuaChang.length) })}
                     className="mt-3.5"
                 />
-            </TranNgang>
+            </section>
 
-            <div className={`${LE} lb-doi grid gap-4 pt-5 pb-10`} key={capSo}>
+            <div className={`${LE} ${MOT_COT} lb-doi grid gap-2 pt-6 pb-10`} key={capSo}>
                 {biKhoa && (
-                    <div className="rounded-lg border border-line bg-sheet p-4.5 shadow-sheet md:p-6">
+                    <div className="pb-4">
                         <p className="font-semibold">{t('khoaHoc.capBiKhoa', { cap: tenCap(meta.level ?? 0) })}</p>
                         <div className="mt-3 flex flex-wrap gap-2">
                             <NutLink chinh to="/goi">
@@ -237,11 +237,10 @@ function KhoiGiaiDoan({
     done: Record<string, number>;
 }) {
     const xong = g.ds.map((c) => tt(c) === 'xong');
-    const khung = 'overflow-hidden rounded-lg border border-line bg-sheet shadow-sheet';
     const ten = (
         <h2 id={id} className="flex items-center gap-2.5 text-title font-bold whitespace-nowrap">
             {t('khoaHoc.giaiDoanSo', { n: so(thu) })}
-            {g.ten && <span className="rounded-sm bg-sunken px-2 py-0.5 font-body text-label font-semibold">{g.ten}</span>}
+            {g.ten && <span className="font-body text-label font-semibold text-ink-2">{g.ten}</span>}
         </h2>
     );
     const thanh = (
@@ -252,21 +251,20 @@ function KhoiGiaiDoan({
             className="ml-auto max-w-36 flex-1"
         />
     );
-    const hang = Math.ceil(g.ds.length / 2);
     // Giai đoạn chưa chương nào có ảnh bìa: ô bìa đã ghi số chương nên không ghi số lần nữa
     const coAnh = g.ds.some((c) => biaChuong(c.code) !== null);
     const ds = (
-        <ol aria-labelledby={id} className="lg:grid lg:grid-flow-col lg:grid-cols-2 lg:grid-rows-[repeat(var(--hang),auto)]" style={{ '--hang': hang } as CSSProperties}>
-            {g.ds.map((c, i) => (
-                <DongChuong key={c.code} c={c} coSo={coAnh} tt={tt(c)} next={next?.chapter === c.code ? next : null} da={done[c.code] ?? 0} className={i < hang && g.ds.length > 1 ? 'lg:border-r' : ''} />
+        <ol aria-labelledby={id} className="divide-y divide-line">
+            {g.ds.map((c) => (
+                <DongChuong key={c.code} c={c} coSo={coAnh} tt={tt(c)} next={next?.chapter === c.code ? next : null} da={done[c.code] ?? 0} />
             ))}
         </ol>
     );
-    const LOP_DAU = 'flex min-h-15 items-center gap-3 px-4 py-2 md:px-6';
+    const LOP_DAU = 'flex min-h-15 items-center gap-3 py-2';
     return (
         <>
             {mo ? (
-                <section aria-labelledby={id} className={khung}>
+                <section aria-labelledby={id}>
                     <header className={LOP_DAU}>
                         {ten}
                         {thanh}
@@ -274,8 +272,8 @@ function KhoiGiaiDoan({
                     {ds}
                 </section>
             ) : (
-                <details className={`group ${khung}`}>
-                    <summary className={`${LOP_DAU} cursor-pointer list-none hover:bg-sunken`}>
+                <details className="group">
+                    <summary className={`${LOP_DAU} cursor-pointer list-none hover:text-pen`}>
                         {ten}
                         <span aria-hidden="true" className="ml-auto flex gap-1 group-open:hidden">
                             {g.ds.map((c, i) => (
@@ -305,22 +303,20 @@ function DongChuong({
     tt,
     next,
     da,
-    className,
 }: {
     c: ChuongTomTat;
     coSo: boolean;
     tt: 'xong' | 'dang' | 'chua';
     next: DanhSachKhoaHoc['meta']['next'];
     da: number;
-    className: string;
 }) {
     const n = soChuong(c.code);
     const chu = c.locked ? t('goi.khoa') : tt === 'xong' ? t('khoaHoc.daXong') : tt === 'dang' ? t('khoaHoc.dangHocCap') : null;
     return (
-        <li aria-current={next ? 'step' : undefined} className={`relative flex items-center gap-x-3 border-t border-line px-4 py-2 md:gap-x-4 md:px-6 ${next ? 'flex-wrap bg-tim-tint sm:flex-nowrap' : 'hover:bg-sunken'} ${className}`}>
+        <li aria-current={next ? 'step' : undefined} className={`relative flex items-center gap-x-3 py-2 md:gap-x-4 ${next ? 'flex-wrap text-pen sm:flex-nowrap' : 'hover:text-pen'}`}>
             <AnhBia b={biaChuong(c.code)} chu={n} className={`size-14 rounded-sm lg:size-16 ${c.locked ? 'opacity-60' : ''}`} />
             {coSo && (
-                <span aria-hidden="true" className={`w-[1.6em] text-right font-display font-bold tabular-nums ${next ? 'text-ink' : 'text-ink-2'}`}>
+                <span aria-hidden="true" className={`w-[1.6em] text-right font-display font-bold tabular-nums ${next ? '' : 'text-ink-2'}`}>
                     {so(n)}
                 </span>
             )}
@@ -344,9 +340,7 @@ function DongChuong({
             ) : c.locked ? (
                 <Lock size={18} aria-hidden="true" className="shrink-0 text-ink-2" />
             ) : tt === 'xong' ? (
-                <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-sm bg-gp-meo-nen text-success-ink">
-                    <Check size={16} strokeWidth={3} />
-                </span>
+                <Check size={20} strokeWidth={3} aria-hidden="true" className="shrink-0 text-success-ink" />
             ) : (
                 <span aria-hidden="true" className="flex shrink-0 items-center gap-2">
                     {tt === 'dang' && (
@@ -363,10 +357,10 @@ function DongChuong({
 
 /** Cuối chặng: cờ, "Về đích A1" và nút mũi tên sang chặng kế (cần gói thì ổ khoá, tới màn Gói); chặng cuối không có nút. */
 function VeDich({ cap, ke, khoa }: { cap: string; ke: string | null; khoa: boolean }) {
-    const lop = 'grid min-h-19 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3.5 rounded-lg border-2 border-dashed border-line-strong py-3 pr-3 pl-4';
+    const lop = 'grid min-h-19 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3.5 py-3';
     const than = (
         <>
-            <span aria-hidden="true" className="grid size-11 place-items-center rounded-md bg-sunken text-pen">
+            <span aria-hidden="true" className="text-pen">
                 <FlagTriangleRight size={24} />
             </span>
             <b className="font-display text-title font-bold">{t('khoaHoc.veDichChang', { cap })}</b>
@@ -374,9 +368,9 @@ function VeDich({ cap, ke, khoa }: { cap: string; ke: string | null; khoa: boole
     );
     if (ke === null) return <p className={lop}>{than}</p>;
     return (
-        <Link to={khoa ? '/goi' : `/khoa-hoc?cap=${ke}`} onClick={khoa ? undefined : lenDau} className={`group ${lop} hover:border-ink hover:bg-tim-tint`}>
+        <Link to={khoa ? '/goi' : `/khoa-hoc?cap=${ke}`} onClick={khoa ? undefined : lenDau} className={`group ${lop} hover:text-pen`}>
             {than}
-            <span className="inline-flex min-h-13 items-center gap-2 rounded-md bg-ink px-4 font-display text-title font-bold text-paper transition-[translate] duration-200 group-hover:translate-x-0.5">
+            <span className="inline-flex min-h-13 items-center gap-2 font-display text-title font-bold transition-[translate] duration-200 group-hover:translate-x-0.5">
                 <span className="sr-only">, {t(khoa ? 'khoaHoc.changCanGoi' : 'khoaHoc.sangChang', { cap: ke })}</span>
                 <span aria-hidden="true">{ke}</span>
                 {khoa ? <Lock size={20} aria-hidden="true" /> : <ArrowRight size={22} aria-hidden="true" />}
@@ -388,14 +382,12 @@ function VeDich({ cap, ke, khoa }: { cap: string; ke: string | null; khoa: boole
 function DangTaiLoTrinh() {
     return (
         <KhungXuong>
-            <TranNgang className="bg-box py-6">
-                <Xuong className="h-8 w-64 bg-box-2" />
-                <Xuong className="mt-4 h-1.5 w-full bg-box-2" />
-            </TranNgang>
-            <div className={`${LE} pt-5 pb-10`}>
-                <div className="rounded-lg border border-line bg-sheet p-4 md:px-6">
+            <div className={`${LE} ${MOT_COT} pt-4 pb-10 md:pt-0`}>
+                <Xuong className="h-8 w-64" />
+                <Xuong className="mt-4 h-1.5 w-full" />
+                <div className="mt-8">
                     <Xuong className="h-7 w-44" />
-                    <div className="mt-4 grid gap-4 lg:grid-cols-2">
+                    <div className="mt-4 grid gap-4">
                         {[0, 1, 2, 3, 4, 5].map((i) => (
                             <span key={i} className="flex items-center gap-4">
                                 <Xuong className="size-14" />

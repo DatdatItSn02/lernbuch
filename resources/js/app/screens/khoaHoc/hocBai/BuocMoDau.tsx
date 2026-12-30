@@ -30,10 +30,10 @@ export function BuocMucTieu({ body }: { body: string }) {
     const muc = soanMd(body).flatMap((k) => (k.kieu === 'ds' ? k.muc : []));
     if (muc.length === 0) return <VanBanMd chu={body} lang="de" />;
     return (
-        <ul className="divide-y divide-line rounded-lg border border-line bg-sheet shadow-sheet">
+        <ul className="divide-y divide-line">
             {muc.map((m, i) => (
                 <li key={i}>
-                    <OCau chu={chuDoc(m.chu)} className="px-4 py-3.5 lg:px-5">
+                    <OCau chu={chuDoc(m.chu)} className="py-3.5">
                         <span lang="de" className="block text-title leading-snug font-bold break-words">
                             <ChuMd chu={m.chu} />
                         </span>

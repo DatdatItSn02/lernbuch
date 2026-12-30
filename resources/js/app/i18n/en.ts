@@ -318,7 +318,6 @@ export const en: TuDien = {
         xemBaiMau: 'Show sample answer',
         baiMau: 'Sample answer',
         tuKiem: 'Check yourself',
-        mucTieu: 'Goal:',
         // 29/12: từ trước khi đọc, mọi câu hỏi trên một khung
         tuCanBiet: 'Words to know first',
         hienHetTu: 'All {n} words',
@@ -1204,7 +1203,6 @@ export const en: TuDien = {
         nhomTaiKhoan: 'Plan and account',
         nhomApp: 'App and data',
         theoMay: 'System',
-        chaoMau: 'Good morning!',
         chuNho: 'Small text',
         chuVua: 'Medium text',
         chuLon: 'Large text',
@@ -2543,6 +2541,9 @@ export const en: TuDien = {
         theTruoc: 'Previous card',
         theSau: 'Next card',
         hocLaiChuaNho: 'Study {k} words again',
+        menuNho: 'Shrink menu',
+        menuAn: 'Hide menu',
+        menuMo: 'Open menu',
     },
     // Lộ trình học đợt 4: bài kiểm tra xếp trình độ
     xepTrinhDo: {

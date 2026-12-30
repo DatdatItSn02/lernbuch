@@ -36,7 +36,7 @@ type Props = {
 };
 
 /** Nút học của một chủ đề (vào phiên bằng chế độ gần nhất), cạnh nút vuông mở phiếu chọn chế độ học (đợt 27g). */
-export function NutHoc({ slug, tienDo, laCau = false, het, goc, toi: nenToi = false }: Props & { /** Nằm trên khối tối. */ toi?: boolean; goc?: RefObject<HTMLDivElement | null> }) {
+export function NutHoc({ slug, tienDo, laCau = false, het, goc, toi: nenToi = false, tran = false }: Props & { /** Nằm trên khối tối. */ toi?: boolean; /** Nút chọn chế độ không khung. */ tran?: boolean; goc?: RefObject<HTMLDivElement | null> }) {
     const { toi } = useTaiKhoan();
     const duongNay = useDuongNay();
     const { co, chu } = useLuot(tienDo, laCau);
@@ -61,7 +61,7 @@ export function NutHoc({ slug, tienDo, laCau = false, het, goc, toi: nenToi = fa
                     aria-label={t('chuDeL.doiCheDoNhan', { che: t(`cheDo.${cheDoBatDau(toi)}`) })}
                     title={t('chuDeL.doiCheDoNhan', { che: t(`cheDo.${cheDoBatDau(toi)}`) })}
                     onClick={() => setMo(true)}
-                    className={`grid size-12 shrink-0 place-items-center rounded-md border-[1.5px] ${nenToi ? 'border-on-box/35 text-on-box hover:bg-box-2' : 'border-line-strong text-ink hover:bg-sunken'}`}
+                    className={`grid size-12 shrink-0 place-items-center rounded-md ${tran ? 'text-ink-2 hover:text-ink' : nenToi ? 'border-[1.5px]' : 'border-[1.5px]'} ${tran ? '' : nenToi ? 'border-on-box/35 text-on-box hover:bg-box-2' : 'border-line-strong text-ink hover:bg-sunken'}`}
                 >
                     <SlidersHorizontal size={20} aria-hidden="true" />
                 </button>

@@ -110,7 +110,7 @@ test("chọn trình độ, bản đồ, Học tiếp, đổi trình độ", asyn
     await expect(
         page.getByRole("heading", { level: 2, name: /Khởi động/ }),
     ).toBeVisible();
-    await expect(page.getByRole("region", { name: "Ngữ pháp" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "Ngữ pháp" })).toBeVisible();
     await kiem(page, info, "chuong");
 
     await page.goto("/app/khoa-hoc");
