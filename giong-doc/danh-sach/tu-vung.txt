@@ -15153,7 +15153,6 @@ adäquat
 adäquate
 affen
 afghanistan
-after
 agb
 agieren
 agiert
@@ -15429,7 +15428,6 @@ appelliert
 appellierte
 applaudiert
 applaudierten
-application
 apropos
 arbeite
 arbeitende
@@ -15869,7 +15867,6 @@ bearbeitet
 beauftragen
 bebildern
 bebildert
-bed
 bedanke
 bedanken
 bedankt
@@ -16569,7 +16566,6 @@ bürgerlich
 bürgerliche
 büroplatz
 cabo
-can
 charakterisieren
 charakterisiert
 chatten
@@ -16594,7 +16590,6 @@ compare
 computerhilfe
 computerräume
 computerschule
-contract
 cotta
 cremig
 côte
@@ -16749,7 +16744,6 @@ deutscher
 deutsches
 deutschsprachig
 deutschsprachiges
-developments
 diagnostizieren
 diagnostiziert
 diagonal
@@ -16811,7 +16805,6 @@ diverse
 dividieren
 diy
 doch
-does
 dokumentieren
 dokumentiert
 dominica
@@ -16819,7 +16812,6 @@ donnern
 donnerstags
 donnert
 donnerte
-door
 doppelt
 doris
 dort
@@ -17053,7 +17045,6 @@ eingeführt
 eingeführtes
 eingehalten
 eingehen
-eingekauft
 eingeladen
 eingelagert
 eingelebt
@@ -17237,7 +17228,6 @@ elften
 elif
 ell
 eloquent
-else
 emotional
 emotionale
 emotionalisieren
@@ -17806,7 +17796,6 @@ fing
 fingen
 fingerhüte
 finiten
-first
 fitnessgeräte
 fitter
 fixieren
@@ -17827,7 +17816,6 @@ fließen
 fließend
 fließt
 flog
-flower
 flächenmäßig
 flüchtig
 flüssige
@@ -18618,7 +18606,6 @@ ging
 ginge
 gingen
 gitarren
-give
 glasieren
 glasiert
 glatt
@@ -18818,7 +18805,6 @@ hauptsächlich
 hausgemachte
 haustausch
 havanna
-have
 heb
 hebe
 heben
@@ -19042,7 +19028,6 @@ homöopathischen
 honduras
 honorieren
 honoriert
-hour
 how
 humorvoll
 hundehaus
@@ -19125,7 +19110,6 @@ improvisieren
 inbegriffen
 indem
 indessen
-indirect
 indirekt
 indirekte
 indirekten
@@ -20048,7 +20032,6 @@ merkt
 merkte
 messbar
 mich
-middle
 miesmuscheln
 mietet
 mikronesien
@@ -20446,7 +20429,6 @@ nüchtern
 nützlich
 nützliches
 nützt
-obachten
 oben
 obere
 oberen
@@ -20472,7 +20454,6 @@ offenlegt
 offensichtlich
 offensteht
 offenzulegen
-offer
 offiziell
 offline
 oft
@@ -20507,8 +20488,6 @@ ortsfremd
 ortsfremde
 osman
 out
-oven
-overtime
 ozeanien
 packe
 packend
@@ -20604,7 +20583,6 @@ platzt
 plaudern
 plauderten
 plausibel
-please
 plz
 plädieren
 plädiert
@@ -20612,7 +20590,6 @@ plötzlich
 plötzliche
 plündern
 plünderten
-pointer
 pointiert
 polar
 polarisieren
@@ -20621,7 +20598,6 @@ polemisch
 polemischer
 polieren
 poliert
-polite
 politisch
 politische
 politisches
@@ -20647,7 +20623,6 @@ praktische
 praktischen
 prallt
 prangert
-prefix
 preiselbeeren
 preisgekrönt
 preisgekrönte
@@ -20714,7 +20689,6 @@ psychologisch
 psychologisches
 pumpt
 punktuell
-purpose
 pustet
 putten
 putze
@@ -20731,7 +20705,6 @@ qualifiziertes
 quantifizierende
 quasi
 quer
-questions
 radieren
 radikal
 radladen
@@ -20869,7 +20842,6 @@ religiösen
 religiöser
 renovieren
 renoviert
-rent
 rentiere
 repariere
 reparieren
@@ -20880,7 +20852,6 @@ replizieren
 repliziert
 reproduzierbar
 repräsentativ
-request
 reservieren
 reserviert
 reservierte
@@ -21047,7 +21018,6 @@ sauer
 sauge
 saugen
 saure
-say
 saß
 saßen
 scanne
@@ -21487,8 +21457,6 @@ sollten
 solltest
 solltet
 somalia
-someone
-somewhere
 somit
 sondern
 sonderzahlungen
@@ -21634,7 +21602,6 @@ starte
 starten
 startet
 startete
-state
 stationär
 stationäre
 statistisch
@@ -21910,13 +21877,11 @@ teurere
 teures
 thailand
 that
-the
 thematisch
 thematisieren
 thematisiert
 theoretisch
 therapeutisch
-there
 tief
 tiefen
 tiefer
@@ -21953,7 +21918,6 @@ tot
 total
 tourismusabhängig
 touristisch
-town
 traditionell
 traditionelle
 traditionellen
@@ -22044,7 +22008,6 @@ turkmenistan
 tust
 tut
 tuvalu
-two
 typisch
 typische
 typischen
@@ -23224,7 +23187,6 @@ westlich
 westliche
 westlichen
 wetterfest
-what
 wichtig
 wichtigen
 wichtiger
@@ -23311,7 +23273,6 @@ wissenschaftlich
 wissenschaftliche
 wissenschaftlichen
 wissenschaftlicher
-with
 witzig
 wlan
 woanders
@@ -23342,7 +23303,6 @@ woran
 woraufhin
 woraus
 worden
-words
 wortreich
 wortwörtlich
 worum

@@ -1,0 +1,57 @@
+workflow: giong-doc  job: gom  status: success
+commit: 03f92a53c1473d55c355f9ecb97ec84d1cad85fc  ref: work/giong-doc-chay  run: 52684723624
+
+✔ Đạt với các gói đã chạy
+✔ Nội dung 45367 dòng; 49527 chữ cần file, đã có 48715, còn phải tạo 812
+
+----- cuối log -----
+Việc: tao, nguồn: dien-tap, lượt đã tạo: 51929182372 51936738661 51940508096 52676330982, giới hạn: 0
+
+120 packages you are using are looking for funding.
+Use the `composer fund` command to find out more!
+
+
+  Bộ câu hỏi nối bài nghe: mới 0, sửa 72, giữ nguyên 0
+
+== ban-dich ==
+Gói ban-dich: /home/runner/work/lernbuch/lernbuch/database/data/ban-dich (trong mã nguồn; không đọc /home/runner/work/_temp/lernweb)
+Đọc được: manh_vi 34.330
+Đã ghi vào database:
+  Bản dịch tiếng Việt của nội dung tiếng Anh: mới 34.330, sửa 0, giữ nguyên 0
+
+== Tóm tắt ==
++-----------+---------+-----+----------+-------+-------+-----+------+
+| Gói       | Kết quả | Lỗi | Cảnh báo | Tạo   | Sửa   | Giữ | Nháp |
++-----------+---------+-----+----------+-------+-------+-----+------+
+| tu-vung   | xong    | 0   | 0        | 8843  | 0     | 0   |      |
+| tu-chu-de | xong    | 0   | 0        | 6708  | 0     | 0   |      |
+| cum-tu    | xong    | 0   | 0        | 2075  | 121   | 0   |      |
+| tu-vi     | xong    | 0   | 0        | 18136 | 17171 | 0   |      |
+| khoa-hoc  | xong    | 0   | 0        | 16923 | 0     | 5   |      |
+| doc       | thiếu   | 0   | 0        | 0     | 0     | 0   |      |
+| viet      | thiếu   | 0   | 0        | 0     | 0     | 0   |      |
+| noi       | thiếu   | 0   | 0        | 0     | 0     | 0   |      |
+| nghe      | xong    | 0   | 1        | 3617  | 360   | 0   |      |
+| ban-dich  | xong    | 0   | 0        | 34330 | 0     | 0   |      |
++-----------+---------+-----+----------+-------+-------+-----+------+
+Gói thiếu file hoặc chưa đủ điều kiện: doc, viet, noi
+✔ Đạt với các gói đã chạy
+  cau_hoi_doc: mới 325, sửa 0, giữ nguyên 0
+  de_viet: mới 35, sửa 0, giữ nguyên 0
+  de_noi: mới 45, sửa 0, giữ nguyên 0
+  de_luyen: mới 30, sửa 0, giữ nguyên 0
+  phan_de_luyen: mới 195, sửa 0, giữ nguyên 0
+Đã xuất: bai 60, bt 6234, cau 36799, khoi 1223, loi 343, mau 75, mo 144, np 216.
+Lượt trước có 49560 file, 816 file phải tạo lại vì cách đọc đã đổi hay còn từ nghe sai
+✔ Nội dung 45367 dòng; 49527 chữ cần file, đã có 48715, còn phải tạo 812
+  st3-f4: 47009 chữ, 1778960 ký tự
+  st3-m4: 1057 chữ, 96999 ký tự
+  st3-f1: 605 chữ, 72606 ký tự
+  st3-m1: 291 chữ, 27013 ký tự
+  st3-f3: 210 chữ, 20006 ký tự
+  st3-m3: 138 chữ, 14407 ký tự
+  st3-f5: 129 chữ, 10994 ký tự
+  st3-f2: 51 chữ, 4141 ký tự
+  st3-m5: 28 chữ, 2438 ký tự
+  st3-m2: 9 chữ, 578 ký tự
+812 chữ, chia 3 phần
