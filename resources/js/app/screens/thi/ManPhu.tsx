@@ -50,7 +50,7 @@ export function DauPhanThi({ de, m, truoc, onBatDau, tieuDe }: { de: DeThi; m: M
                     {t('thi.vao.daNop', { ten: t(`deLuyen.kyNang.${truoc}`) })}
                 </p>
             )}
-            <h1 ref={tieuDe} tabIndex={-1} lang="de" className="font-display text-[2.3rem] leading-[1.12] font-extrabold tracking-[-0.02em] outline-none">
+            <h1 ref={tieuDe} tabIndex={-1} lang="de" className="font-display text-headline leading-tight font-extrabold tracking-[-0.02em] outline-none">
                 {TEN_PHAN_THI[m.skill]}
             </h1>
             <p className="mt-0.5 font-semibold text-ink-2 tabular-nums">{m.phut !== null ? t('thi.vao.tenPhut', { ten, n: so(m.phut) }) : de.moDun.length > 1 ? t('thi.vao.tenCaDe', { ten, n: so(de.phut) }) : t('thi.vao.tenPhut', { ten, n: so(de.phut) })}</p>
@@ -85,7 +85,7 @@ export function DauPhanThi({ de, m, truoc, onBatDau, tieuDe }: { de: DeThi; m: M
 export function DangCham({ ds, ai, coMay, tieuDe }: { ds: PhanThi[]; ai: Record<string, AiTT>; coMay: boolean; tieuDe: RefObject<HTMLHeadingElement | null> }) {
     return (
         <TamGiay>
-            <h1 ref={tieuDe} tabIndex={-1} className="font-display text-[1.75rem] leading-[1.12] font-extrabold tracking-[-0.02em] outline-none">
+            <h1 ref={tieuDe} tabIndex={-1} className="font-display text-headline leading-tight font-extrabold tracking-[-0.02em] outline-none">
                 {t(`thi.cham.aiDang.${loaiTuDo(ds.map((p) => p.skill)) ?? 'ca'}`)}
             </h1>
             {coMay && <p className="mt-1 text-ink-2">{t('thi.cham.mayXong')}</p>}
@@ -168,7 +168,7 @@ export function TuCham({
     const chu = bai.tl[p.id]?.text?.trim() ?? '';
     return (
         <TamGiay rong coChan giua={false}>
-            <h2 ref={tieuDe} tabIndex={-1} lang="de" className="font-display text-[1.3rem] leading-tight font-extrabold tracking-[-0.02em] outline-none">
+            <h2 ref={tieuDe} tabIndex={-1} lang="de" className="font-display text-title leading-tight font-extrabold tracking-[-0.02em] outline-none">
                 {`${TEN_PHAN_THI[p.skill]} · ${p.teil ?? p.ten}`}
             </h2>
             <div className="mt-3.5 grid gap-3.5">
@@ -237,7 +237,7 @@ export function ChanTuCham({ p, tc, diem, cuoi, dangGui, onTiep }: { p: PhanThi;
         <>
             <p className="grid text-[0.8125rem] leading-[1.15] font-semibold text-on-box-2">
                 <span>{t('thi.cham.diemPhan')}</span>
-                <b data-diem-xem className="font-display text-[1.35rem] font-extrabold text-on-box tabular-nums">{`${so(diem ?? diemXemTruoc(p, tc))}/${so(p.diem)}`}</b>
+                <b data-diem-xem className="font-display text-headline font-extrabold text-on-box tabular-nums">{`${so(diem ?? diemXemTruoc(p, tc))}/${so(p.diem)}`}</b>
             </p>
             <button type="button" onClick={onTiep} disabled={dangGui} className={NUT_THI_CHINH}>
                 {cuoi ? t('deLuyen.xemKetQua') : t('thi.tiep')}
@@ -281,7 +281,7 @@ export function BangTraLoi({ de, bai, mo, onToi, onNop }: { de: DeThi; bai: BaiT
                                                 className={`grid w-full justify-items-center rounded-sm border-[1.5px] pt-1 pb-1.5 ${chon ? 'border-tim bg-tim-tint' : 'border-dashed border-line-strong'}`}
                                             >
                                                 <small className="text-[0.75rem] font-semibold text-ink-2 tabular-nums">{c.so}</small>{' '}
-                                                <b className={`font-display text-[1.1rem] leading-tight ${chon ? 'font-extrabold' : 'font-semibold text-ink-2'}`}>{chon ? kyHieu : '–'}</b>
+                                                <b className={`font-display text-title leading-tight ${chon ? 'font-extrabold' : 'font-semibold text-ink-2'}`}>{chon ? kyHieu : '–'}</b>
                                             </button>
                                         </li>
                                     );

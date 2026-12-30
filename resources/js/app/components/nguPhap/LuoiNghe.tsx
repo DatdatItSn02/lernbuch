@@ -34,7 +34,7 @@ export function LuoiCap({ cap }: { cap: [string, string][] }) {
                                 className={`flex h-full min-h-19 w-full flex-col items-center justify-center rounded-md px-1.5 py-2 text-center transition-colors duration-200 ${dang === String(i) ? 'bg-nhan text-on-nhan' : `border border-line bg-sheet hover:bg-nhan hover:text-on-nhan`}`}
                             >
                                 <span className="sr-only">{t('nguPhap.ngheCau', { cau: '' })}</span>
-                                <span lang="de" className="font-display text-[1.625rem] leading-none font-extrabold">
+                                <span lang="de" className="font-display text-headline leading-none font-extrabold">
                                     <ChuMd chu={a} />
                                 </span>{' '}
                                 <span lang="de" className="mt-1.5 text-label leading-tight font-semibold break-words opacity-80">

@@ -3,7 +3,7 @@
 @import './bac-thang.css';
 
 /* Trang giới thiệu giữ bo góc cũ (người dùng 30/12: trang chủ đã ổn, không chỉnh sửa) */
-html:root { --radius-sm: 6px; --radius-md: 12px; --radius-lg: 20px; }
+html:root { --radius-sm: 6px; --radius-md: 12px; --radius-lg: 20px; --text-display: calc(2.5rem * var(--type-scale)); --text-headline: calc(1.625rem * var(--type-scale)); --text-title: calc(1.25rem * var(--type-scale)); }
 
 .lb-tc {
     --tc-le: clamp(20px, 5vw, 32px);

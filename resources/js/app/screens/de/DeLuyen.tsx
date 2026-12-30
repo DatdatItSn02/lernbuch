@@ -205,11 +205,11 @@ function Bia({ de, taiLai }: { de: DeChiTiet; taiLai: () => void }) {
                 <AnhKyNang kyNang="de" sizes="(min-width: 64rem) 44rem, (min-width: 768px) 620px, 100vw" className="h-[148px] md:h-[200px] md:rounded-md lg:h-[min(24rem,40dvh)]" />
                 <NutVe macDinh="/de-luyen" nhan={t('deLuyen.veDanhSach')} tren="canh" className="absolute top-2.5 left-3" />
             </div>
-            <h1 lang="de" className="font-display text-[2rem] leading-[1.12] font-extrabold tracking-[-0.02em] break-words">
+            <h1 lang="de" className="font-display text-headline leading-tight font-extrabold tracking-[-0.02em] break-words">
                 {ten}
             </h1>
             {soDe && (
-                <p lang="de" className="mt-0.5 font-display text-[1.15rem] font-bold text-ink-2">
+                <p lang="de" className="mt-0.5 font-display text-title font-bold text-ink-2">
                     {soDe}
                 </p>
             )}
@@ -282,7 +282,7 @@ function Bia({ de, taiLai }: { de: DeChiTiet; taiLai: () => void }) {
                     className="mt-[18px] grid min-h-13 w-full grid-cols-[minmax(0,1fr)_auto_auto_20px] items-center gap-2.5 rounded-md bg-sheet pr-2.5 pl-4 text-left font-semibold shadow-sheet transition-colors duration-200 hover:bg-sunken"
                 >
                     <span>{t('thi.bia.lanGanNhat')}</span>
-                    <b className="font-display text-[1.15rem] font-extrabold tabular-nums">{`${so(ganNhat.percent)}%`}</b>
+                    <b className="font-display text-title font-extrabold tabular-nums">{`${so(ganNhat.percent)}%`}</b>
                     {ganNhat.passed !== null && (
                         <em className={`inline-flex items-center gap-1 text-label font-bold not-italic ${ganNhat.passed ? 'text-success-ink' : 'text-danger-ink'}`}>
                             {ganNhat.passed ? <Check size={16} strokeWidth={3} aria-hidden="true" /> : <X size={16} strokeWidth={3} aria-hidden="true" />}

@@ -215,9 +215,10 @@ function LuyenBai({ bai }: { bai: BaiApi }) {
     return (
         <section aria-labelledby="luyen-bai" className="mt-5">
             <div className="grid gap-2.5">
-                <h2 id="luyen-bai" className="text-title font-bold">
-                    {mot ? t('nguPhap.luyenNCau', { n: mot.count }) : t('nguPhap.luyenBaiNay')}
-                </h2>
+                <div>
+                    <h2 id="luyen-bai" className="font-bold">{t('nguPhap.luyenBaiNay')}</h2>
+                    {mot && <p className="text-label text-on-box-2">{t('nguPhap.soCau', { n: mot.count })}</p>}
+                </div>
                 {mot && (
                     <Link to={den(mot)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-nhan px-5 font-bold text-on-nhan hover:bg-nhan-strong">
                         {t('nguPhap.lamBaiTap')}

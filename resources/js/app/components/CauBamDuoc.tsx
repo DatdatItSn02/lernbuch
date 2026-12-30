@@ -251,7 +251,7 @@ function TheTraChu({
                 <ul className="divide-y divide-on-box/25">
                     {ds.map((x) => (
                         <li key={x.id} className="py-3 first:pt-0 last:pb-0">
-                            <LinkThe id={x.id} lang="de" className="font-display text-[1.5rem] leading-tight font-bold break-words underline-offset-4 hover:underline">
+                            <LinkThe id={x.id} lang="de" className="font-display text-headline leading-tight font-bold break-words underline-offset-4 hover:underline">
                                 {x.article ? (
                                     <>
                                         <span className="text-nhan">{x.article}</span> {x.word}

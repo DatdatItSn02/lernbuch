@@ -34,7 +34,7 @@ export function BuocMucTieu({ body }: { body: string }) {
             {muc.map((m, i) => (
                 <li key={i}>
                     <OCau chu={chuDoc(m.chu)} className="px-4 py-3.5 lg:px-5">
-                        <span lang="de" className="block text-[1.125rem] leading-snug font-bold break-words">
+                        <span lang="de" className="block text-title leading-snug font-bold break-words">
                             <ChuMd chu={m.chu} />
                         </span>
                         {m.phu && (

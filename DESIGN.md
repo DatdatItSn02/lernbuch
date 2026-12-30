@@ -327,3 +327,13 @@ Thay cho phần "dùng hết bề ngang" của 29/12: thừa nền thì để th
 5. **Tiến độ chỉ vẽ khi có thật.** Từ chưa học, bài chưa nghe thì không vẽ vạch hay chấm trống; không vẽ hình trang trí giả (dải sóng, dòng chữ giả).
 6. **Trang giống nhau thì sửa cùng một thành phần.** Mọi trang xem theo chương (Từ vựng, Hội thoại, Nghe, Ngữ pháp) dùng `XemChuong` không tuỳ chọn riêng.
 7. Bấm chuột mà thứ gì đó thu lại làm nút chạy chỗ thì cú bấm rơi ra ngoài: nút đứng dưới một phần tự thu (hàng phím ä ö ü) phải giữ tiêu điểm (`onMouseDown` + `preventDefault`).
+
+### Sửa 30/12 lần ba: tiêu đề cỡ vừa
+
+Người dùng 30/12 09:57: tiêu đề "hiển thị vừa vừa thôi", chỉnh đồng loạt.
+
+- Cỡ tiêu đề của app: `text-title` 17px, `text-headline` 20px; `text-display` 32px chỉ cho điểm số và giá tiền. Từ đang học (`TuLon`) giữ cỡ riêng vì đó là nội dung.
+- Không đặt cỡ tiêu đề riêng theo màn (`text-[2rem]`, `min-[56rem]:text-…`).
+- Trang công khai (ngữ pháp, bảng giá): tiêu đề trang tối đa 28 đến 32px, tiêu đề mục 19 đến 20px.
+- Trang giới thiệu và trang Hôm nay giữ cỡ cũ và không tự ý sửa.
+- Hình của thẻ số chỉ là con số trên nền giấy, không khung ô vuông.

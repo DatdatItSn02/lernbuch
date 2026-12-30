@@ -89,7 +89,7 @@ function DauGoi({ d }: { d: BangGoi }) {
             )}
             <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[rgb(15_18_28/0.9)] via-[rgb(15_18_28/0.5)] to-transparent" />
             <span className="mb-auto self-start rounded-sm bg-paper px-3 py-1.5 text-label font-semibold text-ink">{nhan}</span>
-            <h1 className={`mt-6 font-display text-[2rem] leading-[1.08] font-extrabold ${CHU_TREN_ANH}`}>
+            <h1 className={`mt-6 font-display text-headline leading-tight font-extrabold ${CHU_TREN_ANH}`}>
                 {prem ? t('goi.tuaPrem') : t('goi.tuaFree', { cap: tenCap(capMax) })}
             </h1>
             {prem ? (
@@ -171,7 +171,7 @@ function OKy({ g, ds, ten, chon, datChon }: { g: GoiBan; ds: GoiBan[]; ten: stri
             className={`relative grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-0.5 rounded-md border-[1.5px] px-4 py-3.5 transition-colors duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus ${mot ? '' : 'cursor-pointer'} ${chon ? 'border-ink bg-tim-tint' : 'border-line bg-sheet hover:border-line-strong'}`}
         >
             {!mot && <input type="radio" name={ten} value={g.code} checked={chon} onChange={() => datChon(g.code)} className="absolute size-px opacity-0" />}
-            <span className="font-display text-[1.125rem] font-bold">
+            <span className="font-display text-title font-bold">
                 {chuKy(g)}
                 {pt !== null && (
                     <span
@@ -182,7 +182,7 @@ function OKy({ g, ds, ten, chon, datChon }: { g: GoiBan; ds: GoiBan[]; ten: stri
                     </span>
                 )}
             </span>
-            <span className="row-span-2 text-right font-display text-[1.25rem] font-extrabold tabular-nums">
+            <span className="row-span-2 text-right font-display text-headline font-extrabold tabular-nums">
                 {t('don.tien', { so: giaTien(g.price) })}
                 {g.compare_at_price !== null && g.compare_at_price > g.price && (
                     <s className="ml-1.5 text-label font-normal text-ink-2">
@@ -322,7 +322,7 @@ function PhanMua({ d, taiLai }: { d: BangGoi; taiLai: () => void }) {
                     <div className="flex items-center justify-between gap-3">
                         <span className="min-w-0">
                             <small className="block text-label text-ink-2">{g.name}</small>
-                            <b className="font-display text-[1.25rem] font-extrabold tabular-nums">{t('don.tien', { so: giaTien(g.price) })}</b>
+                            <b className="font-display text-headline font-extrabold tabular-nums">{t('don.tien', { so: giaTien(g.price) })}</b>
                         </span>
                         {choMua && (
                             <button

@@ -229,7 +229,7 @@ function DonCho({ don, hoiLai }: { don: DonApi; hoiLai: () => Promise<void> }) {
             <div className={`${LE} pt-5 text-center`}>
                 <h1 className="sr-only">{t('don.tieuDeCho', { ma: don.code })}</h1>
                 <p className="text-label text-ink-2">{t('don.dongDon', { ten: don.plan.name, ma: don.code })}</p>
-                <p className="font-display text-[2.75rem] leading-[1.05] font-extrabold tracking-[-0.03em] tabular-nums">{soTien}</p>
+                <p className="font-display text-display leading-[1.05] font-extrabold tracking-[-0.03em] tabular-nums">{soTien}</p>
                 {don.discount > 0 && <p className="text-label text-ink-2">{t('don.daTru', { tien: tien(don.discount), ma: don.coupon ?? '' })}</p>}
                 <DemNguoc het={don.expires_at} hoiLai={hoiLai} />
             </div>

@@ -1286,7 +1286,6 @@ export const en: TuDien = {
         ngheCau: 'Listen: {cau}',
         mau: { verb: 'verb', nho: 'key part' },
         baiMa: 'Lesson {ma}',
-        luyenNCau: 'Practise this lesson · {n} question||Practise this lesson · {n} questions',
         bangCuon: 'Table, scroll sideways to see more',
         // Đợt 27i
         moTim: 'Find a grammar lesson',

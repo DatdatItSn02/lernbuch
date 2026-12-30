@@ -13,10 +13,7 @@ const hinh=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}"
 const tron=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`;
 const duong=(d,o={})=>`<path d="${d}" fill="${o.f??'none'}" stroke="${o.s??M}" stroke-width="${o.w??14}" stroke-linecap="${o.c??'round'}" stroke-linejoin="round" ${o.d?`stroke-dasharray="${o.d}"`:''}/>`;
 const mui=(x1,y1,x2,y2,m=C,w=20,k=44)=>{const a=Math.atan2(y2-y1,x2-x1),p=(g)=>`${x2-k*Math.cos(a+g)},${y2-k*Math.sin(a+g)}`;return duong(`M${x1},${y1}L${x2},${y2}M${p(.65)}L${x2},${y2}L${p(-.65)}`,{s:m,w});};
-const o10=(n,x,y,c=44,g=8)=>{let s='';for(let i=0;i<10;i++){const cx=x+(i%5)*(c+g),cy=y+Math.floor(i/5)*(c+g);s+=hinh(cx,cy,c,c,i<n?C:T,`rx="6" stroke="${i<n?C:V}" stroke-width="3"`);}return s;};
 const so=(n)=>{n=+String(n).replace(/\D/g,"");const t=n>=10000?n.toLocaleString('de-DE'):String(n);
- if(n<=10){return chu(320,170,230,t)+o10(n,194,322);}
- if(n<=20){return chu(320,165,220,t)+o10(10,46,322)+o10(n-10,342,322);}
  return chu(320,235,t.length<3?300:t.length<4?230:t.length<7?150:110,t);};
 const thu=(n)=>{const k=['Mo','Di','Mi','Do','Fr','Sa','So'];let s='';const w=76,g=8,x0=320-(7*w+6*g)/2;k.forEach((d,i)=>{const on=i===n-1,x=x0+i*(w+g);s+=hinh(x,on?120:165,w,on?240:150,on?C:T,`rx="8" stroke="${on?C:V}" stroke-width="3"`)+chu(x+w/2,on?240:240,on?44:30,d,{f:on?T:i>4?D:M});});return s;};
 const ngay=(n)=>{const c=5,w=100,g=12,x0=320-(c*w+(c-1)*g)/2;let s='';const lech=Math.abs(n)>2?n+Math.sign(-n)*2:0;for(let i=0;i<c;i++){const d=i-2+(n<-2?-1:0),nay=d===0,on=d===n,x=x0+i*(w+g);s+=hinh(x,170,w,130,on?C:T,`rx="8" stroke="${nay&&!on?M:on?C:V}" stroke-width="${nay&&!on?5:3}"`)+hinh(x,170,w,26,on?'#C9672A':nay?M:V,'rx="8"')+chu(x+w/2,252,50,14+d,{f:on?T:M});}

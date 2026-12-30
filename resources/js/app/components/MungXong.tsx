@@ -111,7 +111,7 @@ export function MungXong({
                 <h1
                     ref={h1}
                     tabIndex={-1}
-                    className="lb-len mt-2.5 font-display text-[2rem] leading-tight font-extrabold break-words"
+                    className="lb-len mt-2.5 font-display text-headline leading-tight font-extrabold break-words"
                     style={{ animationDelay: '240ms' }}
                 >
                     {tua}
@@ -130,7 +130,7 @@ function SoDem({ so, sau, nhan, tre }: { so: number; sau?: string; nhan: string;
     const hien = useDemLen(so);
     return (
         <div className="lb-len flex flex-col rounded-md border border-line bg-sheet px-2.5 pt-3 pb-2.5" style={{ animationDelay: `${tre}ms` }}>
-            <span aria-hidden="true" className="font-display text-[1.75rem] leading-none font-extrabold tabular-nums">
+            <span aria-hidden="true" className="font-display text-headline leading-none font-extrabold tabular-nums">
                 {dinhSo(hien)}
                 {sau && <small className="text-[0.9375rem] font-bold text-ink-2">{sau}</small>}
             </span>

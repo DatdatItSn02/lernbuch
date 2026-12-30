@@ -116,7 +116,7 @@ function KetQua({ de, luot }: { de: DeChiTiet; luot: LuotDe }) {
     return (
         <div className={`${KHUNG} pt-5 pb-10 md:pt-10`}>
             <NutVe macDinh={`/de-luyen/${de.id}`} nhan={tenDeNgan(de.title)} />
-            <h1 ref={tieuDe} tabIndex={-1} className="font-display text-[1.75rem] leading-[1.12] font-extrabold tracking-[-0.02em] outline-none">
+            <h1 ref={tieuDe} tabIndex={-1} className="font-display text-headline leading-tight font-extrabold tracking-[-0.02em] outline-none">
                 {t('thi.kq.tieuDe')}
             </h1>
 
@@ -131,9 +131,9 @@ function KetQua({ de, luot }: { de: DeChiTiet; luot: LuotDe }) {
                         <span className="sr-only">{`(${luot.passed ? t('deLuyen.dat') : t('deLuyen.chuaDat')})`}</span>
                     </p>
                 )}
-                <p data-diem-lon className="mt-3.5 font-display text-[3rem] leading-none font-extrabold tracking-[-0.04em] tabular-nums">
+                <p data-diem-lon className="mt-3.5 font-display text-display leading-none font-extrabold tracking-[-0.04em] tabular-nums">
                     {so(diem)}
-                    <small className="text-[1.4rem] font-bold tracking-normal text-ink-2">{luot.scaled ? ` /${so(max)}` : '%'}</small>
+                    <small className="text-headline font-bold tracking-normal text-ink-2">{luot.scaled ? ` /${so(max)}` : '%'}</small>
                 </p>
                 <div role="img" aria-label={nguong !== null ? t('thi.kq.thuoc', { x: so(diem), m: so(max), n: so(nguong) }) : t('thi.kq.thuocKhong', { x: so(diem), m: so(max) })} className="relative mt-4 h-3 rounded-[4px] bg-sunken">
                     <i className="block h-full rounded-[4px] bg-tim" style={{ width: `${pc}%` }} />
@@ -219,7 +219,7 @@ function KetQua({ de, luot }: { de: DeChiTiet; luot: LuotDe }) {
                                 const Icon = ICON[m.skill];
                                 return (
                                     <section key={m.skill + m.phan.join()} data-xem-phan={m.skill} className="mt-[26px]">
-                                        <h2 lang="de" className="flex items-center gap-2.5 font-display text-[1.3rem] leading-tight font-extrabold tracking-[-0.02em]">
+                                        <h2 lang="de" className="flex items-center gap-2.5 font-display text-title leading-tight font-extrabold tracking-[-0.02em]">
                                             <Icon size={20} aria-hidden="true" />
                                             {TEN_PHAN_THI[m.skill]}
                                         </h2>

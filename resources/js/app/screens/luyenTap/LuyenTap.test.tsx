@@ -113,7 +113,8 @@ describe('Ngữ pháp', () => {
         expect(screen.getByRole('columnheader', { name: 'heißen' }).className).toContain('text-gp-verb');
         expect(document.querySelector('[data-ghi-chu="meo"]')?.textContent).toBe('MẹoNimm Sie.');
         expect(within(screen.getByRole('list', { name: 'Chú giải màu' })).getAllByRole('listitem').map((x) => x.textContent)).toEqual(['động từ', 'chỗ cần nhớ']);
-        const luyen = screen.getByRole('region', { name: 'Luyện bài này · 14 câu' });
+        const luyen = screen.getByRole('region', { name: 'Luyện tập bài này' });
+        expect(within(luyen).getByText('14 câu')).toBeTruthy();
         expect(within(luyen).getByRole('link', { name: 'Làm bài tập' }).getAttribute('href')).toBe('/bai-tap/lam?bo=lw-k01a&n=20&ve=%2Fngu-phap%2Flw-k01a-grammatik');
     });
 

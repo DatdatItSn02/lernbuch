@@ -202,7 +202,7 @@ function Xem({ bai }: { bai: BaiNgheChiTiet }) {
                 {!coMoc ? (
                     <>
                         <p className="text-on-box-2">{t('nghe.khongMoc')}</p>
-                        <ol aria-label={t('nghe.dsCau')} lang="de" className="mt-4 space-y-3 font-display text-[1.25rem] font-bold">
+                        <ol aria-label={t('nghe.dsCau')} lang="de" className="mt-4 space-y-3 font-display text-title font-bold">
                             {cau.map((c) => (
                                 <li key={c.id}>
                                     {c.speaker && <strong className="text-label text-on-box-2">{c.speaker}: </strong>}

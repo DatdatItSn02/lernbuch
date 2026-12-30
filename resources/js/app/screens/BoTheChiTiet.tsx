@@ -117,7 +117,7 @@ function TrangBo({ id }: { id: number }) {
             <NutVe macDinh="/bo-the" nhan={t('boThe.tieuDe')} />
             <header className="grid gap-4 pb-4.5 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-10">
                 <div className="min-w-0">
-                    <h1 className="text-headline leading-tight font-bold break-words min-[56rem]:text-[calc(2.1rem*var(--type-scale))]">{deck.name}</h1>
+                    <h1 className="text-headline leading-tight font-bold break-words">{deck.name}</h1>
                     {deck.description && <p className="mt-0.5 break-words text-ink-2">{deck.description}</p>}
                     <ThanhThuoc tienDo={progress} className="mt-3.5 md:max-w-[26rem]" />
                 </div>

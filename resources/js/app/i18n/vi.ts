@@ -1284,7 +1284,6 @@ export const vi = {
         ngheCau: 'Nghe: {cau}',
         mau: { verb: 'động từ', nho: 'chỗ cần nhớ' },
         baiMa: 'Bài {ma}',
-        luyenNCau: 'Luyện bài này · {n} câu',
         bangCuon: 'Bảng, cuộn ngang để xem thêm',
         // Đợt 27i
         moTim: 'Tìm bài ngữ pháp',

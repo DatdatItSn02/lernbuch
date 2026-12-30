@@ -455,7 +455,7 @@ function MeaningTab({ word, onGiaiThich }: { word: TheChiTiet; onGiaiThich: (d: 
                 <dl>
                     <div>
                         <dt className="sr-only">{t(`ngonNgu.${tiengChinh}`)}</dt>
-                        <dd lang={tiengChinh} data-nghia-chinh className={`font-display text-[calc(1.375rem*var(--type-scale))] leading-tight font-extrabold break-words ${tiengChinh === 'zh' ? 'font-zh' : ''}`}>
+                        <dd lang={tiengChinh} data-nghia-chinh className={`font-display text-headline leading-tight font-extrabold break-words ${tiengChinh === 'zh' ? 'font-zh' : ''}`}>
                             {chinh}
                         </dd>
                     </div>

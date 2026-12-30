@@ -14,7 +14,7 @@ import { CauThi } from './CauThi';
 export function DauTeil({ p, tieuDe }: { p: PhanThi; tieuDe: RefObject<HTMLHeadingElement | null> }) {
     return (
         <header className="flex flex-wrap items-baseline gap-x-2.5">
-            <h2 ref={tieuDe} tabIndex={-1} lang="de" className="font-display text-[1.3rem] leading-tight font-extrabold tracking-[-0.02em] outline-none">
+            <h2 ref={tieuDe} tabIndex={-1} lang="de" className="font-display text-title leading-tight font-extrabold tracking-[-0.02em] outline-none">
                 {p.teil ?? p.ten}
             </h2>
             {p.teil && p.ten && (

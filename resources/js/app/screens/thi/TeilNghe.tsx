@@ -95,7 +95,7 @@ export function TeilNghe({
                 ) : dangPhat ? (
                     <>
                         <div role="status">
-                            <b lang="de" className="block font-display text-[1.15rem] leading-tight font-extrabold">
+                            <b lang="de" className="block font-display text-title leading-tight font-extrabold">
                                 {tenNay}
                             </b>
                             <p className="text-label text-on-box-2">{p.lan > 1 ? t('thi.nghe.lan', { l: tt.l, n: p.lan }) : t('thi.nghe.motLan')}</p>
@@ -111,7 +111,7 @@ export function TeilNghe({
                 ) : (
                     <>
                         <div>
-                            <b className="block font-display text-[1.15rem] leading-tight font-extrabold">
+                            <b className="block font-display text-title leading-tight font-extrabold">
                                 {tiep ? (doan?.so != null ? t('thi.nghe.dungO', { ten: tenDoan(doan.so) }) : t('thi.nghe.dungGiua')) : t('thi.nghe.soDoan', { n: p.doan.length })}
                             </b>
                             <p className="text-label text-on-box-2">{p.lan > 1 ? t('thi.nghe.moiDoanHai') : t('thi.nghe.moiDoanMot')}</p>

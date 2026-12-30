@@ -171,7 +171,7 @@ export function XemChuong({ ds, viTri, laChuong, thamSo, dem, children, cuoi }: 
                             tabIndex={-1}
                             lang={muc.duc ? 'de' : undefined}
                             title={muc.phu ?? undefined}
-                            className="min-w-0 flex-1 text-headline leading-tight font-bold break-words outline-none min-[56rem]:text-[calc(2rem*var(--type-scale))]"
+                            className="min-w-0 flex-1 text-headline leading-tight font-bold break-words outline-none"
                         >
                             {muc.ten}
                         </h2>

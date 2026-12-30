@@ -99,13 +99,13 @@
     --font-hand: "Wix Madefor Display", "Be Vietnam Pro", system-ui, sans-serif;
     --font-zh: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
 
-    --text-display: calc(2.5rem * var(--type-scale));
+    --text-display: calc(2rem * var(--type-scale));
     --text-display--line-height: 1.1;
     --text-display--letter-spacing: -0.025em;
-    --text-headline: calc(1.625rem * var(--type-scale));
+    --text-headline: calc(1.25rem * var(--type-scale));
     --text-headline--line-height: 1.25;
     --text-headline--letter-spacing: -0.015em;
-    --text-title: calc(1.25rem * var(--type-scale));
+    --text-title: calc(1.0625rem * var(--type-scale));
     --text-title--line-height: 1.3;
     --text-body: calc(1rem * var(--type-scale));
     --text-body--line-height: 1.55;

@@ -144,7 +144,7 @@ function ToDe({ d }: { d: DeTomTat }) {
                     {t('deLuyen.soPhut', { n: d.minutes })}
                 </span>
             </span>
-            <h2 lang={d.mock || d.certificate ? 'de' : undefined} className="font-display text-headline leading-tight font-bold break-words hyphens-auto min-[56rem]:text-[calc(2rem*var(--type-scale))]">
+            <h2 lang={d.mock || d.certificate ? 'de' : undefined} className="font-display text-headline leading-tight font-bold break-words hyphens-auto">
                 {tach ? `${tach.ten} ${tach.so}` : d.title}
                 {d.module && `: ${TEN_DUC[d.module]}`}
             </h2>

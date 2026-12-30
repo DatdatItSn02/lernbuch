@@ -33,7 +33,7 @@ function tuTruyen(cua: Map<number | string, BaiDocTomTat>): KieuRieng {
                     <div className="rounded-lg border border-line bg-sheet p-4 shadow-raised md:p-7">
                         {b ? (
                             <>
-                                <h2 lang="de" className="font-display text-headline leading-tight font-bold break-words hyphens-auto min-[56rem]:text-[calc(2rem*var(--type-scale))]">
+                                <h2 lang="de" className="font-display text-headline leading-tight font-bold break-words hyphens-auto">
                                     {b.title}
                                 </h2>
                                 {b.teaser && (

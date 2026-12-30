@@ -103,7 +103,7 @@ test('bài ngữ pháp của khoá học: tên bài, mục lục có số, bản
     const mucLuc = page.getByRole('navigation', { name: 'Mục lục' });
     await expect(mucLuc.getByRole('link')).toHaveText([/Sie oder du\?/, /Das Verb/, /sein/]);
     await toiPhan(page, page.locator('[data-ghi-chu="meo"]').filter({ hasText: 'Laut lesen.' }));
-    await expect(page.getByRole('region', { name: /^Luyện bài này · \d+ câu$/ }).getByRole('link', { name: 'Làm bài tập' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Luyện tập bài này' }).getByRole('link', { name: 'Làm bài tập' })).toBeVisible();
     await kiem(page, info, 'bai-ngu-phap');
 
     // Đợt 27e: mở bài này từ trang 2 của bước Ngữ pháp, nút quay lại về đúng trang đó

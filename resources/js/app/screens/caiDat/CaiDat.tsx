@@ -63,7 +63,7 @@ export function CaiDat() {
         return (
             <div className="grid grid-cols-[21.25rem_minmax(0,38.75rem)] items-start gap-10 px-8">
                 <div className="sticky top-20">
-                    <h1 className="text-[calc(2.1rem*var(--type-scale))] leading-tight font-bold">{t('khung.caiDat')}</h1>
+                    <h1 className="text-headline leading-tight font-bold">{t('khung.caiDat')}</h1>
                     <DanhSach cac={cac} mo={mo} />
                     {nguoi === 'co' && <DangXuat />}
                 </div>

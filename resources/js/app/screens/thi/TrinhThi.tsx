@@ -483,7 +483,7 @@ function PhongLam({ de }: { de: DeThi }) {
         return (
             <PhongThi kyNang={laCuoi ? undefined : m.skill} ten={laCuoi ? t('thi.cham.tieuDe') : undefined} con={null} ray={ray} onThoat={moThoat}>
                 <TamGiay>
-                    <h1 ref={tieuDe} tabIndex={-1} className="font-display text-[1.75rem] leading-[1.12] font-extrabold tracking-[-0.02em] outline-none">
+                    <h1 ref={tieuDe} tabIndex={-1} className="font-display text-headline leading-tight font-extrabold tracking-[-0.02em] outline-none">
                         {gui.loi ? t('thi.gui.tieuDe') : laCuoi ? t('thi.gui.dangNop') : t('thi.gui.dangNopPhan', { ten: tenPhanThi })}
                     </h1>
                     {gui.loi ? (

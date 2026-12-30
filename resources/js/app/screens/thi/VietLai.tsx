@@ -115,7 +115,7 @@ export function TuKiemVietLai({ p, bai, onDoi, tieuDe }: { p: PhanVietLai; bai: 
     const tl = bai.tl[p.id] ?? {};
     return (
         <TamGiay rong coChan giua={false}>
-            <h2 ref={tieuDe} tabIndex={-1} lang="de" className="font-display text-[1.3rem] leading-tight font-extrabold tracking-[-0.02em] outline-none">
+            <h2 ref={tieuDe} tabIndex={-1} lang="de" className="font-display text-title leading-tight font-extrabold tracking-[-0.02em] outline-none">
                 {`${TEN_PHAN_THI[p.skill]} · ${p.teil ?? p.ten}`}
             </h2>
             <p className="mt-1 text-ink-2">{t('thi.vietLai.cach')}</p>
