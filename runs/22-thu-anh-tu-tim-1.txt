@@ -1,0 +1,13 @@
+workflow: thu-anh-tu  job: tim-1  status: success
+commit: d0daf5e0c78732085d25b38b137b4d7b00d4a6e5  ref: thu/anh-tu-vung  run: 52643170893
+
+
+----- cuối log -----
+tờ 1
+tờ 3
+tờ 5
+tờ 7
+tờ 9
+tờ 11
+tờ 13
+tờ 15
