@@ -109,7 +109,7 @@ test('khách làm đề thi thử A1 ở chế độ thi: bật AI chấm từ t
 
 test('khách ở Cài đặt: lời dặn dữ liệu dùng chung, không có đăng xuất, không có nhắc học', async ({ page }, info) => {
     await page.goto('/app/cai-dat/tai-khoan');
-    await expect(page.getByText(/Bạn đang xem thử với đủ tính năng, không cần đăng nhập/)).toBeVisible();
+    await expect(page.getByText(/Bạn đang xem thử với đầy đủ tính năng, không cần đăng nhập/)).toBeVisible();
     await expect(page.getByRole('button', { name: 'Lưu tên' })).toHaveCount(0);
     await chupDu(page, info, 'khach-cai-dat-tai-khoan');
 

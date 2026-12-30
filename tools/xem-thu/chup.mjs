@@ -12,7 +12,7 @@ const CO = {
 
 // Mỗi cảnh: tên ảnh, cỡ máy, đường dẫn trong app (d), các bước làm trước khi chụp.
 const NOI = '/noi/bo-de/lw-sp-goe-b1-01';
-const tra = async (p) => { const mo = p.getByRole('button', { name: /Mở câu hỏi/ }); if (await mo.isVisible()) await mo.click(); await p.getByText('Đúng', { exact: true }).click(); await p.getByRole('button', { name: 'Kiểm tra' }).click(); await p.getByRole('button', { name: 'Câu tiếp' }).click(); const thu = p.getByRole('button', { name: /Thu câu hỏi/ }); if (await thu.isVisible()) await thu.click(); await p.getByRole('button', { name: 'Tom', exact: true }).last().click(); };
+const tra = async (p) => { const mo = p.getByRole('button', { name: /Mở câu hỏi/ }); if (await mo.isVisible()) await mo.click(); await p.getByText('Đúng', { exact: true }).click(); await p.getByRole('button', { name: 'Kiểm tra' }).click(); await p.getByRole('button', { name: 'Câu tiếp' }).click(); const thu = p.getByRole('button', { name: /Thu gọn câu hỏi/ }); if (await thu.isVisible()) await thu.click(); await p.getByRole('button', { name: 'Tom', exact: true }).last().click(); };
 const CANH = [
     { ten: '1-hep-bai-tap', co: 'hep', d: '/bai-tap/lam?bo=x&thu-tu=1&n=20', buoc: async (p) => { await p.getByRole('textbox').tap(); await p.getByRole('textbox').fill('null eins'); } },
     { ten: '2-hep-doc', co: 'hep', d: '/doc/7', buoc: async (p) => { await p.getByRole('button', { name: /Mở câu hỏi/ }).click(); } },

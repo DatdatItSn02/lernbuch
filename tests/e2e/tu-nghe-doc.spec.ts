@@ -112,12 +112,12 @@ test('Chép chính tả "Im Café": có danh sách phím tắt và hàng tab; g�
     await o.click();
     await page.keyboard.type('Guten Abend');
     await page.keyboard.press('Enter');
-    await expect(page.getByText(/1 từ sai/)).toBeVisible();
+    await expect(page.getByText(/Sai 1 từ/)).toBeVisible();
     await kiem(page, info, 'chep-phim-tat');
     await o.press('Escape');
     await expect(o).toHaveValue('');
     await expect(o).toBeFocused();
-    await expect(page.getByText(/1 từ sai/)).toHaveCount(0);
+    await expect(page.getByText(/Sai 1 từ/)).toHaveCount(0);
     expect(loi).toEqual([]);
 });
 

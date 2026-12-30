@@ -83,7 +83,7 @@ test('thật, công tắc bật: Cài đặt có phần Gói ghi beta → màn G
     await phan.getByRole('link', { name: 'Xem quyền lợi của gói' }).click();
     await expect(page).toHaveURL(/\/app\/goi$/);
     // Đợt 17a: h1 là câu ở ảnh đầu trang; bảng so sánh gập
-    await expect(page.getByRole('heading', { level: 1, name: /^Đi hết lộ trình, tới / })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: /^Đi hết lộ trình, đến / })).toBeVisible();
     await expect(page.getByText(/đang miễn phí trong thời gian beta/)).toBeVisible();
     await page.getByText('Xem bảng so sánh đầy đủ').click();
     await expect(page.getByRole('table').getByRole('rowheader')).toHaveCount(12);

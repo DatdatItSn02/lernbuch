@@ -908,3 +908,11 @@ Mười ba chỗ người dùng nêu 29/12 01:17. Luật rút ra ở `DESIGN.md`
 - **Bài đọc** (`BaiDoc.tsx`): `?chang=tu|bai|hoi`. `CacTrang` đo từng đoạn rồi chia trang bằng `chiaTrang` (`lib/xepPhan.ts`); điện thoại không chia. Trên máy tính, khung câu hỏi đã mở thì giữ lại (ẩn) khi lật về bài.
 - **Câu hỏi trên máy tính** (`CauHoiCaTrang`, dùng cả ở nghe hiểu): `gomCau` ba câu một trang, câu ghép và xếp thứ tự đứng một mình. Test trình duyệt: `sangChang`, `hienCau`, `moCauHoi` ở `tests/e2e/tungCau.ts`.
 - Ảnh thẻ từ đợt 4 và hình tự vẽ: `docs/ke-hoach-anh-tu-vung.md` mục 10.
+
+## Câu chữ của giao diện (30/12, người dùng 10:46: dùng từ tự nhiên như người bản xứ)
+
+- Tiếng Việt: xưng "bạn", app là "Lernbuch" hay "chúng tôi", không xưng "mình". Báo lỗi có lối ra: "Chưa lưu được, bạn thử lại nhé." Không nối hai vế bằng dấu chấm phẩy. Đếm viết "Câu 2/7", không "Câu 2 trên 7".
+- Từ thống nhất: trình độ (không "cấp" khi đứng một mình), buổi học (không "phiên"), danh sách ôn (không "hàng ôn"), mức ghi nhớ (không "mức thuộc"), link (không "đường dẫn"), tính năng (không "chức năng"), âm thanh (không "audio"), sao chép (chép vào bộ nhớ máy), kích hoạt gói (không "mở gói"), tự kiểm tra (không "tự kiểm").
+- Tiếng Anh: viết kiểu Mỹ (practice, color, license), dùng dạng rút gọn (don't, you've), "sample answer" (không "model answer").
+- Lời dặn của câu gõ chữ theo đề (`nhanGo` ở `ChayBai.tsx`): có chỗ trống là "Điền vào chỗ trống", đề tiếng Việt hay tiếng Anh là "Dịch sang tiếng Đức", còn lại "Viết câu trả lời".
+- Trang giới thiệu và trang Hôm nay giữ nguyên chữ (nhóm `homNay`, `homNayL`, `hopThe`, `goi.baoTruoc`).

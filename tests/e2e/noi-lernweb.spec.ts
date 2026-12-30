@@ -92,7 +92,7 @@ test('đọc theo, nói dài, bộ đề nói', async ({ page }, info) => {
     await page.goto('/app/noi');
     await page.getByRole('link', { name: /^Mein Morgen/ }).click();
     await page.getByRole('button', { name: 'Bắt đầu nói' }).click();
-    await expect(page.getByText(/Đang chép .* · 17 từ/)).toBeVisible();
+    await expect(page.getByText(/Đang ghi .* · 17 từ/)).toBeVisible();
     await page.getByRole('button', { name: 'Dừng' }).click();
     await expect(page.getByText('Nội dung bạn đã nói', { exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Nộp cho AI chấm' }).click();

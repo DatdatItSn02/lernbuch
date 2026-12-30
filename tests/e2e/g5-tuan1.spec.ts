@@ -109,7 +109,7 @@ test('tạo bộ, thêm "das Brot", viết thẻ; tải bộ rồi mất mạng 
 
     // Tải bộ rồi mất mạng: phiên của bộ lập trên máy, đủ hai thẻ
     await page.getByRole('button', { name: /^Tải về máy:/ }).click();
-    await expect(page.getByRole('button', { name: /^Đã tải về máy 2 / })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('button', { name: /^Đã tải 2 .*về máy/ })).toBeVisible({ timeout: 30_000 });
     await expect.poll(() => page.evaluate(async () => !!(await caches.match('/app'))), { timeout: 30_000 }).toBe(true);
     await matMang(context, true);
     await page.goto(`/app/hoc?chu-de=bo-${id}`);

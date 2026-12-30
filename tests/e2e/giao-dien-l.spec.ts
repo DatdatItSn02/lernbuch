@@ -542,7 +542,7 @@ test('Chủ đề (đợt 27g): vuốt dải bìa (điện thoại) hay chọn �
 test('trang chủ đề, Tra từ, Sổ tay ở giao diện L: đạt WCAG, không tràn ở 320px', async ({ page }, info) => {
     await batL(page);
     await page.goto('/app/chu-de/banh-mi-tu-vung');
-    const doi = page.getByRole('button', { name: /^Đổi chế độ, đang là / });
+    const doi = page.getByRole('button', { name: /^Đổi chế độ, hiện là / });
     await expect(doi).toBeVisible();
     await doi.click();
     await expect(page.getByRole('navigation', { name: 'Chế độ học' }).getByRole('link')).toHaveCount(7);
@@ -795,7 +795,7 @@ async function hocHaiThe(page: Page) {
         await expect(page.getByRole('group', { name: 'Tự chấm' })).toBeVisible();
         await page.keyboard.press('3');
     }
-    await expect(page.getByRole('heading', { level: 1, name: /Hoàn thành buổi học|Xong chủ đề/ })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: /Hoàn thành buổi học|Hoàn thành chủ đề/ })).toBeVisible();
 }
 
 for (const theme of ['light', 'dark'] as const) {

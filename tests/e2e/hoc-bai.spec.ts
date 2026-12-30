@@ -85,7 +85,7 @@ test('Học tiếp vào trình học, đi từng bước tới Xong bài; bướ
     await expect(the).toHaveAttribute('aria-pressed', 'false');
     await page.keyboard.press('Enter');
     await page.keyboard.press('Enter');
-    await expect(page.getByText(/^Thẻ 1 trên/)).toBeVisible();
+    await expect(page.getByText(/^Thẻ 1\//)).toBeVisible();
     await page.keyboard.press('Space');
     await kiem(page, info, 'tu-vung');
     await page.getByRole('button', { name: 'Xem cả bảng từ' }).click();
@@ -125,7 +125,7 @@ test('Học tiếp vào trình học, đi từng bước tới Xong bài; bướ
     await expect(h1(page)).toHaveText('Xong bài');
     await expect(page.getByText(/^Còn \d+ bước chưa xong\./)).toBeVisible();
     await kiem(page, info, 'xong');
-    await page.getByRole('link', { name: /^Bài kế:/ }).click();
+    await page.getByRole('link', { name: /^Bài tiếp theo:/ }).click();
     await expect(page).toHaveURL(/\/app\/khoa-hoc\/K01\/S\d{2}\/hoc$/);
     expect(new URL(page.url()).pathname).not.toBe(baiNay);
 
