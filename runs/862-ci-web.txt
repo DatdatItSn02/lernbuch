@@ -1,0 +1,22 @@
+workflow: ci  job: web  status: cancelled
+commit: 487e2933ccd266b9e463457c0c09594e21cb312f  ref: work/may-ao  run: 52707342615
+
+✔ Kiểm kiểu TypeScript
+✔ ESLint
+✔ npm audit (lỗ hổng mức cao của gói chạy trên trình duyệt)
+
+----- cuối log -----
+::group::Kiểm kiểu TypeScript
+✔ Kiểm kiểu TypeScript
+::endgroup::
+::group::ESLint
+✔ ESLint
+::endgroup::
+::group::npm audit (lỗ hổng mức cao của gói chạy trên trình duyệt)
+found 0 vulnerabilities
+✔ npm audit (lỗ hổng mức cao của gói chạy trên trình duyệt)
+::endgroup::
+::group::Vitest
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.1 [39m[90m/home/runner/work/lernbuch/lernbuch[39m
+
