@@ -18,7 +18,15 @@ const hoaDau = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
 /** Cao hơn chừng này (px, cột 540) thì trên máy tính chữ chảy thành hai cột. */
 const HAI_COT = 520;
 /** Các khối của bài không bị cắt đôi giữa hai cột. */
-const LOP_HAI_COT = "lg:columns-2 lg:gap-x-10 lg:[&>*]:break-inside-avoid lg:[&>[data-bang-rong]]:[column-span:all]";
+const LOP_HAI_COT = "lg:columns-2 lg:gap-x-10 lg:[&>*]:break-inside-avoid";
+/**
+ * Chữ chảy hai cột chỉ khi có nhiều đoạn chữ và không có bảng: bảng rộng chen giữa thì chữ trên, dưới bảng dồn thành cục nửa màn, nửa kia
+ * trống (người dùng 30/12 14:29). Còn lại thì chữ trải hết bề ngang khung.
+ */
+const haiCot = (body: string) => {
+    const k = soanMd(body);
+    return uocCao(body) > HAI_COT && k.length > 3 && !k.some((x) => x.kieu === "bang");
+};
 const TO = "rounded-lg lg:border lg:border-line lg:bg-sheet lg:p-6 lg:shadow-sheet";
 
 /**
@@ -65,7 +73,7 @@ export function BuocNoiDung({
                 ) : (
                     !khoi.set && (
                         <div className={TO}>
-                            <VanBanMd chu={khoi.body} lang="de" className={uocCao(khoi.body) > HAI_COT && soanMd(khoi.body).length > 2 ? LOP_HAI_COT : "lg:mx-auto lg:max-w-[44rem]"} />
+                            <VanBanMd chu={khoi.body} lang="de" className={haiCot(khoi.body) ? LOP_HAI_COT : undefined} />
                         </div>
                     )
                 ))}
@@ -101,10 +109,9 @@ function CacDiem({ kieu, ds }: { kieu: string; ds: TrangHoc[] }) {
             </div>
         );
     }
-    const dai = uocCao(p.body) > HAI_COT;
     // Bảng chữ cái, bảng âm: các ô nghe trải hết bề ngang
     if ((am && /^\s*\|/m.test(p.body)) || (nguPhap && coBangCap(p.body))) return than(p);
-    return <div className={TO}>{than(p, dai ? LOP_HAI_COT : "lg:mx-auto lg:max-w-[44rem]")}</div>;
+    return <div className={TO}>{than(p, haiCot(p.body) ? LOP_HAI_COT : "")}</div>;
 }
 
 /** Bộ bài tập đã làm (hay bài tự kiểm có mức đạt): ảnh chương, số câu đúng thật lớn, ôn câu sai. Bộ chưa làm thì vào thẳng câu đầu. */

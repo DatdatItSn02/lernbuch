@@ -78,7 +78,15 @@ describe('Bài đọc nhập (Đức–Anh đợt 4)', () => {
         const cacTu = () => khoi.getAllByRole('listitem').map((x) => x.querySelector('[lang="de"]')?.textContent);
         expect(cacTu()).toEqual(['der See', 'Wort 0', 'Wort 1', 'Wort 2', 'Wort 3', 'Wort 4', 'Wort 5', 'Wort 6', 'Wort 7', 'Wort 8']);
         expect(khoi.queryByText('ein Wort')).toBeNull();
+        // Người dùng 30/12 14:29: mở hết từ thì ảnh nhường chỗ (trước đó bị kéo dãn), thu lại thì ảnh trở về
+        const anh = () => document.querySelectorAll('.lb-doi img').length;
+        expect(anh()).toBe(1);
         fireEvent.click(khoi.getByRole('button', { name: 'Xem cả 11 từ' }));
+        expect(anh()).toBe(0);
+        fireEvent.click(screen.getByRole('button', { name: 'Thu gọn' }));
+        expect(anh()).toBe(1);
+        expect(cacTu()).toHaveLength(10);
+        fireEvent.click(screen.getByRole('button', { name: 'Xem cả 11 từ' }));
         expect(cacTu()).toHaveLength(11);
         expect(khoi.getByText('ein Wort').getAttribute('lang')).toBe('de');
         fireEvent.click(screen.getByRole('button', { name: 'Đọc bài' }));

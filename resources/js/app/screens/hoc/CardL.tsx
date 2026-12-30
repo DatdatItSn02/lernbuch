@@ -86,8 +86,8 @@ export function CardL(props: CardProps) {
                                         ))}
                                         {nghia.length === 0 && <p className="text-ink-2">{t('hoc.tatNghia')}</p>}
                                     </div>
+                                    <MeoGiong the={card} className="mt-3" />
                                     <div className="text-left">
-                                        <MeoGiong the={card} className="mt-4" />
                                         <GiaiThich chu={card.explain} />
                                         {example && (
                                             <div className="mt-3 flex items-center gap-3 rounded-md bg-sunken p-2.5">
@@ -123,9 +123,9 @@ export function CardL(props: CardProps) {
             </main>
 
             <footer className="sticky bottom-0 z-10 border-t border-line bg-sheet pb-[env(safe-area-inset-bottom)]">
-                <div className="mx-auto max-w-[640px] px-4 py-3 lg:max-w-[60rem]">
+                <div className="mx-auto max-w-[640px] px-4 py-2 lg:max-w-[44rem]">
                     {reviewing ? (
-                        <button type="button" onClick={props.onBack} className="flex min-h-14 w-full items-center justify-center gap-3 rounded-md border-[1.5px] border-line-strong bg-sheet font-bold hover:bg-sunken">
+                        <button type="button" onClick={props.onBack} className="flex min-h-11 w-full items-center justify-center gap-3 rounded-md border-[1.5px] border-line-strong bg-sheet font-bold hover:bg-sunken">
                             {t('hoc.veTheDangHoc')} <Kbd>{t('phim.space')}</Kbd>
                         </button>
                     ) : !revealed ? (
@@ -133,7 +133,7 @@ export function CardL(props: CardProps) {
                             ref={revealRef}
                             type="button"
                             onClick={props.onReveal}
-                            className="flex min-h-14 w-full items-center justify-center gap-3 rounded-md bg-nhan text-title font-bold text-on-nhan transition-colors duration-200 hover:bg-nhan-strong"
+                            className="flex min-h-11 w-full items-center justify-center gap-3 rounded-md bg-nhan text-body font-bold text-on-nhan transition-colors duration-200 hover:bg-nhan-strong"
                         >
                             {t('hoc.latThe')} <Kbd>{t('phim.space')}</Kbd>
                         </button>
@@ -145,9 +145,9 @@ export function CardL(props: CardProps) {
                                         type="button"
                                         onClick={() => props.onGrade(g.id)}
                                         aria-keyshortcuts={g.key}
-                                        className={`flex min-h-16 flex-col items-center justify-center rounded-md border-[1.5px] border-transparent px-1 transition-colors duration-200 ${MAU_CHAM[g.id]}`}
+                                        className={`flex min-h-11 flex-col items-center justify-center rounded-md border-[1.5px] border-transparent px-1 leading-tight sm:flex-row sm:gap-2 transition-colors duration-200 ${MAU_CHAM[g.id]}`}
                                     >
-                                        <span className="font-bold">{g.label}</span>
+                                        <span className="text-label font-bold">{g.label}</span>
                                         <span className="text-label whitespace-nowrap tabular-nums max-[24rem]:text-[0.8125rem] max-[24rem]:tracking-tight">
                                             {props.onLai ? (g.id === 'quen' ? t('hoc.latNua') : t('hoc.xong')) : formatInterval(xemTruoc({ ...card, box: level }, g.id, bayGio, props.muiGio).intervalDays)}{' '}
                                             <Kbd>{g.key}</Kbd>

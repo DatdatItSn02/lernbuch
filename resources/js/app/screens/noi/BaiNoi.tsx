@@ -263,7 +263,7 @@ function NoiDe({ de, taiLai }: { de: DeNoiChiTiet; taiLai: () => void }) {
     // Đợt 18e: máy không chấm được thì vẫn nói, ghi và nghe lại
     const tuGhi = (cau: Khoa) => (
         <>
-            <p className="max-w-prose text-ink-2">{t(cau)}</p>
+            <p className="text-ink-2">{t(cau)}</p>
             {coMicro() && (
                 <div className="mt-3">
                     <GhiNgheLai toiDaGiay={de.max_seconds} mau={de.sample ? { chu: de.sample } : null} />
@@ -461,7 +461,7 @@ function KetQua({ luot }: { luot: LuotNoi }) {
             </div>
             <div>
                 <h3 className="font-bold">{t('baiNoi.ngheDuoc')}</h3>
-                <p lang="de" className="mt-1 max-w-prose">
+                <p lang="de" className="mt-1">
                     {luot.transcript}
                 </p>
             </div>
@@ -485,7 +485,7 @@ function KetQua({ luot }: { luot: LuotNoi }) {
             )}
             <div>
                 <h3 className="font-bold">{t('baiNoi.noiDung')}</h3>
-                <p className="mt-1 max-w-prose">{luot.content}</p>
+                <p className="mt-1">{luot.content}</p>
             </div>
             <div>
                 <h3 className="font-bold">{t('baiNoi.cacLoi')}</h3>
@@ -493,7 +493,7 @@ function KetQua({ luot }: { luot: LuotNoi }) {
             </div>
             <div>
                 <h3 className="font-bold">{t('baiNoi.daSua')}</h3>
-                <p lang="de" className="mt-1 max-w-prose">
+                <p lang="de" className="mt-1">
                     {luot.corrected}
                 </p>
             </div>
@@ -503,13 +503,13 @@ function KetQua({ luot }: { luot: LuotNoi }) {
                     {CAC_CACH.map(([k, ten]) => (
                         <div key={k} className="py-3">
                             <h4 className="font-semibold">{t(ten)}</h4>
-                            <p lang="de" className="mt-1 max-w-prose">
+                            <p lang="de" className="mt-1">
                                 {luot.versions[k].de}
                             </p>
                             <div className="mt-2">
                                 <AudioButton text={luot.versions[k].de} label={t('baiNoi.nghe', { muc: t(ten) })} />
                             </div>
-                            <p className="mt-2 max-w-prose text-ink-2">{luot.versions[k].vi}</p>
+                            <p className="mt-2 text-ink-2">{luot.versions[k].vi}</p>
                         </div>
                     ))}
                 </div>

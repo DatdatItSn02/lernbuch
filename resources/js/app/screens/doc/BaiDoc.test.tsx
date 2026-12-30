@@ -70,7 +70,8 @@ describe('Bài đọc: một bài', () => {
         expect(screen.getByRole('heading', { level: 1 }).getAttribute('lang')).toBe('de');
         expect(screen.getByText('A1 · Truyện · 68 từ')).toBeTruthy();
         expect(screen.getByText('Anna kauft ein.')).toBeTruthy();
-        expect(screen.getByText('Bấm vào một từ để tra nghĩa.')).toBeTruthy();
+        // Người dùng 30/12 14:29: bỏ dòng dặn, chữ trong bài vẫn bấm được
+        expect(screen.queryByText('Bấm vào một từ để tra nghĩa.')).toBeNull();
         const doan = screen.getAllByRole('group', { name: 'Bấm vào một từ trong câu để tra nghĩa.' });
         expect(doan).toHaveLength(2);
         fireEvent.click(within(doan[1]).getByRole('button', { name: 'Brötchen' }));

@@ -406,7 +406,7 @@ function SoSanh({ truoc, sau }: { truoc: BaiNop; sau: BaiNop }) {
             {manh.length > 0 && (
                 <div className="mt-4">
                     <h4 className="font-semibold">{t('baiViet.chuDoi')}</h4>
-                    <p lang="de" className="mt-1 max-w-prose leading-relaxed">
+                    <p lang="de" className="mt-1 leading-relaxed">
                         {manh.map((m, i) => (
                             <span key={i}>
                                 {i > 0 && ' '}

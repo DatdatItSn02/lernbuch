@@ -1,0 +1,57 @@
+/*
+ * Bản thử màu "đêm sương" (30/12/2026), CHƯA dùng trong app: tiêm vào trang để chụp mô phỏng. Màu lấy từ bốn artifact của người dùng
+ * (MIXUP DEUTSCH, Gespräche, Wörte, Grammatik). Mỗi nhóm trang một tông, đặt bằng data-tong trên <html>:
+ *   cham (xanh chàm): lộ trình, đề luyện, tài khoản; reu (xanh rêu): nghe, nói, đọc, viết, hội thoại;
+ *   man (mận): từ vựng, thẻ, tra từ; nau (nâu gỗ): ngữ pháp, bài tập, động từ.
+ * Trang giới thiệu và trang Hôm nay không đặt data-tong nên giữ nguyên. Màu der, die, das giữ nghĩa, chỉ dịu bớt.
+ */
+html[data-tong] {
+    --s-bg: #edf0f6; --s-card: #f8f9fc; --s-soft: #e2e7f1; --s-line: #cbd3e2; --s-ink: #151d2e; --s-mute: #4f5b73; --s-haupt: #2b4478; --s-auf: #fff; --s-mark: #dfe6f6;
+    --d-bg: #0b101d; --d-card: #121a2b; --d-soft: #1a2439; --d-line: #2a3650; --d-ink: #eceef4; --d-mute: #a7b2c8; --d-haupt: #b9c9ec; --d-auf: #0f1728; --d-mark: #2c3d63;
+}
+html[data-tong="reu"] {
+    --s-bg: #ebf0ed; --s-card: #f7faf8; --s-soft: #dde7e2; --s-line: #c4d3cc; --s-ink: #12201d; --s-mute: #4b5f59; --s-haupt: #1f5549; --s-mark: #d2e6dd;
+    --d-bg: #091112; --d-card: #101b1c; --d-soft: #182729; --d-line: #28393a; --d-ink: #ecefeb; --d-mute: #a3b5b0; --d-haupt: #b3d6c8; --d-auf: #0b1a17; --d-mark: #254643;
+}
+html[data-tong="man"] {
+    --s-bg: #f4eef2; --s-card: #fcf9fb; --s-soft: #eadfe6; --s-line: #d9c8d3; --s-ink: #271826; --s-mute: #69556a; --s-haupt: #6d3355; --s-mark: #efdbe5;
+    --d-bg: #120c15; --d-card: #1b131f; --d-soft: #281c2d; --d-line: #3c2d42; --d-ink: #f3ecef; --d-mute: #b9a8b8; --d-haupt: #e4bcc7; --d-auf: #241019; --d-mark: #4a3047;
+}
+html[data-tong="nau"] {
+    --s-bg: #f5f0e8; --s-card: #fdfaf5; --s-soft: #ebe2d4; --s-line: #dacdb9; --s-ink: #2a1e13; --s-mute: #6c5a47; --s-haupt: #76471b; --s-mark: #f0e0c8;
+    --d-bg: #130e0a; --d-card: #1d1611; --d-soft: #2a2019; --d-line: #403226; --d-ink: #f3ece2; --d-mute: #bcac9a; --d-haupt: #e6c08f; --d-auf: #23160a; --d-mark: #4c3823;
+}
+
+/* Bản sáng */
+html[data-tong] {
+    --color-paper: var(--s-bg); --color-sheet: var(--s-card); --color-sunken: var(--s-soft); --color-line: var(--s-line); --color-line-strong: color-mix(in oklab, var(--s-mute) 72%, var(--s-line));
+    --color-ink: var(--s-ink); --color-ink-2: var(--s-mute); --color-ink-3: var(--s-mute);
+    --color-tim: var(--s-haupt); --color-tim-strong: color-mix(in oklab, var(--s-haupt) 82%, #000); --color-tim-tint: var(--s-mark); --color-on-tim: var(--s-auf);
+    --color-nhan: var(--s-haupt); --color-nhan-strong: color-mix(in oklab, var(--s-haupt) 82%, #000); --color-on-nhan: var(--s-auf);
+    --color-pen: var(--s-haupt); --color-pen-tint: var(--s-mark);
+    --color-box: var(--d-card); --color-on-box: var(--d-ink); --color-box-2: var(--d-soft); --color-on-box-2: var(--d-mute);
+    --color-success-ink: #2c6b4f; --color-danger: #93362e; --color-danger-tint: #efd4d0; --color-focus: var(--s-haupt);
+    --color-der: #2f5a9b; --color-die: #96305f; --color-das: #27694f; --color-plural: #7d5418;
+    --color-der-nen: #dbe5f4; --color-die-nen: #f1dbe5; --color-das-nen: #d4e6dc;
+    --color-gp-verb: var(--s-haupt); --color-gp-verb-nen: var(--s-mark); --color-gp-meo: #24553f; --color-gp-meo-nen: #d9e8de; --color-gp-chu-y: #7a451c; --color-gp-chu-y-nen: #f0e0c8; --color-gp-nho: #2b4478; --color-gp-nho-nen: #dfe6f6;
+    --color-but-da: var(--s-mark);
+    --shadow-sheet: 0 1px 2px rgb(10 16 30 / 0.05); --shadow-raised: 0 10px 30px -18px rgb(10 16 30 / 0.45);
+}
+
+/* Bản tối */
+html[data-tong][data-theme="dark"] {
+    --color-paper: var(--d-bg); --color-sheet: var(--d-card); --color-sunken: var(--d-soft); --color-line: var(--d-line); --color-line-strong: color-mix(in oklab, var(--d-mute) 55%, var(--d-line));
+    --color-ink: var(--d-ink); --color-ink-2: var(--d-mute); --color-ink-3: var(--d-mute);
+    --color-tim: var(--d-haupt); --color-tim-strong: color-mix(in oklab, var(--d-haupt) 85%, #fff); --color-tim-tint: var(--d-mark); --color-on-tim: var(--d-auf);
+    --color-nhan: var(--d-haupt); --color-nhan-strong: color-mix(in oklab, var(--d-haupt) 85%, #fff); --color-on-nhan: var(--d-auf);
+    --color-pen: var(--d-haupt); --color-pen-tint: var(--d-mark);
+    --color-success-ink: #8fcbb0; --color-danger: #eaa79d; --color-danger-tint: #56302f; --color-focus: var(--d-haupt);
+    --color-der: #9dbdf0; --color-die: #eba3c4; --color-das: #8fcbb0; --color-plural: #e3bd85;
+    --color-der-nen: #1f2f4e; --color-die-nen: #46263a; --color-das-nen: #1f3d33;
+    --color-gp-verb: var(--d-haupt); --color-gp-verb-nen: var(--d-mark); --color-gp-meo: #a9d9c2; --color-gp-meo-nen: #1d382f; --color-gp-chu-y: #e6c08f; --color-gp-chu-y-nen: #453220; --color-gp-nho: #b9c9ec; --color-gp-nho-nen: #263554;
+    --color-but-da: var(--d-mark);
+}
+
+/* Khối nền trầm (ảnh, cột bước) ở bản sáng: nút và số trên đó dùng màu nhấn của bản tối */
+html[data-tong]:not([data-theme="dark"]) :is(.bg-box, [data-cot-buoc], [data-may-phat]) { --color-nhan: var(--d-haupt); --color-nhan-strong: color-mix(in oklab, var(--d-haupt) 85%, #fff); --color-on-nhan: var(--d-auf); --color-pen: var(--d-haupt); }
+html[data-tong] :is(.shadow-sheet, .shadow-raised) { border-color: var(--color-line); }

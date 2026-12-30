@@ -46,7 +46,7 @@ export function KhoiNoi({ ds }: { ds: Khoi[] }) {
                             <Nhan l={k.l} />
                             <p
                                 lang="de"
-                                className="mt-1 max-w-prose whitespace-pre-line"
+                                className="mt-1 whitespace-pre-line"
                             >
                                 {k.t}
                             </p>
@@ -91,7 +91,7 @@ export function KhoiNoi({ ds }: { ds: Khoi[] }) {
                                 {k.i.map((x, j) => (
                                     <div key={j}>
                                         <dt className="font-semibold">{x.q}</dt>
-                                        <dd className="max-w-prose">{x.a}</dd>
+                                        <dd>{x.a}</dd>
                                     </div>
                                 ))}
                             </dl>
@@ -102,7 +102,7 @@ export function KhoiNoi({ ds }: { ds: Khoi[] }) {
                             <Nhan l={k.l} title={k.title} />
                             <ul lang="de" className="mt-1 space-y-1">
                                 {k.turns.map((x, j) => (
-                                    <li key={j} className="max-w-prose">
+                                    <li key={j}>
                                         <span className="font-bold">
                                             {x.s}:
                                         </span>{" "}

@@ -63,8 +63,8 @@ export function MeoGiong({ the, className = '' }: { the: Pick<TheTomTat, 'articl
     const cau = cauMeo(the.gender_tip, the.article);
     if (cau === null) return null;
     return (
-        <span data-meo-giong className={`flex items-start gap-2.5 rounded-md bg-gp-meo-nen px-3 py-2.5 text-left text-body leading-snug font-normal text-ink ${className}`}>
-            <Lightbulb size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-gp-meo" />
+        <span data-meo-giong className={`inline-flex max-w-full items-start gap-1.5 rounded-sm bg-gp-meo-nen px-2 py-1 text-left text-label leading-snug font-normal text-ink ${className}`}>
+            <Lightbulb size={14} aria-hidden="true" className="mt-0.5 shrink-0 text-gp-meo" />
             <span className="min-w-0 break-words">
                 <span className="sr-only">{t('meoGiong.nhan')} </span>
                 {cau}

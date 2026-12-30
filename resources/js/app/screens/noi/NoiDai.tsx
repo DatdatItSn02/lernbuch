@@ -183,7 +183,7 @@ export function NoiDai({ de }: { de: DeNoiChiTiet }) {
                 </h2>
                 {!mayCham ? (
                     <>
-                        <p className="mt-2 max-w-prose text-ink-2">
+                        <p className="mt-2 text-ink-2">
                             {t(
                                 !chepDuoc
                                     ? "baiNoi.khongChep"
@@ -255,7 +255,7 @@ export function NoiDai({ de }: { de: DeNoiChiTiet }) {
                                 </p>
                                 <p
                                     lang="de"
-                                    className="mt-1 max-w-prose rounded-md bg-sunken px-3 py-2 whitespace-pre-line"
+                                    className="mt-1 rounded-md bg-sunken px-3 py-2 whitespace-pre-line"
                                 >
                                     {tt.chu}
                                 </p>
@@ -385,7 +385,7 @@ function KetQuaDai({ luot }: { luot: LuotNoi }) {
             {luot.summary && (
                 <div>
                     <h3 className="font-bold">{t("baiViet.nhanXet")}</h3>
-                    <p className="mt-1 max-w-prose">{luot.summary}</p>
+                    <p className="mt-1">{luot.summary}</p>
                 </div>
             )}
             <div>
@@ -403,7 +403,7 @@ function KetQuaDai({ luot }: { luot: LuotNoi }) {
                     <h3 className="font-bold">{t("baiViet.daSua")}</h3>
                     <p
                         lang="de"
-                        className="mt-1 max-w-prose whitespace-pre-line"
+                        className="mt-1 whitespace-pre-line"
                     >
                         {luot.corrected}
                     </p>
@@ -423,7 +423,7 @@ function KetQuaDai({ luot }: { luot: LuotNoi }) {
                 <summary className="lb-gap inline-flex min-h-11 cursor-pointer items-center font-semibold">
                     {t("baiNoi.banChep")}
                 </summary>
-                <p lang="de" className="mt-1 max-w-prose whitespace-pre-line">
+                <p lang="de" className="mt-1 whitespace-pre-line">
                     {luot.transcript}
                 </p>
             </details>

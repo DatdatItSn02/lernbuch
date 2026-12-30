@@ -348,3 +348,14 @@ Người dùng 30/12 11:54 và 11:58: chữ không được ngắt giữa từ, 
 - Thẻ từ: từ 28px, nghĩa 17px, câu ví dụ 15px; thẻ rộng ra để câu nằm một dòng. Mỗi thẻ một câu ví dụ.
 - Lùi, tới bằng mũi tên dưới thẻ; không có câu dặn, câu hỏi hay thông báo lên mức giữa phiên.
 - Quét bằng `tools/soat-giao-dien/cuon.mjs` trước khi giao: không được có khung cuộn, chữ bị ngắt, trang tràn ngang.
+
+### Sửa 30/12 lần năm: có chỗ thì dùng hết
+
+Người dùng 30/12 14:29: chữ "để thành 1 cục" trong khi bên cạnh còn trống, "có không gian thì phải tận dụng".
+
+- Chữ của bài (đoạn văn, Mẹo, ghi chú, đề, bài mẫu) dài hết bề ngang khung chứa nó. Không đặt `max-w-prose` hay bề rộng riêng cho một đoạn chữ nằm trong khung rộng hơn. Khung quá rộng thì thu cả khung (`--lam-max`), không thu riêng chữ.
+- Chỉ chia hai cột chữ khi bài cao, trên ba khối và không có bảng (`haiCot`, `BuocNoiDung.tsx`).
+- Ảnh đứng cạnh một danh sách giữ chiều cao của nó. Danh sách mở dài ra thì ảnh nhường chỗ, không kéo dãn theo.
+- Phần phụ (mẹo giống từ, bốn nút chấm) cỡ nhỏ, một hàng, cao tối thiểu 44px.
+- Không ghi câu dặn cách bấm chữ để tra.
+- `tools/soat-giao-dien/cuon.mjs` in thêm `phi`: đoạn chữ xuống dòng trong khi khung còn trống từ 140px. Bong bóng hội thoại và gạch đầu dòng ngắn là chủ ý.

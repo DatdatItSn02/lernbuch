@@ -182,26 +182,10 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
             <div className={`${nay === 'hoi' && rong ? KHUNG.replace('60rem', 'var(--lam-max)') : KHUNG} ${nay === 'hoi' ? 'lb-chua-ngan' : ''}`}>
                 {dauBai}
                 {nay === 'tu' && bai.glossary && (
-                    <div className="lb-doi lg:grid lg:grid-cols-[18rem_minmax(0,1fr)]">
-                        <div className="relative h-40 overflow-hidden lg:h-auto lg:min-h-96">
-                            <BiaLon b={biaBaiDoc(bai.code) ?? bia('lt-doc')} nhan="" sizes="(min-width: 64rem) 18rem, 100vw" uuTien />
-                        </div>
-                        <div className="flex flex-col p-5 lg:p-6">
-                            {bai.objective && (
-                                <p className="mb-3 text-ink-2">
-                                    {t('doc.mucTieu')} <span lang={tiengDich(bai.objective)}>{bai.objective}</span>
-                                </p>
-                            )}
-                            <TuTruocKhiDoc ds={bai.glossary} />
-                            <button type="button" onClick={() => sangChang('bai')} className={`${NUT_CHINH} mt-5 self-end max-lg:w-full`}>
-                                {t('doc.vaoBai')}
-                                <ArrowRight size={18} aria-hidden="true" />
-                            </button>
-                        </div>
-                    </div>
+                    <ChangTu bai={bai} ds={bai.glossary} khiVaoBai={() => sangChang('bai')} />
                 )}
                 {nay === 'bai' && (
-                    <ChangBai bai={bai} rong={rong} daDoc={daDoc}>
+                    <ChangBai bai={bai} rong={rong}>
                         <Nguon bai={bai} />
                         <div className="mt-6 flex flex-wrap items-center justify-end gap-2">
                             {!khach && (
@@ -254,8 +238,37 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
     );
 }
 
+/**
+ * Chặng từ cần biết: ảnh của bài đứng bên trái, cao cố định. Mở hết bảng từ thì ảnh nhường chỗ, danh sách trải cả bề ngang khung
+ * (30/12: trước đó ảnh bị kéo dãn theo danh sách).
+ */
+function ChangTu({ bai, ds, khiVaoBai }: { bai: BaiDocChiTiet; ds: MucTuDoc[]; khiVaoBai: () => void }) {
+    const [het, datHet] = useState(false);
+    return (
+        <div className={`lb-doi ${het ? '' : 'lg:grid lg:grid-cols-[18rem_minmax(0,1fr)]'}`}>
+            {!het && (
+                <div className="relative h-40 overflow-hidden lg:h-full lg:min-h-96">
+                    <BiaLon b={biaBaiDoc(bai.code) ?? bia('lt-doc')} nhan="" sizes="(min-width: 64rem) 18rem, 100vw" uuTien />
+                </div>
+            )}
+            <div className="flex flex-col p-5 lg:p-6">
+                {bai.objective && (
+                    <p className="mb-3 text-ink-2">
+                        {t('doc.mucTieu')} <span lang={tiengDich(bai.objective)}>{bai.objective}</span>
+                    </p>
+                )}
+                <TuTruocKhiDoc ds={ds} het={het} datHet={datHet} />
+                <button type="button" onClick={khiVaoBai} className={`${NUT_CHINH} mt-5 self-end max-lg:w-full`}>
+                    {t('doc.vaoBai')}
+                    <ArrowRight size={18} aria-hidden="true" />
+                </button>
+            </div>
+        </div>
+    );
+}
+
 /** Chặng đọc bài: nút nghe cả bài; đang nghe thì câu đang đọc tô sáng, tự lật sang trang có câu đó, máy phát nằm ở đáy. */
-function ChangBai({ bai, rong, daDoc, children }: { bai: BaiDocChiTiet; rong: boolean; daDoc: boolean; children: ReactNode }) {
+function ChangBai({ bai, rong, children }: { bai: BaiDocChiTiet; rong: boolean; children: ReactNode }) {
     const cau = useMemo(() => cauCuaBaiDoc(bai.paragraphs), [bai.paragraphs]);
     const may = useNgheCaBai(cau.map((c) => c.text));
     const { dangPhat, daPhat } = may;
@@ -264,11 +277,10 @@ function ChangBai({ bai, rong, daDoc, children }: { bai: BaiDocChiTiet; rong: bo
     const sang = useMemo(() => (nay ? { doan: nay.doan, tu: nay.tu, den: nay.den } : null), [nay]);
     return (
         <article aria-label={bai.title} className="lb-doi [--day-may:calc(4rem+env(safe-area-inset-bottom))] md:[--day-may:0px]">
-            <div className="mx-auto max-w-[45rem] px-5 py-5 lg:px-6">
+            <div className="px-5 py-5 lg:px-8">
                 {bai.intro && <p className="mb-3 text-ink-2">{bai.intro}</p>}
                 <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
                     <NutNgheCaBai may={may} nhan={t('nghe.ngheBaiDoc')} />
-                    {!daDoc && <p className="min-w-0 flex-1 basis-52 text-label text-ink-2">{t('doc.bamDeTra')}</p>}
                 </div>
                 <CacTrang doan={bai.paragraphs} tru={bai.intro ? 410 : 350} rong={rong} sang={sang} theoGiong phim />
                 {children}
@@ -364,8 +376,7 @@ function CacTrang({ doan, tru, rong, sang, phim = false, theoGiong = false }: { 
 const TU_SAN = 10;
 
 /** Từ của bài, xem trước khi đọc. Từ trọng tâm đứng trước; bấm một dòng là nghe. Định nghĩa tiếng Đức chỉ hiện khi mở hết. */
-function TuTruocKhiDoc({ ds }: { ds: MucTuDoc[] }) {
-    const [het, setHet] = useState(false);
+function TuTruocKhiDoc({ ds, het, datHet }: { ds: MucTuDoc[]; het: boolean; datHet: (x: boolean) => void }) {
     const { dang, phat, loi } = useNghe();
     const xep = [...ds.filter((m) => m.focus), ...ds.filter((m) => !m.focus)];
     const con = xep.length - TU_SAN;
@@ -374,12 +385,12 @@ function TuTruocKhiDoc({ ds }: { ds: MucTuDoc[] }) {
             <div className="flex min-h-11 items-center justify-between gap-3">
                 <h2 className="font-bold">{t('doc.tuCanBiet')}</h2>
                 {con > 0 && (
-                    <button type="button" aria-expanded={het} onClick={() => setHet((x) => !x)} className="min-h-11 rounded-md px-2 text-label font-bold underline underline-offset-2">
+                    <button type="button" aria-expanded={het} onClick={() => datHet(!het)} className="min-h-11 rounded-md px-2 text-label font-bold underline underline-offset-2">
                         {het ? t('doc.thuTu') : t('doc.hienHetTu', { n: so(ds.length) })}
                     </button>
                 )}
             </div>
-            <ul className="grid gap-x-6 sm:grid-cols-2">
+            <ul className={`grid gap-x-6 sm:grid-cols-2 ${het ? 'lg:grid-cols-3' : ''}`}>
                 {(het ? xep : xep.slice(0, TU_SAN)).map((m) => (
                     <li key={m.de} className="border-t border-line">
                         <button

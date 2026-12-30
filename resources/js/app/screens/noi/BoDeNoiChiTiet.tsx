@@ -157,7 +157,7 @@ function Phan({
             {/* Màn rất rộng: đề và thẻ gợi ý bên trái, ghi âm bên phải */}
             <div className="xl:grid xl:grid-cols-2 xl:gap-8">
                 <div className="min-w-0">
-                    <p lang="de" className="mt-2 max-w-prose whitespace-pre-line">
+                    <p lang="de" className="mt-2 whitespace-pre-line">
                         {p.instructions}
                     </p>
                     {p.target_minutes !== null && (
@@ -293,7 +293,7 @@ function KetQuaTuChamBo({
                 {t("boDeNoi.ketQuaTuCham")}
             </h2>
             {bang.guide && (
-                <p lang={tiengDich(bang.guide)} className="mt-2 max-w-prose text-ink-2">
+                <p lang={tiengDich(bang.guide)} className="mt-2 text-ink-2">
                     {bang.guide}
                 </p>
             )}
@@ -313,7 +313,7 @@ function KetQuaTuChamBo({
             </p>
             <p className="mt-1 text-label text-ink-2">{t("deLuyen.luyenTapThoi")}</p>
             {bang.pass_rule && (
-                <p lang={tiengDich(bang.pass_rule)} className="mt-2 max-w-prose text-label text-ink-2">
+                <p lang={tiengDich(bang.pass_rule)} className="mt-2 text-label text-ink-2">
                     {bang.pass_rule}
                 </p>
             )}

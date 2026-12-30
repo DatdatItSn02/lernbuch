@@ -45,7 +45,7 @@ function DongNghe({ ten, nhan, dang, onBam, children }: { ten: string; nhan: str
 export function GhiNgheLai({ toiDaGiay, mau = null, onGhiXong }: { toiDaGiay: number; mau?: BaiMau; onGhiXong?: () => void }) {
     const { tt, muc, cauMau, may, ngheMinh, ngheMau, phan, ghi, dung, bamMinh, bamMau, audio } = useGhiNghe({ toiDaGiay, mau, onGhiXong });
 
-    if (!coMicro()) return <p className="max-w-prose text-ink-2">{t('ghiNghe.khongHoTro')}</p>;
+    if (!coMicro()) return <p className="text-ink-2">{t('ghiNghe.khongHoTro')}</p>;
 
     const dangGhi = tt.o === 'ghi';
     const song = dangGhi ? [...Array<number>(Math.max(0, SO_COT - muc.length)).fill(0), ...muc.slice(-SO_COT)] : gomSong(muc);
