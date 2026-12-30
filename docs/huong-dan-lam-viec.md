@@ -928,8 +928,8 @@ Mười ba chỗ người dùng nêu 29/12 01:17. Luật rút ra ở `DESIGN.md`
 - Lời dặn của câu gõ chữ theo đề (`nhanGo` ở `ChayBai.tsx`): có chỗ trống là "Điền vào chỗ trống", đề tiếng Việt hay tiếng Anh là "Dịch sang tiếng Đức", còn lại "Viết câu trả lời".
 - Trang giới thiệu và trang Hôm nay giữ nguyên chữ (nhóm `homNay`, `homNayL`, `hopThe`, `goi.baoTruoc`).
 
-### Dùng hết bề ngang, mô phỏng màu đêm sương (30/12, người dùng 14:29, nhánh `work/may-ao`)
+### Dùng hết bề ngang (30/12, người dùng 14:29, nhánh `work/may-ao`)
 
-- Luật ở `DESIGN.md` "Sửa 30/12 lần năm". **Chưa lên `main`, chờ người dùng.** Trang giới thiệu và Hôm nay không đổi.
+- Luật ở `DESIGN.md` "Sửa 30/12 lần năm". Người dùng đồng ý đưa lên `main` 30/12 15:24. Trang giới thiệu và Hôm nay không đổi.
 - `ChangTu` (`screens/doc/BaiDoc.tsx`): chặng từ cần biết, ảnh rộng 18rem bên trái; bấm xem hết từ thì bỏ ảnh, danh sách ba cột.
-- **Màu đêm sương chỉ là mô phỏng**, chưa dùng trong app: `design/mau/dem-suong/mau.css` (bốn tông theo `html[data-tong]`: `cham` lộ trình và đề, `reu` nghe nói đọc viết, `man` từ vựng, `nau` ngữ pháp; đủ sáng và tối), lấy từ bốn artifact của người dùng. Người dùng duyệt rồi mới đưa vào `design/tokens.css`; der, die, das giữ nghĩa màu, trang giới thiệu và Hôm nay không có `data-tong`.
+- Bộ màu đêm sương (bốn tông theo artifact) chỉ là mô phỏng, người dùng không duyệt 30/12: giữ màu hiện tại, không hỏi lại.
