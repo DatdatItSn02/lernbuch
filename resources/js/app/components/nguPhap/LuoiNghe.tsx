@@ -17,6 +17,9 @@ export function capCuaBang(b: Pick<BangMau, 'dau' | 'hang'>): { dau: [string, st
     return { dau: [d[0], d[1]], cap: [...cap.filter((x) => !rieng(x)), ...cap.filter(rieng)] };
 }
 
+/** Chữ để đọc của một cặp: số thì đọc chữ của số, chữ cái thì đọc chính chữ đó. */
+export const docCap = ([a, b]: [string, string]) => (/^\d/.test(chuTron(a)) ? chuTron(b) : chuTron(a));
+
 /** Bảng chữ cái, bảng số (29/12): mỗi chữ một ô lớn, chạm là nghe, thay cho bảng dài phải cuộn. */
 export function LuoiCap({ cap }: { cap: [string, string][] }) {
     const { dang, phat, loi } = useNghe();
@@ -24,8 +27,7 @@ export function LuoiCap({ cap }: { cap: [string, string][] }) {
         <div className="mt-3.5 first:mt-0">
             <ul className="grid grid-cols-[repeat(auto-fill,minmax(4.5rem,1fr))] gap-2 lg:grid-cols-[repeat(auto-fill,minmax(6rem,1fr))]" data-luoi-cap>
                 {cap.map(([a, b], i) => {
-                    // Số thì đọc chữ của số, chữ cái thì đọc chính chữ đó
-                    const doc = /^\d/.test(chuTron(a)) ? chuTron(b) : chuTron(a);
+                    const doc = docCap([a, b]);
                     return (
                         <li key={i} className={a.length + b.length > 16 ? 'col-span-2' : ''}>
                             <button
@@ -61,6 +63,14 @@ export const tachTu = (o: string) =>
         .map((x) => x.trim())
         .filter((x) => chuTron(x) !== '');
 
+/** Chữ để đọc của một ví dụ trong bảng phát âm: bỏ phiên âm [...], mũi tên ngữ điệu và lời chú trong ngoặc ở cuối. */
+export const docTuAm = (x: string) =>
+    chuTron(x)
+        .replace(/\s*\[[^\]]*\]/g, '')
+        .replace(/\s*[↗↘→]+/g, '')
+        .replace(/\s*\(.*\)$/, '')
+        .trim();
+
 /** Bảng phát âm (cách viết, âm, ví dụ): mỗi âm một ô; ví dụ là các nút nghe (30/12: ô trắng gọn, không còn nền màu). */
 export function LuoiAm({ b }: { b: Pick<BangMau, 'hang'> }) {
     const { dang, phat, loi } = useNghe();
@@ -82,7 +92,7 @@ export function LuoiAm({ b }: { b: Pick<BangMau, 'hang'> }) {
                                     <li key={j}>
                                         <button
                                             type="button"
-                                            onClick={() => void phat(chuTron(x).replace(/\s*\(.*\)$/, ''), { khoa })}
+                                            onClick={() => void phat(docTuAm(x), { khoa })}
                                             aria-label={t('nguPhap.ngheCau', { cau: chuTron(x) })}
                                             className={`inline-flex min-h-11 items-center gap-1.5 rounded-sm px-2.5 text-left font-semibold transition-colors duration-200 ${dang === khoa ? 'bg-nhan text-on-nhan' : 'bg-sunken hover:bg-nhan hover:text-on-nhan'}`}
                                         >

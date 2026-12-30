@@ -474,6 +474,12 @@ export const en: TuDien = {
         giongMay: 'Read aloud by your device’s built-in voice.',
         ngheLoiThoai: 'Play the dialogue',
         dungDoc: 'Stop',
+        // 30/12: nghe cả bài
+        tamDung: 'Pause',
+        ngheBaiDoc: 'Listen to the text',
+        ngheBaiMau: 'Listen to the sample',
+        ngheCauDung: 'Listen to the answer',
+        ngheDoan: 'Listen to the text',
         khongCoGiong: 'This device has no German voice. Try Edge or Safari, or add a German voice in your device settings.',
         // Giao diện L, đợt 27e: năm mốc tốc độ
         tocDo: 'Speed',

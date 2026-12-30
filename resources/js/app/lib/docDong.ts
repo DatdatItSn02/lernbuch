@@ -101,6 +101,8 @@ export function useGiongMay(lines: readonly CauDoc[], tocDo: TocDo = 1) {
         cau,
         trangThai,
         dangPhat,
+        /** Đã bấm nghe lần nào chưa. */
+        daPhat,
         nay,
         phatTu,
         phatDung: () => {

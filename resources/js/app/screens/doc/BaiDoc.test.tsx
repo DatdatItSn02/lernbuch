@@ -3,6 +3,7 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { kiemOGoDuc } from '../../../test/goDuc';
 import { describe, expect, it } from 'vitest';
 import { toiMau, type Tuyen } from '../../../test/fakeApi';
+import { fakeSpeech } from '../../../test/fakeSpeech';
 import { giaNoiDung } from '../../../test/noiDungGia';
 import { renderApp, renderAppCoTaiKhoan } from '../../../test/render';
 import { chonO, kiemTheo, lamCau, nutKiem } from '../../../test/tungCau';
@@ -99,6 +100,35 @@ describe('Bài đọc: một bài', () => {
             expect(screen.queryByRole('link', { name: /bài gốc/ })).toBeNull();
             unmount();
         }
+    });
+
+    it('30/12 nghe cả bài: từng câu một, câu đang đọc tô sáng, máy phát ở đáy có lùi, tới, tạm dừng rồi nghe tiếp đúng câu đó', async () => {
+        const giong = fakeSpeech();
+        await mo({}, { paragraphs: ['## Der Einkauf', 'Anna geht in den Supermarkt. Sie kauft ein Brötchen.'] });
+        expect(screen.queryByRole('button', { name: 'Câu sau' })).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: 'Nghe bài đọc' }));
+        await waitFor(() => expect(giong.spoken.map((u) => u.text)).toEqual(['Der Einkauf']));
+        giong.finish();
+        await waitFor(() => expect(giong.spoken.at(-1)?.text).toBe('Anna geht in den Supermarkt.'));
+        const sang = () => [...document.querySelectorAll('[data-sang]')].map((x) => x.textContent).join(' ');
+        await waitFor(() => expect(sang()).toContain('Supermarkt'));
+        expect(sang()).not.toContain('Brötchen');
+
+        fireEvent.click(screen.getAllByRole('button', { name: 'Tạm dừng' })[0]);
+        fireEvent.click(await screen.findByRole('button', { name: 'Nghe bài đọc' }));
+        await waitFor(() => expect(giong.spoken).toHaveLength(3));
+        expect(giong.spoken.at(-1)?.text).toBe('Anna geht in den Supermarkt.');
+        fireEvent.click(screen.getByRole('button', { name: 'Câu sau' }));
+        await waitFor(() => expect(giong.spoken.at(-1)?.text).toBe('Sie kauft ein Brötchen.'));
+        await waitFor(() => expect(sang()).toContain('Brötchen'));
+    });
+
+    it('30/12 nghe cả bài: máy không có giọng tiếng Đức thì báo, không hiện máy phát', async () => {
+        fakeSpeech([]);
+        await mo();
+        fireEvent.click(screen.getByRole('button', { name: 'Nghe bài đọc' }));
+        expect((await screen.findByRole('alert')).textContent).toContain('chưa có giọng tiếng Đức');
+        expect(screen.queryByRole('button', { name: 'Câu sau' })).toBeNull();
     });
 
     it('nút đã đọc đổi trạng thái và gọi PUT; lỗi thì trả lại', async () => {

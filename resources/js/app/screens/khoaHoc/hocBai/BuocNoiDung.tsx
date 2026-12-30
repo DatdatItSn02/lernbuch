@@ -1,6 +1,7 @@
 import { Check, RotateCcw } from "lucide-react";
 import { BiaLon } from "../../../components/chuDe/BiaLon";
 import { DocLoiThoai } from "../../../components/nghe/DocLoiThoai";
+import { NgheVanBan } from "../../../components/nghe/NgheCaBai";
 import { NgheFile } from "../../../components/nghe/NgheFile";
 import { OSo } from "../../../components/nguPhap/TieuDeSo";
 import { ChuMd, VanBanMd } from "../../../components/VanBanMd";
@@ -8,6 +9,7 @@ import { bia } from "../../../lib/bia";
 import { CAU_MOT_LUOT, duongLamBo, type KetQuaBo, type KhoiKhoaHoc } from "../../../lib/khoaHoc";
 import { coBangCap, duongOnSai, tachTongQuan, trangThaiTuKiem, uocCao, type TrangHoc } from "../../../lib/hocBai";
 import { soanMd, tiengCua } from "../../../lib/soanMd";
+import { cauCuaVanBan } from "../../../lib/vanBanDoc";
 import { so, t } from "../../../i18n";
 import { NutLink } from "../../luyenTap/chung";
 import { BuocMucTieu, BuocTongQuan } from "./BuocMoDau";
@@ -46,8 +48,10 @@ export function BuocNoiDung({
     if (tq) return <BuocTongQuan tq={tq} />;
     if (trang && trang.length > 0) return <CacDiem kieu={khoi?.kind ?? kieu} ds={trang} />;
     if (!khoi) return null;
+    const cauNghe = khoi.kind === "text" && khoi.body && !khoi.set && !khoi.clip ? cauCuaVanBan(khoi.body) : [];
     return (
         <div className="space-y-4">
+            {cauNghe.length > 0 && <NgheVanBan cau={cauNghe} nhan={t("nghe.ngheDoan")} />}
             {khoi.clip &&
                 (khoi.clip.audio_url ? <NgheFile src={khoi.clip.audio_url} nhan={t("khoaHoc.ngheKhoi")} /> : <DocLoiThoai lines={khoi.clip.lines ?? []} />)}
             {khoi.body &&

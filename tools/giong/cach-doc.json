@@ -2,6 +2,7 @@
   "ghi_chu": "Cách đọc ghi tay cho giọng Lernbuch, chỉ dùng khi luật chung của doc_chu.py đọc không hay. \"tu\": từ giọng máy đọc sai (gốc nước ngoài, từ ghép bị ngắt sai chỗ) → cách viết để đọc đúng, thay ở mọi câu có nó; \"Toast-\" là mọi từ bắt đầu bằng Toast, \"-verben\" là mọi từ kết thúc bằng verben, không có gạch là đúng cả từ. \"chu\": cả chữ hiện trong app (đúng từng ký tự, đã gộp khoảng trắng) → chữ để đọc. Sửa ở đây thì các chữ có cách đọc đổi theo phải tạo lại file (workflow giong-doc tự làm khi chạy lại tao). Thử cách viết mới bằng tools/giong/thu_doc.py.",
   "tu": {
     "Nguyen": "Nujen",
+    "telc": "Telk",
     "Phở": "Fö",
     "Phú Quốc": "Fu Quock",
     "St. Kitts": "Sent Kitts",

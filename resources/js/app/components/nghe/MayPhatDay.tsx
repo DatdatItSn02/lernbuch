@@ -5,6 +5,8 @@ import { so, t } from '../../i18n';
 import type { TocDo } from '../../lib/tocDo';
 import { ChonTocDo } from './ChonTocDo';
 
+/** Bài nhiều câu hơn chừng này (bài đọc) thì vạch từng câu quá mảnh: đổi sang một vạch chạy cả bài. */
+const VACH_TOI_DA = 40;
 const NUT = 'grid h-11 w-11 min-w-9 place-items-center rounded-md text-on-box transition-colors duration-200 hover:bg-on-box/12 disabled:opacity-40 disabled:hover:bg-transparent';
 
 export function MayPhatDay({
@@ -47,7 +49,12 @@ export function MayPhatDay({
             className={`@container ${dinh ? 'sticky z-10' : ''} rounded-t-md bg-box-2 px-3 pt-3.5 text-on-box sm:px-4 ${dinh && day === '0px' ? 'pb-[max(0.75rem,env(safe-area-inset-bottom))]' : 'pb-3'}`}
         >
             <div aria-hidden="true" data-vach-cau className="flex gap-1">
-                {Array.from({ length: tong }, (_, i) => (
+                {tong > VACH_TOI_DA && (
+                    <span className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-sm bg-on-box/20">
+                        <span className="block h-full bg-nhan" style={{ width: `${(((nay + phan) / tong) * 100).toFixed(1)}%` }} />
+                    </span>
+                )}
+                {Array.from({ length: tong > VACH_TOI_DA ? 0 : tong }, (_, i) => (
                     <span key={i} className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-sm bg-on-box/20">
                         <span className="block h-full bg-nhan" style={{ width: `${Math.round((i < nay ? 1 : i > nay ? 0 : phan) * 100)}%` }} />
                     </span>

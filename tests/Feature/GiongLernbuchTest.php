@@ -122,6 +122,32 @@ it('xuất ngữ pháp, động từ, ảnh mỗi ngày: chỉ nội dung đang 
         ->and(collect($np)->flatMap(fn (array $d) => $d['b'])->pluck('x')->all())->toContain('Das Brot ist frisch.')->not->toContain('Chưa xuất bản.');
 });
 
+it('30/12 xuất bài đọc kèm bảng từ, bài mẫu viết, câu bài tập, lời mở của khoá học; nội dung nháp, câu mở, trắc nghiệm không chỗ trống thì không', function () {
+    $this->artisan('app:nhap-lernweb', ['goi' => 'khoa-hoc', 'nguon' => base_path('tests/fixtures/lernweb'), '--ghi' => true])->assertExitCode(0)->run();
+    taoBaiDoc(['glossary' => json_encode([['de' => 'der Supermarkt', 'en' => 'supermarket'], ['en' => 'hỏng']])], "Anna kauft ein.\n\nSie geht.");
+    taoBaiDoc(['status' => 'draft'], 'Das ist geheim.');
+    taoDeViet(['sample' => 'Liebe Lena, komm bitte!']);
+    taoDeViet(['sample' => 'Auch das ist geheim.', 'status' => 'draft']);
+    taoDeViet(['kind' => 'rewrite', 'sample' => null, 'items' => json_encode([['id' => '1', 'sentence' => 'x', 'sample' => 'Trotz des Regens ging er.']])]);
+    $bo = DB::table('exercises')->where('status', 'published')->value('set_id');
+    $them = fn (array $d) => DB::table('exercises')->insert(['set_id' => $bo, 'sig' => uniqid('t'), 'status' => 'published', 'sort' => 99, 'created_at' => time(), 'updated_at' => time(), ...$d]);
+    $them(['kind' => 'fill', 'prompt' => 'Ich ____ müde.', 'answers' => '["bin","war"]']);
+    $them(['kind' => 'mc', 'prompt' => 'Er kommt ____ acht.', 'answers' => '["um"]', 'choices' => '["um","am"]']);
+    $them(['kind' => 'mc', 'prompt' => 'Ist das richtig?', 'answers' => '["falsch"]', 'choices' => '["richtig","falsch"]']);
+    $them(['kind' => 'open', 'prompt' => 'Schreiben Sie.', 'answers' => '["Bài mẫu mở"]']);
+    $them(['kind' => 'fill', 'prompt' => 'Nháp ____', 'answers' => '["nháp"]', 'status' => 'draft']);
+    $dong = collect(giongXuat());
+    $bt = $dong->where('k', 'bt');
+
+    expect($dong->where('k', 'bai')->pluck('d')->all())->toBe([['Anna kauft ein.', 'Sie geht.']])
+        ->and(giongChu($dong->all()))->toContain('der Supermarkt')->toContain('Trotz des Regens ging er.')
+        ->and(giongChu($dong->all(), 'mau'))->toContain('Liebe Lena, komm bitte!')->not->toContain('Auch das ist geheim.')
+        ->and($bt->pluck('p')->all())->toContain('Ich ____ müde.')->toContain('Er kommt ____ acht.')->not->toContain('Ist das richtig?')->not->toContain('Schreiben Sie.')->not->toContain('Nháp ____')
+        ->and($bt->firstWhere('p', 'Ich ____ müde.'))->toBe(['k' => 'bt', 'l' => 'fill', 'p' => 'Ich ____ müde.', 'a' => 'bin'])
+        ->and($dong->where('k', 'mo')->pluck('l')->unique()->diff(['overview', 'pronunciation'])->all())->toBe([])
+        ->and($dong->where('k', 'mo')->count())->toBeGreaterThan(0);
+});
+
 it('xuất khoá học, lời thoại, câu đọc theo, bài mẫu nói; bài riêng, bài không phải giọng máy, bộ nháp thì không', function () {
     foreach (['khoa-hoc', 'nghe', 'noi'] as $goi) {
         $this->artisan('app:nhap-lernweb', ['goi' => $goi, 'nguon' => base_path('tests/fixtures/lernweb'), '--ghi' => true])->assertExitCode(0)->run();

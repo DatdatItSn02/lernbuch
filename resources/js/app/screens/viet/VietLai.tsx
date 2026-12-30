@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { LoiApi } from "../../lib/api";
+import { AudioButton } from "../../components/AudioButton";
 import { DuoiO } from "../../components/ThanhNhap";
 import { O_GO_DUC } from "../../lib/banPhim";
 import {
@@ -115,10 +116,13 @@ export function VietLai({ de }: { de: DeVietChiTiet }) {
                                         {t("baiViet.thieuTuKhoa")}
                                     </p>
                                 )}
-                                <p className="mt-1 text-label text-ink-2">
-                                    {t("baiViet.cauMau")}:{" "}
-                                    <span lang="de">{k.sample}</span>
-                                </p>
+                                <div className="mt-1 flex items-center gap-2">
+                                    <p className="min-w-0 flex-1 text-label text-ink-2">
+                                        {t("baiViet.cauMau")}:{" "}
+                                        <span lang="de">{k.sample}</span>
+                                    </p>
+                                    <AudioButton text={k.sample} label={t("nghe.ngheCauDung")} iconOnly />
+                                </div>
                             </li>
                         ))}
                     </ol>

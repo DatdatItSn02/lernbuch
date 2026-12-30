@@ -59,6 +59,32 @@ class CachDoc(unittest.TestCase):
             "Teil 2, 3 und 4": "Teil zwei, drei und vier.",
         })
 
+    def test_ngay_gio_tien_viet_bang_so(self):
+        self.cap({
+            "Geburtsdatum: 04.06.1998": "Geburtsdatum: vierter sechster neunzehnhundertachtundneunzig.",
+            "die Rechnung vom 12.05.2026": "die Rechnung vom zwölften fünften zweitausendsechsundzwanzig.",
+            "frei ab 01.03.": "frei ab ersten dritten.",
+            "Version 45.13.": "Version fünfundvierzig.dreizehn.",
+            "von 18.30 bis 20 Uhr": "von achtzehn Uhr dreißig bis zwanzig Uhr.",
+            "von 8.00 bis 12.30 Uhr": "von acht Uhr bis zwölf Uhr dreißig.",
+            "Das macht 1.234,50 €.": "Das macht tausendzweihundertvierunddreißig Euro fünfzig.",
+            "1 × Kabel, 2 x Tee": "einmal Kabel, zweimal Tee.",
+            "Postleitzahl: 50667": "Postleitzahl: fünf null sechs sechs sieben.",
+            "12000 Euro": "zwölftausend Euro.",
+        })
+
+    def test_bieu_tuong_va_loi_chu_khong_doc(self):
+        self.cap({
+            "Liebe Jana, [Anrede]": "Liebe Jana.",
+            "Suppe ↗ und Salat ↘": "Suppe und Salat.",
+            "🌬 Es ist windig.": "Es ist windig.",
+            "(Die Bayern sind katholisch.": "Die Bayern sind katholisch.",
+            "yuki@beispiel.de": "yuki ät beispiel Punkt De-E.",
+            "Nach § 5 verboten": "Nach Paragraf fünf verboten.",
+            "Baujahr ’35!": "Baujahr fünfunddreißig!",
+            "Passwort123": "Passwort hundertdreiundzwanzig.",
+        })
+
     def test_so_thu_tu_theo_cho_dung(self):
         self.cap({
             "Der 27. Januar ist ein Gedenktag.": "Der siebenundzwanzigste Januar ist ein Gedenktag.",

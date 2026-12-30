@@ -5,13 +5,16 @@ import { VanBanMd } from '../components/VanBanMd';
 import type { Khoi as KhoiNP } from './baiTap';
 import { chuCanGiong, gomGiong } from './gomGiong';
 import { maGiong } from './giongDoc';
-import { tachTrang } from './hocBai';
+import { tachTongQuan, tachTrang } from './hocBai';
+import { BuocMucTieu, BuocTongQuan } from '../screens/khoaHoc/hocBai/BuocMoDau';
 import { CAU_THU_LOA } from './thi/cauLenh';
 
 const { nghe } = vi.hoisted(() => ({ nghe: vi.fn<(chu: string) => Promise<string>>(() => Promise.resolve('ok')) }));
 vi.mock('./amThanh', async (goc) => ({ ...(await goc<typeof import('./amThanh')>()), nghe }));
 
 const chu = (d: Parameters<typeof chuCanGiong>[0]) => chuCanGiong(d).map((x) => x.chu);
+const AM = ['| Spelling | Sound | Examples |', '| --- | --- | --- |', '| **a** | long | Tag, Name · Mann (man) |', '| **o** | long | Apotheke [apoˈteːkə] · Suppe ↗ |'].join('\n');
+const CHU_CAI = ['| Letter | Name | Letter | Name |', '| --- | --- | --- | --- |', '| **A** | ah | **B** | beh |', '| 12 | zwölf | | |'].join('\n');
 const HOI = ['Szene im Café.', '', '| Wer | Deutsch | Englisch |', '| --- | --- | --- |', '| Lena | Hallo, *Jonas*! | Hi! |', '| Jonas | Guten Morgen (leise). | Morning. |', '| Kellnerin | Bitte schön. | Here you are. |'].join('\n');
 
 describe('chữ cần file giọng', () => {
@@ -36,7 +39,7 @@ describe('chữ cần file giọng', () => {
         ]);
         expect(chu({ k: 'khoi', l: 'vocab', b: '| Deutsch | Englisch |\n| --- | --- |\n| der Tisch, -e | table |\n| gehen (ist) | to go |' })).toEqual(['der Tisch', 'gehen']);
         expect(chu({ k: 'khoi', l: 'grammar', b: '**1. Das Verb** steht auf Position 2.\n\n*Ich lerne heute Deutsch.*' })).toContain('Ich lerne heute Deutsch.');
-        expect(chu({ k: 'khoi', l: 'text', b: '*Ich lerne heute Deutsch.*' })).toEqual([]);
+        expect(chu({ k: 'khoi', l: 'culture', b: '*Ich lerne heute Deutsch.*' })).toEqual([]);
         expect(chu({ k: 'khoi', l: 'vocab', b: '' })).toEqual([]);
     });
 
@@ -48,6 +51,17 @@ describe('chữ cần file giọng', () => {
             { t: 'p', x: 'Nur Text.' },
         ] as KhoiNP[];
         expect(chu({ k: 'np', b: khoi })).toEqual(['Ich habe Brot gekauft.', 'Ich bin müde. Ich gehe ins Bett.']);
+    });
+
+    it('30/12: mục tiêu, câu hay dùng, bảng phát âm, bảng chữ cái, đoạn văn, bài đọc, câu bài tập', () => {
+        expect(chu({ k: 'khoi', l: 'goals', b: '- Ich kann *Hallo* sagen. — *I can say hello.*\n- Ich kann zählen.' })).toEqual(['Ich kann Hallo sagen.', 'Ich kann zählen.']);
+        expect(chu({ k: 'khoi', l: 'text', b: '> Ich stehe auf. Es ist kalt.' })).toEqual(['Ich stehe auf.', 'Es ist kalt.']);
+        expect(chu({ k: 'mo', l: 'pronunciation', b: AM })).toEqual(expect.arrayContaining(['Tag', 'Mann', 'Apotheke', 'Suppe']));
+        expect(chu({ k: 'mo', l: 'culture', b: AM })).toEqual([]);
+        expect(new Set(chu({ k: 'khoi', l: 'grammar', b: CHU_CAI }))).toEqual(new Set(['A', 'B', 'zwölf']));
+        expect(chu({ k: 'bai', d: ['## Titel', 'Eins kommt. Zwei geht.'] })).toEqual(['Titel', 'Eins kommt.', 'Zwei geht.']);
+        expect(chu({ k: 'bt', l: 'fill', p: 'Ich ____ müde.', a: 'bin' })).toEqual(['Ich bin müde.']);
+        expect(chu({ k: 'bt', l: 'fill', p: 'der Arzt', a: 'die Ärztin' })).toEqual([]);
     });
 
     it('bài mẫu: đọc từng câu; bộ đề nói bỏ tên người nói và khối ghi chú', () => {
@@ -124,6 +138,23 @@ describe('chữ gom được đúng bằng chữ màn hình cho nghe', () => {
         const doc = await bamHet();
         expect(doc.length).toBeGreaterThan(4);
         expect(new Set(chu({ k: 'khoi', l: 'grammar', b: THAN }))).toEqual(new Set(doc));
+    });
+
+    it('mục tiêu, câu hay dùng của Überblick, bảng phát âm, bảng chữ cái (nút thêm 29 và 30/12)', async () => {
+        const MUC = '- Ich kann *Hallo* sagen. — *I can say hello.*\n- Ich kann zählen. — *I can count.*';
+        const TQ = 'Willkommen.\n\n| | |\n| --- | --- |\n| **Can-do** | grüßen · zählen |\n\n- Wie geht es dir? — Gut, danke!\n- Guten Tag!';
+        const tq = tachTongQuan(TQ);
+        expect(tq).not.toBeNull();
+        render(
+            <>
+                <BuocMucTieu body={MUC} />
+                <BuocTongQuan tq={tq!} />
+                <VanBanMd chu={AM} am />
+                <VanBanMd chu={CHU_CAI} nguPhap />
+            </>,
+        );
+        const doc = await bamHet();
+        expect(new Set([...chu({ k: 'khoi', l: 'goals', b: MUC }), ...chu({ k: 'mo', l: 'overview', b: TQ }), ...chu({ k: 'mo', l: 'pronunciation', b: AM }), ...chu({ k: 'khoi', l: 'grammar', b: CHU_CAI })])).toEqual(new Set(doc));
     });
 
     it('bài ngữ pháp có khối ví dụ và thân Markdown', async () => {

@@ -1,4 +1,5 @@
 // Bài nói theo đề (G5 tuần 7): kiểu dữ liệu và lời gọi API /noi. Ghi âm chỉ gửi đi, không lưu ở đâu.
+import { catCau } from './vanBanDoc';
 import type { LoiSua, MetaAi } from './ai';
 import { api } from './api';
 import type { KetQuaGhiDe, ThanDe } from './deLuyen';
@@ -95,11 +96,7 @@ export function chuBaiMau(ds: Khoi[]): string {
 }
 
 /** Chia bài mẫu thành câu: đọc từng câu một (đoạn dài bị giọng của một số trình duyệt cắt giữa chừng; mỗi câu một file giọng Lernbuch). */
-export const tachCauMau = (chu: string) =>
-    chu
-        .split(/(?<=[.!?…])\s+|\n+/)
-        .map((x) => x.trim())
-        .filter(Boolean);
+export const tachCauMau = (chu: string) => catCau(chu).map((c) => c.text);
 
 export type BoDeTomTat = {
     code: string;

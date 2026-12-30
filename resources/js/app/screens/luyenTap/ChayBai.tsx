@@ -29,6 +29,7 @@ import { mayCham, O_GO_DUC, useNutNhap } from '../../lib/banPhim';
 import { cham as soTungChu, type Manh } from '../../lib/chepChinhTa';
 import { NutBaoLoi } from '../../components/NutBaoLoi';
 import type { LoaiMuc } from '../../lib/hoTro';
+import { cauDeNghe } from '../../lib/vanBanDoc';
 import { ChuMd, VanBanMd } from '../../components/VanBanMd';
 
 /** Một câu để làm: câu bài tập, câu chia động từ hay câu Điền câu, cùng một dạng. */
@@ -180,6 +181,7 @@ function DapAn({ c }: { c: CauChay }) {
 /** Sau khi trả lời: đáp án (khi sai hoặc có lời giải), lời giải, phần thêm. */
 function SauTraLoi({ c, diem, traLoi }: { c: CauChay; diem: Diem; traLoi: string }) {
     const { toi } = useTaiKhoan();
+    const cauDung = cauDeNghe(c);
     return (
         <>
             {/* Đợt 18a: đúng sai nằm ở dải kết quả dưới đáy; ở đây sửa từng chữ (câu chọn đáp án đã tô ngay ở lựa chọn) */}
@@ -207,6 +209,11 @@ function SauTraLoi({ c, diem, traLoi }: { c: CauChay; diem: Diem; traLoi: string
                 <div className="mt-3 flex gap-2">
                     <AudioButton text={c.nghe.chu} url={c.nghe.url} label={t('lamBai.phatAm')} shortcut="P" />
                     <AudioButton text={c.nghe.chu} url={c.nghe.url} slow label={t('nghe.cham')} shortcut="S" />
+                </div>
+            )}
+            {!c.nghe && cauDung && (
+                <div className="mt-3">
+                    <AudioButton text={cauDung} label={t('nghe.ngheCauDung')} shortcut="P" />
                 </div>
             )}
             {c.sau}
@@ -414,7 +421,8 @@ function MotCau({
 
     useLayoutEffect(() => {
         const onKey = (e: KeyboardEvent) => {
-            if (kq && c.nghe && phimNghe(e, c.nghe.chu, c.nghe.url)) return;
+            const doc = c.nghe ?? (kq ? { chu: cauDeNghe(c), url: null } : null);
+            if (kq && doc?.chu && phimNghe(e, doc.chu, doc.url)) return;
             if (e.ctrlKey || e.metaKey || e.altKey) return;
             if (!kq && tn && /^[1-6]$/.test(e.key) && !laGo(e.target)) {
                 const i = Number(e.key) - 1;

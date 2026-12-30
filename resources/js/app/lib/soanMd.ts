@@ -64,7 +64,7 @@ const thuongDauCau = (s: string) => s.replace(/(^|[.!?:…]\s+|\()\p{Lu}(?=\p{Ll
  * Cả câu là tiếng Anh hay tiếng Việt, hay là lời giảng có kèm vài từ tiếng Đức ("Only the masculine changes (den, einen)."): không có gì để
  * nghe.
  */
-function laLoiGiang(chu: string): boolean {
+export function laLoiGiang(chu: string): boolean {
     if (CHU_VIET.test(chu)) return true;
     const s = thuongDauCau(chu);
     if (TIENG_ANH.test(s) && !TIENG_DUC.test(s)) return true;

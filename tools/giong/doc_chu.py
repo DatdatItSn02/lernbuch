@@ -89,6 +89,8 @@ DON_VI = {"g": "Gramm", "kg": "Kilogramm", "mg": "Milligramm", "km": "Kilometer"
           "l": "Liter", "ml": "Milliliter", "qm": "Quadratmeter", "m²": "Quadratmeter", "TL": "Teelöffel", "EL": "Esslöffel", "km/h": "Kilometer pro Stunde",
           "°C": "Grad Celsius", "°": "Grad", "€": "Euro", "%": "Prozent", "$": "Dollar"}
 
+DUOI_MANG = {"de": "De-E", "com": "komm", "org": "org", "net": "nett", "at": "A-Te", "ch": "Ce-Ha", "eu": "E-U"}
+
 THANG = "Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember"
 SAU_THU_TU = rf"{THANG}|Jahrhunderts?|Klasse|Stock|Etage|Lebensjahr|Geburtstag|Platz|Mal|Semester|Tag|Woche|Kapitel|Obergeschoss"
 
@@ -125,6 +127,20 @@ def _ngoac(s: str) -> str:
 
 def _so(s: str) -> str:
     """Số thành chữ, theo chỗ đứng: giờ, tiền, tỉ số, số thứ tự, năm, số điện thoại."""
+    # Ngày viết bằng số: 04.06.1998, 01.03.; sau "am, vom, bis zum" thì đuôi -en
+    def ngay(m: re.Match[str]) -> str:
+        if not (1 <= int(m["n"]) <= 31 and 1 <= int(m["t"]) <= 12):
+            return m[0]
+        duoi = "en" if re.search(r"\b(?:am|vom|zum|dem|den|ab|bis|seit)\s$", m.string[: m.start()], re.I) else "er"
+        return f"{so_thu_tu(int(m['n']))}{duoi} {so_thu_tu(int(m['t']))}{duoi}" + (" " + so_nam(int(m["y"])) if m["y"] else "")
+
+    s = re.sub(r"(?<![\d.,])(?P<n>\d{1,2})\.(?P<t>\d{1,2})\.(?P<y>\d{4})?(?!\d)", ngay, s)
+    # Mã bưu điện: đọc từng số
+    s = re.sub(r"(?<=Postleitzahl: )\d{5}\b|(?<=PLZ )\d{5}\b|(?<![\d.,] )(?<![\d.,])\b\d{5}(?= [A-ZÄÖÜ][a-zäöüß]+(?:$|[.,;]))(?! (?:Euro|Franken|Dollar|Menschen|Einwohner|Personen|Teilnehmer|Meter|Kilometer))", lambda m: tung_so(m[0]), s)
+    # Tiền có cả phần nghìn và phần lẻ: 1.234,50 €
+    s = re.sub(r"\b(\d{1,3}(?:\.\d{3})+),(\d{2}) (?:Euro|€)", lambda m: so_dem(int(m[1].replace(".", ""))) + " Euro" + ("" if m[2] == "00" else " " + so_dem(int(m[2]))), s)
+    # 2 × Kabel
+    s = re.sub(r"\b(\d+) ?[×x] (?=\w)", lambda m: ("ein" if m[1] == "1" else so_dem(int(m[1]))) + "mal ", s)
     # Phần nghìn viết "1.200" hay "12 000": đọc như số đếm (tausendzweihundert), không như năm
     s = re.sub(r"(?<![\d.,])\d{1,3}(?:\.\d{3})+(?![\d.]*\d)", lambda m: so_dem(int(m[0].replace(".", ""))), s)
     s = re.sub(r"(?<![\d.,] )(?<![\d.,])[1-9]\d{0,2}(?: 000| \d00)(?!\d)( €)?", lambda m: so_dem(int(re.sub(r"\D", "", m[0]))) + (" Euro" if m[1] else ""), s)
@@ -133,6 +149,7 @@ def _so(s: str) -> str:
     s = re.sub(r"\b\d{2}(?: \d{2}){2,}\b", lambda m: ", ".join(so_dem(int(x)) if x[0] != "0" else tung_so(x) for x in m[0].split()), s)
     s = re.sub(r"\b11([02])\b(?= (?:ist|an|wähl)|[.!?,]|$)", lambda m: "eins eins " + _DON[int(m[1])], s)
     # Giờ: 19.30 Uhr, 8:15 Uhr
+    s = re.sub(r"\b(\d{1,2})[.:](\d{2})(?= (?:bis|und|oder|–|-) \d{1,2}(?:[.:]\d{2})? Uhr)", lambda m: ("ein" if int(m[1]) == 1 else so_dem(int(m[1]))) + " Uhr" + ("" if m[2] == "00" else " " + so_dem(int(m[2]))), s)
     s = re.sub(r"\b(\d{1,2})[.:](\d{2}) Uhr", lambda m: ("ein" if int(m[1]) == 1 else so_dem(int(m[1]))) + " Uhr" + ("" if m[2] == "00" else " " + so_dem(int(m[2]))), s)
     s = re.sub(r"\b1 Uhr", "ein Uhr", s)
     # Tiền: 14,50 Euro
@@ -212,6 +229,12 @@ def tu_rieng() -> tuple[tuple[re.Pattern[str], str], ...]:
 def _doc(chu: str) -> str:
     s = unicodedata.normalize("NFC", chu).replace("ı", "i")
     s = re.sub(r"[®™*]", "", s)
+    # Lời chú trong ngoặc vuông ("[Anrede]", phiên âm), mũi tên ngữ điệu, biểu tượng: không đọc
+    s = re.sub(r"\s*\[[^\[\]]*\]|\s*[↗↘]|[\u2600-\u27bf\ufe0f\U0001f000-\U0001faff]\s*", "", s)
+    s = re.sub(r"\b([\w.-]+)@([\w-]+)\.([a-z]{2,4})\b", lambda m: f"{m[1].replace('.', ' Punkt ')} ät {m[2]} Punkt {DUOI_MANG.get(m[3], m[3])}", s)
+    s = s.replace("§§ ", "Paragrafen ").replace("§", "Paragraf").replace("#", "Hashtag ")
+    s = re.sub(r"(?<!\w)['’](?=\d)", "", s)
+    s = re.sub(r"(?<=[a-zäöüß]{3})(?=\d)", " ", s)
     s = re.sub(r"[’‘](?=\w)|(?<=\w)’", "'", s)
     for mau, doc in tu_rieng():
         s = mau.sub(doc, s)
@@ -244,6 +267,8 @@ def _doc(chu: str) -> str:
     s = re.sub(r"\s*…\s*", ", ", s)
     # Gạch nối cuối từ: "Milch-", "hell-, dunkel-"; "Vor- und Nachteile" giữ
     s = re.sub(r"(?<=\w)-(?=\s*(?:$|[,.!?])|\s+(?!und\b|oder\b|bis\b))", "", s)
+    # Ngoặc lẻ còn lại (ngoặc mở ở câu trước, đóng ở câu sau)
+    s = re.sub(r"[()\[\]]", "", s)
     # Dọn dấu câu
     s = s.replace(";", ",")
     s = re.sub(r"\s+([.,!?:])", r"\1", s)

@@ -2,12 +2,15 @@
 
 namespace App\Support;
 
+use App\Support\Doc\BaiDoc;
+use App\Support\LuyenTap\BaiTap;
 use App\Support\LuyenTap\DongTu;
 use App\Support\LuyenTap\NguPhap;
 use App\Support\Nghe\BaiNghe;
 use App\Support\Noi\BoDeNoi;
 use App\Support\Noi\DeNoi;
 use App\Support\Noi\DocTheo;
+use App\Support\Viet\DeViet;
 use Generator;
 use Illuminate\Support\Facades\DB;
 use stdClass;
@@ -22,7 +25,7 @@ final class NoiDungDoc
     /** @return Generator<int, array<string, mixed>> */
     public static function dong(): Generator
     {
-        foreach ([self::the(), self::viDu(), self::viDuAi(), self::anhNgay(), self::dongTu(), self::nguPhap(), self::khoaHoc(), self::baiNghe(), self::noi()] as $phan) {
+        foreach ([self::the(), self::viDu(), self::viDuAi(), self::anhNgay(), self::dongTu(), self::nguPhap(), self::khoaHoc(), self::baiNghe(), self::noi(), self::baiDoc(), self::baiViet(), self::baiTap()] as $phan) {
             foreach ($phan as $d) {
                 yield $d;
             }
@@ -127,6 +130,13 @@ final class NoiDungDoc
         foreach ($khoi->lazyById(500) as $k) {
             yield ['k' => 'khoi', 'l' => (string) $k->kind, 'b' => (string) $k->body];
         }
+
+        $phan = DB::table('course_sections')->whereIn('kind', ['overview', 'pronunciation'])->whereNotNull('intro')
+            ->whereIn('chapter_id', KhoaHocChuong::cacChuong()->reorder()->select('course_chapters.id'))->orderBy('id')->get(['kind', 'intro']);
+
+        foreach ($phan as $p) {
+            yield ['k' => 'mo', 'l' => (string) $p->kind, 'b' => (string) $p->intro];
+        }
     }
 
     /** Lời thoại các bài nghe đọc bằng giọng máy (kể cả phần Nghe của đề thi). @return Generator<int, array<string, mixed>> */
@@ -156,6 +166,52 @@ final class NoiDungDoc
 
             if ($khoi !== []) {
                 yield ['k' => 'noi', 'b' => $khoi];
+            }
+        }
+    }
+
+    /** Bài đọc: các đoạn (nghe cả bài) và từ cần biết trước khi đọc. @return Generator<int, array<string, mixed>> */
+    private static function baiDoc(): Generator
+    {
+        foreach (BaiDoc::thuVien()->reorder()->select(['id', 'body', 'glossary'])->lazyById(50) as $b) {
+            yield ['k' => 'bai', 'd' => BaiDoc::doan((string) $b->body)];
+
+            foreach (self::mang($b->glossary) as $m) {
+                if (is_array($m) && is_string($m['de'] ?? null)) {
+                    yield self::cau($m['de']);
+                }
+            }
+        }
+    }
+
+    /** Bài mẫu của đề viết, câu mẫu của đề viết lại. @return Generator<int, array<string, mixed>> */
+    private static function baiViet(): Generator
+    {
+        foreach (DeViet::thuVien()->reorder()->orderBy('id')->get(['sample', 'kind', 'items']) as $d) {
+            if ($d->sample !== null) {
+                yield ['k' => 'mau', 't' => (string) $d->sample];
+            }
+
+            foreach ($d->kind === 'rewrite' ? self::mang($d->items) : [] as $c) {
+                if (is_array($c) && is_string($c['sample'] ?? null)) {
+                    yield self::cau($c['sample']);
+                }
+            }
+        }
+    }
+
+    /** Câu bài tập: nghe câu đúng sau khi trả lời. Trắc nghiệm chỉ lấy câu có chỗ trống. @return Generator<int, array<string, mixed>> */
+    private static function baiTap(): Generator
+    {
+        $q = BaiTap::cacCau()->reorder()->where('exercises.kind', '!=', 'open')
+            ->where(fn ($w) => $w->where('exercises.kind', '!=', 'mc')->orWhere('exercises.prompt', 'like', '%\\_\\_%'))
+            ->select(['exercises.id', 'exercises.kind', 'exercises.prompt', 'exercises.answers']);
+
+        foreach ($q->lazyById(2000, 'exercises.id', 'id') as $c) {
+            $dap = self::mang($c->answers)[0] ?? null;
+
+            if (is_string($dap)) {
+                yield ['k' => 'bt', 'l' => (string) $c->kind, 'p' => (string) $c->prompt, 'a' => $dap];
             }
         }
     }

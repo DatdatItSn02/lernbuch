@@ -4,6 +4,8 @@ import { CongAi } from '../../components/ai/CongAi';
 import { BangDiemL } from '../../components/BangDiemL';
 import { ConLuotAi, DsLoi, NUT_AI, TrangThaiHoi, useHoiAi } from '../../components/ai/KetQuaAi';
 import { DeBai, KhungLam, PhanGap } from '../../components/KhungLam';
+import { NgheVanBan } from '../../components/nghe/NgheCaBai';
+import { tachCauMau } from '../../lib/noi';
 import { LinkVe } from '../../components/NutVe';
 import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
@@ -162,7 +164,8 @@ function VietDe({ de }: { de: DeVietChiTiet }) {
                             </PhanGap>
                             {de.sample && (
                                 <PhanGap ten={t('baiViet.baiMau')}>
-                                    <p lang="de" className="whitespace-pre-line text-on-box">
+                                    <NgheVanBan cau={tachCauMau(de.sample)} nhan={t('nghe.ngheBaiMau')} />
+                                    <p lang="de" className="mt-3 whitespace-pre-line text-on-box">
                                         {de.sample}
                                     </p>
                                 </PhanGap>

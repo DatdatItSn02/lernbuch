@@ -471,6 +471,12 @@ export const vi = {
         giongMay: 'Đọc bằng giọng có sẵn của máy bạn.',
         ngheLoiThoai: 'Nghe lời thoại',
         dungDoc: 'Dừng',
+        // 30/12: nghe cả bài
+        tamDung: 'Tạm dừng',
+        ngheBaiDoc: 'Nghe bài đọc',
+        ngheBaiMau: 'Nghe bài mẫu',
+        ngheCauDung: 'Nghe câu đúng',
+        ngheDoan: 'Nghe đoạn văn',
         khongCoGiong: 'Máy này chưa có giọng tiếng Đức. Thử Edge, Safari hoặc cài giọng tiếng Đức trong cài đặt của máy.',
         // Giao diện L, đợt 27e: năm mốc tốc độ
         tocDo: 'Tốc độ',
