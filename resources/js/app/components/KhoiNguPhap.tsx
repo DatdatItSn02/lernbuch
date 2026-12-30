@@ -2,11 +2,11 @@ import { Fragment, type ReactNode } from 'react';
 import { BangMd } from './nguPhap/BangMd';
 import { DongViDu, KhungViDu } from './nguPhap/DongViDu';
 import { HopGhiChu } from './nguPhap/HopGhiChu';
-import { KhungCuon } from './nguPhap/KhungCuon';
+import { KhungVua } from './nguPhap/KhungVua';
 import { TieuDeSo } from './nguPhap/TieuDeSo';
 import type { Khoi, Nghia } from '../lib/baiTap';
 import { thuTuTieng } from '../lib/luyen';
-import { chuanBang, giongTheoDay } from '../lib/mauNguPhap';
+import { chuanBang, giongTheoDay, loaiDai } from '../lib/mauNguPhap';
 import { cacDong, canNho, chuKhoiViDu, maPhan, tachNhan, tachTieng, tieuDeNho, tieuDePhan } from '../lib/nguPhap';
 import type { NgonNguNghia } from '../lib/noiDung';
 import { dauDong, mauCua, soanMd, THU_TU_MAU, type MauBai } from '../lib/soanMd';
@@ -100,14 +100,14 @@ function Bang({ rows, lang }: { rows: RowsBang; lang?: string }) {
     const b = bangThuong(rows);
     if (b) return <BangMd b={b} mau lang={lang} veChu={(o) => <Dam chu={o} />} />;
     return (
-        <KhungCuon lang={lang}>
+        <KhungVua lang={lang}>
             <table className="w-full border-collapse text-left">
                 <tbody>
                     {rows.map((hang, i) => (
                         <tr key={i} className="border-t border-line first:border-t-0">
                             {hang.map(([chu, gop, kieu], j) => {
-                                const o = { colSpan: gop > 1 ? gop : undefined };
-                                const O = 'px-2.5 py-2.5 align-top md:px-3.5';
+                                const o = { colSpan: gop > 1 ? gop : undefined, 'data-dai': loaiDai(String(chu).length) };
+                                const O = 'py-2.5 align-top';
                                 return kieu === 1 ? (
                                     <th key={j} scope="col" {...o} className={`${O} bg-tim-tint text-label leading-snug font-bold`}>
                                         <Dam chu={String(chu)} />
@@ -126,7 +126,7 @@ function Bang({ rows, lang }: { rows: RowsBang; lang?: string }) {
                     ))}
                 </tbody>
             </table>
-        </KhungCuon>
+        </KhungVua>
     );
 }
 

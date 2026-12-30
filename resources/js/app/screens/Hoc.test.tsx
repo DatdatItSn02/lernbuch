@@ -117,7 +117,8 @@ describe('Học: phiên flashcard từ máy chủ', () => {
         const grades = within(screen.getByRole('group', { name: 'Tự chấm' })).getAllByRole('button');
         expect(grades.map((b) => b.textContent)).toEqual(['Quên10 phút 1', 'Khó1 ngày 2', 'Tốt2 ngày 3', 'Dễ8 ngày 4']);
         key('4');
-        expect(status()).toContain('zählen lên mức Khá');
+        // 30/12: không còn dòng "… lên mức …" giữa phiên; màn xong phiên kể
+        expect(status()).toBe('');
     });
 
     it('chưa lật thì phím 1–4 không chấm', async () => {
@@ -135,7 +136,7 @@ describe('Học: phiên flashcard từ máy chủ', () => {
         cham('3');
         expect(counter()).toBe('2/4');
         expect(word()).toBe('zahlen');
-        expect(status()).toContain('die Zahl lên mức Khá');
+        expect(status()).toBe('');
         await waitFor(async () => expect(await cacLuot()).toHaveLength(1));
         const [l] = await cacLuot();
         expect(l).toMatchObject({ card_id: 10, session_id: 77, mode: 'flashcard', rating: 2 });

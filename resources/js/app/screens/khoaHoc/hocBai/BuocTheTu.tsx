@@ -2,6 +2,7 @@ import { AnhNho, AnhThe } from '../../../components/AnhTu';
 import { DongDang, TuDuc } from '../../../components/Article';
 import { AudioButton } from '../../../components/AudioButton';
 import { MeoGiong } from '../../../components/theTu/MeoGiong';
+import { TuLon } from '../../../components/theTu/TuLon';
 import { ChuMd } from '../../../components/VanBanMd';
 import { chuDoc, type TuCuaBai } from '../../../lib/hocBai';
 import type { TheHoc } from '../../../lib/hoc';
@@ -11,6 +12,9 @@ import { useTaiKhoan } from '../../../state/taiKhoan';
 import { so, t } from '../../../i18n';
 import { useGhiLuot } from '../../hoc/chung';
 import { HangThe } from './BuocTuVung';
+
+/** Ghi chú của bảng từ thật ra là một câu ví dụ ("*Wir haben Umzugsstress.*"): thẻ đã có câu ví dụ kèm bản dịch nên không lặp lại. */
+const laCauViDu = (x: string) => /^\*[^*]+[.!?…]\*$/.test(x.trim());
 
 /**
  * Lộ trình học đợt 3b: bước Từ vựng bằng thẻ thật của bài. "Nhớ rồi" (Tốt) và "Chưa nhớ" (Quên) ở thẻ chưa học (box 0) ghi một
@@ -34,17 +38,16 @@ export function BuocTheTu({
     const khach = toi?.guest === true;
     const { ghi } = useGhiLuot(null, 'flashcard', false);
     const soDaCham = cards.filter((c) => daCham.has(c.id)).length;
-    const ghiChu = new Map(tu.filter((x) => x.ghiChu !== '').map((x) => [chuDoc(x.de), x.ghiChu]));
-    const daTrongHang = (c: TheHoc) => c.box > 0 || daCham.has(c.id);
+    const ghiChu = new Map(tu.filter((x) => x.ghiChu !== '' && !laCauViDu(x.ghiChu)).map((x) => [chuDoc(x.de), x.ghiChu]));
 
     return (
         <HangThe
             ds={cards}
             khoa={(c) => c.id}
-            anh={(c) => c.image_url && <AnhThe key={c.id} the={c} className="aspect-auto! h-48 shrink-0 rounded-none! lg:h-full" />}
+            anh={(c) => c.image_url && <AnhThe key={c.id} the={c} className="aspect-auto! h-[min(12rem,22dvh)] shrink-0 rounded-none! lg:h-full" />}
             matTruoc={(c) => (
                 <>
-                    <TuDuc the={c} className="block text-[2rem] leading-tight font-bold break-words" />
+                    <TuLon the={c} co="hoc" the_="span" />
                     <span className="mt-1 block text-ink-2">
                         <DongDang the={c} />
                     </span>
@@ -69,7 +72,7 @@ export function BuocTheTu({
                         )}
                         <MeoGiong the={c} className="mt-3" />
                         {c.example?.sentence && (
-                            <span className="mt-3 block leading-snug">
+                            <span className="mt-3 block text-[calc(0.9375rem*var(--type-scale))] leading-snug hyphens-manual">
                                 <span lang="de" className="block">
                                     {c.example.sentence}
                                 </span>
@@ -84,7 +87,6 @@ export function BuocTheTu({
                 );
             }}
             nghe={(c) => <AudioButton text={c.front} url={c.audio} iconOnly />}
-            dongPhu={khach ? undefined : (c) => (daTrongHang(c) ? t('hocBai.daTrongHangOn') : t('hocBai.seVaoHangOn'))}
             onTraLoi={(c, nho, lucHien) => {
                 if (khach || c.box !== 0 || daCham.has(c.id)) return;
                 ghi(c, nho ? 'tot' : 'quen', lucHien);

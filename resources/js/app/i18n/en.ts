@@ -587,7 +587,6 @@ export const en: TuDien = {
     hoc: {
         tieuDe: 'Learn',
         dangXemLai: 'Reviewing a rated card: {cham}',
-        lenMuc: '{tu} moved up to {muc}',
         quayLai: '{tu} will come back in a few cards',
         thoat: 'Leave the session (Esc)',
         tienDo: 'Session progress',
@@ -622,8 +621,6 @@ export const en: TuDien = {
         matMangChuDe: 'This topic is not downloaded yet, so it cannot be learned offline. When you are online, open the topic and choose “{nut}”.',
         matMangBo: 'This deck is not downloaded yet, so it cannot be studied offline. When you are online, open the deck and choose “{nut}”.',
         matMangChung: 'No topics are downloaded yet. When you are online, open a topic and choose “{nut}” to learn without a connection.',
-        tamNgung: 'Suspend',
-        daTamNgung: '{tu} is suspended. Resume it from your Notebook.',
         latLai: 'Flip back',
     },
     xongL: {
@@ -1286,7 +1283,6 @@ export const en: TuDien = {
         ngheCau: 'Listen: {cau}',
         mau: { verb: 'verb', nho: 'key part' },
         baiMa: 'Lesson {ma}',
-        bangCuon: 'Table, scroll sideways to see more',
         // Đợt 27i
         moTim: 'Find a grammar lesson',
         dongTim: 'Close search',
@@ -2188,7 +2184,6 @@ export const en: TuDien = {
     // Giao diện L, đợt 4b: phiên học theo mẫu mới
     hocL: {
         soNhieu: 'Plural:',
-        hoiNho: 'How well do you remember this word?',
     },
     // Giao diện L, đợt 5c: sáu chặng leo núi
     chang: {
@@ -2526,8 +2521,6 @@ export const en: TuDien = {
         datNgan: 'Passed {x}/{n}',
         onSaiChuong: 'Review {k} wrong answers of this chapter',
         // Lộ trình học đợt 3b: từ của bài vào hàng ôn thẻ
-        daTrongHangOn: 'This word is already in your review queue.',
-        seVaoHangOn: 'Choose Got it or Not yet to add this word to your review queue.',
         daVaoHangOn: '{k} words were added to your review queue. They show up in today\'s review when due.',
         onTheHomNay: 'Review today\'s cards',
         // Giao diện L đợt 27

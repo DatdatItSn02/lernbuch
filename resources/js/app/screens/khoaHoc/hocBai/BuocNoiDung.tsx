@@ -16,7 +16,7 @@ const hoaDau = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
 /** Cao hơn chừng này (px, cột 540) thì trên máy tính chữ chảy thành hai cột. */
 const HAI_COT = 520;
 /** Các khối của bài không bị cắt đôi giữa hai cột. */
-const LOP_HAI_COT = "lg:columns-2 lg:gap-x-10 lg:[&>*]:break-inside-avoid";
+const LOP_HAI_COT = "lg:columns-2 lg:gap-x-10 lg:[&>*]:break-inside-avoid lg:[&>[data-bang-rong]]:[column-span:all]";
 const TO = "rounded-lg lg:border lg:border-line lg:bg-sheet lg:p-6 lg:shadow-sheet";
 
 /**

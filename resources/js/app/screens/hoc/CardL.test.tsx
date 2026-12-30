@@ -64,7 +64,7 @@ describe('Flashcard ở giao diện L', () => {
             await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
             key(' ');
             const nghia = [...document.querySelectorAll<HTMLElement>('.lb-reveal .border-t p[lang]')];
-            expect(nghia.map((x) => [x.lang, x.className.includes('text-headline')])).toEqual([['en', true], ['vi', false], ['zh', false]]);
+            expect(nghia.map((x) => [x.lang, x.className.includes('text-title')])).toEqual([['en', true], ['vi', false], ['zh', false]]);
         } finally {
             datNgonNgu('vi');
         }
@@ -83,13 +83,12 @@ describe('Flashcard ở giao diện L', () => {
         expect(document.querySelector('[data-meo-giong]')).toBeNull();
     });
 
-    it('thẻ mới có nhãn Từ mới; Space lật: đáp án giữ tiêu điểm, câu hỏi và 4 nút chấm có phím 1–4', async () => {
+    it('thẻ mới có nhãn Từ mới; Space lật: đáp án giữ tiêu điểm, 4 nút chấm có phím 1–4', async () => {
         mo(phienMau([theHoc(8), theHoc(9)]));
         await screen.findByRole('heading', { level: 1, name: 'zahlen' });
         expect(screen.getByText('Từ mới')).toBeTruthy();
         key(' ');
         expect(document.activeElement).toBe(screen.getByLabelText('Đáp án'));
-        expect(screen.getByText('Bạn nhớ từ này thế nào?')).toBeTruthy();
         const nut = within(screen.getByRole('group', { name: 'Tự chấm' })).getAllByRole('button');
         expect(nut.map((b) => b.getAttribute('aria-keyshortcuts'))).toEqual(['1', '2', '3', '4']);
     });
@@ -132,6 +131,51 @@ describe('Flashcard ở giao diện L', () => {
         expect(word()).toBe('zahlen');
     });
 
+    // 30/12 11:54: mũi tên tới, lùi thay nút Tạm ngưng
+    it('mũi tên: bỏ qua thẻ chưa chấm rồi quay lại; chỉ xong phiên khi đã chấm mọi thẻ; không gửi lượt nào khi chỉ xem', async () => {
+        const goi = mo(phienMau([theHoc(10, 2), theHoc(8), theHoc(2, 1)]));
+        await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
+        const truoc = () => screen.getByRole<HTMLButtonElement>('button', { name: 'Thẻ trước' });
+        const sau = () => screen.getByRole<HTMLButtonElement>('button', { name: 'Thẻ sau' });
+        expect(truoc().disabled).toBe(true);
+        fireEvent.click(sau());
+        expect(word()).toBe('zahlen');
+        expect(screen.getByRole('button', { name: /Lật thẻ/ })).toBeTruthy();
+        fireEvent.click(truoc());
+        expect(word()).toBe('die Zahl');
+        key('ArrowRight');
+        key('ArrowRight');
+        expect(word()).toBe('das Brot');
+        // Thẻ cuối mà còn thẻ chưa chấm: mũi tên tới về thẻ chưa chấm đầu tiên
+        fireEvent.click(sau());
+        expect(word()).toBe('die Zahl');
+        key('ArrowRight');
+        key('ArrowRight');
+        cham();
+        // Chấm thẻ cuối: quay về các thẻ đã bỏ qua, chưa phải xong phiên
+        expect(word()).toBe('die Zahl');
+        cham();
+        expect(word()).toBe('zahlen');
+        key('ArrowRight');
+        expect(screen.getByRole('button', { name: /Về thẻ đang học/ })).toBeTruthy();
+        key(' ');
+        expect(word()).toBe('zahlen');
+        expect(sau().disabled).toBe(false);
+        expect(goi.some((g) => g.url === '/api/v1/hoc/luot-cham')).toBe(false);
+        cham();
+        expect(await screen.findByRole('heading', { level: 1, name: 'Xong phiên' })).toBeTruthy();
+        await waitFor(() => expect(goi.filter((g) => g.url === '/api/v1/hoc/luot-cham').flatMap((g) => (g.body as { reviews: unknown[] }).reviews)).toHaveLength(3));
+    });
+
+    it('phiên một thẻ chưa chấm: cả hai mũi tên khoá', async () => {
+        mo(phienMau([theHoc(10, 2)]));
+        await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
+        for (const name of ['Thẻ trước', 'Thẻ sau']) expect(screen.getByRole<HTMLButtonElement>('button', { name }).disabled).toBe(true);
+        key('ArrowRight');
+        key('ArrowLeft');
+        expect(word()).toBe('die Zahl');
+    });
+
     it('động từ có stems: mỗi dạng một dòng, không nối bằng dấu chấm giữa', async () => {
         mo(phienMau([{ ...theHoc(4), stems: { er: 'backt', prat: 'backte', perf: 'hat gebacken' } }]));
         await screen.findByRole('heading', { level: 1, name: 'backen' });
@@ -148,17 +192,14 @@ describe('Flashcard ở giao diện L', () => {
     });
 
     // Đợt 27i: thẻ chỉ có nhãn mức, từ và dạng; câu hỏi trên bốn nút chấm chỉ hiện ở thẻ đầu
-    it('thẻ gọn: không có tên chủ đề, không có câu dặn; câu hỏi chấm chỉ có ở thẻ đầu của phiên', async () => {
+    it('thẻ gọn: không có tên chủ đề, không có câu dặn, câu hỏi chấm hay nút Tạm ngưng', async () => {
         mo();
         await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
         expect(screen.queryByText('Số đếm')).toBeNull();
         expect(screen.queryByText(/Tự nhớ nghĩa/)).toBeNull();
         key(' ');
-        expect(screen.getByText('Bạn nhớ từ này thế nào?')).toBeTruthy();
-        key('3');
-        key(' ');
-        expect(screen.getByRole('group', { name: 'Tự chấm' })).toBeTruthy();
         expect(screen.queryByText('Bạn nhớ từ này thế nào?')).toBeNull();
+        expect(screen.queryByRole('button', { name: /Tạm ngưng/ })).toBeNull();
     });
 
     it('câu ví dụ chỉ có bản dịch tiếng Anh thì vẫn hiện bản dịch; chưa có bản dịch thì chỉ có câu', async () => {

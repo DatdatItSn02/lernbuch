@@ -225,8 +225,8 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
                     (cauDong.length === 0 ? (
                         nay === 'hoi' && <CauHoiMo cauHoi={cauMo} />
                     ) : (
-                        <div data-hai-khung hidden={nay !== 'hoi'} className={nay === 'hoi' ? 'md:grid md:grid-cols-[minmax(0,1fr)_minmax(19rem,1fr)] lg:h-[min(38rem,calc(100dvh-14rem))]' : ''}>
-                            <article aria-label={bai.title} className="min-w-0 px-5 py-5 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:border-r lg:border-line lg:px-6">
+                        <div data-hai-khung hidden={nay !== 'hoi'} className={nay === 'hoi' ? 'md:grid md:grid-cols-[minmax(0,1fr)_minmax(19rem,1fr)] lg:min-h-[min(38rem,calc(100dvh-14rem))]' : ''}>
+                            <article aria-label={bai.title} className="min-w-0 px-5 py-5 lg:border-r lg:border-line lg:px-6">
                                 <CacTrang doan={bai.paragraphs} tru={300} rong={rong} sang={sang} />
                             </article>
                             <KhungHoi

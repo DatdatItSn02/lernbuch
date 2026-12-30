@@ -53,7 +53,7 @@ export function MayPhatDay({
                     </span>
                 ))}
             </div>
-            <div className="mt-3 grid grid-cols-[1fr_auto_1fr] items-center gap-x-1 gap-y-2.5 @xl:gap-x-3">
+            <div className="mt-3 grid grid-cols-[1fr_auto_1fr] lg:mt-2.5 items-center gap-x-1 gap-y-2.5 @xl:gap-x-3 @2xl:grid-cols-[auto_auto_1fr] @2xl:gap-x-5">
                 <span className="flex items-center gap-2 text-label whitespace-nowrap tabular-nums">
                     {t('nghe.cauSo', { n: so(nay + 1), tong: so(tong) })}
                     {dang && (
@@ -74,7 +74,7 @@ export function MayPhatDay({
                         onClick={onPhatDung}
                         aria-label={dang ? t('nghe.dung') : t('nghe.phat')}
                         aria-keyshortcuts="Space"
-                        className="grid size-[60px] shrink-0 place-items-center rounded-md bg-nhan text-on-nhan transition-colors duration-200 hover:bg-nhan-strong disabled:opacity-50"
+                        className="grid size-[60px] shrink-0 lg:size-12 place-items-center rounded-md bg-nhan text-on-nhan transition-colors duration-200 hover:bg-nhan-strong disabled:opacity-50"
                     >
                         {dang ? <Pause size={28} fill="currentColor" aria-hidden="true" /> : <Play size={28} fill="currentColor" aria-hidden="true" />}
                     </button>
@@ -83,7 +83,7 @@ export function MayPhatDay({
                     </button>
                 </div>
                 {/* Chỗ hẹp: nút lặp ở cuối hàng, dãy mốc xuống hàng riêng; chỗ rộng: cả hai ở bên phải */}
-                <div className="contents @5xl:flex @5xl:items-center @5xl:justify-end @5xl:gap-3">
+                <div className="contents @2xl:flex @2xl:items-center @2xl:justify-end @2xl:gap-3">
                     {onLap && (
                         <button
                             type="button"
@@ -96,7 +96,7 @@ export function MayPhatDay({
                             <Repeat size={20} aria-hidden="true" />
                         </button>
                     )}
-                    <ChonTocDo tocDo={tocDo} onDoi={onTocDo} nen="toi" className="col-span-3 @5xl:w-[22rem]" />
+                    <ChonTocDo tocDo={tocDo} onDoi={onTocDo} nen="toi" className="col-span-3 @2xl:w-[19rem]" />
                 </div>
             </div>
         </div>

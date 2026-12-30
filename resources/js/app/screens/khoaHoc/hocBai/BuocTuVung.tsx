@@ -90,7 +90,6 @@ export function HangThe<T>({
     matSau,
     nghe,
     o,
-    dongPhu,
     onTraLoi,
     hetThem,
 }: {
@@ -102,7 +101,6 @@ export function HangThe<T>({
     matSau: (x: T) => ReactNode;
     nghe: (x: T) => ReactNode;
     o: (x: T) => OTuCuaBai;
-    dongPhu?: (x: T) => ReactNode;
     onTraLoi?: (x: T, nho: boolean, lucHien: number) => void;
     hetThem?: ReactNode;
 }) {
@@ -192,10 +190,10 @@ export function HangThe<T>({
                             type="button"
                             aria-pressed={lat}
                             onClick={latThe}
-                            className={`lb-doi flex min-h-88 w-full flex-col overflow-hidden rounded-lg border border-line bg-sheet text-center shadow-sheet transition-shadow duration-200 hover:shadow-raised lg:min-h-80 ${hinh ? 'lg:grid lg:grid-cols-2' : ''}`}
+                            className={`lb-doi flex min-h-[min(22rem,44dvh)] w-full flex-col overflow-hidden rounded-lg border border-line bg-sheet text-center shadow-sheet transition-shadow duration-200 hover:shadow-raised lg:min-h-80 ${hinh ? 'lg:grid lg:grid-cols-[2fr_3fr]' : ''}`}
                         >
                             {hinh}
-                            <span className="flex w-full flex-1 flex-col items-center justify-center px-5 pt-12 pb-6">
+                            <span className={`@container flex w-full flex-1 flex-col items-center justify-center px-5 pb-5 lg:pt-12 lg:pb-6 ${hinh ? 'pt-5' : 'pt-12'}`}>
                                 {matTruoc(the)}
                                 {lat && (
                                     <span className="lb-reveal mt-4 block w-full border-t border-line pt-4">{matSau(the)}</span>
@@ -227,7 +225,6 @@ export function HangThe<T>({
                             <ArrowRight size={20} aria-hidden="true" />
                         </button>
                     </div>
-                    {dongPhu && <p className="mt-2 text-center text-label text-ink-2">{dongPhu(the)}</p>}
                 </>
             ) : (
                 <div className="lb-doi mt-2 grid min-h-72 place-content-center justify-items-center rounded-lg border border-line bg-sheet p-6 text-center shadow-sheet">
@@ -307,7 +304,7 @@ function DanhSachTu<T>({ ds, khoa, o, nay, tl, onChon }: { ds: T[]; khoa: (x: T,
 function TuBang({ de, nho = false }: { de: string; nho?: boolean }) {
     const { mao, con } = maoTu(de);
     return (
-        <span lang="de" className={nho ? undefined : 'block text-[2rem] leading-tight font-bold break-words'}>
+        <span lang="de" className={nho ? undefined : 'block text-[1.75rem] leading-tight font-bold break-words'}>
             {mao && <span className={MAU_MAO[mao]}>{mao} </span>}
             <ChuMd chu={con} />
         </span>

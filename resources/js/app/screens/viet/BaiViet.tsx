@@ -149,7 +149,7 @@ function VietDe({ de }: { de: DeVietChiTiet }) {
                     them={
                         <>
                             {/* Ghi chú chỉ nhắc lại tên kỳ thi thì đã có ở nhãn */}
-                            {de.note && de.note !== kyThi && <p className="mt-3 text-label text-on-box-2">{de.note}</p>}
+                            {de.note && !(kyThi && de.note.startsWith(kyThi)) && <p className="mt-3 text-label text-on-box-2">{de.note}</p>}
                             <PhanGap ten={t('baiViet.tieuChi')}>
                                 <ul className="space-y-2">
                                     {de.criteria.map((c) => (

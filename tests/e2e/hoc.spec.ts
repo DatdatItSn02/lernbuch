@@ -42,9 +42,10 @@ test('phiên học bằng bàn phím: Space lật, 1–4 chấm, ← xem lại, 
     expect(await axe(page)).toEqual([]);
     await page.keyboard.press('3');
     await expect(page.locator('h1')).toHaveText('zählen');
-    await expect(page.getByRole('status').first()).toContainText('zahlen lên mức Quen');
+    // 30/12: giữa phiên không báo "… lên mức …" nữa; ← xem lại thẻ vừa chấm
     await page.keyboard.press('ArrowLeft');
     await expect(page.locator('h1')).toHaveText('zahlen');
+    await expect(page.getByRole('status').first()).toContainText('Đang xem lại thẻ đã chấm');
     await page.keyboard.press('ArrowRight');
     await expect(page.locator('h1')).toHaveText('zählen');
     await page.keyboard.press('Escape');

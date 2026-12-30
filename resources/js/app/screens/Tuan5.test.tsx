@@ -1,8 +1,8 @@
 import 'fake-indexeddb/auto';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { giaApi, toiMau, type LanGoi, type Tuyen } from '../../test/fakeApi';
-import { giaNoiDung, homNayMau, phienMau, soTayMau, theHoc, tuyenThe } from '../../test/noiDungGia';
+import { giaApi, toiMau, type Tuyen } from '../../test/fakeApi';
+import { giaNoiDung, homNayMau, soTayMau, theHoc, tuyenThe } from '../../test/noiDungGia';
 import { renderAppCoTaiKhoan, renderWith } from '../../test/render';
 import { datLaiChoTest } from '../lib/hangCho';
 import type { HomNayData } from '../lib/hoc';
@@ -197,7 +197,7 @@ describe('Sổ tay: Câu sai và Tạm ngưng', () => {
     });
 });
 
-describe('Tạm ngưng trên thẻ và trong phiên', () => {
+describe('Tạm ngưng trên trang thẻ', () => {
     // Đợt 27f: nằm trong phiếu của nút ba chấm; đang ngưng thì thẻ có dòng "Đang tạm ngưng" kèm nút Học lại
     it('trang thẻ: tạm ngưng rồi học lại, có mô tả; lỗi thì báo', async () => {
         let lan = 0;
@@ -225,36 +225,6 @@ describe('Tạm ngưng trên thẻ và trong phiên', () => {
         renderAppCoTaiKhoan('/tu/1');
         await screen.findByRole('heading', { level: 1 });
         expect(screen.queryByRole('button', { name: 'Thêm lựa chọn' })).toBeNull();
-    });
-
-    const moPhien = (ngung: Tuyen): LanGoi[] => {
-        const goi = giaNoiDung({
-            ...toi(),
-            'POST /api/v1/hoc/phien': () => ({ status: 201, json: { data: phienMau([theHoc(10, 2), theHoc(8), theHoc(2, 1)]) } }),
-            'GET /api/v1/hoc/con-lai': () => ({ json: { data: { review: 0, new: 0 } } }),
-            'PUT /api/v1/the/10/tam-ngung': ngung,
-        });
-        renderAppCoTaiKhoan('/hoc');
-        return goi;
-    };
-
-    it('phiên flashcard: Tạm ngưng thì sang thẻ kế, tổng giảm một, không gửi lượt chấm', async () => {
-        const goi = moPhien(() => ({ json: { data: { suspended: true } } }));
-        await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
-        expect(screen.getByText(/^\d+\/3$/)).toBeTruthy();
-        fireEvent.click(screen.getByRole('button', { name: 'Tạm ngưng' }));
-        await screen.findByRole('heading', { level: 1, name: 'zahlen' });
-        expect(screen.getByText(/^\d+\/2$/)).toBeTruthy();
-        expect(screen.getAllByRole('status')[0].textContent).toContain('Đã tạm ngưng');
-        expect(goi.some((g) => g.url.includes('luot-cham'))).toBe(false);
-    });
-
-    it('phiên flashcard: máy chủ lỗi thì báo, thẻ ở lại (mất mạng thì ghi sau: Tuan9.test)', async () => {
-        moPhien(() => ({ status: 503, json: {} }));
-        await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
-        fireEvent.click(screen.getByRole('button', { name: 'Tạm ngưng' }));
-        await waitFor(() => expect(screen.getAllByRole('status')[0].textContent).toContain('Chưa lưu được'));
-        expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('die Zahl');
     });
 });
 

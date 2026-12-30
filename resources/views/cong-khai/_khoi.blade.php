@@ -26,7 +26,7 @@
     $loaiHop = ['Tipp' => 'tip', 'Tip' => 'tip', 'Merkhilfe' => 'recap', 'Merke' => 'recap', 'Remember' => 'recap', 'Achtung' => 'note', 'Careful' => 'note', 'Vorsicht' => 'note'];
     $md = fn (string $chu) => preg_replace_callback('/<blockquote>(\s*<p><strong>(\w+):?<\/strong>)/u',
         fn (array $m) => isset($loaiHop[$m[2]]) ? '<blockquote data-loai="'.$loaiHop[$m[2]].'">'.$m[1] : $m[0],
-        ThanBai::bocBang(ThanBai::linkChuong(\Illuminate\Support\Str::markdown(ThanBai::boGhiChu($chu), ['html_input' => 'escape', 'allow_unsafe_links' => false]), $chuong ?? []), __('Bảng, cuộn ngang để xem thêm')));
+        ThanBai::bocBang(ThanBai::linkChuong(\Illuminate\Support\Str::markdown(ThanBai::boGhiChu($chu), ['html_input' => 'escape', 'allow_unsafe_links' => false]), $chuong ?? [])));
     $soPhan = 0;
 @endphp
 @foreach ($nhom as $k)
@@ -116,8 +116,7 @@
             </div>
             @break
         @case('tbl')
-            @php $cuon = collect($k['rows'] ?? [])->max(fn ($h) => is_array($h) ? count($h) : 0) >= 4; @endphp
-            <div @if ($langKhoi) lang="vi" @endif class="lb-ck-bang" @if ($cuon) tabindex="0" role="region" aria-label="{{ __('Bảng, cuộn ngang để xem thêm') }}" @endif>
+            <div @if ($langKhoi) lang="vi" @endif class="lb-ck-bang" @if (collect($k['rows'] ?? [])->max(fn ($h) => is_array($h) ? count($h) : 0) >= 4) data-xep @endif>
                 <table>
                     <tbody>
                         @foreach (($k['rows'] ?? []) as $hang)

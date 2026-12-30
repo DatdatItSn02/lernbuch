@@ -6,10 +6,10 @@ import { fakeSpeech } from '../../test/fakeSpeech';
 afterEach(() => vi.unstubAllGlobals());
 
 describe('VanBanMd', () => {
-    it('ra đúng thẻ: bảng có thead và khung cuộn ngang, ô đầu hàng là nhãn, danh sách, khối trích, đậm, nghiêng', () => {
+    it('ra đúng thẻ: bảng có thead và khung vừa bảng, ô đầu hàng là nhãn, danh sách, khối trích, đậm, nghiêng', () => {
         const { container } = render(<VanBanMd chu={'| A | B |\n|---|---|\n| *x* | **y** |\n\n- eins\n1. zwei\n\n> Zitat'} lang="de" />);
         expect(container.firstElementChild?.getAttribute('lang')).toBe('de');
-        expect(container.querySelector('.overflow-x-auto > table > thead th')?.textContent).toBe('A');
+        expect(container.querySelector('[data-khung-vua] > table > thead th')?.textContent).toBe('A');
         expect(container.querySelector('th[scope="row"] em')?.textContent).toBe('x');
         expect(container.querySelector('td strong')?.textContent).toBe('y');
         expect(container.querySelector('ul > li')?.textContent).toBe('eins');

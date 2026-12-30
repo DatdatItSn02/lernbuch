@@ -41,8 +41,9 @@ export type CardProps = {
     onHide: () => void;
     onGrade: (g: Grade) => void;
     onBack: () => void;
-    /** Tạm ngưng thẻ đang học (G3 tuần 5); không có thì không hiện nút (xem lại, phiên trên máy, khách). */
-    onSuspend?: () => void;
+    /** Mũi tên lùi, tới (30/12): xem thẻ khác mà không chấm; không có thẻ bên đó thì không truyền. */
+    onTruoc?: () => void;
+    onSau?: () => void;
 };
 
 /** Giữ tiêu điểm trong phiên: thẻ mới đặt vào nút Lật thẻ, lật xong đặt vào phần đáp án để trình đọc màn hình đọc tiếp. */

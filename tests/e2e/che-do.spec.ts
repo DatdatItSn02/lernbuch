@@ -169,14 +169,11 @@ test('Flashcard: Space lật, 1–4 chấm, P, S, E nghe, ← → xem lại, Esc
     await kiem(page, 'Flashcard đã lật', `che-do-flashcard-${info.project.name}`);
     await page.keyboard.press('1');
     await expect(tu).toHaveText('das Brot');
-    await expect(trangThai).toContainText('das Brötchen lên mức Đang học');
     // 2 Khó, 4 Dễ
     await latVaCham(page, '2');
     await expect(tu).toHaveText('das Mehl');
-    await expect(trangThai).toContainText('das Brot lên mức Đang học');
     await latVaCham(page, '4');
     await expect(tu).toHaveText('backen');
-    await expect(trangThai).toContainText('das Mehl lên mức Khá');
     // Thẻ không có câu ví dụ: E không đọc gì
     await page.keyboard.press('e');
 

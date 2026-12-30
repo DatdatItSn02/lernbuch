@@ -108,8 +108,8 @@ export function BaiNguPhap() {
                 <>
                     {dau.phu && <p className="mt-1 text-on-box-2">{dau.phu}</p>}
                     {phan.length > 1 && (
-                        <nav aria-label={t('nguPhap.mucLuc')} className="mt-3.5 max-lg:-mx-5 max-lg:overflow-x-auto max-lg:[scrollbar-width:none]">
-                            <ul lang={xemGoc ? 'vi' : undefined} className="flex w-max gap-1.5 max-lg:px-5 lg:grid lg:w-auto">
+                        <nav aria-label={t('nguPhap.mucLuc')} className="mt-3.5">
+                            <ul lang={xemGoc ? 'vi' : undefined} className="flex flex-wrap gap-1.5 lg:grid">
                                 {phan.map((p, i) => (
                                     <li key={p.id}>
                                         <a
@@ -121,10 +121,10 @@ export function BaiNguPhap() {
                                                 e.preventDefault();
                                                 sangMan(man.findIndex((g) => g.flat().includes(i + dauTien)));
                                             }}
-                                            className={`inline-flex min-h-11 w-full items-center gap-2.5 rounded-md py-1.5 pr-3.5 pl-2.5 text-label leading-snug font-semibold transition-colors duration-200 max-lg:whitespace-nowrap ${rong && hien.includes(i + dauTien) ? 'bg-on-box text-box' : 'bg-on-box/10 hover:bg-on-box/18'}`}
+                                            className={`inline-flex min-h-11 w-full items-center gap-2.5 rounded-md py-1.5 pr-3.5 pl-2.5 text-label leading-snug font-semibold transition-colors duration-200 max-lg:w-11 max-lg:justify-center max-lg:px-0 ${rong && hien.includes(i + dauTien) ? 'bg-on-box text-box' : 'bg-on-box/10 hover:bg-on-box/18'}`}
                                         >
                                             <OSo so={i + 1} className="size-6 rounded-sm bg-nhan text-label text-on-nhan" />
-                                            <span className="min-w-0">{chuMucLuc(p.chu)}</span>
+                                            <span className="min-w-0 max-lg:sr-only">{chuMucLuc(p.chu)}</span>
                                         </a>
                                     </li>
                                 ))}

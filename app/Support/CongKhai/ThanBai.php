@@ -50,13 +50,35 @@ final class ThanBai
     private const VUA_MAN = 270;
 
     /**
-     * Bọc mỗi bảng của HTML đã dựng trong khung cuộn ngang (mép khung có bóng khi còn cột bên đó: cong-khai.css). Bảng có thể rộng hơn màn
-     * điện thoại thì khung nhận tiêu điểm để cuộn được bằng bàn phím; trang không có script nên phải đoán trước từ chữ trong bảng.
+     * Bọc mỗi bảng của HTML đã dựng trong khung. Bảng có thể rộng hơn màn điện thoại thì ở đó mỗi hàng thành một khối, nhãn cột đứng trước
+     * chữ (data-xep, data-nhan: cong-khai.css), không cuộn ngang; trang không có script nên phải đoán trước từ chữ trong bảng.
      */
-    public static function bocBang(string $html, string $nhan): string
+    public static function bocBang(string $html): string
     {
-        return (string) preg_replace_callback('~<table>.*?</table>~s', fn (array $m): string => '<div class="lb-ck-bang"'
-            .(self::beRongBang($m[0]) >= self::VUA_MAN ? ' tabindex="0" role="region" aria-label="'.e($nhan).'"' : '').'>'.$m[0].'</div>', $html);
+        return (string) preg_replace_callback('~<table>.*?</table>~s', fn (array $m): string => self::beRongBang($m[0]) >= self::VUA_MAN
+            ? '<div class="lb-ck-bang" data-xep>'.self::ghiNhanCot($m[0]).'</div>'
+            : '<div class="lb-ck-bang">'.$m[0].'</div>', $html);
+    }
+
+    /** Ghi tên cột vào từng ô của thân bảng, trừ ô đầu hàng (nó là tên của khối). */
+    private static function ghiNhanCot(string $bang): string
+    {
+        if (! preg_match('~<thead>(.*?)</thead>~s', $bang, $dau)) {
+            return $bang;
+        }
+
+        preg_match_all('~<th[^>]*>(.*?)</th>~s', $dau[1], $o);
+        $cot = array_map(fn (string $x): string => trim(html_entity_decode(strip_tags($x), ENT_QUOTES | ENT_HTML5)), $o[1]);
+
+        return (string) preg_replace_callback('~(<tbody>.*?</tbody>)~s', fn (array $t): string => (string) preg_replace_callback('~<tr>(.*?)</tr>~s', function (array $h) use ($cot): string {
+            $i = -1;
+
+            return '<tr>'.preg_replace_callback('~<t([dh])((?:\s[^>]*)?)>~', function (array $x) use ($cot, &$i): string {
+                $i++;
+
+                return $i === 0 || ($cot[$i] ?? '') === '' ? $x[0] : '<t'.$x[1].$x[2].' data-nhan="'.e($cot[$i]).'">';
+            }, $h[1]).'</tr>';
+        }, $t[1]), $bang);
     }
 
     /** Bề rộng nhỏ nhất của bảng, đoán theo px: từ dài nhất của mỗi cột (8px một chữ) cộng khoảng cách giữa các cột. */

@@ -9,6 +9,7 @@ import { KhungXuong, Xuong } from '../../components/KhungXuong';
 import { LinkThe } from '../../components/LinkThe';
 import { NutBaoLoi } from '../../components/NutBaoLoi';
 import { DongViDu, KhungViDu } from '../../components/nguPhap/DongViDu';
+import { KhungVua } from '../../components/nguPhap/KhungVua';
 import { LoiTai } from '../../components/TaiNoiDung';
 import { ChonCapXem } from '../../components/thuVien/ChonCapXem';
 import { DauThuVien } from '../../components/thuVien/DauThuVien';
@@ -324,7 +325,7 @@ function ChiTiet({ v, tienTo }: { v: DongTuApi; tienTo: string | null }) {
                 </p>
             )}
             {c && (
-                <div className="overflow-x-auto overflow-y-hidden rounded-sm border border-line">
+                <KhungVua>
                     <table className="w-full border-collapse text-left" lang="de">
                         <caption className="sr-only">{t('dongTu.bangChia', { tu: v.infinitive })}</caption>
                         <thead>
@@ -337,7 +338,7 @@ function ChiTiet({ v, tienTo }: { v: DongTuApi; tienTo: string | null }) {
                                         ['thiPerf', 'bg-gp-meo-nen'],
                                     ] as const
                                 ).map(([k, nen]) => (
-                                    <th key={k} scope="col" className={`px-3 py-2 font-bold ${nen}`}>
+                                    <th key={k} scope="col" className={`py-2 font-bold ${nen}`}>
                                         {t(`dongTu.${k}`)}
                                     </th>
                                 ))}
@@ -346,17 +347,17 @@ function ChiTiet({ v, tienTo }: { v: DongTuApi; tienTo: string | null }) {
                         <tbody>
                             {NGOI.map((ngoi, i) => (
                                 <tr key={ngoi} className="border-t border-line">
-                                    <th scope="row" className="px-3 py-1.5 font-normal whitespace-nowrap text-ink-2">
+                                    <th scope="row" className="py-1.5 font-normal text-ink-2">
                                         {ngoi}
                                     </th>
-                                    <td className="px-3 py-1.5 font-semibold">{c.pres?.[i]}</td>
-                                    <td className="px-3 py-1.5 font-semibold">{c.prat?.[i]}</td>
-                                    <td className="px-3 py-1.5 font-semibold">{c.perf?.[i]}</td>
+                                    <td data-nhan={t('dongTu.thiPres')} className="py-1.5 font-semibold">{c.pres?.[i]}</td>
+                                    <td data-nhan={t('dongTu.thiPrat')} className="py-1.5 font-semibold">{c.prat?.[i]}</td>
+                                    <td data-nhan={t('dongTu.thiPerf')} className="py-1.5 font-semibold">{c.perf?.[i]}</td>
                                 </tr>
                             ))}
                         </tbody>
                     </table>
-                </div>
+                </KhungVua>
             )}
             {imp.length > 0 && (
                 <p>

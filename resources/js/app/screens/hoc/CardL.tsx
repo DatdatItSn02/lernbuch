@@ -1,4 +1,4 @@
-import { CirclePause, RotateCcw } from 'lucide-react';
+import { ArrowLeft, ArrowRight, RotateCcw } from 'lucide-react';
 import { useState } from 'react';
 import { NutGiaiThichTu } from '../../components/ai/NutGiaiThichTu';
 import { DangTungDong } from '../../components/Article';
@@ -23,6 +23,9 @@ const MAU_CHAM: Record<Grade, string> = {
     de: 'bg-gp-nho-nen text-gp-nho hover:border-current',
 };
 
+/** Nút mũi tên lùi, tới dưới thẻ. */
+const NUT_DI = 'grid h-11 w-16 place-items-center rounded-md border border-line-strong bg-sheet transition-colors duration-200 hover:bg-sunken disabled:opacity-35';
+
 /**
  * Thẻ Flashcard (đợt 4b; đợt 27i bày lại như một tấm thẻ thật): thẻ cao gần hết khoảng giữa thanh trên và nút Lật thẻ, từ nằm giữa thẻ;
  * lật thì từ trượt lên trên, đáp án mở ra bên dưới (lớp lb-gian, lb-mo, lb-anh-hoc ở app.css). Đáy màn có nút Lật thẻ, rồi bốn nút chấm.
@@ -39,7 +42,7 @@ export function CardL(props: CardProps) {
 
     return (
         <>
-            <main className="mx-auto flex w-full max-w-[640px] flex-1 flex-col justify-center px-4 pt-1 pb-3 lg:max-w-[52rem]">
+            <main className="mx-auto flex w-full max-w-[640px] flex-1 flex-col justify-center px-4 pt-1 pb-3 lg:max-w-[60rem]">
                 <article data-the-l data-lat={lat} data-co-anh={card.image_url ? '' : undefined} className="lb-the-hoc lb-doi flex flex-col rounded-lg bg-sheet p-4 shadow-raised md:p-6">
                     {/* Máy tính (29/12): ảnh chiếm nửa trái của thẻ, chữ ở nửa phải */}
                     {card.image_url && (
@@ -75,9 +78,9 @@ export function CardL(props: CardProps) {
                             <div className="-mx-1 min-h-0 overflow-clip px-1">
                                 <div ref={answerRef} tabIndex={-1} aria-label={t('hoc.dapAn')} className="lb-reveal pb-1 text-center">
                                     <PhienAm ipa={card.ipa ?? null} nho className="mt-1" />
-                                    <div className="mt-4 border-t border-line pt-4">
+                                    <div className="mt-3 border-t border-line pt-3">
                                         {nghia.map((l, i) => (
-                                            <p key={l} lang={l} className={i === 0 ? 'text-headline leading-tight font-bold text-balance' : `mt-1 text-ink-2 ${l === 'zh' ? 'font-zh' : ''}`}>
+                                            <p key={l} lang={l} className={i === 0 ? 'text-title leading-tight font-bold text-balance' : `mt-1 text-label text-ink-2 ${l === 'zh' ? 'font-zh' : ''}`}>
                                                 {card.meanings[l]}
                                             </p>
                                         ))}
@@ -87,14 +90,14 @@ export function CardL(props: CardProps) {
                                         <MeoGiong the={card} className="mt-4" />
                                         <GiaiThich chu={card.explain} />
                                         {example && (
-                                            <div className="mt-4 flex items-center gap-3 rounded-md bg-sunken p-3">
+                                            <div className="mt-3 flex items-center gap-3 rounded-md bg-sunken p-2.5">
                                                 <AudioButton text={example.sentence} label={t('nghe.viDu')} shortcut="E" iconOnly />
-                                                <p className="min-w-0 leading-snug">
+                                                <p className="min-w-0 text-[calc(0.9375rem*var(--type-scale))] leading-snug hyphens-manual">
                                                     <span lang="de" className="block font-semibold break-words">
                                                         {example.sentence}
                                                     </span>
                                                     {dich && (
-                                                        <span lang={dich.tieng} className="mt-0.5 block text-ink-2">
+                                                        <span lang={dich.tieng} className="mt-0.5 block text-label text-ink-2">
                                                             {dich.chu}
                                                         </span>
                                                     )}
@@ -109,23 +112,21 @@ export function CardL(props: CardProps) {
                     )}
                     <div aria-hidden="true" className="flex-1" />
                 </article>
-                {props.onSuspend && (
-                    <button
-                        type="button"
-                        onClick={props.onSuspend}
-                        className="mx-auto mt-1 inline-flex min-h-11 items-center gap-1.5 rounded-md px-3 text-label font-semibold text-ink-2 hover:bg-sunken hover:text-ink"
-                    >
-                        <CirclePause size={18} aria-hidden="true" />
-                        {t('hoc.tamNgung')}
+                <div className="mt-2 flex justify-between">
+                    <button type="button" onClick={props.onTruoc} disabled={!props.onTruoc} aria-label={t('hocBai.theTruoc')} className={NUT_DI}>
+                        <ArrowLeft size={20} aria-hidden="true" />
                     </button>
-                )}
+                    <button type="button" onClick={props.onSau} disabled={!props.onSau} aria-label={t('hocBai.theSau')} className={NUT_DI}>
+                        <ArrowRight size={20} aria-hidden="true" />
+                    </button>
+                </div>
             </main>
 
             <footer className="sticky bottom-0 z-10 border-t border-line bg-sheet pb-[env(safe-area-inset-bottom)]">
-                <div className="mx-auto max-w-[640px] px-4 py-3 lg:max-w-[52rem]">
+                <div className="mx-auto max-w-[640px] px-4 py-3 lg:max-w-[60rem]">
                     {reviewing ? (
                         <button type="button" onClick={props.onBack} className="flex min-h-14 w-full items-center justify-center gap-3 rounded-md border-[1.5px] border-line-strong bg-sheet font-bold hover:bg-sunken">
-                            {t('hoc.veTheDangHoc')} <Kbd>→</Kbd>
+                            {t('hoc.veTheDangHoc')} <Kbd>{t('phim.space')}</Kbd>
                         </button>
                     ) : !revealed ? (
                         <button
@@ -137,9 +138,6 @@ export function CardL(props: CardProps) {
                             {t('hoc.latThe')} <Kbd>{t('phim.space')}</Kbd>
                         </button>
                     ) : (
-                        <>
-                            {/* Câu hỏi chỉ cần ở thẻ đầu của phiên; từ thẻ thứ hai người học đã biết bốn nút để làm gì */}
-                            {!focusReveal && <p className="mb-2 text-center font-semibold">{t('hocL.hoiNho')}</p>}
                             <div role="group" aria-label={t('hoc.tuCham')} className="grid grid-cols-4 gap-1.5">
                                 {GRADES.map((g) => (
                                     <button
@@ -150,14 +148,13 @@ export function CardL(props: CardProps) {
                                         className={`flex min-h-16 flex-col items-center justify-center rounded-md border-[1.5px] border-transparent px-1 transition-colors duration-200 ${MAU_CHAM[g.id]}`}
                                     >
                                         <span className="font-bold">{g.label}</span>
-                                        <span className="text-label tabular-nums">
+                                        <span className="text-label whitespace-nowrap tabular-nums max-[24rem]:text-[0.8125rem] max-[24rem]:tracking-tight">
                                             {props.onLai ? (g.id === 'quen' ? t('hoc.latNua') : t('hoc.xong')) : formatInterval(xemTruoc({ ...card, box: level }, g.id, bayGio, props.muiGio).intervalDays)}{' '}
                                             <Kbd>{g.key}</Kbd>
                                         </span>
                                     </button>
                                 ))}
                             </div>
-                        </>
                     )}
                 </div>
             </footer>
