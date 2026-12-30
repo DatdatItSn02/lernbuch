@@ -591,7 +591,6 @@ export const vi = {
     hoc: {
         tieuDe: 'Học',
         dangXemLai: 'Đang xem lại thẻ đã học: {cham}',
-        lenMuc: '{tu} lên mức {muc}',
         quayLai: '{tu} sẽ xuất hiện lại sau vài thẻ nữa',
         thoat: 'Thoát buổi học (Esc)',
         tienDo: 'Tiến độ buổi học',
@@ -626,8 +625,6 @@ export const vi = {
         matMangChuDe: 'Chủ đề này chưa tải về máy nên chưa học được khi không có mạng. Khi có mạng, mở chủ đề và bấm “{nut}”.',
         matMangBo: 'Bộ này chưa tải về máy nên chưa học được khi không có mạng. Khi có mạng, mở bộ và bấm “{nut}”.',
         matMangChung: 'Chưa có chủ đề nào tải về máy. Khi có mạng, mở một chủ đề và bấm “{nut}” để học cả khi không có mạng.',
-        tamNgung: 'Tạm ngưng',
-        daTamNgung: 'Đã tạm ngưng {tu}. Bạn có thể học lại từ Sổ tay.',
         latLai: 'Lật lại mặt trước',
     },
     xongL: {
@@ -1290,7 +1287,6 @@ export const vi = {
         ngheCau: 'Nghe: {cau}',
         mau: { verb: 'động từ', nho: 'chỗ cần nhớ' },
         baiMa: 'Bài {ma}',
-        bangCuon: 'Bảng, cuộn ngang để xem thêm',
         // Đợt 27i
         moTim: 'Tìm bài ngữ pháp',
         dongTim: 'Đóng ô tìm',
@@ -2195,7 +2191,6 @@ export const vi = {
     // Giao diện L, đợt 4b: phiên học theo mẫu mới
     hocL: {
         soNhieu: 'Số nhiều:',
-        hoiNho: 'Bạn nhớ từ này thế nào?',
     },
     // Giao diện L, đợt 5c: sáu chặng leo núi
     chang: {
@@ -2533,8 +2528,6 @@ export const vi = {
         datNgan: 'Đạt {x}/{n}',
         onSaiChuong: 'Ôn lại {k} câu sai của chương',
         // Lộ trình học đợt 3b: từ của bài vào hàng ôn thẻ
-        daTrongHangOn: 'Từ này đã có trong danh sách ôn.',
-        seVaoHangOn: 'Chọn Nhớ rồi hoặc Chưa nhớ để đưa từ này vào danh sách ôn.',
         daVaoHangOn: '{k} từ đã vào danh sách ôn. Khi đến hạn, chúng sẽ hiện ở Ôn hôm nay.',
         onTheHomNay: 'Ôn thẻ hôm nay',
         // Giao diện L đợt 27

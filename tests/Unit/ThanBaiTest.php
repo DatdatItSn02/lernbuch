@@ -42,16 +42,18 @@ it('bảng tra chương: từng bài, và bài đầu tiên của chương dù d
         ->and(ThanBai::cacBaiTheoChuong([], fn (string $s) => $s))->toBe([]);
 });
 
-it('bảng nằm trong khung cuộn; chỉ bảng có thể rộng hơn màn điện thoại mới nhận tiêu điểm và có tên cho trình đọc', function () {
+it('bảng nằm trong khung; chỉ bảng có thể rộng hơn màn điện thoại mới xếp thành khối, ô mang nhãn cột', function () {
     $hep = '<table><tr><th>der</th><th>den</th></tr><tr><td>ein</td><td>einen</td></tr></table>';
     $rong = '<table><tr><th>ich</th><th>du</th><th>er/sie/es</th><th>wir</th><th>ihr</th><th>sie/Sie</th></tr><tr><td>werde</td><td>wirst</td><td><strong>wird</strong></td><td>werden</td><td>werdet</td><td>werden</td></tr></table>';
     expect(ThanBai::beRongBang($hep))->toBe((3 + 5) * 8 + 12)
         ->and(ThanBai::beRongBang($rong))->toBe((5 + 5 + 9 + 6 + 6 + 7) * 8 + 5 * 12)
         ->and(ThanBai::beRongBang('<table></table>'))->toBe(0);
 
-    expect(ThanBai::bocBang("<p>a</p>{$hep}<p>b</p>{$rong}", 'Bảng "rộng"'))
-        ->toBe('<p>a</p><div class="lb-ck-bang">'.$hep.'</div><p>b</p><div class="lb-ck-bang" tabindex="0" role="region" aria-label="Bảng &quot;rộng&quot;">'.$rong.'</div>')
-        ->and(ThanBai::bocBang('<p>không có bảng</p>', 'x'))->toBe('<p>không có bảng</p>')
+    expect(ThanBai::bocBang("<p>a</p>{$hep}<p>b</p>{$rong}"))
+        ->toBe('<p>a</p><div class="lb-ck-bang">'.$hep.'</div><p>b</p><div class="lb-ck-bang" data-xep>'.$rong.'</div>')
+        ->and(ThanBai::bocBang('<p>không có bảng</p>'))->toBe('<p>không có bảng</p>')
+        ->and(ThanBai::bocBang('<table><thead><tr><th>Situation</th><th>Was man <em>sagt</em></th><th></th></tr></thead><tbody><tr><td>Im Restaurant bestellen</td><td>Die Rechnung, bitte schön &amp; danke Unabhängigkeitserklärung</td><td>x</td></tr></tbody></table>'))
+        ->toBe('<div class="lb-ck-bang" data-xep><table><thead><tr><th>Situation</th><th>Was man <em>sagt</em></th><th></th></tr></thead><tbody><tr><td>Im Restaurant bestellen</td><td data-nhan="Was man sagt">Die Rechnung, bitte schön &amp; danke Unabhängigkeitserklärung</td><td>x</td></tr></tbody></table></div>')
         // Hàng thiếu ô, chữ có thực thể HTML: không lỗi
         ->and(ThanBai::beRongBang('<table><tr><th>a</th><th>b</th></tr><tr><td>&quot;x&quot;</td></tr></table>'))->toBe((3 + 1) * 8 + 12);
 });

@@ -199,6 +199,12 @@ export function chuanBang(k: { dau: string[] | null; hang: string[][] }): BangMa
     };
 }
 
+/** Ô ngắn (n), ô vừa (v: một câu ngắn), ô dài (d: lời giảng, được xuống dòng trước); KhungVua dựa vào đó để xếp bảng cho vừa. */
+export const loaiDai = (n: number): 'n' | 'v' | 'd' => (n <= 14 ? 'n' : n <= 30 ? 'v' : 'd');
+
+/** Bề ngang (px) bảng cần để ô ngắn và ô vừa nằm trên một dòng. */
+export const rongBang = (daiCot: number[]): number => daiCot.reduce((x, n) => x + (n > 30 ? 22 : n) * 7.8 + 28, 0);
+
 /**
  * Bảng rộng mà ít hàng ("| masculine | feminine | neuter | plural" với hai, ba cách): bản đổi hàng thành cột cho điện thoại, không phải cuộn ngang.
  * Bảng vừa màn, bảng nhiều hàng, bảng vị trí trong câu (đọc theo hàng ngang) thì null.

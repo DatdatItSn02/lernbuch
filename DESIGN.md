@@ -337,3 +337,14 @@ Người dùng 30/12 09:57: tiêu đề "hiển thị vừa vừa thôi", chỉn
 - Trang công khai (ngữ pháp, bảng giá): tiêu đề trang tối đa 28 đến 32px, tiêu đề mục 19 đến 20px.
 - Trang giới thiệu và trang Hôm nay giữ cỡ cũ và không tự ý sửa.
 - Hình của thẻ số chỉ là con số trên nền giấy, không khung ô vuông.
+
+### Sửa 30/12 lần bốn: không tràn, không cuộn trong khung
+
+Người dùng 30/12 11:54 và 11:58: chữ không được ngắt giữa từ, "khung hiển thị phải vừa nội dung không được kéo qua kéo lại", "không muốn trong không gian nhỏ mà vẫn phải cuộn".
+
+- **Không khung nào trên màn máy tính có thanh cuộn riêng**, ngang hay dọc. Nội dung dài thì khung cao thêm và cả trang cuộn. Ngoại lệ: phiếu mở ra trên màn (hộp thoại), hai cột của trình thi, dải ảnh vuốt trên điện thoại.
+- Bảng dùng `KhungVua` (không dùng `overflow-x-auto`): mỗi ô một dòng, không đủ chỗ thì chữ và lề nhỏ lại, rồi cột chữ dài xuống dòng, cuối cùng mỗi hàng thành một khối nhãn và chữ. Bảng rộng không chia nửa màn.
+- Từ tiếng Đức chỉ ngắt bằng gạch nối khi từ 20 chữ cái; `#app :lang(de)`.
+- Thẻ từ: từ 28px, nghĩa 17px, câu ví dụ 15px; thẻ rộng ra để câu nằm một dòng. Mỗi thẻ một câu ví dụ.
+- Lùi, tới bằng mũi tên dưới thẻ; không có câu dặn, câu hỏi hay thông báo lên mức giữa phiên.
+- Quét bằng `tools/soat-giao-dien/cuon.mjs` trước khi giao: không được có khung cuộn, chữ bị ngắt, trang tràn ngang.

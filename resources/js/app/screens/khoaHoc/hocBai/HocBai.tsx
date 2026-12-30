@@ -46,6 +46,8 @@ import { XongBai } from "./XongBai";
 
 const KHUNG = "mx-auto w-full max-w-xl px-5 lg:max-w-[calc(64rem+4rem)] lg:px-8";
 /** 30/12: bước chỉ có một thẻ hay một danh sách ngắn thì đứng trong cột hẹp giữa màn; tên bước và nút dưới thẳng mép với cột đó. */
+/** Bước Từ vựng: thẻ rộng hơn để câu ví dụ nằm gọn. */
+const KHUNG_THE = "mx-auto w-full max-w-xl px-5 lg:max-w-[calc(54rem+4rem)] lg:px-8";
 const KHUNG_HEP = "mx-auto w-full max-w-xl px-5 lg:max-w-[calc(44rem+4rem)] lg:px-8";
 
 /**
@@ -266,10 +268,8 @@ function TrinhHoc({
     });
 
     const cot = { buoc, vi, ten: p.title_de, xong, toiBuoc, trang: trangNP ?? undefined, dangXem };
-    // Bước đứng gọn trong một màn máy tính, phần nào dài thì cuộn riêng: hội thoại
-    const kin = rong && !!hoiThoai;
     const motDiemNgan = dangXem.length === 1 && !!trangNP && !coBangCap(trangNP[trang].body) && !/^\s*\|/m.test(trangNP[trang].body) && uocCao(trangNP[trang].body) <= 520;
-    const khung = tuVung || hoiThoai || khoi?.kind === "goals" || khoi?.set || motDiemNgan ? KHUNG_HEP : KHUNG;
+    const khung = tuVung ? KHUNG_THE : hoiThoai || khoi?.kind === "goals" || khoi?.set || motDiemNgan ? KHUNG_HEP : KHUNG;
     const nutBuocNay = (lop: string) => (
         <button
             ref={nutBuoc}
@@ -370,7 +370,7 @@ function TrinhHoc({
                     }
                 />
             ) : (
-            <main className={`${khung} flex-1 pt-5 pb-8 lg:flex lg:flex-col lg:pt-[clamp(1.75rem,7dvh,5rem)] ${kin ? "lg:h-[calc(100dvh-5.0625rem)] lg:flex-none" : ""}`}>
+            <main className={`${khung} flex-1 pt-5 pb-8 lg:flex lg:flex-col lg:pt-[clamp(1.75rem,7dvh,5rem)]`}>
                 {nhieuTrang && !rong && (
                     <p className="mb-2 text-label font-semibold text-ink-2 tabular-nums">
                         {t("hocBai.trang", {
@@ -386,7 +386,7 @@ function TrinhHoc({
                 >
                     {tieuDe}
                 </h1>
-                <div key={choDang} className={`lb-doi mt-4 ${kin ? "min-h-0 flex-1" : ""}`}>
+                <div key={choDang} className="lb-doi mt-4">
                     {tuVung && khoi ? (
                         <BuocTuVung
                             key={khoi.code}
@@ -398,7 +398,7 @@ function TrinhHoc({
                             onCham={(id) => datDaCham((s) => new Set(s).add(id))}
                         />
                     ) : hoiThoai && khoi ? (
-                        <BuocHoiThoai hoi={hoiThoai} clip={khoi.clip} kin={kin} />
+                        <BuocHoiThoai hoi={hoiThoai} clip={khoi.clip} />
                     ) : (
                         <BuocNoiDung
                             kieu={p.kind}

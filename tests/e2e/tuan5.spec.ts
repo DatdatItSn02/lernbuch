@@ -59,16 +59,24 @@ test('trợ năng, lịch học, tạm ngưng, sổ tay câu sai', async ({ page
     await expect(page.getByRole('heading', { level: 1, name: /^Guten / })).toBeVisible();
     await kiem(page, info, 'hom-nay');
 
-    // (b) Tạm ngưng thẻ đầu phiên: thẻ kế hiện ra; Sổ tay mục Tạm ngưng có thẻ đó; Học lại thì hết
+    // (b) Phiên học không còn nút Tạm ngưng (30/12): mũi tên bỏ qua thẻ rồi quay lại. Tạm ngưng ở trang thẻ: Sổ tay có thẻ đó; Học lại thì hết
+    const traPhien = page.waitForResponse((r) => r.url().endsWith('/api/v1/hoc/phien'));
     await page.goto('/app/hoc');
+    const maThe = ((await (await traPhien).json()) as { data: { cards: { id: number }[] } }).data.cards[0].id;
     const tieuDe = page.getByRole('heading', { level: 1 });
     await expect(tieuDe).not.toHaveText('');
     const dau = (await tieuDe.textContent())!.trim();
     await page.getByRole('button', { name: 'Lật thẻ' }).click();
     await kiem(page, info, 'the-da-lat');
-    await page.getByRole('button', { name: 'Tạm ngưng', exact: true }).click();
-    await expect(page.getByText(/^Đã tạm ngưng/)).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Tạm ngưng' })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Thẻ sau' }).click();
     await expect(tieuDe).not.toHaveText(dau);
+    await page.getByRole('button', { name: 'Thẻ trước' }).click();
+    await expect(tieuDe).toHaveText(dau);
+    await page.goto(`/app/tu/${maThe}`);
+    await page.getByRole('button', { name: 'Thêm lựa chọn' }).click();
+    await page.getByRole('button', { name: /^Tạm ngưng thẻ này/ }).click();
+    await expect(page.getByText('Đang tạm ngưng')).toBeVisible();
     await page.goto('/app/so-tay?loc=tam-ngung');
     const ds = page.getByRole('region', { name: 'Thẻ trong sổ tay' });
     await expect(ds.getByRole('listitem')).toHaveCount(1);

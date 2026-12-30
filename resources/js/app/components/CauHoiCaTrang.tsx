@@ -107,7 +107,7 @@ export function CauHoiCaTrang({ cauHoi, lanTruoc, kiem, nop, khiGo, khiNop, khiX
                     </button>
                 )}
             </div>
-            <div ref={khungCuon} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+            <div ref={khungCuon} className="min-h-0 flex-1 overflow-y-auto overscroll-contain lg:overflow-visible">
                 {!ketQua && daLam === 0 && lanTruoc && <p className="px-5 pt-3 text-label text-ink-2 tabular-nums">{t('doc.lanTruoc', { x: so(lanTruoc.correct), n: so(lanTruoc.total) })}</p>}
                 {loi && (
                     <p role="alert" className="flex flex-wrap items-center gap-3 px-5 pt-3 text-danger-ink">

@@ -908,6 +908,17 @@ Mười ba chỗ người dùng nêu 29/12 01:17. Luật rút ra ở `DESIGN.md`
 - **Bài đọc** (`BaiDoc.tsx`): `?chang=tu|bai|hoi`. `CacTrang` đo từng đoạn rồi chia trang bằng `chiaTrang` (`lib/xepPhan.ts`); điện thoại không chia. Trên máy tính, khung câu hỏi đã mở thì giữ lại (ẩn) khi lật về bài.
 - **Câu hỏi trên máy tính** (`CauHoiCaTrang`, dùng cả ở nghe hiểu): `gomCau` ba câu một trang, câu ghép và xếp thứ tự đứng một mình. Test trình duyệt: `sangChang`, `hienCau`, `moCauHoi` ở `tests/e2e/tungCau.ts`.
 - Ảnh thẻ từ đợt 4 và hình tự vẽ: `docs/ke-hoach-anh-tu-vung.md` mục 10.
+- **Lên `main` và web thật 30/12 (bản `4b59809`)**, kèm tiêu đề cỡ vừa (`DESIGN.md` "Sửa 30/12 lần ba"). Cỡ chữ cũ của trang giới thiệu và Hôm nay giữ ở cùng hai khối với bo góc. Kiểm bằng cách so ảnh chụp trước, sau từng điểm ảnh.
+- Test bấm phím ngay sau khi nút sáng lên có thể bấm trước lúc màn gắn phím (`LoiThoai.test.tsx` trượt một lần trên CI): thêm `await act(async () => {})` trước lần bấm đầu.
+
+### Thẻ, bảng, khung vừa nội dung (30/12, người dùng 11:54 và 11:58, nhánh `work/may-ao`)
+
+- Luật ở `DESIGN.md` "Sửa 30/12 lần bốn".
+- **Phiên Flashcard** (`Hoc.tsx`): hàng là các lượt `{k, id}`, `pos` là chỗ đang đứng, `daCham[k]` là lượt đã chấm. Mũi tên (nút dưới thẻ, phím ← →) đi qua mọi thẻ mà không chấm; phiên chỉ xong khi mọi lượt đã chấm. Nút Tạm ngưng trong phiên đã bỏ (người dùng yêu cầu); vẫn còn ở nút ba chấm của trang thẻ và Sổ tay.
+- **Câu ví dụ lặp**: cột ghi chú của bảng từ có khi là một câu nghiêng (`*Wir haben Umzugsstress.*`); `BuocTheTu` bỏ ghi chú kiểu đó vì thẻ đã có câu ví dụ kèm bản dịch.
+- **Bảng** (`components/nguPhap/KhungVua.tsx`): đo rồi đặt `data-muc` 0 đến 7, kiểu nằm ở cuối `app.css`. Ô có `data-dai` (n, v, d) và `data-nhan`. Trang công khai không có script: `ThanBai::bocBang` ghi `data-xep`, `data-nhan`, kiểu ở `cong-khai.css`.
+- `KhungLam`: khối đề không cuộn riêng; `deGon` bỏ dòng gạch đầu dòng trùng với ô đánh dấu. Hội thoại và lời thoại cuộn theo trang, máy phát dính đáy.
+- `tools/soat-giao-dien/cuon.mjs 1536x730 /duong …`: mở từng màn (web chạy ở 127.0.0.1:8001), in khung nào còn cuộn, từ nào bị ngắt, trang nào tràn ngang.
 
 ## Câu chữ của giao diện (30/12, người dùng 10:46: dùng từ tự nhiên như người bản xứ)
 

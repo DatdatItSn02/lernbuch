@@ -8,6 +8,7 @@
 .lb-ck main.lb-ck-khung { padding-block: 0 clamp(48px, 7vw, 88px); }
 .lb-ck main.lb-ck-hep { max-width: calc(44rem + 2 * var(--ck-le)); padding-top: clamp(28px, 5vw, 52px); }
 .lb-ck h1, .lb-ck h2 { text-wrap: balance; }
+.lb-ck, .lb-ck :lang(de) { hyphenate-limit-chars: 20 8 6; }
 .lb-ck a { -webkit-tap-highlight-color: transparent; }
 
 /* Đầu trang: logo, hai trang công khai, nút vào app */
@@ -144,14 +145,22 @@
 .lb-ck-doc-bai .lb-md ul { list-style: disc; padding-left: 1.4rem; }
 .lb-ck-doc-bai .lb-md ol { list-style: decimal; padding-left: 1.6rem; }
 .lb-ck-doc-bai .lb-md li + li { margin-top: 0.3rem; }
-/* Bảng rộng hơn màn hình thì cuộn ngang trong khung; bóng ở mép nào là còn cột bên đó (hai lớp giấy trôi theo nội dung che bóng khi đã
-   cuộn hết), nên không cần script */
-.lb-ck-bang { margin-top: 1rem; overflow-x: auto; border-radius: 4px; background: linear-gradient(to right, var(--color-paper) 40%, transparent) left / 44px 100% no-repeat local, linear-gradient(to left, var(--color-paper) 40%, transparent) right / 44px 100% no-repeat local, linear-gradient(to right, color-mix(in oklch, var(--color-ink) 26%, transparent), transparent) left / 16px 100% no-repeat scroll, linear-gradient(to left, color-mix(in oklch, var(--color-ink) 26%, transparent), transparent) right / 16px 100% no-repeat scroll; }
-.lb-ck-bang:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+/* Bảng không cuộn ngang: trên điện thoại bảng rộng (data-xep) thành từng khối, nhãn cột đứng trước chữ */
+.lb-ck-bang { margin-top: 1rem; }
 .lb-ck-doc-bai table { border-collapse: collapse; text-align: left; }
 .lb-ck-doc-bai :is(th, td) { padding: 10px 18px 10px 0; border-bottom: 1px solid var(--color-line); vertical-align: top; }
 @media (max-width: 639px) { .lb-ck-doc-bai table { font-size: 0.9375rem; line-height: 1.45; } .lb-ck-doc-bai :is(th, td) { padding: 8px 12px 8px 0; } }
 .lb-ck-doc-bai :is(th, td):last-child { padding-right: 0; }
+@media (max-width: 639px) {
+    .lb-ck-doc-bai [data-xep] :is(table, tbody, tr) { display: block; }
+    .lb-ck-doc-bai [data-xep] thead { display: none; }
+    .lb-ck-doc-bai [data-xep] tr { padding-block: 10px; border-bottom: 1px solid var(--color-line); }
+    .lb-ck-doc-bai [data-xep] :is(th, td) { display: block; padding: 2px 0; border: 0; overflow-wrap: break-word; }
+    .lb-ck-doc-bai [data-xep] :is(th, td):empty { display: none; }
+    .lb-ck-doc-bai [data-xep] tr > :first-child { font-weight: 700; }
+    .lb-ck-doc-bai [data-xep] [data-nhan] { position: relative; min-height: 1.7rem; padding-left: 6.75rem; }
+    .lb-ck-doc-bai [data-xep] [data-nhan]::before { content: attr(data-nhan); position: absolute; left: 0; width: 6.25rem; overflow: hidden; color: var(--color-ink-2); font-size: 0.875rem; font-weight: 400; white-space: nowrap; text-overflow: ellipsis; }
+}
 .lb-ck-doc-bai th { font-weight: 700; }
 .lb-ck-doc-bai thead th, .lb-ck-doc-bai th[scope='col'] { border-bottom: 2px solid var(--color-ink); color: var(--color-ink-2); font-size: 0.9375rem; font-weight: 600; }
 /* Hộp mẹo xanh lá, điều cần nhớ xanh dương, chỗ dễ sai cam: cùng ba màu với app */

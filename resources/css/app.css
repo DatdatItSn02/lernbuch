@@ -120,7 +120,7 @@
 }
 
 .lb-anh-hoc[data-lat] {
-    height: min(50cqi, 20dvh);
+    height: min(50cqi, 18dvh);
 }
 
 .lb-anh-hoc:empty {
@@ -791,7 +791,7 @@ html[data-dang-go] [data-an-khi-go] {
         align-self: center;
         max-width: none;
         margin: 0;
-        height: min(27rem, calc(100dvh - 8rem));
+        min-height: min(27rem, calc(100dvh - 8rem));
         border-radius: var(--radius-lg);
     }
 
@@ -802,9 +802,7 @@ html[data-dang-go] [data-an-khi-go] {
     }
 
     .lb-hai > [data-canh] > [data-canh-chu] {
-        flex: 0 1 auto;
-        min-height: 0;
-        overflow-y: auto;
+        flex: none;
         padding: 0.25rem 1.5rem 1.5rem;
     }
 
@@ -829,7 +827,7 @@ html[data-dang-go] [data-an-khi-go] {
     }
 
     .lb-hai:has(> main > [data-ngu-canh-bo]) > [data-canh] {
-        height: auto;
+        min-height: 0;
     }
 
     .lb-hai:has(> main > [data-ngu-canh-bo]) > [data-canh] > [data-canh-anh] {
@@ -846,11 +844,9 @@ html[data-dang-go] [data-an-khi-go] {
         grid-area: bai;
         align-self: center;
         margin: 0;
-        max-height: min(36rem, calc(100dvh - 8rem));
-        overflow-y: auto;
         border-radius: var(--radius-lg);
         padding: 1.25rem 1.5rem;
-        line-height: 1.65;
+        line-height: 1.6;
     }
 
     .lb-hai:has(> main > [data-ngu-canh-bo]) > main > article {
@@ -908,13 +904,13 @@ html[data-dang-go] [data-an-khi-go] {
     /* Thẻ học có ảnh: ảnh nửa trái, chữ nửa phải */
     .lb-the-hoc[data-co-anh] {
         position: relative;
-        padding-left: calc(46% + 1.5rem);
+        padding-left: calc(38% + 1.5rem);
         overflow: hidden;
     }
 
     .lb-the-hoc > [data-anh-ben] {
         position: absolute;
-        inset: 0 54% 0 0;
+        inset: 0 62% 0 0;
     }
 
     .lb-cot-canh {
@@ -924,11 +920,12 @@ html[data-dang-go] [data-an-khi-go] {
         width: 100%;
         max-width: var(--lam-max);
         margin-inline: auto;
-        height: min(38rem, calc(100dvh - 7rem));
+        align-items: start;
     }
 
     .lb-cot-canh > [data-canh] {
-        align-self: start;
+        position: sticky;
+        top: 5.5rem;
         border-radius: var(--radius-lg);
     }
 
@@ -953,4 +950,99 @@ html[data-dang-go] [data-an-khi-go] {
     .lb-canh-day > [data-canh] > [data-canh-anh] {
         height: 8rem;
     }
+}
+
+/*
+ * Bảng luôn vừa khung (30/12, components/nguPhap/KhungVua.tsx đo rồi chọn data-muc): không cuộn ngang, không ngắt giữa từ.
+ * 0, 1: mọi ô một dòng; 2, 3: chỉ ô dài xuống dòng; 4, 5, 6: ô dài và ô vừa xuống dòng; mức lẻ và 6 thì chữ, lề nhỏ hơn;
+ * 7: mỗi hàng một khối, nhãn cột đứng trước chữ.
+ */
+[data-khung-vua] :is(td, th) {
+    padding-inline: 0.875rem;
+    overflow-wrap: normal;
+    hyphens: manual;
+}
+
+[data-khung-vua]:is([data-muc="0"], [data-muc="1"]) :is(td, th),
+[data-khung-vua]:is([data-muc="2"], [data-muc="3"]) :is(td, th):not([data-dai="d"]),
+[data-khung-vua]:is([data-muc="4"], [data-muc="5"], [data-muc="6"]) :is(td, th):not([data-dai="d"], [data-dai="v"]) {
+    white-space: nowrap;
+}
+
+[data-khung-vua]:not([data-muc="7"]) [data-dai="d"] {
+    min-width: 11rem;
+}
+
+[data-khung-vua]:is([data-muc="4"], [data-muc="5"], [data-muc="6"]) [data-dai="v"] {
+    min-width: 7.5rem;
+}
+
+[data-khung-vua]:is([data-muc="1"], [data-muc="3"], [data-muc="5"]) {
+    font-size: calc(0.9375rem * var(--type-scale));
+}
+
+[data-khung-vua]:is([data-muc="1"], [data-muc="3"], [data-muc="5"]) :is(td, th) {
+    padding-inline: 0.5rem;
+}
+
+[data-khung-vua][data-muc="6"] {
+    font-size: var(--text-label);
+}
+
+[data-khung-vua][data-muc="6"] :is(td, th) {
+    padding-inline: 0.375rem;
+}
+
+[data-khung-vua][data-muc="7"] :is(table, tbody, tr) {
+    display: block;
+}
+
+[data-khung-vua][data-muc="7"] thead {
+    display: none;
+}
+
+[data-khung-vua][data-muc="7"] tr {
+    padding-block: 0.625rem;
+}
+
+[data-khung-vua][data-muc="7"] :is(td, th) {
+    display: block;
+    width: auto;
+    padding: 0.125rem 0.875rem;
+    overflow-wrap: break-word;
+}
+
+[data-khung-vua][data-muc="7"] :is(td, th):empty {
+    display: none;
+}
+
+[data-khung-vua][data-muc="7"] td[data-nhan] {
+    position: relative;
+    min-height: 1.75rem;
+    padding-left: 7.5rem;
+}
+
+/* Nhãn đứng ngoài dòng chữ: chữ của ô có nhiều mảnh (đậm, bút dạ quang) vẫn chảy thành một đoạn */
+[data-khung-vua][data-muc="7"] td[data-nhan]::before {
+    content: attr(data-nhan);
+    position: absolute;
+    left: 0.875rem;
+    width: 6.25rem;
+    overflow: hidden;
+    color: var(--color-ink-2);
+    font-size: var(--text-label);
+    font-weight: 400;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Từ tiếng Đức chỉ được ngắt bằng gạch nối khi rất dài (không cột nào chứa nổi); từ thường xuống dòng nguyên vẹn (30/12). */
+#app,
+#app :lang(de) {
+    hyphenate-limit-chars: 20 8 6;
+}
+
+/* Trang Hôm nay giữ y nguyên (người dùng 30/12 09:57) */
+#app .lb-bo-cu :lang(de) {
+    hyphenate-limit-chars: 12 5 5;
 }

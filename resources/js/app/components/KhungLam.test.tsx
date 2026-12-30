@@ -38,3 +38,21 @@ describe('capCuaBang, tachTu', () => {
         expect(tachTu('')).toEqual([]);
     });
 });
+
+describe('deGon: đề không nêu lại các ý đã có ô đánh dấu', () => {
+    const Y = ['Erklären Sie den Fehler.', 'Nennen Sie den vereinbarten Preis.'];
+
+    it('bỏ dòng gạch đầu dòng trùng ý (khác dấu gạch, dấu câu vẫn nhận ra)', () => {
+        expect(deGon('Schreiben Sie an das Sekretariat.\n– Erklären Sie den Fehler.\n- Nennen Sie den vereinbarten Preis\nSchreiben Sie 30–40 Wörter.', Y)).toBe('Schreiben Sie an das Sekretariat.\nSchreiben Sie 30–40 Wörter.');
+    });
+
+    it('dòng không trùng, câu không có gạch đầu dòng, đề không có ý: giữ nguyên', () => {
+        expect(deGon('– Schreiben Sie einen Gruß.\nErklären Sie den Fehler.', Y)).toBe('– Schreiben Sie einen Gruß.\nErklären Sie den Fehler.');
+        expect(deGon('– Erklären Sie den Fehler.', [])).toBe('– Erklären Sie den Fehler.');
+        expect(deGon('', Y)).toBe('');
+    });
+
+    it('ý liệt kê bằng chấm phẩy vẫn bỏ như trước', () => {
+        expect(deGon('Schreiben Sie ihm: gratulieren; zusagen. 30 Wörter.', ['gratulieren', 'zusagen'])).toBe('Schreiben Sie ihm: \n30 Wörter.'.trim());
+    });
+});

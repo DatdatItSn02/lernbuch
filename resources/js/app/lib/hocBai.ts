@@ -1,6 +1,7 @@
 // Lộ trình học đợt 2: trình học từng bước (docs/viec-lo-trinh-hoc-dot-2.md mục 1, 3). Hàm thuần.
 import { t, type Khoa } from "../i18n";
 import type { KetQuaBo, KhoiKhoaHoc, PhanChiTiet } from "./khoaHoc";
+import { rongBang } from "./mauNguPhap";
 import { tachDiem } from "./soanMd";
 
 const LOAI_BUOC = [
@@ -251,11 +252,31 @@ export function uocCao(body: string): number {
     return cao;
 }
 
+/** Có bảng không nằm gọn trong nửa màn (cột chừng 486px): điểm đó đứng một mình, bảng trải hết bề ngang. */
+export function coBangRong(body: string): boolean {
+    const nhom: number[][] = [];
+    let moi = true;
+    for (const d of body.split("\n")) {
+        const s = d.trim();
+        if (!laDongBang(s)) {
+            moi = true;
+            continue;
+        }
+        if (laDongGach(s)) continue;
+        if (moi) nhom.push([]);
+        moi = false;
+        const cot = nhom[nhom.length - 1];
+        oCuaDong(s).forEach((o, i) => (cot[i] = Math.max(cot[i] ?? 0, o.replace(/\*/g, "").length)));
+    }
+    return nhom.some((cot) => rongBang(cot) > 470);
+}
+
 /** Màn rộng: hai điểm ngữ pháp liền nhau, đều vừa một cột, thì đứng cạnh nhau. Trả các nhóm chỉ số trang. */
 export function gomTrang(ds: TrangHoc[], rong: boolean, caoCot = 540): number[][] {
     const ra: number[][] = [];
     for (let i = 0; i < ds.length; i++) {
-        const cap = rong && i + 1 < ds.length && uocCao(ds[i].body) <= caoCot && uocCao(ds[i + 1].body) <= caoCot;
+        const mot = (x: TrangHoc) => uocCao(x.body) <= caoCot && !coBangRong(x.body);
+        const cap = rong && i + 1 < ds.length && mot(ds[i]) && mot(ds[i + 1]);
         ra.push(cap ? [i, i + 1] : [i]);
         if (cap) i++;
     }

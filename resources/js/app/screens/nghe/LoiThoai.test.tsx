@@ -82,6 +82,8 @@ describe('Lời thoại', () => {
         const { audio } = await mo();
         await waitFor(() => expect((screen.getByRole('button', { name: 'Câu sau' }) as HTMLButtonElement).disabled).toBe(false));
         // Đồng hồ giả chỉ từ đây (vòng theo vị trí phát), để lúc nạp bài chạy như thật
+        // Chờ màn gắn xong phím theo trạng thái mới (nút sáng lên trước, phím gắn ngay sau)
+        await act(async () => {});
         vi.useFakeTimers({ shouldAdvanceTime: true });
         phim('ArrowRight');
         expect(dangChon()).toBe(1);

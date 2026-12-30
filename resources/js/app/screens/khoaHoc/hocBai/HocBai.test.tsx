@@ -623,9 +623,11 @@ describe("Trình học: thẻ thật của bài (đợt 3b)", () => {
     it("Nhớ rồi ở thẻ chưa học ghi một lượt Tốt; Chưa nhớ ghi Quên, gặp lại không ghi nữa; mạo từ tô màu", async () => {
         coThe([theHoc(1), theHoc(2)]);
         renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=2");
-        await screen.findByText("Chọn Nhớ rồi hoặc Chưa nhớ để đưa từ này vào danh sách ôn.");
+        await screen.findByRole("button", { pressed: false });
+        // 30/12: không còn dòng dặn dưới thẻ
+        expect(screen.queryByText(/Chọn Nhớ rồi|danh sách ôn/)).toBeNull();
         expect(screen.getByRole("button", { pressed: false }).textContent).toContain("Brötchen");
-        expect(screen.getByRole("button", { pressed: false }).querySelector("[lang=de] span")?.textContent).toBe("das");
+        expect(screen.getByRole("button", { pressed: false }).querySelector("[lang=de] .text-das")?.textContent).toBe("das");
         lat();
         expect(screen.getByRole("button", { pressed: true }).textContent).toMatch(/bánh mì nhỏ|bread roll/);
         fireEvent.click(screen.getByRole("button", { name: "Nhớ rồi" }));
@@ -638,7 +640,7 @@ describe("Trình học: thẻ thật của bài (đợt 3b)", () => {
         expect((await cacLuot())[1]).toMatchObject({ card_id: 2, rating: 0 });
         // Học lại từ chưa nhớ: gặp lại thì đã trong hàng ôn, bấm không ghi
         fireEvent.click(screen.getByRole("button", { name: "Học lại 1 từ chưa nhớ" }));
-        expect(await screen.findByText("Từ này đã có trong danh sách ôn.")).toBeTruthy();
+        await screen.findByRole("button", { pressed: false });
         lat();
         fireEvent.click(screen.getByRole("button", { name: "Nhớ rồi" }));
         expect(await screen.findByText(/2 từ đã vào danh sách ôn/)).toBeTruthy();
@@ -649,7 +651,7 @@ describe("Trình học: thẻ thật của bài (đợt 3b)", () => {
     it("mặt sau: nghĩa chính chữ lớn, tiếng khác nhỏ hơn; mẹo giống từ; câu ví dụ kèm bản dịch; mặt trước chưa lộ gì", async () => {
         coThe([{ ...theHoc(1), gender_tip: { kind: "ending", ending: "-chen" } }]);
         renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=2");
-        await screen.findByText(/Chọn Nhớ rồi/);
+        await screen.findByRole("button", { pressed: false });
         expect(document.querySelector("[data-meo-giong]")).toBeNull();
         lat();
         const mat = screen.getByRole("button", { pressed: true });
@@ -659,12 +661,27 @@ describe("Trình học: thẻ thật của bài (đợt 3b)", () => {
         expect(mat.textContent).toContain("Ich möchte zwei Brötchen, bitte.Cho tôi hai cái bánh mì nhỏ.");
     });
 
+    // 30/12: cột ghi chú của bảng từ có khi là một câu ví dụ; thẻ đã có câu ví dụ thì không lặp lại
+    it.each([
+        ["*Das Brötchen ist frisch.*", false],
+        ["only in the north", true],
+    ])("ghi chú %s: hiện %s", async (ghi, co) => {
+        const p = phan();
+        const tu = p.data.blocks.find((b) => b.kind === "vocab")!;
+        tu.body = `${tu.body}\n| das Brötchen | roll | ${ghi} |`;
+        coThe([theHoc(1)], { "GET /api/v1/khoa-hoc/K01/S01": () => ({ json: p }) });
+        renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=2");
+        await screen.findByRole("button", { pressed: false });
+        lat();
+        expect(screen.getByRole("button", { pressed: true }).textContent?.includes(ghi.replace(/\*/g, ""))).toBe(co);
+    });
+
     // 26/12: trước đó luôn lấy tiếng Anh dù giao diện tiếng Việt và thẻ đã có nghĩa Việt
     it("tắt hết các tiếng trong Cài đặt: hiện một nghĩa theo tiếng giao diện", async () => {
         const toi = toiMau();
         coThe([theHoc(1)], { "GET /api/v1/toi": () => ({ json: { data: { ...toi, settings: { ...toi.settings, meaning_langs: [] } } } }) });
         renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=2");
-        await screen.findByText(/Chọn Nhớ rồi/);
+        await screen.findByRole("button", { pressed: false });
         lat();
         const mat = screen.getByRole("button", { pressed: true });
         expect(mat.textContent).toContain("bánh mì nhỏ (ổ tròn)");
@@ -674,7 +691,7 @@ describe("Trình học: thẻ thật của bài (đợt 3b)", () => {
     it("thẻ không có mẹo, câu ví dụ chưa có bản dịch: chỉ có câu tiếng Đức", async () => {
         coThe([{ ...theHoc(1), example: { sentence: "Das Brötchen ist frisch.", translations: {} } }]);
         renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=2");
-        await screen.findByText(/Chọn Nhớ rồi/);
+        await screen.findByRole("button", { pressed: false });
         lat();
         const mat = screen.getByRole("button", { pressed: true });
         expect(mat.querySelector("[data-meo-giong]")).toBeNull();
@@ -684,7 +701,7 @@ describe("Trình học: thẻ thật của bài (đợt 3b)", () => {
     it("thẻ đã ở hàng ôn (box 2): chỉ xem, không ghi", async () => {
         coThe([theHoc(1, 2)]);
         renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=2");
-        expect(await screen.findByText("Từ này đã có trong danh sách ôn.")).toBeTruthy();
+        await screen.findByRole("button", { pressed: false });
         lat();
         fireEvent.click(screen.getByRole("button", { name: "Nhớ rồi" }));
         expect(await screen.findByText("Bạn đã xem hết 1 từ.")).toBeTruthy();
@@ -694,15 +711,14 @@ describe("Trình học: thẻ thật của bài (đợt 3b)", () => {
     it("rời bước rồi quay lại: thẻ đã chấm không ghi lần hai", async () => {
         coThe([theHoc(1), theHoc(2)], { "PUT /api/v1/khoa-hoc/K01/S01/xong": () => ({ json: { data: { done: [] } } }) });
         renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=2");
-        await screen.findByText(/Chọn Nhớ rồi/);
+        await screen.findByRole("button", { pressed: false });
         lat();
         fireEvent.click(screen.getByRole("button", { name: "Nhớ rồi" }));
         await waitFor(async () => expect(await cacLuot()).toHaveLength(1));
         fireEvent.click(screen.getByRole("button", { name: "Bước trước" }));
         await waitFor(() => expect(duong()).toBe("/khoa-hoc/K01/S01/hoc?b=1"));
         fireEvent.click(await screen.findByRole("button", { name: "Tiếp: Từ vựng" }));
-        await screen.findByText(/Chọn Nhớ rồi|đã có trong danh sách ôn/);
-        expect(screen.getByText("Từ này đã có trong danh sách ôn.")).toBeTruthy();
+        await screen.findByRole("button", { pressed: false });
         lat();
         fireEvent.click(screen.getByRole("button", { name: "Nhớ rồi" }));
         expect(await cacLuot()).toHaveLength(1);
@@ -717,7 +733,7 @@ describe("Trình học: thẻ thật của bài (đợt 3b)", () => {
             "PUT /api/v1/khoa-hoc/K01/S01/xong": () => ({ json: { data: { done: [] } } }),
         });
         renderAppCoTaiKhoan("/khoa-hoc/K01/S01/hoc?b=2");
-        await screen.findByText(/Chọn Nhớ rồi/);
+        await screen.findByRole("button", { pressed: false });
         lat();
         fireEvent.click(screen.getByRole("button", { name: "Nhớ rồi" }));
         await waitFor(async () => expect(await cacLuot()).toHaveLength(1));
