@@ -1502,6 +1502,7 @@ dat	pest	-	tests/Feature/GiongLernbuchTest.php	giọng lạ thì không nhận: 
 dat	pest	-	tests/Feature/GiongLernbuchTest.php	xoá sạch nội dung: xoá thư mục giọng và file đánh dấu, file khác giữ
 dat	pest	-	tests/Feature/GiongLernbuchTest.php	xuất thẻ: mặt trước nguyên văn, câu ví dụ, câu mẫu giới từ; bỏ thẻ nháp, thẻ riêng
 dat	pest	-	tests/Feature/GiongLernbuchTest.php	xuất ngữ pháp, động từ, ảnh mỗi ngày: chỉ nội dung đang hiện
+dat	pest	-	tests/Feature/GiongLernbuchTest.php	30/12 xuất bài đọc kèm bảng từ, bài mẫu viết, câu bài tập, lời mở của khoá học; nội dung nháp, câu mở, trắc nghiệm không chỗ trống thì không
 dat	pest	-	tests/Feature/GiongLernbuchTest.php	xuất khoá học, lời thoại, câu đọc theo, bài mẫu nói; bài riêng, bài không phải giọng máy, bộ nháp thì không
 dat	pest	-	tests/Feature/GoiApiTest.php	GET goi: đủ khoá, so sánh đúng số trong database, sửa số thì đổi theo; chưa gói nào đang bán thì offers rỗng
 dat	pest	-	tests/Feature/GoiApiTest.php	khách xem thử gọi được GET goi
