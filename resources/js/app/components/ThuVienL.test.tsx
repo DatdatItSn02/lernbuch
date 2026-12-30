@@ -77,11 +77,11 @@ function O() {
 describe('SauNut', () => {
     it('L: chưa bấm thì chưa có ô nhập; bấm thì ô đầu giữ tiêu điểm; đóng rồi mở lại vẫn còn chữ', async () => {
         render(
-            <SauNut nhan="Thêm đường dẫn">
+            <SauNut nhan="Thêm link">
                 <O />
             </SauNut>,
         );
-        const nut = screen.getByRole('button', { name: 'Thêm đường dẫn' });
+        const nut = screen.getByRole('button', { name: 'Thêm link' });
         expect(nut.getAttribute('aria-expanded')).toBe('false');
         expect(screen.queryByRole('textbox')).toBeNull();
         fireEvent.click(nut);
@@ -98,7 +98,7 @@ describe('SauNut', () => {
     it('giao diện cũ: không có nút, ô nhập hiện sẵn', () => {
         delete document.documentElement.dataset.skin;
         render(
-            <SauNut nhan="Thêm đường dẫn">
+            <SauNut nhan="Thêm link">
                 <O />
             </SauNut>,
         );

@@ -50,7 +50,7 @@ describe('Đường lên đỉnh', () => {
         await waitFor(() => expect(chang('Đồng cỏ').textContent).toContain('5từ'));
         // Câu "Hôm nay…" cần GET hom-nay, có thể về sau dữ liệu chặng
         expect(await screen.findByText('Hôm nay 3 từ đã lên chặng cao hơn.')).toBeTruthy();
-        expect(screen.getByText('Còn 8 từ nữa là đủ 10 từ lên đỉnh.')).toBeTruthy();
+        expect(screen.getByText('Còn 8 từ nữa là có 10 từ lên đến đỉnh.')).toBeTruthy();
     });
 
     it('bấm Đồng cỏ: phiếu có ảnh, chữ Đức, danh sách từ, link ôn; Esc đóng, tiêu điểm về nút', async () => {

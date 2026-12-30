@@ -147,7 +147,7 @@ it('thư: tiêu đề và câu theo tiếng người nhận, nút học, đườ
     app()->setLocale('en');
     $thu = (new NhacHocHomNay(['email']))->toMail($u);
 
-    expect($thu->subject)->toBe('Time for your German')
+    expect($thu->subject)->toBe('Time to study German')
         ->and($thu->introLines[0])->toBe('Take a few minutes for new words today.')
         ->and($thu->actionText)->toBe('Study now')
         ->and($thu->actionUrl)->toBe(url('/app/hom-nay'))

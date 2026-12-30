@@ -42,10 +42,10 @@ describe('Hỏi AI đọc lên cho trình đọc màn hình', () => {
     });
 
     it('máy chủ trả 503: câu lỗi nằm trong role="alert", không có kết quả', async () => {
-        mo(() => ({ status: 503, json: { code: 'ai_qua_tai', message: 'AI đang quá tải, thử lại sau ít phút.' } }));
+        mo(() => ({ status: 503, json: { code: 'ai_qua_tai', message: 'AI đang quá tải. Bạn thử lại sau ít phút nhé.' } }));
         await guiDich();
         const loi = await screen.findByRole('alert');
-        expect(loi.textContent).toContain('AI đang quá tải, thử lại sau ít phút.');
+        expect(loi.textContent).toContain('AI đang quá tải. Bạn thử lại sau ít phút nhé.');
         expect(screen.queryByText(DICH.translation)).toBeNull();
     });
 });

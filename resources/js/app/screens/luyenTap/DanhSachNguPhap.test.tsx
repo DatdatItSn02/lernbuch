@@ -162,7 +162,7 @@ describe('Ngữ pháp: danh sách', () => {
         await chonCap('A1', 'A2');
         expect(where()).toBe('/ngu-phap?cap=A2');
         expect(await muc('Động từ')).toBeTruthy();
-        await chonCap('A2', 'Mọi cấp');
+        await chonCap('A2', 'Mọi trình độ');
         const ds = within(screen.getByRole('complementary', { name: 'Tất cả chương' }));
         expect(ds.getByRole('button', { name: /Danh từ & mạo từ/ })).toBeTruthy();
         expect(ds.getByRole('button', { name: /Động từ/ })).toBeTruthy();

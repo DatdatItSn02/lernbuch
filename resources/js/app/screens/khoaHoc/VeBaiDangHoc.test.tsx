@@ -83,7 +83,7 @@ describe('Về bài đang học', () => {
         moApp(`/ngu-phap/lw-k05b-grammatik?ve=${encodeURIComponent('/khoa-hoc/K05/S02/hoc?b=2&t=2')}`);
         await screen.findByRole('link', { name: 'Làm bài tập' });
         await bam('Về bài đang học');
-        expect(await screen.findByText('Trang 2 trên 2')).toBeTruthy();
+        expect(await screen.findByText('Trang 2/2')).toBeTruthy();
         expect(noi()).toBe('/khoa-hoc/K05/S02/hoc?b=2&t=2');
     });
 

@@ -57,7 +57,7 @@ describe('Trang Hỏi AI', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Dịch' }));
         expect(await screen.findByText(DICH.translation)).toBeTruthy();
         expect(goi.find((g) => g.method === 'POST')?.body).toEqual({ text: 'Tôi muốn đặt bàn cho hai người.', target: 'de' });
-        expect(screen.queryByText('Dịch sát chữ')).toBeNull();
+        expect(screen.queryByText('Dịch sát nghĩa từng chữ')).toBeNull();
         expect(screen.getByText('Nghĩa từng từ')).toBeTruthy();
         expect(screen.getByText('<b>Einen Tisch für zwei, bitte.</b>')).toBeTruthy();
         expect(document.querySelector('b')).toBeNull();
@@ -85,7 +85,7 @@ describe('Trang Hỏi AI', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Sửa ngữ pháp' }));
         const bao = await screen.findByRole('alert');
         expect(within(bao).getByText('Bạn đã dùng hết lượt AI hôm nay.')).toBeTruthy();
-        expect(within(bao).getByText(/Có lượt mới lúc/)).toBeTruthy();
+        expect(within(bao).getByText(/Sẽ có lượt mới lúc/)).toBeTruthy();
         expect(within(bao).queryByRole('button', { name: 'Thử lại' })).toBeNull();
     });
 });

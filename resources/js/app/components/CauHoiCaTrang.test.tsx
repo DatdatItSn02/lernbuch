@@ -127,7 +127,7 @@ describe('CauHoiCaTrang', () => {
             await waitFor(() => expect(screen.getAllByRole<HTMLButtonElement>('button', { name: 'a' }).every((b) => b.disabled)).toBe(true));
         };
         expect(thay()).toEqual(['Frage 1?', 'Frage 2?', 'Frage 3?']);
-        expect(screen.getByText('Câu 1–3 trên 7')).toBeTruthy();
+        expect(screen.getByText('Câu 1–3/7')).toBeTruthy();
         expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Các câu trước' }).disabled).toBe(true);
         await lam3();
         fireEvent.click(screen.getByRole('button', { name: 'Các câu sau' }));

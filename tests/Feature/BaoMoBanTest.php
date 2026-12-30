@@ -49,7 +49,7 @@ it('thư đúng chữ hai tiếng, nút tới trang bảng giá', function () {
     app()->setLocale('vi');
     $m = (new SapMoBan($ngay))->toMail($u);
     expect($m->subject)->toBe('Lernbuch: thay đổi từ ngày 20/01/2027')->and($m->actionUrl)->toEndWith('/vi/preise')
-        ->and((string) $m->introLines[1])->toContain('Thẻ bạn đã học vẫn ôn được');
+        ->and((string) $m->introLines[1])->toContain('Bạn vẫn ôn được các thẻ đã học');
     // Giao diện L, đợt 17c: khung chung của thư về gói
     expect((string) $m->render())->toContain('<h1')->toContain('Lernbuch: thay đổi từ ngày 20/01/2027')->toContain('>Xem bảng giá</a>');
     app()->setLocale('en');

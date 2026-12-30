@@ -7,7 +7,7 @@ afterEach(() => {
     vi.unstubAllGlobals();
 });
 
-const LOI = 'Không đọc được, thử lại.';
+const LOI = 'Chưa phát được, bạn thử lại nhé.';
 
 describe('AudioButton: nút nghe', () => {
     it('bấm lần hai khi lần đầu chưa đọc xong: đọc lại từ đầu, không hiện lỗi', async () => {

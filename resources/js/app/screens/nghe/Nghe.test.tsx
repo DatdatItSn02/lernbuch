@@ -94,16 +94,16 @@ describe('Nghe: danh sách bài lẻ, câu chưa đạt, đường dẫn của t
         expect(within(tv).queryByRole('link', { name: /^Am Bahnhof/ })).toBeNull();
         expect(screen.getByRole('link', { name: 'Nghe bài này: Im Café' })).toBeTruthy();
 
-        const toi = screen.getByRole('region', { name: 'Đường dẫn của tôi' });
+        const toi = screen.getByRole('region', { name: 'Link của tôi' });
         expect(within(toi).getByRole('link', { name: 'Mein Video, 3 câu' }).getAttribute('href')).toBe('/nghe/7');
-        expect(within(toi).getByText(/Chỉ bạn thấy đường dẫn này/)).toBeTruthy();
+        expect(within(toi).getByText(/Chỉ mình bạn thấy link này/)).toBeTruthy();
     });
 
     it('thư viện trống thì có câu báo', async () => {
         giaNoiDung({ 'GET /api/v1/nghe': danhSach() });
         renderApp('/nghe');
         expect(await screen.findByText('Chưa có bài nghe nào.')).toBeTruthy();
-        expect(screen.getByText('Bạn chưa thêm đường dẫn nào.')).toBeTruthy();
+        expect(screen.getByText('Bạn chưa thêm link nào.')).toBeTruthy();
         expect(screen.queryByRole('region', { name: 'Câu chưa đạt' })).toBeNull();
     });
 
@@ -115,7 +115,7 @@ describe('Nghe: danh sách bài lẻ, câu chưa đạt, đường dẫn của t
                 ++lan === 1
                     ? { status: 422, json: { message: 'sai', errors: { url: ['Chỉ nhận link video YouTube.'], transcript: ['Chưa có lời thoại.'] } } }
                     : lan === 2
-                      ? { status: 422, json: { code: 'nghe_du_so', message: 'Bạn đã có đủ 3 đường dẫn. Xoá bớt một đường dẫn để thêm mới.', limit: 3 } }
+                      ? { status: 422, json: { code: 'nghe_du_so', message: 'Bạn đã có đủ 3 link. Hãy xoá bớt một link để thêm link mới.', limit: 3 } }
                       : { status: 201, json: { data: { ...bai(9, 'Mein Video'), segments: [], progress: {} } } },
             'GET /api/v1/nghe/9': () => ({ json: { data: { ...bai(9, 'Mein Video', { own: true }), audio_url: null, video_id: 'dQw4w9WgXcQ', segments: [], segment_count: 0, progress: {}, transcript: '' } } }),
         });
@@ -128,7 +128,7 @@ describe('Nghe: danh sách bài lẻ, câu chưa đạt, đường dẫn của t
         expect(screen.getByLabelText('Lời thoại').getAttribute('aria-describedby')).toMatch(/-hd .*-transcript-loi$/);
 
         fireEvent.click(screen.getByRole('button', { name: 'Lưu' }));
-        expect((await screen.findByRole('alert')).textContent).toBe('Bạn đã có đủ 3 đường dẫn. Xoá bớt một đường dẫn để thêm mới.');
+        expect((await screen.findByRole('alert')).textContent).toBe('Bạn đã có đủ 3 link. Hãy xoá bớt một link để thêm link mới.');
 
         fireEvent.change(screen.getByLabelText('Tên (không bắt buộc)'), { target: { value: ' Mein Video ' } });
         fireEvent.click(screen.getByRole('button', { name: 'Lưu' }));
@@ -189,7 +189,7 @@ describe('Nghe: danh sách bài lẻ, câu chưa đạt, đường dẫn của t
             'GET /api/v1/nghe': danhSach({}, { subtitles: true }),
             'POST /api/v1/nghe/phu-de': () =>
                 ++lan === 1
-                    ? { status: 422, json: { code: 'phu_de_dai', message: 'Subtitle của video này quá dài (tối đa 600 câu). Chọn video ngắn hơn.' } }
+                    ? { status: 422, json: { code: 'phu_de_dai', message: 'Subtitle của video này quá dài (tối đa 600 câu). Bạn chọn video ngắn hơn nhé.' } }
                     : { status: 422, json: { code: 'phu_de_khong_co', message: 'Video này không có subtitle.' } },
         });
         renderApp('/nghe');
@@ -197,7 +197,7 @@ describe('Nghe: danh sách bài lẻ, câu chưa đạt, đường dẫn của t
         const hd = screen.getByText('Cách tự lấy subtitle từ YouTube').closest('details') as HTMLDetailsElement;
 
         fireEvent.click(screen.getByRole('button', { name: 'Tải subtitle' }));
-        expect((await screen.findByRole('alert')).textContent).toBe('Subtitle của video này quá dài (tối đa 600 câu). Chọn video ngắn hơn.');
+        expect((await screen.findByRole('alert')).textContent).toBe('Subtitle của video này quá dài (tối đa 600 câu). Bạn chọn video ngắn hơn nhé.');
         expect(hd.open).toBe(false);
 
         fireEvent.click(screen.getByRole('button', { name: 'Tải subtitle' }));
@@ -272,9 +272,9 @@ describe('Nghe: danh sách bài lẻ, câu chưa đạt, đường dẫn của t
             'DELETE /api/v1/nghe/7': () => ({ status: 200 }),
         });
         renderApp('/nghe');
-        const toi = await screen.findByRole('region', { name: 'Đường dẫn của tôi' });
+        const toi = await screen.findByRole('region', { name: 'Link của tôi' });
         fireEvent.click(within(toi).getByRole('button', { name: 'Xoá "Mein Video"' }));
-        expect(within(toi).getByText('Xoá "Mein Video" và kết quả chép của nó?')).toBeTruthy();
+        expect(within(toi).getByText('Xoá "Mein Video" cùng kết quả chép chính tả của bài?')).toBeTruthy();
         fireEvent.click(within(toi).getByRole('button', { name: 'Huỷ' }));
         expect(within(toi).queryByText(/kết quả chép của nó/)).toBeNull();
         expect(goi.some((g) => g.method === 'DELETE')).toBe(false);
@@ -284,13 +284,13 @@ describe('Nghe: danh sách bài lẻ, câu chưa đạt, đường dẫn của t
         fireEvent.click(within(nhom).getByRole('button', { name: 'Xoá' }));
         await waitFor(() => expect(within(toi).queryByText('Mein Video')).toBeNull());
         expect(goi.filter((g) => g.method === 'DELETE').map((g) => g.url)).toEqual(['/api/v1/nghe/7']);
-        expect(within(toi).getByText('Bạn chưa thêm đường dẫn nào.')).toBeTruthy();
+        expect(within(toi).getByText('Bạn chưa thêm link nào.')).toBeTruthy();
     });
 
     it('hết lượt: không có form, có câu báo số đường dẫn của gói', async () => {
         giaNoiDung({ 'GET /api/v1/nghe': danhSach({ mine: [bai(7, 'A', { own: true })] }, { can_create: false, limit: 3 }) });
         renderApp('/nghe');
-        expect(await screen.findByText('Bạn đã dùng hết 3 đường dẫn của gói.')).toBeTruthy();
+        expect(await screen.findByText('Bạn đã dùng hết 3 link của gói.')).toBeTruthy();
         expect(screen.queryByLabelText('Link YouTube')).toBeNull();
     });
 
@@ -298,7 +298,7 @@ describe('Nghe: danh sách bài lẻ, câu chưa đạt, đường dẫn của t
         giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau({ guest: true }) } }), 'GET /api/v1/nghe': danhSach({ library: [bai(1, 'Im Café')] }) });
         renderAppCoTaiKhoan('/nghe');
         expect(await screen.findByRole('link', { name: /^Im Café/ })).toBeTruthy();
-        expect(screen.queryByRole('region', { name: 'Đường dẫn của tôi' })).toBeNull();
+        expect(screen.queryByRole('region', { name: 'Link của tôi' })).toBeNull();
     });
 
     it('Sổ tay có link sang Nghe', async () => {

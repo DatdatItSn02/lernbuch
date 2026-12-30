@@ -1,7 +1,7 @@
 // Gom mọi chữ tiếng Đức mà app cho nghe, để workflow giong-doc tạo sẵn file (docs/viec-giong-lernbuch.md). Máy chủ xuất nội dung thô
 // (lệnh app:giong-xuat, App\Support\NoiDungDoc, mỗi dòng một DongXuat); ở đây đổi thành đúng những chữ mà các màn hình đưa cho nghe() và máy phát lời thoại, bằng
 // chính các hàm của màn hình đó. Chỉ tools/giong/gom.mjs và test dùng file này, không nằm trong gói của app.
-import { capCuaBang, docCap, docTuAm, tachTu } from '../components/nguPhap/LuoiNghe';
+import { capCuaBang, docCap, docTuAm, laBangAm, tachTu } from '../components/nguPhap/LuoiNghe';
 import type { Khoi as KhoiNP, LoaiCau } from './baiTap';
 import { chuanHoaChu, GIONG_CHINH, giongTungCau, maGiong, type Giong } from './giongDoc';
 import { cacTrang, chuDoc, tachHoiThoai, tachTongQuan, tachTrang, tachTuVung } from './hocBai';
@@ -69,7 +69,7 @@ function loiMo(loai: string, than: string): CanDoc[] {
     if (loai !== 'pronunciation') return [];
     return [than, ...cacTrang(loai, than).map((x) => x.body)]
         .flatMap((x) => soanMd(x))
-        .flatMap((k) => (k.kieu === 'bang' && k.bang.dau?.length === 3 ? k.bang.hang.flatMap((h) => tachTu(h[2] ?? '').map((x) => chinh(docTuAm(x)))) : []));
+        .flatMap((k) => (k.kieu === 'bang' && laBangAm(k.bang) ? k.bang.hang.flatMap((h) => tachTu(h[2] ?? '').map((x) => chinh(docTuAm(x)))) : []));
 }
 
 /** Bài ngữ pháp (components/KhoiNguPhap.tsx): câu ví dụ của khối ex, và của thân Markdown. */

@@ -273,7 +273,7 @@ describe("Đọc theo", () => {
         loi = true;
         fireEvent.click(o);
         expect((await screen.findByRole("alert")).textContent).toBe(
-            "Chưa lưu được, thử lại.",
+            "Chưa lưu được, bạn thử lại nhé.",
         );
         expect(o.checked).toBe(true);
     });

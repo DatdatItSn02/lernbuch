@@ -118,7 +118,7 @@ describe('Lộ trình (đợt 27: chặng đang học, giai đoạn, chương)',
         moLoTrinh(haiGiaiDoan({ done: { K01: 4, K02: 1 }, next: { chapter: 'K02', section: 'S01', title_de: 'Familie', title_en: null } }));
         renderAppCoTaiKhoan('/khoa-hoc');
         expect(await screen.findByRole('heading', { level: 1, name: 'A1 · Người mới bắt đầu' })).toBeTruthy();
-        const thanh = screen.getByRole('img', { name: 'Xong 1 trên 3 chương' });
+        const thanh = screen.getByRole('img', { name: 'Xong 1/3 chương' });
         expect([...thanh.querySelectorAll('[data-doan]')].map((e) => e.getAttribute('data-doan'))).toEqual(['xong', 'dang', 'cho']);
         expect(screen.queryByRole('button', { name: /^A[12]/ })).toBeNull();
         expect(screen.queryByText(/giờ|Chặng \d|giai đoạn · /)).toBeNull();
@@ -172,7 +172,7 @@ describe('Lộ trình (đợt 27: chặng đang học, giai đoạn, chương)',
         const phieu = screen.getByRole('dialog', { name: 'Xem chặng' });
         expect(within(phieu).getAllByRole('listitem').map((x) => x.textContent)).toEqual(['A1Đang học', 'A2Premium']);
         expect(within(phieu).getByRole('button', { name: /A1/ }).getAttribute('aria-pressed')).toBe('true');
-        expect(within(phieu).getByRole('link', { name: 'Làm bài xếp trình độ' }).getAttribute('href')).toBe('/khoa-hoc/xep-trinh-do');
+        expect(within(phieu).getByRole('link', { name: 'Làm bài kiểm tra trình độ' }).getAttribute('href')).toBe('/khoa-hoc/xep-trinh-do');
         fireEvent.click(within(phieu).getByRole('button', { name: /A2/ }));
         expect(screen.queryByRole('dialog')).toBeNull();
         expect(await screen.findByRole('heading', { level: 1, name: 'A2 · Sơ cấp' })).toBeTruthy();
@@ -299,7 +299,7 @@ describe('Lộ trình (đợt 27: chặng đang học, giai đoạn, chương)',
         expect(await screen.findByRole('heading', { level: 1, name: 'A1 · Người mới bắt đầu' })).toBeTruthy();
         expect(screen.queryByRole('group', { name: 'Bạn đang ở trình độ nào?' })).toBeNull();
         fireEvent.click(screen.getByRole('button', { name: 'Đổi chặng đang xem' }));
-        expect(screen.getByRole('link', { name: 'Làm bài xếp trình độ' })).toBeTruthy();
+        expect(screen.getByRole('link', { name: 'Làm bài kiểm tra trình độ' })).toBeTruthy();
         fireEvent.click(screen.getByRole('button', { name: /^A2/ }));
         expect(await screen.findByRole('heading', { level: 1, name: 'A2 · Sơ cấp' })).toBeTruthy();
         expect(screen.queryByRole('button', { name: 'Học từ A2' })).toBeNull();
@@ -348,7 +348,7 @@ describe('Một chương (bốn giai đoạn)', () => {
                     ],
                 },
                 { code: 'K01.S05', kind: 'culture', lesson_code: null, title_de: 'Landeskunde', title_en: 'Culture', blocks: [{ code: 'K01.S05.B00', kind: 'text', title_de: 'Text', title_en: null }] },
-                { code: 'K01.S07', kind: 'selftest', lesson_code: null, title_de: 'Selbsttest', title_en: 'Self-check', blocks: [{ code: 'K01.S07.B00', kind: 'exercises', title_de: 'T1', title_en: null }] },
+                { code: 'K01.S07', kind: 'selftest', lesson_code: null, title_de: 'Selbsttest', title_en: 'Check yourself', blocks: [{ code: 'K01.S07.B00', kind: 'exercises', title_de: 'T1', title_en: null }] },
             ],
         },
         meta: { ...chiTiet.meta, done: ['K01.S01.B00', 'K01.S01.B01', 'K01.S02.B00'] },
@@ -361,12 +361,12 @@ describe('Một chương (bốn giai đoạn)', () => {
         expect(screen.getByText('Hello!')).toBeTruthy();
         expect(screen.getByRole('link', { name: 'Chặng A1' }).getAttribute('href')).toBe('/khoa-hoc?cap=A1');
         // Überblick không có khối nào nên không tính là một bài
-        expect(screen.getByRole('img', { name: 'Xong 1 trên 4 bài' })).toBeTruthy();
+        expect(screen.getByRole('img', { name: 'Xong 1/4 bài' })).toBeTruthy();
         expect(screen.getByText('1/4 bài')).toBeTruthy();
         const np = screen.getByRole('region', { name: 'Ngữ pháp' });
         expect(within(np).getAllByRole('listitem').map((x) => x.textContent)).toEqual(['sein im Präsens', 'W-Fragen']);
         expect(within(np).getByRole('list').getAttribute('lang')).toBe('de');
-        expect(screen.queryByText(/Chương 1 trên 12|8 giờ|đang ở giai đoạn/)).toBeNull();
+        expect(screen.queryByText(/Chương 1\/12|8 giờ|đang ở giai đoạn/)).toBeNull();
         expect(screen.getByRole('link', { name: 'Học tiếp bài 2' }).getAttribute('href')).toBe('/khoa-hoc/K01/S02/hoc');
     });
 
@@ -392,7 +392,7 @@ describe('Một chương (bốn giai đoạn)', () => {
         const bai = screen.getByRole('link', { name: /^Woher\?/ });
         expect(bai.closest('li')?.getAttribute('aria-current')).toBe('step');
         expect(bai.getAttribute('href')).toBe('/khoa-hoc/K01/S02/hoc');
-        expect(within(bai).getByText('Bước 2 trên 3: Từ vựng')).toBeTruthy();
+        expect(within(bai).getByText('Bước 2/3: Từ vựng')).toBeTruthy();
         expect([...bai.querySelectorAll('[data-buoc]')].map((e) => [e.textContent, e.getAttribute('data-buoc')])).toEqual([
             ['Mục tiêu', 'xong'],
             ['Từ vựng', 'dang'],
@@ -536,7 +536,7 @@ describe('Điểm đạt và câu sai (lộ trình học đợt 3)', () => {
             ...chiTiet.data,
             sections: [
                 ...chiTiet.data.sections,
-                { code: 'K01.S07', kind: 'selftest', lesson_code: null, title_de: 'Selbsttest', title_en: 'Self-check', blocks: [{ code: 'K01.S07.B00', kind: 'exercises', title_de: 'T1', title_en: null }] },
+                { code: 'K01.S07', kind: 'selftest', lesson_code: null, title_de: 'Selbsttest', title_en: 'Check yourself', blocks: [{ code: 'K01.S07.B00', kind: 'exercises', title_de: 'T1', title_en: null }] },
             ],
         },
         meta: { ...chiTiet.meta, sets: { 'K01.S07.B00': kq('lw-st', { scored: 19, items: 19, need: 14, passed: false, ...tk }), ...them } as ChuongChiTiet['meta']['sets'] },
@@ -564,7 +564,7 @@ describe('Điểm đạt và câu sai (lộ trình học đợt 3)', () => {
             }),
         });
         const { unmount } = renderAppCoTaiKhoan('/khoa-hoc/K01');
-        const u = new URL((await screen.findByRole('link', { name: 'Ôn 11 câu sai của chương' })).getAttribute('href') ?? '', 'http://x');
+        const u = new URL((await screen.findByRole('link', { name: 'Ôn lại 11 câu sai của chương' })).getAttribute('href') ?? '', 'http://x');
         expect(u.searchParams.get('bo')).toBe('lw-st,lw-b01');
         expect(u.searchParams.get('on')).toBe('1');
         expect(u.searchParams.get('ve')).toBe('/khoa-hoc/K01');

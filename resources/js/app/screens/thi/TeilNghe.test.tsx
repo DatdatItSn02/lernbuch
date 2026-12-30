@@ -81,7 +81,7 @@ describe('TeilNghe', () => {
         const { doc, nghi, tienDo } = mo();
         fireEvent.click(screen.getByRole('button', { name: 'Nghe' }));
         await waitFor(() => expect(may().dataset.o).toBe('dang'));
-        expect(may().querySelector('[role="status"]')?.textContent).toBe('Nummer 1Lần 1 trên 2');
+        expect(may().querySelector('[role="status"]')?.textContent).toBe('Nummer 1Lần 1/2');
         expect(may().querySelector('button')).toBeNull();
         expect(screen.getByRole('img', { name: 'Đang phát' })).toBeTruthy();
         expect(dangNghe()).toEqual(['1']);
@@ -94,7 +94,7 @@ describe('TeilNghe', () => {
         await waitFor(() => expect(nghi.map((n) => n.ms)).toEqual([1500]));
         expect(screen.getByRole('img', { name: 'Đang phát' }).hasAttribute('data-nghi')).toBe(true);
         await nghiXong(nghi, 0);
-        await waitFor(() => expect(may().querySelector('[role="status"]')?.textContent).toBe('Nummer 1Lần 2 trên 2'));
+        await waitFor(() => expect(may().querySelector('[role="status"]')?.textContent).toBe('Nummer 1Lần 2/2'));
         expect(doc[3].chu).toBe('Wo ist das Büro von Frau Keller?');
         await docXong(doc, 3);
         await docXong(doc, 4);
@@ -102,7 +102,7 @@ describe('TeilNghe', () => {
         expect(nghi[1].ms).toBe(4000);
 
         // Đoạn 2: câu 2 được tô
-        await waitFor(() => expect(may().querySelector('[role="status"]')?.textContent).toBe('Nummer 2Lần 1 trên 2'));
+        await waitFor(() => expect(may().querySelector('[role="status"]')?.textContent).toBe('Nummer 2Lần 1/2'));
         expect(dangNghe()).toEqual(['2']);
         expect(tienDo.at(-1)).toEqual({ tt: 'dang', i: 1, l: 1 });
     });
@@ -126,7 +126,7 @@ describe('TeilNghe', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Nghe' }));
         await docXong(doc, 0);
         await docXong(doc, 1, 'error');
-        expect((await screen.findByRole('alert')).textContent).toBe('Không đọc được, thử lại.');
+        expect((await screen.findByRole('alert')).textContent).toBe('Chưa phát được, bạn thử lại nhé.');
         expect(may().dataset.o).toBe('cho');
         expect(tienDo.at(-1)).toEqual({ tt: 'cho', i: 0, l: 1 });
         // Chưa nghe được gì của đoạn 1 thì vẫn là "Nghe"; số đoạn còn nguyên

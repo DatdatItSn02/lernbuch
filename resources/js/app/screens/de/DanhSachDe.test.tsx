@@ -47,7 +47,7 @@ describe('Đề luyện: danh sách (đợt 27i)', () => {
         expect(await screen.findByRole('heading', { level: 1, name: 'Đề luyện' })).toBeTruthy();
         expect(screen.getByRole('link', { name: 'Về Kỹ năng' }).getAttribute('href')).toBe('/bai-tap');
         expect((await screen.findByRole('link', { name: 'Làm tiếp: Goethe-Format A2 · Übungstest 4' })).getAttribute('href')).toBe('/de-luyen/4');
-        expect(screen.getByRole('img', { name: 'Đã xong 1 trên 4 đề' })).toBeTruthy();
+        expect(screen.getByRole('img', { name: 'Đã xong 1/4 đề' })).toBeTruthy();
 
         const a2 = screen.getByRole('region', { name: 'Goethe-Format A2' });
         // Tên đọc được có đủ kết quả; phần nhìn thấy (số, dấu tích) ẩn với trình đọc
@@ -65,7 +65,7 @@ describe('Đề luyện: danh sách (đợt 27i)', () => {
         ]);
         expect(screen.queryByText('Übungstest A1')).toBeNull();
         // Chỉ mở một trình độ, không còn dãy A1, A2 bày sẵn
-        expect(screen.queryByRole('group', { name: 'Lọc theo cấp' })).toBeNull();
+        expect(screen.queryByRole('group', { name: 'Lọc theo trình độ' })).toBeNull();
     });
 
     it('đề theo mô-đun gom mỗi bộ một khối; đề luyện viết và đề khác gấp lại; cấp không có đề thi thử thì mở sẵn', async () => {
@@ -108,7 +108,7 @@ describe('Đề luyện: danh sách (đợt 27i)', () => {
         expect(within(vung).queryByRole('heading', { level: 3 })).toBeNull();
         expect(screen.getByRole('heading', { level: 2, name: 'Schreiben 1' })).toBeTruthy();
         expect(screen.getByRole('link', { name: 'Vào đề: Goethe-Zertifikat B2 · Schreiben 01' }).getAttribute('href')).toBe('/de-luyen/1');
-        await chonCap('B2', 'Mọi cấp');
+        await chonCap('B2', 'Mọi trình độ');
         const moi = screen.getByRole('region', { name: 'Luyện viết theo chứng chỉ' });
         expect(within(moi).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['Goethe-Zertifikat B2', 'Goethe-Zertifikat C1']);
     });

@@ -120,7 +120,7 @@ describe('Lửa chuỗi: phiếu tuần này', () => {
         const phieu = await screen.findByRole('dialog');
         await within(phieu).findByRole('list');
         expect(oNgay()[4]).toBe('nay');
-        expect(within(phieu).getByText('Hôm nay chưa học. Ôn một thẻ là giữ được chuỗi.')).toBeTruthy();
+        expect(within(phieu).getByText('Hôm nay bạn chưa học. Chỉ cần ôn một thẻ là giữ được chuỗi.')).toBeTruthy();
         expect(within(phieu).getByRole('link', { name: 'Ôn ngay' }).getAttribute('href')).toBe('/hoc');
         expect(within(phieu).getByText('còn 2 lượt')).toBeTruthy();
     });
@@ -129,7 +129,7 @@ describe('Lửa chuỗi: phiếu tuần này', () => {
         await mo({ toi: { streak: 0, streak_today: false }, homNay: { streak: 0, streak_longest: 0 } });
         fireEvent.click(await lua());
         const phieu = await screen.findByRole('dialog', { name: 'Chưa có chuỗi ngày' });
-        expect(within(phieu).getByText('Ôn một thẻ hôm nay là có ngày đầu tiên.')).toBeTruthy();
+        expect(within(phieu).getByText('Ôn một thẻ hôm nay để có ngày đầu tiên.')).toBeTruthy();
         cleanup();
         await mo({ toi: { streak_today: false }, homNay: { rest_day: true } });
         fireEvent.click(await lua());

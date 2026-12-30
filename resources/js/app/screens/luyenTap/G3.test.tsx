@@ -57,7 +57,7 @@ describe('Ngữ pháp G3', () => {
         expect(screen.getByText('Câu chỉ mục đích')).toBeTruthy();
         expect(screen.getByText('B2').tagName).toBe('LI');
         expect(screen.getByText('6. Từ nối và mệnh đề').tagName).toBe('LI');
-        expect(screen.getByText('Bài này chưa có bài luyện. Đang soạn.')).toBeTruthy();
+        expect(screen.getByText('Bài này chưa có bài luyện, đang được soạn.')).toBeTruthy();
         const tuVung = screen.getByRole('region', {
             name: 'Từ vựng liên quan',
         });
@@ -84,7 +84,7 @@ describe('Ngữ pháp G3', () => {
         });
         renderApp('/ngu-phap/tra-nhanh');
         expect((await screen.findByRole('heading', { level: 1 })).textContent).toBe('Tra nhanh: mạo từ');
-        expect(screen.queryByText('Bài này chưa có bài luyện. Đang soạn.')).toBeNull();
+        expect(screen.queryByText('Bài này chưa có bài luyện, đang được soạn.')).toBeNull();
         expect(screen.queryByRole('region', { name: 'Từ vựng liên quan' })).toBeNull();
     });
 
@@ -96,7 +96,7 @@ describe('Ngữ pháp G3', () => {
         });
         renderApp('/ngu-phap/g-A1-22');
         await screen.findByRole('heading', { level: 1 });
-        expect(screen.queryByText('Bài này chưa có bài luyện. Đang soạn.')).toBeNull();
+        expect(screen.queryByText('Bài này chưa có bài luyện, đang được soạn.')).toBeNull();
     });
 
     it('trang chủ đề có ngữ pháp liên quan, tên Đức gắn lang', async () => {

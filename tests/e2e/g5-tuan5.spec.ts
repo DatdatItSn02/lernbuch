@@ -81,12 +81,12 @@ test('vào Bài đọc từ Bài tập; lọc Tin; đọc "Im Supermarkt", tra c
 
     // Mọi cấp: có cả truyện và tin nên có hàng lọc kiểu
     await page.getByRole('button', { name: 'A1, đổi trình độ' }).click();
-    await page.getByRole('dialog', { name: 'Trình độ' }).getByRole('button', { name: 'Mọi cấp' }).click();
+    await page.getByRole('dialog', { name: 'Trình độ' }).getByRole('button', { name: 'Mọi trình độ' }).click();
     await expect(page).toHaveURL(/\?cap=tat-ca$/);
     await page.getByRole('radio', { name: 'Tin', exact: true }).check();
     await expect(page.getByRole('link', { name: /^Im Supermarkt/ })).toHaveCount(0);
     await expect(page.getByRole('link', { name: /^Neue Fahrradwege in der Stadt/ })).toBeVisible();
-    await page.getByRole('radio', { name: 'Mọi kiểu' }).check();
+    await page.getByRole('radio', { name: 'Tất cả dạng câu hỏi' }).check();
 
     // Im Supermarkt: tra chữ "Brot", đánh sao
     await page.getByRole('link', { name: /^Im Supermarkt/ }).click();
@@ -116,11 +116,11 @@ test('vào Bài đọc từ Bài tập; lọc Tin; đọc "Im Supermarkt", tra c
 
     await sangChang(page, /^Bài đọc/);
     // Nộp xong đã là đã đọc; bỏ rồi đánh dấu lại
-    const nut = page.getByRole('button', { name: 'Đã đọc (bấm để bỏ)' });
+    const nut = page.getByRole('button', { name: 'Đã đọc (bấm để bỏ đánh dấu)' });
     await expect(nut).toHaveAttribute('aria-pressed', 'true');
     await nut.click();
     await page.getByRole('button', { name: 'Đánh dấu đã đọc' }).click();
-    await expect(page.getByRole('button', { name: 'Đã đọc (bấm để bỏ)' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Đã đọc (bấm để bỏ đánh dấu)' })).toBeVisible();
 
     // Danh sách: đã đọc và điểm
     await page.getByRole('link', { name: 'Về danh sách bài đọc' }).first().click();
@@ -128,9 +128,9 @@ test('vào Bài đọc từ Bài tập; lọc Tin; đọc "Im Supermarkt", tra c
     await expect(dong).toContainText(/A1 · Truyện · \d+ từ/);
     await expect(dong).toContainText('Câu hỏi: 2/3');
 
-    // Bài tin: link bài gốc mở trang khác. Nút quay lại đã về đúng "Mọi cấp"
+    // Bài tin: link bài gốc mở trang khác. Nút quay lại đã về đúng "Mọi trình độ"
     await page.getByRole('link', { name: /^Neue Fahrradwege in der Stadt/ }).click();
-    const goc = page.getByRole('link', { name: 'Viết lại từ bài gốc (mở trang khác)' });
+    const goc = page.getByRole('link', { name: 'Xem bài gốc (mở trang mới)' });
     await expect(goc).toHaveAttribute('href', 'https://example.org/fahrradwege');
     await expect(goc).toHaveAttribute('target', '_blank');
     await expect(page.getByRole('region', { name: 'Câu hỏi', exact: true })).toHaveCount(0);

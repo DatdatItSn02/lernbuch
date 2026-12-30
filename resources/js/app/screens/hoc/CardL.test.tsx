@@ -52,7 +52,7 @@ describe('Flashcard ở giao diện L', () => {
         expect(container.querySelector('.left-10')).toBeNull();
         expect(screen.queryByText(/ · /, { selector: 'p, span' })).toBeNull();
         expect(screen.getByText('Quen')).toBeTruthy();
-        expect(screen.getByRole('progressbar', { name: 'Tiến độ phiên học' }).firstElementChild?.getAttribute('style')).toContain('scaleX');
+        expect(screen.getByRole('progressbar', { name: 'Tiến độ buổi học' }).firstElementChild?.getAttribute('style')).toContain('scaleX');
     });
 
     // 26/12: như khách của web thật, giao diện tiếng Anh mà bật cả ba tiếng nghĩa

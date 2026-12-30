@@ -317,7 +317,7 @@ function soanKhoi(k: KhoiMd, nguPhap: boolean): KhoiVe[] {
                 so: k.so,
                 muc: k.muc.map((chu) => {
                     // "Ich kann grüßen. — *I can greet people.*": nghĩa xuống dòng nhỏ dưới câu tiếng Đức
-                    const doi = nguPhap ? null : /^(.+?[.!?…])\s+[–—]\s+\*([^*]+)\*$/.exec(chu);
+                    const doi = nguPhap ? null : /^(.+?[.!?…]\*?)\s+[–—]\s+\*([^*]+)\*$/.exec(chu);
                     return doi ? { chu: doi[1], cau: null, phu: doi[2] } : { chu, cau: nguPhap ? tachViDu(chu) : null, phu: null };
                 }),
             },

@@ -178,7 +178,7 @@ describe('khung giao diện L', () => {
         ve('/hom-nay');
         const bao = screen.getAllByRole('status').filter((e) => e.tagName !== 'OUTPUT');
         expect(bao).toHaveLength(1);
-        expect(bao[0].textContent).toContain('Không có mạng');
+        expect(bao[0].textContent).toContain('Đang mất mạng');
     });
 
     it('không có data-skin: dựng khung cũ (Ngữ pháp, Bài tập trên thanh; không có nút Tài khoản)', () => {

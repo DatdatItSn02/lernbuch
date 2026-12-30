@@ -44,7 +44,7 @@ describe('Bài đọc: danh sách', () => {
         const nut = await screen.findByRole('link', { name: 'Đọc bài này: Im Park' });
         expect(nut.getAttribute('href')).toBe('/doc/3');
         expect(screen.getByRole('heading', { level: 2, name: 'Im Park' }).getAttribute('lang')).toBe('de');
-        expect(screen.getByRole('img', { name: 'Đã làm 1 trên 4 bài' })).toBeTruthy();
+        expect(screen.getByRole('img', { name: 'Đã làm 1/4 bài' })).toBeTruthy();
         expect(screen.getByRole('link', { name: /^Zu, .*Thuộc gói Premium$/ })).toBeTruthy();
     });
 
@@ -84,11 +84,11 @@ describe('Bài đọc: danh sách', () => {
         await chonCap('A1', 'A2');
         expect(where()).toBe('/doc?cap=A2');
         expect(await ten()).toEqual(['Neue Fahrradwege', 'Der Umzug']);
-        await chonCap('A2', 'Mọi cấp');
+        await chonCap('A2', 'Mọi trình độ');
         expect(where()).toBe('/doc?cap=tat-ca');
         expect(await ten()).toEqual(['Im Supermarkt', 'Im Park', 'Neue Fahrradwege', 'Der Umzug', 'Ohne Stufe']);
         expect(within(await vung()).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['A1', 'A2', 'Khác']);
-        await chonCap('Mọi cấp', 'A1');
+        await chonCap('Mọi trình độ', 'A1');
         expect(where()).toBe('/doc');
     });
 
@@ -120,7 +120,7 @@ describe('Bài đọc: danh sách', () => {
         fireEvent.click(await screen.findByRole('radio', { name: 'Tin' }));
         expect(await ten()).toEqual(['Neue Fahrradwege']);
         expect(within(await vung()).getByRole('listitem').textContent).toMatch(/^2/);
-        fireEvent.click(screen.getByRole('radio', { name: 'Mọi kiểu' }));
+        fireEvent.click(screen.getByRole('radio', { name: 'Tất cả dạng câu hỏi' }));
         expect(await ten()).toHaveLength(2);
         unmount();
 

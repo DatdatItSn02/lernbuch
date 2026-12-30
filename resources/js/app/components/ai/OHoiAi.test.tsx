@@ -41,7 +41,7 @@ describe('Ô hỏi AI', () => {
         fireEvent.change(screen.getByLabelText('Câu cần dịch'), { target: { value: '?!… 123 🙂' } });
         expect(screen.queryByRole('alert')).toBeNull();
         fireEvent.click(screen.getByRole('button', { name: 'Dịch' }));
-        expect(screen.getByRole('alert').textContent).toBe('Hãy gõ chữ, không chỉ số hay ký hiệu.');
+        expect(screen.getByRole('alert').textContent).toBe('Bạn hãy gõ chữ, đừng chỉ gõ số hoặc ký hiệu.');
         expect(gui).not.toHaveBeenCalled();
     });
 

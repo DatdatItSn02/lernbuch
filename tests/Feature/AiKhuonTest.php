@@ -83,7 +83,7 @@ it('đường ống: mỗi dạng hỏng trả ai_tra_loi_hong, không lưu cach
     aiGia()->kich($hong);
 
     foreach ($hong as $chu) {
-        giaiThich(theMau('das Brötchen'))->assertStatus(502)->assertJson(['code' => 'ai_tra_loi_hong', 'message' => 'AI trả lời chưa đúng mẫu, thử lại.'])
+        giaiThich(theMau('das Brötchen'))->assertStatus(502)->assertJson(['code' => 'ai_tra_loi_hong', 'message' => 'Câu trả lời của AI bị lỗi. Bạn thử lại nhé.'])
             ->assertJsonMissingPath('data');
     }
 

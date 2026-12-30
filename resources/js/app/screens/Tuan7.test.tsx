@@ -113,7 +113,7 @@ describe('Trang Thành tích', () => {
         expect(so[0]).toMatch(/^Huy hiệu.*\+20$/);
         expect(so[1]).toMatch(/^Đóng băng chuỗi.*−300$/);
         const huy = within(screen.getByRole('region', { name: 'Huy hiệu' })).getAllByRole('listitem');
-        expect(huy[0].textContent).toMatch(/Bước đầu tiên.*Học phiên đầu tiên.*Đã nhận.*\+20 xu/);
+        expect(huy[0].textContent).toMatch(/Bước đầu tiên.*Hoàn thành buổi học đầu tiên.*Đã nhận.*\+20 xu/);
         expect(huy[1].textContent).toContain('5/7 · +50 xu');
         expect(huy[2].textContent).toContain('Huy hiệu lạ');
         expect(huy[2].textContent).toContain('Mô tả từ máy chủ');
@@ -132,7 +132,7 @@ describe('Trang Thành tích', () => {
         mo({ ...DL, streak: { ...DL.streak, freezes: 2 } }, () => ({ status: 422, json: { code: 'dong_bang_day', message: '' } }));
         await screen.findByRole('heading', { level: 1, name: 'Thành tích' });
         expect((screen.getByRole('button', { name: 'Mua 1 lượt (300 xu)' }) as HTMLButtonElement).disabled).toBe(true);
-        expect(screen.getByText('Bạn đã có tối đa số lượt.')).toBeTruthy();
+        expect(screen.getByText('Bạn đã có đủ số lượt tối đa.')).toBeTruthy();
     });
 
     it('máy chủ báo thiếu xu: hiện câu lỗi', async () => {

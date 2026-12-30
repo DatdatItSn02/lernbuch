@@ -84,7 +84,7 @@ describe('DauKhoa, CanGoi, LoiTai', () => {
     it('khoangCap: các cấp liền nhau thành "A1 đến B2", rời nhau thì kể từng cấp; thiếu hay hỏng thì rỗng, chỉ còn các bài mẫu', () => {
         expect([khoangCap([1]), khoangCap([4, 2, 1, 3, 3]), khoangCap([1, 3]), khoangCap([1, 2, 3, 4, 5, 6])]).toEqual(['A1', 'A1 đến B2', 'A1, B1', 'A1 đến C2']);
         expect([khoangCap([]), khoangCap(undefined), khoangCap('1'), khoangCap([0, 9, '2'])]).toEqual(['', '', '', '']);
-        expect([chuNoiDungFree({ levels: [1, 2, 3, 4] }), chuNoiDungFree({})]).toEqual(['Mọi bài cấp A1 đến B2 và các bài mẫu', 'Các bài mẫu']);
+        expect([chuNoiDungFree({ levels: [1, 2, 3, 4] }), chuNoiDungFree({})]).toEqual(['Mọi bài trình độ A1 đến B2 và các bài mẫu', 'Các bài mẫu']);
     });
 
     it('CanGoi: câu về gói Free đi theo cấp gói đang mở; chưa biết thì không ghi câu đó', async () => {
@@ -97,7 +97,7 @@ describe('DauKhoa, CanGoi, LoiTai', () => {
         unmount();
         const free = toiFree();
         await moVoi({ ...free, plan: { ...free.plan!, entitlements: { ...free.plan!.entitlements, levels: [1, 2, 3, 4] } } }, <CanGoi kind="read" />);
-        expect(await screen.findByText('Gói Free học được mọi bài cấp A1 đến B2 và các bài mẫu.')).toBeTruthy();
+        expect(await screen.findByText('Gói Free học được mọi bài trình độ A1 đến B2 và các bài mẫu.')).toBeTruthy();
     });
 
     it('LoiTai với can_goi vẽ CanGoi, không có nút Thử lại; lỗi khác vẫn có nút', () => {
@@ -125,7 +125,7 @@ describe('MoiNangCap', () => {
     it('Free, mã hết lượt: link tới quyền lợi đúng, có giờ khi có reset_at', async () => {
         await moVoi(toiFree(), <MoiNangCap loi={hetLuot('ai_het_luot', 1764262800)} />);
         expect(screen.getByRole('link', { name: 'Gói Premium có nhiều lượt hơn' }).getAttribute('href')).toBe('/goi?vi=ai_daily');
-        expect(screen.getByText(/Có lượt mới lúc/)).toBeTruthy();
+        expect(screen.getByText(/Sẽ có lượt mới lúc/)).toBeTruthy();
     });
 
     it('hienGio false hay thiếu reset_at thì không có giờ', async () => {
@@ -137,7 +137,7 @@ describe('MoiNangCap', () => {
             </>,
         );
         expect(screen.getAllByRole('link', { name: 'Gói Premium có nhiều lượt hơn' }).map((a) => a.getAttribute('href'))).toEqual(['/goi?vi=speaking_daily', '/goi?vi=custom_decks']);
-        expect(screen.queryByText(/Có lượt mới lúc/)).toBeNull();
+        expect(screen.queryByText(/Sẽ có lượt mới lúc/)).toBeNull();
     });
 
     it('chín mã lỗi hết lượt đều có dòng mời', async () => {

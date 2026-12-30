@@ -104,6 +104,7 @@ describe('soạn cả khối', () => {
 
     it('nội dung không phải ngữ pháp: không tách câu ví dụ, không thành tiêu đề', () => {
         expect(soanMd('**1. Sie.** *Ich komme.*')).toEqual([{ kieu: 'doan', dong: ['**1. Sie.** *Ich komme.*'] }]);
+        expect(soanMd('- Ich kann fragen: *ob / wann …?* — *I can ask.*')).toMatchObject([{ muc: [{ chu: 'Ich kann fragen: *ob / wann …?*', phu: 'I can ask.' }] }]);
         expect(soanMd('- Ich kann grüßen. — *I can greet people.*')).toMatchObject([{ muc: [{ chu: 'Ich kann grüßen.', phu: 'I can greet people.' }] }]);
     });
 

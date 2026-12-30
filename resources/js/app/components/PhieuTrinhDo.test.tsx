@@ -32,7 +32,7 @@ function Thu({ dau = 1 as number | null }) {
                     onDong={() => setMo(false)}
                     nut={nut}
                 >
-                    <a href="#them">Làm bài xếp trình độ</a>
+                    <a href="#them">Làm bài kiểm tra trình độ</a>
                 </PhieuTrinhDo>
             )}
         </>
@@ -56,7 +56,7 @@ describe('PhieuTrinhDo', () => {
         expect(o.map((x) => x.textContent)).toEqual(['A1Đang học', 'A212 chương', 'B1Premium']);
         expect(within(o[0]!).getByRole('button').getAttribute('aria-pressed')).toBe('true');
         expect(within(o[1]!).getByRole('button').getAttribute('aria-pressed')).toBe('false');
-        expect(within(phieu).getByRole('link', { name: 'Làm bài xếp trình độ' })).toBeTruthy();
+        expect(within(phieu).getByRole('link', { name: 'Làm bài kiểm tra trình độ' })).toBeTruthy();
     });
 
     it('bấm một ô: báo trình độ đã chọn, đóng phiếu, tiêu điểm về nút mở', () => {

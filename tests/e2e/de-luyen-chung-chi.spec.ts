@@ -95,7 +95,7 @@ test("đề luyện Viết A1 theo chứng chỉ ở chế độ thi: AI chấm 
     ).toHaveText(["SchreibenViết20 phút"]);
     await expect(page.getByText(/^Cả đề/)).toHaveCount(0);
     await expect(page.getByText(/^Đạt từ/)).toHaveCount(0);
-    await expect(page.getByText("Hết giờ thì bài tự nộp.")).toBeVisible();
+    await expect(page.getByText("Hết giờ, bài sẽ tự động nộp.")).toBeVisible();
     await expect(
         page.getByText("Bài viết do AI chấm sau khi bạn nộp."),
     ).toBeVisible();
@@ -135,7 +135,7 @@ test("đề luyện Viết A1 theo chứng chỉ ở chế độ thi: AI chấm 
         );
     await goXong(page);
     await nopPhanThi(page, "Viết", {
-        nhac: "Bạn đã làm đủ. Nộp rồi thì không quay lại phần này được.",
+        nhac: "Bạn đã làm đủ. Nộp rồi thì bạn không quay lại phần này được nữa.",
     });
 
     // AI chấm xong thì ra kết quả: điểm thô 15/15, quy đổi 25/25, không có dấu đạt hay chưa đạt

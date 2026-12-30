@@ -3,6 +3,7 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { giaApi, toiMau, type LanGoi } from '../../../test/fakeApi';
 import { BAI_GIONG, CAU_DONG_TU, CAU_LB3, CAU_PHIEU, DONG_TU, DS_BAI_TAP, THE_DIEN_CAU, nhanKetQua } from '../../../test/luyenTapGia';
+import { fakeSpeech } from '../../../test/fakeSpeech';
 import { renderApp, renderAppCoTaiKhoan } from '../../../test/render';
 import { CHO_KET_QUA, type KetQuaGui } from '../../lib/baiTap';
 import { datLaiChoTest, type LuotCham } from '../../lib/hangCho';
@@ -258,7 +259,7 @@ describe('Bài tập', () => {
         expect(within(chuong).getByRole('link', { name: /Số nhiều: Thêm -e/ })).toBeTruthy();
 
         // Mọi cấp: bộ không gắn bài ngữ pháp vào "Tổng hợp" ở cuối cấp của nó
-        await chonCap('A1', 'Mọi cấp');
+        await chonCap('A1', 'Mọi trình độ');
         expect(where()).toBe('/bai-tap/bo?cap=tat-ca');
         expect(screen.getByText('Tổng hợp')).toBeTruthy();
         expect(screen.getByText('3. Động từ')).toBeTruthy();
@@ -281,7 +282,7 @@ describe('Bài tập', () => {
 
         fireEvent.click(screen.getByRole('button', { name: 'Ôn tập' }));
         expect(where()).toBe('/bai-tap/bo?tab=on-tap');
-        expect(screen.getByText('Hai phần ôn tập riêng, không trộn với bài tập theo cấp độ.')).toBeTruthy();
+        expect(screen.getByText('Hai phần ôn tập riêng, không trộn với bài tập theo trình độ.')).toBeTruthy();
 
         const tuVung = screen.getByRole('region', { name: 'Từ vựng' });
         expect([...tuVung.querySelectorAll('summary')].map((s) => s.querySelector('.flex-1')?.textContent)).toEqual([
@@ -305,10 +306,10 @@ describe('Bài tập', () => {
         const o = screen.getByRole('navigation', { name: 'Cách luyện' });
         await waitFor(() => expect(within(o).getAllByRole('link').length).toBe(6));
         expect(within(o).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/nghe', '/doc', '/de-luyen', '/bai-tap/dien-cau', '/bai-tap/chia-dong-tu', '/ngu-phap']);
-        expect(screen.queryByText('Chưa có bài tập nào. Nội dung có sau khi nhập dữ liệu Lernbuch.')).toBeNull();
+        expect(screen.queryByText('Chưa có bài tập nào.')).toBeNull();
         unmount();
         renderApp('/bai-tap/bo');
-        expect(await screen.findByText('Chưa có bài tập nào. Nội dung có sau khi nhập dữ liệu Lernbuch.')).toBeTruthy();
+        expect(await screen.findByText('Chưa có bài tập nào.')).toBeTruthy();
     });
 
     it('máy chủ lỗi: Kỹ năng vẫn có các ô không cần bộ bài, không báo lỗi', async () => {
@@ -483,7 +484,7 @@ describe('Làm bài: chấm ngay từng câu', () => {
         const o = await screen.findByRole('textbox', { name: 'Câu trả lời' });
         fireEvent.change(o, { target: { value: 'das' } });
         fireEvent.keyDown(o, { key: 'Enter' });
-        expect(bao()).toContain('Đúng chữ, chú ý viết hoa và ä, ö, ü, ß');
+        expect(bao()).toContain('Đúng từ rồi, chú ý chữ hoa và ä, ö, ü, ß');
         key('Enter');
 
         // Sắp xếp: bấm từ theo thứ tự; bấm lại để bỏ ra
@@ -507,7 +508,7 @@ describe('Làm bài: chấm ngay từng câu', () => {
         fireEvent.keyDown(lai, { key: 'Enter' });
         key('Enter');
 
-        expect(await screen.findByRole('heading', { level: 1, name: 'Đúng ngay lần đầu 2/4 câu.' })).toBeTruthy();
+        expect(await screen.findByRole('heading', { level: 1, name: 'Bạn làm đúng ngay lần đầu 2/4 câu.' })).toBeTruthy();
         expect(await screen.findByText('+10 xu')).toBeTruthy();
         const canOn = screen.getByRole('region', { name: 'Cần ôn lại' });
         expect(within(canOn).getAllByRole('listitem')).toHaveLength(2);
@@ -539,7 +540,7 @@ describe('Làm bài: chấm ngay từng câu', () => {
         globalThis.fetch = (() => Promise.reject(new TypeError('Failed to fetch'))) as typeof fetch;
         key('Enter');
 
-        expect(await screen.findByText('Chưa gửi được kết quả (mất mạng); có mạng sẽ tự gửi.')).toBeTruthy();
+        expect(await screen.findByText('Chưa gửi được kết quả vì mất mạng, sẽ tự gửi khi có mạng.')).toBeTruthy();
         expect(JSON.parse(window.localStorage.getItem(CHO_KET_QUA) ?? '[]')[0].items).toEqual([{ id: 102, answer: '' }]);
         expect(goi.filter((g) => g.method === 'POST')).toHaveLength(0);
 
@@ -556,6 +557,24 @@ describe('Làm bài: chấm ngay từng câu', () => {
         giaApi({ 'GET /api/v1/bai-tap/phien': () => ({ json: { data: [] } }) });
         renderApp('/bai-tap/lam?on=1&n=15');
         expect(await screen.findByRole('heading', { level: 1, name: 'Chưa có câu nào cần ôn lại.' })).toBeTruthy();
+    });
+
+    it('30/12 trả lời xong thì nghe được cả câu đúng, bằng nút hay phím P; chưa trả lời thì không có nút và phím P không đọc', async () => {
+        const giong = fakeSpeech();
+        moBo('/bai-tap/lam?bo=bt-LB3&n=20', [CAU_LB3[0]]);
+        await screen.findByRole('group', { name: 'Các đáp án' });
+        expect(screen.queryByRole('button', { name: /^Nghe câu đúng/ })).toBeNull();
+        key('p', { code: 'KeyP' });
+        expect(giong.spoken).toHaveLength(0);
+
+        key('1');
+        fireEvent.click(await screen.findByRole('button', { name: /^Nghe câu đúng/ }));
+        await waitFor(() => expect(giong.spoken.map((u) => u.text)).toEqual(['Der Tisch ist neu.']));
+        giong.finish();
+        key('p', { code: 'KeyP' });
+        await waitFor(() => expect(giong.spoken).toHaveLength(2));
+        expect(giong.spoken[1].text).toBe('Der Tisch ist neu.');
+        vi.unstubAllGlobals();
     });
 
     it('Luyện nhanh và Ôn câu sai gửi đúng loại lượt; Số nhiều là loại riêng', async () => {
@@ -600,7 +619,7 @@ describe('Làm cả phiếu rồi chấm', () => {
         expect(screen.getByText('Đã làm 2 / 3')).toBeTruthy();
 
         key('Enter', { ctrlKey: true });
-        expect(screen.getByRole('alert').textContent).toBe('Còn 1 câu chưa làm. Vẫn chấm?');
+        expect(screen.getByRole('alert').textContent).toBe('Còn 1 câu chưa làm. Bạn vẫn muốn chấm?');
         fireEvent.click(screen.getByRole('button', { name: 'Làm tiếp' }));
         fireEvent.click(within(screen.getByRole('group', { name: 'Câu 3' })).getByRole('button', { name: 'Die' }));
         fireEvent.click(within(screen.getByRole('group', { name: 'Câu 3' })).getByRole('button', { name: 'Die' }));
@@ -644,7 +663,7 @@ describe('Điền câu và Chia động từ', () => {
         // Danh từ viết thường: đúng chữ (Khó); hiện câu đầy đủ và bản dịch
         fireEvent.change(o, { target: { value: 'brot' } });
         fireEvent.keyDown(o, { key: 'Enter' });
-        expect(bao()).toContain('Đúng chữ');
+        expect(bao()).toContain('Đúng từ');
         expect(screen.getByText('Das Brot ist noch frisch.')).toBeTruthy();
         expect(screen.getByText('Bánh mì vẫn còn tươi.')).toBeTruthy();
         key('Enter');
@@ -655,8 +674,8 @@ describe('Điền câu và Chia động từ', () => {
         expect(bao()).toContain('Đúng');
         key('Enter');
 
-        expect(await screen.findByRole('heading', { level: 1, name: 'Đúng ngay lần đầu 1/2 câu.' })).toBeTruthy();
-        expect(screen.getByText('Kết quả ghi vào mức thuộc của từng thẻ.')).toBeTruthy();
+        expect(await screen.findByRole('heading', { level: 1, name: 'Bạn làm đúng ngay lần đầu 1/2 câu.' })).toBeTruthy();
+        expect(screen.getByText('Kết quả được tính vào mức ghi nhớ của từng thẻ.')).toBeTruthy();
         expect(await screen.findByText('+20 xu')).toBeTruthy();
         const luot = goi.filter((g) => g.url === '/api/v1/hoc/luot-cham').flatMap((g) => (g.body as { reviews: LuotCham[] }).reviews);
         expect(luot.map((l) => [l.card_id, l.rating, l.mode, l.session_id])).toEqual([
@@ -696,7 +715,7 @@ describe('Điền câu và Chia động từ', () => {
         fireEvent.keyDown(o3, { key: 'Enter' });
         key('Enter');
 
-        expect(await screen.findByRole('heading', { level: 1, name: 'Đúng ngay lần đầu 1/2 câu.' })).toBeTruthy();
+        expect(await screen.findByRole('heading', { level: 1, name: 'Bạn làm đúng ngay lần đầu 1/2 câu.' })).toBeTruthy();
         // Đợt 12: tổng kết có ảnh ăn mừng (bản thường vì còn câu sai), ba ô số liệu, nút Đóng tới trang về; không thanh trên
         expect((document.querySelector('[data-mung]') as HTMLElement).dataset.mung).toBe('thuong');
         expect(document.querySelector('[data-mung] img')?.getAttribute('src')).toBe('/anh/bia/dinh-nui-600.jpg');

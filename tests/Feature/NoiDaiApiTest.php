@@ -62,7 +62,7 @@ it('bản chép quá 3.000 ký tự thì cắt, cut true; dưới số từ tố
 
     aiGia()->daNhan = [];
     nopDai($this->de, 'Ich stehe um sieben Uhr auf.')->assertStatus(422)->assertJsonPath('code', 'noi_ngan')
-        ->assertJsonPath('message', 'Bản chép lời cần ít nhất 12 từ. Hãy nói thêm rồi nộp lại.');
+        ->assertJsonPath('message', 'Bài nói cần ít nhất 12 từ. Bạn nói thêm rồi nộp lại nhé.');
     expect(aiGia()->daNhan)->toBe([]);
 });
 

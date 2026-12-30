@@ -87,7 +87,7 @@ describe('Bộ thẻ của tôi', () => {
     it('đủ số bộ của gói: không có nút tạo, có câu báo số bộ', async () => {
         giaNoiDung({ 'GET /api/v1/bo-cua-toi': danhSach([bo(1, 'Một')], { limit: 1, can_create: false }) });
         renderApp('/bo-the');
-        expect(await screen.findByText('Gói đang dùng cho 1 bộ thẻ.')).toBeTruthy();
+        expect(await screen.findByText('Gói của bạn tạo được tối đa 1 bộ thẻ.')).toBeTruthy();
         expect(screen.queryByRole('button', { name: 'Tạo bộ' })).toBeNull();
     });
 

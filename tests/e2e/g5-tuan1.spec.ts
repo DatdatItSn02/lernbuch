@@ -10,7 +10,7 @@ test.use({ storageState: { cookies: [], origins: [] }, serviceWorkers: 'allow' }
 test.describe.configure({ timeout: 150_000 });
 
 const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
-const DANG_OFFLINE = 'Đang học khi không có mạng: lượt chấm nằm trên máy, có mạng sẽ tự gửi.';
+const DANG_OFFLINE = 'Bạn đang học khi không có mạng. Kết quả được giữ trên máy và sẽ tự gửi khi có mạng.';
 
 /** Mất mạng thật: mọi yêu cầu ra mạng (cả của service worker) đều hỏng, trang thấy offline. */
 async function matMang(context: BrowserContext, mat: boolean) {
@@ -98,7 +98,7 @@ test('tạo bộ, thêm "das Brot", viết thẻ; tải bộ rồi mất mạng 
     await form.getByRole('button', { name: 'Lưu' }).click();
     // Đợt 27i: form nằm trong phiếu, lưu xong vẫn mở để viết tiếp thẻ nữa
     const phieu = page.getByRole('dialog', { name: 'Viết thẻ mới' });
-    await expect(phieu.getByText('Đã thêm “Brezel”. Viết tiếp thẻ nữa được.')).toBeVisible();
+    await expect(phieu.getByText('Đã thêm “Brezel”. Bạn có thể viết tiếp thẻ khác.')).toBeVisible();
     await expect(form.getByLabel('Từ hoặc câu tiếng Đức')).toHaveValue('');
     await kiem(page, info, 'viet-the');
     await phieu.getByRole('button', { name: 'Đóng' }).click();

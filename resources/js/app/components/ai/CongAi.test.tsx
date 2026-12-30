@@ -60,7 +60,7 @@ describe('Cổng AI', () => {
         chon('Tháng', '2');
         chon('Năm', '2000');
         fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }));
-        expect(screen.getByRole('alert').textContent).toBe('Ngày này không có thật.');
+        expect(screen.getByRole('alert').textContent).toBe('Ngày này không tồn tại.');
         expect(goi.some((g) => g.url === '/api/v1/toi/ngay-sinh')).toBe(false);
     });
 
@@ -81,7 +81,7 @@ describe('Cổng AI', () => {
         expect(goi.find((g) => g.url === '/api/v1/toi/ngay-sinh')?.body).toEqual({ birth_date: '2000-03-05' });
         await waitFor(() => expect(document.activeElement).toBe(tieuDe));
 
-        for (const y of ['Google (dịch vụ Gemini)', 'bậc miễn phí của Google', 'không gửi tên, email', 'Microsoft (Azure Speech)', 'AI có thể trả lời sai', 'rút lại đồng ý']) {
+        for (const y of ['Google (dịch vụ Gemini)', 'gói miễn phí của Google', 'không gửi tên, email', 'Microsoft (Azure Speech)', 'AI có thể trả lời sai', 'rút lại đồng ý']) {
             expect(screen.getByText(new RegExp(y.replace(/[()]/g, '\\$&')))).toBeTruthy();
         }
         expect(within(phieu()).getAllByRole('listitem')).toHaveLength(6);
@@ -101,7 +101,7 @@ describe('Cổng AI', () => {
         chon('Năm', '2015');
         fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }));
 
-        expect(await within(phieu()).findByText('AI chỉ dành cho người từ 18 tuổi. Phần học còn lại bạn dùng bình thường.')).toBeTruthy();
+        expect(await within(phieu()).findByText('AI chỉ dành cho người từ 18 tuổi. Các phần học khác bạn vẫn dùng bình thường.')).toBeTruthy();
         fireEvent.click(within(phieu()).getByRole('button', { name: 'Đóng' }));
         await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
         expect(screen.queryByRole('button', { name: /^Giải thích từ này/ })).toBeNull();
@@ -127,8 +127,8 @@ describe('Cổng AI', () => {
             { state: 'need_consent', min_age: 18, consent_version: '2026-12-paid', tier: 'paid' },
             { 'PUT /api/v1/toi/dong-y-ai': () => ({ json: { data: toiMau({ ai: { ...SAN_SANG, consent_version: '2026-12-paid', tier: 'paid' } }) } }) },
         );
-        expect(screen.getByText(/bậc trả tiền của Google/)).toBeTruthy();
-        expect(screen.queryByText(/bậc miễn phí của Google/)).toBeNull();
+        expect(screen.getByText(/gói trả phí của Google/)).toBeTruthy();
+        expect(screen.queryByText(/gói miễn phí của Google/)).toBeNull();
         expect(screen.getByText(/link video và lời thoại/)).toBeTruthy();
 
         fireEvent.click(screen.getByRole('button', { name: 'Tôi đồng ý' }));
@@ -138,8 +138,8 @@ describe('Cổng AI', () => {
 
     it('G5 việc lẻ 0: need_consent không có tier thì hiện câu bậc miễn phí', async () => {
         await moCong(CAN_DONG_Y);
-        expect(await screen.findByText(/bậc miễn phí của Google/)).toBeTruthy();
-        expect(screen.queryByText(/bậc trả tiền của Google/)).toBeNull();
+        expect(await screen.findByText(/gói miễn phí của Google/)).toBeTruthy();
+        expect(screen.queryByText(/gói trả phí của Google/)).toBeNull();
     });
 
     it('đóng phiếu giữa chừng: không hỏi AI, dòng mời còn đó và nhận lại tiêu điểm', async () => {
@@ -152,7 +152,7 @@ describe('Cổng AI', () => {
 
     it('khách đủ tính năng (shared): bước đồng ý có thêm lời dặn tài khoản dùng chung; tài khoản thật thì không', async () => {
         await moCong(CAN_DONG_Y, {}, { shared: true });
-        expect(await screen.findByText(/tài khoản dùng chung: bài viết và đoạn trò chuyện bạn gửi ở đây người xem thử khác cũng thấy/)).toBeTruthy();
+        expect(await screen.findByText(/tài khoản dùng chung, nên người xem thử khác cũng thấy bài viết và đoạn trò chuyện bạn gửi/)).toBeTruthy();
         cleanup();
 
         await moCong(CAN_DONG_Y);

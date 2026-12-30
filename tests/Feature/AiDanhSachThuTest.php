@@ -21,7 +21,7 @@ it('công tắc tắt: ai_tam_tat cho mọi người, khối ai là hidden', fun
     CaiDatAi::luu(['enabled' => false], null);
     $this->actingAs(nguoiHocAi());
 
-    giaiThich(theMau('das Brötchen'))->assertStatus(503)->assertJson(['code' => 'ai_tam_tat', 'message' => 'AI đang tạm tắt. Phần học vẫn dùng bình thường.']);
+    giaiThich(theMau('das Brötchen'))->assertStatus(503)->assertJson(['code' => 'ai_tam_tat', 'message' => 'AI đang tạm tắt. Bạn vẫn học bình thường.']);
     $this->getJson('/api/v1/toi')->assertJsonPath('data.ai', ['state' => 'hidden']);
     expect(aiGia()->daNhan)->toBe([]);
 });

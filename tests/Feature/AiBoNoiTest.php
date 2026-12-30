@@ -238,7 +238,7 @@ it('lỗi tạm thời hai lần: báo lỗi tạm thời, gọi đúng 2 lần,
     chuanBiDuongOng();
     aiGia()->kich([new LoiBoNoi(LoiBoNoi::TAM_THOI), new LoiBoNoi(LoiBoNoi::TAM_THOI), '{"khong":"dung"}']);
 
-    giaiThich(theMau('das Brötchen'))->assertStatus(503)->assertJson(['code' => 'ai_loi_tam_thoi', 'message' => 'AI chưa trả lời được, thử lại sau.']);
+    giaiThich(theMau('das Brötchen'))->assertStatus(503)->assertJson(['code' => 'ai_loi_tam_thoi', 'message' => 'AI chưa trả lời được. Bạn thử lại sau nhé.']);
 
     expect(aiGia()->daNhan)->toHaveCount(2)
         ->and(DB::table('ai_requests')->pluck('status')->all())->toBe(['error'])

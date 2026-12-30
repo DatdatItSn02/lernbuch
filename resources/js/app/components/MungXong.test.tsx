@@ -18,8 +18,8 @@ describe('MungXong', () => {
         const rung = vi.fn();
         vi.stubGlobal('navigator', { ...navigator, vibrate: rung });
         const dong = vi.fn();
-        const { unmount } = ve(<MungXong bia={bia('ch-01')} tua="Xong phiên" phu="Hallo!" langPhu="de" dong={{ onClick: dong }} tenDong="Đóng" />);
-        expect(document.activeElement).toBe(screen.getByRole('heading', { level: 1, name: 'Xong phiên' }));
+        const { unmount } = ve(<MungXong bia={bia('ch-01')} tua="Hoàn thành buổi học" phu="Hallo!" langPhu="de" dong={{ onClick: dong }} tenDong="Đóng" />);
+        expect(document.activeElement).toBe(screen.getByRole('heading', { level: 1, name: 'Hoàn thành buổi học' }));
         const giay = document.querySelector('[data-giay]')!;
         expect(giay.getAttribute('aria-hidden')).toBe('true');
         expect(giay.querySelectorAll('i')).toHaveLength(30);
@@ -30,18 +30,18 @@ describe('MungXong', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Đóng' }));
         expect(dong).toHaveBeenCalledTimes(1);
         unmount();
-        ve(<MungXong bia={bia('ch-01')} tua="Xong chủ đề!" kieu="lon" dong={{ to: '/chu-de' }} tenDong="Đóng" />);
+        ve(<MungXong bia={bia('ch-01')} tua="Hoàn thành chủ đề!" kieu="lon" dong={{ to: '/chu-de' }} tenDong="Đóng" />);
         expect(document.querySelectorAll('[data-giay] i')).toHaveLength(64);
         expect(rung).toHaveBeenLastCalledWith([12, 60, 12, 60, 24]);
         expect(screen.getByRole('link', { name: 'Đóng' }).getAttribute('href')).toBe('/chu-de');
     });
 
     it('đợt 27i: tên và dòng phụ nằm dưới dải ảnh, không đè lên ảnh', () => {
-        ve(<MungXong bia={bia('ch-01')} tua="Xong phiên" phu="Hallo!" langPhu="de" dong={{ onClick: () => {} }} tenDong="Đóng" />);
+        ve(<MungXong bia={bia('ch-01')} tua="Hoàn thành buổi học" phu="Hallo!" langPhu="de" dong={{ onClick: () => {} }} tenDong="Đóng" />);
         const anh = document.querySelector('[data-mung-anh]')!;
         expect(anh.querySelector('img')).toBeTruthy();
         expect(anh.textContent).toBe('');
-        expect(document.querySelector('[data-mung-chu]')?.textContent).toBe('Xong phiênHallo!');
+        expect(document.querySelector('[data-mung-chu]')?.textContent).toBe('Hoàn thành buổi họcHallo!');
         expect(anh.nextElementSibling).not.toBeNull();
     });
 
@@ -49,7 +49,7 @@ describe('MungXong', () => {
         document.documentElement.dataset.motion = 'reduce';
         const rung = vi.fn();
         vi.stubGlobal('navigator', { ...navigator, vibrate: rung });
-        ve(<MungXong bia={bia('dinh-nui')} tua="Xong phiên" dong={{ onClick: () => {} }} tenDong="Đóng" />);
+        ve(<MungXong bia={bia('dinh-nui')} tua="Hoàn thành buổi học" dong={{ onClick: () => {} }} tenDong="Đóng" />);
         expect(document.querySelector('[data-giay]')).toBeNull();
         expect(rung).not.toHaveBeenCalled();
     });

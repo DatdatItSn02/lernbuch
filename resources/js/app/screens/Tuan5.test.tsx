@@ -63,7 +63,7 @@ describe('Trợ năng và lịch học (Cài đặt)', () => {
         // Đợt 27h: trợ năng ở nhóm Hiển thị, là công tắc
         unmount();
         renderAppCoTaiKhoan('/cai-dat/hien-thi');
-        await screen.findByText(/lưu theo tài khoản/);
+        await screen.findByText(/được lưu trong tài khoản/);
         fireEvent.click(screen.getByRole('switch', { name: 'Tương phản cao' }));
         await waitFor(() => expect(goi.filter((g) => g.method === 'PUT').at(-1)?.body).toMatchObject({ high_contrast: true }));
         expect(document.documentElement.dataset.contrast).toBe('high');
@@ -210,7 +210,7 @@ describe('Tạm ngưng trên thẻ và trong phiên', () => {
         const moPhieu = async () => fireEvent.click(await screen.findByRole('button', { name: 'Thêm lựa chọn' }));
         await moPhieu();
         const nut = screen.getByRole('button', { name: /^Tạm ngưng thẻ này/ });
-        expect(nut.textContent).toContain('không vào phiên học');
+        expect(nut.textContent).toContain('không xuất hiện khi học');
         fireEvent.click(nut);
         await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
         fireEvent.click(await screen.findByRole('button', { name: 'Học lại' }));

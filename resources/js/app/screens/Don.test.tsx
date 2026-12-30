@@ -47,10 +47,10 @@ describe('Màn Đơn', () => {
         expect([...dl.querySelectorAll('dt')].map((x) => x.textContent)).toEqual(['Ngân hàng', 'Số tài khoản', 'Chủ tài khoản', 'Số tiền', 'Nội dung chuyển khoản']);
 
         const nut = within(dl).getAllByRole('button');
-        expect(nut.map((b) => b.getAttribute('aria-label'))).toEqual(['Chép Số tài khoản', 'Chép Số tiền', 'Chép Nội dung chuyển khoản']);
+        expect(nut.map((b) => b.getAttribute('aria-label'))).toEqual(['Sao chép Số tài khoản', 'Sao chép Số tiền', 'Sao chép Nội dung chuyển khoản']);
         fireEvent.click(nut[2]);
         await waitFor(() => expect(chep).toHaveBeenCalledWith('LB2612090042'));
-        expect(await within(dl).findByText('Đã chép')).toBeTruthy();
+        expect(await within(dl).findByText('Đã sao chép')).toBeTruthy();
         fireEvent.click(nut[1]);
         await waitFor(() => expect(chep).toHaveBeenLastCalledWith('99000'));
         expect(screen.getByText(/Đang chờ tiền về/)).toBeTruthy();
@@ -78,7 +78,7 @@ describe('Màn Đơn', () => {
         expect(soLanHoi(goi)).toBe(2);
         const toiTruoc = goi.filter((g) => g.url === '/api/v1/toi').length;
         await act(() => vi.advanceTimersByTimeAsync(HOI_MOI_MS));
-        await vi.waitFor(() => expect(screen.getByRole('heading', { level: 1, name: 'Premium 1 tháng đã mở' })).toBeTruthy());
+        await vi.waitFor(() => expect(screen.getByRole('heading', { level: 1, name: 'Premium 1 tháng đã được kích hoạt' })).toBeTruthy());
         await vi.waitFor(() => expect(goi.filter((g) => g.url === '/api/v1/toi').length).toBe(toiTruoc + 1));
         // Tiền về lúc đang chờ: ăn mừng lớn
         expect(document.querySelector('[data-mung]')?.getAttribute('data-mung')).toBe('lon');
@@ -106,11 +106,11 @@ describe('Màn Đơn', () => {
     it('đã trả: biên nhận có mã, số tiền, hình thức, hạn; trọn đời ghi "Trọn đời"; nút in gọi window.print; Học tiếp', async () => {
         const inTrang = vi.spyOn(window, 'print').mockImplementation(() => {});
         mo([donXong({ lifetime: true, plan_ends_at: null, plan: { code: 'lifetime', name: 'Premium trọn đời', period_unit: 'lifetime', period_count: 1 } })]);
-        expect(await screen.findByRole('heading', { level: 1, name: 'Premium trọn đời đã mở' })).toBeTruthy();
+        expect(await screen.findByRole('heading', { level: 1, name: 'Premium trọn đời đã được kích hoạt' })).toBeTruthy();
         // Mở thẳng đơn đã trả: ăn mừng thường
         expect(document.querySelector('[data-mung]')?.getAttribute('data-mung')).toBe('thuong');
         const dl = document.querySelector('dl') as HTMLElement;
-        expect([...dl.querySelectorAll('dt')].map((x) => x.textContent)).toEqual(['Mã biên nhận', 'Ngày', 'Gói', 'Hình thức', 'Dùng tới']);
+        expect([...dl.querySelectorAll('dt')].map((x) => x.textContent)).toEqual(['Mã biên nhận', 'Ngày', 'Gói', 'Hình thức', 'Dùng đến']);
         expect(dl.textContent).toContain('Chuyển khoản ngân hàng');
         expect(dl.textContent).toContain('LB2612090042');
         expect(document.querySelector('[data-the-bien-nhan]')?.textContent).toContain('Đã thanh toán99.000 đ');
@@ -124,8 +124,8 @@ describe('Màn Đơn', () => {
 
     it('hết hạn: câu báo, link tạo đơn mới và liên hệ; không có QR', async () => {
         mo([donHet()]);
-        expect(await screen.findByRole('heading', { level: 1, name: 'Đơn không còn chờ thanh toán' })).toBeTruthy();
-        expect(screen.getByText(/đã hết hạn giữ/)).toBeTruthy();
+        expect(await screen.findByRole('heading', { level: 1, name: 'Đơn đã hết hạn thanh toán' })).toBeTruthy();
+        expect(screen.getByText(/Đơn này đã hết hạn/)).toBeTruthy();
         expect(screen.getByRole('link', { name: 'Tạo đơn mới' }).getAttribute('href')).toBe('/goi');
         expect(screen.queryByRole('img')).toBeNull();
     });
@@ -162,7 +162,7 @@ describe('Màn Đơn: giảm giá, hoàn tiền, huỷ (G4 tuần 4)', () => {
         cleanup();
 
         mo([donXong({ subtotal: 99000, discount: 9900, total: 89100, coupon: 'THU10' })]);
-        await screen.findByRole('heading', { level: 1, name: 'Premium 1 tháng đã mở' });
+        await screen.findByRole('heading', { level: 1, name: 'Premium 1 tháng đã được kích hoạt' });
         const dl = document.querySelector('dl') as HTMLElement;
         expect(dl.textContent).toContain('Tạm tính99.000 đ');
         expect(dl.textContent).toContain('Mã giảm giáTHU10 −9.900 đ');
@@ -170,7 +170,7 @@ describe('Màn Đơn: giảm giá, hoàn tiền, huỷ (G4 tuần 4)', () => {
         cleanup();
 
         mo([donXong()]);
-        await screen.findByRole('heading', { level: 1, name: 'Premium 1 tháng đã mở' });
+        await screen.findByRole('heading', { level: 1, name: 'Premium 1 tháng đã được kích hoạt' });
         expect((document.querySelector('dl') as HTMLElement).textContent).not.toContain('Mã giảm giá');
     });
 
@@ -182,12 +182,12 @@ describe('Màn Đơn: giảm giá, hoàn tiền, huỷ (G4 tuần 4)', () => {
         mo([donHet({ status })]);
         expect(await screen.findByText(cau)).toBeTruthy();
         expect(screen.queryByRole('img')).toBeNull();
-        expect(screen.queryByText(/đã hết hạn giữ/)).toBeNull();
+        expect(screen.queryByText(/Đơn này đã hết hạn/)).toBeNull();
     });
 
     it('lỗi: biên nhận không có người bán (tên, địa chỉ, mã số thuế) dù API trả seller', async () => {
         mo([donXong({ seller: { name: 'Lernbuch Thử', address: '1 Đường Thử, Hà Nội', tax_id: '0101234567' } })]);
-        await screen.findByRole('heading', { level: 1, name: 'Premium 1 tháng đã mở' });
+        await screen.findByRole('heading', { level: 1, name: 'Premium 1 tháng đã được kích hoạt' });
         const chu = document.body.textContent ?? '';
         for (const x of ['Người bán', 'Lernbuch Thử', 'Đường Thử', '0101234567', 'mã số thuế']) expect(chu).not.toContain(x);
     });
@@ -206,7 +206,7 @@ describe('Màn Đơn: đếm ngược và logo ngân hàng (giao diện L, đợ
         const dem = await vi.waitFor(() => screen.getByRole('timer'));
         expect(dem.querySelector('b')?.textContent).toBe('02:00:05');
         expect(dem.textContent).toContain('Còn 2 giờ 1 phút để thanh toán');
-        expect(dem.getAttribute('title')).toMatch(/^Đơn giữ tới /);
+        expect(dem.getAttribute('title')).toMatch(/^Đơn có hiệu lực đến /);
         await act(() => vi.advanceTimersByTimeAsync(3000));
         expect(dem.querySelector('b')?.textContent).toBe('02:00:02');
     });
@@ -229,7 +229,7 @@ describe('Màn Đơn: đếm ngược và logo ngân hàng (giao diện L, đợ
 
         const n = soLanHoi(goi);
         await act(() => vi.advanceTimersByTimeAsync(600_000));
-        await vi.waitFor(() => expect(screen.getByText(/đã hết hạn giữ/)).toBeTruthy());
+        await vi.waitFor(() => expect(screen.getByText(/Đơn này đã hết hạn/)).toBeTruthy());
         expect(soLanHoi(goi)).toBe(n + 1);
         expect(screen.queryByRole('timer')).toBeNull();
     });
@@ -268,7 +268,7 @@ describe('Màn Đơn: đếm ngược và logo ngân hàng (giao diện L, đợ
     it('lỗi: chép bị trình duyệt từ chối thì báo chép tay', async () => {
         Object.defineProperty(navigator, 'clipboard', { value: { writeText: vi.fn(async () => Promise.reject(new Error('cấm'))) }, configurable: true });
         mo([donCho()]);
-        fireEvent.click(await screen.findByRole('button', { name: 'Chép Nội dung chuyển khoản' }));
-        expect(await screen.findByText('Không chép được, bạn chép tay giúp nhé.')).toBeTruthy();
+        fireEvent.click(await screen.findByRole('button', { name: 'Sao chép Nội dung chuyển khoản' }));
+        expect(await screen.findByText('Không sao chép được, bạn ghi lại bằng tay giúp nhé.')).toBeTruthy();
     });
 });

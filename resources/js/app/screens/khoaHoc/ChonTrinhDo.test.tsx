@@ -41,6 +41,6 @@ describe('ChonTrinhDo', () => {
 
     it('có link tới bài kiểm tra xếp trình độ (lộ trình học đợt 4)', () => {
         render(<ChonTrinhDo cac={[1, 2]} khoaCap={new Set()} onXong={vi.fn()} />);
-        expect(screen.getByRole('link', { name: 'Chưa chắc? Làm bài kiểm tra xếp trình độ' }).getAttribute('href')).toBe('/khoa-hoc/xep-trinh-do');
+        expect(screen.getByRole('link', { name: 'Chưa chắc? Làm bài kiểm tra trình độ' }).getAttribute('href')).toBe('/khoa-hoc/xep-trinh-do');
     });
 });

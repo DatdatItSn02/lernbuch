@@ -19,7 +19,7 @@ beforeEach(function () {
 
 function chanVoiQuaTai(): void
 {
-    giaiThich(theMau('das Brötchen'))->assertStatus(503)->assertJson(['code' => 'ai_qua_tai', 'message' => 'AI đang quá tải, thử lại sau ít phút.']);
+    giaiThich(theMau('das Brötchen'))->assertStatus(503)->assertJson(['code' => 'ai_qua_tai', 'message' => 'AI đang quá tải. Bạn thử lại sau ít phút nhé.']);
 }
 
 it('quá lượt mỗi phút: chặn, không gọi AI, không trừ lượt, nhật ký blocked; 61 giây sau gọi được', function () {
@@ -129,7 +129,7 @@ it('G5 việc lẻ 0: chi phí từ đầu tháng (giờ Thái Bình Dương) ch
     dongAi(null, 1, ['cost_micro_usd' => 100_000, 'created_at' => $dauThang + 60]);
     $dung = DB::table('ai_requests')->where('status', 'ok')->where('cache_hit', 0)->whereNotNull('user_id')->count();
     giaiThich(theMau('das Brötchen'))->assertStatus(503)
-        ->assertJson(['code' => 'ai_het_ngan_sach', 'message' => 'AI tạm nghỉ vì đã dùng hết ngân sách của tháng này. Phần học vẫn dùng bình thường.', 'reset_at' => $thangSau]);
+        ->assertJson(['code' => 'ai_het_ngan_sach', 'message' => 'AI tạm dừng vì đã dùng hết ngân sách tháng này. Bạn vẫn học bình thường.', 'reset_at' => $thangSau]);
     expect(aiGia()->daNhan)->toBe([])
         ->and(DB::table('ai_requests')->where('status', 'blocked')->count())->toBe(1)
         ->and(DB::table('ai_requests')->where('status', 'ok')->where('cache_hit', 0)->whereNotNull('user_id')->count())->toBe($dung);

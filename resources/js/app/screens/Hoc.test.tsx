@@ -149,7 +149,7 @@ describe('Học: phiên flashcard từ máy chủ', () => {
         await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
         cham('1');
         expect(counter()).toBe('2/5');
-        expect(status()).toContain('die Zahl sẽ quay lại sau vài thẻ');
+        expect(status()).toContain('die Zahl sẽ xuất hiện lại sau vài thẻ nữa');
         for (let i = 0; i < 3; i++) cham('3');
         expect(word()).toBe('die Zahl');
         // Lần gặp lại: mức sau khi Quên (Đang học)
@@ -181,7 +181,7 @@ describe('Học: phiên flashcard từ máy chủ', () => {
         cham('4');
         key('ArrowLeft');
         expect(word()).toBe('die Zahl');
-        expect(status()).toContain('Đang xem lại thẻ đã chấm: Dễ');
+        expect(status()).toContain('Đang xem lại thẻ đã học: Dễ');
         key('3'); // đang xem lại thì không chấm
         key('ArrowRight');
         expect(word()).toBe('zahlen');
@@ -192,7 +192,7 @@ describe('Học: phiên flashcard từ máy chủ', () => {
         const goi = moPhien('/hoc', PHIEN(), { review: 1, new: 12 });
         await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
         for (let i = 0; i < 4; i++) cham('3');
-        expect(screen.getByRole('heading', { level: 1, name: 'Xong phiên' })).toBeTruthy();
+        expect(screen.getByRole('heading', { level: 1, name: 'Hoàn thành buổi học' })).toBeTruthy();
         // Đợt 12: ba ô số liệu (giá trị cuối ở chữ sr-only); dòng đếm mức và danh sách lên chặng trong khối gập
         expect(screen.getByText('4 thẻ đã học')).toBeTruthy();
         expect(screen.getByText('4/4 nhớ được')).toBeTruthy();
@@ -207,7 +207,7 @@ describe('Học: phiên flashcard từ máy chủ', () => {
         await waitFor(() => expect(guiLuot(goi).map((l) => l.card_id)).toEqual([10, 8, 2, 9]));
         // Hỏi phiên tới sau khi máy chủ đã nhận hết; số từ mới không quá số mỗi lượt (10)
         const next = await screen.findByRole('link', { name: /^Học thêm/ });
-        expect(next.textContent).toContain('1 ôn · 10 mới');
+        expect(next.textContent).toContain('1 thẻ ôn · 10 từ mới');
         expect(next.getAttribute('href')).toBe('/hoc');
         expect(goi.find((g) => g.url.startsWith('/api/v1/hoc/con-lai'))?.url).toBe('/api/v1/hoc/con-lai');
         expect(screen.getByRole('link', { name: 'Về Hôm nay' }).getAttribute('href')).toBe('/hom-nay');
@@ -217,7 +217,7 @@ describe('Học: phiên flashcard từ máy chủ', () => {
         const goi = moPhien('/hoc?chu-de=so-dem-tu-vung', PHIEN(), { review: 0, new: 0 });
         await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
         for (let i = 0; i < 4; i++) cham('4');
-        expect(await screen.findByText('Đã học hết thẻ đến hạn và từ mới ở đây.')).toBeTruthy();
+        expect(await screen.findByText('Bạn đã học hết thẻ đến hạn và từ mới ở đây.')).toBeTruthy();
         expect(screen.queryByRole('link', { name: /Học thêm|Ôn tiếp/ })).toBeNull();
         expect(screen.getByRole('link', { name: 'Về chủ đề' }).getAttribute('href')).toBe('/chu-de/so-dem-tu-vung');
         expect(goi.find((g) => g.url.startsWith('/api/v1/hoc/con-lai'))?.url).toBe('/api/v1/hoc/con-lai?chu_de=so-dem-tu-vung');
@@ -236,7 +236,7 @@ describe('Học: phiên flashcard từ máy chủ', () => {
         key('1');
         for (let i = 0; i < 7; i++) cham('1');
         const tiep = await screen.findByRole('link', { name: /Ôn tiếp/ });
-        expect(tiep.textContent).toContain('3 ôn · 0 mới');
+        expect(tiep.textContent).toContain('3 thẻ ôn · 0 từ mới');
         expect(tiep.getAttribute('href')).toBe('/hoc?on=1');
         // Chỉ lượt đầu của mỗi thẻ được tính (như Lernbuch): 4 thẻ Quên, các lượt ôn lại chỉ để luyện
         expect(screen.getByText('Quên 4 · Khó 0 · Tốt 0 · Dễ 0')).toBeTruthy();
@@ -251,8 +251,8 @@ describe('Học: phiên flashcard từ máy chủ', () => {
         );
         await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
         for (let i = 0; i < 4; i++) cham('3');
-        expect(await screen.findByText('4 lượt chấm đang chờ gửi; có mạng sẽ tự gửi.')).toBeTruthy();
-        // Đợt 12: màn Xong phiên không có thanh trên (nút đóng ở trên ảnh)
+        expect(await screen.findByText('Còn 4 lượt học chờ gửi, sẽ tự gửi khi có mạng.')).toBeTruthy();
+        // Đợt 12: màn Hoàn thành buổi học không có thanh trên (nút đóng ở trên ảnh)
         expect(screen.queryByRole('progressbar')).toBeNull();
         expect((await cacLuot()).map((l) => l.card_id).sort((a, b) => a - b)).toEqual([2, 8, 9, 10]);
         // Chưa gửi được thì chưa hỏi phiên tới
@@ -295,7 +295,7 @@ describe('Học: phiên flashcard từ máy chủ', () => {
         moPhien('/hoc', PHIEN(), undefined, {}, state);
         await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
         key(' ');
-        expect(screen.getByText(/Đang tắt cả ba thứ tiếng/)).toBeTruthy();
+        expect(screen.getByText(/đang tắt nghĩa ở cả ba ngôn ngữ/)).toBeTruthy();
     });
 
     it('câu ví dụ hiện sau khi lật, kèm bản dịch tiếng Việt', async () => {
@@ -310,7 +310,7 @@ describe('Học: phiên flashcard từ máy chủ', () => {
     it('trình duyệt không đọc được thành tiếng thì báo lỗi ngay dưới nút nghe', async () => {
         moPhien();
         fireEvent.click(await screen.findByRole('button', { name: 'Nghe (phím P)' }));
-        expect(await screen.findByText('Trình duyệt này không đọc được thành tiếng.')).toBeTruthy();
+        expect(await screen.findByText('Trình duyệt này không hỗ trợ đọc thành tiếng.')).toBeTruthy();
     });
 });
 
@@ -346,7 +346,7 @@ describe('Học khi mất mạng (PWA)', () => {
         // Ôn die Zahl (đến hạn), rồi từ mới zahlen; das Brot hạn 5 ngày nữa thì chưa
         expect(await screen.findByRole('heading', { level: 1, name: 'die Zahl' })).toBeTruthy();
         expect(counter()).toBe('1/2');
-        expect(screen.getByText('Đang học khi không có mạng: lượt chấm nằm trên máy, có mạng sẽ tự gửi.')).toBeTruthy();
+        expect(screen.getByText('Bạn đang học khi không có mạng. Kết quả được giữ trên máy và sẽ tự gửi khi có mạng.')).toBeTruthy();
         cham();
         expect(word()).toBe('zahlen');
 
@@ -395,16 +395,16 @@ describe('Học khi mất mạng (PWA)', () => {
         cham();
         await waitFor(async () => expect((await phienDoCon(pv, giay(), 'UTC'))?.cards.map((c) => c.id)).toEqual([8]));
         cham();
-        await screen.findByText('Xong phiên');
+        await screen.findByText('Hoàn thành buổi học');
         await waitFor(async () => expect(await phienDoCon(pv, giay(), 'UTC')).toBeNull());
     });
 });
 
 describe('sessionLine: câu tổng kết phiên', () => {
     it('bỏ phần bằng 0', () => {
-        expect(sessionLine(7, 0)).toBe('Đã học 7 thẻ ôn.');
-        expect(sessionLine(3, 3)).toBe('Đã học 3 từ mới.');
-        expect(sessionLine(21, 9)).toBe('Đã học 21 thẻ: 9 từ mới, 12 thẻ ôn.');
+        expect(sessionLine(7, 0)).toBe('Bạn đã ôn 7 thẻ.');
+        expect(sessionLine(3, 3)).toBe('Bạn đã học 3 từ mới.');
+        expect(sessionLine(21, 9)).toBe('Bạn đã học 21 thẻ: 9 từ mới, 12 thẻ ôn.');
     });
 });
 
@@ -435,8 +435,8 @@ describe('Học: tự tải chủ đề theo gói (G4 tuần 2)', () => {
     });
 });
 
-// Giao diện L, đợt 12 (docs/viec-giao-dien-l-dot-12.md mục 2.1): màn Xong phiên có ảnh ăn mừng, tiến độ chủ đề, chuỗi ngày.
-describe('Xong phiên (đợt 12)', () => {
+// Giao diện L, đợt 12 (docs/viec-giao-dien-l-dot-12.md mục 2.1): màn Hoàn thành buổi học có ảnh ăn mừng, tiến độ chủ đề, chuỗi ngày.
+describe('Hoàn thành buổi học (đợt 12)', () => {
     const trangChuDe = (soChuaHoc: number, doi: Record<string, unknown> = {}) => () => ({
         json: {
             data: {
@@ -489,7 +489,7 @@ describe('Xong phiên (đợt 12)', () => {
         });
         await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
         for (let i = 0; i < 4; i++) cham('3');
-        const h1 = screen.getByRole('heading', { level: 1, name: 'Xong phiên' });
+        const h1 = screen.getByRole('heading', { level: 1, name: 'Hoàn thành buổi học' });
         expect(document.activeElement).toBe(h1);
         const mung = document.querySelector('[data-mung]') as HTMLElement;
         expect(mung.dataset.mung).toBe('thuong');
@@ -505,19 +505,19 @@ describe('Xong phiên (đợt 12)', () => {
         await waitFor(() => expect(where()).toBe('/chu-de/lw-k01b-woher-kommst-du'));
     });
 
-    it('học hết chủ đề: bản lớn, "Xong chủ đề!", nút Chủ đề kế bỏ qua chủ đề khoá', async () => {
+    it('học hết chủ đề: bản lớn, "Xong chủ đề!", nút Chủ đề tiếp theo bỏ qua chủ đề khoá', async () => {
         moPhien('/hoc?chu-de=lw-k01b-woher-kommst-du', PHIEN_CD(), { review: 0, new: 0 }, {
             'GET /api/v1/chu-de/lw-k01b-woher-kommst-du': trangChuDe(0),
             'GET /api/v1/chu-de?bo=vocab': () => ({ json: { data: cay } }),
         });
         await screen.findByRole('heading', { level: 1, name: 'die Zahl' });
         for (let i = 0; i < 4; i++) cham('3');
-        expect(await screen.findByRole('heading', { level: 1, name: 'Xong chủ đề!' })).toBeTruthy();
+        expect(await screen.findByRole('heading', { level: 1, name: 'Hoàn thành chủ đề!' })).toBeTruthy();
         expect((document.querySelector('[data-mung]') as HTMLElement).dataset.mung).toBe('lon');
         expect(screen.getByText('Woher kommst du? · 10/10 từ')).toBeTruthy();
-        const ke = await screen.findByRole('link', { name: /^Chủ đề kế/ });
+        const ke = await screen.findByRole('link', { name: /^Chủ đề tiếp theo/ });
         expect(ke.getAttribute('href')).toBe('/chu-de/lw-k01d-buchstabieren');
-        expect(ke.textContent).toBe('Chủ đề kếBuchstabieren und Zahlen');
+        expect(ke.textContent).toBe('Chủ đề tiếp theoBuchstabieren und Zahlen');
     });
 
     it('bộ thẻ hay API lỗi: không có thẻ tiến độ chủ đề, không có chuỗi; ảnh đỉnh núi khi không có bìa', async () => {

@@ -17,7 +17,7 @@ const where = () => screen.getByTestId('duong-dan').textContent;
 const thanh = () => document.querySelector<HTMLElement>('[data-thanh-cong-cu]')!;
 
 const moLoc = () => fireEvent.click(screen.getByRole('button', { name: 'Tìm và lọc' }));
-const batChe = () => fireEvent.click(screen.getByRole('button', { name: 'Che nghĩa để tự kiểm' }));
+const batChe = () => fireEvent.click(screen.getByRole('button', { name: 'Che nghĩa để tự kiểm tra' }));
 
 async function mo(duong: string, doi: Record<string, Tuyen> = {}) {
     const goi = giaNoiDung({ ...tuyenChuDe('banh-mi-tu-vung'), ...tuyenChuDe('so-dem-tu-vung'), ...tuyenChuDe('o-tiem-banh-giao-tiep'), ...doi });
@@ -50,7 +50,7 @@ describe('Trang một chủ đề: đầu trang', () => {
         const hoc = screen.getByRole('link', { name: 'Học 5 từ mới' });
         expect(hoc.getAttribute('href')).toBe('/hoc?chu-de=banh-mi-tu-vung');
 
-        const doi = screen.getByRole('button', { name: 'Đổi chế độ, đang là Flashcard' });
+        const doi = screen.getByRole('button', { name: 'Đổi chế độ, hiện là Flashcard' });
         expect(screen.queryByRole('dialog')).toBeNull();
         fireEvent.click(doi);
         const phieu = screen.getByRole('dialog', { name: 'Chế độ học' });
@@ -61,7 +61,7 @@ describe('Trang một chủ đề: đầu trang', () => {
         await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
 
         // Nút tải chỉ có biểu tượng, câu mô tả thành tên cho trình đọc
-        expect((await screen.findByRole('button', { name: 'Tải về máy: 5 từ, kèm audio. Học được cả khi mất mạng.' })).textContent).toBe('');
+        expect((await screen.findByRole('button', { name: 'Tải về máy: 5 từ, kèm âm thanh. Học được cả khi mất mạng.' })).textContent).toBe('');
         await waitFor(() => expect(document.title).toBe('Bánh mì · bánh ngọt · Lernbuch'));
     });
 
@@ -75,7 +75,7 @@ describe('Trang một chủ đề: đầu trang', () => {
         ]);
         expect(screen.getByRole('link', { name: 'Ôn 2 · học 2 từ mới' })).toBeTruthy();
         const muc = o().map((li) => li.querySelector<HTMLElement>('[data-muc]')!);
-        expect(muc.map((x) => x.getAttribute('aria-label') ?? x.textContent)).toEqual(['Mức thuộc 5 trên 5', 'Mức thuộc 2 trên 5', 'Mức thuộc 4 trên 5', 'Chưa học', 'Chưa học']);
+        expect(muc.map((x) => x.getAttribute('aria-label') ?? x.textContent)).toEqual(['Mức ghi nhớ 5/5', 'Mức ghi nhớ 2/5', 'Mức ghi nhớ 4/5', 'Chưa học', 'Chưa học']);
         expect(muc.map((x) => (x.firstElementChild as HTMLElement | null)?.style.width)).toEqual(['100%', '40%', '80%', undefined, undefined]);
         expect(muc[3].className).toBe('sr-only');
     });
@@ -108,7 +108,7 @@ describe('Trang một chủ đề: đầu trang', () => {
         expect(screen.getByText('Greeting')).toBeTruthy();
         // Không có nhóm: link về danh sách
         expect(within(screen.getByRole('navigation', { name: 'Vị trí' })).getByRole('link').getAttribute('href')).toBe('/chu-de');
-        expect(screen.getByText('Đã học hết chủ đề này')).toBeTruthy();
+        expect(screen.getByText('Bạn đã học hết chủ đề này')).toBeTruthy();
         expect(screen.queryByRole('button', { name: /Đổi chế độ/ })).toBeNull();
         expect(screen.queryByRole('img', { name: /chưa học/ })).toBeNull();
     });
@@ -212,10 +212,10 @@ describe('Trang một chủ đề: tìm và lọc', () => {
         const nut = screen.getByRole('button', { name: 'Tìm và lọc' });
         expect(nut.getAttribute('aria-expanded')).toBe('false');
         expect(screen.queryByRole('searchbox')).toBeNull();
-        expect(screen.queryByRole('group', { name: 'Cấp của thẻ' })).toBeNull();
+        expect(screen.queryByRole('group', { name: 'Trình độ của thẻ' })).toBeNull();
         fireEvent.click(nut);
         expect(document.activeElement).toBe(screen.getByRole('searchbox', { name: 'Tìm trong chủ đề' }));
-        expect(screen.getByRole('group', { name: 'Cấp của thẻ' })).toBeTruthy();
+        expect(screen.getByRole('group', { name: 'Trình độ của thẻ' })).toBeTruthy();
         const dong = screen.getByRole('button', { name: 'Đóng và bỏ lọc' });
         expect(dong).toBe(nut);
         expect(document.getElementById(nut.getAttribute('aria-controls')!)?.hidden).toBe(false);
@@ -237,15 +237,15 @@ describe('Trang một chủ đề: tìm và lọc', () => {
     it('lọc theo cấp: bấm chọn, bấm lần nữa bỏ; đường dẫn và câu hỏi máy chủ đổi theo', async () => {
         const goi = await mo('/chu-de/banh-mi-tu-vung');
         moLoc();
-        const nhom = screen.getByRole('group', { name: 'Cấp của thẻ' });
-        expect(within(nhom).getAllByRole('button').map((b) => b.textContent)).toEqual(['A12', 'A22', 'Chưa xếp cấp1']);
+        const nhom = screen.getByRole('group', { name: 'Trình độ của thẻ' });
+        expect(within(nhom).getAllByRole('button').map((b) => b.textContent)).toEqual(['A12', 'A22', 'Chưa xếp trình độ1']);
         fireEvent.click(within(nhom).getByRole('button', { name: /^A2/ }));
         await waitFor(() => expect(words()).toEqual(['das Mehl', 'backen']));
         expect(where()).toBe('/chu-de/banh-mi-tu-vung?cap=2');
         expect(goi.at(-1)?.url).toBe('/api/v1/chu-de/banh-mi-tu-vung?cap=2');
         expect(within(nhom).getByRole('button', { name: /^A2/ }).getAttribute('aria-pressed')).toBe('true');
 
-        fireEvent.click(within(nhom).getByRole('button', { name: /^Chưa xếp cấp/ }));
+        fireEvent.click(within(nhom).getByRole('button', { name: /^Chưa xếp trình độ/ }));
         await waitFor(() => expect(words()).toEqual(['das Mehl', 'backen', 'süß']));
         expect(where()).toBe('/chu-de/banh-mi-tu-vung?cap=2%2C0');
         fireEvent.click(within(nhom).getByRole('button', { name: /^A2/ }));
@@ -311,7 +311,7 @@ describe('Trang một chủ đề: che để tự kiểm', () => {
         await mo('/chu-de/banh-mi-tu-vung');
         expect(thanh().querySelector('[data-hang-che]')).toBeNull();
         batChe();
-        expect(screen.getByRole('button', { name: 'Che nghĩa để tự kiểm' }).getAttribute('aria-pressed')).toBe('true');
+        expect(screen.getByRole('button', { name: 'Che nghĩa để tự kiểm tra' }).getAttribute('aria-pressed')).toBe('true');
         expect(screen.queryByText('bánh mì')).toBeNull();
         // Ảnh lộ nghĩa nên ẩn theo, nút nghe thì còn
         expect(document.querySelector('[data-anh-nho]')).toBeNull();
@@ -335,7 +335,7 @@ describe('Trang một chủ đề: che để tự kiểm', () => {
         expect(screen.getByText('bánh mì')).toBeTruthy();
         fireEvent.click(screen.getByRole('button', { name: 'Xem tiếng Đức của “bánh mì nhỏ (ổ tròn)”' }));
         expect(words().filter(Boolean)).toEqual(['das Brötchen']);
-        const nut = screen.getByRole('button', { name: 'Hiện hết' });
+        const nut = screen.getByRole('button', { name: 'Hiện tất cả' });
         nut.focus();
         fireEvent.click(nut);
         expect(words()).toEqual(['das Brötchen', 'das Brot', 'das Mehl', 'backen', 'süß']);

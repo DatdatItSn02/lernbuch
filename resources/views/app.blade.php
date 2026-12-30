@@ -28,6 +28,6 @@
 </head>
 <body class="min-h-screen bg-paper text-ink antialiased">
     <div id="app"></div>
-    <noscript>{{ __('Cần bật JavaScript để dùng app học.') }}</noscript>
+    <noscript>{{ __('Bạn cần bật JavaScript để dùng app học.') }}</noscript>
 </body>
 </html>

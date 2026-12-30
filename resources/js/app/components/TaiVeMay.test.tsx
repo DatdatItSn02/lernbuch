@@ -38,11 +38,11 @@ describe('Tải chủ đề về máy để học khi không có mạng', () => 
         const goi = giaApi({ 'GET /api/v1/hoc/tai/so-dem-tu-vung': () => ({ json: { data: GOI } }), 'GET /audio/zahlen.mp3': () => ({ json: 'mp3' }) });
         mo();
 
-        expect(await screen.findByText('3 từ, kèm audio. Học được cả khi mất mạng.')).toBeTruthy();
+        expect(await screen.findByText('3 từ, kèm âm thanh. Học được cả khi mất mạng.')).toBeTruthy();
         fireEvent.click(screen.getByRole('button', { name: 'Tải để học khi không có mạng' }));
         expect(screen.getByRole('button', { name: 'Tải để học khi không có mạng' }).hasAttribute('disabled')).toBe(true);
 
-        expect(await screen.findByText(/^Đã tải về máy 3 từ lúc .+\. Học được cả khi mất mạng\.$/)).toBeTruthy();
+        expect(await screen.findByText(/^Đã tải 3 từ về máy lúc .+\. Học được cả khi mất mạng\.$/)).toBeTruthy();
         expect(goi.filter((g) => g.url === '/api/v1/hoc/tai/so-dem-tu-vung')).toHaveLength(1);
         expect((await goiCua('so-dem-tu-vung'))?.cards).toHaveLength(3);
         expect(kho.get(KHO_AUDIO)?.size).toBe(1);
@@ -59,13 +59,13 @@ describe('Tải chủ đề về máy để học khi không có mạng', () => 
         const goi = giaApi({ 'GET /api/v1/hoc/tai/so-dem-tu-vung': () => ({ json: { data: GOI } }) });
         const dau = mo();
         fireEvent.click(await screen.findByRole('button', { name: 'Tải để học khi không có mạng' }));
-        await screen.findByText(/^Đã tải về máy/);
+        await screen.findByText(/^Đã tải .+ về máy/);
         dau.unmount();
 
         mo();
-        expect(await screen.findByText(/^Đã tải về máy 3 từ/)).toBeTruthy();
+        expect(await screen.findByText(/^Đã tải 3 từ về máy/)).toBeTruthy();
         fireEvent.click(screen.getByRole('button', { name: 'Tải lại bản mới' }));
-        await screen.findByText(/^Đã tải về máy/);
+        await screen.findByText(/^Đã tải .+ về máy/);
         expect(goi.filter((g) => g.url === '/api/v1/hoc/tai/so-dem-tu-vung')).toHaveLength(2);
     });
 
@@ -96,7 +96,7 @@ describe('Tải về máy theo gói (G4 tuần 2)', () => {
 
     it('Free: không có nút tải, thay bằng dòng "thuộc gói Premium" có link tới màn Gói', async () => {
         await moVoi(toiFree());
-        expect(await screen.findByText('Tải về máy thuộc gói Premium.')).toBeTruthy();
+        expect(await screen.findByText('Tính năng tải về máy thuộc gói Premium.')).toBeTruthy();
         expect(screen.getByRole('link', { name: 'Xem gói Premium' }).getAttribute('href')).toBe('/goi?vi=offline');
         expect(screen.queryByRole('button', { name: 'Tải để học khi không có mạng' })).toBeNull();
     });
@@ -104,13 +104,13 @@ describe('Tải về máy theo gói (G4 tuần 2)', () => {
     it('lỗi: Premium vẫn có nút tải, không có dòng mời', async () => {
         await moVoi(toiPremium());
         expect(await screen.findByRole('button', { name: 'Tải để học khi không có mạng' })).toBeTruthy();
-        expect(screen.queryByText('Tải về máy thuộc gói Premium.')).toBeNull();
+        expect(screen.queryByText('Tính năng tải về máy thuộc gói Premium.')).toBeNull();
     });
 });
 
 // Giao diện L, đợt 10 (docs/viec-giao-dien-l-dot-10.md mục 2.3): cách vẽ gọn ở trang một chủ đề.
 describe('Tải về máy, cách vẽ gọn', () => {
-    const TEN = 'Tải về máy: 3 từ, kèm audio. Học được cả khi mất mạng.';
+    const TEN = 'Tải về máy: 3 từ, kèm âm thanh. Học được cả khi mất mạng.';
     const moGon = () => renderWith(<TaiVeMay slug="so-dem-tu-vung" bo="vocab" soThe={3} gon />);
 
     it('chỉ có biểu tượng, câu mô tả là tên cho trình đọc; dòng chữ chỉ có khi đang tải; xong thì nút đã tải mở Tải lại, Xoá', async () => {
@@ -124,7 +124,7 @@ describe('Tải về máy, cách vẽ gọn', () => {
         expect(screen.getByTestId('dong-tai').textContent).toBe('Đang tải thẻ…');
         expect(screen.getByRole('button', { name: TEN }).hasAttribute('disabled')).toBe(true);
 
-        const daTai = await screen.findByRole('button', { name: /^Đã tải về máy 3 từ lúc / });
+        const daTai = await screen.findByRole('button', { name: /^Đã tải 3 từ về máy lúc / });
         expect(daTai.getAttribute('aria-expanded')).toBe('false');
         expect(screen.getByTestId('dong-tai').textContent).toBe('');
         fireEvent.click(daTai);
@@ -155,7 +155,7 @@ describe('Tải về máy, cách vẽ gọn', () => {
                 </TaiKhoanProvider>
             </StoreProvider>,
         );
-        const link = await screen.findByRole('link', { name: 'Tải về máy thuộc gói Premium. Xem gói Premium' });
+        const link = await screen.findByRole('link', { name: 'Tính năng tải về máy thuộc gói Premium. Xem gói Premium' });
         expect(link.getAttribute('href')).toBe('/goi?vi=offline');
         expect(screen.queryByRole('button', { name: TEN })).toBeNull();
     });

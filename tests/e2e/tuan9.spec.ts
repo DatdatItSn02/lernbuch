@@ -11,8 +11,8 @@ test.use({ storageState: { cookies: [], origins: [] }, serviceWorkers: 'allow' }
 test.describe.configure({ timeout: 150_000 });
 
 const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
-const DANG_OFFLINE = 'Đang học khi không có mạng: lượt chấm nằm trên máy, có mạng sẽ tự gửi.';
-const BAN_TAI = 'Không có mạng: đang làm bản đã tải. Kết quả sẽ tự gửi khi có mạng.';
+const DANG_OFFLINE = 'Bạn đang học khi không có mạng. Kết quả được giữ trên máy và sẽ tự gửi khi có mạng.';
+const BAN_TAI = 'Đang mất mạng, bạn làm trên bản đã tải. Kết quả sẽ tự gửi khi có mạng.';
 
 /** Mất mạng thật: mọi yêu cầu ra mạng (cả của service worker) đều hỏng, trang thấy offline. */
 async function matMang(context: BrowserContext, mat: boolean) {

@@ -111,7 +111,7 @@ describe('Trang một bộ thẻ', () => {
         await waitFor(() => expect((within(form).getByLabelText('Nghĩa') as HTMLInputElement).value).toBe(''));
         // Phiếu vẫn mở, báo đã thêm, tiêu điểm về ô đầu để viết thẻ kế; đóng thì tiêu điểm về nút đã mở
         const phieu = screen.getByRole('dialog', { name: 'Viết thẻ mới' });
-        expect(within(phieu).getByRole('status').textContent).toBe('Đã thêm “Brezel”. Viết tiếp thẻ nữa được.');
+        expect(within(phieu).getByRole('status').textContent).toBe('Đã thêm “Brezel”. Bạn có thể viết tiếp thẻ khác.');
         expect(document.activeElement).toBe(within(form).getByLabelText('Từ hoặc câu tiếng Đức'));
         fireEvent.keyDown(document, { key: 'Escape' });
         await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());

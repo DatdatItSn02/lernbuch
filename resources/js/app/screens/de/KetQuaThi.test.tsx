@@ -68,7 +68,7 @@ describe('Kết quả một lượt thi', () => {
         expect(dau?.dataset.dauKq).toBe('dat');
         expect(dau?.textContent).toBe('Bestanden(Đạt)');
         expect(document.querySelector('[data-diem-lon]')?.textContent).toBe('60 /100');
-        expect(screen.getByRole('img', { name: '60 trên 100 điểm, đạt từ 60' })).toBeTruthy();
+        expect(screen.getByRole('img', { name: '60/100 điểm, đạt từ 60' })).toBeTruthy();
         expect(screen.getByText('Đạt từ 60')).toBeTruthy();
         expect([...document.querySelectorAll('[data-kq-phan] li')].map((li) => li.textContent)).toEqual(['Hören3/6', 'Lesen4/4', 'Schreiben9/14', 'Sprechen2/6']);
         // Hai phần do người học tự chấm; đề theo chứng chỉ thì nhắc đây là kết quả luyện tập
@@ -109,7 +109,7 @@ describe('Kết quả một lượt thi', () => {
         await screen.findByRole('heading', { level: 1, name: 'Kết quả' });
         expect(document.querySelector('[data-dau-kq]')).toBeNull();
         expect(document.querySelector('[data-diem-lon]')?.textContent).toBe('15 /25');
-        expect(screen.getByRole('img', { name: '15 trên 25 điểm' })).toBeTruthy();
+        expect(screen.getByRole('img', { name: '15/25 điểm' })).toBeTruthy();
         expect(screen.queryByText(/^Đạt từ/)).toBeNull();
     });
 
@@ -119,7 +119,7 @@ describe('Kết quả một lượt thi', () => {
         moKetQua({ luot: { ...luot, percent: 57, passed: false }, doi: { scoring: undefined } });
         await screen.findByRole('heading', { level: 1, name: 'Kết quả' });
         expect(document.querySelector('[data-diem-lon]')?.textContent).toBe('57%');
-        expect(screen.getByRole('img', { name: '57 trên 100 điểm, đạt từ 60' })).toBeTruthy();
+        expect(screen.getByRole('img', { name: '57/100 điểm, đạt từ 60' })).toBeTruthy();
         expect(screen.getByText('2 phần do bạn tự chấm.')).toBeTruthy();
         expect(screen.queryByText(/không phải điểm thi chính thức/)).toBeNull();
     });
@@ -223,7 +223,7 @@ describe('Kết quả: xem lại bài làm', () => {
     it('xem ở máy khác (không giữ bài làm): nói rõ, vẫn có điểm từng phần và bài mẫu, không bịa lựa chọn', async () => {
         moKetQua({ giu: null });
         const teil = await xemLai();
-        expect(screen.getByText('Bài làm phần Nghe, Đọc chỉ giữ ở máy bạn đã làm đề. Ở đây xem được điểm và phần AI chấm.')).toBeTruthy();
+        expect(screen.getByText('Bài làm phần Nghe và Đọc chỉ lưu trên máy bạn đã làm đề. Ở đây bạn xem được điểm và phần AI chấm.')).toBeTruthy();
         expect(teil(1).querySelector('header')?.textContent).toBe('Teil 1 · Kurze Gespräche3/6');
         expect(within(teil(1)).queryAllByRole('listitem')).toHaveLength(0);
         expect(teil(3).querySelector('[data-o]')).toBeNull();
@@ -251,15 +251,15 @@ describe('Kết quả: xem lại bài làm', () => {
         expect(viet.querySelector('s')?.textContent).toBe('ich möchte Volleyball');
         // Bài mẫu gập lại sau một dòng bấm được
         expect(viet.querySelector('details')?.open).toBe(false);
-        expect(within(viet).getByRole('link', { name: 'Xem đủ nhận xét' }).getAttribute('href')).toBe('/viet/15');
+        expect(within(viet).getByRole('link', { name: 'Xem toàn bộ nhận xét' }).getAttribute('href')).toBe('/viet/15');
 
         const noi = teil(5);
         expect(await within(noi).findByText('Ich heiße Linh.')).toBeTruthy();
-        expect(within(noi).getByText('App nghe được')).toBeTruthy();
+        expect(within(noi).getByText('Máy nghe được')).toBeTruthy();
         // Mức nào máy chủ không trả (null) thì không vẽ
         expect([...noi.querySelectorAll('[data-xem-ai] ul li')].map((li) => li.textContent)).toEqual(['Phát âm78', 'Trôi chảy72', 'Ngữ pháp80']);
         expect(within(noi).getByText('Sprich langsamer.')).toBeTruthy();
-        expect(within(noi).getByRole('link', { name: 'Xem đủ nhận xét' }).getAttribute('href')).toBe('/noi/16');
+        expect(within(noi).getByRole('link', { name: 'Xem toàn bộ nhận xét' }).getAttribute('href')).toBe('/noi/16');
     });
 
     it('chỉ bài viết do AI chấm: dòng ghi chú nói đúng như vậy; nhận xét của AI tải hỏng thì báo, bài mẫu vẫn xem được', async () => {

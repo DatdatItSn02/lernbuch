@@ -79,7 +79,7 @@ test('khách làm đề thi thử A1 ở chế độ thi: bật AI chấm từ t
     await sangTeil(page, 'Teil 2');
     await page.getByLabel('Bài viết của bạn').fill(BAI_VIET);
     await goXong(page);
-    await nopPhanThi(page, 'Viết', { nhac: 'Bạn đã làm đủ. Nộp rồi thì không quay lại phần này được.' });
+    await nopPhanThi(page, 'Viết', { nhac: 'Bạn đã làm đủ. Nộp rồi thì bạn không quay lại phần này được nữa.' });
 
     // Nói: không ghi âm (dự án này không có micro giả), nộp luôn; AI chấm xong bài viết thì ra kết quả
     await expect(page.getByText('Đã nộp phần Viết')).toBeVisible({ timeout: 20_000 });
@@ -87,7 +87,7 @@ test('khách làm đề thi thử A1 ở chế độ thi: bật AI chấm từ t
     await expect(page.locator('[data-khoi-ghi]')).toBeVisible();
     await sangTeil(page, 'Teil 2');
     await sangTeil(page, 'Teil 3');
-    await nopPhanThi(page, 'Nói', { nhac: 'Chưa làm xong: Teil 1, Teil 2, Teil 3. Nộp rồi thì không quay lại phần này được.' });
+    await nopPhanThi(page, 'Nói', { nhac: 'Chưa làm xong: Teil 1, Teil 2, Teil 3. Nộp rồi thì bạn không quay lại phần này được nữa.' });
 
     // Nghe 1/15, Đọc 1/15, Viết 15/15, Nói 0/15: điểm thô 17/60, quy đổi 28/100
     await xemKetQua(page, { diem: '28/100', dau: 'rot', phan: { Hören: '1/15', Lesen: '1/15', Schreiben: '15/15', Sprechen: '0/15' } });

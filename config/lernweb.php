@@ -39,7 +39,7 @@ return [
             'chuong' => 72, 'phan' => 577, 'bai_ngu_phap' => 216, 'bo' => 720, 'bo_co_ngu_canh' => 152, 'bo_co_loi_thoai' => 72,
             'cau_tu_cham' => 2200, 'tong:cau ' => 13474,
             // Hoàn thiện A1, A2 chặng 2
-            'sua_cau' => 130, 'sua_bo_bai' => 16, 'sua_doan' => 27, 'cau_an' => 5,
+            'sua_cau' => 131, 'sua_bo_bai' => 16, 'sua_doan' => 27, 'cau_an' => 5,
         ],
         'doc' => ['bai' => 100, 'muc_tu' => 4729, 'muc_tu_co_dinh_nghia' => 591, 'tong:cau ' => 2454],
         'viet' => [

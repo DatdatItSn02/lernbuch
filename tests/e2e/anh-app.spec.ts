@@ -35,7 +35,7 @@ for (const theme of ['light', 'dark'] as const) {
         await page.getByRole('link', { name: 'das Brötchen', exact: true }).click();
         await expect(page.locator('h1')).toHaveText('das Brötchen');
         // Mở bảng tra của một chữ trong câu ví dụ
-        await page.getByRole('group', { name: 'Bấm một chữ trong câu để tra nghĩa.' }).first().getByRole('button', { name: 'Brötchen', exact: true }).click();
+        await page.getByRole('group', { name: 'Bấm vào một từ trong câu để tra nghĩa.' }).first().getByRole('button', { name: 'Brötchen', exact: true }).click();
         await expect(page.getByRole('region', { name: 'Nghĩa của “Brötchen”' }).getByRole('link')).toBeVisible();
         await page.screenshot({ path: `test-results/anh/app-the-tu-${theme}-${info.project.name}.png`, fullPage: true });
     });

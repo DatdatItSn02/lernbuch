@@ -59,7 +59,7 @@ describe('CauBamDuoc', () => {
         expect(await screen.findByText('Chưa có “Kreuzberg” trong từ điển.')).toBeTruthy();
         expect(goi.at(-1)?.url).toBe('/api/v1/tra-chu?chu=Kreuzberg&dau_cau=1');
         fireEvent.click(giua);
-        expect(await screen.findByText(/Có thể là tên riêng/)).toBeTruthy();
+        expect(await screen.findByText(/Có thể đây là tên người/)).toBeTruthy();
         expect(goi.at(-1)?.url).toBe('/api/v1/tra-chu?chu=Kreuzberg');
     });
 

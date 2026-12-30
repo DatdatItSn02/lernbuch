@@ -77,7 +77,7 @@ test('Gói → mã sai báo lỗi → nhập thu10 → Mua → Đơn có giảm 
     };
     const r = await guiWebhook(page, than);
     expect(r.status()).toBe(200);
-    await expect(page.getByRole('heading', { level: 1, name: 'Premium 1 tháng đã mở' })).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByRole('heading', { level: 1, name: 'Premium 1 tháng đã được kích hoạt' })).toBeVisible({ timeout: 15_000 });
 
     await page.goto('/app/goi');
     const bang = page.getByRole('list', { name: 'Đơn của tôi' });

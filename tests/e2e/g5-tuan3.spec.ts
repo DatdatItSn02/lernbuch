@@ -85,7 +85,7 @@ test('vào Nghe từ Bài tập; chép "Im Café" bằng bàn phím, luyện l�
     await page.keyboard.press('Shift+Enter');
     await page.keyboard.type('Ich hatte gern Kaffee');
     await page.keyboard.press('Enter');
-    await expect(page.getByText('1 từ sai, 1 từ thiếu, 0 từ thừa.')).toBeVisible();
+    await expect(page.getByText('Sai 1 từ, thiếu 1 từ, thừa 0 từ.')).toBeVisible();
     const tungTu = page.getByRole('list', { name: 'Chấm từng từ' });
     await expect(tungTu.getByText('(sai)')).toBeVisible();
     await expect(tungTu.getByText('(thiếu)')).toBeVisible();
@@ -125,7 +125,7 @@ test('vào Nghe từ Bài tập; chép "Im Café" bằng bàn phím, luyện l�
 
     // Thêm đường dẫn riêng kèm lời thoại chép kiểu YouTube, rồi xoá
     await page.goto('/app/nghe');
-    await page.getByRole('button', { name: 'Thêm đường dẫn' }).click();
+    await page.getByRole('button', { name: 'Thêm link' }).click();
     await page.getByLabel('Link YouTube').fill('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
     await page.getByLabel('Tên (không bắt buộc)').fill('Mein Video');
     await page.getByLabel('Lời thoại', { exact: true }).fill('0:00\nGuten Tag,\n0:02\nwie geht es dir?\n0:05\nMir geht es gut.');
@@ -135,10 +135,10 @@ test('vào Nghe từ Bài tập; chép "Im Café" bằng bàn phím, luyện l�
     await expect(page.getByRole('dialog', { name: 'Mein Video' }).getByRole('button', { name: 'Sửa lời thoại' })).toBeVisible();
 
     await page.goto('/app/nghe');
-    const cuaToi = page.getByRole('region', { name: 'Đường dẫn của tôi' });
+    const cuaToi = page.getByRole('region', { name: 'Link của tôi' });
     await cuaToi.getByRole('button', { name: 'Xoá "Mein Video"' }).click();
     await cuaToi.getByRole('group', { name: 'Xoá "Mein Video"' }).getByRole('button', { name: 'Xoá' }).click();
-    await expect(cuaToi.getByText('Bạn chưa thêm đường dẫn nào.')).toBeVisible();
+    await expect(cuaToi.getByText('Bạn chưa thêm link nào.')).toBeVisible();
 
     expect(await page.evaluate(() => (window as unknown as { __csp: string[] }).__csp)).toEqual([]);
     expect(loi).toEqual([]);

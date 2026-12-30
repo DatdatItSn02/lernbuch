@@ -69,7 +69,7 @@ describe('TaiKhoanProvider', () => {
     it('mở app: áp cài đặt của tài khoản (máy khác đã đổi sang giao diện tối)', async () => {
         giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau({ settings: { ...toiMau().settings, theme: 'dark', new_per_session: 30 } }) } }) });
         renderAppCoTaiKhoan('/cai-dat/hien-thi');
-        expect(await screen.findByText(/lưu theo tài khoản/)).toBeTruthy();
+        expect(await screen.findByText(/được lưu trong tài khoản/)).toBeTruthy();
         expect(document.documentElement.dataset.theme).toBe('dark');
         cleanup();
         renderAppCoTaiKhoan('/cai-dat/viec-hoc');
@@ -82,7 +82,7 @@ describe('TaiKhoanProvider', () => {
             'PUT /api/v1/toi/cai-dat': (b) => ({ json: { data: { ...toiMau().settings, ...(b as object) } } }),
         });
         renderAppCoTaiKhoan('/cai-dat/hien-thi');
-        await screen.findByText(/lưu theo tài khoản/);
+        await screen.findByText(/được lưu trong tài khoản/);
         vi.useFakeTimers();
         fireEvent.click(screen.getByRole('radio', { name: 'Tối' }));
         fireEvent.click(screen.getByRole('radio', { name: 'Lớn' }));
@@ -101,9 +101,9 @@ describe('TaiKhoanProvider', () => {
             'PUT /api/v1/toi/cai-dat': () => ({ status: 500, json: { message: 'Server Error' } }),
         });
         renderAppCoTaiKhoan('/cai-dat/hien-thi');
-        await screen.findByText(/lưu theo tài khoản/);
+        await screen.findByText(/được lưu trong tài khoản/);
         fireEvent.click(screen.getByRole('radio', { name: 'Tối' }));
-        expect(await screen.findByText(/Chưa lưu được lên tài khoản/, {}, { timeout: 2000 })).toBeTruthy();
+        expect(await screen.findByText(/Chưa lưu được vào tài khoản/, {}, { timeout: 2000 })).toBeTruthy();
         expect(document.documentElement.dataset.theme).toBe('dark');
     });
 
@@ -127,7 +127,7 @@ describe('TaiKhoanProvider', () => {
         expect(document.documentElement.dataset.theme).toBe('dark');
 
         await act(async () => traToi());
-        await screen.findByText(/lưu theo tài khoản/);
+        await screen.findByText(/được lưu trong tài khoản/);
         expect(document.documentElement.dataset.theme).toBe('dark');
         await vi.waitFor(() => expect(goi.filter((g) => g.method === 'PUT').map((g) => g.body)).toEqual([{ theme: 'dark' }]), { timeout: 2000 });
     });
@@ -139,7 +139,7 @@ describe('TaiKhoanProvider', () => {
             'PUT /api/v1/toi/cai-dat': (b) => ({ json: { data: { ...toiMau().settings, ...(b as object) } } }),
         });
         renderAppCoTaiKhoan('/cai-dat/hien-thi');
-        await screen.findByText(/lưu theo tài khoản/);
+        await screen.findByText(/được lưu trong tài khoản/);
         expect(document.documentElement.dataset.theme).toBe('dark');
         await vi.waitFor(() => expect(goi.filter((g) => g.method === 'PUT').map((g) => g.body)).toEqual([{ theme: 'dark' }]), { timeout: 2000 });
         await vi.waitFor(() => expect(window.localStorage.getItem(CHO_KEY)).toBeNull());
@@ -148,7 +148,7 @@ describe('TaiKhoanProvider', () => {
     it('rời trang ngay sau khi đổi: gửi luôn bằng keepalive, không chờ', async () => {
         const goi = giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau() } }) });
         renderAppCoTaiKhoan('/cai-dat/hien-thi');
-        await screen.findByText(/lưu theo tài khoản/);
+        await screen.findByText(/được lưu trong tài khoản/);
         fireEvent.click(screen.getByRole('radio', { name: 'Tối' }));
         expect(JSON.parse(window.localStorage.getItem(CHO_KEY) ?? 'null')).toEqual({ theme: 'dark' });
         window.dispatchEvent(new Event('pagehide'));
@@ -164,7 +164,7 @@ describe('TaiKhoanProvider', () => {
         renderAppCoTaiKhoan('/cai-dat/hien-thi');
         await vi.waitFor(() => expect(fetchGia).toHaveBeenCalled());
         await act(async () => {});
-        expect(screen.getByText('Cài đặt lưu trên trình duyệt này.')).toBeTruthy();
+        expect(screen.getByText('Cài đặt được lưu trên trình duyệt này.')).toBeTruthy();
         expect(screen.queryByRole('heading', { name: 'Tài khoản' })).toBeNull();
     });
 });

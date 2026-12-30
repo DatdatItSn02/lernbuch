@@ -1,9 +1,9 @@
 <?php
 
 return [
-    'reset' => 'Đã đặt mật khẩu mới. Đăng nhập bằng mật khẩu này.',
-    'sent' => 'Nếu email này có tài khoản, link đặt lại mật khẩu sẽ tới trong vài phút. Xem cả mục Thư rác.',
-    'throttled' => 'Bạn vừa yêu cầu rồi. Chờ một chút rồi thử lại.',
-    'token' => 'Link đặt lại mật khẩu đã hết hạn hoặc đã dùng rồi. Yêu cầu link mới.',
-    'user' => 'Nếu email này có tài khoản, link đặt lại mật khẩu sẽ tới trong vài phút. Xem cả mục Thư rác.',
+    'reset' => 'Đã đặt mật khẩu mới. Bạn đăng nhập bằng mật khẩu này nhé.',
+    'sent' => 'Nếu email này đã đăng ký, bạn sẽ nhận được link đặt lại mật khẩu trong vài phút. Nhớ xem cả mục Thư rác.',
+    'throttled' => 'Bạn vừa gửi yêu cầu rồi. Chờ một chút rồi thử lại nhé.',
+    'token' => 'Link đặt lại mật khẩu đã hết hạn hoặc đã được dùng. Bạn yêu cầu link mới nhé.',
+    'user' => 'Nếu email này đã đăng ký, bạn sẽ nhận được link đặt lại mật khẩu trong vài phút. Nhớ xem cả mục Thư rác.',
 ];

@@ -106,7 +106,7 @@ describe('câu khoá học', () => {
         expect(document.querySelector('[role="status"]')?.textContent ?? '').not.toContain('Chưa đúng');
         key('Enter');
 
-        expect(await screen.findByText('Hãy nói to câu trả lời, rồi xem bài mẫu.')).toBeTruthy();
+        expect(await screen.findByText('Bạn nói to câu trả lời rồi xem bài mẫu.')).toBeTruthy();
         expect(screen.queryByRole('textbox')).toBeNull();
         key('Enter');
         expect(screen.getByText('Ví dụ')).toBeTruthy();
@@ -136,7 +136,7 @@ describe('câu khoá học', () => {
         o = await screen.findByRole('textbox', { name: 'Câu trả lời' });
         fireEvent.change(o, { target: { value: "Wie geht's dir?" } });
         fireEvent.keyDown(o, { key: 'Enter' });
-        expect(screen.getByText('Máy không chấm chắc được câu này. So với đáp án mẫu:')).toBeTruthy();
+        expect(screen.getByText('Câu này máy chưa chấm chắc được. Bạn so với đáp án mẫu nhé:')).toBeTruthy();
         key('Enter');
         expect(screen.getByRole('button', { name: 'Tôi làm đúng' })).toBeTruthy();
         fireEvent.click(screen.getByRole('button', { name: 'Tôi làm đúng' }));
@@ -154,7 +154,7 @@ describe('câu khoá học', () => {
         fireEvent.keyDown(o, { key: 'Enter' });
         key('Enter');
 
-        expect(await screen.findByRole('heading', { level: 1, name: 'Đúng ngay lần đầu 2/3 câu.' })).toBeTruthy();
+        expect(await screen.findByRole('heading', { level: 1, name: 'Bạn làm đúng ngay lần đầu 2/3 câu.' })).toBeTruthy();
         await waitFor(() => expect(ketQuaGui(goi)).toHaveLength(1));
         expect(ketQuaGui(goi)[0].items).toEqual([
             { id: 21, answer: 'Wie heißt du' },

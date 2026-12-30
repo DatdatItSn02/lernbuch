@@ -71,7 +71,7 @@ describe('Lộ trình học', () => {
         expect(within(kn).getByRole('rowheader', { name: 'Ngữ pháp' })).toBeTruthy();
         expect(within(kn).getAllByText('Nội dung A1')).toHaveLength(2);
         expect(within(kn).getByText('1/2')).toBeTruthy();
-        expect(screen.getByText(/Đây không phải chứng nhận trình độ/)).toBeTruthy();
+        expect(screen.getByText(/không phải chứng nhận trình độ/)).toBeTruthy();
         expect(container.textContent).not.toMatch(/Trình độ:|bạn đã đạt/i);
     });
 
@@ -93,7 +93,7 @@ describe('Lộ trình học', () => {
         hong = true;
         fireEvent.change(screen.getByLabelText('Nhánh'), { target: { value: 'daily' } });
         expect(await screen.findByRole('alert')).toBeTruthy();
-        expect(screen.getByRole('alert').textContent).toBe('Chưa đổi được nhánh. Thử lại.');
+        expect(screen.getByRole('alert').textContent).toBe('Chưa đổi được nhánh, bạn thử lại nhé.');
         await waitFor(() => expect((screen.getByLabelText('Nhánh') as HTMLSelectElement).value).toBe('exam'));
     });
 

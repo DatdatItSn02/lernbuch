@@ -44,7 +44,7 @@ test('Bài tập → Đề luyện → làm đề ở chế độ thi, AI chấm
     await expect(page.locator('[data-phan-thi]').getByRole('listitem')).toHaveText(['LesenĐọc', 'HörenNghe', 'SchreibenViết', 'SprechenNói']);
     await expect(page.getByText('Cả đề 20 phút')).toBeVisible();
     await expect(page.getByText('Đạt từ 60%')).toBeVisible();
-    await expect(page.getByText('Hết giờ thì bài tự nộp.')).toBeVisible();
+    await expect(page.getByText('Hết giờ, bài sẽ tự động nộp.')).toBeVisible();
     await expect(page.getByText('Viết và Nói do AI chấm sau khi bạn nộp.')).toBeVisible();
     await expect(page.getByRole('button', { name: /^Bắt đầu thi/ })).toBeEnabled({ timeout: 20_000 });
     await kiemMan(page, info, 'g5-bia');
@@ -61,7 +61,7 @@ test('Bài tập → Đề luyện → làm đề ở chế độ thi, AI chấm
     await expect(page.getByRole('button', { name: 'Kiểm tra' })).toHaveCount(0);
     await expect(page.getByRole('link', { name: /Bài khác|Về đề thi/ })).toHaveCount(0);
     await kiemMan(page, info, 'g5-doc');
-    await nopPhanThi(page, 'Đọc', { nhac: 'Bạn đã làm đủ. Nộp rồi thì không quay lại phần này được.' });
+    await nopPhanThi(page, 'Đọc', { nhac: 'Bạn đã làm đủ. Nộp rồi thì bạn không quay lại phần này được nữa.' });
 
     // Nghe: bài kiểu file, trong đề máy đọc lời thoại hai lần rồi thôi; đồng hồ của cả đề chạy tiếp, không về 20:00
     await expect(page.getByText('Đã nộp phần Đọc')).toBeVisible({ timeout: 20_000 });
@@ -81,7 +81,7 @@ test('Bài tập → Đề luyện → làm đề ở chế độ thi, AI chấm
     await chonCau(page, 1, 'einen Kaffee');
     await chonCau(page, 2, 'Morgen');
     await kiemMan(page, info, 'g5-nghe');
-    await nopPhanThi(page, 'Nghe', { nhac: 'Bạn đã làm đủ. Nộp rồi thì không quay lại phần này được.' });
+    await nopPhanThi(page, 'Nghe', { nhac: 'Bạn đã làm đủ. Nộp rồi thì bạn không quay lại phần này được nữa.' });
 
     // Viết: bài không có "deshalb" (AI giả 16/20); gửi AI chấm lúc nộp phần Viết, điểm chỉ hiện ở trang kết quả
     await expect(page.getByText('Đã nộp phần Nghe')).toBeVisible({ timeout: 20_000 });
@@ -99,7 +99,7 @@ test('Bài tập → Đề luyện → làm đề ở chế độ thi, AI chấm
     await expect(page.getByText('Đã nộp phần Viết')).toBeVisible({ timeout: 20_000 });
     await batDauPhanThi(page, 'Sprechen', 'Nói');
     const khoi = page.locator('[data-khoi-ghi]');
-    await expect(khoi.getByText('Chỉ ghi một lần. Bạn nói tới đâu, chữ app nghe được hiện tới đó.')).toBeVisible();
+    await expect(khoi.getByText('Chỉ ghi một lần. Bạn nói đến đâu, phần chữ hiện đến đó.')).toBeVisible();
     await kiemMan(page, info, 'g5-noi-cho');
     await khoi.getByRole('button', { name: 'Ghi âm' }).click();
     await expect(khoi).toHaveAttribute('data-o', 'ghi');

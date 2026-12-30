@@ -220,12 +220,12 @@ describe("Nói dài", () => {
     it("không nhận giọng được: giải thích, đồng hồ bấm tay, không có nút nói; micro bị từ chối báo lỗi", async () => {
         vi.mocked(coNhanGiong).mockReturnValue(false);
         mo();
-        expect(await screen.findByText(/không chép được lời nói/)).toBeTruthy();
+        expect(await screen.findByText(/không chuyển được lời nói thành chữ/)).toBeTruthy();
         expect(
             screen.queryByRole("button", { name: "Bắt đầu nói" }),
         ).toBeNull();
         fireEvent.click(
-            screen.getByRole("button", { name: "Bắt đầu đồng hồ" }),
+            screen.getByRole("button", { name: "Bắt đầu tính giờ" }),
         );
         expect(screen.getByRole("timer").textContent).toBe("0:00");
     });

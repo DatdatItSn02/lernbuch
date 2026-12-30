@@ -199,7 +199,7 @@ describe('Lời thoại', () => {
 
     it('bài không mốc: chỉ có chữ, câu báo, không nút, phím không ăn', async () => {
         await mo({ timed: false });
-        expect(screen.getByText('Bài này không có mốc thời gian nên không chạy theo từng câu được.')).toBeTruthy();
+        expect(screen.getByText('Bài này không có mốc thời gian nên không nghe theo từng câu được.')).toBeTruthy();
         expect(ds().getAllByRole('listitem')).toHaveLength(3);
         expect(screen.queryByRole('button', { name: /Nghe từ câu/ })).toBeNull();
         expect(screen.queryByRole('button', { name: 'Phát' })).toBeNull();

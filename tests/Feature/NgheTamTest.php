@@ -141,7 +141,7 @@ it('chạm trần tháng của chữ tạm: 429, không gọi Azure; lượt ch�
     chamGia()->daNhan = [];
 
     ngheTam($this->de, wav64())->assertStatus(429)->assertJsonPath('code', 'nghe_tam_tam_tat')
-        ->assertJsonPath('message', 'Chữ nghe được đang tạm tắt. App vẫn ghi âm và chấm như thường.');
+        ->assertJsonPath('message', 'Phần hiện chữ khi nói đang tạm tắt. App vẫn ghi âm và chấm như thường.');
     expect(chamGia()->daNhan)->toBe([]);
     $this->postJson("/api/v1/noi/{$this->de}/nop", ['audio' => wav64()])->assertCreated();
 

@@ -49,7 +49,7 @@ describe('Làm bài khi mất mạng (mục 12)', () => {
         await datBo('bt-LB3', [CAU_LB3[1]]);
         const goi = giaApi({ 'GET /api/v1/bai-tap/phien': matMang, 'POST /api/v1/bai-tap/ket-qua': matMang, 'GET /api/v1/bai-tap': () => ({ json: { data: DS_BAI_TAP } }) });
         renderApp('/bai-tap/lam?bo=bt-LB3&n=3');
-        expect(await screen.findByText('Không có mạng: đang làm bản đã tải. Kết quả sẽ tự gửi khi có mạng.')).toBeTruthy();
+        expect(await screen.findByText('Đang mất mạng, bạn làm trên bản đã tải. Kết quả sẽ tự gửi khi có mạng.')).toBeTruthy();
         fireEvent.click(await screen.findByRole('button', { name: 'Xem đáp án' }));
         fireEvent.keyDown(window, { key: 'Enter' });
         fireEvent.click(await screen.findByRole('button', { name: 'Xem đáp án' }));
@@ -178,7 +178,7 @@ describe('Cài đặt → Học khi mất mạng (mục 14)', () => {
         const { phan } = await moPhan();
         expect(within(phan).getByText('Trên máy này: 1 chủ đề (2 thẻ), 1 chương ngữ pháp.')).toBeTruthy();
         expect(within(phan).queryByText(/Đang dùng khoảng/)).toBeNull();
-        const cong = within(phan).getByRole('switch', { name: 'Tự tải chủ đề đang học' }) as HTMLInputElement;
+        const cong = within(phan).getByRole('switch', { name: 'Tự động tải chủ đề đang học' }) as HTMLInputElement;
         expect(cong.checked).toBe(true);
         fireEvent.click(cong);
         expect(window.localStorage.getItem(KHOA_TU_TAI)).toBe('0');
@@ -213,12 +213,12 @@ describe('Cài đặt → Học khi mất mạng (mục 14)', () => {
     it('Xoá tất cả có bước xác nhận; Huỷ thì không xoá; Xoá thì xoá chủ đề, chương và hai kho', async () => {
         const { phan } = await moPhan();
         await (await caches.open(KHO_TAI)).put('/api/v1/ngu-phap', new Response('{}'));
-        fireEvent.click(within(phan).getByRole('button', { name: 'Xoá tất cả đã tải' }));
+        fireEvent.click(within(phan).getByRole('button', { name: 'Xoá mọi nội dung đã tải' }));
         expect(within(phan).getByText(/Xoá mọi chủ đề và chương đã tải khỏi máy này\?/)).toBeTruthy();
         fireEvent.click(within(phan).getByRole('button', { name: 'Huỷ' }));
         expect((await cacGoi()).length).toBe(1);
 
-        fireEvent.click(within(phan).getByRole('button', { name: 'Xoá tất cả đã tải' }));
+        fireEvent.click(within(phan).getByRole('button', { name: 'Xoá mọi nội dung đã tải' }));
         fireEvent.click(within(phan).getByRole('button', { name: 'Xoá' }));
         expect(await within(phan).findByText('Đã xoá.')).toBeTruthy();
         expect(await cacGoi()).toEqual([]);
@@ -234,7 +234,7 @@ describe('Cài đặt → Học khi mất mạng (mục 14)', () => {
             'PUT /api/v1/the/5/so-tay': () => ({ json: { data: {} } }),
             'POST /api/v1/bai-tap/ket-qua': () => ({ json: { data: { coins: 0, too_fast: false } } }),
         });
-        expect(within(phan).getByText('Đang chờ gửi: 0 lượt chấm, 1 kết quả bài tập, 1 thay đổi.')).toBeTruthy();
+        expect(within(phan).getByText('Đang chờ gửi: 0 lượt học, 1 kết quả bài tập, 1 thay đổi.')).toBeTruthy();
         fireEvent.click(within(phan).getByRole('button', { name: 'Gửi ngay' }));
         await waitFor(() => expect(within(phan).queryByText(/Đang chờ gửi/)).toBeNull());
         expect(goi.map((g) => `${g.method} ${g.url}`)).toEqual(expect.arrayContaining(['PUT /api/v1/the/5/so-tay', 'POST /api/v1/bai-tap/ket-qua']));

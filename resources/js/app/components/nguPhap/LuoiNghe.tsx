@@ -71,6 +71,9 @@ export const docTuAm = (x: string) =>
         .replace(/\s*\(.*\)$/, '')
         .trim();
 
+/** Bảng ba cột mà cột cuối là ví dụ tiếng Đức. Cột cuối là nghĩa hay chỗ nhấn ("Meaning", "Stress") thì để nguyên bảng: đọc tiếng Anh bằng giọng Đức là sai. */
+export const laBangAm = (b: Pick<BangMau, 'dau'>) => b.dau?.length === 3 && /^(?:Examples?|Beispiele?|Ví dụ|Say it like|Đọc như)/i.test(chuTron(b.dau[2] ?? ''));
+
 /** Bảng phát âm (cách viết, âm, ví dụ): mỗi âm một ô; ví dụ là các nút nghe (30/12: ô trắng gọn, không còn nền màu). */
 export function LuoiAm({ b }: { b: Pick<BangMau, 'hang'> }) {
     const { dang, phat, loi } = useNghe();

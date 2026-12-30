@@ -184,10 +184,13 @@ export function VietLai({ de }: { de: DeVietChiTiet }) {
                             <DuoiO oId={`${id}-${c.id}`} giaTri={tl[c.id] ?? ""} khoa={moMau} />
                             {moMau && (
                                 <div className="mt-2">
-                                    <p className="text-label text-ink-2">
-                                        {t("baiViet.cauMau")}:{" "}
-                                        <span lang="de">{c.sample}</span>
-                                    </p>
+                                    <div className="flex items-center gap-2">
+                                        <p className="min-w-0 flex-1 text-label text-ink-2">
+                                            {t("baiViet.cauMau")}:{" "}
+                                            <span lang="de">{c.sample}</span>
+                                        </p>
+                                        <AudioButton text={c.sample} label={t("nghe.ngheCauDung")} iconOnly />
+                                    </div>
                                     <fieldset className="mt-1">
                                         <legend className="text-label font-semibold">
                                             {t("baiViet.tuKiem")}

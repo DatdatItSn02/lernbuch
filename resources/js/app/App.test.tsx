@@ -24,7 +24,7 @@ describe('App: điều hướng', () => {
     it('mất mạng thì báo ngay dưới thanh trên cùng (vẫn học được chủ đề đã tải); có mạng lại thì ẩn', () => {
         const coMang = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
         renderApp('/chu-de');
-        const bao = 'Không có mạng: vẫn học được chủ đề đã tải về máy; lượt chấm sẽ tự gửi khi có mạng.';
+        const bao = 'Đang mất mạng. Bạn vẫn học được các chủ đề đã tải về máy, kết quả sẽ tự gửi khi có mạng.';
         expect(screen.getByText(bao).closest('[role="status"]')).toBeTruthy();
 
         coMang.mockReturnValue(true);
@@ -59,7 +59,7 @@ describe('App: điều hướng', () => {
     it('trang học và lượt làm bài không có thanh điều hướng', () => {
         renderApp('/hoc');
         expect(screen.queryByRole('navigation', { name: 'Điều hướng chính' })).toBeNull();
-        expect(screen.getByRole('button', { name: 'Thoát phiên học (Esc)' })).toBeTruthy();
+        expect(screen.getByRole('button', { name: 'Thoát buổi học (Esc)' })).toBeTruthy();
         renderApp('/bai-tap/lam');
         renderApp('/bai-tap/dien-cau');
         renderApp('/bai-tap/chia-dong-tu');

@@ -147,10 +147,10 @@ for (const theme of ['light', 'dark'] as const) {
         await kiemMan(page, 'trang-chu-de-loc');
         await chupDu(page, info, `l-trang-chu-de-loc-${duoi}`);
         await page.getByRole('button', { name: 'Đóng và bỏ lọc' }).click();
-        await page.getByRole('button', { name: 'Che nghĩa để tự kiểm' }).click();
+        await page.getByRole('button', { name: 'Che nghĩa để tự kiểm tra' }).click();
         await kiemMan(page, 'trang-chu-de-che');
         await chupDu(page, info, `l-trang-chu-de-che-${duoi}`);
-        await page.getByRole('button', { name: 'Che nghĩa để tự kiểm' }).click();
+        await page.getByRole('button', { name: 'Che nghĩa để tự kiểm tra' }).click();
 
         await page.getByRole('link', { name: 'das Brötchen', exact: true }).click();
         await expect(page.locator('h1')).toHaveText('das Brötchen');
@@ -489,7 +489,7 @@ test('Chủ đề (đợt 27g): vuốt dải bìa (điện thoại) hay chọn �
     await expect(page.getByRole('link', { name: 'Học từ: Am Arbeitsplatz' })).toBeVisible();
     if (info.project.name === 'dien-thoai') {
         // Bìa đang chọn nằm giữa màn; vuốt sang bìa kế thì tên và danh sách đổi theo
-        const dai = page.getByRole('group', { name: 'Các mục, vuốt ngang để đổi' });
+        const dai = page.getByRole('group', { name: 'Các mục, vuốt ngang để chuyển' });
         const giua = await dai.locator('[aria-current]').evaluate((e) => {
             const r = e.getBoundingClientRect();
             return Math.abs(r.left + r.width / 2 - window.innerWidth / 2);
@@ -624,7 +624,7 @@ test('Luyện tập L: lưới ô ảnh; thư viện Đọc, Viết, Nói, Đề
     await doiCap('A1', /^A2/);
     await expect(vung.getByRole('link')).toHaveCount(1);
     await expect(vung.getByRole('link', { name: /^Neue Fahrradwege/ })).toBeVisible();
-    await doiCap('A2', /^Mọi cấp$/);
+    await doiCap('A2', /^Mọi trình độ$/);
     await expect(vung.getByRole('link')).toHaveCount(5);
     await expect(vung.getByRole('heading', { level: 3 })).toHaveText(['A1', 'A2', 'B1']);
 
@@ -646,7 +646,7 @@ test('Luyện tập L: lưới ô ảnh; thư viện Đọc, Viết, Nói, Đề
     }
 
     await page.goto('/app/nghe');
-    const them = page.getByRole('button', { name: 'Thêm đường dẫn' });
+    const them = page.getByRole('button', { name: 'Thêm link' });
     await them.click();
     await expect(page.getByRole('textbox', { name: 'Link YouTube' })).toBeFocused();
     await kiemMan(page, 'nghe-l-320');
@@ -770,7 +770,7 @@ test.describe('trang công khai ở giao diện L', () => {
     });
 });
 
-// Đợt 12 (docs/viec-giao-dien-l-dot-12.md, mục 2.4): màn Xong phiên có ảnh ăn mừng. Phiên rút còn 2 thẻ, lượt chấm không tới
+// Đợt 12 (docs/viec-giao-dien-l-dot-12.md, mục 2.4): màn Hoàn thành buổi học có ảnh ăn mừng. Phiên rút còn 2 thẻ, lượt chấm không tới
 // máy chủ (trả lời giả), nên không đổi tiến độ của người học thử dùng chung.
 async function phienHaiThe(page: Page) {
     await page.route('**/api/v1/hoc/phien*', async (r) => {
@@ -795,13 +795,13 @@ async function hocHaiThe(page: Page) {
         await expect(page.getByRole('group', { name: 'Tự chấm' })).toBeVisible();
         await page.keyboard.press('3');
     }
-    await expect(page.getByRole('heading', { level: 1, name: /Xong phiên|Xong chủ đề/ })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: /Hoàn thành buổi học|Xong chủ đề/ })).toBeVisible();
 }
 
 for (const theme of ['light', 'dark'] as const) {
     const duoi = theme === 'light' ? 'sang' : 'toi';
 
-    test(`Xong phiên L (${duoi}): ảnh ăn mừng, ba ô số, không thanh tiến độ; đạt WCAG, không tràn ở 320px`, async ({ page }, info) => {
+    test(`Hoàn thành buổi học L (${duoi}): ảnh ăn mừng, ba ô số, không thanh tiến độ; đạt WCAG, không tràn ở 320px`, async ({ page }, info) => {
         await page.addInitScript((t) => {
             window.localStorage.setItem('lernbuch.caidat.v1', JSON.stringify({ theme: t }));
             window.localStorage.setItem('lernbuch.caidat.cho', JSON.stringify({ theme: t }));
@@ -825,7 +825,7 @@ for (const theme of ['light', 'dark'] as const) {
     });
 }
 
-test('Xong phiên L: giấy màu rơi khi không giảm chuyển động rồi tự biến mất', async ({ page }) => {
+test('Hoàn thành buổi học L: giấy màu rơi khi không giảm chuyển động rồi tự biến mất', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     // Test khác có thể bật Giảm chuyển động ở tài khoản dùng chung: ở đây đọc như đang tắt
     await page.route('**/api/v1/toi', async (r) => {

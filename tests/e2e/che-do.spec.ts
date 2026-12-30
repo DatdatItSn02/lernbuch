@@ -120,7 +120,7 @@ async function latVaCham(page: Page, phim: '1' | '2' | '3' | '4') {
 
 // Đợt 12: tổng kết là ảnh ăn mừng và ba ô số (chữ đọc cho trình đọc màn hình); số thẻ theo cách chấm nằm trong mục gập "n thẻ lên chặng mới"
 async function xongPhien(page: Page, tongKet: string, theoCach: string) {
-    await expect(page.getByRole('heading', { name: 'Xong phiên' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Hoàn thành buổi học' })).toBeVisible();
     const [, so, len] = /^Đã học (\d+) từ mới\. (\d+) thẻ lên mức\.$/.exec(tongKet) ?? [];
     await expect(page.getByText(`${so} thẻ đã học`, { exact: true })).toHaveCount(1);
     await page.locator('[data-len-chang] summary').filter({ hasText: `${len} thẻ lên chặng mới` }).click();
@@ -183,10 +183,10 @@ test('Flashcard: Space lật, 1–4 chấm, P, S, E nghe, ← → xem lại, Esc
     // ← xem lại hai thẻ vừa chấm (đang xem lại thì phím chấm không có tác dụng), → về thẻ đang học
     await page.keyboard.press('ArrowLeft');
     await expect(tu).toHaveText('das Mehl');
-    await expect(trangThai).toContainText('Đang xem lại thẻ đã chấm: Dễ');
+    await expect(trangThai).toContainText('Đang xem lại thẻ đã học: Dễ');
     await page.keyboard.press('ArrowLeft');
     await expect(tu).toHaveText('das Brot');
-    await expect(trangThai).toContainText('Đang xem lại thẻ đã chấm: Khó');
+    await expect(trangThai).toContainText('Đang xem lại thẻ đã học: Khó');
     await page.keyboard.press('3');
     await page.keyboard.press('ArrowRight');
     await expect(tu).toHaveText('das Mehl');

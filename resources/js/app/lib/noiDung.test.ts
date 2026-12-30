@@ -23,7 +23,7 @@ describe('noiDung: hàm phụ', () => {
         expect(tenLoaiTu('adj_adv')).toBe('tính từ / trạng từ');
         expect(tenLoaiTu('ma-la')).toBe('khác');
         expect(tenLoaiTu(null)).toBe('');
-        expect([tenCap(1), tenCap(4), tenCap(6), tenCap(0)]).toEqual(['A1', 'B2', 'C2', 'Chưa xếp cấp']);
+        expect([tenCap(1), tenCap(4), tenCap(6), tenCap(0)]).toEqual(['A1', 'B2', 'C2', 'Chưa xếp trình độ']);
         expect(demThe('vocab', 8691)).toBe('8.691 từ');
         expect(demThe('comm', 951)).toBe('951 câu');
         expect(demThe('pattern', 1)).toBe('1 câu');

@@ -36,7 +36,7 @@ it('tiếng Việt: tiêu đề có số tiền và mã, giờ theo múi giờ n
 
     expect($tieuDe)->toBe('Lernbuch đã nhận 1.188.000 đ: biên nhận LB2612091234')
         ->and($than)->toContain('Mã biên nhận: LB2612091234')->toContain('Ngày: 09/12/2026 10:00')->toContain('Tài khoản: hoc@thu.vn')
-        ->toContain('Hình thức: Chuyển khoản ngân hàng')->toContain('Tổng đã trả: 1.188.000 đ')->toContain('Bạn dùng được tới ')
+        ->toContain('Hình thức: Chuyển khoản ngân hàng')->toContain('Tổng đã trả: 1.188.000 đ')->toContain('Bạn dùng được đến ')
         ->and($html)->toContain('<h1')->toContain('Đã nhận thanh toán')->toContain('1.188.000 đ')->toContain('alt="Lernbuch"')
         ->toContain('href="'.url('/app/don/'.$d->public_id).'"')->toContain('chưa phải hoá đơn')->toContain('max-width:560px')
         ->and($chu)->toContain('Mã biên nhận: LB2612091234')->toContain('Xem biên nhận: '.url('/app/don/'.$d->public_id))

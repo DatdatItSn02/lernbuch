@@ -141,7 +141,7 @@ it('sai mật khẩu 5 lần thì lần thứ 6 bị chặn tạm, kể cả đ�
 
     $this->from('/dang-nhap')->post('/dang-nhap', ['email' => 'lan@example.com', 'password' => 'password'])
         ->assertSessionHasErrors('email');
-    expect(session('errors')->first('email'))->toContain('Thử lại sau');
+    expect(session('errors')->first('email'))->toContain('Hãy thử lại sau');
     $this->assertGuest();
     expect(DB::table('login_events')->where('event', 'failed')->count())->toBe(5)
         ->and(DB::table('login_events')->where('event', 'locked')->where('email', 'lan@example.com')->exists())->toBeTrue();

@@ -76,7 +76,7 @@ describe('thanh nhập', () => {
 
         render(<Man haiO />);
         act(() => o().focus());
-        fireEvent.click(nutThanh('Ô tiếp'));
+        fireEvent.click(nutThanh('Ô tiếp theo'));
         expect(document.activeElement).toBe(screen.getByRole('textbox', { name: 'ô hai' }));
         fireEvent.click(nutThanh('Xong'));
         // Ẩn sau một nhịp để cú bấm vào nút khác không bị màn xê dịch làm trượt

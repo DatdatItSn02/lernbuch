@@ -2,7 +2,7 @@ import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useDemLen } from './demLen';
 
-// Giao diện L, đợt 12: số đếm lên ở màn Xong phiên.
+// Giao diện L, đợt 12: số đếm lên ở màn Hoàn thành buổi học.
 describe('useDemLen', () => {
     beforeEach(() => vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame', 'performance'] }));
     afterEach(() => {

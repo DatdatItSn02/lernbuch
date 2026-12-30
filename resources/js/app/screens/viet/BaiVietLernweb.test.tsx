@@ -1,10 +1,13 @@
 // Đức–Anh đợt 5: đề viết theo bảng tiêu chí (mức, điểm lẻ, luật 0 điểm), đề biểu mẫu, đề viết lại câu; dữ liệu tự viết.
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { kiemOGoDuc } from "../../../test/goDuc";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { META, SAN_SANG } from "../../../test/aiGia";
 import { giaApi, toiMau, type Tuyen } from "../../../test/fakeApi";
+import { fakeSpeech } from "../../../test/fakeSpeech";
 import { renderAppCoTaiKhoan } from "../../../test/render";
+
+afterEach(() => vi.unstubAllGlobals());
 
 const QUOTA = { limit: 10, used: 0, reset_at: 0 };
 const CHUNG = {
@@ -99,10 +102,20 @@ describe("Đề theo bảng tiêu chí", () => {
             ).getByText("B · 7,5/10"),
         ).toBeTruthy();
         expect(screen.getByText(/không phải điểm thi chính thức/)).toBeTruthy();
-        expect(screen.queryByText(/0 điểm theo luật/)).toBeNull();
+        expect(screen.queryByText(/được 0 điểm/)).toBeNull();
         expect(goi.find((g) => g.method === "POST")?.body).toEqual({
             text: "Hallo deshalb.",
         });
+    });
+
+    it("30/12 bài mẫu nghe được từng câu; đề không có bài mẫu thì không có nút", async () => {
+        const giong = fakeSpeech();
+        mo({ kind: "free", sample: "Liebe Anna, danke für deine Mail. Ich komme gern." });
+        fireEvent.click(await screen.findByText(/^Xem bài mẫu/));
+        fireEvent.click(screen.getByRole("button", { name: "Nghe bài mẫu" }));
+        await waitFor(() => expect(giong.spoken[0]?.text).toBe("Liebe Anna, danke für deine Mail."));
+        giong.finish();
+        await waitFor(() => expect(giong.spoken.at(-1)?.text).toBe("Ich komme gern."));
     });
 
     it("bài bị luật 0 điểm", async () => {
@@ -123,7 +136,7 @@ describe("Đề theo bảng tiêu chí", () => {
         });
         fireEvent.click(await screen.findByRole("button", { name: /^Kết quả \d/ }));
         expect(
-            await screen.findByText(/0 điểm theo luật của kỳ thi/),
+            await screen.findByText(/Theo quy định của kỳ thi, bài này được 0 điểm/),
         ).toBeTruthy();
         expect(screen.getByText("Telc B1")).toBeTruthy();
     });
@@ -145,7 +158,7 @@ describe("Đề theo bảng tiêu chí", () => {
             submissions: [{ id: 31, attempt: 1, created_at: 1765000000, words: 70, score: 16, max: 20 }],
         });
         fireEvent.click(await screen.findByRole("button", { name: /^Kết quả \d/ }));
-        expect(await screen.findByText("Theo thang của kỳ thi: B1 (15–20 điểm)")).toBeTruthy();
+        expect(await screen.findByText("Theo thang điểm của kỳ thi: B1 (15–20 điểm)")).toBeTruthy();
     });
 
     it("đợt 8: điểm ngoài mọi mức của thang thì không hiện dòng mức", async () => {
@@ -216,7 +229,7 @@ describe("Đề biểu mẫu", () => {
         });
         fireEvent.click(screen.getByRole("button", { name: "Nộp biểu mẫu" }));
         expect((await screen.findByRole("alert")).textContent).toBe(
-            "Điền đủ các ô rồi nộp.",
+            "Bạn điền đủ các ô rồi hãy nộp.",
         );
         expect(goi.some((g) => g.method === "POST")).toBe(false);
 
@@ -321,7 +334,9 @@ describe("Đề viết lại câu", () => {
                 json: { data: kq, meta: {}, quota: QUOTA },
             }),
         });
+        const giong = fakeSpeech();
         expect(await screen.findByText("Viết lại câu")).toBeTruthy();
+        expect(screen.queryByRole("button", { name: "Nghe câu đúng" })).toBeNull();
         expect(screen.getByText("Verspätung").getAttribute("lang")).toBe("de");
         kiemOGoDuc(screen.getByLabelText("Câu viết lại 1"));
         fireEvent.change(screen.getByLabelText("Câu viết lại 1"), {
@@ -331,7 +346,7 @@ describe("Đề viết lại câu", () => {
             screen.getByRole("button", { name: "Xem mẫu và tự chấm" }),
         );
         expect((await screen.findByRole("alert")).textContent).toBe(
-            "Điền đủ các ô rồi nộp.",
+            "Bạn điền đủ các ô rồi hãy nộp.",
         );
         expect(
             screen.queryByText(/Der Zug hatte Verspätung\.$/, {
@@ -346,6 +361,9 @@ describe("Đề viết lại câu", () => {
             screen.getByRole("button", { name: "Xem mẫu và tự chấm" }),
         );
         expect(screen.getByText("Ich brauche Hilfe.")).toBeTruthy();
+        // 30/12: câu mẫu nghe được; trước khi xem mẫu thì không có nút nào
+        fireEvent.click(screen.getAllByRole("button", { name: "Nghe câu đúng" })[1]);
+        await waitFor(() => expect(giong.spoken.map((u) => u.text)).toEqual(["Ich brauche Hilfe."]));
         expect(
             (screen.getByLabelText("Câu viết lại 1") as HTMLTextAreaElement)
                 .readOnly,
@@ -390,7 +408,7 @@ describe("Đề viết lại câu", () => {
         );
         fireEvent.click(screen.getByRole("button", { name: "Lưu kết quả" }));
         expect((await screen.findByRole("alert")).textContent).toBe(
-            "Chưa nộp được, thử lại.",
+            "Chưa nộp được, bạn thử lại nhé.",
         );
         expect(
             (screen.getByLabelText("Câu viết lại 1") as HTMLTextAreaElement)

@@ -64,7 +64,7 @@ describe('NutBaoLoi', () => {
         fireEvent.click(await screen.findByRole('button', { name: 'Báo lỗi' }));
         fireEvent.click(screen.getByRole('radio', { name: 'Khác' }));
         expect(nutGui().disabled).toBe(true);
-        expect(screen.getByText('Chọn Khác thì cần viết mô tả.')).toBeTruthy();
+        expect(screen.getByText('Nếu chọn Khác, bạn hãy viết thêm mô tả.')).toBeTruthy();
         const o = screen.getByLabelText('Mô tả thêm');
         fireEvent.change(o, { target: { value: '   ' } });
         expect(nutGui().disabled).toBe(true);

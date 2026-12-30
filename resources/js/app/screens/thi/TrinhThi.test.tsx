@@ -74,9 +74,9 @@ describe('Trình thi: đi hết một đề', () => {
 
         // Chưa nghe mà nộp: hỏi trước, rồi mới hỏi nộp; câu hỏi nộp ghi rõ câu còn thiếu
         bam('Nộp phần Nghe');
-        expect(within(hoi('Chưa nghe xong phần này')).getByText('Sang phần khác thì Teil 1 không nghe lại được.')).toBeTruthy();
-        bam('Vẫn sang');
-        expect(within(hoi('Nộp phần Nghe?')).getByText('Còn 1 câu chưa trả lời: 2. Nộp rồi thì không quay lại phần này được.')).toBeTruthy();
+        expect(within(hoi('Chưa nghe xong phần này')).getByText('Nếu sang phần khác, bạn sẽ không nghe lại Teil 1 được.')).toBeTruthy();
+        bam('Vẫn chuyển');
+        expect(within(hoi('Nộp phần Nghe?')).getByText('Còn 1 câu chưa trả lời: 2. Nộp rồi thì bạn không quay lại phần này được nữa.')).toBeTruthy();
         bam('Nộp');
 
         // Phần Đọc
@@ -89,7 +89,7 @@ describe('Trình thi: đi hết một đề', () => {
         chon(/Richtig$/, 0);
         chon(/Falsch$/, 1);
         bam('Nộp phần Đọc');
-        expect(within(hoi('Nộp phần Đọc?')).getByText('Bạn đã làm đủ. Nộp rồi thì không quay lại phần này được.')).toBeTruthy();
+        expect(within(hoi('Nộp phần Đọc?')).getByText('Bạn đã làm đủ. Nộp rồi thì bạn không quay lại phần này được nữa.')).toBeTruthy();
         bam('Nộp');
 
         // Phần Viết: biểu mẫu rồi viết tự do
@@ -104,7 +104,7 @@ describe('Trình thi: đi hết một đề', () => {
         fireEvent.change(giay, { target: { value: BAI_VIET } });
         expect(screen.getByText('9 từ · cần khoảng 30')).toBeTruthy();
         bam('Nộp phần Viết');
-        expect(within(hoi('Nộp phần Viết?')).getByText('Chưa làm xong: Teil 1. Nộp rồi thì không quay lại phần này được.')).toBeTruthy();
+        expect(within(hoi('Nộp phần Viết?')).getByText('Chưa làm xong: Teil 1. Nộp rồi thì bạn không quay lại phần này được nữa.')).toBeTruthy();
         bam('Nộp');
 
         // Phần Nói: máy không có micro thì vẫn nói và tự chấm
@@ -199,7 +199,7 @@ describe('Trình thi: trong một phần thi', () => {
         expect(duongDan()).toBe('/de-luyen/9/thi');
         bam('Rời phòng thi');
         bam('Rời đi');
-        expect(await screen.findByText('Bạn đang làm dở: phần Đọc.')).toBeTruthy();
+        expect(await screen.findByText('Bạn đang làm dở phần Đọc.')).toBeTruthy();
         expect(duongDan()).toBe('/de-luyen/9');
         expect(layBai(9)?.tl[2]).toEqual({ 131: 'Richtig' });
         // Làm tiếp: vào lại đúng Teil đang làm, đồng hồ không đặt lại
@@ -220,7 +220,7 @@ describe('Trình thi: trong một phần thi', () => {
     it('hết giờ: phần thi tự nộp với những gì đã làm, báo, rồi sang phần thi sau', async () => {
         const { goi } = await vaoPhong({ man: 'lam', mo: 1, pi: 1, nop: [0], het: { 1: Date.now() - 1000 }, tl: { 2: { 132: 'Falsch' } } });
         expect(await screen.findByRole('heading', { level: 1, name: 'Schreiben' })).toBeTruthy();
-        expect(screen.getByText('Hết giờ. Phần này đã tự nộp.')).toBeTruthy();
+        expect(screen.getByText('Hết giờ, phần này đã được tự động nộp.')).toBeTruthy();
         expect(nopBai(goi)).toEqual([{ attempt: 40, final: false, parts: [{ part: 2, answers: [{ question_id: 132, choice: 'Falsch' }] }] }]);
         expect(layBai(9)).toMatchObject({ nop: [0, 1], mo: 2, man: 'vao', choGui: [] });
     });
@@ -258,7 +258,7 @@ describe('Trình thi: nộp bài gặp trục trặc', () => {
         bam('Nộp phần Đọc');
         bam('Nộp');
         expect(await screen.findByRole('heading', { name: 'Chưa gửi được bài' })).toBeTruthy();
-        expect(screen.getByRole('alert').textContent).toBe('Chưa gửi được, có thể do mạng. Bài của bạn vẫn còn trên máy này.');
+        expect(screen.getByRole('alert').textContent).toBe('Chưa gửi được, có thể do mất mạng. Bài của bạn vẫn còn trên máy này.');
         expect(layBai(9)).toMatchObject({ nop: [0, 1], choGui: [2], mo: 1 });
         hong = false;
         bam('Thử lại');
@@ -413,7 +413,7 @@ describe('Trình thi: AI chấm Viết và Nói', () => {
         bam('Nộp');
         expect(await screen.findByRole('heading', { level: 1, name: 'AI đang chấm bài viết' })).toBeTruthy();
         expect(screen.getByText('Nghe và Đọc đã chấm xong.')).toBeTruthy();
-        expect(screen.getByText('Mất chừng nửa phút. Bạn cứ để màn này mở.').getAttribute('role')).toBe('status');
+        expect(screen.getByText('Mất khoảng nửa phút. Bạn cứ để trang này mở nhé.').getAttribute('role')).toBe('status');
         expect([...document.querySelectorAll<HTMLElement>('[data-tam-giay] li')].map((li) => [li.textContent, li.dataset.o])).toEqual([['Schreiben · Teil 2', 'cho']]);
         expect(nopBai(goi).some((l) => l.final)).toBe(false);
         expect(screen.queryByRole('timer')).toBeNull();
@@ -455,7 +455,7 @@ describe('Trình thi: AI chấm Viết và Nói', () => {
         await vaoPhong({ ...cuoiNoi, man: 'ai', nop: [0, 1, 2, 3], tl: { 4: { text: BAI_VIET } }, ghi: { 5: 12 }, ai: { 4: 'cho', 5: 'cho' } }, { ai: true, may });
         expect(await screen.findByRole('heading', { level: 2, name: 'Sprechen · Teil 1' })).toBeTruthy();
         expect(layBai(9)?.ai).toEqual({ 4: 'xong', 5: 'loi' });
-        expect(screen.getByText('Bản ghi không còn trên máy vì trang đã tải lại. Bạn chấm theo những gì mình nhớ.')).toBeTruthy();
+        expect(screen.getByText('Bản ghi không còn vì trang đã được tải lại. Bạn chấm theo những gì mình nhớ nhé.')).toBeTruthy();
     });
 
     it('ghi âm phần Nói: ghi xong thì gửi chấm ngay kèm tham số của đề, nút Tiếp thành việc chính; điểm không hiện ở đây', async () => {
@@ -478,7 +478,7 @@ describe('Trình thi: AI chấm Viết và Nói', () => {
         );
         const nutNop = screen.getByRole('button', { name: 'Nộp phần Nói' });
         expect(nutNop.hasAttribute('data-chinh')).toBe(false);
-        expect(screen.getByText('Chỉ ghi một lần. Bạn nói tới đâu, chữ app nghe được hiện tới đó.')).toBeTruthy();
+        expect(screen.getByText('Chỉ ghi một lần. Bạn nói đến đâu, phần chữ hiện đến đó.')).toBeTruthy();
         bam('Ghi âm');
         const dung = await screen.findByRole('button', { name: 'Dừng' });
         // Đang ghi thì không chuyển phần, không mở phiếu được
@@ -595,7 +595,7 @@ describe('Trình thi: đề luyện Viết theo chứng chỉ có viết lại c
         fireEvent.click(within(hoi('Phiếu trả lời')).getByRole('button', { name: /Kommentar zur Arbeitswelt/ }));
         fireEvent.change(await screen.findByLabelText('Bài viết của bạn'), { target: { value: BAI_TU_DO } });
         bam('Nộp phần Viết');
-        expect(within(hoi('Nộp phần Viết?')).getByText('Chưa làm xong: 1. Nộp rồi thì không quay lại phần này được.')).toBeTruthy();
+        expect(within(hoi('Nộp phần Viết?')).getByText('Chưa làm xong: 1. Nộp rồi thì bạn không quay lại phần này được nữa.')).toBeTruthy();
         may.kq[22] = { score: 60, detail: { submission_id: 150, score: 60, max: 80 } };
         bam('Nộp');
 
@@ -603,7 +603,7 @@ describe('Trình thi: đề luyện Viết theo chứng chỉ có viết lại c
         expect(await screen.findByRole('heading', { level: 2, name: 'Schreiben · Sätze umformen' })).toBeTruthy();
         expect(goi.find((g) => g.url === '/api/v1/viet/32/nop')?.body).toEqual({ text: BAI_TU_DO, exam_attempt: 40, exam_part: 22 });
         expect(nopBai(goi, 12)).toEqual([]);
-        expect(screen.getByText('So từng câu với câu mẫu rồi đánh dấu điều câu của bạn làm được.')).toBeTruthy();
+        expect(screen.getByText('So từng câu với câu mẫu rồi đánh dấu những điểm câu của bạn đã đạt.')).toBeTruthy();
         const [c1, c2, c3] = [...document.querySelectorAll<HTMLElement>('[data-tam-giay] [data-cau-viet-lai]')];
         // Mỗi câu: câu gốc, câu của mình đặt ngay trên câu mẫu. Câu 1 có từ bắt buộc: hai ô tự kiểm. Câu 2 thiếu từ: báo rõ từ
         // nào, không có ô. Câu 3 bỏ trống.
@@ -647,7 +647,7 @@ describe('Trình thi: đề luyện Viết theo chứng chỉ có viết lại c
         expect(teil.querySelector('header em')?.textContent).toBe('tự chấm7/20');
         const [x1, x2, x3] = [...teil.querySelectorAll<HTMLElement>('[data-cau-viet-lai]')];
         expect(within(x1).getByText(CAU_1)).toBeTruthy();
-        expect(within(x1).getByText('2/2 ô tự kiểm')).toBeTruthy();
+        expect(within(x1).getByText('2/2 điểm tự kiểm tra')).toBeTruthy();
         expect(x2.querySelector<HTMLElement>('[data-cua-ban]')?.dataset.o).toBe('sai');
         expect(x1.querySelector('[data-cua-ban]')?.hasAttribute('data-o')).toBe(false);
         expect(within(x2).getByText(/^Câu này 0 điểm vì thiếu từ bắt buộc:/).textContent).toContain('spätestens');
@@ -662,7 +662,7 @@ describe('Trình thi: đề luyện Viết theo chứng chỉ có viết lại c
         expect(await screen.findByRole('heading', { level: 2, name: 'Sätze umformen' })).toBeTruthy();
         bam(/^Tiếp/);
         bam('Nộp phần Viết');
-        expect(within(hoi('Nộp phần Viết?')).getByText('Chưa làm xong: 1, 2. Nộp rồi thì không quay lại phần này được.')).toBeTruthy();
+        expect(within(hoi('Nộp phần Viết?')).getByText('Chưa làm xong: 1, 2. Nộp rồi thì bạn không quay lại phần này được nữa.')).toBeTruthy();
         bam('Nộp');
         expect(await screen.findByRole('heading', { level: 1, name: 'Kết quả' })).toBeTruthy();
         expect(nopBai(goi, 12)).toEqual([{ attempt: 40, final: true, parts: [{ part: 21 }, { part: 22 }] }]);
@@ -684,9 +684,9 @@ describe('Trình thi: đề luyện Viết theo chứng chỉ có viết lại c
 
         // Rời phòng thi ở bước chấm rồi quay lại: ô đã đánh dấu còn nguyên
         bam('Rời phòng thi');
-        expect(within(hoi('Để sau?')).getByText('Bài đã nộp. Bạn quay lại chấm tiếp lúc nào cũng được.')).toBeTruthy();
+        expect(within(hoi('Để sau?')).getByText('Bài đã nộp. Bạn có thể quay lại chấm tiếp bất cứ lúc nào.')).toBeTruthy();
         bam('Rời đi');
-        expect(await screen.findByText('Bạn đã nộp hết các phần, còn bước chấm.')).toBeTruthy();
+        expect(await screen.findByText('Bạn đã nộp hết các phần, chỉ còn bước chấm.')).toBeTruthy();
         bam(/^Làm tiếp/);
         expect((await screen.findByRole('button', { name: 'Preserve the original meaning.' })).getAttribute('aria-pressed')).toBe('true');
         expect(document.querySelector('[data-diem-xem]')?.textContent).toBe('3/20');

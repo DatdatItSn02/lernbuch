@@ -63,8 +63,8 @@ describe('Chép chính tả', () => {
             ['chinhTa', 'gutenGuten(chính tả)'],
             ['saiGo', 'morgnMorgen(sai)'],
         ]);
-        expect(screen.getByText('1 từ sai, 0 từ thiếu, 0 từ thừa.').getAttribute('aria-live')).toBe('polite');
-        expect(screen.getByRole('heading', { name: 'Đáp án (bấm từng chữ để tra)' })).toBeTruthy();
+        expect(screen.getByText('Sai 1 từ, thiếu 0 từ, thừa 0 từ.').getAttribute('aria-live')).toBe('polite');
+        expect(screen.getByRole('heading', { name: 'Đáp án (bấm vào từng từ để tra nghĩa)' })).toBeTruthy();
         await waitFor(() => expect(guiDi(goi)).toEqual([{ results: [{ segment_id: 11, passed: false, score: 50 }] }]));
 
         enter();
@@ -79,7 +79,7 @@ describe('Chép chính tả', () => {
         const { unmount } = renderAppCoTaiKhoan('/nghe/5');
         fireEvent.click(await screen.findByRole('button', { name: 'Thêm lựa chọn' }));
         const phieu = screen.getByRole('dialog', { name: 'Im Café' });
-        expect(within(phieu).getByRole('link', { name: 'Rút từ vựng bằng AI' }).getAttribute('href')).toBe('/nghe/5/tu-vung');
+        expect(within(phieu).getByRole('link', { name: 'Lọc từ vựng bằng AI' }).getAttribute('href')).toBe('/nghe/5/tu-vung');
         expect(within(phieu).queryByRole('button', { name: 'Sửa lời thoại' })).toBeNull();
         unmount();
 
@@ -159,7 +159,7 @@ describe('Chép chính tả', () => {
         await screen.findByRole('heading', { level: 1, name: 'Im Café' });
         go('Guten');
         enter();
-        expect(await screen.findByText('0 từ sai, 1 từ thiếu, 0 từ thừa.')).toBeTruthy();
+        expect(await screen.findByText('Sai 0 từ, thiếu 1 từ, thừa 0 từ.')).toBeTruthy();
         expect(within(screen.getByRole('list', { name: 'Chấm từng từ' })).getByText('Morgen').closest('li')!.getAttribute('data-loai')).toBe('thieu');
         fireEvent.click(screen.getByRole('button', { name: 'Gõ lại câu này' }));
         expect(oGo().value).toBe('');
@@ -176,7 +176,7 @@ describe('Chép chính tả', () => {
 
         giaNoiDung({ 'GET /api/v1/nghe/5': tuyenBai({ progress: { 11: { passed: true, score: 100 } } }) });
         renderApp('/nghe/5?on=1');
-        expect(await screen.findByText('Không còn câu nào chưa đạt.')).toBeTruthy();
+        expect(await screen.findByText('Bạn đã đạt hết các câu.')).toBeTruthy();
         fireEvent.click(screen.getByRole('button', { name: 'Luyện cả bài' }));
         expect(screen.getByText('Câu 1/3')).toBeTruthy();
         expect(screen.getByTestId('duong-dan').textContent).toBe('/nghe/5');
@@ -302,7 +302,7 @@ describe('Chép chính tả', () => {
         fireEvent.keyDown(oGo(), { key: 'Escape' });
         expect(oGo().value).toBe('Guten');
         enter();
-        expect(await screen.findByText('0 từ sai, 1 từ thiếu, 0 từ thừa.')).toBeTruthy();
+        expect(await screen.findByText('Sai 0 từ, thiếu 1 từ, thừa 0 từ.')).toBeTruthy();
         fireEvent.keyDown(oGo(), { key: 'Escape' });
         expect(oGo().value).toBe('');
         expect(oGo().readOnly).toBe(false);

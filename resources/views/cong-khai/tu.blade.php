@@ -2,7 +2,7 @@
 @php
     use App\Support\CongKhai\CongKhai;
     $mauMaoTu = ['der' => 'text-der', 'die' => 'text-die', 'das' => 'text-das'];
-    $dong = array_filter([$the['collection'], $the['level'] !== null ? __('Cấp :cap', ['cap' => $the['level']]) : null, $the['topic'] !== null ? __('Chủ đề: :ten', ['ten' => $the['topic']]) : null]);
+    $dong = array_filter([$the['collection'], $the['level'] !== null ? __('Trình độ :cap', ['cap' => $the['level']]) : null, $the['topic'] !== null ? __('Chủ đề: :ten', ['ten' => $the['topic']]) : null]);
 @endphp
 @extends('layouts.cong-khai', [
     'tieuDe' => __(':tu: nghĩa tiếng Việt, câu ví dụ', ['tu' => $the['front']]),

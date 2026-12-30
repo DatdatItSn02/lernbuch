@@ -73,7 +73,7 @@ describe('Quiz', () => {
         key(String(dapAn().findIndex((b) => b.textContent?.includes('đếm')) + 1));
         key('Enter');
 
-        expect(await screen.findByRole('heading', { name: 'Xong phiên' })).toBeTruthy();
+        expect(await screen.findByRole('heading', { name: 'Hoàn thành buổi học' })).toBeTruthy();
         expect(screen.getByText('Quên 1 · Khó 0 · Tốt 1 · Dễ 0')).toBeTruthy();
         await waitFor(() => expect(cham(goi)).toEqual([[10, 2, 'quiz'], [9, 0, 'quiz']]));
     });
@@ -226,7 +226,7 @@ describe('Typing và Listening', () => {
         expect(bao()).toContain('có gợi ý');
         fireEvent.click(screen.getByRole('button', { name: /Tiếp/ }));
 
-        await screen.findByRole('heading', { name: 'Xong phiên' });
+        await screen.findByRole('heading', { name: 'Hoàn thành buổi học' });
         await waitFor(() => expect(cham(goi)).toEqual([[1, 1, 'typing'], [2, 1, 'typing']]));
     });
 
@@ -288,7 +288,7 @@ describe('Đặt câu', () => {
         expect(bao()).toContain('Đúng sau khi sửa');
         key('Enter');
 
-        await screen.findByRole('heading', { name: 'Xong phiên' });
+        await screen.findByRole('heading', { name: 'Hoàn thành buổi học' });
         await waitFor(() => expect(cham(goi)).toEqual([[1, 1, 'sentence']]));
     });
 
@@ -330,7 +330,7 @@ describe('Ghép cặp và Hỗn hợp', () => {
         noi('zahlen', 'trả tiền');
         noi('die Zahl', 'con số');
 
-        expect(await screen.findByRole('heading', { name: 'Xong phiên' }, { timeout: 2000 })).toBeTruthy();
+        expect(await screen.findByRole('heading', { name: 'Hoàn thành buổi học' }, { timeout: 2000 })).toBeTruthy();
         const link = await screen.findByRole('link', { name: /^Học thêm/ });
         expect(link.getAttribute('href')).toBe('/hoc?che-do=match');
         expect(cham(goi)).toEqual([[9, 2, 'match'], [8, 1, 'match'], [10, 2, 'match']]);
@@ -364,7 +364,7 @@ describe('Ghép cặp và Hỗn hợp', () => {
         fireEvent.change(o, { target: { value: 'zählen' } });
         fireEvent.keyDown(o, { key: 'Enter' });
         key('Enter');
-        await screen.findByRole('heading', { name: 'Xong phiên' });
+        await screen.findByRole('heading', { name: 'Hoàn thành buổi học' });
         await waitFor(() => expect(cham(goi)).toEqual([[10, 2, 'mixed'], [9, 2, 'mixed']]));
     });
 });

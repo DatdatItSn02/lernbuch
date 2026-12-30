@@ -105,7 +105,7 @@ describe('Cài đặt: xoá tài khoản', () => {
         const vung = await moPhanDuLieu();
 
         fireEvent.click(within(vung).getByRole('button', { name: 'Xoá tài khoản' }));
-        expect(within(vung).getByText(/xoá hẳn sau 7 ngày/)).toBeTruthy();
+        expect(within(vung).getByText(/xoá vĩnh viễn sau 7 ngày/)).toBeTruthy();
         fireEvent.click(within(vung).getByRole('button', { name: 'Huỷ' }));
         expect(within(vung).queryByLabelText('Mật khẩu')).toBeNull();
 

@@ -58,7 +58,7 @@ function openReal(path: string) {
 describe('Cài đặt', () => {
     it('đổi giao diện tối: gắn data-theme lên html và lưu lại', () => {
         renderApp('/cai-dat/hien-thi');
-        expect(screen.getByText('Cài đặt lưu trên trình duyệt này.')).toBeTruthy();
+        expect(screen.getByText('Cài đặt được lưu trên trình duyệt này.')).toBeTruthy();
         fireEvent.click(screen.getByRole('radio', { name: 'Tối' }));
         expect(document.documentElement.dataset.theme).toBe('dark');
         expect(saved().theme).toBe('dark');
@@ -169,7 +169,7 @@ describe('Cài đặt: phần tài khoản', () => {
         fireEvent.click(await screen.findByRole('radio', { name: 'Đi làm' }));
         expect(await screen.findByText('Đã lưu.')).toBeTruthy();
         // G3 tuần 5: cấp muốn đạt lưu vào target_level
-        fireEvent.click(within(screen.getByRole('group', { name: 'Cấp muốn đạt' })).getByRole('radio', { name: 'B1 · Trung cấp' }));
+        fireEvent.click(within(screen.getByRole('group', { name: 'Trình độ muốn đạt' })).getByRole('radio', { name: 'B1 · Trung cấp' }));
         // Đợt 27h: trình độ tự chọn chỉ có AI dùng nên nằm trong ô AI
         const trinhDo = within(screen.getByRole('region', { name: 'AI' })).getByRole('group', { name: 'AI giải thích theo trình độ' });
         fireEvent.click(within(trinhDo).getByRole('radio', { name: 'A2 · Sơ cấp' }));
@@ -215,7 +215,7 @@ describe('Cài đặt: phần tài khoản', () => {
         fireEvent.click(dong('Việc học'));
         fireEvent.click(await screen.findByRole('radio', { name: 'Đi làm' }));
         expect(await screen.findByText('Đã lưu.')).toBeTruthy();
-        expect(screen.getByText('Cài đặt lưu trên trình duyệt này.')).toBeTruthy();
+        expect(screen.getByText('Cài đặt được lưu trên trình duyệt này.')).toBeTruthy();
         expect(screen.queryByRole('region', { name: 'Trình độ' })).toBeNull();
     });
 
@@ -225,7 +225,7 @@ describe('Cài đặt: phần tài khoản', () => {
         await waitFor(() => expect(cacDong()).toEqual(['Hiển thị', 'Việc học', 'Gói và tài khoản', 'App và dữ liệu', 'Trợ giúp']));
         expect(screen.queryByRole('button', { name: 'Đăng xuất' })).toBeNull();
         fireEvent.click(dong('Gói và tài khoản'));
-        expect(await screen.findByText(/Bạn đang xem thử với đủ tính năng, không cần đăng nhập.*đừng nhập thông tin riêng tư/)).toBeTruthy();
+        expect(await screen.findByText(/Bạn đang xem thử với đầy đủ tính năng, không cần đăng nhập.*đừng nhập thông tin riêng tư/)).toBeTruthy();
         expect(screen.queryByText(/^Bạn đang xem thử, không cần đăng nhập/)).toBeNull();
         expect(screen.queryByRole('button', { name: 'Lưu tên' })).toBeNull();
         expect(goi.some((g) => g.url.includes('/toi/phien') || g.url.includes('/nhac-hoc'))).toBe(false);
@@ -299,7 +299,7 @@ describe('Cài đặt: cài app và đăng xuất trên máy học offline', () 
         renderAppCoTaiKhoan('/cai-dat');
 
         fireEvent.click(await screen.findByRole('button', { name: 'Đăng xuất' }));
-        expect(screen.getByText('Đang gửi nốt lượt chấm và dọn dữ liệu trên máy…')).toBeTruthy();
+        expect(screen.getByText('Đang gửi nốt kết quả học và xoá dữ liệu trên máy…')).toBeTruthy();
         await waitFor(() => expect(gui).toHaveBeenCalledTimes(1));
         expect(goi.filter((g) => g.url === '/api/v1/hoc/luot-cham')).toHaveLength(1);
         expect(await cacLuot()).toEqual([]);
@@ -355,7 +355,7 @@ describe('Cài đặt: mục AI', () => {
         renderAppCoTaiKhoan('/cai-dat/viec-hoc');
         expect(await screen.findByText('Bạn đã đồng ý gửi nội dung cho AI.')).toBeTruthy();
 
-        fireEvent.click(screen.getByRole('button', { name: 'Rút đồng ý' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Rút lại đồng ý' }));
 
         expect(await screen.findByText(/Bạn chưa đồng ý dùng AI/)).toBeTruthy();
         expect(goi.find((g) => g.url === '/api/v1/toi/dong-y-ai')?.body).toEqual({ granted: false, version: '2026-11' });
@@ -367,7 +367,7 @@ describe('Cài đặt: mục AI', () => {
             'PUT /api/v1/toi/dong-y-ai': () => ({ json: { data: toiMau({ ai: { state: 'need_consent', min_age: 18, consent_version: '2026-12-paid', tier: 'paid' } }) } }),
         });
         renderAppCoTaiKhoan('/cai-dat/viec-hoc');
-        fireEvent.click(await screen.findByRole('button', { name: 'Rút đồng ý' }));
+        fireEvent.click(await screen.findByRole('button', { name: 'Rút lại đồng ý' }));
 
         expect(await screen.findByText(/Bạn chưa đồng ý dùng AI/)).toBeTruthy();
         expect(goi.find((g) => g.url === '/api/v1/toi/dong-y-ai')?.body).toEqual({ granted: false, version: '2026-12-paid' });
@@ -377,7 +377,7 @@ describe('Cài đặt: mục AI', () => {
         giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau({ ai: { state: 'need_birth_date', min_age: 18 } }) } }) });
         renderAppCoTaiKhoan('/cai-dat/viec-hoc');
         expect(await screen.findByText(/Bạn chưa khai ngày sinh/)).toBeTruthy();
-        expect(screen.queryByRole('button', { name: 'Rút đồng ý' })).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Rút lại đồng ý' })).toBeNull();
     });
 });
 
@@ -412,7 +412,7 @@ describe('Cài đặt: tiếng giao diện', () => {
 
     it('chọn English: lưu vào hồ sơ, ghi cookie, xoá bản API cũ (giữ âm thanh), rồi tải lại trang', async () => {
         const { kho, taiLai, goi } = moi();
-        await screen.findByText(/lưu theo tài khoản/);
+        await screen.findByText(/được lưu trong tài khoản/);
         fireEvent.click(await screen.findByRole('radio', { name: 'English' }));
         await waitFor(() => expect(taiLai).toHaveBeenCalledTimes(1));
         expect(goi.filter((g) => g.method === 'PUT').map((g) => g.body)).toEqual([{ ui_locale: 'en' }]);
@@ -423,7 +423,7 @@ describe('Cài đặt: tiếng giao diện', () => {
 
     it('máy chủ lỗi hoặc mất mạng: báo lỗi, không tải lại, không ghi cookie, vẫn chọn tiếng cũ', async () => {
         const { kho, taiLai } = moi({ status: 500 });
-        await screen.findByText(/lưu theo tài khoản/);
+        await screen.findByText(/được lưu trong tài khoản/);
         fireEvent.click(await screen.findByRole('radio', { name: 'English' }));
         expect(await screen.findByRole('alert')).toHaveProperty('textContent', 'Chưa đổi được ngôn ngữ. Kiểm tra mạng rồi thử lại.');
         expect(taiLai).not.toHaveBeenCalled();
@@ -458,7 +458,7 @@ describe('Cài đặt: phần Gói (G4 tuần 2)', () => {
         expect(within(phan).getByRole('link', { name: 'Xem quyền lợi của gói' }).getAttribute('href')).toBe('/goi');
         unmount();
         mo(toiFree(), '/cai-dat/app');
-        expect(await screen.findByText(/Tải về máy thuộc gói Premium./)).toBeTruthy();
+        expect(await screen.findByText(/Tính năng tải về máy thuộc gói Premium\./)).toBeTruthy();
     });
 
     it('công tắc bật: ghi "Miễn phí trong thời gian beta", không có dòng tải về máy thuộc Premium', async () => {
@@ -468,7 +468,7 @@ describe('Cài đặt: phần Gói (G4 tuần 2)', () => {
         unmount();
         mo(toiBeta(), '/cai-dat/app');
         await screen.findByRole('region', { name: 'Học khi mất mạng' });
-        expect(screen.queryByText(/Tải về máy thuộc gói Premium./)).toBeNull();
+        expect(screen.queryByText(/Tính năng tải về máy thuộc gói Premium\./)).toBeNull();
     });
 
     it('lỗi: bản lưu cũ thiếu plan thì không có phần Gói, vẫn có hồ sơ', async () => {
@@ -512,7 +512,7 @@ describe('Cài đặt: danh sách nhóm', () => {
         expect(document.title).toBe('Việc học · Lernbuch');
         // Đúng một chỗ chọn số từ mới, kèm câu giải thích
         expect(screen.getAllByRole('group', { name: 'Từ mới mỗi lượt học' })).toHaveLength(1);
-        expect(screen.getByText(/Thẻ cần ôn không tính vào số này/)).toBeTruthy();
+        expect(screen.getByText(/không tính thẻ cần ôn/)).toBeTruthy();
         fireEvent.click(ve());
         expect(where()).toBe('/cai-dat');
         expect(cacDong()).toHaveLength(6);
@@ -597,7 +597,7 @@ describe('Cài đặt: danh sách nhóm', () => {
         it('web đã bật giọng Lernbuch: Trợ giúp nói rõ giọng đọc do máy tạo, dẫn tới trang nguồn', async () => {
             datThuMucGiong('/audio');
             mo('/cai-dat/tro-giup');
-            expect(await screen.findByText(/Giọng đọc tiếng Đức trong app do máy tạo bằng Supertonic 3/)).toBeTruthy();
+            expect(await screen.findByText(/Giọng đọc tiếng Đức trong app là giọng nhân tạo/)).toBeTruthy();
             expect(screen.getByRole('link', { name: 'Nguồn và giấy phép' }).getAttribute('href')).toBe('/vi/quellen');
         });
     });
@@ -608,7 +608,7 @@ describe('Cài đặt: giao diện theo máy', () => {
         const man = manGia({ [MAY_TOI]: true });
         const goi = giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toiMau() } }), 'PUT /api/v1/toi/cai-dat': (b) => ({ json: { data: { ...toiMau().settings, ...(b as object) } } }) });
         renderAppCoTaiKhoan('/cai-dat/hien-thi');
-        await screen.findByText(/lưu theo tài khoản/);
+        await screen.findByText(/được lưu trong tài khoản/);
         expect(document.documentElement.dataset.theme).toBe('light');
         fireEvent.click(screen.getByRole('radio', { name: 'Theo máy' }));
         expect(document.documentElement.dataset.theme).toBe('dark');

@@ -80,8 +80,8 @@ test('khai ngày sinh, đồng ý trong phiếu, AI viết lời giải thích n
     await expect(phieu).toHaveCount(0);
     await expect(khoi(page).getByRole('heading', { level: 2, name: 'AI giải thích' })).toBeVisible();
     await expect(khoi(page).getByRole('heading', { level: 3, name: 'Thêm ví dụ' })).toBeVisible();
-    await expect(khoi(page).getByText('Lỗi hay gặp')).toBeVisible();
-    await expect(khoi(page).getByText('AI viết, có thể sai.')).toBeVisible();
+    await expect(khoi(page).getByText('Lỗi thường gặp')).toBeVisible();
+    await expect(khoi(page).getByText('Nội dung do AI viết, có thể có sai sót.')).toBeVisible();
     await expect(nutGiaiThich(page)).toHaveCount(0);
     await kiem(page, info, 'ai-ket-qua');
     expect(lanHoi).toBe(1);
@@ -102,7 +102,7 @@ test('chưa đủ 18 tuổi: phiếu nói rõ; đóng phiếu, tải lại thì 
     await nutGiaiThich(page).click();
     const phieu = page.getByRole('dialog', { name: 'Giải thích từ này' });
     await chonNgaySinh(page, '1', '1', String(new Date().getFullYear() - 10));
-    await expect(phieu.getByText('AI chỉ dành cho người từ 18 tuổi. Phần học còn lại bạn dùng bình thường.')).toBeVisible();
+    await expect(phieu.getByText('AI chỉ dành cho người từ 18 tuổi. Các phần học khác bạn vẫn dùng bình thường.')).toBeVisible();
     await kiem(page, info, 'ai-chua-du-tuoi');
     await phieu.getByRole('button', { name: 'Đóng' }).click();
     await expect(phieu).toHaveCount(0);
@@ -141,7 +141,7 @@ test('từ đã có lời giải thích: người không dùng AI cũng thấy n
         // Màn thấp để cột phải dài hơn màn: cuộn tới cuối mà từ và nút Nghe vẫn nằm trong màn
         await page.setViewportSize({ width: 1280, height: 520 });
         await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-        await expect(khoi(page).getByText('AI viết, có thể sai.')).toBeInViewport();
+        await expect(khoi(page).getByText('Nội dung do AI viết, có thể có sai sót.')).toBeInViewport();
         await expect(page.locator('h1')).toBeInViewport();
         await expect(page.getByRole('button', { name: 'Nghe', exact: true })).toBeInViewport();
     }

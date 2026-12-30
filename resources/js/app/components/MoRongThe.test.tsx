@@ -87,7 +87,7 @@ describe('Thẻ từ: phát âm, cụm từ, mẫu giới từ', () => {
         s.settings.langs = { vi: false, en: false, zh: false };
         await moThe({ meanings: { en: 'bread roll' } }, s);
         expect(screen.queryByText('bread roll')).toBeNull();
-        expect(screen.getByText(/Bạn đang tắt cả ba thứ tiếng của nghĩa/)).toBeTruthy();
+        expect(screen.getByText(/Bạn đang tắt nghĩa ở cả ba ngôn ngữ/)).toBeTruthy();
     });
 
     it('có nghĩa ở tiếng đang bật thì không thêm dòng nghĩa chính', async () => {

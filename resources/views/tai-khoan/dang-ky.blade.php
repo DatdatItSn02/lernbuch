@@ -3,7 +3,7 @@
 @section('tieu-de', __('Tạo tài khoản'))
 
 @section('noi-dung')
-    <p class="mt-3 text-body text-ink-2">{{ __('Miễn phí. Tiến độ học lưu theo tài khoản, học trên máy nào cũng tiếp được.') }}</p>
+    <p class="mt-3 text-body text-ink-2">{{ __('Miễn phí. Tiến độ được lưu trong tài khoản nên bạn học tiếp được trên mọi thiết bị.') }}</p>
     @unless (\App\Support\TaiKhoan\TranDangKy::conCho())
         {{-- Trần số tài khoản trong beta (cổng beta): form vẫn hiện, gửi đi thì báo lại câu này --}}
         <p role="status" class="mt-4 rounded-md border border-line bg-tim-tint px-4 py-3 text-body">{{ __('auth.beta_du_cho') }}</p>
@@ -13,7 +13,7 @@
         @csrf
         <x-o-nhap name="name" :label="__('Tên của bạn')" autocomplete="name" autofocus required maxlength="100" />
         <x-o-nhap name="email" type="email" :label="__('Email')" autocomplete="email" required maxlength="191"
-            :ghichu="__('Mình gửi link xác minh tới email này.')" />
+            :ghichu="__('Chúng tôi sẽ gửi link xác minh tới email này.')" />
         <x-o-nhap name="password" type="password" :label="__('Mật khẩu')" autocomplete="new-password" required
             :ghichu="__('Ít nhất 8 ký tự, có cả chữ và số.')" />
         <x-o-nhap name="password_confirmation" type="password" :label="__('Nhập lại mật khẩu')" autocomplete="new-password" required />

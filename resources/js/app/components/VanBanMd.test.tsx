@@ -25,6 +25,19 @@ describe('VanBanMd', () => {
         expect(container.textContent).toBe('<script>alert(1)</script> <b>x</b>');
     });
 
+    it('bảng phát âm: cột cuối là ví dụ thì thành ô bấm nghe; cột cuối là nghĩa hay chỗ nhấn thì để nguyên bảng', () => {
+        const bang = (dau: string, o: string) => `| ${dau} |\n|---|---|---|\n| ${o} |`;
+        const { container, rerender } = render(<VanBanMd am chu={bang('Spelling | Sound | Examples', '**z** | ts | Zeit, zehn')} />);
+        expect(container.querySelectorAll('[data-luoi-am] button')).toHaveLength(2);
+        rerender(<VanBanMd am chu={bang('Cách viết | Âm | Ví dụ', '**z** | ts | Zeit, zehn')} />);
+        expect(container.querySelectorAll('[data-luoi-am] button')).toHaveLength(2);
+        for (const dau of ['Short | Long | Meaning', 'Ngắn | Dài | Nghĩa', 'Pattern | Example | Stress']) {
+            rerender(<VanBanMd am chu={bang(dau, '**Bitte** | **bieten** | please — to offer')} />);
+            expect(container.querySelector('[data-luoi-am]')).toBeNull();
+            expect(container.querySelector('table')?.textContent).toContain('please — to offer');
+        }
+    });
+
     it('mục tiêu bài học: nghĩa tiếng Anh xuống dòng nhỏ dưới câu tiếng Đức', () => {
         render(<VanBanMd chu={'- Ich kann grüßen. — *I can greet people.*\n- Ohne Übersetzung.'} lang="de" />);
         const [a, b] = screen.getAllByRole('listitem');

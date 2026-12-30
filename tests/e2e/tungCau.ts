@@ -25,16 +25,16 @@ export async function moCauHoi(page: Page) {
     await expect(page.getByRole('region', { name: 'Câu hỏi', exact: true }).getByRole('heading').first()).toBeVisible();
 }
 
-/** Bài ngữ pháp trên máy tính (29/12) mỗi lúc một hai điểm: bấm "Phần kế" tới khi thấy phần cần xem. Điện thoại hiện cả bài nên không bấm gì. */
+/** Bài ngữ pháp trên máy tính (29/12) mỗi lúc một hai điểm: bấm "Phần tiếp theo" tới khi thấy phần cần xem. Điện thoại hiện cả bài nên không bấm gì. */
 export async function toiPhan(page: Page, can: Locator) {
-    const ke = page.getByRole('button', { name: /^(Phần kế|Next part)$/ });
+    const ke = page.getByRole('button', { name: /^(Phần tiếp theo|Next part)$/ });
     await expect(page.getByRole('article').first()).toBeVisible();
     for (let i = 0; i < 12 && !(await can.first().isVisible()) && (await ke.isVisible()); i++) await ke.click();
     await expect(can.first()).toBeVisible();
 }
 
 export async function thuCauHoi(page: Page) {
-    const nut = page.getByRole('button', { name: /Thu câu hỏi lại/ });
+    const nut = page.getByRole('button', { name: /Thu gọn câu hỏi/ });
     if (await nut.isVisible()) await nut.click();
 }
 

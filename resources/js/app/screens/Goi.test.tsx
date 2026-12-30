@@ -29,11 +29,11 @@ describe('Màn Gói của tôi', () => {
         expect(screen.getByRole('heading', { level: 1, name: 'Gói của tôi' })).toBeTruthy();
         expect(screen.getAllByRole('columnheader').map((o) => o.textContent)).toEqual(['Quyền lợi', 'Free', 'Premium']);
         expect(cacHang()).toEqual([
-            ['Nội dung', 'Mọi bài cấp A1 và các bài mẫu', 'Tất cả'],
+            ['Nội dung', 'Mọi bài trình độ A1 và các bài mẫu', 'Tất cả'],
             ['Chế độ học', '4 chế độ', '7 chế độ'],
             ['Tải về máy, học khi mất mạng', 'Không', 'Có'],
             ['Bộ thẻ tự tạo', '3', 'Không giới hạn'],
-            ['Bài nghe từ đường dẫn riêng', '2', 'Không giới hạn'],
+            ['Bài nghe từ link riêng', '2', 'Không giới hạn'],
             ['Đề luyện', '1', 'Không giới hạn'],
             ['Hỏi AI', '5 lượt mỗi ngày', '50 lượt mỗi ngày'],
             ['Chấm phát âm', '10 lượt mỗi ngày', '100 lượt mỗi ngày'],
@@ -62,34 +62,34 @@ describe('Màn Gói của tôi', () => {
             toiPremium(),
         );
         expect(await screen.findByText('Bạn đang dùng gói Premium 1 tháng.')).toBeTruthy();
-        expect(screen.getByText(/^Dùng tới hết ngày .*2027/)).toBeTruthy();
-        const ds = within(screen.getByText('Mua gói ngay trong app: sắp có.').parentElement as HTMLElement)
+        expect(screen.getByText(/^Dùng đến hết ngày .*2027/)).toBeTruthy();
+        const ds = within(screen.getByText('Sắp có thể mua gói ngay trong app.').parentElement as HTMLElement)
             .getAllByRole('listitem')
             .map((li) => li.textContent);
         expect(ds).toEqual(['Premium 1 tháng: 99.000 đ / 1 tháng', 'Premium 12 tháng: 990.000 đ / 1 năm Giá cũ 1.188.000 đ', 'Trọn đời: 2.490.000 đ / trọn đời']);
-        expect(screen.getByText('Mua gói ngay trong app: sắp có.')).toBeTruthy();
+        expect(screen.getByText('Sắp có thể mua gói ngay trong app.')).toBeTruthy();
         expect(screen.queryByRole('button', { name: /mua/i })).toBeNull();
     });
 
     it('cổng mở bán: có ngày tắt thì câu beta có ngày cuối còn miễn phí (trước ngày tắt một ngày)', async () => {
         mo('/goi', bangGoi({ plan: { ...GOI_BETA, open_access_until: 1799946000 } }), toiBeta());
-        expect(await screen.findByText(/thời gian beta.*Miễn phí tới hết ngày 14 tháng 1, 2027\./)).toBeTruthy();
+        expect(await screen.findByText(/thời gian beta.*Miễn phí đến hết ngày 14 tháng 1, 2027\./)).toBeTruthy();
     });
 
     const BAN_MO = [{ code: 'premium_1m', name: 'Premium 1 tháng', price: 99000, compare_at_price: null, period_unit: 'month', period_count: 1, trial_days: 0 }];
 
     it('cổng mở bán: can_buy thì có câu đồng ý mua, link Điều khoản mở tab mới; không can_buy thì không', async () => {
         mo('/goi', bangGoi({ offers: BAN_MO, can_buy: true, pending_order: null }));
-        const cau = await screen.findByText(/Bấm Mua là bạn đồng ý với/);
+        const cau = await screen.findByText(/Khi bấm Mua, bạn đồng ý với/);
         const lk = within(cau).getByRole('link', { name: 'Điều khoản' });
         expect(lk.getAttribute('href')).toBe('/dieu-khoan');
         expect(lk.getAttribute('target')).toBe('_blank');
-        expect(cau.textContent).toBe('Bấm Mua là bạn đồng ý với Điều khoản, gồm phần mua gói và hoàn tiền.');
+        expect(cau.textContent).toBe('Khi bấm Mua, bạn đồng ý với Điều khoản, gồm cả phần mua gói và hoàn tiền.');
     });
 
     it('cổng mở bán: không can_buy thì không có câu đồng ý mua; tiếng Anh có câu', async () => {
         mo('/goi', bangGoi({ offers: BAN_MO, can_buy: false, pending_order: null }));
-        await screen.findByText('Mua gói ngay trong app: sắp có.');
+        await screen.findByText('Sắp có thể mua gói ngay trong app.');
         expect(screen.queryByText(/Bấm Mua là bạn đồng ý/)).toBeNull();
         cleanup();
         themBanDich('en', en);
@@ -110,13 +110,13 @@ describe('Màn Gói của tôi', () => {
         mo('/goi', bangGoi({ compare: { free: { name: 'Free', entitlements: bangGoi().compare.free.entitlements }, premium: null } }));
         await screen.findByRole('table');
         expect(screen.getAllByRole('columnheader').map((o) => o.textContent)).toEqual(['Quyền lợi', 'Free']);
-        expect(cacHang()[0]).toEqual(['Nội dung', 'Mọi bài cấp A1 và các bài mẫu']);
+        expect(cacHang()[0]).toEqual(['Nội dung', 'Mọi bài trình độ A1 và các bài mẫu']);
     });
 
     it.each([
         ['/goi?vi=read', 'Bài đọc này thuộc gói Premium.'],
-        ['/goi?vi=ai_daily', 'Bạn đã dùng hết phần của gói Free cho mục này.'],
-        ['/goi?vi=offline', 'Tải về máy để học khi mất mạng thuộc gói Premium.'],
+        ['/goi?vi=ai_daily', 'Bạn đã dùng hết lượt của gói Free cho mục này.'],
+        ['/goi?vi=offline', 'Tính năng tải về máy để học khi mất mạng thuộc gói Premium.'],
     ])('%s: dòng đầu đúng', async (duong, cau) => {
         mo(duong, bangGoi());
         expect(await screen.findByText(cau)).toBeTruthy();
@@ -151,7 +151,7 @@ describe('Màn Gói của tôi', () => {
         datNgonNgu('en');
         mo('/goi', bangGoi());
         expect(await screen.findByRole('heading', { level: 1, name: 'My plan' })).toBeTruthy();
-        expect(screen.getByText('You are on the Free plan.')).toBeTruthy();
+        expect(screen.getByText('You\'re on the Free plan.')).toBeTruthy();
     });
 
     it('giaTien: dấu chấm ngăn nghìn', () => {
@@ -167,7 +167,7 @@ describe('Màn Gói: nút Mua (G4 tuần 3)', () => {
 
     it('can_buy false: không có nút Mua, còn dòng "sắp có"', async () => {
         mo('/goi', bangGoi({ offers: BAN, can_buy: false, pending_order: null }));
-        await screen.findByText('Mua gói ngay trong app: sắp có.');
+        await screen.findByText('Sắp có thể mua gói ngay trong app.');
         expect(screen.queryByRole('button', { name: /^Mua/ })).toBeNull();
     });
 
@@ -184,7 +184,7 @@ describe('Màn Gói: nút Mua (G4 tuần 3)', () => {
         expect(nut[0].textContent).toBe('Mua');
         const cu = document.querySelector('s') as HTMLElement;
         expect(cu.textContent).toBe('Giá cũ 129.000 đ');
-        expect(screen.queryByText('Mua gói ngay trong app: sắp có.')).toBeNull();
+        expect(screen.queryByText('Sắp có thể mua gói ngay trong app.')).toBeNull();
 
         fireEvent.click(nut[0]);
         await waitFor(() => expect(screen.getByTestId('duong-dan').textContent).toBe('/don/01JF0000000000000000000ABC'));
@@ -241,7 +241,7 @@ describe('Màn Gói: mã giảm giá, dùng thử, đơn của tôi (G4 tuần 4
 
     it('không được mua thì không có ô mã giảm giá', async () => {
         mo('/goi', bangGoi({ offers: BAN, can_buy: false }));
-        await screen.findByText('Mua gói ngay trong app: sắp có.');
+        await screen.findByText('Sắp có thể mua gói ngay trong app.');
         expect(screen.queryByLabelText('Mã giảm giá (nếu có)')).toBeNull();
     });
 

@@ -37,14 +37,14 @@ describe('Tra từ', () => {
         renderApp('/tra-tu?q=brot');
         await waitFor(() => expect(ketQua()[0].querySelector('a')?.textContent).toBe('das Brot'));
         fireEvent.change(o(), { target: { value: 'b' } });
-        await waitFor(() => expect(screen.getByText('Gõ ít nhất 2 chữ cái.')).toBeTruthy());
+        await waitFor(() => expect(screen.getByText('Bạn gõ ít nhất 2 chữ cái.')).toBeTruthy());
         expect(goi.filter((g) => g.url === '/api/v1/tra-tu?q=b')).toHaveLength(0);
     });
 
     it('không có kết quả thì gợi ý bỏ dấu hoặc gõ ngắn hơn', async () => {
         giaNoiDung();
         renderApp('/tra-tu?q=khongcotunay');
-        expect(await screen.findByText('Không có kết quả. Thử bỏ dấu hoặc gõ ngắn hơn.')).toBeTruthy();
+        expect(await screen.findByText('Không tìm thấy. Bạn thử bỏ dấu hoặc gõ ngắn hơn.')).toBeTruthy();
     });
 
     it('mở thẻ từ kết quả thì ghi lịch sử (chữ đã tra và thẻ); Enter thì ghi chữ đã tra', async () => {
@@ -80,7 +80,7 @@ describe('Tra từ', () => {
         fireEvent.click(await within(ganDay).findByRole('button', { name: 'Xoá “das Brot” khỏi lịch sử' }));
         expect(within(ganDay).getAllByRole('listitem')).toHaveLength(1);
         fireEvent.click(within(ganDay).getByRole('button', { name: 'Xoá hết' }));
-        expect(within(ganDay).getByText('Từ bạn mở từ kết quả tra sẽ hiện ở đây.')).toBeTruthy();
+        expect(within(ganDay).getByText('Những từ bạn đã tra sẽ hiện ở đây.')).toBeTruthy();
         await waitFor(() => expect(goi.filter((g) => g.method === 'DELETE').map((g) => g.url)).toEqual(['/api/v1/tra-tu/lich-su/31', '/api/v1/tra-tu/lich-su']));
     });
 

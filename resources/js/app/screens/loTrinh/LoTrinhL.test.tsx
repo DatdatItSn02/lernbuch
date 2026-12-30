@@ -94,7 +94,7 @@ describe('Lộ trình ở giao diện L', () => {
         renderAppCoTaiKhoan('/lo-trinh');
         await screen.findByRole('group', { name: 'Nhánh' });
         fireEvent.click(nut('Đời sống'));
-        expect((await screen.findByRole('alert')).textContent).toBe('Chưa đổi được nhánh. Thử lại.');
+        expect((await screen.findByRole('alert')).textContent).toBe('Chưa đổi được nhánh, bạn thử lại nhé.');
         await waitFor(() => expect(nut('Tổng quát').getAttribute('aria-pressed')).toBe('true'));
     });
 

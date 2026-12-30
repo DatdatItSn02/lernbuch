@@ -50,7 +50,7 @@ async function open(page: Page, path: string, theme: 'light' | 'dark' = 'light')
     page.on('console', (m) => {
         if (m.type() === 'error') errors.push(m.text());
     });
-    // Cài đặt lưu theo tài khoản: đặt giao diện như một thay đổi đang chờ gửi (lernbuch.caidat.cho) để thắng bản trên máy chủ
+    // Cài đặt được lưu trong tài khoản: đặt giao diện như một thay đổi đang chờ gửi (lernbuch.caidat.cho) để thắng bản trên máy chủ
     await page.addInitScript((t) => {
         window.localStorage.setItem('lernbuch.caidat.v1', JSON.stringify({ theme: t }));
         window.localStorage.setItem('lernbuch.caidat.cho', JSON.stringify({ theme: t }));
@@ -99,7 +99,7 @@ test('trang chủ đề: phím / vào ô tìm, máy chủ lọc khi ngừng gõ 
     await page.keyboard.press('Escape');
     await expect(o).toHaveCount(20);
     // Đợt 27g: một chạm là che nghĩa; đổi sang che tiếng Đức ở hàng hiện ra dưới nút
-    await page.getByRole('button', { name: 'Che nghĩa để tự kiểm' }).click();
+    await page.getByRole('button', { name: 'Che nghĩa để tự kiểm tra' }).click();
     await expect(page.getByText('số hai', { exact: true })).toHaveCount(0);
     await page.getByRole('radio', { name: 'Tiếng Đức', exact: true }).check();
     const cao = (await o.nth(2).boundingBox())!.height;

@@ -71,7 +71,7 @@ test('Hôm nay → module → đánh dấu đã đọc hai mục → phần tră
     // Đọc
     await muc.nth(2).getByRole('link').click();
     await page.getByRole('button', { name: 'Đánh dấu đã đọc' }).click();
-    await expect(page.getByRole('button', { name: 'Đã đọc (bấm để bỏ)' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Đã đọc (bấm để bỏ đánh dấu)' })).toBeVisible();
     await veModule(page, '2/7 mục · 29%');
 
     await page.getByRole('link', { name: 'Về lộ trình' }).click();

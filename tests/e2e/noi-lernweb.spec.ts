@@ -94,7 +94,7 @@ test('đọc theo, nói dài, bộ đề nói', async ({ page }, info) => {
     await page.getByRole('button', { name: 'Bắt đầu nói' }).click();
     await expect(page.getByText(/Đang chép .* · 17 từ/)).toBeVisible();
     await page.getByRole('button', { name: 'Dừng' }).click();
-    await expect(page.getByText('Bản chép lời', { exact: true })).toBeVisible();
+    await expect(page.getByText('Nội dung bạn đã nói', { exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Nộp cho AI chấm' }).click();
     await expect(page.getByText('Điểm tổng: 100/100')).toBeVisible({ timeout: 15_000 });
     await expect(page.getByText(/không phải điểm thi chính thức/)).toBeVisible();

@@ -54,7 +54,7 @@ async function giaNgayTat(page: Page) {
 test('bảng giá công khai hai tiếng: hai gói, giá 99.000 đ, một nút chính, bảng 12 mục gập lại; đạt axe, không tràn ngang', async ({ page }, info) => {
     const loi = ghiLoi(page);
     await page.goto('/vi/preise');
-    await expect(page.getByRole('heading', { level: 1, name: 'Bắt đầu miễn phí, đi tiếp khi bạn muốn' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Bắt đầu miễn phí, nâng cấp khi bạn muốn' })).toBeVisible();
     await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Miễn phí', 'Premium']);
     const prem = page.getByRole('region', { name: 'Premium' });
     await expect(prem.getByText('99.000 đ', { exact: true })).toBeVisible();
@@ -78,7 +78,7 @@ test('bảng giá công khai hai tiếng: hai gói, giá 99.000 đ, một nút c
     await kiem(page, info, 'gia-vi', false);
 
     await page.goto('/en/preise');
-    await expect(page.getByRole('heading', { level: 1, name: 'Start free. Climb on when you are ready.' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Start for free. Upgrade when you\'re ready.' })).toBeVisible();
     await page.getByText('See the full comparison').click();
     await expect(page.getByRole('table').getByRole('rowheader')).toHaveCount(14);
     await expect(page.getByRole('region', { name: 'Premium' }).getByText('99.000 VND', { exact: true })).toBeVisible();
@@ -104,8 +104,8 @@ test('dải báo trước ở Hôm nay: có ngày, link Xem gói; Đóng rồi t
     await expect(page.getByText(/một số bài và chức năng sẽ thuộc gói Premium/)).toHaveCount(0);
 
     await page.goto('/app/goi');
-    await expect(page.getByText(/Miễn phí tới hết ngày 14 tháng 1, 2027\./)).toBeVisible();
-    const dongY = page.getByText(/Bấm Mua là bạn đồng ý với/);
+    await expect(page.getByText(/Miễn phí đến hết ngày 14 tháng 1, 2027\./)).toBeVisible();
+    const dongY = page.getByText(/Khi bấm Mua, bạn đồng ý với/);
     await expect(dongY).toBeVisible();
     await expect(dongY.getByRole('link', { name: 'Điều khoản' })).toHaveAttribute('target', '_blank');
     await kiem(page, info, 'goi');

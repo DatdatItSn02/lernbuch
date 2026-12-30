@@ -70,8 +70,8 @@ describe('Bài đọc: một bài', () => {
         expect(screen.getByRole('heading', { level: 1 }).getAttribute('lang')).toBe('de');
         expect(screen.getByText('A1 · Truyện · 68 từ')).toBeTruthy();
         expect(screen.getByText('Anna kauft ein.')).toBeTruthy();
-        expect(screen.getByText('Bấm một chữ để tra nghĩa.')).toBeTruthy();
-        const doan = screen.getAllByRole('group', { name: 'Bấm một chữ trong câu để tra nghĩa.' });
+        expect(screen.getByText('Bấm vào một từ để tra nghĩa.')).toBeTruthy();
+        const doan = screen.getAllByRole('group', { name: 'Bấm vào một từ trong câu để tra nghĩa.' });
         expect(doan).toHaveLength(2);
         fireEvent.click(within(doan[1]).getByRole('button', { name: 'Brötchen' }));
         expect(await screen.findByRole('region', { name: 'Nghĩa của “Brötchen”' })).toBeTruthy();
@@ -85,7 +85,7 @@ describe('Bài đọc: một bài', () => {
 
     it('tin có link bài gốc mở trang khác, đủ thuộc tính', async () => {
         await mo({}, { kind: 'news', source_url: 'https://example.org/fahrradwege' });
-        const a = screen.getByRole('link', { name: 'Viết lại từ bài gốc (mở trang khác)' });
+        const a = screen.getByRole('link', { name: 'Xem bài gốc (mở trang mới)' });
         expect(a.getAttribute('href')).toBe('https://example.org/fahrradwege');
         expect(a.getAttribute('target')).toBe('_blank');
         expect(a.getAttribute('rel')).toBe('noopener noreferrer');
@@ -135,14 +135,14 @@ describe('Bài đọc: một bài', () => {
         let loi = false;
         const goi = await mo({ 'PUT /api/v1/doc/5/da-doc': (b) => (loi ? { status: 500, json: { message: 'x' } } : { json: { data: { read: (b as { read: boolean }).read } } }) });
         fireEvent.click(screen.getByRole('button', { name: 'Đánh dấu đã đọc' }));
-        const nut = await screen.findByRole('button', { name: 'Đã đọc (bấm để bỏ)' });
+        const nut = await screen.findByRole('button', { name: 'Đã đọc (bấm để bỏ đánh dấu)' });
         expect(nut.getAttribute('aria-pressed')).toBe('true');
         expect(goi.find((g) => g.method === 'PUT')).toMatchObject({ url: '/api/v1/doc/5/da-doc', body: { read: true } });
         await waitFor(() => expect((nut as HTMLButtonElement).disabled).toBe(false));
         loi = true;
         fireEvent.click(nut);
         await waitFor(() => expect(goi.filter((g) => g.method === 'PUT')).toHaveLength(2));
-        await waitFor(() => expect(screen.getByRole('button', { name: 'Đã đọc (bấm để bỏ)' }).getAttribute('aria-pressed')).toBe('true'));
+        await waitFor(() => expect(screen.getByRole('button', { name: 'Đã đọc (bấm để bỏ đánh dấu)' }).getAttribute('aria-pressed')).toBe('true'));
     });
 
     it('khách xem thử: không có nút đã đọc, không có nút sao trong bảng tra', async () => {
@@ -151,7 +151,7 @@ describe('Bài đọc: một bài', () => {
         await screen.findByRole('heading', { level: 1, name: 'Im Supermarkt' });
         await waitFor(() => expect(goi.some((g) => g.url === '/api/v1/toi')).toBe(true));
         expect(screen.queryByRole('button', { name: 'Đánh dấu đã đọc' })).toBeNull();
-        const doan = screen.getAllByRole('group', { name: 'Bấm một chữ trong câu để tra nghĩa.' });
+        const doan = screen.getAllByRole('group', { name: 'Bấm vào một từ trong câu để tra nghĩa.' });
         fireEvent.click(within(doan[1]).getByRole('button', { name: 'Brötchen' }));
         const bang = await screen.findByRole('region', { name: 'Nghĩa của “Brötchen”' });
         await waitFor(() => expect(within(bang).getByRole('link')).toBeTruthy());
@@ -175,7 +175,7 @@ describe('Bài đọc: một bài', () => {
         await lamCau(chonO('das Brot'), false);
         expect(within(screen.getByRole('region', { name: 'Câu hỏi' })).getByRole('status').textContent).toBe('Chưa đúng');
         expect([...document.querySelectorAll<HTMLElement>('[data-lc]')].map((x) => x.dataset.lc)).toEqual(['sai', 'dung']);
-        expect(within(screen.getByRole('region', { name: 'Câu hỏi' })).getByRole('group', { name: 'Bấm một chữ trong câu để tra nghĩa.' })).toBeTruthy();
+        expect(within(screen.getByRole('region', { name: 'Câu hỏi' })).getByRole('group', { name: 'Bấm vào một từ trong câu để tra nghĩa.' })).toBeTruthy();
         expect(nopDuoc(goi)).toEqual([]);
         fireEvent.click(screen.getByRole('button', { name: 'Xem kết quả' }));
 
@@ -204,7 +204,7 @@ describe('Bài đọc: một bài', () => {
         expect(nut.getAttribute('aria-expanded')).toBe('false');
         expect(document.documentElement.dataset.lamBai).toBe('thu');
         fireEvent.click(nut);
-        expect(screen.getByRole('button', { name: /Thu câu hỏi lại/ }).getAttribute('aria-expanded')).toBe('true');
+        expect(screen.getByRole('button', { name: /Thu gọn câu hỏi/ }).getAttribute('aria-expanded')).toBe('true');
         expect(document.documentElement.dataset.lamBai).toBe('mo');
         unmount();
         expect(document.documentElement.dataset.lamBai).toBeUndefined();
@@ -216,7 +216,7 @@ describe('Bài đọc: một bài', () => {
         vaoHoi();
         chonO('Brot')();
         fireEvent.click(nutKiem());
-        expect((await screen.findByRole('alert')).textContent).toBe('Chưa nộp được, thử lại.');
+        expect((await screen.findByRole('alert')).textContent).toBe('Chưa nộp được, bạn thử lại nhé.');
         expect((screen.getByRole('radio', { name: 'Brot' }) as HTMLInputElement).checked).toBe(true);
         loi = false;
         fireEvent.click(nutKiem());
@@ -229,7 +229,7 @@ describe('Bài đọc: một bài', () => {
         const goi = await mo({ ...KIEM, 'POST /api/v1/doc/5/tra-loi': (b, u) => (loi ? { status: 422, json: { message: 'x', errors: { answers: ['x'] } } } : ketQua(b, u)) });
         vaoHoi();
         await lamHet();
-        expect((await screen.findByRole('alert')).textContent).toBe('Chưa nộp được, thử lại.');
+        expect((await screen.findByRole('alert')).textContent).toBe('Chưa nộp được, bạn thử lại nhé.');
         loi = false;
         fireEvent.click(screen.getByRole('button', { name: 'Gửi lại' }));
         expect(await screen.findByRole('heading', { name: '1/2 câu đúng' })).toBeTruthy();
@@ -253,7 +253,7 @@ describe('Bài đọc: một bài', () => {
             await screen.findByRole('heading', { level: 1 });
             return r;
         })();
-        expect(screen.getByRole('button', { name: 'Đã đọc (bấm để bỏ)' })).toBeTruthy();
+        expect(screen.getByRole('button', { name: 'Đã đọc (bấm để bỏ đánh dấu)' })).toBeTruthy();
         vaoHoi();
         expect(screen.getByText('Lần trước: 2/2 câu.')).toBeTruthy();
         unmount();
@@ -268,7 +268,7 @@ describe('Bài đọc: một bài', () => {
         giaNoiDung();
         const { unmount } = renderApp('/doc/9');
         expect(await screen.findByRole('heading', { level: 1 })).toBeTruthy();
-        expect(screen.queryByText('Bấm một chữ để tra nghĩa.')).toBeNull();
+        expect(screen.queryByText('Bấm vào một từ để tra nghĩa.')).toBeNull();
         unmount();
         renderApp('/doc/abc');
         expect(await screen.findByRole('heading', { level: 1 })).toBeTruthy();

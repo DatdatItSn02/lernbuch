@@ -152,8 +152,8 @@ describe('chấm bằng Azure', () => {
     });
 
     it.each([
-        ['silence', 'Chưa nghe thấy tiếng. Hãy đọc to hơn, gần micro hơn.'],
-        ['noise', 'Nhiều tiếng ồn quá, chưa nghe rõ. Hãy thử ở nơi yên tĩnh hơn.'],
+        ['silence', 'Chưa nghe thấy tiếng. Bạn đọc to hơn và lại gần micro hơn nhé.'],
+        ['noise', 'Xung quanh ồn quá nên chưa nghe rõ. Bạn thử lại ở nơi yên tĩnh hơn nhé.'],
     ])('kết quả rỗng (%s) hiện đúng câu', async (lyDo, cau) => {
         mo(san(), { 'POST /api/v1/ai/phat-am': () => ({ json: { data: { ...KQ, status: 'empty', reason: lyDo, overall: null, words: [] }, meta: META } }) });
         fireEvent.click(await nut());
@@ -164,7 +164,7 @@ describe('chấm bằng Azure', () => {
     });
 
     it.each([
-        ['tu-choi', 'Trình duyệt chưa được phép dùng micro. Hãy cho phép trong cài đặt của trình duyệt.'],
+        ['tu-choi', 'Trình duyệt chưa được phép dùng micro. Bạn hãy cho phép trong cài đặt của trình duyệt.'],
         ['khong-co', 'Máy này không có micro.'],
     ] as const)('micro báo %s: hiện câu, không gửi gì', async (loai, cau) => {
         vi.mocked(batDauGhi).mockRejectedValue(new LoiGhiAm(loai));
@@ -191,7 +191,7 @@ describe('chấm bằng Azure', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Dừng' }));
         const loi = await screen.findByRole('alert');
         expect(loi.textContent).toContain('Bạn đã dùng hết lượt chấm phát âm hôm nay.');
-        expect(loi.textContent).toMatch(/Có lượt mới lúc \d{2}:\d{2}/);
+        expect(loi.textContent).toMatch(/Sẽ có lượt mới lúc \d{2}:\d{2}/);
     });
 
     it('409 đổi cách chấm: tải lại hồ sơ', async () => {
@@ -305,7 +305,7 @@ describe('bản dự phòng (trình duyệt nhận giọng)', () => {
         expect(daGui(goi, '/ai/phat-am/du-phong')[0].body).toEqual({ card_id: 7, heard: 'ich möchte brötchen' });
         expect(screen.getByText('ich möchte brötchen')).toBeTruthy();
         expect(screen.getAllByText('(chưa nghe ra)')).toHaveLength(1);
-        expect(screen.getByText('Bản dự phòng: không có điểm số.')).toBeTruthy();
+        expect(screen.getByText('Trình duyệt nhận giọng thay nên không có điểm số.')).toBeTruthy();
         expect(screen.queryByText('Điểm phát âm')).toBeNull();
         expect(batDauGhi).not.toHaveBeenCalled();
         expect(daGui(goi, '/ai/phat-am')).toHaveLength(0);
@@ -316,13 +316,13 @@ describe('bản dự phòng (trình duyệt nhận giọng)', () => {
         vi.mocked(nhanGiong).mockReturnValue({ ketQua: Promise.resolve<KetQuaNhanGiong>({ loi: 'khong-nghe' }), dung: vi.fn(), huy: vi.fn() });
         const goi = mo(san({ mode: 'browser' }));
         fireEvent.click(await nut());
-        expect((await screen.findByRole('alert')).textContent).toBe('Chưa nghe thấy tiếng. Hãy đọc to hơn, gần micro hơn.');
+        expect((await screen.findByRole('alert')).textContent).toBe('Chưa nghe thấy tiếng. Bạn đọc to hơn và lại gần micro hơn nhé.');
         expect(daGui(goi, '/ai/phat-am/du-phong')).toHaveLength(0);
     });
 
     it('không có nhận giọng: báo tự so và có nút nghe mẫu, không có nút ghi', async () => {
         mo(san({ mode: 'browser' }));
-        expect(await screen.findByText('Trình duyệt này không nhận được giọng nói. Hãy nghe mẫu rồi tự so.')).toBeTruthy();
+        expect(await screen.findByText('Trình duyệt này không nhận được giọng nói. Bạn nghe mẫu rồi tự so nhé.')).toBeTruthy();
         expect(screen.getByRole('button', { name: 'Nghe' })).toBeTruthy();
         expect(screen.queryByRole('button', { name: 'Đọc và chấm phát âm' })).toBeNull();
     });

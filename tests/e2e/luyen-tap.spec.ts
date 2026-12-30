@@ -119,11 +119,11 @@ test('làm bài chấm ngay bằng bàn phím: chọn, gõ, câu sai quay lại;
                 await o.fill(dapAn);
                 await o.press('Enter');
             }
-            await expect(bao).toContainText(i === 1 ? 'Đúng chữ' : 'Đúng');
+            await expect(bao).toContainText(i === 1 ? 'Đúng từ' : 'Đúng');
             if (i === 0) await kiem(page, 'câu đã trả lời', 'app-lam-bai-dien-thoai');
             await page.keyboard.press('Enter');
         }
-        await expect(page.getByRole('heading', { level: 1 })).toHaveText('Đúng ngay lần đầu 2/3 câu.');
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText('Bạn làm đúng ngay lần đầu 2/3 câu.');
     } else {
         // Câu 1, 2: trắc nghiệm (phím số); câu 3: phân biệt hoa thường; câu 4: sai, quay lại cuối lượt rồi đúng
         const chon = async (dapAn: string) => {
@@ -154,7 +154,7 @@ test('làm bài chấm ngay bằng bàn phím: chọn, gõ, câu sai quay lại;
         await o.fill('die');
         await o.press('Enter');
         await page.keyboard.press('Enter');
-        await expect(page.getByRole('heading', { level: 1 })).toHaveText('Đúng ngay lần đầu 2/4 câu.');
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText('Bạn làm đúng ngay lần đầu 2/4 câu.');
     }
 
     // Đợt 11: xu đang ẩn (lib/xu.ts); chờ gửi kết quả xong (dòng "Đang tải…" của tổng kết mất) rồi mới kiểm
@@ -196,7 +196,7 @@ test('làm cả phiếu rồi chấm: Enter sang câu sau, Ctrl+Enter chấm, gh
     }
     await page.keyboard.press('Control+Enter');
     if (!dienThoai) {
-        await expect(page.getByRole('alert')).toHaveText('Còn 1 câu chưa làm. Vẫn chấm?');
+        await expect(page.getByRole('alert')).toHaveText('Còn 1 câu chưa làm. Bạn vẫn muốn chấm?');
         await page.getByRole('button', { name: 'Vẫn chấm' }).click();
     }
     await expect(page.getByText(dienThoai ? 'Đúng 1/2 câu.' : 'Đúng 2/3 câu.', { exact: true })).toBeVisible();
@@ -236,7 +236,7 @@ test('Chia động từ và Điền câu: xem đáp án, câu quay lại, tổng
             await expect(page.locator('main [role="status"]'), de).toContainText('Đúng');
             await page.keyboard.press('Enter');
         }
-        await expect(page.getByRole('heading', { level: 1 })).toHaveText(`Đúng ngay lần đầu 0/${so} câu.`);
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText(`Bạn làm đúng ngay lần đầu 0/${so} câu.`);
     }
     expect(errors).toEqual([]);
 });

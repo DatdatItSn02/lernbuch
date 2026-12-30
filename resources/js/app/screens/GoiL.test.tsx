@@ -180,7 +180,7 @@ describe('Gói của tôi ở giao diện L', () => {
 
     it('không được mua: không có nút Mua, còn câu "sắp có"', async () => {
         mo(bangGoi({ offers: BAN, can_buy: false, pending_order: null }));
-        expect(await screen.findByText('Mua gói ngay trong app: sắp có.')).toBeTruthy();
+        expect(await screen.findByText('Sắp có thể mua gói ngay trong app.')).toBeTruthy();
         expect(screen.queryByRole('button', { name: /^Mua/ })).toBeNull();
         expect(screen.queryByRole('button', { name: 'Có mã giảm giá?' })).toBeNull();
     });
@@ -190,7 +190,7 @@ describe('Gói của tôi ở giao diện L', () => {
         expect(
             await screen.findByRole('heading', {
                 level: 1,
-                name: 'Đi hết lộ trình, tới B2',
+                name: 'Đi hết lộ trình, đến B2',
             }),
         ).toBeTruthy();
         expect(screen.getByText('Bạn đang dùng gói Free')).toBeTruthy();
@@ -209,7 +209,7 @@ describe('Gói của tôi ở giao diện L', () => {
 
     it('lỗi: API chưa trả refund_days thì ô tin cậy không có câu hoàn tiền', async () => {
         mo(bangGoi({ offers: BAN, can_buy: true }));
-        await screen.findByText('Trả bằng chuyển khoản, quét mã QR.');
+        await screen.findByText('Thanh toán bằng chuyển khoản, quét mã QR.');
         expect(screen.queryByText(/Hoàn tiền trong/)).toBeNull();
     });
 
@@ -230,7 +230,7 @@ describe('Gói của tôi ở giao diện L', () => {
             }),
         ).toBeTruthy();
         expect(screen.getByText('Còn 11 ngày')).toBeTruthy();
-        expect(screen.getByText(/^Premium tới /)).toBeTruthy();
+        expect(screen.getByText(/^Premium đến /)).toBeTruthy();
         cleanup();
 
         mo(bangGoi({ plan: GOI_BETA, offers: BAN }));

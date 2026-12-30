@@ -82,12 +82,12 @@ test('Gói → Mua gói 1 tháng → màn Đơn có QR → webhook SePay → t�
     expect(r.status()).toBe(200);
     expect(await r.text()).toBe('{"success": true}');
 
-    await expect(page.getByRole('heading', { level: 1, name: 'Premium 1 tháng đã mở' })).toBeVisible({ timeout: 15_000 });
-    await expect(dl).toContainText('Dùng tới');
+    await expect(page.getByRole('heading', { level: 1, name: 'Premium 1 tháng đã được kích hoạt' })).toBeVisible({ timeout: 15_000 });
+    await expect(dl).toContainText('Dùng đến');
     await kiem(page, info, 'don-xong');
 
     const lai = await guiWebhook(page, than);
     expect(lai.status()).toBe(200);
-    await expect(page.getByRole('heading', { level: 1, name: 'Premium 1 tháng đã mở' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Premium 1 tháng đã được kích hoạt' })).toBeVisible();
     expect(loi).toEqual([]);
 });

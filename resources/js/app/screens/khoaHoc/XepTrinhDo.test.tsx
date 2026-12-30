@@ -60,21 +60,21 @@ describe('Bài kiểm tra xếp trình độ', () => {
         renderAppCoTaiKhoan('/khoa-hoc/xep-trinh-do');
         expect(screen.queryByRole('navigation', { name: /chính|Main/ })).toBeNull();
         await batDau();
-        expect(screen.getByText('A1 · Câu 1 trên 3')).toBeTruthy();
-        expect(screen.getByRole('img', { name: 'Đang kiểm tra cấp A1' })).toBeTruthy();
+        expect(screen.getByText('A1 · Câu 1/3')).toBeTruthy();
+        expect(screen.getByRole('img', { name: 'Đang kiểm tra trình độ A1' })).toBeTruthy();
         expect((screen.getByRole('button', { name: 'Tiếp' }) as HTMLButtonElement).disabled).toBe(true);
         dung();
         dung();
         // Đủ 2 câu đúng: sang A2
-        await screen.findByText('A2 · Câu 1 trên 3');
+        await screen.findByText('A2 · Câu 1/3');
         chuaBiet();
         chuaBiet();
-        const h = await screen.findByRole('heading', { level: 1, name: 'Gợi ý: bắt đầu ở A2' });
+        const h = await screen.findByRole('heading', { level: 1, name: 'Bạn nên bắt đầu từ A2' });
         await waitFor(() => expect(document.activeElement).toBe(h));
-        expect(screen.getByText('A1: đúng 2 trên 2 câu đã làm · vững')).toBeTruthy();
-        expect(screen.getByText('A2: đúng 0 trên 2 câu đã làm · chưa vững')).toBeTruthy();
+        expect(screen.getByText('A1: đúng 2/2 câu đã làm · vững')).toBeTruthy();
+        expect(screen.getByText('A2: đúng 0/2 câu đã làm · chưa vững')).toBeTruthy();
 
-        fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu ở A2' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu từ A2' }));
         await waitFor(() => expect(goi.some((g) => g.method === 'PUT')).toBe(true));
         expect(goi.find((g) => g.method === 'PUT')?.body).toEqual({ level: 2 });
         await waitFor(() => expect(screen.queryByRole('heading', { name: /Gợi ý/ })).toBeNull());
@@ -85,10 +85,10 @@ describe('Bài kiểm tra xếp trình độ', () => {
         renderAppCoTaiKhoan('/khoa-hoc/xep-trinh-do');
         await batDau();
         chuaBiet();
-        await screen.findByRole('heading', { name: 'Gợi ý: bắt đầu ở A1' });
-        fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu ở A1' }));
+        await screen.findByRole('heading', { name: 'Bạn nên bắt đầu từ A1' });
+        fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu từ A1' }));
         expect(await screen.findByRole('alert')).toBeTruthy();
-        expect(screen.getByRole('heading', { name: 'Gợi ý: bắt đầu ở A1' })).toBeTruthy();
+        expect(screen.getByRole('heading', { name: 'Bạn nên bắt đầu từ A1' })).toBeTruthy();
     });
 
     it('khách: link tới chặng gợi ý, không gửi PUT', async () => {
@@ -97,10 +97,10 @@ describe('Bài kiểm tra xếp trình độ', () => {
         await batDau();
         dung();
         dung();
-        await screen.findByText('A2 · Câu 1 trên 2');
+        await screen.findByText('A2 · Câu 1/2');
         chuaBiet();
-        await screen.findByRole('heading', { name: 'Gợi ý: bắt đầu ở A2' });
-        expect(screen.getByRole('link', { name: 'Bắt đầu ở A2' }).getAttribute('href')).toBe('/khoa-hoc?cap=A2');
+        await screen.findByRole('heading', { name: 'Bạn nên bắt đầu từ A2' });
+        expect(screen.getByRole('link', { name: 'Bắt đầu từ A2' }).getAttribute('href')).toBe('/khoa-hoc?cap=A2');
         expect(goi.some((g) => g.method === 'PUT')).toBe(false);
     });
 
@@ -109,10 +109,10 @@ describe('Bài kiểm tra xếp trình độ', () => {
         renderAppCoTaiKhoan('/khoa-hoc/xep-trinh-do');
         await batDau();
         dung();
-        await screen.findByText('A2 · Câu 1 trên 1');
+        await screen.findByText('A2 · Câu 1/1');
         dung();
-        await screen.findByRole('heading', { name: 'Gợi ý: bắt đầu ở A2' });
-        expect(screen.getByText('Bạn làm vững mọi cấp đã kiểm tra.')).toBeTruthy();
+        await screen.findByRole('heading', { name: 'Bạn nên bắt đầu từ A2' });
+        expect(screen.getByText('Bạn nắm vững mọi trình độ đã kiểm tra.')).toBeTruthy();
         expect(screen.getByText('Cần gói Premium')).toBeTruthy();
     });
 
@@ -121,9 +121,9 @@ describe('Bài kiểm tra xếp trình độ', () => {
         renderAppCoTaiKhoan('/khoa-hoc/xep-trinh-do');
         await batDau();
         dung();
-        await screen.findByRole('heading', { name: 'Gợi ý: bắt đầu ở A2' });
+        await screen.findByRole('heading', { name: 'Bạn nên bắt đầu từ A2' });
         expect(screen.getByText('A2: chưa có câu kiểm tra')).toBeTruthy();
-        expect(screen.queryByText('Bạn làm vững mọi cấp đã kiểm tra.')).toBeNull();
+        expect(screen.queryByText('Bạn nắm vững mọi trình độ đã kiểm tra.')).toBeNull();
     });
 
     it('cấp đầu không có câu hay API 422: chưa có câu, link tự chọn; API 500: thử lại được', async () => {
@@ -160,7 +160,7 @@ describe('Bài kiểm tra xếp trình độ', () => {
         renderAppCoTaiKhoan('/khoa-hoc/xep-trinh-do');
         await batDau();
         chuaBiet();
-        await screen.findByRole('heading', { name: 'Gợi ý: bắt đầu ở A1' });
+        await screen.findByRole('heading', { name: 'Bạn nên bắt đầu từ A1' });
         fireEvent.click(screen.getByRole('button', { name: 'Làm lại bài kiểm tra' }));
         await batDau();
         expect(goi.filter((g) => g.url.includes('xep-trinh-do'))).toHaveLength(2);

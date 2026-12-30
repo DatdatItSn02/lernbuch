@@ -88,7 +88,7 @@ describe('Bài nói: một đề', () => {
         const goi = mo({ 'POST /api/v1/noi/5/nop': nopOk(L1) });
         expect(await screen.findByRole('heading', { level: 1, name: 'Sich vorstellen' })).toBeTruthy();
         expect(screen.getByText('Wie heißen Sie?').closest('ul')?.getAttribute('lang')).toBe('de');
-        expect(screen.getByText('Ghi âm không được lưu lại: chỉ lời chép và điểm được lưu.')).toBeTruthy();
+        expect(screen.getByText('Bản ghi âm không được lưu, chỉ lưu phần chữ và điểm.')).toBeTruthy();
         expect(screen.getByText('Hôm nay còn 10 lượt chấm bài nói.')).toBeTruthy();
 
         fireEvent.click(await screen.findByRole('button', { name: 'Bắt đầu nói' }));
@@ -158,7 +158,7 @@ describe('Bài nói: một đề', () => {
         vi.mocked(nhanGiong).mockImplementation(() => ({ ketQua: new Promise((r) => (tra = r)), dung: vi.fn(), huy: vi.fn() }));
         const dp = luot(23, 1, 75, { provider: 'browser', scores: { overall: 75, pron: null, fluency: null, vocab: 80, grammar: 70 }, words: [] });
         const goi = mo({ 'POST /api/v1/noi/5/nop/du-phong': nopOk(dp) }, { mode: 'browser' });
-        expect(await screen.findByText(/Đang dùng bản dự phòng/)).toBeTruthy();
+        expect(await screen.findByText(/Trình duyệt đang nhận giọng thay/)).toBeTruthy();
 
         fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu nói' }));
         expect((await screen.findByText('Đang nghe 0/30 giây')).getAttribute('role')).toBe('status');
@@ -169,7 +169,7 @@ describe('Bài nói: một đề', () => {
         expect(await screen.findByRole('heading', { name: 'Kết quả lượt 1' })).toBeTruthy();
         expect(daGui(goi, '/noi/5/nop/du-phong')[0].body).toEqual({ heard: 'Ich heiße Anna.' });
         expect(screen.getAllByText('chưa chấm')).toHaveLength(2);
-        expect(screen.getByText('Lượt này dùng bản dự phòng nên chưa có điểm phát âm và trôi chảy.')).toBeTruthy();
+        expect(screen.getByText('Lượt này do trình duyệt nhận giọng nên chưa có điểm phát âm và độ trôi chảy.')).toBeTruthy();
         expect(screen.queryByRole('heading', { name: 'Từ cần luyện phát âm' })).toBeNull();
 
         fireEvent.click(screen.getByRole('button', { name: 'Nói lại' }));

@@ -94,7 +94,7 @@ it('thông báo AI và chấm phát âm bằng tiếng Anh: có đủ bản dị
     $this->actingAs(nguoiHocAi(['ui_locale' => 'en']));
     giaiThich(theMau('das Brötchen'))->assertStatus(503)
         ->assertJsonPath('code', 'ai_tam_tat')
-        ->assertJsonPath('message', 'AI is turned off for now. Learning still works as usual.');
+        ->assertJsonPath('message', 'AI is turned off for now. Everything else works as usual.');
 });
 
 // ---- G3 tuần 2: luật chọn tiếng (mục tự kiểm 1) ----

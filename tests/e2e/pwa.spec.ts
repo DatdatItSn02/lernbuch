@@ -13,8 +13,8 @@ import { chupDu, dangNhap, emailHoc } from './phien';
 test.describe.configure({ timeout: 120_000 });
 
 const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
-const BAO_MAT_MANG = 'Không có mạng: vẫn học được chủ đề đã tải về máy; lượt chấm sẽ tự gửi khi có mạng.';
-const DANG_OFFLINE = 'Đang học khi không có mạng: lượt chấm nằm trên máy, có mạng sẽ tự gửi.';
+const BAO_MAT_MANG = 'Đang mất mạng. Bạn vẫn học được các chủ đề đã tải về máy, kết quả sẽ tự gửi khi có mạng.';
+const DANG_OFFLINE = 'Bạn đang học khi không có mạng. Kết quả được giữ trên máy và sẽ tự gửi khi có mạng.';
 /** Lỗi tiêu chí cài chỉ có ở trình duyệt test (hồ sơ ẩn danh, chạy không giao diện), không phải lỗi của app. */
 const LOI_DO_TRINH_DUYET_TEST = ['in-incognito', 'platform-not-supported-on-android', 'already-installed'];
 
@@ -51,7 +51,7 @@ async function taiChuDe(page: Page) {
     await page.goto('/app/chu-de/so-dem-tu-vung');
     // Đợt 10: nút tải chỉ có biểu tượng; xong thì thành nút "đã tải" (tên đọc ra lúc tải)
     await page.getByRole('button', { name: /^Tải về máy:/ }).click();
-    await expect(page.getByRole('button', { name: /^Đã tải về máy 25 từ lúc/ })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('button', { name: /^Đã tải 25 từ về máy lúc/ })).toBeVisible({ timeout: 30_000 });
 }
 
 test.describe('cài app và học khi mất mạng', () => {

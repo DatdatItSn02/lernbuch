@@ -12,7 +12,7 @@ describe('trình phát bài nghe', () => {
         const onTrangThai = vi.fn();
         const { container } = render(<TrinhPhat bai={yt} onMay={onMay} onTrangThai={onTrangThai} />);
         expect(container.querySelector('iframe')).toBeNull();
-        expect(screen.getByText(/YouTube nhận địa chỉ IP của bạn/)).toBeTruthy();
+        expect(screen.getByText(/YouTube sẽ biết địa chỉ IP của bạn/)).toBeTruthy();
         expect(onMay).not.toHaveBeenCalled();
 
         fireEvent.click(screen.getByRole('button', { name: 'Tải video từ YouTube' }));

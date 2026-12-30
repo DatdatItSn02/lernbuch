@@ -143,7 +143,7 @@ describe('KhoiGhiAm', () => {
             tuy.onMuc?.(0.4);
             tuy.onDoan?.(WAV, 0);
         });
-        expect(await screen.findByText('Chữ tạm chưa hiện được. App vẫn đang ghi âm.')).toBeTruthy();
+        expect(await screen.findByText('Chưa hiện được phần chữ, nhưng app vẫn đang ghi âm.')).toBeTruthy();
         expect(khoi().dataset.o).toBe('ghi');
         fireEvent.click(dung);
         await waitFor(() => expect(onXong).toHaveBeenCalledTimes(1));
@@ -249,7 +249,7 @@ describe('KhoiGhiAm', () => {
         vi.mocked(batDauGhi).mockRejectedValueOnce(new LoiGhiAm('tu-choi'));
         const a = mo();
         fireEvent.click(screen.getByRole('button', { name: 'Ghi âm' }));
-        expect((await screen.findByText('Trình duyệt chưa được phép dùng micro. Hãy cho phép trong cài đặt của trình duyệt.')).getAttribute('role')).toBe('alert');
+        expect((await screen.findByText('Trình duyệt chưa được phép dùng micro. Bạn hãy cho phép trong cài đặt của trình duyệt.')).getAttribute('role')).toBe('alert');
         expect(khoi().dataset.o).toBe('loi');
         fireEvent.click(screen.getByRole('button', { name: 'Tôi đã nói xong' }));
         expect(a.onKhongMicro).toHaveBeenCalledTimes(1);

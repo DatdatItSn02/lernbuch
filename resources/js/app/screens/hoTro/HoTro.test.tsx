@@ -48,7 +48,7 @@ describe('Liên hệ', () => {
         expect(guiDi(goi, '/lien-he')[0].body).toEqual({ subject: 'App không phát âm thanh', category: 'bug', body: 'Bấm nút nghe không có tiếng.' });
         const dong = await screen.findByRole('link', { name: 'App không phát âm thanh' });
         expect(dong.getAttribute('href')).toBe('/lien-he/13');
-        expect(dong.closest('li')?.textContent).toContain('Đang mở · Lỗi của app');
+        expect(dong.closest('li')?.textContent).toContain('Đang mở · Lỗi ứng dụng');
         expect((screen.getByLabelText('Chủ đề') as HTMLInputElement).value).toBe('');
     });
 
@@ -68,7 +68,7 @@ describe('Liên hệ', () => {
         });
         await screen.findByText('Bạn chưa gửi yêu cầu nào.');
         fireEvent.click(screen.getByRole('button', { name: 'Gửi yêu cầu' }));
-        expect(screen.getAllByText('Cần viết nội dung.')).toHaveLength(2);
+        expect(screen.getAllByText('Bạn chưa viết nội dung.')).toHaveLength(2);
         expect(guiDi(goi, '/lien-he')).toHaveLength(0);
 
         fireEvent.change(screen.getByLabelText('Chủ đề'), { target: { value: '###' } });
@@ -125,7 +125,7 @@ describe('Một yêu cầu', () => {
 
     it('yêu cầu đã đóng: không có ô gửi thêm', async () => {
         mo('/lien-he/12', { 'GET /api/v1/lien-he/12': () => ({ json: { data: { ...CHI_TIET, status: 'closed' } } }) });
-        expect(await screen.findByText('Yêu cầu này đã đóng. Cần hỏi thêm thì gửi yêu cầu mới.')).toBeTruthy();
+        expect(await screen.findByText('Yêu cầu này đã đóng. Nếu cần hỏi thêm, bạn gửi yêu cầu mới nhé.')).toBeTruthy();
         expect(screen.queryByLabelText('Gửi thêm')).toBeNull();
     });
 

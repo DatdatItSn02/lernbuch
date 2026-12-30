@@ -34,6 +34,9 @@ const oDauCau = (phan: { chu: string }[], i: number) => /(^|[.!?:]["“”„»�
         .join(''),
 );
 
+/** Dấu mở đứng ngay trước một chữ: " „" → "„". Đi cùng chữ sau, không để rớt lại cuối dòng. */
+const dinhTruoc = (chu: string) => /(?:^|\s)([^\s\p{L}\p{N}]+)$/u.exec(chu)?.[1] ?? '';
+
 /** Phần dấu câu dính liền sau một chữ: ". " → ".". */
 const dinhSau = (chu: string) => /^\S*/.exec(chu)![0];
 
@@ -114,9 +117,11 @@ export function CauBamDuoc({ cau, className = '', sauCau, sang, chuDauLon = fals
                             if (!p.laTu) {
                                 // Dấu câu dính liền chữ trước đã vẽ cùng chữ đó
                                 const bo = i > 0 ? dinhSau(p.chu).length : 0;
-                                return p.chu.length > bo && manh(i, p.chu.slice(bo), bo);
+                                const het = p.chu.length - (phan[i + 1]?.laTu ? dinhTruoc(p.chu).length : 0);
+                                return het > bo && manh(i, p.chu.slice(bo, het), bo);
                             }
                             const dinh = phan[i + 1] ? dinhSau(phan[i + 1].chu) : '';
+                            const truoc = i > 0 ? dinhTruoc(phan[i - 1].chu) : '';
                             const nut = (
                                 <button
                                     key={i}
@@ -144,10 +149,11 @@ export function CauBamDuoc({ cau, className = '', sauCau, sang, chuDauLon = fals
                                 </button>
                             );
                             // Nút là khối riêng nên trình duyệt có thể xuống dòng ngay trước dấu câu: giữ hai thứ liền nhau
-                            return dinh ? (
+                            return dinh || truoc ? (
                                 <span key={i} className="whitespace-nowrap">
+                                    {truoc && manh(i - 1, truoc, phan[i - 1].chu.length - truoc.length)}
                                     {nut}
-                                    {manh(i + 1, dinh)}
+                                    {dinh && manh(i + 1, dinh)}
                                 </span>
                             ) : (
                                 nut

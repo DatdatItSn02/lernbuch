@@ -2,7 +2,7 @@ import { BangMd, DayChu } from './nguPhap/BangMd';
 import { ChuMd } from './nguPhap/ChuMau';
 import { CacViDu } from './nguPhap/DongViDu';
 import { HopGhiChu } from './nguPhap/HopGhiChu';
-import { capCuaBang, LuoiAm, LuoiCap } from './nguPhap/LuoiNghe';
+import { capCuaBang, laBangAm, LuoiAm, LuoiCap } from './nguPhap/LuoiNghe';
 import { OSo, TieuDeSo } from './nguPhap/TieuDeSo';
 import { ThuatNguMd } from './nguPhap/ThuatNguMd';
 import { soanMd, tiengCua, tiengDich, type KhoiVe } from '../lib/soanMd';
@@ -53,7 +53,7 @@ function Khoi({ k, nguPhap, cap, am = false }: Kieu & { k: KhoiVe }) {
             );
         }
         case 'bang': {
-            if (am && k.bang.dau?.length === 3) return <LuoiAm b={k.bang} />;
+            if (am && laBangAm(k.bang)) return <LuoiAm b={k.bang} />;
             const cap2 = nguPhap ? capCuaBang(k.bang) : null;
             if (cap2) return <LuoiCap cap={cap2.cap} />;
             return <BangMd b={k.bang} mau={nguPhap} />;

@@ -104,7 +104,7 @@ it('giữ tài khoản: GET hiện nút, POST trả về active, yêu cầu canc
     $duong = duongGiu($u);
 
     $this->get($duong)->assertOk()->assertSee('Giữ tài khoản giu@example.com?')->assertSee('<form method="POST"', false);
-    $this->post($duong)->assertOk()->assertSee('Đã giữ tài khoản');
+    $this->post($duong)->assertOk()->assertSee('Tài khoản của bạn được giữ lại');
 
     expect($u->refresh()->status)->toBe('active')
         ->and($u->deletion_requested_at)->toBeNull()

@@ -101,7 +101,7 @@ test('trợ năng, lịch học, tạm ngưng, sổ tay câu sai', async ({ page
     await o.fill('der');
     await o.press('Enter');
     await page.keyboard.press('Enter');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Đúng ngay lần đầu 2/3 câu.');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Bạn làm đúng ngay lần đầu 2/3 câu.');
 
     // Giao diện L: dòng câu sai nằm ở màn Tiến độ
     await page.goto('/app/thanh-tich');

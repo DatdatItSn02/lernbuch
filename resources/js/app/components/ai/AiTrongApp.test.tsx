@@ -62,7 +62,7 @@ describe('Tra từ AI', () => {
 
     it('AI chưa mở: từ không có chỉ báo không có kết quả', async () => {
         mo('/tra-tu?q=Fernweh', { state: 'hidden' });
-        expect(await screen.findByText('Không có kết quả. Thử bỏ dấu hoặc gõ ngắn hơn.')).toBeTruthy();
+        expect(await screen.findByText('Không tìm thấy. Bạn thử bỏ dấu hoặc gõ ngắn hơn.')).toBeTruthy();
         expect(screen.queryByRole('button', { name: 'Hỏi AI về từ này' })).toBeNull();
     });
 });
@@ -168,7 +168,7 @@ describe('Viết câu', () => {
         fireEvent.change(o, { target: { value: 'Ich zähle bis zehn.' } });
         fireEvent.click(screen.getByRole('button', { name: 'Chấm câu' }));
         expect(await screen.findByText('Gần đúng')).toBeTruthy();
-        expect(screen.getByText('Câu chưa dùng từ được giao.')).toBeTruthy();
+        expect(screen.getByText('Câu của bạn chưa dùng từ được cho.')).toBeTruthy();
         expect(daGui(goi, '/ai/viet-cau')[0].body).toEqual({ card_id: 9, text: 'Ich zähle bis zehn.' });
         fireEvent.click(screen.getByRole('button', { name: 'Xem kết quả' }));
         expect(screen.getByText('Đúng 0 · Gần đúng 1 · Chưa đúng 0')).toBeTruthy();
@@ -188,7 +188,7 @@ describe('Cài đặt: AI tự giải thích khi sai', () => {
         const goi = mo('/cai-dat/viec-hoc', SAN_SANG, { 'PUT /api/v1/toi/cai-dat': (b) => ({ json: { data: { ...toiMau().settings, ...(b as object) } } }) });
         const o = (await screen.findByRole('switch', { name: 'AI tự giải thích khi trả lời sai' })) as HTMLInputElement;
         expect(o.checked).toBe(false);
-        expect(within(o.closest('label')!).getByText('Mỗi lần AI phải viết mới tốn một lượt. Từ đã có lời giải thích thì không tốn.')).toBeTruthy();
+        expect(within(o.closest('label')!).getByText('Chỉ khi AI phải viết lời giải thích mới thì mới tốn một lượt.')).toBeTruthy();
         fireEvent.click(o);
         await waitFor(() => expect(goi.find((g) => g.method === 'PUT' && (g.body as Record<string, unknown>).ai_auto_explain !== undefined)?.body).toEqual({ ai_auto_explain: true }));
         await waitFor(() => expect(goi.filter((g) => g.url === '/api/v1/toi').length).toBeGreaterThanOrEqual(2));

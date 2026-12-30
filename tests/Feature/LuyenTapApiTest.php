@@ -268,7 +268,7 @@ it('kết quả sai dạng thì báo lỗi đúng ô; câu nháp, câu của b�
     $this->postJson('/api/v1/bai-tap/ket-qua', [...$tot, 'set' => 'a b'])->assertUnprocessable()->assertJsonValidationErrors('set');
     $this->postJson('/api/v1/bai-tap/ket-qua', [...$tot, 'items' => array_fill(0, BaiTap::CAU_TOI_DA + 1, ['id' => 1, 'answer' => 'x'])])->assertUnprocessable()->assertJsonValidationErrors('items');
     $this->postJson('/api/v1/bai-tap/ket-qua', ketQuaBaiTap($this->m, [['lb3:nhap', 'x'], ['nhap:1', 'x']]))
-        ->assertUnprocessable()->assertJsonValidationErrors(['items' => 'Không có câu nào hợp lệ để ghi']);
+        ->assertUnprocessable()->assertJsonValidationErrors(['items' => 'Không có câu trả lời nào hợp lệ để lưu. Có thể câu hỏi đã bị gỡ.']);
     expect(DB::table('exercise_runs')->count())->toBe(0);
 
     $r = $this->postJson('/api/v1/bai-tap/ket-qua', [...ketQuaBaiTap($this->m, [['lb3:1', 'Der'], ['lb3:nhap', 'x'], ['nhap:1', 'x']]), 'items' => [

@@ -64,7 +64,7 @@ test('trang Hỏi AI: Dịch, Sửa ngữ pháp, Trò chuyện, Bài học AI', 
     await page.getByRole('tab', { name: 'Trò chuyện' }).click();
     await page.getByRole('radio', { name: 'Gọi món ở nhà hàng' }).check();
     await page.getByRole('button', { name: 'Bắt đầu trò chuyện' }).click();
-    await expect(page.getByText('AI chỉ đọc 10 tin gần nhất.')).toBeVisible();
+    await expect(page.getByText('AI chỉ đọc 10 tin nhắn gần nhất.')).toBeVisible();
     for (const cau of ['Guten Tag, ich heißen Lan.', 'Ich möchte ein Wasser.']) {
         await page.getByLabel('Tin nhắn của bạn (tiếng Đức)').fill(cau);
         const [tl] = await Promise.all([
@@ -78,7 +78,7 @@ test('trang Hỏi AI: Dịch, Sửa ngữ pháp, Trò chuyện, Bài học AI', 
     await page.getByRole('button', { name: 'Hiện nghĩa tiếng Việt' }).first().click();
     await kiem(page, info, 'hoi-ai-tro-chuyen');
     await page.getByRole('button', { name: 'Xoá cuộc trò chuyện' }).click();
-    await page.getByRole('button', { name: 'Xoá hẳn' }).click();
+    await page.getByRole('button', { name: 'Xoá vĩnh viễn' }).click();
     await expect(page.getByText('Chưa có cuộc trò chuyện nào.')).toBeVisible();
 
     // Bài học AI: soạn, làm, chấm, thấy trong danh sách

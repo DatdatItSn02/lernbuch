@@ -56,7 +56,7 @@ describe('ChayBai, đợt 12', () => {
         lam('eins');
         await screen.findByRole('textbox', { name: 'Câu trả lời' });
         lam('zwei');
-        expect(await screen.findByRole('heading', { level: 1, name: 'Đúng hết 2 câu, giỏi lắm!' })).toBeTruthy();
+        expect(await screen.findByRole('heading', { level: 1, name: 'Đúng cả 2 câu, giỏi lắm!' })).toBeTruthy();
         expect((document.querySelector('[data-mung]') as HTMLElement).dataset.mung).toBe('lon');
         expect(document.querySelectorAll('[data-giay] i')).toHaveLength(64);
         expect(screen.getByText('2 câu đúng')).toBeTruthy();

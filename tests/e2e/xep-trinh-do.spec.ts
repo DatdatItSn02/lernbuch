@@ -74,23 +74,23 @@ test('từ màn chọn trình độ làm bài kiểm tra, được gợi ý A1, 
 
     await page.goto('/app/khoa-hoc');
     await expect(page.getByRole('group', { name: 'Bạn đang ở trình độ nào?' })).toBeVisible();
-    await page.getByRole('link', { name: 'Chưa chắc? Làm bài kiểm tra xếp trình độ' }).click();
+    await page.getByRole('link', { name: 'Chưa chắc? Làm bài kiểm tra trình độ' }).click();
     await expect(page).toHaveURL(/\/app\/khoa-hoc\/xep-trinh-do$/);
     await page.getByRole('button', { name: 'Bắt đầu' }).click();
 
-    await expect(page.getByText('A1 · Câu 1 trên 2')).toBeVisible();
+    await expect(page.getByText('A1 · Câu 1/2')).toBeVisible();
     await page.getByRole('radio', { name: 'Haus' }).check();
     await kiem(page, info, 'cau');
     await page.getByRole('button', { name: 'Tiếp' }).click();
-    await expect(page.getByText('A1 · Câu 2 trên 2')).toBeVisible();
+    await expect(page.getByText('A1 · Câu 2/2')).toBeVisible();
     await page.getByRole('radio', { name: 'Haus' }).check();
     await page.getByRole('button', { name: 'Tiếp' }).click();
 
-    await expect(page.getByRole('heading', { level: 1, name: 'Gợi ý: bắt đầu ở A1' })).toBeVisible();
-    await expect(page.getByText('A1: đúng 2 trên 2 câu đã làm · vững')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Bạn nên bắt đầu từ A1' })).toBeVisible();
+    await expect(page.getByText('A1: đúng 2/2 câu đã làm · vững')).toBeVisible();
     await kiem(page, info, 'ket-qua');
     const luu = page.waitForResponse((r) => r.url().includes('/api/v1/khoa-hoc/trinh-do') && r.request().method() === 'PUT' && r.ok());
-    await page.getByRole('button', { name: 'Bắt đầu ở A1' }).click();
+    await page.getByRole('button', { name: 'Bắt đầu từ A1' }).click();
     await luu;
 
     await expect(page).toHaveURL(/\/app\/khoa-hoc$/);

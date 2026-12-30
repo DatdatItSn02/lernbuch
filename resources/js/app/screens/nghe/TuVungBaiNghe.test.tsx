@@ -31,7 +31,7 @@ describe('Từ vựng của bài nghe (AI rút từ)', () => {
     it('rút: danh sách có checkbox và nhãn, mục đã có không chọn sẵn, loại bằng chữ, câu báo cắt bớt; lưu vào bộ mới với tên mặc định', async () => {
         const goi = mo();
         expect(await screen.findByRole('heading', { level: 1, name: 'Từ vựng của bài: Im Café' })).toBeTruthy();
-        fireEvent.click(await screen.findByRole('button', { name: 'Rút từ' }));
+        fireEvent.click(await screen.findByRole('button', { name: 'Lọc từ' }));
 
         const kaffee = (await screen.findByRole('checkbox', { name: 'der Kaffee' })) as HTMLInputElement;
         const morgen = screen.getByRole('checkbox', { name: 'Guten Morgen' }) as HTMLInputElement;
@@ -54,9 +54,9 @@ describe('Từ vựng của bài nghe (AI rút từ)', () => {
             'POST /api/v1/nghe/5/tu-vung/luu': () =>
                 ++lan === 1
                     ? { status: 201, json: { data: { deck_id: 9, slug: 'bo-9', saved: 1, skipped: 0 } } }
-                    : { status: 409, json: { code: 'rut_tu_doi', message: 'Danh sách gợi ý đã đổi. Bấm Rút từ lại.' } },
+                    : { status: 409, json: { code: 'rut_tu_doi', message: 'Danh sách gợi ý đã thay đổi. Bạn bấm Lọc từ lại nhé.' } },
         });
-        fireEvent.click(await screen.findByRole('button', { name: 'Rút từ' }));
+        fireEvent.click(await screen.findByRole('button', { name: 'Lọc từ' }));
         await screen.findByRole('checkbox', { name: 'der Kaffee' });
         fireEvent.click(screen.getByRole('button', { name: 'Bỏ chọn tất cả' }));
         expect((screen.getByRole('button', { name: 'Lưu 0 thẻ' }) as HTMLButtonElement).disabled).toBe(true);
@@ -70,13 +70,13 @@ describe('Từ vựng của bài nghe (AI rút từ)', () => {
 
         fireEvent.click(screen.getByRole('button', { name: 'Chọn tất cả' }));
         fireEvent.click(screen.getByRole('button', { name: 'Lưu 3 thẻ' }));
-        expect((await screen.findByRole('alert')).textContent).toBe('Danh sách gợi ý đã đổi. Bấm Rút từ lại.');
+        expect((await screen.findByRole('alert')).textContent).toBe('Danh sách gợi ý đã thay đổi. Bạn bấm Lọc từ lại nhé.');
         expect(screen.queryByRole('checkbox')).toBeNull();
     });
 
     it('chưa đồng ý AI: cổng AI, không có nút rút', async () => {
         mo({}, { state: 'need_consent', consent_version: 'x', min_age: 18 });
         await screen.findByRole('heading', { level: 1, name: 'Từ vựng của bài: Im Café' });
-        expect(screen.queryByRole('button', { name: 'Rút từ' })).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Lọc từ' })).toBeNull();
     });
 });

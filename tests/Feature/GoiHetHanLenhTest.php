@@ -102,7 +102,7 @@ it('thư nhắc và thư hết hạn đúng chữ hai tiếng', function () {
     $u = User::factory()->create(['timezone' => 'Asia/Ho_Chi_Minh']);
     app()->setLocale('vi');
     $m = (new GoiSapHetHan('Premium 1 tháng', 1799466000, 1))->toMail($u);
-    expect($m->subject)->toBe('Gói Premium 1 tháng của bạn hết hạn ngày mai')->and((string) $m->introLines[0])->toContain('Gói dùng tới ');
+    expect($m->subject)->toBe('Gói Premium 1 tháng của bạn hết hạn ngày mai')->and((string) $m->introLines[0])->toContain('Gói của bạn dùng đến ');
     expect((new GoiDaHetHan('Premium 1 tháng'))->toMail($u)->subject)->toBe('Gói Premium 1 tháng của bạn đã hết hạn');
 
     app()->setLocale('en');
@@ -117,13 +117,13 @@ it('thư về gói: h1, ô sự việc, nút đúng; bản chữ thường có l
     app()->setLocale('vi');
     $sap = (new GoiSapHetHan('Premium 1 tháng', 1799466000, 7))->toMail($u);
     $html = (string) $sap->render();
-    expect($html)->toContain('Premium còn 7 ngày')->toContain('Gói dùng tới ')->toContain('>Gia hạn</a>')->toContain('href="'.url('/app/goi').'"')
+    expect($html)->toContain('Premium còn 7 ngày')->toContain('Gói của bạn dùng đến ')->toContain('>Gia hạn</a>')->toContain('href="'.url('/app/goi').'"')
         ->and(substr_count($html, '<h1'))->toBe(1)
         ->and(view('thu.goi-text', $sap->viewData)->render())->toContain('Gia hạn: '.url('/app/goi'));
     expect((string) (new GoiSapHetHan('Premium 1 tháng', 1799466000, 1))->toMail($u)->render())->toContain('Premium hết hạn ngày mai');
 
     $het = (string) (new GoiDaHetHan('Premium 1 tháng'))->toMail($u)->render();
-    expect($het)->toContain('Premium đã hết hạn')->toContain('>Mua lại Premium</a>')->toContain('bài đã học vẫn giữ nguyên');
+    expect($het)->toContain('Premium đã hết hạn')->toContain('>Mua lại Premium</a>')->toContain('bài đã học vẫn được giữ nguyên');
 
     app()->setLocale('en');
     expect((string) (new GoiDaHetHan('Premium'))->toMail($u)->render())->toContain('Buy Premium again')->toContain('Premium has ended');

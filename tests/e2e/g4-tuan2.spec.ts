@@ -138,7 +138,7 @@ test('thay câu trả lời, gói Free: dấu khoá ở Đọc → khối "thu�
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).toHaveCount(0);
     // Đợt 10: trang chủ đề chỉ có biểu tượng khoá, link tới màn Gói
-    await expect(page.getByRole('link', { name: /^Tải về máy thuộc gói Premium\./ })).toBeVisible();
+    await expect(page.getByRole('link', { name: /^Tính năng tải về máy thuộc gói Premium\./ })).toBeVisible();
     await expect(page.getByRole('button', { name: /^Tải về máy:/ })).toHaveCount(0);
     expect(loi).toEqual([]);
 });

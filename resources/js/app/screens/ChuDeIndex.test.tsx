@@ -68,7 +68,7 @@ const A2: NhomGia = { slug: 'lw-a2', name: 'A2', parents: [muc('lw-k13-reisen', 
 
 const nutNhom = () => screen.queryByRole('button', { name: /, đổi trình độ hay nhóm chủ đề$/ });
 const tenMuc = () => screen.getByRole('heading', { level: 2 }).textContent;
-const dai = () => screen.getByRole('group', { name: 'Các mục, vuốt ngang để đổi' });
+const dai = () => screen.getByRole('group', { name: 'Các mục, vuốt ngang để chuyển' });
 const danhSach = (ten = 'Tất cả chương') => screen.getByRole('complementary', { name: ten });
 /** Các dòng chủ đề nhỏ: loại dòng và tên đọc của link. */
 const cacDong = () => [...document.querySelectorAll<HTMLElement>('[data-chu-de]')].map((li) => [li.dataset.chuDe, within(li).getAllByRole('link')[0].textContent]);
@@ -143,10 +143,10 @@ describe('Chủ đề: đổi chương', () => {
 
     it('Chương sau, Chương trước: đổi tên, danh sách và thanh vị trí; hết đầu thì nút tắt; ngừng đổi thì địa chỉ mới ghi, không thêm bước lịch sử', async () => {
         await mo();
-        expect(screen.getByRole('img', { name: 'Chương 2 trên 3' })).toBeTruthy();
+        expect(screen.getByRole('img', { name: 'Chương 2/3' })).toBeTruthy();
         fireEvent.click(screen.getByRole('button', { name: 'Chương sau' }));
         expect(tenMuc()).toBe('Im Büro');
-        expect(screen.getByRole('img', { name: 'Chương 3 trên 3' }).querySelectorAll('[data-doan]')).toHaveLength(3);
+        expect(screen.getByRole('img', { name: 'Chương 3/3' }).querySelectorAll('[data-doan]')).toHaveLength(3);
         expect((screen.getByRole('button', { name: 'Chương sau' }) as HTMLButtonElement).disabled).toBe(true);
         expect(where()).toBe('/chu-de');
         await waitFor(() => expect(where()).toBe('/chu-de?nhom=lw-a1&muc=lw-k03-im-buero'));
@@ -237,7 +237,7 @@ describe('Chủ đề: đổi chương', () => {
         moCay([A2]);
         await moTrang();
         expect(tenMuc()).toBe('Reisen');
-        expect(screen.queryByRole('group', { name: 'Các mục, vuốt ngang để đổi' })).toBeNull();
+        expect(screen.queryByRole('group', { name: 'Các mục, vuốt ngang để chuyển' })).toBeNull();
         expect(screen.queryByRole('complementary')).toBeNull();
         expect(screen.queryByRole('button', { name: /^Chương|^Tất cả chương/ })).toBeNull();
         expect(screen.queryByRole('img', { name: /^Chương 1/ })).toBeNull();
@@ -296,7 +296,7 @@ describe('Chủ đề: phiếu trình độ', () => {
         expect(nutNhom()?.textContent).toBe('Wortschatz nach Themen');
         expect(danhSach('Tất cả chủ đề')).toBeTruthy();
         expect(screen.getByRole('button', { name: 'Chủ đề sau' })).toBeTruthy();
-        expect(screen.getByRole('img', { name: 'Chủ đề 1 trên 2' })).toBeTruthy();
+        expect(screen.getByRole('img', { name: 'Chủ đề 1/2' })).toBeTruthy();
     });
 });
 
@@ -434,7 +434,7 @@ describe('Chủ đề: công tắc Từ vựng | Giao tiếp, lỗi', () => {
         renderApp('/chu-de');
         expect(await screen.findByText('Không tải được nội dung.')).toBeTruthy();
         fireEvent.click(screen.getByRole('button', { name: 'Thử lại' }));
-        expect(await screen.findByText('Chưa có chủ đề nào. Nội dung có sau khi nhập dữ liệu Lernbuch.')).toBeTruthy();
+        expect(await screen.findByText('Chưa có chủ đề nào.')).toBeTruthy();
     });
 
     it('/cap-do chuyển về /chu-de', async () => {

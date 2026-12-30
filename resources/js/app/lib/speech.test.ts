@@ -40,7 +40,7 @@ describe('speak: đọc tiếng Đức bằng giọng trình duyệt', () => {
         const p = speak('Guten Tag');
         synth.fail('synthesis-failed');
         expect(await p).toBe('error');
-        expect(SPEAK_MESSAGES.error).toBe('Không đọc được, thử lại.');
+        expect(SPEAK_MESSAGES.error).toBe('Chưa phát được, bạn thử lại nhé.');
     });
 
     it('máy không có giọng tiếng Đức thì trả no-voice, không đọc', async () => {

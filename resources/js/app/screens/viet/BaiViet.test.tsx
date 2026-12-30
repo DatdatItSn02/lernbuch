@@ -97,7 +97,7 @@ describe('Bài viết: một đề', () => {
         await waitFor(() => expect(document.activeElement).toBe(h));
         expect(goi.find((g) => g.method === 'POST')?.body).toEqual({ text: 'Liebe Lena ich habe gegangen.' });
         expect(window.localStorage.getItem('viet-nhap:5')).toBeNull();
-        expect(screen.getByText('AI chấm, chỉ để tham khảo')).toBeTruthy();
+        expect(screen.getByText('AI chấm, chỉ mang tính tham khảo')).toBeTruthy();
         expect(screen.getByLabelText('Tổng điểm: 7/10').textContent).toBe('7/10');
         const bang = screen.getByRole('table', { name: 'Điểm từng tiêu chí' });
         expect(within(bang).getByRole('rowheader', { name: 'Đúng yêu cầu đề' })).toBeTruthy();
@@ -109,7 +109,7 @@ describe('Bài viết: một đề', () => {
         // Chưa sửa thì không nộp lại được
         fireEvent.click(screen.getByRole('button', { name: 'Bài viết của bạn' }));
         expect((screen.getByRole('button', { name: 'Nộp lại' }) as HTMLButtonElement).disabled).toBe(true);
-        expect(screen.getByText('Bài chưa đổi so với lần nộp gần nhất.')).toBeTruthy();
+        expect(screen.getByText('Bạn chưa sửa gì so với lần nộp trước.')).toBeTruthy();
     });
 
     it('lần hai: bảng so sánh có chữ tăng, giữ nguyên; chữ đã đổi có ins, del kèm chữ ẩn; chuyển lần xem tải đúng bài', async () => {
@@ -171,7 +171,7 @@ describe('Bài viết: một đề', () => {
     it('tài khoản không dùng được AI: câu khongAi, không có nút nộp; nháp vẫn lưu trong máy', async () => {
         mo({}, {}, { state: 'hidden' });
         const ta = await o();
-        expect(await screen.findByText('Tài khoản này chưa dùng được AI nên chưa nộp bài để chấm được.')).toBeTruthy();
+        expect(await screen.findByText('Tài khoản này chưa dùng được AI nên chưa chấm bài được.')).toBeTruthy();
         expect(screen.queryByRole('button', { name: 'Nộp cho AI chấm' })).toBeNull();
         fireEvent.change(ta, { target: { value: 'Mein Entwurf' } });
         await waitFor(() => expect(window.localStorage.getItem('viet-nhap:5')).toBe('Mein Entwurf'));

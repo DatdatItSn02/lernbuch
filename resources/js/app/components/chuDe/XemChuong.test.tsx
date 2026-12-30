@@ -32,7 +32,7 @@ function ve(rong: boolean, ds: MucXem[] = DS, viTri = 1) {
 }
 const ke = () => screen.getByRole('complementary', { name: 'Tất cả chương' });
 const tenChuong = () => screen.getByRole('heading', { level: 2 });
-const thanhDoan = () => screen.getByRole('img', { name: /^Chương \d+ trên \d+$/ });
+const thanhDoan = () => screen.getByRole('img', { name: /^Chương \d+\/\d+$/ });
 
 afterEach(() => {
     vi.unstubAllGlobals();
@@ -43,7 +43,7 @@ describe('Xem theo chương: máy tính', () => {
     it('hai nút sang chương nằm hai đầu thanh đoạn dưới ảnh, nút tải nằm cạnh tên chương; không còn hàng nút dưới cùng của điện thoại', () => {
         ve(true);
         const hang = thanhDoan().parentElement!;
-        expect([...hang.children].map((x) => x.getAttribute('aria-label'))).toEqual(['Chương trước', 'Chương 2 trên 4', 'Chương sau']);
+        expect([...hang.children].map((x) => x.getAttribute('aria-label'))).toEqual(['Chương trước', 'Chương 2/4', 'Chương sau']);
         const dau = tenChuong().parentElement!;
         expect(within(dau).getByRole('button', { name: 'Tải chương 2' })).toBeTruthy();
         expect(dau.textContent).toBe('Kapitel 24/10 từđã học 4/10 từTải chương 2');

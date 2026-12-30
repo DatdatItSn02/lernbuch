@@ -35,11 +35,11 @@ function datO(string $ten, mixed $gt): void
 }
 
 it('200 ở hai tiếng kể cả khi công tắc trang công khai tắt; không cookie; tiếng lạ 404', function () {
-    $vi = $this->get('/vi/preise')->assertOk()->assertSee('<h1 class="lb-ck-tua">Bắt đầu miễn phí, đi tiếp khi bạn muốn</h1>', false)
+    $vi = $this->get('/vi/preise')->assertOk()->assertSee('<h1 class="lb-ck-tua">Bắt đầu miễn phí, nâng cấp khi bạn muốn</h1>', false)
         ->assertSee('<title>Bảng giá Lernbuch</title>', false)
         ->assertSee('hreflang="en" href="'.url('/en/preise').'"', false)->assertSee('<link rel="canonical" href="'.url('/vi/preise').'">', false);
     expect($vi->headers->getCookies())->toBe([]);
-    $this->get('/en/preise')->assertOk()->assertSee('<title>Lernbuch pricing</title>', false)->assertSee('Start free. Climb on when you are ready.')->assertSee('Refund within 7 days');
+    $this->get('/en/preise')->assertOk()->assertSee('<title>Lernbuch pricing</title>', false)->assertSee('Start for free. Upgrade when you\'re ready.')->assertSee('Refund within 7 days');
     $this->get('/de/preise')->assertNotFound();
     $this->get('/xx/preise')->assertNotFound();
 });
@@ -58,7 +58,7 @@ it('bảng 12 hàng khớp Goi::bangSoSanh, hai nhóm, nằm trong details', fun
     $so = fn (int $n) => $n < 0 ? 'Không giới hạn' : ($n === 0 ? 'Không' : number_format($n, 0, ',', '.'));
     [$free, $prem] = [$bang['compare']['free']['entitlements'], $bang['compare']['premium']['entitlements']];
     expect($o)->toHaveCount(12)
-        ->and($o['Nội dung'])->toBe(['Mọi bài cấp A1 và các bài mẫu', 'Tất cả'])
+        ->and($o['Nội dung'])->toBe(['Mọi bài trình độ A1 và các bài mẫu', 'Tất cả'])
         ->and($o['Chế độ học'])->toBe([(string) count($free['modes']), (string) count($prem['modes'])])
         ->and($o['Hỏi AI'])->toBe([$so($free['ai_daily']), $so($prem['ai_daily'])])
         ->and($o['Tải subtitle'])->toBe([$so($free['subtitle_fetches']), $so($prem['subtitle_fetches'])]);
@@ -68,11 +68,11 @@ it('bán tắt: không có giá, có câu sắp bán, không nút mua; nút chí
     batBan('off');
     $html = trangGia();
     expect(Goi::bangCongKhai()['offers'])->toBe([])
-        ->and($html)->toContain('Gói Premium sắp mở bán. Hiện mọi chức năng đang miễn phí.')->not->toContain('99.000')->not->toContain('Mua Premium')->not->toContain('/app/goi')
+        ->and($html)->toContain('Gói Premium sắp mở bán. Hiện mọi tính năng đều miễn phí.')->not->toContain('99.000')->not->toContain('Mua Premium')->not->toContain('/app/goi')
         ->and(substr_count($html, 'lb-ck-nut-chinh'))->toBe(1)
         ->and(theGoi($html, 'goi-free'))->toContain('lb-ck-nut-chinh')
         // Ba điều về thanh toán vẫn có
-        ->and($html)->toContain('Quét mã QR để trả')->toContain('Không tự gia hạn')->toContain('Hoàn tiền trong 7 ngày');
+        ->and($html)->toContain('Thanh toán bằng mã QR')->toContain('Không tự gia hạn')->toContain('Hoàn tiền trong 7 ngày');
 });
 
 it('bán mở, một kỳ: giá, giá cũ gạch, một nút chính vào màn Gói; không có ô chọn kỳ', function () {
@@ -123,7 +123,7 @@ it('chữ của gói miễn phí đi theo cấp gói đang mở, cả hai tiến
     $free = DB::table('plans')->where('code', 'free')->value('id');
     $dat = fn (array $cap) => DB::table('plan_entitlements')->where(['plan_id' => $free, 'entitlement_code' => 'levels'])->update(['value' => json_encode($cap)]);
 
-    foreach ([[[1], 'Mọi bài cấp A1 và các bài mẫu'], [[1, 2, 3, 4], 'Mọi bài cấp A1 đến B2 và các bài mẫu'], [[1, 3], 'Mọi bài cấp A1, B1 và các bài mẫu'], [[], 'Các bài mẫu']] as [$cap, $chu]) {
+    foreach ([[[1], 'Mọi bài trình độ A1 và các bài mẫu'], [[1, 2, 3, 4], 'Mọi bài trình độ A1 đến B2 và các bài mẫu'], [[1, 3], 'Mọi bài trình độ A1, B1 và các bài mẫu'], [[], 'Các bài mẫu']] as [$cap, $chu]) {
         $dat($cap);
         // Trên thẻ gói và ở hàng Nội dung của bảng đủ
         expect(substr_count(trangGia(), $chu))->toBe(2);

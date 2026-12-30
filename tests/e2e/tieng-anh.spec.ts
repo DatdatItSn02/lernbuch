@@ -66,7 +66,7 @@ test('tài khoản tiếng Anh: Hôm nay, Chủ đề, bài ngữ pháp, Bài t�
     // ("Examples"), "Bảng mạo từ" và ba ô bảng chưa dịch (lang="vi"). Bấm xem bản gốc thì cả bài tiếng Việt, rồi bấm về.
     await page.goto('/app/ngu-phap/g-A1-22');
     await expect(page.getByText('Machine translation, not yet reviewed.')).toBeVisible();
-    await expect(page.getByText('Available in Vietnamese only for now.')).toBeVisible();
+    await expect(page.getByText('Only available in Vietnamese for now.')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Examples' })).toBeVisible();
     // Máy tính mỗi lúc một hai phần: bấm sang phần kế (tungCau.ts)
     await toiPhan(page, page.getByRole('heading', { name: 'Bảng mạo từ' }));
@@ -79,7 +79,7 @@ test('tài khoản tiếng Anh: Hôm nay, Chủ đề, bài ngữ pháp, Bài t�
     await expect(page.getByText('Showing the original in Vietnamese.')).toBeVisible();
     await expect(page.locator('article')).toHaveAttribute('lang', 'vi');
     await expect(page.getByText('Học danh từ luôn kèm mạo từ', { exact: false })).toBeVisible();
-    await expect(page.getByText('Available in Vietnamese only for now.')).toBeHidden();
+    await expect(page.getByText('Only available in Vietnamese for now.')).toBeHidden();
     await page.getByRole('button', { name: 'Show translation' }).click();
     await expect(page.getByText('Machine translation, not yet reviewed.')).toBeVisible();
     await expect(page.locator('article')).not.toHaveAttribute('lang', 'vi');

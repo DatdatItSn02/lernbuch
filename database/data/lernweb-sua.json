@@ -24,7 +24,8 @@
     "K21": 189,
     "K22": 184,
     "K23": 189,
-    "K24": 213
+    "K24": 213,
+    "K35": 208
   },
   "bo": [
     "K03.S03.B04.Ü15.02",
@@ -86,6 +87,9 @@
     }
   },
   "cau": {
+    "K35.S01.B05.Ü2.01": {
+      "q": "___ Jahr 1989 fiel die Mauer."
+    },
     "K01.S01.B04.Ü1.06": {
       "q": "Sie gehen nach Hause. Ihr Freund bleibt da (informal). Sie sagen:"
     },

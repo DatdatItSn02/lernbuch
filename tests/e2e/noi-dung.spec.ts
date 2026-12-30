@@ -63,7 +63,7 @@ test('bấm một chữ trong câu ví dụ thì hiện nghĩa, có link mở th
     // Màn cao: bảng tra mở ra thì trang không phải cuộn, nên không có nút nào nằm dưới thanh trên
     await page.setViewportSize({ width: page.viewportSize()!.width, height: 1400 });
     // Câu ví dụ của das Brot: "Das Brot ist noch frisch."
-    const cau = page.getByRole('group', { name: 'Bấm một chữ trong câu để tra nghĩa.' }).first();
+    const cau = page.getByRole('group', { name: 'Bấm vào một từ trong câu để tra nghĩa.' }).first();
     await cau.getByRole('button', { name: 'Brot', exact: true }).click();
     const bang = page.getByRole('region', { name: 'Nghĩa của “Brot”' });
     await expect(bang.getByRole('link', { name: 'das Brot' })).toBeVisible();
@@ -78,7 +78,7 @@ test('bấm một chữ trong câu ví dụ thì hiện nghĩa, có link mở th
     await expect(page.getByRole('region', { name: 'Nghĩa của “ist”' })).toContainText('Chưa có “ist” trong từ điển.');
 });
 
-test('sao và ghi chú lưu theo tài khoản: tải lại trang vẫn còn, Sổ tay có thẻ; bỏ sao, xoá ghi chú thì hết', async ({ page }, testInfo) => {
+test('sao và ghi chú được lưu trong tài khoản: tải lại trang vẫn còn, Sổ tay có thẻ; bỏ sao, xoá ghi chú thì hết', async ({ page }, testInfo) => {
     const front = testInfo.project.name === 'dien-thoai' ? 'das Mehl' : 'das Brot';
     await moThe(page, 'banh-mi-tu-vung', front);
     const sao = page.getByRole('button', { name: 'Đánh dấu sao' });
@@ -156,7 +156,7 @@ test('Chủ đề (đợt 27g): /cap-do về /chu-de; đổi nhóm trong phiếu
     await expect(loc).toHaveAttribute('aria-expanded', 'false');
     await loc.click();
     await expect(page.getByRole('searchbox', { name: 'Tìm trong chủ đề' })).toBeFocused();
-    await page.getByRole('group', { name: 'Cấp của thẻ' }).getByRole('button', { name: /^A2/ }).click();
+    await page.getByRole('group', { name: 'Trình độ của thẻ' }).getByRole('button', { name: /^A2/ }).click();
     await expect(page).toHaveURL(/\/app\/chu-de\/banh-mi-tu-vung\?cap=2$/);
     await expect(page.locator('[data-o-tu]')).toHaveCount(2);
     await page.getByRole('button', { name: 'Đóng và bỏ lọc' }).click();

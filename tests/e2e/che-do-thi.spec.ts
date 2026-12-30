@@ -54,7 +54,7 @@ test('đề A1 ở chế độ thi, không có AI: bốn phần thi, tải lại
     await may.getByRole('button', { name: 'Nghe', exact: true }).click();
     await expect(may).toHaveAttribute('data-o', 'dang');
     await expect(may.getByRole('status')).toContainText('Nummer 1');
-    await expect(may.getByRole('status')).toContainText(/Lần [12] trên 2/);
+    await expect(may.getByRole('status')).toContainText(/Lần [12]\/2/);
     await expect(may.getByRole('button')).toHaveCount(0);
     await expect(page.getByText('Frau Keller ist im zweiten Stock, Zimmer 214.')).toHaveCount(0);
     await chonCau(page, 1, 'Im zweiten Stock.');
@@ -64,7 +64,7 @@ test('đề A1 ở chế độ thi, không có AI: bốn phần thi, tải lại
     // Sang Teil sau khi bài còn đang phát: hỏi trước, vì Teil này không nghe lại được
     await page.getByRole('navigation', { name: 'Chuyển phần' }).getByRole('button', { name: 'Tiếp', exact: true }).click();
     const dangPhat = page.getByRole('dialog', { name: /^(Bài nghe đang phát|Chưa nghe xong phần này)$/ });
-    await expect(dangPhat.getByText('Sang phần khác thì Teil 1 không nghe lại được.')).toBeVisible();
+    await expect(dangPhat.getByText('Nếu sang phần khác, bạn sẽ không nghe lại Teil 1 được.')).toBeVisible();
     await dangPhat.getByRole('button', { name: 'Ở lại' }).click();
     await expect(page.getByRole('heading', { level: 2, name: 'Teil 1', exact: true })).toBeVisible();
 
@@ -74,7 +74,7 @@ test('đề A1 ở chế độ thi, không có AI: bốn phần thi, tải lại
     await expect(phieu.getByRole('button', { name: /^Câu 1, [abc]: Im zweiten Stock\.$/ })).toBeVisible();
     await expect(phieu.getByRole('button', { name: 'Câu 15: chưa trả lời' })).toBeVisible();
     await phieu.getByRole('button', { name: 'Đóng' }).click();
-    await nopPhanThi(page, 'Nghe', { quaPhieu: true, nhac: 'Còn 13 câu chưa trả lời: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15. Nộp rồi thì không quay lại phần này được.' });
+    await nopPhanThi(page, 'Nghe', { quaPhieu: true, nhac: 'Còn 13 câu chưa trả lời: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15. Nộp rồi thì bạn không quay lại phần này được nữa.' });
 
     // Phần Đọc: đồng hồ riêng 25 phút
     await expect(page.getByText('Đã nộp phần Nghe')).toBeVisible({ timeout: 20_000 });
@@ -89,7 +89,7 @@ test('đề A1 ở chế độ thi, không có AI: bốn phần thi, tải lại
     // Tải lại trang giữa phần Đọc: về trang bìa, bài còn nguyên, làm tiếp đúng chỗ, đồng hồ không chạy lại từ đầu
     await page.reload();
     await expect(page).toHaveURL(/\/de-luyen\/\d+$/);
-    await expect(page.getByText('Bạn đang làm dở: phần Đọc.')).toBeVisible();
+    await expect(page.getByText('Bạn đang làm dở phần Đọc.')).toBeVisible();
     await kiemMan(page, info, 'bia-dang-do');
     await vaoPhongThi(page, /^Làm tiếp/);
     await expect(page.getByRole('heading', { level: 2, name: 'Teil 1', exact: true })).toBeVisible();
@@ -126,7 +126,7 @@ test('đề A1 ở chế độ thi, không có AI: bốn phần thi, tải lại
     // Bài mẫu là đáp án: trong lúc làm không thấy
     await expect(page.getByText('Mit freundlichen Grüßen')).toHaveCount(0);
     await kiemMan(page, info, 'viet-tu-do');
-    await nopPhanThi(page, 'Viết', { nhac: 'Bạn đã làm đủ. Nộp rồi thì không quay lại phần này được.' });
+    await nopPhanThi(page, 'Viết', { nhac: 'Bạn đã làm đủ. Nộp rồi thì bạn không quay lại phần này được nữa.' });
 
     // Phần Nói: ghi âm Teil 1 bằng micro (dải sóng theo tiếng micro; không có AI nên không có ô chữ), bỏ Teil 2 và 3
     await expect(page.getByText('Đã nộp phần Viết')).toBeVisible({ timeout: 20_000 });
@@ -152,7 +152,7 @@ test('đề A1 ở chế độ thi, không có AI: bốn phần thi, tải lại
     await kiemMan(page, info, 'noi-da-ghi');
     await sangTeil(page, 'Teil 2');
     await sangTeil(page, 'Teil 3');
-    await nopPhanThi(page, 'Nói', { nhac: 'Chưa làm xong: Teil 2, Teil 3. Nộp rồi thì không quay lại phần này được.' });
+    await nopPhanThi(page, 'Nói', { nhac: 'Chưa làm xong: Teil 2, Teil 3. Nộp rồi thì bạn không quay lại phần này được nữa.' });
 
     // Tự chấm bài viết: bài của mình cạnh bài mẫu, ba ý và mức tiếng Đức, điểm xem trước
     await expect(page.getByRole('heading', { level: 2, name: 'Schreiben · Teil 2' })).toBeVisible({ timeout: 20_000 });
@@ -202,7 +202,7 @@ test('đề A1 ở chế độ thi, không có AI: bốn phần thi, tải lại
     await page.locator('[data-lan-truoc]').click();
     await xemKetQua(page, { diem: '35/100', dau: 'rot', phan: { Hören: '2/15', Lesen: '3/15', Schreiben: '15/15', Sprechen: '1/15' }, tuPhongThi: false });
     await page.getByRole('button', { name: 'Xem lại bài làm' }).click();
-    await expect(page.getByText('Bài làm phần Nghe, Đọc chỉ giữ ở máy bạn đã làm đề. Ở đây xem được điểm và phần AI chấm.')).toBeVisible();
+    await expect(page.getByText('Bài làm phần Nghe và Đọc chỉ lưu trên máy bạn đã làm đề. Ở đây bạn xem được điểm và phần AI chấm.')).toBeVisible();
 
     expect(loi).toEqual([]);
 });

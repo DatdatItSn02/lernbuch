@@ -39,7 +39,7 @@ describe('Trò chuyện', () => {
         const goi = mo(`/hoi-ai/tro-chuyen/${MA}`, {
             [`POST /api/v1/ai/tro-chuyen/${MA}/tin`]: () => ({ json: { data: {}, meta: META, messages: HAI_TIN, conversation: { ...CUOC, message_count: 2 } } }),
         });
-        expect(await screen.findByText('AI chỉ đọc 10 tin gần nhất.')).toBeTruthy();
+        expect(await screen.findByText('AI chỉ đọc 10 tin nhắn gần nhất.')).toBeTruthy();
         const o = screen.getByLabelText('Tin nhắn của bạn (tiếng Đức)');
         fireEvent.change(o, { target: { value: 'Ich heißen Lan.' } });
         fireEvent.click(screen.getByRole('button', { name: 'Gửi' }));
@@ -85,12 +85,12 @@ describe('Trò chuyện', () => {
 
     it('AI lỗi: chữ vẫn còn trong ô, có nút Thử lại', async () => {
         mo(`/hoi-ai/tro-chuyen/${MA}`, {
-            [`POST /api/v1/ai/tro-chuyen/${MA}/tin`]: () => ({ status: 503, json: { code: 'ai_loi_tam_thoi', message: 'AI chưa trả lời được, thử lại sau.' } }),
+            [`POST /api/v1/ai/tro-chuyen/${MA}/tin`]: () => ({ status: 503, json: { code: 'ai_loi_tam_thoi', message: 'AI chưa trả lời được. Bạn thử lại sau nhé.' } }),
         });
         const o = await screen.findByLabelText('Tin nhắn của bạn (tiếng Đức)');
         fireEvent.change(o, { target: { value: 'Hallo' } });
         fireEvent.click(screen.getByRole('button', { name: 'Gửi' }));
-        expect(await screen.findByText('AI chưa trả lời được, thử lại sau.')).toBeTruthy();
+        expect(await screen.findByText('AI chưa trả lời được. Bạn thử lại sau nhé.')).toBeTruthy();
         expect((o as HTMLTextAreaElement).value).toBe('Hallo');
         expect(screen.getByRole('button', { name: 'Thử lại' })).toBeTruthy();
     });
@@ -104,11 +104,11 @@ describe('Trò chuyện', () => {
     it('xoá: hỏi lại; Huỷ thì thôi; Xoá hẳn thì gọi xoá rồi về danh sách', async () => {
         const goi = mo(`/hoi-ai/tro-chuyen/${MA}`, { [`DELETE /api/v1/ai/tro-chuyen/${MA}`]: () => ({ status: 200, json: null }) });
         fireEvent.click(await screen.findByRole('button', { name: 'Xoá cuộc trò chuyện' }));
-        expect(screen.getByText('Xoá hẳn cuộc trò chuyện này? Không lấy lại được.')).toBeTruthy();
+        expect(screen.getByText('Xoá vĩnh viễn cuộc trò chuyện này? Bạn sẽ không khôi phục được.')).toBeTruthy();
         fireEvent.click(screen.getByRole('button', { name: 'Huỷ' }));
         expect(goi.some((g) => g.method === 'DELETE')).toBe(false);
         fireEvent.click(screen.getByRole('button', { name: 'Xoá cuộc trò chuyện' }));
-        fireEvent.click(screen.getByRole('button', { name: 'Xoá hẳn' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Xoá vĩnh viễn' }));
         await waitFor(() => expect(screen.getByTestId('duong-dan').textContent).toBe('/hoi-ai?tab=tro-chuyen'));
         expect(goi.some((g) => g.method === 'DELETE')).toBe(true);
     });
