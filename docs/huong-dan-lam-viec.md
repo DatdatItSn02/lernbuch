@@ -908,3 +908,5 @@ Mười ba chỗ người dùng nêu 29/12 01:17. Luật rút ra ở `DESIGN.md`
 - **Bài đọc** (`BaiDoc.tsx`): `?chang=tu|bai|hoi`. `CacTrang` đo từng đoạn rồi chia trang bằng `chiaTrang` (`lib/xepPhan.ts`); điện thoại không chia. Trên máy tính, khung câu hỏi đã mở thì giữ lại (ẩn) khi lật về bài.
 - **Câu hỏi trên máy tính** (`CauHoiCaTrang`, dùng cả ở nghe hiểu): `gomCau` ba câu một trang, câu ghép và xếp thứ tự đứng một mình. Test trình duyệt: `sangChang`, `hienCau`, `moCauHoi` ở `tests/e2e/tungCau.ts`.
 - Ảnh thẻ từ đợt 4 và hình tự vẽ: `docs/ke-hoach-anh-tu-vung.md` mục 10.
+- **Lên `main` và web thật 30/12 (bản `4b59809`)**, kèm tiêu đề cỡ vừa (`DESIGN.md` "Sửa 30/12 lần ba"). Cỡ chữ cũ của trang giới thiệu và Hôm nay giữ ở cùng hai khối với bo góc. Kiểm bằng cách so ảnh chụp trước, sau từng điểm ảnh.
+- Test bấm phím ngay sau khi nút sáng lên có thể bấm trước lúc màn gắn phím (`LoiThoai.test.tsx` trượt một lần trên CI): thêm `await act(async () => {})` trước lần bấm đầu.
