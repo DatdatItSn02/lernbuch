@@ -300,7 +300,7 @@ dat	pest	-	tests/Unit/ThanBaiTest.php	tên bài, tiêu đề phần: bỏ ghi ch
 dat	pest	-	tests/Unit/ThanBaiTest.php	thân bài: bỏ ghi chú soạn bài ở đầu đoạn và giữa câu, giữ link và dấu ngoặc vuông khác
 dat	pest	-	tests/Unit/ThanBaiTest.php	mã chương thành link tới bài của chương; bài B tới bài B; chương lạ chỉ còn chữ; trong thẻ thì giữ
 dat	pest	-	tests/Unit/ThanBaiTest.php	bảng tra chương: từng bài, và bài đầu tiên của chương dù danh sách xếp lộn; mã khác thì bỏ qua
-dat	pest	-	tests/Unit/ThanBaiTest.php	bảng nằm trong khung cuộn; chỉ bảng có thể rộng hơn màn điện thoại mới nhận tiêu điểm và có tên cho trình đọc
+dat	pest	-	tests/Unit/ThanBaiTest.php	bảng nằm trong khung; chỉ bảng có thể rộng hơn màn điện thoại mới xếp thành khối, ô mang nhãn cột
 dat	pest	-	tests/Unit/TuChamNoiTest.php	nhóm theo phần tăng dần, cả bài cuối
 dat	pest	-	tests/Unit/TuChamNoiTest.php	điểm nhóm, tổng, quy đổi 75/100 khi đủ nhóm; chưa đủ thì complete false
 dat	pest	-	tests/Unit/TuChamNoiTest.php	lỗi: nhóm rỗng, thiếu mã, thừa mã, bậc ngoài khoảng, bậc không phải số nguyên with data set "dataset "nhóm rỗng""
@@ -1502,7 +1502,6 @@ dat	pest	-	tests/Feature/GiongLernbuchTest.php	giọng lạ thì không nhận: 
 dat	pest	-	tests/Feature/GiongLernbuchTest.php	xoá sạch nội dung: xoá thư mục giọng và file đánh dấu, file khác giữ
 dat	pest	-	tests/Feature/GiongLernbuchTest.php	xuất thẻ: mặt trước nguyên văn, câu ví dụ, câu mẫu giới từ; bỏ thẻ nháp, thẻ riêng
 dat	pest	-	tests/Feature/GiongLernbuchTest.php	xuất ngữ pháp, động từ, ảnh mỗi ngày: chỉ nội dung đang hiện
-dat	pest	-	tests/Feature/GiongLernbuchTest.php	30/12 xuất bài đọc kèm bảng từ, bài mẫu viết, câu bài tập, lời mở của khoá học; nội dung nháp, câu mở, trắc nghiệm không chỗ trống thì không
 dat	pest	-	tests/Feature/GiongLernbuchTest.php	xuất khoá học, lời thoại, câu đọc theo, bài mẫu nói; bài riêng, bài không phải giọng máy, bộ nháp thì không
 dat	pest	-	tests/Feature/GoiApiTest.php	GET goi: đủ khoá, so sánh đúng số trong database, sửa số thì đổi theo; chưa gói nào đang bán thì offers rỗng
 dat	pest	-	tests/Feature/GoiApiTest.php	khách xem thử gọi được GET goi
