@@ -936,7 +936,7 @@ Mười ba chỗ người dùng nêu 29/12 01:17. Luật rút ra ở `DESIGN.md`
 
 ### Không khung quanh chữ (30/12, người dùng 18:30, duyệt từng màn 19:01, nhánh `work/may-ao`)
 
-- Luật và danh sách màn ở `DESIGN.md` "Sửa 30/12 lần sáu". Người dùng đồng ý đưa lên `main` 30/12 22:55.
+- Luật và danh sách màn ở `DESIGN.md` "Sửa 30/12 lần sáu". Lên `main` và web thật 30/12 (bản `f489e66`). Lần đầu bước "Nạp khoá SSH" lỗi vì mất kết nối thoáng qua: `gh run rerun <id> --failed` là đủ.
 - `DongMuc` mặc định không khung; màn còn giữ khung (Đề luyện, thư viện) truyền `khung`. `NutCap`, `ChonCapXem`, `NutHoc` có `tran` cho nút không viền.
 - `XemChuong` có `rongDs` cho Hội thoại: ảnh hẹp, danh sách hai cột rộng.
 - `KhoiGap` (`ChuongKhoaHoc.tsx`): phần gập của trang chương, là `<details>`.
