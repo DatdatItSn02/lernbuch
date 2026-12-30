@@ -1,0 +1,389 @@
+workflow: nap-anh-tu  job: nap-anh-tu  status: success
+commit: 4b598090f9ece45f919c4289bf1ed062058f143b  ref: main  run: 52677071522
+
+
+----- cuối log -----
+-v-00567-1              | sẽ gắn    | hier                                                    |
+| lw-v-01320-1              | sẽ gắn    | der Schaden                                             |
+| lw-v-00176-1              | sẽ gắn    | gern                                                    |
+| lw-v-02178-1              | sẽ gắn    | die Biografie                                           |
+| lw-x-00074-1              | sẽ gắn    | klappen                                                 |
+| lw-v-02185-1              | sẽ gắn    | nachdem                                                 |
+| lw-v-01990-1              | sẽ gắn    | sich verfahren                                          |
+| lw-v-01043-1              | sẽ gắn    | der Haushalt                                            |
+| lw-v-01636-1              | sẽ gắn    | sich beschäftigen                                       |
+| lw-v-00790-1              | sẽ gắn    | die Größe                                               |
+| lw-v-01577-1              | sẽ gắn    | verabreden (sich)                                       |
+| lw-v-01148-1              | sẽ gắn    | bisher                                                  |
+| lw-v-00187-1              | sẽ gắn    | Was machst du gern?                                     |
+| lw-v-00699-1              | sẽ gắn    | der Parkplatz                                           |
+| lw-v-01955-1              | sẽ gắn    | die Sendung                                             |
+| lw-v-01730-1              | sẽ gắn    | das Kochbuch                                            |
+| lw-v-02005-1              | sẽ gắn    | das Mehrbettzimmer                                      |
+| lw-v-00313-1              | sẽ gắn    | das Gramm                                               |
+| lw-v-00143-1              | sẽ gắn    | der Cousin                                              |
+| lw-v-01701-1              | sẽ gắn    | die Wiederholung                                        |
+| lw-x-00079-1              | sẽ gắn    | die Rolle                                               |
+| lw-v-01363-1              | sẽ gắn    | die Prise                                               |
+| lw-v-01496-1              | sẽ gắn    | der Mindestlohn                                         |
+| lw-v-00214-1              | sẽ gắn    | die Antwort                                             |
+| lw-v-01656-1              | sẽ gắn    | die Biologie                                            |
+| lw-v-00818-1              | sẽ gắn    | hübsch                                                  |
+| lw-v-02013-1              | sẽ gắn    | das Ende                                                |
+| lw-v-01474-1              | sẽ gắn    | der Arbeitgeber                                         |
+| lw-v-01648-1              | sẽ gắn    | der Direktor                                            |
+| lw-v-01652-1              | sẽ gắn    | der Aufsatz                                             |
+| lw-v-01779-1              | sẽ gắn    | Guten Rutsch!                                           |
+| lw-v-02082-1              | sẽ gắn    | eingeben                                                |
+| lw-v-01162-1              | sẽ gắn    | renovieren                                              |
+| lw-s-993504931983a8e7582d | sẽ gắn    | im Frühling / im Winter                                 |
+| lw-v-00351-1              | sẽ gắn    | möchten                                                 |
+| lw-g-0015                 | sẽ gắn    | sich entschuldigen bei + Dat. für + Akk.                |
+| lw-v-01239-1              | sẽ gắn    | die Entschuldigung                                      |
+| lw-v-01635-1              | sẽ gắn    | sich entschuldigen                                      |
+| lw-v-01739-1              | sẽ gắn    | erklären                                                |
+| lw-v-00234-1              | sẽ gắn    | die Karte                                               |
+| lw-v-01706-1              | sẽ gắn    | die Aussprache                                          |
+| lw-v-00090-1              | sẽ gắn    | buchstabieren                                           |
+| lw-v-01558-1              | sẽ gắn    | die Erholung                                            |
+| lw-v-01838-1              | sẽ gắn    | interessant                                             |
+| lw-v-00388-1              | sẽ gắn    | bestellen                                               |
+| lw-v-00395-1              | sẽ gắn    | Ich möchte bitte …                                      |
+| lw-v-00687-1              | sẽ gắn    | Gibt es einen Aufzug?                                   |
+| lw-v-01211-1              | sẽ gắn    | der Rest                                                |
+| lw-x-00009-1              | sẽ gắn    | die Spezialität                                         |
+| lw-v-00126-1              | sẽ gắn    | Wie alt bist du?                                        |
+| lw-v-01285-1              | sẽ gắn    | die Abholung                                            |
+| lw-v-01290-1              | sẽ gắn    | die Lieferung                                           |
+| lw-v-01104-1              | sẽ gắn    | das Ausland                                             |
+| lw-v-00265-1              | sẽ gắn    | lang ↔ kurz                                             |
+| lw-v-02066-1              | sẽ gắn    | der Berater                                             |
+| lw-v-00050-1              | sẽ gắn    | Italienisch                                             |
+| lw-v-01173-1              | sẽ gắn    | die Papiertonne                                         |
+| lw-v-01523-1              | sẽ gắn    | eigen                                                   |
+| lw-v-01472-1              | sẽ gắn    | die Abteilung                                           |
+| lw-v-00926-1              | sẽ gắn    | der Wetterbericht                                       |
+| lw-v-02119-1              | sẽ gắn    | die Übersetzung                                         |
+| lw-v-01572-1              | sẽ gắn    | ausruhen (sich)                                         |
+| lw-v-01845-1              | sẽ gắn    | Wie wär's mit …?                                        |
+| lw-v-01493-1              | sẽ gắn    | der Vertrag                                             |
+| lw-v-00877-1              | sẽ gắn    | die Sprechstunde                                        |
+| lw-x-00109-1              | sẽ gắn    | das Heimatland                                          |
+| lw-v-01939-1              | sẽ gắn    | zu verschenken                                          |
+| lw-v-02015-1              | sẽ gắn    | kostenlos                                               |
+| lw-v-01369-1              | sẽ gắn    | empfehlen                                               |
+| lw-v-02080-1              | sẽ gắn    | einzahlen                                               |
+| lw-v-00429-1              | sẽ gắn    | spät                                                    |
+| lw-v-00590-1              | sẽ gắn    | leise                                                   |
+| lw-v-00179-1              | sẽ gắn    | Musik hören                                             |
+| lw-v-01846-1              | sẽ gắn    | Was hältst du davon?                                    |
+| lw-v-01880-1              | sẽ gắn    | die Marke                                               |
+| lw-v-01705-1              | sẽ gắn    | die Grammatik                                           |
+| lw-v-01641-1              | sẽ gắn    | der Schulabschluss                                      |
+| lw-s-6d70caf81a3dc9c72e83 | sẽ gắn    | Welches Datum haben wir?                                |
+| lw-v-02123-1              | sẽ gắn    | das Geburtsdatum                                        |
+| lw-s-dcf24e5dc9652908af8c | sẽ gắn    | sämtliche                                               |
+| lw-v-00814-1              | sẽ gắn    | als                                                     |
+| lw-x-00141-1              | sẽ gắn    | beide                                                   |
+| lw-s-9eebc3ba55fed020a609 | sẽ gắn    | einige                                                  |
+| lw-x-00140-1              | sẽ gắn    | einige                                                  |
+| lw-s-daf41448248166997626 | sẽ gắn    | jeder / jede / jedes                                    |
+| lw-v-01113-1              | sẽ gắn    | jeder, jede, jedes                                      |
+| lw-s-e85bc7fc5b0f3499f92e | sẽ gắn    | etliche                                                 |
+| lw-v-00812-1              | sẽ gắn    | mehr                                                    |
+| lw-v-00918-1              | sẽ gắn    | viel / wenig                                            |
+| lw-s-36e6b1e411d5fc22a839 | sẽ gắn    | wenige                                                  |
+| lw-v-00813-1              | sẽ gắn    | weniger                                                 |
+| lw-v-00815-1              | sẽ gắn    | wie                                                     |
+| lw-v-01867-1              | sẽ gắn    | gleich                                                  |
+| lw-v-02181-1              | sẽ gắn    | genauso                                                 |
+| lw-v-00711-1              | sẽ gắn    | der Süden                                               |
+| lw-v-00963-2              | sẽ gắn    | der Süden                                               |
+| lw-v-00421-1              | sẽ gắn    | heute                                                   |
+| lw-v-00422-1              | sẽ gắn    | morgen                                                  |
+| lw-s-7d7b5ab6a8f24505ba19 | sẽ gắn    | übermorgen                                              |
+| lw-s-7dc05368b20b1224ab2e | sẽ gắn    | Seit gestern.                                           |
+| lw-v-00423-1              | sẽ gắn    | gestern                                                 |
+| lw-v-00994-1              | sẽ gắn    | vorgestern                                              |
+| lw-v-00996-1              | sẽ gắn    | vor drei Tagen                                          |
+| lw-v-01520-1              | sẽ gắn    | bis spätestens                                          |
+| lw-v-02177-1              | sẽ gắn    | der Artikel                                             |
+| lw-v-00724-1              | sẽ gắn    | abbiegen                                                |
+| lw-v-01305-1              | sẽ gắn    | dahin                                                   |
+| lw-v-01306-1              | sẽ gắn    | dorthin                                                 |
+| lw-v-00721-1              | sẽ gắn    | geradeaus                                               |
+| lw-v-01304-1              | sẽ gắn    | hierhin                                                 |
+| lw-v-00764-1              | sẽ gắn    | hin und zurück                                          |
+| lw-v-00722-1              | sẽ gắn    | links                                                   |
+| lw-v-00637-1              | sẽ gắn    | oben                                                    |
+| lw-v-01309-1              | sẽ gắn    | rauf                                                    |
+| lw-v-01308-1              | sẽ gắn    | raus                                                    |
+| lw-v-00723-1              | sẽ gắn    | rechts                                                  |
+| lw-v-01307-1              | sẽ gắn    | rein                                                    |
+| lw-v-01311-1              | sẽ gắn    | rüber                                                   |
+| lw-v-01310-1              | sẽ gắn    | runter                                                  |
+| lw-v-00638-1              | sẽ gắn    | unten                                                   |
+| lw-v-00732-1              | sẽ gắn    | zurück                                                  |
+| lw-s-3af0ee0b9098533fba25 | sẽ gắn    | ein halber / ein halbes / eine halbe                    |
+| lw-v-00424-1              | sẽ gắn    | halb                                                    |
+| lw-s-f656853cdd16abefdd29 | sẽ gắn    | ein Drittel                                             |
+| lw-s-38c9794a37cf48fe2ad4 | sẽ gắn    | ein Viertel                                             |
+| lw-v-00425-1              | sẽ gắn    | das Viertel                                             |
+| lw-s-20573879c6eb1910a4b7 | sẽ gắn    | ein Fünftel                                             |
+| lw-s-5df125efbed1cbef8e25 | sẽ gắn    | ein Achtel                                              |
+| lw-s-8d3d9bd6a376a808f5eb | sẽ gắn    | zwei Siebzehntel                                        |
+| lw-s-b1802e8a8b8e7c74e4ea | sẽ gắn    | zwei Fünftel                                            |
+| lw-s-d6b8617b58783c82e87d | sẽ gắn    | drei Viertel                                            |
+| lw-s-1b29e483597178109827 | sẽ gắn    | niemals                                                 |
+| lw-v-00469-1              | sẽ gắn    | nie                                                     |
+| lw-v-01001-1              | sẽ gắn    | noch nie                                                |
+| lw-v-00468-1              | sẽ gắn    | selten                                                  |
+| lw-v-00467-1              | sẽ gắn    | manchmal                                                |
+| lw-v-00466-1              | sẽ gắn    | oft                                                     |
+| lw-v-02180-1              | sẽ gắn    | häufig                                                  |
+| lw-x-00052-1              | sẽ gắn    | meistens                                                |
+| lw-v-00465-1              | sẽ gắn    | immer                                                   |
+| lw-v-02117-1              | sẽ gắn    | gültig ↔ ungültig                                       |
+| lw-v-01517-1              | sẽ gắn    | pro Monat                                               |
+| lw-v-01518-1              | sẽ gắn    | im Monat                                                |
+| lw-v-02077-1              | sẽ gắn    | monatlich                                               |
+| lw-s-c5da88b695059b92a184 | sẽ gắn    | null                                                    |
+| lw-v-00068-1              | sẽ gắn    | null                                                    |
+| lw-s-87e6fdda01526979611d | sẽ gắn    | eine Billion                                            |
+| lw-s-6fb0cdb07d37023b8798 | sẽ gắn    | eine Milliarde                                          |
+| lw-s-4585c771eec0163f91a3 | sẽ gắn    | eine Million                                            |
+| lw-s-69d209d90bd83d7b9e9b | sẽ gắn    | eine Million                                            |
+| lw-s-ec7da7d137a5b4715396 | sẽ gắn    | tausend                                                 |
+| lw-s-582e19b72dd2e003c7cd | sẽ gắn    | eins                                                    |
+| lw-v-00069-1              | sẽ gắn    | eins                                                    |
+| lw-v-01686-1              | sẽ gắn    | einmal                                                  |
+| lw-s-aedb3a1401c181be93bf | sẽ gắn    | zehntausend                                             |
+| lw-s-907b03133832e2a10a11 | sẽ gắn    | zehn                                                    |
+| lw-v-00078-1              | sẽ gắn    | zehn                                                    |
+| lw-s-4714a5f8f8fb3e3a6652 | sẽ gắn    | hunderttausend                                          |
+| lw-s-9d90bd7b1af08a15caa5 | sẽ gắn    | hundert                                                 |
+| lw-v-00113-1              | sẽ gắn    | (ein)hundert                                            |
+| lw-s-2ddf7b69eb00eee03013 | sẽ gắn    | elf                                                     |
+| lw-v-00079-1              | sẽ gắn    | elf                                                     |
+| lw-s-1dd5193662c51cf76652 | sẽ gắn    | zwölf                                                   |
+| lw-v-00080-1              | sẽ gắn    | zwölf                                                   |
+| lw-s-7d37625510d347c4150d | sẽ gắn    | dreizehn                                                |
+| lw-v-00081-1              | sẽ gắn    | dreizehn                                                |
+| lw-s-cb8da9eb3cd43b7ca5fc | sẽ gắn    | vierzehn                                                |
+| lw-v-00082-1              | sẽ gắn    | vierzehn                                                |
+| lw-s-fd0cf75b4c47ca4d2a11 | sẽ gắn    | fünfzehn                                                |
+| lw-v-00083-1              | sẽ gắn    | fünfzehn                                                |
+| lw-s-5aafde07378b5ff21b8d | sẽ gắn    | sechzehn                                                |
+| lw-v-00084-1              | sẽ gắn    | sechzehn                                                |
+| lw-s-ef3a06c3915e24c9744a | sẽ gắn    | siebzehn                                                |
+| lw-v-00085-1              | sẽ gắn    | siebzehn                                                |
+| lw-s-ce103994d551a5ab738a | sẽ gắn    | achtzehn                                                |
+| lw-v-00086-1              | sẽ gắn    | achtzehn                                                |
+| lw-s-7b82255d0920440319db | sẽ gắn    | neunzehn                                                |
+| lw-v-00087-1              | sẽ gắn    | neunzehn                                                |
+| lw-s-dc53543b079975896772 | sẽ gắn    | zwei                                                    |
+| lw-v-00070-1              | sẽ gắn    | zwei (zwo)                                              |
+| lw-x-00147-1              | sẽ gắn    | zweimal                                                 |
+| lw-s-465adb6b63d0181e3d77 | sẽ gắn    | zwanzigtausend                                          |
+| lw-s-b3f71c607022d0e483d6 | sẽ gắn    | zwanzig                                                 |
+| lw-v-00088-1              | sẽ gắn    | zwanzig                                                 |
+| lw-s-3f7c6e45ed727478cf9c | sẽ gắn    | einundzwanzig                                           |
+| lw-v-00101-1              | sẽ gắn    | einundzwanzig                                           |
+| lw-s-04f123a52232ef262797 | sẽ gắn    | zweiundzwanzig                                          |
+| lw-v-00102-1              | sẽ gắn    | zweiundzwanzig                                          |
+| lw-s-88e6ec2863d1d11cd47c | sẽ gắn    | zweihundertzweiundzwanzig                               |
+| lw-s-260251fc501d14422be7 | sẽ gắn    | dreiundzwanzig                                          |
+| lw-v-00103-1              | sẽ gắn    | dreiundzwanzig                                          |
+| lw-v-00104-1              | sẽ gắn    | vierundzwanzig                                          |
+| lw-v-00105-1              | sẽ gắn    | fünfundzwanzig                                          |
+| lw-s-4e4185e856b1bd63392d | sẽ gắn    | drei                                                    |
+| lw-s-dfdea269f93e0c535baf | sẽ gắn    | drei                                                    |
+| lw-v-00071-1              | sẽ gắn    | drei                                                    |
+| lw-v-00893-1              | sẽ gắn    | dreimal                                                 |
+| lw-s-4508a9a7256fcc4dc8ec | sẽ gắn    | dreißig                                                 |
+| lw-v-00106-1              | sẽ gắn    | dreißig                                                 |
+| lw-s-2920f574385b93dd8b32 | sẽ gắn    | vier                                                    |
+| lw-s-79173d92f9ab7503e0b5 | sẽ gắn    | vier                                                    |
+| lw-v-00072-1              | sẽ gắn    | vier                                                    |
+| lw-s-170f489abb20bf949aee | sẽ gắn    | vierzig                                                 |
+| lw-v-00107-1              | sẽ gắn    | vierzig                                                 |
+| lw-s-b157ed698d37be017e07 | sẽ gắn    | fünf                                                    |
+| lw-v-00073-1              | sẽ gắn    | fünf                                                    |
+| lw-s-0fa52ffe980013372bc3 | sẽ gắn    | fünfzigtausend                                          |
+| lw-s-5ab9c4ded60a4de9fa21 | sẽ gắn    | fünfzig                                                 |
+| lw-v-00108-1              | sẽ gắn    | fünfzig                                                 |
+| lw-s-d83d5aa50060ad8fcd6e | sẽ gắn    | fünfundfünfzigtausend                                   |
+| lw-s-ba34d839635079d12a38 | sẽ gắn    | sechs                                                   |
+| lw-v-00074-1              | sẽ gắn    | sechs                                                   |
+| lw-s-9dd5edda53277cd27889 | sẽ gắn    | sechzig                                                 |
+| lw-v-00109-1              | sẽ gắn    | sechzig                                                 |
+| lw-s-264c74472adf213093b7 | sẽ gắn    | sieben                                                  |
+| lw-v-00075-1              | sẽ gắn    | sieben                                                  |
+| lw-s-c5825c9562ac060600ba | sẽ gắn    | siebzig                                                 |
+| lw-v-00110-1              | sẽ gắn    | siebzig                                                 |
+| lw-s-2c73c4ad9633a2d3e993 | sẽ gắn    | acht                                                    |
+| lw-v-00076-1              | sẽ gắn    | acht                                                    |
+| lw-s-832826d2366d090884e3 | sẽ gắn    | achtzig                                                 |
+| lw-v-00111-1              | sẽ gắn    | achtzig                                                 |
+| lw-s-1282073572f4e552c52f | sẽ gắn    | neun                                                    |
+| lw-v-00077-1              | sẽ gắn    | neun                                                    |
+| lw-s-b70a22e4ca89fac72c93 | sẽ gắn    | neunzig                                                 |
+| lw-v-00112-1              | sẽ gắn    | neunzig                                                 |
+| lw-v-00736-1              | sẽ gắn    | erste, zweite, dritte                                   |
+| lw-s-9e061c442d0ae61b7d2e | sẽ gắn    | erste(r, s)                                             |
+| lw-s-145aacafc4c369ce0584 | sẽ gắn    | zehnte(r, s)                                            |
+| lw-s-8da1bde742b3ce2711d1 | sẽ gắn    | hundertste(r, s)                                        |
+| lw-s-41375da298f88bc53bab | sẽ gắn    | tausendste(r, s)                                        |
+| lw-s-af553764100953acb631 | sẽ gắn    | zehntausendste(r, s)                                    |
+| lw-s-78fc1f2ddf1494f675e6 | sẽ gắn    | millionste(r, s)                                        |
+| lw-s-01aa8712e161e4ef1dde | sẽ gắn    | zehnmillionste(r, s)                                    |
+| lw-s-8e5aa1674fbe9fc0b88a | sẽ gắn    | elfte(r, s)                                             |
+| lw-s-32232e7239c11784b6b8 | sẽ gắn    | zwölfte(r, s)                                           |
+| lw-s-306a43326ecbd0119b07 | sẽ gắn    | dreizehnte(r, s)                                        |
+| lw-s-3bf4d74453883eebd2bf | sẽ gắn    | vierzehnte(r, s)                                        |
+| lw-s-efdd8b99f112be1082fe | sẽ gắn    | fünfzehnte(r, s)                                        |
+| lw-s-6963145c52bbfdbc567f | sẽ gắn    | sechzehnte(r, s)                                        |
+| lw-s-ec9e17c25ccb0f48daf4 | sẽ gắn    | siebzehnte(r, s)                                        |
+| lw-s-807e2b214bfa5b28ed31 | sẽ gắn    | achtzehnte(r, s)                                        |
+| lw-s-1662c5c8374691c378bc | sẽ gắn    | neunzehnte(r, s)                                        |
+| lw-s-0f2bbdeffb58bdf6d33d | sẽ gắn    | zweite(r, s)                                            |
+| lw-s-75a041865a11d2f29e84 | sẽ gắn    | zwanzigste(r, s)                                        |
+| lw-s-7d4c8c3ca437ed62c696 | sẽ gắn    | zweihunderterste(r, s)                                  |
+| lw-s-0bc0810b5864a8f10785 | sẽ gắn    | einundzwanzigste(r, s)                                  |
+| lw-s-1f7e0a3cc53bcafac90c | sẽ gắn    | zweiundzwanzigste(r, s)                                 |
+| lw-s-e6cf605dd49ce182dc20 | sẽ gắn    | zweihundertfünfundzwanzigste(r, s)                      |
+| lw-s-b2707a7492026dbde687 | sẽ gắn    | dritte(r, s)                                            |
+| lw-s-a1b455d823a557a36c85 | sẽ gắn    | dreißigste(r, s)                                        |
+| lw-s-ab2540daf33e7dd8a831 | sẽ gắn    | dreihundertste(r, s)                                    |
+| lw-s-d13d0989d255c7d7bc67 | sẽ gắn    | vierte(r, s)                                            |
+| lw-s-3cb3b5c66a4f1806d9d0 | sẽ gắn    | vierzigste(r, s)                                        |
+| lw-s-46c5080893f7a6ad1d80 | sẽ gắn    | fünfte(r, s)                                            |
+| lw-s-11fa8acadc967dd66423 | sẽ gắn    | fünfzigste(r, s)                                        |
+| lw-s-791c4a175f48d5976ca0 | sẽ gắn    | sechste(r, s)                                           |
+| lw-s-c201ac0d1d41d09155d3 | sẽ gắn    | sechzigste(r, s)                                        |
+| lw-s-375b26e3e9d1d5efbda3 | sẽ gắn    | siebte(r, s)                                            |
+| lw-s-5ffaccf8ce6364df10d6 | sẽ gắn    | siebzigste(r, s)                                        |
+| lw-s-06c1df90b6688e32710c | sẽ gắn    | achte(r, s)                                             |
+| lw-s-f24e68c062c451305b0a | sẽ gắn    | achtzigste(r, s)                                        |
+| lw-s-48c16eda0682a3f6c3b0 | sẽ gắn    | neunte(r, s)                                            |
+| lw-s-37a3026606b6e12e11a0 | sẽ gắn    | neunzigste(r, s)                                        |
+| lw-s-a1b0b4262ea12636973e | sẽ gắn    | letzte(r, s)                                            |
+| lw-s-93e590708cd67cde0109 | sẽ gắn    | vorletzte(r, s)                                         |
+| lw-v-00644-1              | sẽ gắn    | an                                                      |
+| lw-v-00645-1              | sẽ gắn    | auf                                                     |
+| lw-v-00727-1              | sẽ gắn    | durch                                                   |
+| lw-v-00726-1              | sẽ gắn    | entlang                                                 |
+| lw-v-00714-1              | sẽ gắn    | gegenüber                                               |
+| lw-v-01272-1              | sẽ gắn    | hinten                                                  |
+| lw-v-00647-1              | sẽ gắn    | hinter                                                  |
+| lw-v-00064-1              | sẽ gắn    | in                                                      |
+| lw-v-00643-1              | sẽ gắn    | in                                                      |
+| lw-v-00646-1              | sẽ gắn    | neben                                                   |
+| lw-v-00649-1              | sẽ gắn    | über                                                    |
+| lw-v-00650-1              | sẽ gắn    | unter                                                   |
+| lw-v-01271-1              | sẽ gắn    | vorn                                                    |
+| lw-v-00648-1              | sẽ gắn    | zwischen                                                |
+| lw-v-00440-1              | sẽ gắn    | von … bis                                               |
+| lw-v-01057-1              | sẽ gắn    | von … bis …                                             |
+| lw-v-00460-1              | sẽ gắn    | zuerst                                                  |
+| lw-v-00461-1              | sẽ gắn    | dann                                                    |
+| lw-v-00462-1              | sẽ gắn    | danach                                                  |
+| lw-v-01988-1              | sẽ gắn    | übernächst-                                             |
+| lw-v-00463-1              | sẽ gắn    | später                                                  |
+| lw-v-00464-1              | sẽ gắn    | zuletzt                                                 |
+| lw-s-ee4e61960f6244631733 | sẽ gắn    | Mitternacht                                             |
+| lw-s-4f58cf1343477564c172 | sẽ gắn    | ein Uhr                                                 |
+| lw-s-4bb8c695e7a16c98a3cd | sẽ gắn    | zehn Uhr                                                |
+| lw-s-ebdc69ba525f5db62d07 | sẽ gắn    | Es ist zehn Uhr (morgens).                              |
+| lw-s-b3c8a571bd276bd2bde6 | sẽ gắn    | halb elf                                                |
+| lw-s-32025c5d1928c9fedd3a | sẽ gắn    | elf Uhr                                                 |
+| lw-s-56ed3723d6e50587b8a3 | sẽ gắn    | zwölf Uhr mittags                                       |
+| lw-s-4e968875f67b8e803d27 | sẽ gắn    | fünf nach zwölf                                         |
+| lw-s-5497de2ce23d4b2be497 | sẽ gắn    | dreizehn Uhr                                            |
+| lw-s-08c9efcc1accda1bbb13 | sẽ gắn    | vierzehn Uhr                                            |
+| lw-s-4c8faa0ce67d0704e921 | sẽ gắn    | fünfzehn Uhr                                            |
+| lw-s-4859c191caf1a44abd71 | sẽ gắn    | sechzehn Uhr                                            |
+| lw-s-5cf324b0806bc152ea5e | sẽ gắn    | siebzehn Uhr                                            |
+| lw-s-ac68c196540fb4872a79 | sẽ gắn    | Es ist fünf Uhr (abends).                               |
+| lw-s-2014547208a2e55a30cf | sẽ gắn    | achtzehn Uhr                                            |
+| lw-s-7416c78bb786504ee71d | sẽ gắn    | neunzehn Uhr                                            |
+| lw-s-04ce7eb02c0bea322555 | sẽ gắn    | Es ist zwei Uhr.                                        |
+| lw-s-30b7d9609af3b99938c5 | sẽ gắn    | zwei Uhr                                                |
+| lw-s-99db4e78676345125a66 | sẽ gắn    | zwanzig Uhr                                             |
+| lw-s-2e482b32f7306dc52182 | sẽ gắn    | einundzwanzig Uhr                                       |
+| lw-s-8ff5421f3bf0308fdebb | sẽ gắn    | zweiundzwanzig Uhr                                      |
+| lw-s-4b8030b3f5269c53cde7 | sẽ gắn    | dreiundzwanzig Uhr                                      |
+| lw-s-7007a93c55200c0d44d0 | sẽ gắn    | drei Uhr                                                |
+| lw-s-548a8428500ae046da12 | sẽ gắn    | vier Uhr                                                |
+| lw-s-b3e1c71924696fbcc526 | sẽ gắn    | fünf Uhr                                                |
+| lw-s-0258c76ef229c218bb55 | sẽ gắn    | Es ist siebzehn Uhr dreißig.                            |
+| lw-s-f13b7305968824041dbf | sẽ gắn    | sechs Uhr                                               |
+| lw-s-66e1f36259bad32d93b2 | sẽ gắn    | zwanzig vor sieben                                      |
+| lw-s-d33e2d6daa548532cde3 | sẽ gắn    | sieben Uhr                                              |
+| lw-s-f1424f33d900bd009392 | sẽ gắn    | Um sieben Uhr.                                          |
+| lw-s-8db8ba287b596a051c5c | sẽ gắn    | acht Uhr                                                |
+| lw-v-00426-1              | sẽ gắn    | vor                                                     |
+| lw-s-22881c67dd66feebc4ff | sẽ gắn    | neun Uhr                                                |
+| lw-s-d3cd095239d7994c17c3 | sẽ gắn    | Es ist neun Uhr.                                        |
+| lw-s-84a733401f184fdf44b8 | sẽ gắn    | Es ist zehn nach neun.                                  |
+| lw-v-00427-1              | sẽ gắn    | nach                                                    |
+| lw-s-49b2b16cac89b261935c | sẽ gắn    | Es ist Viertel nach neun.                               |
+| lw-s-49f424615513d18ddca8 | sẽ gắn    | Viertel nach neun                                       |
+| lw-s-8f07bcbe48823b0df0d4 | sẽ gắn    | Es ist fünf vor halb zehn.                              |
+| lw-s-4e4f9f1b6bd1f836ac8a | sẽ gắn    | Es ist halb zehn.                                       |
+| lw-s-ccf1948ba3c41b713a2b | sẽ gắn    | Es ist zwanzig vor zehn.                                |
+| lw-s-b85b5b5b5c8771bdd9cf | sẽ gắn    | Es ist Viertel vor zehn.                                |
+| lw-s-0da51d7fe5c4c6aaef40 | sẽ gắn    | Es ist fünf vor zehn.                                   |
+| lw-s-b5c4f461eb87b7730fdc | sẽ gắn    | die Ziffer                                              |
+| lw-s-5d67d769f3c947ccdee9 | sẽ gắn    | einfach                                                 |
+| lw-s-33e8cf5b9d5c93978165 | sẽ gắn    | doppelt / zweifach                                      |
+| lw-s-955372ee9cc9979cf46c | sẽ gắn    | im Jahr 2019                                            |
+| lw-s-0dc2a81e5482725da00a | sẽ gắn    | der Dezimalpunkt (das Dezimalkomma)                     |
+| lw-s-de75e688704115de81e8 | sẽ gắn    | dreifach                                                |
+| lw-s-4088008d5b95a9e1a3fd | sẽ gắn    | vierfach                                                |
+| lw-s-b1f8d639082c0b774dfb | sẽ gắn    | viermal                                                 |
+| lw-s-ebff2da4be03cdf3c3ee | sẽ gắn    | fünffach                                                |
+| lw-s-88515a23149ed8c9c53c | sẽ gắn    | fünf und drei Achtel                                    |
+| lw-s-488de208f98581df05c2 | sẽ gắn    | sechsfach                                               |
+| lw-s-f7ed46e8e7f89cec569d | sẽ gắn    | siebeneinhalb                                           |
+| lw-s-5f0a690a7c001ce0eff5 | sẽ gắn    | der 9. September 2014                                   |
+| lw-v-01072-1              | sẽ gắn    | der Umlaut                                              |
+| lw-s-5029c1eec14fd455ffa5 | sẽ gắn    | das Prozent                                             |
+| lw-v-02073-1              | sẽ gắn    | das Prozent                                             |
+| lw-s-d8b1793d3bd59a6544a3 | sẽ gắn    | addieren                                                |
+| lw-v-00099-1              | sẽ gắn    | der Punkt                                               |
+| lw-s-827aafeaf5eb6bf7ad32 | sẽ gắn    | ist gleich                                              |
+| lw-v-00100-1              | sẽ gắn    | das At-Zeichen                                          |
+| lw-s-3b73612ce96068708253 | sẽ gắn    | multiplizieren                                          |
+| lw-s-d81935699e49e8170392 | sẽ gắn    | dividieren                                              |
+| lw-s-9ec4feb2afcde0e4a067 | sẽ gắn    | subtrahieren                                            |
+| lw-s-81db8a6dbfed4ba795ae | sẽ gắn    | die Quadratwurzel                                       |
+| lw-v-00067-1              | sẽ gắn    | und                                                     |
+| lw-v-00568-1              | sẽ gắn    | und                                                     |
+| lw-v-01863-1              | sẽ gắn    | nicht nur … sondern auch                                |
+| lw-s-3b0cef8125de5154eecf | sẽ gắn    | Montag                                                  |
+| lw-s-b4265e2243a86dd42574 | sẽ gắn    | montags                                                 |
+| lw-v-00404-1              | sẽ gắn    | der Montag                                              |
+| lw-s-63eb4518e9c330c1fc88 | sẽ gắn    | Dienstag                                                |
+| lw-v-00405-1              | sẽ gắn    | der Dienstag                                            |
+| lw-s-7fd1ea239dc025887c09 | sẽ gắn    | Mittwoch                                                |
+| lw-v-00406-1              | sẽ gắn    | der Mittwoch                                            |
+| lw-s-222d20653eb16957f003 | sẽ gắn    | am letzten / nächsten Donnerstag                        |
+| lw-s-a89a44ca6b6bff1feb7f | sẽ gắn    | Donnerstag                                              |
+| lw-v-00407-1              | sẽ gắn    | der Donnerstag                                          |
+| lw-s-64bc3b1e16fcaa26d9e2 | sẽ gắn    | Freitag                                                 |
+| lw-v-00408-1              | sẽ gắn    | der Freitag                                             |
+| lw-s-631dd39d70569d5fce45 | sẽ gắn    | Samstag                                                 |
+| lw-v-00409-1              | sẽ gắn    | der Samstag                                             |
+| lw-s-6c31b736580ffdf2ee39 | sẽ gắn    | Sonntag                                                 |
+| lw-s-8d5a706d3ed1a93d3313 | sẽ gắn    | jeden Sonntag                                           |
+| lw-s-04827811fc696b819880 | sẽ gắn    | der Wochentag                                           |
+| lw-v-01516-1              | sẽ gắn    | pro Woche                                               |
+| lw-s-8c1a67d64caadf024c4b | sẽ gắn    | die übernächste Woche                                   |
+| lw-v-00995-1              | sẽ gắn    | letzte Woche                                            |
+| lw-s-61d5f9d0dad626701eff | sẽ gắn    | die vorletzte Woche                                     |
+| lw-s-a8e54cbf1a51639ae6cd | sẽ gắn    | zwei Wochen                                             |
+| lw-s-33237aba0dfe950f05d2 | sẽ gắn    | alle zwei Wochen                                        |
+| lw-v-01126-1              | sẽ gắn    | nächstes Jahr                                           |
++---------------------------+-----------+---------------------------------------------------------+
+Sẽ gắn 1671, đã có ảnh 2976, bỏ qua 0. Kho ảnh thẻ dùng 149.4 trên 300 MB.
