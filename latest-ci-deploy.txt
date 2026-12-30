@@ -1,11 +1,13 @@
 workflow: ci  job: deploy  status: success
-commit: 2c31662a31d32e8fc6081eac6cfeff4e2e616759  ref: main  run: 52695673808
+commit: 3840e61a9c37dd24181dc19947670cd2d7b6e58a  ref: main  run: 52699854753
 
-✔ Web đã chạy bản 20261230070100-2c31662 sau khoảng 0 giây
-✔ /up trả 200 (20261230070100-2c31662)
+✔ Web đã chạy bản 20261230072506-3840e61 sau khoảng 0 giây
+✔ /up trả 200 (20261230072506-3840e61)
 
 ----- cuối log -----
-- Downloading blade-ui-kit/blade-heroicons (2.7.0)
+12)
+  - Downloading blade-ui-kit/blade-icons (1.11.0)
+  - Downloading blade-ui-kit/blade-heroicons (2.7.0)
   - Downloading chillerlan/php-settings-container (3.3.0)
   - Downloading composer/pcre (3.4.0)
   - Downloading composer/class-map-generator (1.9.0)
@@ -289,7 +291,7 @@ Generating optimized autoload files
 85 packages you are using are looking for funding.
 Use the `composer fund` command to find out more!
 
-added 305 packages in 3s
+added 305 packages in 5s
 
 > build
 > vite build
@@ -298,110 +300,111 @@ added 305 packages in 3s
 transforming...
 
 /logo/dau.svg referenced in /logo/dau.svg didn't resolve at build time, it will remain unchanged to be resolved at runtime
-✓ 2549 modules transformed.
+✓ 2551 modules transformed.
 rendering chunks...
 computing gzip size...
-public/build/assets/wix-madefor-text-vietnamese-400-italic-_YBtF83J.woff2         4.02 kB
-public/build/assets/wix-madefor-display-vietnamese-800-normal-BUi0DAu1.woff2      4.45 kB
-public/build/assets/wix-madefor-text-vietnamese-600-normal-ClIcaQzF.woff2         4.47 kB
-public/build/assets/wix-madefor-display-vietnamese-600-normal-C6cPECHK.woff2      4.55 kB
-public/build/assets/wix-madefor-display-vietnamese-700-normal-DhELnwGF.woff2      4.56 kB
-public/build/assets/wix-madefor-text-latin-ext-600-normal-BQreaJbW.woff2          7.62 kB
-public/build/assets/wix-madefor-text-vietnamese-400-normal-Dnw10AEG.woff2         7.62 kB
-public/build/assets/wix-madefor-text-vietnamese-800-normal-DAjsty8o.woff2         7.69 kB
-public/build/assets/wix-madefor-display-latin-ext-800-normal-CFmfkecq.woff2       7.70 kB
-public/build/assets/wix-madefor-text-vietnamese-700-normal-bQVaHRWa.woff2         7.76 kB
-public/build/assets/wix-madefor-display-latin-ext-600-normal-LLU3vgXt.woff2       7.83 kB
-public/build/assets/wix-madefor-display-latin-ext-700-normal-DUyvg_Cm.woff2       7.85 kB
-public/build/assets/wix-madefor-text-latin-ext-400-italic-C8oxr-b6.woff2         10.76 kB
-public/build/assets/wix-madefor-text-latin-ext-400-normal-YUx8kuiw.woff2         11.36 kB
-public/build/assets/be-vietnam-pro-vietnamese-400-normal-CRcqvyg1.woff2          11.53 kB
-public/build/assets/patrick-hand-vietnamese-400-normal-65jA92mZ.woff2            11.57 kB
-public/build/assets/be-vietnam-pro-vietnamese-400-italic-CIY6FnMe.woff2          11.84 kB
-public/build/assets/wix-madefor-text-latin-ext-700-normal-CxEaBIWi.woff2         11.85 kB
-public/build/assets/wix-madefor-text-latin-600-normal-VRkU6i7S.woff2             11.99 kB
-public/build/assets/wix-madefor-display-latin-800-normal-CYhkuhL2.woff2          12.04 kB
-public/build/assets/be-vietnam-pro-vietnamese-500-normal-DREgrEoJ.woff2          12.17 kB
-public/build/assets/be-vietnam-pro-vietnamese-600-normal-nyU-ZL2p.woff2          12.17 kB
-public/build/assets/wix-madefor-text-latin-ext-800-normal-CsjgWjQM.woff2         12.27 kB
-public/build/assets/wix-madefor-display-latin-600-normal-D9gqXEXw.woff2          12.32 kB
-public/build/assets/wix-madefor-display-latin-700-normal-BNZ7w_tB.woff2          12.40 kB
-public/build/assets/be-vietnam-pro-vietnamese-800-normal-D4LFh2W4.woff2          12.40 kB
-public/build/assets/be-vietnam-pro-vietnamese-700-normal-Csr0PCuG.woff2          12.46 kB
-public/build/assets/be-vietnam-pro-latin-ext-400-normal-CiZNW1ec.woff2           13.05 kB
-public/build/assets/be-vietnam-pro-latin-ext-400-italic-Crz7h8Mn.woff2           13.12 kB
-public/build/assets/be-vietnam-pro-latin-ext-500-normal-h0Fp6aX0.woff2           13.54 kB
-public/build/assets/be-vietnam-pro-latin-ext-600-normal-BNd8euf0.woff2           13.60 kB
-public/build/assets/be-vietnam-pro-latin-ext-800-normal-GEpNgheG.woff2           13.75 kB
-public/build/assets/be-vietnam-pro-latin-ext-700-normal-C8_gqRu2.woff2           13.85 kB
-public/build/assets/wix-madefor-text-latin-400-normal-BDX3cb1I.woff2             16.46 kB
-public/build/assets/wix-madefor-text-latin-400-italic-6KKVZEXB.woff2             16.93 kB
-public/build/assets/wix-madefor-text-latin-700-normal-WuY3kuJ_.woff2             16.98 kB
-public/build/assets/wix-madefor-text-latin-800-normal-BSRZudiD.woff2             17.70 kB
-public/build/assets/patrick-hand-latin-ext-400-normal-Dno5CMlI.woff2             20.11 kB
-public/build/assets/be-vietnam-pro-latin-400-normal-PpnXBOrz.woff2               21.16 kB
-public/build/assets/be-vietnam-pro-latin-400-italic-Czf7pqeE.woff2               21.43 kB
-public/build/assets/be-vietnam-pro-latin-500-normal-B6LVzGNe.woff2               21.89 kB
-public/build/assets/be-vietnam-pro-latin-600-normal-BZDkUTrt.woff2               22.03 kB
-public/build/assets/be-vietnam-pro-latin-700-normal-DlW1Zbsh.woff2               22.15 kB
-public/build/assets/be-vietnam-pro-latin-800-normal-BpHZASpI.woff2               22.32 kB
-public/build/assets/patrick-hand-latin-400-normal-B7HHA2Vw.woff2                 23.94 kB
-public/build/manifest.json                                                       29.22 kB │ gzip:   2.64 kB
-public/build/assets/cong-khai-B-3nhJdN.css                                       24.17 kB │ gzip:   5.53 kB
-public/build/assets/trang-chu-DP_aohvz.css                                       27.89 kB │ gzip:   6.23 kB
-public/build/assets/app-CrdpyqQq.css                                            172.72 kB │ gzip:  30.13 kB
-public/build/assets/theme-CQgohZUd.css                                          726.74 kB │ gzip:  73.76 kB
-public/build/assets/app-BvRk9kiK.js                                               0.00 kB │ gzip:   0.02 kB
-public/build/assets/chevron-left-CmuRx0XX.js                                      0.16 kB │ gzip:   0.16 kB
-public/build/assets/book-open-D_kKP-1T.js                                         0.32 kB │ gzip:   0.24 kB
-public/build/assets/duongVe-Jeui3Bva.js                                           0.66 kB │ gzip:   0.43 kB
-public/build/assets/OAnh-BmJJLNx0.js                                              0.75 kB │ gzip:   0.53 kB
-public/build/assets/BoDeNoi-MHVxFd--.js                                           0.88 kB │ gzip:   0.48 kB
-public/build/assets/nghe-zaHUU6Ms.js                                              0.95 kB │ gzip:   0.52 kB
-public/build/assets/chung-BKM1AB4H.js                                             1.24 kB │ gzip:   0.71 kB
-public/build/assets/BangDiemL-C0Kj84tM.js                                         1.46 kB │ gzip:   0.75 kB
-public/build/assets/TroGiup-zhYsXEp4.js                                           1.47 kB │ gzip:   0.72 kB
-public/build/assets/NgheHieu-Did8_RnU.js                                          2.71 kB │ gzip:   1.35 kB
-public/build/assets/YeuCau-vkp4e_aF.js                                            2.93 kB │ gzip:   1.37 kB
-public/build/assets/LienHe-CAFi62pZ.js                                            3.80 kB │ gzip:   1.59 kB
-public/build/assets/NhomDocTheo-nnNIs2Z8.js                                       3.82 kB │ gzip:   1.64 kB
-public/build/assets/DocTheo-CgWVcw8y.js                                           4.22 kB │ gzip:   1.98 kB
-public/build/assets/LoiThoai-BEqRcl-Z.js                                          4.58 kB │ gzip:   2.08 kB
-public/build/assets/XemBaiHocAi-BMheaNkx.js                                       4.61 kB │ gzip:   1.73 kB
-public/build/assets/trang-chu-CKhYwl2e.js                                         4.65 kB │ gzip:   1.88 kB
-public/build/assets/CuocTroChuyen-DGkNHiAC.js                                     4.66 kB │ gzip:   1.75 kB
-public/build/assets/TuVungBaiNghe-Co613JxW.js                                     6.25 kB │ gzip:   2.25 kB
-public/build/assets/TaiNoiDung-lYB1OFKc.js                                        8.11 kB │ gzip:   3.45 kB
-public/build/assets/KhoiGhiAm-D93Pw-r-.js                                         9.40 kB │ gzip:   3.43 kB
-public/build/assets/HoiAi-Cg_erVcB.js                                             9.88 kB │ gzip:   3.27 kB
-public/build/assets/BoDeNoiChiTiet-BL4Deqtq.js                                   10.90 kB │ gzip:   3.51 kB
-public/build/assets/docDong-1BpTDTkm.js                                          13.74 kB │ gzip:   6.66 kB
-public/build/assets/BaiViet-vaySQBRY.js                                          20.25 kB │ gzip:   6.09 kB
-public/build/assets/TrinhThi-Bu98MSKs.js                                         20.47 kB │ gzip:   7.42 kB
-public/build/assets/BaiNoi-CFsoe249.js                                           21.27 kB │ gzip:   5.97 kB
-public/build/assets/Shell-DJvLFOGs.js                                            50.57 kB │ gzip:  16.51 kB
-public/build/assets/en-C9HDwTjI.js                                               92.25 kB │ gzip:  32.71 kB
-public/build/assets/useTitle-BmYQ7ckB.js                                        188.14 kB │ gzip:  64.33 kB
-public/build/assets/main-CjnQLevJ.js                                          1,000.36 kB │ gzip: 285.13 kB
+public/build/assets/wix-madefor-text-vietnamese-400-italic-_YBtF83J.woff2       4.02 kB
+public/build/assets/wix-madefor-display-vietnamese-800-normal-BUi0DAu1.woff2    4.45 kB
+public/build/assets/wix-madefor-text-vietnamese-600-normal-ClIcaQzF.woff2       4.47 kB
+public/build/assets/wix-madefor-display-vietnamese-600-normal-C6cPECHK.woff2    4.55 kB
+public/build/assets/wix-madefor-display-vietnamese-700-normal-DhELnwGF.woff2    4.56 kB
+public/build/assets/wix-madefor-text-latin-ext-600-normal-BQreaJbW.woff2        7.62 kB
+public/build/assets/wix-madefor-text-vietnamese-400-normal-Dnw10AEG.woff2       7.62 kB
+public/build/assets/wix-madefor-text-vietnamese-800-normal-DAjsty8o.woff2       7.69 kB
+public/build/assets/wix-madefor-display-latin-ext-800-normal-CFmfkecq.woff2     7.70 kB
+public/build/assets/wix-madefor-text-vietnamese-700-normal-bQVaHRWa.woff2       7.76 kB
+public/build/assets/wix-madefor-display-latin-ext-600-normal-LLU3vgXt.woff2     7.83 kB
+public/build/assets/wix-madefor-display-latin-ext-700-normal-DUyvg_Cm.woff2     7.85 kB
+public/build/assets/wix-madefor-text-latin-ext-400-italic-C8oxr-b6.woff2       10.76 kB
+public/build/assets/wix-madefor-text-latin-ext-400-normal-YUx8kuiw.woff2       11.36 kB
+public/build/assets/be-vietnam-pro-vietnamese-400-normal-CRcqvyg1.woff2        11.53 kB
+public/build/assets/patrick-hand-vietnamese-400-normal-65jA92mZ.woff2          11.57 kB
+public/build/assets/be-vietnam-pro-vietnamese-400-italic-CIY6FnMe.woff2        11.84 kB
+public/build/assets/wix-madefor-text-latin-ext-700-normal-CxEaBIWi.woff2       11.85 kB
+public/build/assets/wix-madefor-text-latin-600-normal-VRkU6i7S.woff2           11.99 kB
+public/build/assets/wix-madefor-display-latin-800-normal-CYhkuhL2.woff2        12.04 kB
+public/build/assets/be-vietnam-pro-vietnamese-500-normal-DREgrEoJ.woff2        12.17 kB
+public/build/assets/be-vietnam-pro-vietnamese-600-normal-nyU-ZL2p.woff2        12.17 kB
+public/build/assets/wix-madefor-text-latin-ext-800-normal-CsjgWjQM.woff2       12.27 kB
+public/build/assets/wix-madefor-display-latin-600-normal-D9gqXEXw.woff2        12.32 kB
+public/build/assets/wix-madefor-display-latin-700-normal-BNZ7w_tB.woff2        12.40 kB
+public/build/assets/be-vietnam-pro-vietnamese-800-normal-D4LFh2W4.woff2        12.40 kB
+public/build/assets/be-vietnam-pro-vietnamese-700-normal-Csr0PCuG.woff2        12.46 kB
+public/build/assets/be-vietnam-pro-latin-ext-400-normal-CiZNW1ec.woff2         13.05 kB
+public/build/assets/be-vietnam-pro-latin-ext-400-italic-Crz7h8Mn.woff2         13.12 kB
+public/build/assets/be-vietnam-pro-latin-ext-500-normal-h0Fp6aX0.woff2         13.54 kB
+public/build/assets/be-vietnam-pro-latin-ext-600-normal-BNd8euf0.woff2         13.60 kB
+public/build/assets/be-vietnam-pro-latin-ext-800-normal-GEpNgheG.woff2         13.75 kB
+public/build/assets/be-vietnam-pro-latin-ext-700-normal-C8_gqRu2.woff2         13.85 kB
+public/build/assets/wix-madefor-text-latin-400-normal-BDX3cb1I.woff2           16.46 kB
+public/build/assets/wix-madefor-text-latin-400-italic-6KKVZEXB.woff2           16.93 kB
+public/build/assets/wix-madefor-text-latin-700-normal-WuY3kuJ_.woff2           16.98 kB
+public/build/assets/wix-madefor-text-latin-800-normal-BSRZudiD.woff2           17.70 kB
+public/build/assets/patrick-hand-latin-ext-400-normal-Dno5CMlI.woff2           20.11 kB
+public/build/assets/be-vietnam-pro-latin-400-normal-PpnXBOrz.woff2             21.16 kB
+public/build/assets/be-vietnam-pro-latin-400-italic-Czf7pqeE.woff2             21.43 kB
+public/build/assets/be-vietnam-pro-latin-500-normal-B6LVzGNe.woff2             21.89 kB
+public/build/assets/be-vietnam-pro-latin-600-normal-BZDkUTrt.woff2             22.03 kB
+public/build/assets/be-vietnam-pro-latin-700-normal-DlW1Zbsh.woff2             22.15 kB
+public/build/assets/be-vietnam-pro-latin-800-normal-BpHZASpI.woff2             22.32 kB
+public/build/assets/patrick-hand-latin-400-normal-B7HHA2Vw.woff2               23.94 kB
+public/build/manifest.json                                                     29.46 kB │ gzip:   2.67 kB
+public/build/assets/cong-khai-B-3nhJdN.css                                     24.17 kB │ gzip:   5.53 kB
+public/build/assets/trang-chu-DP_aohvz.css                                     27.89 kB │ gzip:   6.23 kB
+public/build/assets/app-X3b9uqey.css                                          172.91 kB │ gzip:  30.17 kB
+public/build/assets/theme-CQgohZUd.css                                        726.74 kB │ gzip:  73.76 kB
+public/build/assets/app-BvRk9kiK.js                                             0.00 kB │ gzip:   0.02 kB
+public/build/assets/chevron-left-DTtOhuwz.js                                    0.16 kB │ gzip:   0.16 kB
+public/build/assets/book-open-C7c1eQxD.js                                       0.32 kB │ gzip:   0.24 kB
+public/build/assets/duongVe-DFDuJShD.js                                         0.66 kB │ gzip:   0.43 kB
+public/build/assets/OAnh-Dg0F03OR.js                                            0.75 kB │ gzip:   0.53 kB
+public/build/assets/BoDeNoi-X9bXXeR9.js                                         0.88 kB │ gzip:   0.48 kB
+public/build/assets/nghe-CSTBAxRL.js                                            0.95 kB │ gzip:   0.52 kB
+public/build/assets/chung-DcD63925.js                                           1.24 kB │ gzip:   0.71 kB
+public/build/assets/BangDiemL-RUUbELq6.js                                       1.46 kB │ gzip:   0.75 kB
+public/build/assets/TroGiup-C3uwmt8H.js                                         1.47 kB │ gzip:   0.73 kB
+public/build/assets/NgheHieu-CtQbAxgR.js                                        2.71 kB │ gzip:   1.35 kB
+public/build/assets/YeuCau--xqIder7.js                                          2.93 kB │ gzip:   1.37 kB
+public/build/assets/LienHe-DR-FrzJs.js                                          3.80 kB │ gzip:   1.59 kB
+public/build/assets/NhomDocTheo-D5xN2Jjg.js                                     3.86 kB │ gzip:   1.66 kB
+public/build/assets/DocTheo-Bhbvv66O.js                                         4.25 kB │ gzip:   1.99 kB
+public/build/assets/XemBaiHocAi-Ccz4ryzE.js                                     4.61 kB │ gzip:   1.73 kB
+public/build/assets/LoiThoai-DaLzMSis.js                                        4.62 kB │ gzip:   2.10 kB
+public/build/assets/trang-chu-CKhYwl2e.js                                       4.65 kB │ gzip:   1.88 kB
+public/build/assets/CuocTroChuyen-BOnHLww3.js                                   4.66 kB │ gzip:   1.75 kB
+public/build/assets/TuVungBaiNghe-Cl2gvJsY.js                                   6.25 kB │ gzip:   2.25 kB
+public/build/assets/TaiNoiDung-CPCM_dhD.js                                      8.11 kB │ gzip:   3.45 kB
+public/build/assets/KhoiGhiAm-BPzrWmAa.js                                       9.40 kB │ gzip:   3.43 kB
+public/build/assets/HoiAi-CMjeXuLg.js                                           9.88 kB │ gzip:   3.27 kB
+public/build/assets/BoDeNoiChiTiet-CgvsMgem.js                                 10.93 kB │ gzip:   3.53 kB
+public/build/assets/docDong-CSfb4qN2.js                                        13.75 kB │ gzip:   6.66 kB
+public/build/assets/soanMd-Rxdo38-u.js                                         14.03 kB │ gzip:   6.03 kB
+public/build/assets/TrinhThi-wOFVJmoH.js                                       20.46 kB │ gzip:   7.43 kB
+public/build/assets/BaiViet-DlGTy8Rf.js                                        20.69 kB │ gzip:   6.19 kB
+public/build/assets/BaiNoi-DyVA_XyK.js                                         21.27 kB │ gzip:   5.97 kB
+public/build/assets/Shell-DBtXxADj.js                                          50.57 kB │ gzip:  16.51 kB
+public/build/assets/en-CsA9LoL2.js                                             92.98 kB │ gzip:  32.92 kB
+public/build/assets/useTitle-BdKRVD8U.js                                      189.75 kB │ gzip:  64.60 kB
+public/build/assets/main-W_CYqCZy.js                                          991.18 kB │ gzip: 280.96 kB
 
 [33m[plugin builtin:vite-reporter] 
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 1.14s[39m
+[32m✓ built in 1.81s[39m
 APP_URL='https://35-198-247-83.sslip.io'
 DB_HOST='127.0.0.1'
 MAIL_MAILER='log'
--rw-r--r-- 1 runner runner 179M Dec 30 07:01 /tmp/20261230070100-2c31662.tgz
+-rw-r--r-- 1 runner runner 179M Dec 30 07:25 /tmp/20261230072506-3840e61.tgz
 Trước deploy: /up trả 200
-Bản đang chạy: 20261230041046-4b59809
-Dung lượng: 256M	releases/20261229223709-195e2cd
+Bản đang chạy: 20261230070100-2c31662
 Dung lượng: 322M	releases/20261230041046-4b59809
+Dung lượng: 322M	releases/20261230070100-2c31662
 Dung lượng: 1.6G	shared
 Dung lượng: 32K	.
 Nhịp trong 10 phút qua: 10/10 (cần ít nhất 9).
-== Giải nén 20261230070100-2c31662
+== Giải nén 20261230072506-3840e61
 == Cập nhật .env (giữ APP_KEY cũ)
 == Sao lưu database (khi có migration mới, giữ 7 bản)
 Không có migration mới, không sao lưu
@@ -417,14 +420,14 @@ Không có migration mới, không sao lưu
 
    INFO  Caching framework bootstrap, configuration, and metadata.  
 
-  config ........................................................ 50.02ms DONE
-  events ......................................................... 2.17ms DONE
-  routes ........................................................ 86.82ms DONE
-  views ........................................................ 400.77ms DONE
-  blade-icons .................................................... 3.21ms DONE
-  filament ....................................................... 4.83ms DONE
+  config ........................................................ 49.25ms DONE
+  events ......................................................... 2.36ms DONE
+  routes ........................................................ 87.47ms DONE
+  views ........................................................ 471.09ms DONE
+  blade-icons .................................................... 3.46ms DONE
+  filament ....................................................... 5.35ms DONE
 
-== Đổi current sang 20261230070100-2c31662
+== Đổi current sang 20261230072506-3840e61
 
    INFO  Broadcasting queue restart signal.  
 
@@ -435,6 +438,6 @@ Cả thư mục nhà: 2.2G
 Database: 109.4M (126 bảng)
 Nội dung: 16064 thẻ, 510 chủ đề nhỏ, 216 bài ngữ pháp, 16474 câu bài tập, 935 động từ, 57190 file audio
 Sao lưu: 7 bản, 65.2 MB
-Xong: 20261230070100-2c31662
-✔ Web đã chạy bản 20261230070100-2c31662 sau khoảng 0 giây
-✔ /up trả 200 (20261230070100-2c31662)
+Xong: 20261230072506-3840e61
+✔ Web đã chạy bản 20261230072506-3840e61 sau khoảng 0 giây
+✔ /up trả 200 (20261230072506-3840e61)
