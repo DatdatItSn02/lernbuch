@@ -1,11 +1,65 @@
 workflow: giong-doc  job: web-that  status: success
-commit: 462422c55c807eeefd87c29dcadc222c9e84fd70  ref: main  run: 51955852528
+commit: 3840e61a9c37dd24181dc19947670cd2d7b6e58a  ref: main  run: 52709622797
 
-✔ Đã bật giọng Lernbuch: {"giong":"st3","so_file":48724,"luc":1798292481}
-✔ Trang app: đang dùng giọng Lernbuch
-✔ https://35-198-247-83.sslip.io/audio/st3-f4/00/00041138be7ffcceb06fc983435ef8d704026ee8.mp3 trả 200 audio/mpeg, 9218 byte
+✔ Đã chép giong-1.tar (1283 file)
+✔ Đã chép giong-2.tar (1283 file)
+✔ Đã chép giong-3.tar (1283 file)
+✔ Đã chép giong-4.tar (1283 file)
+✔ Đã chép giong-5.tar (1283 file)
+✔ Đã chép giong-6.tar (1283 file)
+✔ Đã chép giong-7.tar (1283 file)
+✔ Đã chép giong-8.tar (1282 file)
+✔ Đã chép giong-1.tar (271 file)
+✔ Đã chép giong-2.tar (271 file)
+✔ Đã chép giong-3.tar (270 file)
+✔ Đã chép giong-1.tar (1849 file)
+✔ Đã chép giong-2.tar (1849 file)
+✔ Đã chép giong-3.tar (1849 file)
+✔ Đã chép giong-4.tar (1849 file)
+✔ Đã chép giong-5.tar (1849 file)
+✔ Đã chép giong-6.tar (1848 file)
+✔ Đã chép giong-7.tar (1848 file)
+✔ Đã chép giong-8.tar (1848 file)
+✔ 25060 file, 19.9 giờ tiếng, 445 MB; đọc lại 1887; máy nghe còn chép lệch 115 (0.5%)
+✔ Máy chủ có 73173 file giọng Lernbuch; cả thư mục audio 1.5G; ổ đĩa: /dev/root        29G  7.8G   21G  28% /
+✔ https://35-198-247-83.sslip.io/audio/st3-f4/00/00015e250320d25678896049f51caa3d79e037d1.mp3 trả 200 audio/mpeg, 16850 byte
 
 ----- cuối log -----
-✔ Đã bật giọng Lernbuch: {"giong":"st3","so_file":48724,"luc":1798292481}
-✔ Trang app: đang dùng giọng Lernbuch
-✔ https://35-198-247-83.sslip.io/audio/st3-f4/00/00041138be7ffcceb06fc983435ef8d704026ee8.mp3 trả 200 audio/mpeg, 9218 byte
+Lượt 52676330982
+✔ Đã chép giong-1.tar (1283 file)
+✔ Đã chép giong-2.tar (1283 file)
+✔ Đã chép giong-3.tar (1283 file)
+✔ Đã chép giong-4.tar (1283 file)
+✔ Đã chép giong-5.tar (1283 file)
+✔ Đã chép giong-6.tar (1283 file)
+✔ Đã chép giong-7.tar (1283 file)
+✔ Đã chép giong-8.tar (1282 file)
+Lượt 52684723624
+✔ Đã chép giong-1.tar (271 file)
+✔ Đã chép giong-2.tar (271 file)
+✔ Đã chép giong-3.tar (270 file)
+Lượt 52703050682
+✔ Đã chép giong-1.tar (1849 file)
+✔ Đã chép giong-2.tar (1849 file)
+✔ Đã chép giong-3.tar (1849 file)
+✔ Đã chép giong-4.tar (1849 file)
+✔ Đã chép giong-5.tar (1849 file)
+✔ Đã chép giong-6.tar (1848 file)
+✔ Đã chép giong-7.tar (1848 file)
+✔ Đã chép giong-8.tar (1848 file)
+✔ 25060 file, 19.9 giờ tiếng, 445 MB; đọc lại 1887; máy nghe còn chép lệch 115 (0.5%)
+   st3-f4: 25008
+   st3-m4: 23
+   st3-f1: 17
+   st3-f3: 3
+   st3-m3: 3
+   st3-m1: 3
+   st3-m5: 2
+   st3-f2: 1
+   lệch từ 0.5 tới 9: 0
+   lệch từ 0.25 tới 0.5: 7
+   lệch từ 0.1 tới 0.25: 31
+   lệch từ 0.02 tới 0.1: 77
+Đã ghi 25060 file audio (24449 mới), bỏ 0 dòng lỗi.
+✔ Máy chủ có 73173 file giọng Lernbuch; cả thư mục audio 1.5G; ổ đĩa: /dev/root        29G  7.8G   21G  28% /
+✔ https://35-198-247-83.sslip.io/audio/st3-f4/00/00015e250320d25678896049f51caa3d79e037d1.mp3 trả 200 audio/mpeg, 16850 byte
