@@ -197,7 +197,7 @@ function Bang({ ds, mo, onMo, hienCap }: { ds: DongTuApi[]; mo: string | null; o
                         {t('dongTu.cotNghia')}
                     </th>
                     {DANG.map((d) => (
-                        <th key={d.khoa} role="columnheader" scope="col" lang="de" className={`${d.lop} rounded-sm px-2 py-1.5 text-left text-label leading-tight font-bold hyphens-auto max-[24rem]:px-1.5`}>
+                        <th key={d.khoa} role="columnheader" scope="col" lang="de" className={`${d.lop} py-1.5 text-left min-[56rem]:px-2 text-label leading-tight font-bold hyphens-auto`}>
                             {d.ten}
                         </th>
                     ))}
@@ -241,7 +241,7 @@ function DongDongTu({ v, mo, onMo, hienCap }: { v: DongTuApi; mo: boolean; onMo:
                     <CacTieng o={v.meanings} langs={settings.langs} />
                 </td>
                 {DANG.map((d) => (
-                    <td key={d.khoa} role="cell" className={`${d.lop} flex min-h-9 items-center rounded-sm px-2 py-1 leading-tight font-semibold break-words hyphens-auto max-[24rem]:px-1.5 max-[24rem]:text-label`}>
+                    <td key={d.khoa} role="cell" className={`${d.lop} flex min-h-9 items-center py-1 leading-tight min-[56rem]:px-2 font-semibold break-words hyphens-auto max-[24rem]:text-label`}>
                         <span className="min-w-0">
                             <ChuTach chu={v[d.khoa]} tienTo={tienTo} />
                         </span>
