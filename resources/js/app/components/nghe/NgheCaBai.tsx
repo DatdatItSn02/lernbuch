@@ -37,8 +37,8 @@ export function NutNgheCaBai({ may, nhan }: { may: MayCaBai; nhan: string }) {
     );
 }
 
-/** Máy phát ở đáy bài, chỉ có sau lần bấm nghe đầu tiên. */
-export function MayPhatCaBai({ may, day }: { may: MayCaBai; day?: string }) {
+/** Máy phát ở đáy bài, chỉ có sau lần bấm nghe đầu tiên. Khung cha đặt --day-may khi đáy màn có thanh điều hướng. */
+export function MayPhatCaBai({ may }: { may: MayCaBai }) {
     if (!may.daPhat || may.trangThai === 'loi') return null;
     return (
         <MayPhatDay
@@ -50,7 +50,7 @@ export function MayPhatCaBai({ may, day }: { may: MayCaBai; day?: string }) {
             onChon={may.phatTu}
             onPhatDung={may.phatDung}
             onTocDo={may.datTocDo}
-            day={day}
+            day="var(--day-may, 0px)"
         />
     );
 }

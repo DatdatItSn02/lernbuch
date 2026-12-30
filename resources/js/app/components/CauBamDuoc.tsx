@@ -60,11 +60,24 @@ export function CauBamDuoc({ cau, className = '', sauCau, sang, chuDauLon = fals
     const nhom = useRef<HTMLSpanElement>(null);
     const panelId = useId();
 
-    const manh = (i: number, chu: string) => (
-        <span key={`m${i}`} data-sang={trongSang(i) || undefined} style={trongSang(i) ? tre(i) : undefined} className={trongSang(i) ? 'lb-da-quang' : undefined}>
-            {chu}
-        </span>
-    );
+    /** Phần xen giữa (dấu câu, khoảng trắng), chu bắt đầu ở ký tự thứ lech của mảnh: chỉ tô phần nằm trong câu, dấu của câu bên cạnh thì không. */
+    const manh = (i: number, chu: string, lech = 0) => {
+        if (!trongSang(i)) return <span key={`m${i}`}>{chu}</span>;
+        const o = dau[i] + lech;
+        const a = Math.min(chu.length, Math.max(0, sang![0] - o));
+        const b = Math.min(chu.length, Math.max(a, sang![1] - o));
+        return (
+            <span key={`m${i}`}>
+                {chu.slice(0, a)}
+                {b > a && (
+                    <span data-sang style={tre(i)} className="lb-da-quang">
+                        {chu.slice(a, b)}
+                    </span>
+                )}
+                {chu.slice(b)}
+            </span>
+        );
+    };
 
     const diChuyen = (e: KeyboardEvent<HTMLSpanElement>) => {
         const i = tu.indexOf(dungO);
@@ -100,8 +113,8 @@ export function CauBamDuoc({ cau, className = '', sauCau, sang, chuDauLon = fals
                         {phan.map((p, i) => {
                             if (!p.laTu) {
                                 // Dấu câu dính liền chữ trước đã vẽ cùng chữ đó
-                                const con = i > 0 ? p.chu.slice(dinhSau(p.chu).length) : p.chu;
-                                return con && manh(i, con);
+                                const bo = i > 0 ? dinhSau(p.chu).length : 0;
+                                return p.chu.length > bo && manh(i, p.chu.slice(bo), bo);
                             }
                             const dinh = phan[i + 1] ? dinhSau(phan[i + 1].chu) : '';
                             const nut = (

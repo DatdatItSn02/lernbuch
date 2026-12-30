@@ -263,7 +263,7 @@ function ChangBai({ bai, rong, daDoc, children }: { bai: BaiDocChiTiet; rong: bo
     // Giữ nguyên đối tượng khi vẫn ở câu đó: CacTrang chỉ lật trang và cuộn lúc đổi câu
     const sang = useMemo(() => (nay ? { doan: nay.doan, tu: nay.tu, den: nay.den } : null), [nay]);
     return (
-        <article aria-label={bai.title} className="lb-doi">
+        <article aria-label={bai.title} className="lb-doi [--day-may:calc(4rem+env(safe-area-inset-bottom))] md:[--day-may:0px]">
             <div className="mx-auto max-w-[45rem] px-5 py-5 lg:px-6">
                 {bai.intro && <p className="mb-3 text-ink-2">{bai.intro}</p>}
                 <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">

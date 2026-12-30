@@ -90,7 +90,7 @@ export function MayPhatDay({
                     </button>
                 </div>
                 {/* Chỗ hẹp: nút lặp ở cuối hàng, dãy mốc xuống hàng riêng; chỗ rộng: cả hai ở bên phải */}
-                <div className="contents @5xl:flex @5xl:items-center @5xl:justify-end @5xl:gap-3">
+                <div className={onLap ? 'contents @5xl:flex @5xl:items-center @5xl:justify-end @5xl:gap-3' : 'contents @4xl:flex @4xl:justify-end'}>
                     {onLap && (
                         <button
                             type="button"
@@ -103,7 +103,7 @@ export function MayPhatDay({
                             <Repeat size={20} aria-hidden="true" />
                         </button>
                     )}
-                    <ChonTocDo tocDo={tocDo} onDoi={onTocDo} nen="toi" className="col-span-3 @5xl:w-[22rem]" />
+                    <ChonTocDo tocDo={tocDo} onDoi={onTocDo} nen="toi" className={`col-span-3 @5xl:w-[22rem] ${onLap ? '' : '@4xl:w-[20rem]'}`} />
                 </div>
             </div>
         </div>
