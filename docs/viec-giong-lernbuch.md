@@ -91,8 +91,9 @@ Trên máy chủ từ 26/12/2026: **48.724 chữ, 39,6 giờ tiếng, 888 MB** (
 | `51936738661` | Tạo lại chữ có từ nghe thành từ khác (soát từng từ, tự tách từ ghép) | 2.050 | 15 phút |
 | `51940508096` | Tạo lại sau khi thêm cách đọc cho 170 từ | 1.243 | 14 phút |
 | `51950753212` | Phần chỉ có trên máy chủ (`nguon=may-chu`, artifact khoá) | 8.822 | 43 phút |
-| `52676330982` | 30/12: chữ của các nút nghe mới và chữ còn lệch (artifact mở, chưa chép lên web) | 10.263 | 21 phút |
-| `52684723624` | 30/12: sau khi sửa cách đọc và bỏ cột nghĩa tiếng Anh (artifact mở, chưa chép lên web) | 812 | 25 phút |
+| `52676330982` | 30/12: chữ của các nút nghe mới và chữ còn lệch (artifact mở) | 10.263 | 21 phút |
+| `52684723624` | 30/12: sau khi sửa cách đọc và bỏ cột nghĩa tiếng Anh (artifact mở) | 812 | 25 phút |
+| `52703050682` | 30/12: phần chỉ có trên máy chủ (`nguon=may-chu`, artifact khoá) | 14.789 | 43 phút |
 
 - Chép lại từ đầu (đổi máy chủ, xoá nhầm): `chep` với **đủ bốn mã theo đúng thứ tự trên** (lượt sau đè lượt trước): `cac_run="51929182372 51936738661 51940508096 51950753212"`. Artifact giữ tới 26/03/2027; sau đó thì chép từ máy chủ cũ sang, hoặc tạo lại (khoảng 90 phút). Lượt cuối khoá bằng secret `MAY_AO_SSH_KEY`: đổi secret đó thì không mở được nữa, phải tạo lại phần này.
 - Lời máy nghe chép so với chữ định đọc: 46 chữ (0,1%) còn lệch cả khúc, 605 chữ (1,5%) còn một từ nghe thành từ khác. Đọc qua danh sách 605 chữ đó: phần lớn là máy nghe viết khác ("Frisör" ra "Friseur", "Pils" ra "Pilz", "leihe" ra "leih") hay không quen tên riêng (60 chữ, "Linh", "Minh"); vài chục chữ đọc chưa gọn thật, mỗi chữ một lần. Người học báo chữ nào thì sửa chữ đó (mục 4).
@@ -105,7 +106,7 @@ Trên máy chủ từ 26/12/2026: **48.724 chữ, 39,6 giờ tiếng, 888 MB** (
 - Bảng phát âm chỉ thành ô bấm nghe khi cột cuối là ví dụ (`laBangAm`): cột "Meaning", "Stress" để nguyên bảng, tránh đọc tiếng Anh bằng giọng Đức.
 - `doc_chu.py` đọc đúng thêm: ngày "04.06.1998", "18.30 bis 20 Uhr", "1.234,50 €", mã bưu chính, địa chỉ email, ghi chú trong ngoặc vuông, mũi tên ngữ điệu.
 - Kho dữ liệu cần 49.527 chữ; máy nghe còn chép lệch 35 chữ (0,07%), đọc qua thì phần lớn là máy nghe viết khác ("Giulia" ra "Julia", "der Franc" ra "der Frank").
-- **Còn phải làm sau khi bản này lên `main`**: `tao` với `nguon=may-chu` (chữ chỉ có trên máy chủ, gồm cặp số ít và số nhiều), rồi `chep` các lượt `52676330982 52684723624 <lượt mới>` (hỏi người dùng).
+- **Đã lên web thật 30/12** (bản `3840e61`; `chep` lượt `52709622797`, người dùng đồng ý 13:34): máy chủ có **73.173 file**, thư mục audio 1,5 GB, ổ đĩa còn 21 GB. Chép lại từ đầu thì thêm ba mã `52676330982 52684723624 52703050682` vào sau bốn mã cũ, đúng thứ tự.
 
 ## 9. Còn lại
 
