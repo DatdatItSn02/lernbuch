@@ -1,5 +1,5 @@
 workflow: lernweb-thu  job: nhap  status: success
-commit: cf8e376c0e918909a66800a2f3c0225031e3f8e2  ref: work/giong-doc-chay  run: 52676057471
+commit: 03f92a53c1473d55c355f9ecb97ec84d1cad85fc  ref: work/giong-doc-chay  run: 52684723573
 
 ✔ Đạt với các gói đã chạy
 ✔ Đạt với các gói đã chạy
@@ -11,8 +11,8 @@ commit: cf8e376c0e918909a66800a2f3c0225031e3f8e2  ref: work/giong-doc-chay  run:
 
 ----- cuối log -----
 raw_v7 từ work/raw-lernweb 276ac15: 92 file
-  2027_07_06_000001_cho_nhan_tu_tren_anh ........................ 11.39ms DONE
-  2027_07_13_000001_loi_giai_thich_ai ........................... 33.51ms DONE
+  2027_07_06_000001_cho_nhan_tu_tren_anh ......................... 4.16ms DONE
+  2027_07_13_000001_loi_giai_thich_ai ........................... 12.71ms DONE
 
 
    INFO  Seeding database.  
@@ -162,7 +162,7 @@ Nguồn: lernbuch-tu-vi (vừa tạo, quyền dùng allowed)
 
 == khoa-hoc ==
 Gói khoa-hoc: /home/runner/work/_temp/lernweb/lo-trinh/raw_v7
-Đọc được: chuong 72 · cap A1 12 · bai_ngu_phap 216 · sua_cau 130 · sua_bo_bai 16 · phan 577 · khoi goals 216 · khoi vocab 216 · khoi dialog 216 · khoi grammar 216 · khoi exercises 432 · bo 720 · bo_co_ngu_canh 152 · bo_co_loi_thoai 72 · cau mc 6.419 · cau_tu_cham 2.200 · cau fill 4.994 · cau order 574 · cau open 1.487 · khoi reading 72 · khoi listening 72 · khoi script 72 · khoi writing 72 · khoi speaking 72 · cau_an 5 · sua_doan 27 · cap A2 12 · cap B1 12 · khoi text 135 · cap B2 12 · cap C1 12 · cap C2 12 · cau_khong_con_trong_file 0
+Đọc được: chuong 72 · cap A1 12 · bai_ngu_phap 216 · sua_cau 131 · sua_bo_bai 16 · phan 577 · khoi goals 216 · khoi vocab 216 · khoi dialog 216 · khoi grammar 216 · khoi exercises 432 · bo 720 · bo_co_ngu_canh 152 · bo_co_loi_thoai 72 · cau mc 6.419 · cau_tu_cham 2.200 · cau fill 4.994 · cau order 574 · cau open 1.487 · khoi reading 72 · khoi listening 72 · khoi script 72 · khoi writing 72 · khoi speaking 72 · cau_an 5 · sua_doan 27 · cap A2 12 · cap B1 12 · khoi text 135 · cap B2 12 · cap C1 12 · cap C2 12 · cau_khong_con_trong_file 0
 Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
 Đã ghi vào database:
   Khoá học: mới 1, sửa 0, giữ nguyên 0
@@ -276,7 +276,7 @@ Nguồn: lernbuch-tu-vi (đã có, quyền dùng allowed)
 
 == khoa-hoc ==
 Gói khoa-hoc: /home/runner/work/_temp/lernweb/lo-trinh/raw_v7
-Đọc được: chuong 72 · cap A1 12 · bai_ngu_phap 216 · sua_cau 130 · sua_bo_bai 16 · phan 577 · khoi goals 216 · khoi vocab 216 · khoi dialog 216 · khoi grammar 216 · khoi exercises 432 · bo 720 · bo_co_ngu_canh 152 · bo_co_loi_thoai 72 · cau mc 6.419 · cau_tu_cham 2.200 · cau fill 4.994 · cau order 574 · cau open 1.487 · khoi reading 72 · khoi listening 72 · khoi script 72 · khoi writing 72 · khoi speaking 72 · cau_an 5 · sua_doan 27 · cap A2 12 · cap B1 12 · khoi text 135 · cap B2 12 · cap C1 12 · cap C2 12 · cau_khong_con_trong_file 0
+Đọc được: chuong 72 · cap A1 12 · bai_ngu_phap 216 · sua_cau 131 · sua_bo_bai 16 · phan 577 · khoi goals 216 · khoi vocab 216 · khoi dialog 216 · khoi grammar 216 · khoi exercises 432 · bo 720 · bo_co_ngu_canh 152 · bo_co_loi_thoai 72 · cau mc 6.419 · cau_tu_cham 2.200 · cau fill 4.994 · cau order 574 · cau open 1.487 · khoi reading 72 · khoi listening 72 · khoi script 72 · khoi writing 72 · khoi speaking 72 · cau_an 5 · sua_doan 27 · cap A2 12 · cap B1 12 · khoi text 135 · cap B2 12 · cap C1 12 · cap C2 12 · cau_khong_con_trong_file 0
 Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
 Đã ghi vào database:
   Khoá học: mới 0, sửa 0, giữ nguyên 1
