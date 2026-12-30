@@ -79,6 +79,20 @@ dat	vitest	-	resources/js/app/App.test.tsx	App: điều hướng › đường d
 dat	vitest	-	resources/js/app/App.test.tsx	App: điều hướng › Bảng động từ thuộc mục Ngữ pháp, Số nhiều thuộc mục Bài tập
 dat	vitest	-	resources/js/app/App.test.tsx	App: điều hướng › bấm mục điều hướng thì đổi màn hình, đổi tiêu đề và đặt tiêu điểm vào nội dung
 dat	vitest	-	resources/js/app/App.test.tsx	App: điều hướng › trang học và lượt làm bài không có thanh điều hướng
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › tiếng Việt, thay tham số
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › thiếu tham số thì giữ chỗ trống {ten} để dễ thấy, không làm hỏng câu
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › ngôn ngữ chưa có bản dịch (tiếng Anh) thì hiện tiếng Việt, không hiện mã khoá
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › bản dịch thiếu một phần: khoá đã dịch hiện bản dịch, khoá thiếu hiện tiếng Việt; mã vùng dùng bản chung
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › mã ngôn ngữ rỗng hoặc lạ không làm vỡ: dùng tiếng Việt
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › số viết theo tiếng Việt
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › từ điển tiếng Việt: mọi chữ khác rỗng, không thừa khoảng trắng đầu cuối
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	cả màn hình khi tài khoản đặt tiếng Anh mà chưa có bản dịch › Cài đặt vẫn hiện đủ chữ tiếng Việt
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › cùng tập khoá với vi.ts và cùng tham số ở từng khoá (hai vế số nhiều cũng vậy)
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › không còn chữ có dấu tiếng Việt, trừ tên riêng "Tiếng Việt"; không rỗng
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › số nhiều đúng với 0, 1, 2, kể cả n đã qua so() (là chữ)
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › tiếng Việt không có "||" nên không bị cắt; khoá thiếu trong bản dịch thì lùi về tiếng Việt
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	chọn tiếng của trang và tải từ điển › maTrang: cookie hợp lệ thắng <html lang>; cookie lạ bị bỏ; lang có mã vùng; lạ hết thì vi
+dat	vitest	-	resources/js/app/i18n/i18n.test.ts	chọn tiếng của trang và tải từ điển › taiNgonNgu("en") nạp từ điển tiếng Anh và đặt <html lang>; "vi" không nạp gì
 dat	vitest	-	resources/js/app/components/AnhNgay.test.tsx	Ảnh của ngày: lớp hiển thị của nhãn › phủ ngang (Hôm nay): điện thoại chỉ hiện nhãn của từ chính, nhãn khác từ md; không nhãn nào vừa hidden vừa inline-flex
 dat	vitest	-	resources/js/app/components/AnhNgay.test.tsx	Ảnh của ngày: lớp hiển thị của nhãn › phủ ngang: dưới ảnh không có tên ảnh, địa danh hay link (người dùng 28/12); tên ảnh vẫn đọc được qua alt
 dat	vitest	-	resources/js/app/components/AnhNgay.test.tsx	Ảnh của ngày: lớp hiển thị của nhãn › kiểu lớn (màn Ảnh hôm nay): mọi nhãn hiện, không có nhãn góc
@@ -290,20 +304,6 @@ dat	vitest	-	resources/js/app/components/VanBanMd.test.tsx	VanBanMd: bài ngữ 
 dat	vitest	-	resources/js/app/components/VanBanMd.test.tsx	VanBanMd: bài ngữ pháp có màu › khối trích: Tipp, Achtung, Merke thành ô có nhãn theo tiếng giao diện, bỏ chữ nhận dạng; không có nhãn thì ô thường
 dat	vitest	-	resources/js/app/components/VanBanMd.test.tsx	VanBanMd: bài ngữ pháp có màu › nút nghe đọc cả câu, không đọc dấu *; máy không có giọng Đức thì báo dưới câu
 dat	vitest	-	resources/js/app/components/VanBanMd.test.tsx	VanBanMd: bài ngữ pháp có màu › thuật ngữ và tóm tắt ở bài B2: bảng thuật ngữ có mạo từ màu, ô Tóm tắt
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › tiếng Việt, thay tham số
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › thiếu tham số thì giữ chỗ trống {ten} để dễ thấy, không làm hỏng câu
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › ngôn ngữ chưa có bản dịch (tiếng Anh) thì hiện tiếng Việt, không hiện mã khoá
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › bản dịch thiếu một phần: khoá đã dịch hiện bản dịch, khoá thiếu hiện tiếng Việt; mã vùng dùng bản chung
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › mã ngôn ngữ rỗng hoặc lạ không làm vỡ: dùng tiếng Việt
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › số viết theo tiếng Việt
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	t(): chữ giao diện theo ngôn ngữ › từ điển tiếng Việt: mọi chữ khác rỗng, không thừa khoảng trắng đầu cuối
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	cả màn hình khi tài khoản đặt tiếng Anh mà chưa có bản dịch › Cài đặt vẫn hiện đủ chữ tiếng Việt
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › cùng tập khoá với vi.ts và cùng tham số ở từng khoá (hai vế số nhiều cũng vậy)
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › không còn chữ có dấu tiếng Việt, trừ tên riêng "Tiếng Việt"; không rỗng
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › số nhiều đúng với 0, 1, 2, kể cả n đã qua so() (là chữ)
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	từ điển tiếng Anh (en.ts) › tiếng Việt không có "||" nên không bị cắt; khoá thiếu trong bản dịch thì lùi về tiếng Việt
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	chọn tiếng của trang và tải từ điển › maTrang: cookie hợp lệ thắng <html lang>; cookie lạ bị bỏ; lang có mã vùng; lạ hết thì vi
-dat	vitest	-	resources/js/app/i18n/i18n.test.ts	chọn tiếng của trang và tải từ điển › taiNgonNgu("en") nạp từ điển tiếng Anh và đặt <html lang>; "vi" không nạp gì
 dat	vitest	-	resources/js/app/state/store.test.ts	cài đặt lưu trên trình duyệt › chưa lưu gì thì dùng mặc định của tiếng giao diện
 dat	vitest	-	resources/js/app/state/store.test.ts	cài đặt lưu trên trình duyệt › JSON hỏng thì dùng mặc định
 dat	vitest	-	resources/js/app/state/store.test.ts	cài đặt lưu trên trình duyệt › giữ giá trị đúng, bỏ giá trị lạ
@@ -1506,6 +1506,16 @@ dat	vitest	-	resources/js/app/components/ai/OHoiAi.test.tsx	Ô hỏi AI › bộ
 dat	vitest	-	resources/js/app/components/ai/OHoiAi.test.tsx	Ô hỏi AI › dán quá dài: báo, nút gửi tắt, không gửi; không chặn dán
 dat	vitest	-	resources/js/app/components/ai/OHoiAi.test.tsx	Ô hỏi AI › ô trống, toàn số và ký hiệu: báo ngay, không gửi; gõ lại thì hết báo
 dat	vitest	-	resources/js/app/components/ai/OHoiAi.test.tsx	Ô hỏi AI › Ctrl+Enter gửi ở ô nhiều dòng; đúng giới hạn thì gửi được
+dat	vitest	-	resources/js/app/components/chuDe/DaiChuong.test.tsx	dải bìa của chương › vuốt sang bìa khác thì chọn bìa đó, kể cả khi hai lần báo cuộn cách nhau gần một giây
+dat	vitest	-	resources/js/app/components/chuDe/DaiChuong.test.tsx	dải bìa của chương › dải tự nhảy khi không ai vuốt (dàn trang lại) thì kéo về bìa đang chọn, không đổi chương
+dat	vitest	-	resources/js/app/components/chuDe/XemChuong.test.tsx	Xem theo chương: máy tính › hai nút sang chương nằm hai đầu thanh đoạn dưới ảnh, nút tải nằm cạnh tên chương; không còn hàng nút dưới cùng của điện thoại
+dat	vitest	-	resources/js/app/components/chuDe/XemChuong.test.tsx	Xem theo chương: máy tính › nút sang chương: đổi chương tại chỗ, đầu và cuối thì khoá; không cuộn trang, không dời tiêu điểm
+dat	vitest	-	resources/js/app/components/chuDe/XemChuong.test.tsx	Xem theo chương: máy tính › kệ: bấm một ô thì chương đó lên khung xem, khung xem cuộn về tầm nhìn, tiêu điểm vào tên chương, trình đọc nghe tên chương
+dat	vitest	-	resources/js/app/components/chuDe/XemChuong.test.tsx	Xem theo chương: máy tính › một chương duy nhất: không có kệ, không có nút sang chương, không có thanh đoạn
+dat	vitest	-	resources/js/app/components/chuDe/XemChuong.test.tsx	Xem theo chương: điện thoại (như đợt 27g) › hàng dưới cùng có nút Tất cả chương, hai nút sang chương và nút tải; thanh đoạn đứng một mình
+dat	vitest	-	resources/js/app/components/chuDe/XemChuong.test.tsx	Kệ chương › mỗi chương một ô: số, tên, câu cho trình đọc; chữ Đức có lang
+dat	vitest	-	resources/js/app/components/chuDe/XemChuong.test.tsx	Kệ chương › tiến độ: học hết có dấu tích, học dở có thanh đúng tỉ lệ, chưa học không có thanh rỗng, bị khoá có ổ khoá
+dat	vitest	-	resources/js/app/components/chuDe/XemChuong.test.tsx	Kệ chương › chương đang xem: aria-current, ô số nền đậm; bấm ô nào gọi onChon với thứ tự ô đó
 dat	vitest	-	resources/js/app/components/nghe/ChonTocDo.test.tsx	ChonTocDo › dãy có tên, một mốc được chọn, chỉ mốc đó nằm trong thứ tự Tab
 dat	vitest	-	resources/js/app/components/nghe/ChonTocDo.test.tsx	ChonTocDo › bấm và phím: mũi tên đổi mốc, tới cuối thì vòng lại, Home và End; phím khác không ăn; phím không lọt ra ngoài màn
 dat	vitest	-	resources/js/app/components/nghe/ChonTocDo.test.tsx	ChonTocDo › giuO: bấm không lấy tiêu điểm khỏi ô đang gõ
@@ -1517,16 +1527,6 @@ dat	vitest	-	resources/js/app/components/nghe/DocLoiThoai.test.tsx	DocLoiThoai �
 dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › YouTube: trước khi bấm tải không có iframe, chỉ có câu báo; bấm tải thì có iframe youtube-nocookie, không referrerpolicy
 dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › file có mốc: audio ẩn, không điều khiển; không có mốc: hiện điều khiển; gỡ thì báo null
 dat	vitest	-	resources/js/app/components/nghe/TrinhPhat.test.tsx	trình phát bài nghe › đợt 7b: bài giọng máy có mốc: không vẽ gì (màn chứa nó có nút phát), đưa máy phát; không mốc (nghe hiểu): có nút nghe lời thoại
-dat	vitest	-	resources/js/app/components/chuDe/DaiChuong.test.tsx	dải bìa của chương › vuốt sang bìa khác thì chọn bìa đó, kể cả khi hai lần báo cuộn cách nhau gần một giây
-dat	vitest	-	resources/js/app/components/chuDe/DaiChuong.test.tsx	dải bìa của chương › dải tự nhảy khi không ai vuốt (dàn trang lại) thì kéo về bìa đang chọn, không đổi chương
-dat	vitest	-	resources/js/app/components/chuDe/XemChuong.test.tsx	Xem theo chương: máy tính › hai nút sang chương nằm hai đầu thanh đoạn dưới ảnh, nút tải nằm cạnh tên chương; không còn hàng nút dưới cùng của điện thoại
-dat	vitest	-	resources/js/app/components/chuDe/XemChuong.test.tsx	Xem theo chương: máy tính › nút sang chương: đổi chương tại chỗ, đầu và cuối thì khoá; không cuộn trang, không dời tiêu điểm
-dat	vitest	-	resources/js/app/components/chuDe/XemChuong.test.tsx	Xem theo chương: máy tính › kệ: bấm một ô thì chương đó lên khung xem, khung xem cuộn về tầm nhìn, tiêu điểm vào tên chương, trình đọc nghe tên chương
-dat	vitest	-	resources/js/app/components/chuDe/XemChuong.test.tsx	Xem theo chương: máy tính › một chương duy nhất: không có kệ, không có nút sang chương, không có thanh đoạn
-dat	vitest	-	resources/js/app/components/chuDe/XemChuong.test.tsx	Xem theo chương: điện thoại (như đợt 27g) › hàng dưới cùng có nút Tất cả chương, hai nút sang chương và nút tải; thanh đoạn đứng một mình
-dat	vitest	-	resources/js/app/components/chuDe/XemChuong.test.tsx	Kệ chương › mỗi chương một ô: số, tên, câu cho trình đọc; chữ Đức có lang
-dat	vitest	-	resources/js/app/components/chuDe/XemChuong.test.tsx	Kệ chương › tiến độ: học hết có dấu tích, học dở có thanh đúng tỉ lệ, chưa học không có thanh rỗng, bị khoá có ổ khoá
-dat	vitest	-	resources/js/app/components/chuDe/XemChuong.test.tsx	Kệ chương › chương đang xem: aria-current, ô số nền đậm; bấm ô nào gọi onChon với thứ tự ô đó
 dat	vitest	-	resources/js/app/components/noi/GhiNgheLai.test.tsx	GhiNgheLai › ghi, đồng hồ và dải sóng chạy, dừng thì nghe lại được; báo đã ghi xong; Nói lại thu hồi bản cũ
 dat	vitest	-	resources/js/app/components/noi/GhiNgheLai.test.tsx	GhiNgheLai › hết giờ thì tự dừng
 dat	vitest	-	resources/js/app/components/noi/GhiNgheLai.test.tsx	GhiNgheLai › bài mẫu: giọng của máy đọc từng câu; bấm ghi thì bài mẫu dừng
@@ -2369,7 +2369,7 @@ dat	playwright	may-tinh	tests/e2e/g5-tuan4.spec.ts	Tải subtitle điền ô l�
 dat	playwright	dien-thoai	tests/e2e/g5-tuan4.spec.ts	Tải subtitle điền ô lời thoại bằng câu đã ghép; hướng dẫn tự lấy; lưu rồi chép được 6 câu; xoá đường dẫn
 dat	playwright	may-tinh	tests/e2e/g5-tuan4.spec.ts	video không có subtitle: nhờ AI chép điền ô lời thoại; rút từ vựng bằng AI từ "Im Café" rồi lưu vào bộ mới
 dat	playwright	dien-thoai	tests/e2e/g5-tuan4.spec.ts	video không có subtitle: nhờ AI chép điền ô lời thoại; rút từ vựng bằng AI từ "Im Café" rồi lưu vào bộ mới
-dat	playwright	may-tinh	tests/e2e/g5-tuan5.spec.ts	vào Bài đọc từ Bài tập; lọc Tin; đọc "Im Supermarkt", tra chữ và đánh sao, trả lời bằng bàn phím, đã đọc; tin có link bài gốc
+hong	playwright	may-tinh	tests/e2e/g5-tuan5.spec.ts	vào Bài đọc từ Bài tập; lọc Tin; đọc "Im Supermarkt", tra chữ và đánh sao, trả lời bằng bàn phím, đã đọc; tin có link bài gốc
 dat	playwright	dien-thoai	tests/e2e/g5-tuan5.spec.ts	vào Bài đọc từ Bài tập; lọc Tin; đọc "Im Supermarkt", tra chữ và đánh sao, trả lời bằng bàn phím, đã đọc; tin có link bài gốc
 dat	playwright	may-tinh	tests/e2e/g5-tuan6.spec.ts	vào Bài viết từ Bài tập; lọc A2; nộp bằng Ctrl+Enter, sửa rồi nộp lại, so sánh hai lần; nháp và lịch sử
 dat	playwright	dien-thoai	tests/e2e/g5-tuan6.spec.ts	vào Bài viết từ Bài tập; lọc A2; nộp bằng Ctrl+Enter, sửa rồi nộp lại, so sánh hai lần; nháp và lịch sử
