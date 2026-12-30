@@ -157,7 +157,7 @@ describe('Bài tập', () => {
             ['Điền câu', '/bai-tap/dien-cau'],
             ['Động từ', '/bai-tap/chia-dong-tu'],
             ['Số nhiều', '/so-nhieu'],
-            ['Câu sai · 2', '/bai-tap/lam?on=1&n=15'],
+            ['Câu sai (2)', '/bai-tap/lam?on=1&n=15'],
         ]);
         expect(within(nhanh).getByRole('link', { name: 'Câu sai, 2 câu' })).toBeTruthy();
         const tra = document.querySelector<HTMLElement>('[data-tra-lai]')!;
@@ -201,7 +201,7 @@ describe('Bài tập', () => {
         giaApi({ 'GET /api/v1/bai-tap': () => bo(12, false), 'GET /api/v1/toi': coAi });
         const lan2 = renderAppCoTaiKhoan('/bai-tap');
         await waitFor(() => expect(o()).toHaveLength(5));
-        expect(o()[4]).toEqual(['Câu sai · 12', 'col-span-full']);
+        expect(o()[4]).toEqual(['Câu sai (12)', 'col-span-full']);
         expect(cot()).toMatch(/(^| )grid-cols-4( |$)/);
         expect(screen.getByRole('link', { name: 'Câu sai, 12 câu' }).getAttribute('href')).toBe('/bai-tap/lam?on=1&n=15');
         lan2.unmount();

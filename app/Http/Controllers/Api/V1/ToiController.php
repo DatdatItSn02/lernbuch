@@ -246,6 +246,8 @@ class ToiController extends Controller
             ...(DongY::canHoi($user) ? ['legal' => ['version' => DongY::phienBan()]] : []),
             // G5 tuần 9: có module lộ trình đã xuất bản thì app hiện mục Lộ trình
             ...(LoTrinh::coModule() ? ['path' => true] : []),
+            // Người dùng 31/12: tắt tải nội dung về máy (config app.tai_ve); có khoá này thì app ẩn mọi nút tải
+            ...(config('app.tai_ve') ? [] : ['no_downloads' => true]),
             // G4 tuần 1: gói, bậc, hạn và quyền lợi đã gộp
             'plan' => Goi::cua($user),
         ];

@@ -7,7 +7,7 @@ import { LoiApi } from '../../lib/api';
 import { guiLaiKetQua, soKetQuaCho } from '../../lib/baiTap';
 import { useCaiApp } from '../../lib/caiApp';
 import { guiGhiSau, useGhiSau } from '../../lib/ghiSau';
-import { coOffline } from '../../lib/goi';
+import { choTaiVe, coOffline } from '../../lib/goi';
 import { guiDi, useHangCho } from '../../lib/hangCho';
 import { cacGoi, donMay, taiNhieu, xoaChuDeTai, xoaHetTai, type GoiChuDe } from '../../lib/offline';
 import { taiDuLieu, xinXoa } from '../../lib/taiKhoanDuLieu';
@@ -38,6 +38,7 @@ export function AppDuLieu({ onDaXoa }: { onDaXoa: (han: number) => void }) {
 /** Cài app lên máy (PWA): nút cài của trình duyệt nếu có, iPhone thì cách thêm vào màn hình chính, đã cài thì báo. */
 function CaiApp() {
     const { cach, cai } = useCaiApp();
+    const coTaiVe = choTaiVe(useTaiKhoan().toi);
     return (
         <OMuc ten={t('caiDat.caiApp')}>
             {cach === 'da-cai' ? (
@@ -47,7 +48,7 @@ function CaiApp() {
                 </p>
             ) : (
                 <>
-                    <p className="mt-1 text-label text-ink-2">{t('caiDat.caiAppMoTa')}</p>
+                    {coTaiVe && <p className="mt-1 text-label text-ink-2">{t('caiDat.caiAppMoTa')}</p>}
                     {cach === 'nut' ? (
                         <button type="button" onClick={() => void cai()} className="mt-3 inline-flex min-h-12 items-center gap-2 rounded-md bg-nhan px-5 font-bold text-on-nhan hover:bg-nhan-strong max-sm:w-full max-sm:justify-center">
                             <Download size={18} aria-hidden="true" />
@@ -83,7 +84,9 @@ type ViecTai = { kieu: 'yen' } | { kieu: 'lam-moi'; xong: number; tong: number }
  */
 function HocNgoaiTuyen() {
     // G4 tuần 2: gói không có học offline: báo ở đầu phần; cái đã tải vẫn hiện, vẫn xoá được
-    const choTaiMoi = coOffline(useTaiKhoan().toi);
+    const { toi } = useTaiKhoan();
+    const choTaiMoi = coOffline(toi);
+    const coTaiVe = choTaiVe(toi);
     const [tuTai, datTuTai] = useTuTaiChuDe();
     const [daTai, setDaTai] = useState<DaTai | null>(null);
     const [mb, setMb] = useState<number | null>(null);
@@ -112,6 +115,8 @@ function HocNgoaiTuyen() {
     const coGi = daTai.goi.length + cacChuong.length > 0;
     const choGui = hang.cho + baiTap + thayDoi;
     const dangLam = viec.kieu === 'lam-moi';
+    // Web tắt tải về máy (31/12): phần này chỉ còn để xoá cái đã tải trước đó và gửi kết quả đang chờ
+    if (!coTaiVe && !coGi && choGui === 0 && viec.kieu === 'yen') return null;
 
     const lamMoi = async () => {
         const slugs = daTai.goi.map((g) => g.slug);
@@ -145,10 +150,12 @@ function HocNgoaiTuyen() {
 
     return (
         <OMuc ten={t('ngoaiTuyen.tieuDe')}>
-            {!choTaiMoi && <OfflineCanGoi className="mt-2" />}
-            <div className="mt-1.5 border-b border-line pb-1">
-                <CongTac ten={t('ngoaiTuyen.tuTai')} moTa={t('ngoaiTuyen.tuTaiMoTa')} bat={tuTai} onDoi={datTuTai} />
-            </div>
+            {coTaiVe && !choTaiMoi && <OfflineCanGoi className="mt-2" />}
+            {coTaiVe && (
+                <div className="mt-1.5 border-b border-line pb-1">
+                    <CongTac ten={t('ngoaiTuyen.tuTai')} moTa={t('ngoaiTuyen.tuTaiMoTa')} bat={tuTai} onDoi={datTuTai} />
+                </div>
+            )}
 
             <p className="mt-3">{coGi ? t('ngoaiTuyen.daTai', { chuDe: so(daTai.goi.length), the: so(soThe), chuong: so(cacChuong.length) }) : t('ngoaiTuyen.chuaCo')}</p>
             {mb !== null && <p className="text-label text-ink-2 tabular-nums">{t('ngoaiTuyen.dungLuong', { mb: so(mb) })}</p>}
@@ -168,10 +175,12 @@ function HocNgoaiTuyen() {
 
             {coGi && (
                 <div className="mt-3 flex flex-wrap gap-2">
-                    <button type="button" onClick={() => void lamMoi()} disabled={dangLam} className={LOP_NUT}>
-                        <RotateCw size={16} aria-hidden="true" className={dangLam ? 'animate-spin motion-reduce:animate-none' : ''} />
-                        {t('ngoaiTuyen.lamMoi')}
-                    </button>
+                    {coTaiVe && (
+                        <button type="button" onClick={() => void lamMoi()} disabled={dangLam} className={LOP_NUT}>
+                            <RotateCw size={16} aria-hidden="true" className={dangLam ? 'animate-spin motion-reduce:animate-none' : ''} />
+                            {t('ngoaiTuyen.lamMoi')}
+                        </button>
+                    )}
                     {viec.kieu !== 'hoi-xoa' && (
                         <button type="button" onClick={() => setViec({ kieu: 'hoi-xoa' })} disabled={dangLam} className={LOP_NUT}>
                             <Trash2 size={16} aria-hidden="true" />

@@ -88,7 +88,7 @@ function MucMo({ tieuDe, phu, ds, mo = false, children }: { tieuDe: ReactNode; p
                 <ArrowRight size={16} aria-hidden="true" className="shrink-0 transition-transform duration-200 group-open:rotate-90" />
                 <span className="min-w-0 flex-1 font-semibold">{tieuDe}</span>
                 <ThanhNho done={done} n={n} nhan={t('baiTap.tienDoBo', { done: so(done), n: so(n) })} />
-                <span className="text-label text-ink-2 tabular-nums">{phu}</span>
+                <span className="sr-only">, {phu}</span>
             </summary>
             <div className="pb-3 pl-6">{children}</div>
         </details>
@@ -101,7 +101,7 @@ function soChuong(nhom: string): number {
     return on ? Number(on[1]) + 0.5 : Number(nhom.match(/\d+/)?.[0] ?? 0);
 }
 
-function PhanOnTap({ tieuDe, moTa, ds, cham, laTuVung }: { tieuDe: string; moTa: string; ds: BoBai[]; cham: CachCham; laTuVung: boolean }) {
+function PhanOnTap({ tieuDe, ds, cham, laTuVung }: { tieuDe: string; ds: BoBai[]; cham: CachCham; laTuVung: boolean }) {
     const chuong = useMemo(() => {
         const m = new Map<string, BoBai[]>();
         for (const s of ds) m.set(s.group ?? '', [...(m.get(s.group ?? '') ?? []), s]);
@@ -114,8 +114,7 @@ function PhanOnTap({ tieuDe, moTa, ds, cham, laTuVung }: { tieuDe: string; moTa:
         <section aria-label={tieuDe} className="mt-6">
             <h2 className="flex flex-wrap items-baseline gap-x-3 border-b-2 border-ink pb-1">
                 <span className="text-title font-extrabold">{tieuDe}</span>
-                <span className="text-label text-ink-2">{moTa}</span>
-                <span className="ml-auto text-label text-ink-2 tabular-nums">{t(laTuVung ? 'baiTap.soBaiCau' : 'baiTap.soChuongCau', { n: so(chuong.length), cau: so(n) })}</span>
+                <span className="sr-only">, {t(laTuVung ? 'baiTap.soBaiCau' : 'baiTap.soChuongCau', { n: so(chuong.length), cau: so(n) })}</span>
             </h2>
             {chuong.map(([ten, cacBo]) => {
                 const c = tong(cacBo);
@@ -194,7 +193,7 @@ function TheoCap({ d, capChon, cham }: { d: DanhSachBaiTap; capChon: string; cha
                     <section key={cap} aria-label={cap} className="mt-6">
                         <h2 className="flex items-baseline gap-3 border-b-2 border-ink pb-1">
                             <span className="text-title font-extrabold">{cap}</span>
-                            <span className="text-label text-ink-2 tabular-nums">{t('baiTap.soBaiCau', { n: so(ds.length), cau: so(tong(ds).n) })}</span>
+                            <span className="sr-only">, {t('baiTap.soBaiCau', { n: so(ds.length), cau: so(tong(ds).n) })}</span>
                         </h2>
                         {chuong.map(({ c, bai, trong }) => {
                             if (trong && c)
@@ -219,11 +218,6 @@ function TheoCap({ d, capChon, cham }: { d: DanhSachBaiTap; capChon: string; cha
                                                 {b && ten && (
                                                     <Link to={`/ngu-phap/${b.slug}`} className="inline-flex min-h-11 flex-wrap items-baseline gap-x-2 font-bold hover:underline hover:underline-offset-2">
                                                         {ten.phu ?? (ten.duc ? <span lang="de">{ten.chinh}</span> : ten.chinh)}
-                                                        {ten.phu && (
-                                                            <span lang={ten.duc ? 'de' : undefined} className="text-label font-normal text-ink-2">
-                                                                {ten.chinh}
-                                                            </span>
-                                                        )}
                                                     </Link>
                                                 )}
                                                 <ul>
@@ -293,13 +287,13 @@ export function BaiTap() {
     const lopTra = 'inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-4 hover:decoration-2';
 
     return (
-        <Sheet className="px-5 py-5 md:px-8 md:py-7">
+        <Sheet className="lb-bo-ky-nang px-5 py-5 md:px-8 md:py-7">
             <h1 className="font-display text-headline font-extrabold">{t('khung.luyenTap')}</h1>
             <nav aria-label={t('baiTap.cachLuyen')}>
                 <ul className={`mt-5 grid grid-cols-2 gap-x-3 gap-y-4 md:gap-4 ${o.length > 2 ? 'md:grid-cols-4' : ''}`}>
-                    {o.map((x) => (
+                    {o.map((x, i) => (
                         <li key={x.to}>
-                            <OKyNang to={x.to} anh={x.anh} duc={x.duc} ten={t(x.khoa)} nenLuyen={x.skill === nen} rong={o.length <= 2} />
+                            <OKyNang to={x.to} anh={x.anh} duc={x.duc} ten={t(x.khoa)} nenLuyen={x.skill === nen} goc={(i % 2 === 0 ? -1.2 : 1.2) / (o.length > 2 ? 1 : 2)} rong={o.length <= 2} />
                         </li>
                     ))}
                 </ul>
@@ -322,7 +316,7 @@ export function BaiTap() {
                                 <li className="col-span-full">
                                     <Link to={`/bai-tap/lam${truyVan({ on: 1, n: 15 })}`} aria-label={t('luyenTapL.cauSaiNhan', { n: so(sai) })} className={`${O_NHANH} min-h-12 gap-2 bg-danger-tint px-3`}>
                                         <RefreshCcw size={20} aria-hidden="true" className="text-pen" />
-                                        {t('luyenTapL.cauSai')} · {so(sai)}
+                                        {t('luyenTapL.cauSai')} ({so(sai)})
                                     </Link>
                                 </li>
                             )}
@@ -397,8 +391,8 @@ export function BaiTapBo() {
             ) : onTap ? (
                 <>
                     <p className="mt-4 text-ink-2">{t('baiTap.onTapGhiChu')}</p>
-                    <PhanOnTap tieuDe={t('baiTap.phanTuVung')} moTa={t('baiTap.phanTuVungMoTa')} ds={d.sets.filter((s) => s.slug.startsWith('dx-v'))} cham={cham} laTuVung />
-                    <PhanOnTap tieuDe={t('baiTap.phanNguPhap')} moTa={t('baiTap.phanNguPhapMoTa')} ds={d.sets.filter((s) => s.slug.startsWith('dx-g'))} cham={cham} laTuVung={false} />
+                    <PhanOnTap tieuDe={t('baiTap.phanTuVung')} ds={d.sets.filter((s) => s.slug.startsWith('dx-v'))} cham={cham} laTuVung />
+                    <PhanOnTap tieuDe={t('baiTap.phanNguPhap')} ds={d.sets.filter((s) => s.slug.startsWith('dx-g'))} cham={cham} laTuVung={false} />
                 </>
             ) : (
                 <TheoCap d={d} capChon={cap} cham={cham} />

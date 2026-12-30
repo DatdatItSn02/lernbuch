@@ -120,7 +120,6 @@ export function XepTrinhDo() {
         dang && levels.length > 0 ? (
             <ThanhDoan
                 xong={levels.map((l) => vong.some((v) => v.level === l && v.dat))}
-                dang={levels.indexOf(dang.level)}
                 nhan={t('xepTrinhDo.thanh', { cap: tenCap(dang.level) })}
                 cao="h-2"
             />

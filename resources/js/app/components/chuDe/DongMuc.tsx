@@ -46,7 +46,7 @@ export function DongMuc({ chu, ten, langTen, title, doc, to, state, kieu = 'thuo
     return (
         <li
             {...li}
-            className={`relative flex items-center rounded-md transition-colors duration-200 has-[a:active]:bg-sunken ${gon ? 'min-h-14 py-1' : `py-1.5 ${thap ? 'min-h-13' : 'min-h-[3.875rem]'}`} ${
+            className={`relative flex items-center rounded-md transition-colors duration-200 has-[a:active]:bg-sunken ${gon ? 'min-h-12 py-0.5' : `py-1 ${thap || !khung ? 'min-h-12' : 'min-h-[3.875rem]'}`} ${
                 khung ? `gap-3 border bg-sheet pr-2.5 pl-3 ${kieu === 'tiep' ? 'border-ink shadow-raised' : 'border-line hover:border-line-strong'}` : 'gap-2.5 hover:text-pen'
             } ${className}`}
         >
@@ -76,7 +76,7 @@ export function DongMuc({ chu, ten, langTen, title, doc, to, state, kieu = 'thuo
                     to={nut.to}
                     state={nut.state ?? state}
                     aria-label={nut.nhan}
-                    className="relative z-[1] inline-flex min-h-11 shrink-0 items-center justify-center rounded-md bg-nhan px-4 text-label font-bold text-on-nhan transition-colors duration-200 hover:bg-nhan-strong"
+                    className="relative z-[1] inline-flex min-h-11 shrink-0 items-center justify-center rounded-md bg-nhan px-3.5 text-label font-bold md:min-h-9 text-on-nhan transition-colors duration-200 hover:bg-nhan-strong"
                 >
                     {nut.chu}
                 </Link>

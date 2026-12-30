@@ -20,7 +20,8 @@ export function dongPhu(b: Pick<BaiDocTomTat, 'level' | 'kind' | 'words'>): stri
     return [b.level, tenKieu(b.kind), t('doc.soTu', { n: b.words })].filter(Boolean).join(' · ');
 }
 
-const LUOI = 'grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 md:gap-x-4 min-[56rem]:grid-cols-4 min-[56rem]:gap-x-5 min-[56rem]:gap-y-7 xl:grid-cols-5';
+/** 31/12: ảnh của các bài nhỏ lại, máy tính bảy ảnh một hàng. */
+const LUOI = 'grid-cols-3 gap-x-2.5 gap-y-4 md:grid-cols-5 md:gap-x-4 min-[56rem]:grid-cols-6 min-[56rem]:gap-y-5 xl:grid-cols-7';
 
 /** Kiểu riêng của trang Đọc (27/12): tủ truyện, mỗi bài một ảnh; khối đầu cho đọc thử vài câu mở đầu, chữ mờ dần để muốn đọc tiếp. */
 function tuTruyen(cua: Map<number | string, BaiDocTomTat>): KieuRieng {
@@ -53,10 +54,10 @@ function tuTruyen(cua: Map<number | string, BaiDocTomTat>): KieuRieng {
         ve: (b, { stt, doc, tu }) => (
             <Link to={b.to} state={{ tu }} title={b.phu || undefined} className="group/bai block rounded-md outline-offset-4">
                 <span className="relative block aspect-[4/3] overflow-hidden rounded-md shadow-sheet transition-[translate,box-shadow] duration-300 ease-out group-hover/bai:-translate-y-1 group-hover/bai:shadow-raised motion-reduce:transition-none">
-                    <BiaLon b={biaBaiDoc(cua.get(b.id)?.code)} nhan={String(stt)} sizes="(min-width: 56rem) 17rem, (min-width: 48rem) 33vw, 50vw" mo={b.khoa} />
+                    <BiaLon b={biaBaiDoc(cua.get(b.id)?.code)} nhan={String(stt)} sizes="(min-width: 56rem) 11rem, (min-width: 48rem) 20vw, 33vw" mo={b.khoa} />
                     <DauKetQua b={b} className="absolute top-2 right-2 shadow-[0_1px_5px_rgb(15_18_28/0.3)]" />
                 </span>
-                <TenBai b={b} doc={doc} className="mt-2" />
+                <TenBai b={b} doc={doc} className="mt-1.5 text-label" />
             </Link>
         ),
     };

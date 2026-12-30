@@ -5,7 +5,7 @@ import { OfflineCanGoi } from './Goi';
 import { demThe } from '../lib/noiDung';
 import { cacGoi, goiCua, taiChuDe, taiNhieu, tomTatGoi, xoaChuDeTai, type TienDoTai, type TomTatGoi } from '../lib/offline';
 import { ngonNgu, t } from '../i18n';
-import { coOffline } from '../lib/goi';
+import { choTaiVe, coOffline } from '../lib/goi';
 import { useTaiKhoan } from '../state/taiKhoan';
 
 type TrangThai =
@@ -31,8 +31,11 @@ export const NUT_NHO = 'inline-flex min-h-11 items-center gap-1.5 rounded-md px-
  */
 export function TaiVeMay(p: ({ slug: string; bo: string; soThe: number } | { slugs: string[] }) & { gon?: boolean }) {
     // G4 tuần 2: gói không có học offline thì không tải mới được; cái đã tải vẫn hiện, vẫn xoá được
-    const choTai = coOffline(useTaiKhoan().toi);
+    const { toi } = useTaiKhoan();
+    const choTai = coOffline(toi);
     const gon = p.gon ?? false;
+    // Người dùng 31/12: web không cho tải về máy; cái đã tải từ trước xoá ở Cài đặt
+    if (!choTaiVe(toi)) return null;
     return 'slugs' in p ? <TaiCaMuc slugs={p.slugs} choTai={choTai} gon={gon} /> : <TaiMotChuDe slug={p.slug} bo={p.bo} soThe={p.soThe} choTai={choTai} gon={gon} />;
 }
 

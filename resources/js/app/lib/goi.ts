@@ -104,7 +104,11 @@ export function coCheDo(toi: CoGoi, cheDo: string): boolean {
     return Array.isArray(modes) && modes.includes(cheDo);
 }
 
+/** Web có cho tải nội dung về máy không (người dùng 31/12: tắt cho mọi người). */
+export const choTaiVe = (toi: object | null | undefined): boolean => !toi || !('no_downloads' in toi) || toi.no_downloads !== true;
+
 export function coOffline(toi: CoGoi): boolean {
+    if (!choTaiVe(toi)) return false;
     return !laFree(toi) || toi?.plan?.entitlements.offline === true;
 }
 

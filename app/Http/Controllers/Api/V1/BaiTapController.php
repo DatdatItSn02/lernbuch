@@ -50,6 +50,7 @@ class BaiTapController extends Controller
     public function tai(Request $request, string $slug): JsonResponse
     {
         $user = $this->nguoiDung($request);
+        KhoaNoiDung::canTaiVe();
         $goi = Goi::khiKhoa($user);
 
         if ($goi !== null) {

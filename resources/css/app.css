@@ -17,7 +17,7 @@
     box-shadow: var(--shadow-raised);
 }
 
-/* 30/12 (người dùng: "website ngày dần bo tròn"): bo góc của app là 4, 6, 10px. Cỡ tiêu đề của app là 17 và 20px (người dùng 30/12 09:57: "hiển thị vừa vừa thôi"). Thanh trên và trang Hôm nay giữ dáng cũ vì người dùng đã chốt hai chỗ đó. */
+/* 30/12 (người dùng: "website ngày dần bo tròn"): bo góc của app khi đó là 4, 6, 10px; 31/12 là 6, 10, 16px ("tinh tế tự nhiên, không cứng nhắc"). Cỡ tiêu đề của app là 17 và 20px (người dùng 30/12 09:57: "hiển thị vừa vừa thôi"). Thanh trên và trang Hôm nay giữ dáng cũ vì người dùng đã chốt hai chỗ đó. */
 .lb-bo-cu {
     --radius-sm: 6px;
     --radius-md: 12px;
@@ -25,6 +25,13 @@
     --text-display: calc(2.5rem * var(--type-scale));
     --text-headline: calc(1.625rem * var(--type-scale));
     --text-title: calc(1.25rem * var(--type-scale));
+}
+
+/* Màn Kỹ năng giữ dáng trước lần giảm bo góc (người dùng 31/12) */
+.lb-bo-ky-nang {
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
 }
 
 @layer base {

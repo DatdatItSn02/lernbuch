@@ -107,8 +107,6 @@ export function NguPhap() {
     );
 }
 
-const phuDe = (chu: string | null) => chu && <span className="mt-0.5 block text-label leading-snug break-words text-ink-2">{chu}</span>;
-
 /** Bài của một chương; chương có nhóm con thì chia theo nhóm, bài không nhóm hiện sau cùng. Bài đầu chưa đọc có nút học. */
 function CacBai({ muc, nhom, daDoc, tu }: { muc: MucKyNang<BaiNguPhapTomTat>; nhom: { code: string; name: string }[]; daDoc: Set<string>; tu: string }) {
     const ma = new Set(nhom.map((g) => g.code));
@@ -132,7 +130,7 @@ function CacBai({ muc, nhom, daDoc, tu }: { muc: MucKyNang<BaiNguPhapTomTat>; nh
                                     ten={chu.ten}
                                     langTen={chu.duc ? 'de' : undefined}
                                     doc={[b.locked ? t('goi.khoa') : null, daDoc.has(b.slug) ? t('nguPhap.daDoc') : null].filter(Boolean).join(', ') || undefined}
-                                    duoi={phuDe(chu.phu)}
+                                    title={chu.phu ?? undefined}
                                     to={den}
                                     state={{ tu }}
                                     kieu={b.locked ? 'khoa' : daDoc.has(b.slug) ? 'xong' : b === tiep ? 'tiep' : 'thuong'}
@@ -172,7 +170,7 @@ function KetQuaTim({ ds, chu, daDoc }: { ds: BaiNguPhapTomTat[]; chu: string; da
                                     ten={c.ten}
                                     langTen={c.duc ? 'de' : undefined}
                                     doc={[b.locked ? t('goi.khoa') : null, daDoc.has(b.slug) ? t('nguPhap.daDoc') : null].filter(Boolean).join(', ') || undefined}
-                                    duoi={phuDe(c.phu)}
+                                    title={c.phu ?? undefined}
                                     to={`/ngu-phap/${b.slug}`}
                                     state={{ tu }}
                                     kieu={b.locked ? 'khoa' : daDoc.has(b.slug) ? 'xong' : 'thuong'}

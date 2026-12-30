@@ -66,8 +66,6 @@ function TaiChuong({ ma }: { ma: string }) {
     const sets = duLieu.meta.sets;
     const kqChuong = tongKetQua(sets);
     const nhom = ([1, 2, 3, 4] as const).map((n) => ({ n, ds: c.sections.filter((p) => nhomPhan(p.kind) === n) })).filter((g) => g.ds.length > 0);
-    // Phần đang học mở sẵn, các phần khác gập lại; học hết chương thì mở phần Học để ôn
-    const nhomMo = nhom.find((g) => g.ds.some((p) => p.code === dang))?.n ?? 2;
     const duongHoc = (p: Phan) => `/khoa-hoc/${c.code}/${maCuoi(p.code)}/hoc`;
 
     const tiep = phanDang
@@ -103,7 +101,6 @@ function TaiChuong({ ma }: { ma: string }) {
                                 <div className="flex w-full items-center gap-2.5 text-label font-bold text-ink-2">
                                     <ThanhDoan
                                         xong={baiXong}
-                                        dang={iDang}
                                         nhan={t('khoaHoc.xongBai', { x: so(baiXong.filter(Boolean).length), n: so(bai.length) })}
                                         className="flex-1"
                                     />
@@ -132,7 +129,7 @@ function TaiChuong({ ma }: { ma: string }) {
                 </div>
             </section>
 
-            {/* Một cột dọc; mỗi phần gập lại được, mở sẵn phần đang học (người dùng 30/12) */}
+            {/* Một cột dọc; mọi phần gập sẵn, người học tự bấm ra xem (người dùng 31/12) */}
             <div className={`${LE} ${MOT_COT} pt-5 pb-8 md:pt-7`}>
                 {c.grammar.length > 0 && (
                     <KhoiGap hinh={<Table2 size={19} />} ten={t('khoaHoc.nguPhapO')} dem={so(c.grammar.length)}>
@@ -153,7 +150,6 @@ function TaiChuong({ ma }: { ma: string }) {
                         <KhoiGap
                             key={g.n}
                             data-nhom={g.n}
-                            mo={g.n === nhomMo}
                             hinh={het ? <Check size={20} strokeWidth={3} className="text-success-ink" /> : <b className="font-display tabular-nums">{g.n}</b>}
                             ten={t(`khoaHoc.nhomPhanNgan.${g.n}` as Khoa)}
                             doc={het ? t('khoaHoc.daXong') : undefined}
@@ -207,10 +203,10 @@ function TaiChuong({ ma }: { ma: string }) {
 }
 
 /** Một phần của chương: dòng tên bấm để mở hay gập, số ở cuối dòng. */
-function KhoiGap({ hinh, ten, doc, dem, mo = false, children, ...con }: { hinh: ReactNode; ten: string; doc?: string; dem: string; mo?: boolean; children: ReactNode; 'data-nhom'?: number }) {
+function KhoiGap({ hinh, ten, doc, dem, children, ...con }: { hinh: ReactNode; ten: string; doc?: string; dem: string; children: ReactNode; 'data-nhom'?: number }) {
     return (
-        <details {...con} open={mo} className="group border-t border-line">
-            <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 hover:text-pen [&::-webkit-details-marker]:hidden">
+        <details {...con} className="group border-t border-line">
+            <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 hover:text-pen [&::-webkit-details-marker]:hidden">
                 <span aria-hidden="true" className="grid w-6 shrink-0 place-items-center text-ink-2">
                     {hinh}
                 </span>
@@ -221,7 +217,7 @@ function KhoiGap({ hinh, ten, doc, dem, mo = false, children, ...con }: { hinh: 
                 <span className="text-label font-semibold text-ink-2 tabular-nums">{dem}</span>
                 <ChevronDown size={20} aria-hidden="true" className="shrink-0 text-ink-2 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" />
             </summary>
-            <div className="pb-4 md:pl-9">{children}</div>
+            <div className="pb-2.5 md:pl-9">{children}</div>
         </details>
     );
 }
@@ -245,7 +241,7 @@ function DongBai({ p, to, dang, xong, da, diem }: { p: Phan; to: string; dang: b
     return (
         <Link
             to={to}
-            className={`block py-2 ${dang ? 'text-pen' : 'hover:text-pen'}`}
+            className={`block py-1.5 ${dang ? 'text-pen' : 'hover:text-pen'}`}
         >
             <span className="flex min-h-7 items-center gap-3">
                 <span className="min-w-0 flex-1">

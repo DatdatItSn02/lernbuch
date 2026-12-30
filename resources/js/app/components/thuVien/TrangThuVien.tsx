@@ -215,7 +215,7 @@ function DanhSach({ ten, tenDs, ds, theoCap, loc, hop, khongKhop, rieng }: { ten
                 <h2 className="text-title leading-tight font-bold">{(!chia && cacNhom[0]) || (tenDs ?? t('thuVien.tatCa'))}</h2>
                 {rieng && (
                     <div className="ml-1 max-w-72 min-w-0 flex-1">
-                        <ThanhTienDo xong={ds.map((b) => b.xong)} chon={tiep >= 0 ? tiep : undefined} nhan={t('thuVien.tienDo', { x: so(daLam), n: so(ds.length) })} />
+                        <ThanhTienDo xong={ds.map((b) => b.xong)} nhan={t('thuVien.tienDo', { x: so(daLam), n: so(ds.length) })} />
                     </div>
                 )}
                 <span aria-hidden="true" className={`shrink-0 text-label font-bold text-ink-2 tabular-nums ${rieng ? 'mr-auto' : ''}`}>

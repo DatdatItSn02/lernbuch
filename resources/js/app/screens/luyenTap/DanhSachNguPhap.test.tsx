@@ -97,7 +97,7 @@ afterEach(async () => {
 });
 
 describe('Ngữ pháp: danh sách', () => {
-    it('chương đầu của cấp thấp nhất khi chưa học lộ trình; tên Đức là tên dòng, tên theo tiếng là dòng dưới; bài đầu chưa đọc có nút học', async () => {
+    it('chương đầu của cấp thấp nhất khi chưa học lộ trình; tên Đức là tên dòng, tên theo tiếng không hiện; bài đầu chưa đọc có nút học', async () => {
         giaApi(tra(DS_NGU_PHAP, { read: ['g-A1-22'] }));
         renderApp('/ngu-phap');
         expect(await muc('Danh từ & mạo từ')).toBeTruthy();
@@ -105,7 +105,9 @@ describe('Ngữ pháp: danh sách', () => {
         const a = screen.getByRole('link', { name: 'Genus: der, die, das, đã đọc' });
         expect(a.getAttribute('href')).toBe('/ngu-phap/g-A1-22');
         expect(within(a).getByText('Genus: der, die, das').getAttribute('lang')).toBe('de');
-        expect(a.closest('li')!.textContent).toContain('Giống: der, die, das');
+        // Người dùng 31/12: chỉ hiện tên, dòng xám ở dưới bỏ (còn trong title)
+        expect(a.closest('li')!.textContent).not.toContain('Giống: der, die, das');
+        expect(a.getAttribute('title')).toBe('Giống: der, die, das');
         expect(screen.getByRole('link', { name: 'Học: Plural' }).getAttribute('href')).toBe('/ngu-phap/g-A1-23');
         expect(screen.getByText('Đã đọc 1/2')).toBeTruthy();
     });
@@ -118,7 +120,7 @@ describe('Ngữ pháp: danh sách', () => {
         expect([h2.getAttribute('lang'), h2.getAttribute('title')]).toEqual(['de', 'Science']);
         expect(screen.getByRole('button', { name: 'C1, đổi trình độ' })).toBeTruthy();
         const dong = screen.getByRole('link', { name: 'Nominalstil, đã đọc' }).closest('li')!;
-        expect(dong.textContent).toMatch(/^A.*Partizipien$/);
+        expect(dong.textContent).toBe('ANominalstil, đã đọc');
         expect(screen.queryByRole('link', { name: /^Học:/ })).toBeNull();
     });
 
@@ -180,7 +182,7 @@ describe('Ngữ pháp: danh sách', () => {
 
         fireEvent.change(o, { target: { value: 'partizip' } });
         const dong = (await screen.findByRole('link', { name: 'Partizipien' })).closest('li')!;
-        expect(dong.textContent).toBe('49APartizipienNominalstil');
+        expect(dong.textContent).toBe('49APartizipien');
 
         fireEvent.change(o, { target: { value: 'so nhieu' } });
         expect(await screen.findByRole('link', { name: 'Plural' })).toBeTruthy();

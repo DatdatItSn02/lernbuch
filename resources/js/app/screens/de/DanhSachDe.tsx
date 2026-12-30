@@ -98,7 +98,7 @@ function ThuVien({ ds, cap, cacCap, onSangCap }: { ds: DeTomTat[]; cap: string; 
     const baiChinh = chinh.map((d): BaiThuVien => ({ id: d.id, ten: d.title, to: `/de-luyen/${d.id}`, level: d.level, khoa: d.locked === true, xong: xongDe(d), phu: '' }));
     const xong = baiChinh.map((b) => b.xong);
     const soXong = { x: so(xong.filter(Boolean).length), n: so(xong.length) };
-    const thanh = <ThanhTienDo xong={xong} chon={tiep >= 0 ? tiep : undefined} nhan={coMoDun ? t('deLuyen.moDunDat', soXong) : t('deLuyen.tienDo', soXong)} />;
+    const thanh = <ThanhTienDo xong={xong} nhan={coMoDun ? t('deLuyen.moDunDat', soXong) : t('deLuyen.tienDo', soXong)} />;
 
     return (
         <>
@@ -171,12 +171,7 @@ function DaiPhan({ d }: { d: DeTomTat }) {
                         <span lang="de" className="mt-1.5 block truncate text-label leading-tight font-bold max-[28rem]:text-[0.75rem] max-[22rem]:sr-only">
                             {TEN_DUC[p.skill]}
                         </span>{' '}
-                        {coPhut && (
-                            <span className="block text-label text-ink-2 tabular-nums">
-                                <span aria-hidden="true">{t('deLuyen.phutNgan', { n: p.minutes ?? 0 })}</span>
-                                <span className="sr-only">{t('deLuyen.soPhut', { n: p.minutes ?? 0 })}</span>
-                            </span>
-                        )}
+                        {coPhut && <span className="sr-only">{t('deLuyen.soPhut', { n: p.minutes ?? 0 })}</span>}
                     </li>
                 );
             })}
@@ -367,14 +362,12 @@ function BangBoDe({ bo }: { bo: DeTomTat[][] }) {
             <div aria-hidden="true" className={COT_BANG}>
                 <span />
                 {MO_DUN.map((m) => {
-                    const phut = bo.flat().find((d) => d.module === m.ky)?.minutes;
                     return (
                         <span key={m.ky} className="min-w-0 pb-1 text-center text-label leading-tight">
                             <m.Hinh size={20} className="mx-auto mb-1 text-pen" />
                             <b lang="de" className="block truncate font-bold max-[28rem]:text-[0.75rem] max-[22rem]:hidden">
                                 {m.ten}
                             </b>
-                            {phut !== undefined && <span className="text-ink-2 tabular-nums">{t('deLuyen.phutNgan', { n: phut })}</span>}
                         </span>
                     );
                 })}

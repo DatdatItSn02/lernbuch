@@ -942,3 +942,10 @@ Mười ba chỗ người dùng nêu 29/12 01:17. Luật rút ra ở `DESIGN.md`
 - `KhoiGap` (`ChuongKhoaHoc.tsx`): phần gập của trang chương, là `<details>`.
 - Bỏ: `TranNgang`, hình xem trước sáng tối ở Cài đặt, câu mẫu cỡ chữ, dòng "A1 · Truyện · 300 từ" và dòng mục tiêu của bài đọc.
 - Kiểm màn không được đổi bằng cách so từng điểm ảnh trước và sau.
+
+### Gập sẵn, chỉ tên, tắt tải về máy (31/12, người dùng 30/12 23:59, nhánh `work/may-ao`)
+
+- Luật ở `DESIGN.md` "Sửa 31/12". Chưa lên `main`, chờ người dùng đồng ý.
+- **Tắt tải về máy** (`app.tai_ve`, biến `TAI_VE`, mặc định `false`): `KhoaNoiDung::canTaiVe()` chặn hai API gói tải (`hoc/tai`, `bai-tap/tai`) với mọi người, cả khi gói mở hết; `Goi::gop` coi quyền lợi `offline` là không có nên bảng giá và màn Gói không kể; `/toi` có `no_downloads`, app hỏi bằng `choTaiVe()`. Code tải và dữ liệu giữ nguyên, bật lại bằng một biến. `phpunit.xml` và `playwright.config.ts` bật sẵn cho các test tải cũ; test khi tắt ở `TatTaiVeTest.php`, `TaiVeMay.test.tsx`.
+- Cái đã tải từ trước: phần "Học khi mất mạng" ở Cài đặt chỉ hiện khi còn thứ để xoá hay kết quả chờ gửi.
+- `ThanhDoan`: `xong` vẽ thanh liền, `chon` là vệt chỉ chỗ đang xem, `ngat` chỉ dành cho Hôm nay.

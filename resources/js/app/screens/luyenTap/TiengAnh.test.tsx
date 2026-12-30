@@ -153,7 +153,7 @@ describe('thẻ từ: ghi chú, mẹo đã dịch hay còn tiếng Việt', () =
 });
 
 describe('màn Bài tập: tên bài theo title_de và title_local', () => {
-    it('có tên theo tiếng thì là dòng chính, tên Đức là dòng phụ có lang="de"', async () => {
+    it('có tên theo tiếng thì là dòng chính, chỉ hiện tên đó', async () => {
         const ds: DanhSachBaiTap = {
             ...DS_BAI_TAP,
             lessons: DS_BAI_TAP.lessons.map((b) => (b.slug === 'g-A1-22' ? { ...b, title: 'Genus', title_de: 'Genus: der, die, das', title_local: 'Gender: der, die, das' } : b)),
@@ -162,7 +162,6 @@ describe('màn Bài tập: tên bài theo title_de và title_local', () => {
         renderApp('/bai-tap/bo');
         await screen.findByText('2 / 34 câu đã thuộc');
         const lk = document.querySelector('a[href="/ngu-phap/g-A1-22"]');
-        expect(lk?.textContent).toBe('Gender: der, die, dasGenus: der, die, das');
-        expect(lk?.querySelector('[lang="de"]')?.textContent).toBe('Genus: der, die, das');
+        expect(lk?.textContent).toBe('Gender: der, die, das');
     });
 });

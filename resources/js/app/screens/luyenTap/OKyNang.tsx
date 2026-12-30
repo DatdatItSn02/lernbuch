@@ -22,15 +22,16 @@ function KhungAnh({ anh, sizes, uuTien, className }: { anh: string; sizes: strin
 }
 
 /**
- * Đợt 19: ô một kỹ năng của màn Kỹ năng: ảnh ở trên, tên Đức ở dưới; 30/12: đứng thẳng hàng, không còn nghiêng. Đợt 27 (người dùng
+ * Đợt 19: ô một kỹ năng của màn Kỹ năng: ảnh ở trên, tên Đức ở dưới; nghiêng nhẹ so le, rê chuột thì thẳng lại (bỏ 30/12, người dùng đòi lại 31/12). Đợt 27 (người dùng
  * 23/12): không còn chữ nhỏ dưới tên; tên theo ngôn ngữ giao diện (ten) chỉ cho trình đọc màn hình.
  */
-export function OKyNang({ to, anh, duc, ten, nenLuyen, rong = false }: { to: string; anh: string; duc: string; ten: string; nenLuyen: boolean; rong?: boolean }) {
+export function OKyNang({ to, anh, duc, ten, nenLuyen, goc, rong = false }: { to: string; anh: string; duc: string; ten: string; nenLuyen: boolean; goc: number; rong?: boolean }) {
     return (
         <Link
             to={to}
             data-o-ky-nang
-            className={`flex h-full flex-col overflow-hidden rounded-md border border-line bg-paper shadow-sheet hover:-translate-y-1 hover:shadow-raised ${NHAC} ${VIEN_FOCUS}`}
+            style={{ '--goc': `${goc}deg` } as React.CSSProperties}
+            className={`flex h-full flex-col overflow-hidden rounded-md border border-line bg-paper shadow-sheet [rotate:var(--goc)] hover:-translate-y-1 hover:shadow-raised hover:[rotate:0deg] focus-visible:[rotate:0deg] ${NHAC} ${VIEN_FOCUS}`}
         >
             <KhungAnh anh={anh} sizes={rong ? '50vw' : '(min-width: 768px) 25vw, 50vw'} uuTien className={`aspect-[4/3] ${rong ? 'md:aspect-[5/2]' : ''}`} />
             <span className="flex flex-1 items-center justify-between gap-1.5 px-3 pt-2.5 pb-3">

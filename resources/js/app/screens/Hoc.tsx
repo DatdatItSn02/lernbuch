@@ -1,4 +1,4 @@
-import { coOffline } from '../lib/goi';
+import { choTaiVe, coOffline } from '../lib/goi';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { TuDuc } from '../components/Article';
@@ -125,9 +125,11 @@ export function Hoc() {
                         <DangTai />
                     ) : tai.trangThai === 'mat-mang' ? (
                         <LoiTai loi={new LoiApi(0, 'mat_mang')} taiLai={thuLai}>
-                            <p className="mt-1 text-ink-2">
-                                {t(idBo(chuDe) !== null ? 'hoc.matMangBo' : chuDe ? 'hoc.matMangChuDe' : 'hoc.matMangChung', { nut: t('taiVe.nut') })}
-                            </p>
+                            {choTaiVe(toi) && (
+                                <p className="mt-1 text-ink-2">
+                                    {t(idBo(chuDe) !== null ? 'hoc.matMangBo' : chuDe ? 'hoc.matMangChuDe' : 'hoc.matMangChung', { nut: t('taiVe.nut') })}
+                                </p>
+                            )}
                             {chuDe && (
                                 <Link to={duongVe(chuDe)} className="mt-2 inline-flex min-h-11 items-center font-semibold text-tim underline-offset-2 hover:underline">
                                     {t(idBo(chuDe) !== null ? 'boThe.veBo' : 'chuDe.veChuDe')}

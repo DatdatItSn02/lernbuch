@@ -42,6 +42,7 @@ export function KhoiBaiMoi({ tiep }: { tiep: BaiHocTiep | null }) {
             <div className="col-span-2 row-start-2 lg:col-span-1 lg:col-start-2 lg:self-start">
                 {tiep && bai.length > 0 && (
                     <ThanhDoan
+                        ngat
                         xong={bai}
                         dang={(tiep.no ?? 0) - 1}
                         nen="toi"

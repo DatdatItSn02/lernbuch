@@ -56,7 +56,7 @@
         __('gia.nhomHoc') => [
             'noiDung' => fn (array $q, bool $p) => $p ? __('gia.noiDungPremium') : $chuFree,
             'modes' => fn (array $q) => is_array($q['modes'] ?? null) ? (string) count($q['modes']) : '0',
-            'offline' => fn (array $q) => __(($q['offline'] ?? false) === true ? 'gia.co' : 'gia.khong'),
+            ...(config('app.tai_ve') ? ['offline' => fn (array $q) => __(($q['offline'] ?? false) === true ? 'gia.co' : 'gia.khong')] : []),
             'custom_decks' => null, 'dictation_links' => null, 'exam_prep' => null,
         ],
         __('gia.nhomAi') => array_fill_keys(['ai_daily', 'pron_daily', 'writing_daily', 'speaking_daily', 'transcribe_daily', 'subtitle_fetches'], null),

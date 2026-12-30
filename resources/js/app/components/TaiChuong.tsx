@@ -1,6 +1,6 @@
 import { CircleCheck, Download, LoaderCircle, RotateCw, Trash2 } from 'lucide-react';
 import { useId, useState } from 'react';
-import { coOffline } from '../lib/goi';
+import { choTaiVe, coOffline } from '../lib/goi';
 import { useCoMang } from '../lib/mang';
 import { cacChuongTai, taiChuong, xoaChuongTai, type ChuongTai } from '../lib/taiVe';
 import { useTaiKhoan } from '../state/taiKhoan';
@@ -19,14 +19,15 @@ const gio = (luc: number) => new Intl.DateTimeFormat(ngonNgu(), { dateStyle: 'sh
  */
 export function TaiChuong({ code }: { code: string }) {
     const coMang = useCoMang();
-    const choTai = coOffline(useTaiKhoan().toi);
+    const { toi } = useTaiKhoan();
+    const choTai = coOffline(toi);
     const vung = useId();
     const [tt, setTt] = useState<TrangThai>(() => {
         const ch = cacChuongTai()[code];
         return ch ? { kieu: 'xong', chuong: ch } : { kieu: 'chua' };
     });
     const [mo, setMo] = useState(false);
-    if (typeof caches === 'undefined') return null;
+    if (typeof caches === 'undefined' || !choTaiVe(toi)) return null;
     // G4 tuần 2: gói không có học offline thì không tải mới được; chương đã tải vẫn xoá được
     if (!choTai && tt.kieu !== 'xong') return <NutKhoaOffline />;
 

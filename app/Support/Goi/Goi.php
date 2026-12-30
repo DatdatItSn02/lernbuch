@@ -173,6 +173,11 @@ final class Goi
             };
         }
 
+        // Tắt tải về máy thì không gói nào có quyền lợi này, bảng giá và màn Gói cũng không kể tới
+        if (isset($ra['offline']) && ! config('app.tai_ve')) {
+            $ra['offline'] = false;
+        }
+
         return $ra;
     }
 

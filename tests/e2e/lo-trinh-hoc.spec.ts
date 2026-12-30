@@ -83,7 +83,7 @@ test("chọn trình độ, bản đồ, Học tiếp, đổi trình độ", asyn
     // Giao diện L đợt 27: mở thẳng chặng đang học, chương đang học có nút Học tiếp ngay trên dòng của nó
     const tenChang = page.getByRole("heading", {
         level: 1,
-        name: "A1 · Người mới bắt đầu",
+        name: "A1 Người mới bắt đầu",
     });
     await expect(tenChang).toBeVisible();
     await expect(

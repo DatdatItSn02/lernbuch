@@ -146,7 +146,7 @@ describe('Chủ đề: đổi chương', () => {
         expect(screen.getByRole('img', { name: 'Chương 2/3' })).toBeTruthy();
         fireEvent.click(screen.getByRole('button', { name: 'Chương sau' }));
         expect(tenMuc()).toBe('Im Büro');
-        expect(screen.getByRole('img', { name: 'Chương 3/3' }).querySelectorAll('[data-doan]')).toHaveLength(3);
+        expect(screen.getByRole('img', { name: 'Chương 3/3' }).querySelector<HTMLElement>('[data-vet]')!.style.marginLeft).toBe('66.7%');
         expect((screen.getByRole('button', { name: 'Chương sau' }) as HTMLButtonElement).disabled).toBe(true);
         expect(where()).toBe('/chu-de');
         await waitFor(() => expect(where()).toBe('/chu-de?nhom=lw-a1&muc=lw-k03-im-buero'));

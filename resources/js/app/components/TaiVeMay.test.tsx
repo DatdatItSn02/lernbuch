@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { giaApi } from '../../test/fakeApi';
@@ -11,6 +11,7 @@ import { KHO_AUDIO, datLaiOfflineChoTest, goiCua } from '../lib/offline';
 import { StoreProvider } from '../state/store';
 import { TaiKhoanProvider } from '../state/taiKhoan';
 import { toiFree, toiPremium } from '../../test/goiGia';
+import { TaiChuong } from './TaiChuong';
 import { TaiVeMay } from './TaiVeMay';
 
 const GOI = {
@@ -158,5 +159,28 @@ describe('Tải về máy, cách vẽ gọn', () => {
         const link = await screen.findByRole('link', { name: 'Tính năng tải về máy thuộc gói Premium. Xem gói Premium' });
         expect(link.getAttribute('href')).toBe('/goi?vi=offline');
         expect(screen.queryByRole('button', { name: TEN })).toBeNull();
+    });
+});
+
+describe('Web tắt tải về máy (người dùng 31/12)', () => {
+    it.each([
+        ['Premium', toiPremium],
+        ['Free', toiFree],
+    ])('%s: không có nút tải, không có ổ khoá mời mua gói', async (_ten, toi) => {
+        giaCaches();
+        const goi = giaApi({ 'GET /api/v1/toi': () => ({ json: { data: toi({ no_downloads: true }) } }) });
+        const { container } = render(
+            <StoreProvider>
+                <TaiKhoanProvider>
+                    <MemoryRouter>
+                        <TaiVeMay slug="so-dem-tu-vung" bo="vocab" soThe={3} gon />
+                        <TaiVeMay slugs={['so-dem-tu-vung', 'mau-sac']} gon />
+                        <TaiChuong code="K01" />
+                    </MemoryRouter>
+                </TaiKhoanProvider>
+            </StoreProvider>,
+        );
+        await waitFor(() => expect(goi.some((g) => g.url === '/api/v1/toi')).toBe(true));
+        await waitFor(() => expect(container.querySelectorAll('a, button')).toHaveLength(0));
     });
 });

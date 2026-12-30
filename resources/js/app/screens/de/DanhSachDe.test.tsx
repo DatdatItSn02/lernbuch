@@ -119,7 +119,7 @@ describe('Đề luyện: danh sách (đợt 27i)', () => {
         const { unmount } = renderApp('/de-luyen');
         await screen.findByRole('heading', { level: 2, name: 'Übungstest 1' });
         const dai = document.querySelector<HTMLElement>('[data-dai-phan]')!;
-        expect([...dai.querySelectorAll('li')].map((x) => x.textContent)).toEqual(['Hören 20 phút20 phút', 'Lesen 25 phút25 phút', 'Schreiben 20 phút20 phút', 'Sprechen 15 phút15 phút']);
+        expect([...dai.querySelectorAll('li')].map((x) => x.textContent)).toEqual(['Hören 20 phút', 'Lesen 25 phút', 'Schreiben 20 phút', 'Sprechen 15 phút']);
         unmount();
         giaNoiDung(tra([thi(1, 'Goethe-Format A1', 1, { modules: phan([null, null, null, null]) })]));
         renderApp('/de-luyen');

@@ -109,6 +109,10 @@ return [
     // Xem App\Support\QuanTri\DangNhapWebsite và App\Http\Middleware\KhachXemThu.
     'xem_thu' => (bool) env('XEM_THU', false),
 
+    // Người học tải nội dung về máy để học khi mất mạng (chủ đề, bộ thẻ, chương ngữ pháp). Người dùng 31/12/2026: tắt, "không cho
+    // người học tải tài liệu về". Tắt thì app không có nút tải, máy chủ từ chối gói tải, bảng giá không kể quyền lợi này.
+    'tai_ve' => (bool) env('TAI_VE', false),
+
     // Khách xem thử dùng đủ tính năng (người dùng 24/12/2026): tài khoản khách dùng chung được học, làm bài, lưu tiến độ như
     // người có gói cao nhất và được dùng AI (vẫn hỏi ngày sinh và lời đồng ý, theo từng trình duyệt). false thì về kiểu cũ:
     // chỉ xem, không lưu, không AI. Phần tài khoản (hồ sơ, mua gói, xoá, hỗ trợ, nhắc học) luôn đóng với khách.

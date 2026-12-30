@@ -165,7 +165,6 @@ function TrinhHoc({
         buoc
             .filter((b) => b.nhom === g)
             .every((b) => b.khoi && xong.has(b.khoi.code));
-    const nhomDang = b ? b.nhom : soNhom + 1;
     const doanXong = Array.from({ length: soNhom }, (_, i) => vi === "xong" || nhomXong(i + 1));
 
     const sang = (i: number | "xong") => {
@@ -310,7 +309,6 @@ function TrinhHoc({
                         {soNhom > 0 && (
                             <ThanhDoan
                                 xong={doanXong}
-                                dang={nhomDang - 1}
                                 nhan={nhanThanh}
                                 cao="h-2"
                             />
@@ -359,8 +357,7 @@ function TrinhHoc({
                                 {soNhom > 0 && (
                                     <ThanhDoan
                                         xong={doanXong}
-                                        dang={nhomDang - 1}
-                                        nen="anh"
+                                                nen="anh"
                                         nhan={nhanThanh}
                                         cao="h-2"
                                     />

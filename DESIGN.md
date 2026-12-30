@@ -372,3 +372,14 @@ Người dùng 30/12 18:30 và 19:01 duyệt theo từng màn. "Bỏ hết các 
 - Path và trang chương là một cột dọc (`MOT_COT`, 46rem); trang chương chỉ mở phần đang học.
 - Menu bài học: mở, thu nhỏ, ẩn, đổi bằng một nút, máy nhớ (`lib/menuBai.ts`).
 - Công tắc kiểu YouTube: rãnh mảnh, núm tròn. Cài đặt: tên bên trái, giá trị bên phải, mỗi mục một hàng.
+
+### Sửa 31/12: gập sẵn, chỉ tên, bo góc mềm hơn
+
+Người dùng 30/12 23:59.
+
+- **Bo góc của app: 6, 10, 16px** (`--radius-sm`, `-md`, `-lg`). Trang Kỹ năng giữ dáng trước 30/12: bo 6, 12, 20 (`.lb-bo-ky-nang`), các ô nghiêng so le (`goc` của `OKyNang`). Trang giới thiệu và Hôm nay không đổi.
+- **Không ngắt quãng ngang:** thanh tiến độ là một thanh liền (`ThanhDoan`), không chia đoạn, không vạch đứt giữa các giai đoạn. Chỉ Hôm nay còn chia đoạn (`ngat`).
+- **Gập sẵn:** mọi phần của trang chương đóng khi vào, người học tự bấm ra xem. Path: giai đoạn nào cũng có mũi tên gập, giai đoạn đang học mở sẵn.
+- **Danh sách chỉ có tên:** không có dòng chữ xám dưới tên hay số phút, số bài cạnh tên; phần đó để ở `title` và chữ cho trình đọc màn hình.
+- Dòng của danh sách ngoài trang học cao 48px; nút cuối dòng cao 36px trên máy tính, 44px trên điện thoại. Kệ bài đọc: bảy ảnh một hàng ở máy tính, ba ở điện thoại.
+- **Không cho tải nội dung về máy** (`config/app.php` `tai_ve`, biến `TAI_VE`, mặc định tắt).

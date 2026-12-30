@@ -27,7 +27,7 @@ const KHUNG = 'min-[56rem]:mt-6 min-[56rem]:grid min-[56rem]:grid-cols-[minmax(1
 const KHUNG_RONG = 'min-[56rem]:mt-6 min-[56rem]:grid min-[56rem]:grid-cols-[15rem_minmax(0,1fr)] min-[56rem]:items-start min-[56rem]:gap-x-12';
 /** Các dòng của một chương: ít dòng thì dòng cao, cả cụm cao bằng ảnh; nhiều dòng thì hai, ba cột. */
 export const luoiDong = (n: number, baCot = false) =>
-    `grid gap-x-10 gap-y-0.5 ${baCot || n > 4 ? 'md:grid-cols-2' : 'min-[56rem]:min-h-60 min-[56rem]:auto-rows-fr'}`;
+    `grid gap-x-10 gap-y-0.5 ${baCot || n > 4 ? 'md:grid-cols-2' : ''}`;
 const NUT_QUA = 'grid size-11 shrink-0 place-items-center rounded-md text-ink-2 transition-colors duration-200 hover:bg-sunken hover:text-ink disabled:pointer-events-none disabled:opacity-30';
 
 type Props = {

@@ -70,7 +70,7 @@ export default defineConfig({
         {
             command: `php artisan serve --host=127.0.0.1 --port=${port} --no-ansi`,
             // Web thật mặc định tiếng Anh; test trình duyệt mặc định tiếng Việt (test tiếng Anh dùng tài khoản hoặc cookie riêng)
-            env: { ...process.env, NGON_NGU_MAC_DINH: 'vi' } as Record<string, string>,
+            env: { ...process.env, NGON_NGU_MAC_DINH: 'vi', TAI_VE: 'true' } as Record<string, string>,
             url: `http://127.0.0.1:${port}/up`,
             reuseExistingServer: !process.env.CI,
             timeout: 60_000,
@@ -78,7 +78,7 @@ export default defineConfig({
         {
             command: `php artisan serve --host=127.0.0.1 --port=${portKhach} --no-ansi`,
             // Cùng mã, cùng database; chỉ khác là đăng nhập tắt. KHACH_DAY_DU để mặc định (bật) như web thật
-            env: { ...process.env, NGON_NGU_MAC_DINH: 'vi', XEM_THU: 'true' } as Record<string, string>,
+            env: { ...process.env, NGON_NGU_MAC_DINH: 'vi', XEM_THU: 'true', TAI_VE: 'true' } as Record<string, string>,
             url: `http://127.0.0.1:${portKhach}/up`,
             reuseExistingServer: !process.env.CI,
             timeout: 60_000,

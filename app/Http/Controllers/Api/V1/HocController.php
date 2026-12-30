@@ -107,6 +107,7 @@ class HocController extends Controller
     public function taiChuDe(Request $request, string $slug): JsonResponse
     {
         $user = $this->nguoiDung($request);
+        KhoaNoiDung::canTaiVe();
         [$chuDe, $bo] = self::phamVi($slug, $user);
         $goi = Goi::khiKhoa($user);
 

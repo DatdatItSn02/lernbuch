@@ -52,6 +52,8 @@ export type Toi = {
     /** G5 tuần 9: có module lộ trình đã xuất bản. */
     path?: true;
     /** G4 tuần 1: gói, bậc, hạn, quyền lợi đã gộp. Bản cũ đã lưu có thể thiếu: coi như mở hết (lib/goi.ts). */
+    /** Tắt tải nội dung về máy (người dùng 31/12): ẩn mọi nút tải. */
+    no_downloads?: boolean;
     plan?: Goi;
     /** Đợt 27: chuỗi ngày học, và hôm nay đã chấm thẻ nào chưa (lửa chuỗi ở thanh trên). Khách không có. */
     streak?: number;

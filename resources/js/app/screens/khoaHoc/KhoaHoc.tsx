@@ -1,4 +1,4 @@
-import { ArrowRight, Check, ChevronDown, ChevronRight, Flag, FlagTriangleRight, Lock } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, ChevronRight, FlagTriangleRight, Lock } from 'lucide-react';
 import { useId, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { AnhBia } from '../../components/AnhBia';
@@ -128,7 +128,7 @@ export function KhoaHoc() {
             <section aria-label={t('khoaHoc.tieuDeLoTrinh')} className={`${LE} ${MOT_COT} pt-4 md:pt-0`}>
                 <div className="flex items-center justify-between gap-3">
                     <h1 className="text-headline leading-tight font-bold">
-                        {tenCap(capSo)} · {t(`khoaHoc.capTen.${capSo}` as Khoa)}
+                        {tenCap(capSo)} <span className="font-semibold text-ink-2">{t(`khoaHoc.capTen.${capSo}` as Khoa)}</span>
                     </h1>
                     <NutCap ref={nut} tran onClick={() => datMoPhieu(true)} aria-label={t('khoaHoc.doiChangXem')}>
                         {t('khoaHoc.doi')}
@@ -159,13 +159,12 @@ export function KhoaHoc() {
                 )}
                 <ThanhDoan
                     xong={xongChang}
-                    dang={next ? cuaChang.findIndex((c) => c.code === next.chapter) : undefined}
                     nhan={t('khoaHoc.xongChuong', { x: so(xongChang.filter(Boolean).length), n: so(cuaChang.length) })}
                     className="mt-3.5"
                 />
             </section>
 
-            <div className={`${LE} ${MOT_COT} lb-doi grid gap-2 pt-6 pb-10`} key={capSo}>
+            <div className={`${LE} ${MOT_COT} lb-doi grid gap-1 pt-4 pb-10`} key={capSo}>
                 {biKhoa && (
                     <div className="pb-4">
                         <p className="font-semibold">{t('khoaHoc.capBiKhoa', { cap: tenCap(meta.level ?? 0) })}</p>
@@ -180,7 +179,7 @@ export function KhoaHoc() {
                 {!next && !biKhoa && Object.keys(meta.done).length > 0 && <p className="font-semibold">{t('khoaHoc.hocHet')}</p>}
 
                 {giaiDoan.map((g, gi) => (
-                    <KhoiGiaiDoan key={g.ten ?? gi} id={`${uid}-gd${gi}`} thu={gi + 1} g={g} mo={gi === giaiDoanMo} moc={gi < giaiDoan.length - 1} next={next} tt={tt} done={meta.done} />
+                    <KhoiGiaiDoan key={g.ten ?? gi} id={`${uid}-gd${gi}`} thu={gi + 1} g={g} mo={gi === giaiDoanMo} next={next} tt={tt} done={meta.done} />
                 ))}
 
                 <VeDich cap={tenCap(capSo)} ke={capKe !== undefined ? tenCap(capKe) : null} khoa={capKe !== undefined && khoaCap.has(capKe)} />
@@ -216,13 +215,12 @@ export function KhoaHoc() {
     );
 }
 
-/** Một giai đoạn (nửa cấp). mo: giai đoạn đang học, luôn mở; còn lại là khối gập có dãy ảnh nhỏ của các chương. */
+/** Một giai đoạn (nửa cấp). mo: giai đoạn đang học, mở sẵn; gập lại thì có dãy ảnh nhỏ của các chương. */
 function KhoiGiaiDoan({
     id,
     thu,
     g,
     mo,
-    moc,
     next,
     tt,
     done,
@@ -231,25 +229,15 @@ function KhoiGiaiDoan({
     thu: number;
     g: GiaiDoan;
     mo: boolean;
-    moc: boolean;
     next: DanhSachKhoaHoc['meta']['next'];
     tt: (c: ChuongTomTat) => 'xong' | 'dang' | 'chua';
     done: Record<string, number>;
 }) {
-    const xong = g.ds.map((c) => tt(c) === 'xong');
     const ten = (
         <h2 id={id} className="flex items-center gap-2.5 text-title font-bold whitespace-nowrap">
             {t('khoaHoc.giaiDoanSo', { n: so(thu) })}
             {g.ten && <span className="font-body text-label font-semibold text-ink-2">{g.ten}</span>}
         </h2>
-    );
-    const thanh = (
-        <ThanhDoan
-            xong={xong}
-            dang={next ? g.ds.findIndex((c) => c.code === next.chapter) : undefined}
-            nhan={t('khoaHoc.xongChuong', { x: so(xong.filter(Boolean).length), n: so(g.ds.length) })}
-            className="ml-auto max-w-36 flex-1"
-        />
     );
     // Giai đoạn chưa chương nào có ảnh bìa: ô bìa đã ghi số chương nên không ghi số lần nữa
     const coAnh = g.ds.some((c) => biaChuong(c.code) !== null);
@@ -260,39 +248,20 @@ function KhoiGiaiDoan({
             ))}
         </ol>
     );
-    const LOP_DAU = 'flex min-h-15 items-center gap-3 py-2';
+    // Người dùng 31/12: giai đoạn nào cũng gập được bằng mũi tên; giai đoạn đang học mở sẵn
     return (
-        <>
-            {mo ? (
-                <section aria-labelledby={id}>
-                    <header className={LOP_DAU}>
-                        {ten}
-                        {thanh}
-                    </header>
-                    {ds}
-                </section>
-            ) : (
-                <details className="group">
-                    <summary className={`${LOP_DAU} cursor-pointer list-none hover:text-pen`}>
-                        {ten}
-                        <span aria-hidden="true" className="ml-auto flex gap-1 group-open:hidden">
-                            {g.ds.map((c, i) => (
-                                <AnhBia key={c.code} b={biaChuong(c.code)} chu={null} className={`size-7.5 rounded-sm ${i > 3 ? 'hidden md:block' : i > 2 ? 'max-[24rem]:hidden' : i > 0 ? 'max-[22rem]:hidden' : ''}`} />
-                            ))}
-                        </span>
-                        <span className="ml-auto hidden flex-1 group-open:flex">{thanh}</span>
-                        <ChevronDown size={20} aria-hidden="true" className="shrink-0 text-ink-2 transition-transform duration-200 group-open:rotate-180" />
-                    </summary>
-                    {ds}
-                </details>
-            )}
-            {moc && (
-                <p className="flex items-center gap-2.5 text-label font-bold text-ink-2 before:flex-1 before:border-t-2 before:border-dashed before:border-line-strong/50 after:flex-1 after:border-t-2 after:border-dashed after:border-line-strong/50">
-                    <Flag size={18} aria-hidden="true" className="text-pen" />
-                    {t('khoaHoc.mocNgan', { ten: g.ten ?? so(thu) })}
-                </p>
-            )}
-        </>
+        <details open={mo} className="group">
+            <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 py-1.5 hover:text-pen [&::-webkit-details-marker]:hidden">
+                {ten}
+                <span aria-hidden="true" className="ml-auto flex gap-1 group-open:hidden">
+                    {g.ds.map((c, i) => (
+                        <AnhBia key={c.code} b={biaChuong(c.code)} chu={null} className={`size-7.5 rounded-sm ${i > 3 ? 'hidden md:block' : i > 2 ? 'max-[24rem]:hidden' : i > 0 ? 'max-[22rem]:hidden' : ''}`} />
+                    ))}
+                </span>
+                <ChevronDown size={20} aria-hidden="true" className="shrink-0 text-ink-2 transition-transform duration-200 group-open:ml-auto group-open:rotate-180 motion-reduce:transition-none" />
+            </summary>
+            {ds}
+        </details>
     );
 }
 
@@ -313,8 +282,8 @@ function DongChuong({
     const n = soChuong(c.code);
     const chu = c.locked ? t('goi.khoa') : tt === 'xong' ? t('khoaHoc.daXong') : tt === 'dang' ? t('khoaHoc.dangHocCap') : null;
     return (
-        <li aria-current={next ? 'step' : undefined} className={`relative flex items-center gap-x-3 py-2 md:gap-x-4 ${next ? 'flex-wrap text-pen sm:flex-nowrap' : 'hover:text-pen'}`}>
-            <AnhBia b={biaChuong(c.code)} chu={n} className={`size-14 rounded-sm lg:size-16 ${c.locked ? 'opacity-60' : ''}`} />
+        <li aria-current={next ? 'step' : undefined} className={`relative flex items-center gap-x-3 py-1.5 md:gap-x-4 ${next ? 'flex-wrap text-pen sm:flex-nowrap' : 'hover:text-pen'}`}>
+            <AnhBia b={biaChuong(c.code)} chu={n} className={`size-12 rounded-sm ${c.locked ? 'opacity-60' : ''}`} />
             {coSo && (
                 <span aria-hidden="true" className={`w-[1.6em] text-right font-display font-bold tabular-nums ${next ? '' : 'text-ink-2'}`}>
                     {so(n)}
@@ -332,7 +301,7 @@ function DongChuong({
                 <Link
                     to={`/khoa-hoc/${next.chapter}/${next.section}/hoc`}
                     // Điện thoại: nút xuống dòng dưới, thẳng với tên chương, để tên dài không bị ép còn vài chữ
-                    className={`relative z-[1] my-1.5 inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md bg-nhan px-4 font-bold text-on-nhan hover:bg-nhan-strong sm:my-0 sm:ml-0 ${coSo ? 'ml-[calc(5rem+1.6em)]' : 'ml-[4.25rem]'}`}
+                    className={`relative z-[1] my-1 inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md bg-nhan px-3.5 text-label font-bold md:min-h-9 text-on-nhan hover:bg-nhan-strong sm:my-0 sm:ml-0 ${coSo ? 'ml-[calc(4.5rem+1.6em)]' : 'ml-[3.75rem]'}`}
                 >
                     {t('khoaHoc.hocTiep')}
                     <ArrowRight size={18} aria-hidden="true" />

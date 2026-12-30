@@ -192,8 +192,9 @@ test('bài tự kiểm: trả lời sai thì chưa đạt, ôn câu sai đúng t
     await expect(page.getByText('Đã làm xong').first()).toBeVisible();
 
     await page.goto('/app/khoa-hoc/K01');
-    // 30/12: các phần của chương gập lại, chỉ phần đang học mở sẵn
-    if (!(await page.getByText(/Đạt 1\/1/).isVisible())) await page.getByRole('heading', { level: 2, name: /Kiểm tra/ }).click();
+    // 31/12: mọi phần của chương gập sẵn
+    await expect(page.getByText(/Đạt 1\/1/)).toBeHidden();
+    await page.getByRole('heading', { level: 2, name: /Kiểm tra/ }).click();
     await expect(page.getByText(/Đạt 1\/1/)).toBeVisible();
     expect(loi).toEqual([]);
 });

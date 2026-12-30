@@ -30,6 +30,7 @@
         <env name="NGON_NGU_MAC_DINH" value="vi"/>
         <!-- Web thật: khách xem thử dùng đủ tính năng. Test cũ viết cho khách hạn chế; test của khách đủ tính năng tự đặt app.khach_day_du -->
         <env name="KHACH_DAY_DU" value="false"/>
+        <env name="TAI_VE" value="true"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="BROADCAST_CONNECTION" value="null"/>

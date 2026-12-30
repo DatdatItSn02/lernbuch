@@ -186,6 +186,14 @@ final class KhoaNoiDung
         }
     }
 
+    /** Người dùng 31/12: không cho tải nội dung về máy, gói nào và khách nào cũng vậy; gọi trước mọi chỗ trả gói tải. */
+    public static function canTaiVe(): void
+    {
+        if (! config('app.tai_ve')) {
+            throw new TuChoiAi('tat_tai_ve', 403);
+        }
+    }
+
     /** @param array<string, mixed> $goi */
     public static function canOffline(array $goi): void
     {
