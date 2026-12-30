@@ -930,6 +930,6 @@ Mười ba chỗ người dùng nêu 29/12 01:17. Luật rút ra ở `DESIGN.md`
 
 ### Dùng hết bề ngang (30/12, người dùng 14:29, nhánh `work/may-ao`)
 
-- Luật ở `DESIGN.md` "Sửa 30/12 lần năm". Người dùng đồng ý đưa lên `main` 30/12 15:24. Trang giới thiệu và Hôm nay không đổi.
+- Luật ở `DESIGN.md` "Sửa 30/12 lần năm". Lên `main` và web thật 30/12 (bản `56edfbc`). Trang giới thiệu và Hôm nay không đổi.
 - `ChangTu` (`screens/doc/BaiDoc.tsx`): chặng từ cần biết, ảnh rộng 18rem bên trái; bấm xem hết từ thì bỏ ảnh, danh sách ba cột.
 - Bộ màu đêm sương (bốn tông theo artifact) chỉ là mô phỏng, người dùng không duyệt 30/12: giữ màu hiện tại, không hỏi lại.
