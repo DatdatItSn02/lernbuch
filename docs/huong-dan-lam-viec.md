@@ -913,7 +913,7 @@ Mười ba chỗ người dùng nêu 29/12 01:17. Luật rút ra ở `DESIGN.md`
 
 ### Thẻ, bảng, khung vừa nội dung (30/12, người dùng 11:54 và 11:58, nhánh `work/may-ao`)
 
-- Luật ở `DESIGN.md` "Sửa 30/12 lần bốn".
+- Luật ở `DESIGN.md` "Sửa 30/12 lần bốn". Lên `main` và web thật 30/12 (bản `2c31662`).
 - **Phiên Flashcard** (`Hoc.tsx`): hàng là các lượt `{k, id}`, `pos` là chỗ đang đứng, `daCham[k]` là lượt đã chấm. Mũi tên (nút dưới thẻ, phím ← →) đi qua mọi thẻ mà không chấm; phiên chỉ xong khi mọi lượt đã chấm. Nút Tạm ngưng trong phiên đã bỏ (người dùng yêu cầu); vẫn còn ở nút ba chấm của trang thẻ và Sổ tay.
 - **Câu ví dụ lặp**: cột ghi chú của bảng từ có khi là một câu nghiêng (`*Wir haben Umzugsstress.*`); `BuocTheTu` bỏ ghi chú kiểu đó vì thẻ đã có câu ví dụ kèm bản dịch.
 - **Bảng** (`components/nguPhap/KhungVua.tsx`): đo rồi đặt `data-muc` 0 đến 7, kiểu nằm ở cuối `app.css`. Ô có `data-dai` (n, v, d) và `data-nhan`. Trang công khai không có script: `ThanBai::bocBang` ghi `data-xep`, `data-nhan`, kiểu ở `cong-khai.css`.
