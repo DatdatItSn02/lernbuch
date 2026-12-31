@@ -1535,6 +1535,11 @@ dat	pest	-	tests/Feature/GoiTest.php	không có gói thì free; có gói đang c
 dat	pest	-	tests/Feature/GoiTest.php	hai gói thì lấy bậc cao rồi hạn xa; trọn đời hạn null; quyền lợi gộp số lớn nhất
 dat	pest	-	tests/Feature/GoiTest.php	công tắc bật: open_access, bậc 2, quyền lợi theo gói mở, mã vẫn là gói riêng; gói mở không có thật thì như tắt
 dat	pest	-	tests/Feature/GoiTest.php	QuyenLoi::so cho đúng số như trước ở mọi ca, khớp với Goi::cua
+dat	pest	-	tests/Feature/GoiYBaiHocTest.php	bài ngữ pháp của khoá học có thẻ tóm tắt theo tiếng giao diện; bài khác thì không có trường cards
+dat	pest	-	tests/Feature/GoiYBaiHocTest.php	bài đọc có focus, đề nói và đề viết có plan theo mã; mã không có trong file thì không có trường
+dat	pest	-	tests/Feature/GoiYBaiHocTest.php	câu bài tập hỏi về hội thoại thì có refs là mã khối; câu khác, mã lạ thì không
+dat	pest	-	tests/Feature/GoiYBaiHocTest.php	Điền câu: chưa có câu từ thẻ thì kèm câu tự luyện đúng cấp; có rồi thì không kèm
+dat	pest	-	tests/Feature/GoiYBaiHocTest.php	dữ liệu thật: đủ số, chỗ giải thích nào cũng có tiếng Anh và tiếng Việt, câu điền có đúng một chỗ trống
 dat	pest	-	tests/Feature/GoogleDangNhapTest.php	chuyển sang Google với đủ tham số và lưu state
 dat	pest	-	tests/Feature/GoogleDangNhapTest.php	tắt khi thiếu mã hoặc đang xem thử: cả hai đường 404, trang đăng nhập không có nút with data set "('thieu_id')"
 dat	pest	-	tests/Feature/GoogleDangNhapTest.php	tắt khi thiếu mã hoặc đang xem thử: cả hai đường 404, trang đăng nhập không có nút with data set "('thieu_bi_mat')"
