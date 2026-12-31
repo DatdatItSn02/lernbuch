@@ -1,0 +1,902 @@
+[
+ {
+  "id": "a1-01",
+  "level": "A1",
+  "sentence": "Wie ____ Sie mit Nachnamen, bitte?",
+  "options": [
+   "heißt",
+   "heiße",
+   "heißen"
+  ],
+  "correct": 2,
+  "feedback": {
+   "en": "Formal Sie takes heißen. With du, use heißt.",
+   "vi": "Sie lịch sự đi với heißen. Với du mới dùng heißt."
+  }
+ },
+ {
+  "id": "a1-02",
+  "level": "A1",
+  "sentence": "Wir treffen uns ____ Samstag um halb zehn vor der Bäckerei.",
+  "options": [
+   "im",
+   "am",
+   "um"
+  ],
+  "correct": 1,
+  "feedback": {
+   "en": "Use am for the day and um for the time. Halb zehn is 9:30.",
+   "vi": "Am đi với ngày. Um đi với giờ. Halb zehn là 9 giờ 30."
+  }
+ },
+ {
+  "id": "a1-03",
+  "level": "A1",
+  "sentence": "Ich hätte gern ____ Kaffee mit Milch, bitte.",
+  "options": [
+   "einen",
+   "ein",
+   "einem"
+  ],
+  "correct": 0,
+  "feedback": {
+   "en": "Kaffee is masculine. The drink you order is an accusative object, so use einen.",
+   "vi": "Der Kaffee là giống đực. Đồ uống được gọi ở Akkusativ nên dùng einen."
+  }
+ },
+ {
+  "id": "a1-04",
+  "level": "A1",
+  "sentence": "Mila, ____ du heute mit dem Bus zur Schule?",
+  "options": [
+   "fahre",
+   "fahrt",
+   "fährst"
+  ],
+  "correct": 2,
+  "feedback": {
+   "en": "With du, fahren changes a to ä and takes -st.",
+   "vi": "Với du, fahren chuyển a thành ä rồi thêm đuôi -st."
+  }
+ },
+ {
+  "id": "a1-05",
+  "level": "A1",
+  "sentence": "Der Schlüssel liegt noch ____ der Tasche, neben dem Handy.",
+  "options": [
+   "ins",
+   "im",
+   "in"
+  ],
+  "correct": 2,
+  "feedback": {
+   "en": "In der Tasche answers wo? It takes the dative. Im already contains dem.",
+   "vi": "In der Tasche trả lời câu hỏi wo? Dùng Dativ. Im đã chứa dem."
+  }
+ },
+ {
+  "id": "a1-06",
+  "level": "A1",
+  "sentence": "Ich muss morgen früh ____ und nehme deshalb den ersten Bus.",
+  "options": [
+   "arbeiten",
+   "arbeite",
+   "arbeitet"
+  ],
+  "correct": 0,
+  "feedback": {
+   "en": "Muss is already conjugated. Keep the second verb in the infinitive.",
+   "vi": "Muss đã chia theo chủ ngữ. Động từ thứ hai để nguyên mẫu."
+  }
+ },
+ {
+  "id": "a1-07",
+  "level": "A1",
+  "sentence": "Ich ____ gestern mit dem Zug nach Köln gefahren.",
+  "options": [
+   "habe",
+   "werde",
+   "bin"
+  ],
+  "correct": 2,
+  "feedback": {
+   "en": "A completed journey to a destination uses sein with gefahren.",
+   "vi": "Chuyến đi đã xảy ra. Dùng sein với gefahren khi nói di chuyển đến một nơi."
+  }
+ },
+ {
+  "id": "a1-08",
+  "level": "A1",
+  "sentence": "Heute kaufe ich ____ Milch. Wir haben noch zwei Liter zu Hause.",
+  "options": [
+   "kein",
+   "keinen",
+   "keine"
+  ],
+  "correct": 2,
+  "feedback": {
+   "en": "Milch is feminine. Use keine Milch to negate the noun.",
+   "vi": "Milch là danh từ giống cái. Phủ định lượng sữa không xác định bằng keine Milch."
+  }
+ },
+ {
+  "id": "a1-09",
+  "level": "A1",
+  "sentence": "Rufst du mich nach der Arbeit ____? Ich bin ab sechs zu Hause.",
+  "options": [
+   "ab",
+   "an",
+   "nach"
+  ],
+  "correct": 1,
+  "feedback": {
+   "en": "Anrufen means to phone someone. The prefix an goes to the end here.",
+   "vi": "Jemanden anrufen là gọi điện cho ai. Trong câu hỏi này, an tách ra cuối."
+  }
+ },
+ {
+  "id": "a1-10",
+  "level": "A1",
+  "sentence": "Entschuldigung, wo ____ ich hier eine Fahrkarte kaufen?",
+  "options": [
+   "kann",
+   "können",
+   "kannst"
+  ],
+  "correct": 0,
+  "feedback": {
+   "en": "Use kann with ich. Wo kann ich …? asks where you can do something.",
+   "vi": "Đi với ich là kann. Mẫu Wo kann ich …? dùng để hỏi có thể làm gì ở đâu."
+  }
+ },
+ {
+  "id": "a2-01",
+  "level": "A2",
+  "sentence": "Ich komme etwas später, weil mein Zug heute erst um neun ____.",
+  "options": [
+   "abfährt",
+   "abfahren",
+   "fährt ab"
+  ],
+  "correct": 0,
+  "feedback": {
+   "en": "After weil the finite verb comes last. Keep ab and fährt together.",
+   "vi": "Sau weil, động từ chia về cuối. Ab và fährt viết liền trong mệnh đề này."
+  }
+ },
+ {
+  "id": "a2-02",
+  "level": "A2",
+  "sentence": "Könnten Sie ____ bitte sagen, wann der nächste Bus fährt?",
+  "options": [
+   "mich",
+   "mir",
+   "mein"
+  ],
+  "correct": 1,
+  "feedback": {
+   "en": "The person receiving the information is dative with sagen. Ich becomes mir.",
+   "vi": "Sagen đi với người nhận thông tin ở Dativ. Ich đổi thành mir."
+  }
+ },
+ {
+  "id": "a2-03",
+  "level": "A2",
+  "sentence": "Ich freue mich schon ____ unseren Ausflug nächsten Samstag.",
+  "options": [
+   "über",
+   "mit",
+   "auf"
+  ],
+  "correct": 2,
+  "feedback": {
+   "en": "Sich auf etwas freuen expresses anticipation. Auf takes the accusative here.",
+   "vi": "Sich auf etwas freuen là mong chờ việc sắp đến. Ausflug đứng ở Akkusativ."
+  }
+ },
+ {
+  "id": "a2-04",
+  "level": "A2",
+  "sentence": "Ich hätte gern mehr Zeit, ____ mit meinen Kindern zu spielen.",
+  "options": [
+   "um",
+   "weil",
+   "damit"
+  ],
+  "correct": 0,
+  "feedback": {
+   "en": "The same person wants time and will play. Use um … zu for that purpose.",
+   "vi": "Cùng người muốn có thời gian và chơi với con. Dùng um … zu để chỉ mục đích."
+  }
+ },
+ {
+  "id": "a2-05",
+  "level": "A2",
+  "sentence": "Als ich noch in Wien ____, bin ich oft zu Fuß zur Uni gegangen.",
+  "options": [
+   "wohnten",
+   "wohnte",
+   "wohnen"
+  ],
+  "correct": 1,
+  "feedback": {
+   "en": "Als introduces a past period. The simple past of wohnen with ich is wohnte.",
+   "vi": "Als ở đây mở một giai đoạn đã qua. Với ich, dạng quá khứ của wohnen là wohnte."
+  }
+ },
+ {
+  "id": "a2-06",
+  "level": "A2",
+  "sentence": "Leg die Rechnung bitte ____ den Tisch. Dann finde ich sie sofort.",
+  "options": [
+   "am",
+   "auf",
+   "im"
+  ],
+  "correct": 1,
+  "feedback": {
+   "en": "Legen expresses placement. Auf den Tisch answers wohin?",
+   "vi": "Legen diễn tả đặt đến một vị trí mới. Auf den Tisch trả lời wohin?"
+  }
+ },
+ {
+  "id": "a2-07",
+  "level": "A2",
+  "sentence": "Seit ____ Monat arbeite ich in einer kleinen Buchhandlung.",
+  "options": [
+   "einem",
+   "einen",
+   "einer"
+  ],
+  "correct": 0,
+  "feedback": {
+   "en": "Seit takes the dative. Masculine Monat therefore takes einem.",
+   "vi": "Seit đi với Dativ. Der Monat chuyển thành einem Monat sau seit."
+  }
+ },
+ {
+  "id": "a2-08",
+  "level": "A2",
+  "sentence": "Das ist die Kollegin, ____ mir gestern beim Umzug geholfen hat.",
+  "options": [
+   "die",
+   "der",
+   "den"
+  ],
+  "correct": 0,
+  "feedback": {
+   "en": "The colleague did the helping. The feminine relative pronoun is the subject, so use die.",
+   "vi": "Người đồng nghiệp thực hiện việc giúp đỡ. Đại từ quan hệ là chủ ngữ giống cái, dùng die."
+  }
+ },
+ {
+  "id": "a2-09",
+  "level": "A2",
+  "sentence": "Morgen lasse ich mein Fahrrad ____, weil die Bremse klemmt.",
+  "options": [
+   "zu reparieren",
+   "reparieren",
+   "repariert"
+  ],
+  "correct": 1,
+  "feedback": {
+   "en": "Etwas reparieren lassen means to have something repaired. Use the infinitive without zu.",
+   "vi": "Etwas reparieren lassen là nhờ người khác sửa. Sau lassen dùng nguyên mẫu không có zu."
+  }
+ },
+ {
+  "id": "a2-10",
+  "level": "A2",
+  "sentence": "Wenn ich heute frei ____, würde ich mit euch an den See fahren.",
+  "options": [
+   "hätte",
+   "hatte",
+   "hätten"
+  ],
+  "correct": 0,
+  "feedback": {
+   "en": "Frei haben means to be off work. A hypothetical condition today takes ich hätte.",
+   "vi": "Frei haben là được nghỉ. Điều kiện giả định hôm nay dùng ich hätte, không phải quá khứ hatte."
+  }
+ },
+ {
+  "id": "b1-01",
+  "level": "B1",
+  "sentence": "Ich weiß noch nicht, ____ ich am Freitag frei habe oder arbeiten muss.",
+  "options": [
+   "als",
+   "ob",
+   "damit"
+  ],
+  "correct": 1,
+  "feedback": {
+   "en": "Two options remain open. Ob introduces an indirect yes-or-no question.",
+   "vi": "Hai khả năng còn bỏ ngỏ. Ob mở câu hỏi gián tiếp có hoặc không."
+  }
+ },
+ {
+  "id": "b1-02",
+  "level": "B1",
+  "sentence": "____ der Bus schon abgefahren war, nahm ich ein Taxi.",
+  "options": [
+   "Deshalb",
+   "Denn",
+   "Da"
+  ],
+  "correct": 2,
+  "feedback": {
+   "en": "War closes a reason clause introduced by da. Denn would require main-clause order.",
+   "vi": "Động từ chia war ở cuối mệnh đề chỉ lý do nên chọn da. Sau denn dùng trật tự câu chính."
+  }
+ },
+ {
+  "id": "b1-03",
+  "level": "B1",
+  "sentence": "Die Frau, ____ ich das Paket gegeben habe, wohnt im zweiten Stock.",
+  "options": [
+   "der",
+   "deren",
+   "die"
+  ],
+  "correct": 0,
+  "feedback": {
+   "en": "The recipient of geben is dative, so the relative pronoun for die Frau is der.",
+   "vi": "Jemandem etwas geben cần người nhận ở Dativ. Die Frau trở thành der trong mệnh đề quan hệ."
+  }
+ },
+ {
+  "id": "b1-04",
+  "level": "B1",
+  "sentence": "Nachdem wir die Karten ____ hatten, gingen wir noch etwas essen.",
+  "options": [
+   "kauften",
+   "gekauft",
+   "kaufen"
+  ],
+  "correct": 1,
+  "feedback": {
+   "en": "Buying the tickets happened first. Here the past perfect uses gekauft with hatten.",
+   "vi": "Việc mua vé hoàn tất trước lúc đi ăn. Plusquamperfekt gồm Partizip II và hatten ở đây."
+  }
+ },
+ {
+  "id": "b1-05",
+  "level": "B1",
+  "sentence": "Der Termin wurde abgesagt, ____ ich mich schon darauf gefreut hatte.",
+  "options": [
+   "obwohl",
+   "trotz",
+   "deshalb"
+  ],
+  "correct": 0,
+  "feedback": {
+   "en": "Obwohl expresses contrast and introduces a clause with its finite verb last.",
+   "vi": "Đặt hai ý trái nhau trong một câu. Obwohl đi với mệnh đề có động từ chia ở cuối."
+  }
+ },
+ {
+  "id": "b1-06",
+  "level": "B1",
+  "sentence": "Wenn ich davon gewusst hätte, ____ ich dich gestern angerufen.",
+  "options": [
+   "hätte",
+   "wäre",
+   "würde"
+  ],
+  "correct": 0,
+  "feedback": {
+   "en": "Anrufen takes haben. For an unreal past event, use hätte angerufen.",
+   "vi": "Anrufen tạo Perfekt với haben. Điều đã không xảy ra hôm qua dùng hätte angerufen."
+  }
+ },
+ {
+  "id": "b1-07",
+  "level": "B1",
+  "sentence": "Ich bin gerade dabei, meine Unterlagen für den Antrag ____.",
+  "options": [
+   "zusammenstellen",
+   "zusammenzustellen",
+   "zu zusammenstellen"
+  ],
+  "correct": 1,
+  "feedback": {
+   "en": "In dabei sein, etwas zu tun, zu goes between the separable prefix zusammen and stellen.",
+   "vi": "Trong mẫu dabei sein, etwas zu tun, đặt zu giữa tiền tố tách zusammen và stellen."
+  }
+ },
+ {
+  "id": "b1-08",
+  "level": "B1",
+  "sentence": "Wir verschieben die Sitzung, ____ alle Kolleginnen und Kollegen daran teilnehmen können.",
+  "options": [
+   "trotz",
+   "damit",
+   "um"
+  ],
+  "correct": 1,
+  "feedback": {
+   "en": "The purpose clause has its own subject and ends with können. Use damit.",
+   "vi": "Mệnh đề mục đích có chủ ngữ riêng và động từ chia können ở cuối. Dùng damit."
+  }
+ },
+ {
+  "id": "b1-09",
+  "level": "B1",
+  "sentence": "Der neue Weg ist viel kürzer ____ der Weg durch den Park.",
+  "options": [
+   "dass",
+   "als",
+   "wie"
+  ],
+  "correct": 1,
+  "feedback": {
+   "en": "Use als with the comparative kürzer. So kurz wie expresses equality.",
+   "vi": "So sánh hơn với kürzer dùng als. So kurz wie diễn tả độ dài bằng nhau."
+  }
+ },
+ {
+  "id": "b1-10",
+  "level": "B1",
+  "sentence": "Die Wohnung ist zwar klein, ____ sie liegt direkt am Bahnhof.",
+  "options": [
+   "aber",
+   "weil",
+   "sondern"
+  ],
+  "correct": 0,
+  "feedback": {
+   "en": "Zwar … aber balances a drawback with an advantage. Keep main-clause order after aber.",
+   "vi": "Zwar … aber nối một hạn chế với điểm bù lại. Sau aber vẫn dùng trật tự câu chính."
+  }
+ },
+ {
+  "id": "b2-01",
+  "level": "B2",
+  "sentence": "Die Unterlagen müssen bis Montag vollständig ____ werden.",
+  "options": [
+   "einzureichen",
+   "einreichen",
+   "eingereicht"
+  ],
+  "correct": 2,
+  "feedback": {
+   "en": "For the passive with a modal, combine müssen, a past participle and werden.",
+   "vi": "Bị động với động từ khuyết thiếu dùng müssen + Partizip II + werden."
+  }
+ },
+ {
+  "id": "b2-02",
+  "level": "B2",
+  "sentence": "Die Sprecherin erklärte, das Ergebnis ____ noch nicht endgültig.",
+  "options": [
+   "wären",
+   "sei",
+   "seien"
+  ],
+  "correct": 1,
+  "feedback": {
+   "en": "Reported speech can use the first subjunctive. Singular das Ergebnis takes sei.",
+   "vi": "Tường thuật gián tiếp dùng Konjunktiv I. Das Ergebnis là số ít nên dùng sei."
+  }
+ },
+ {
+  "id": "b2-03",
+  "level": "B2",
+  "sentence": "Je genauer wir die Kosten erfassen, ____ verlässlicher wird die Planung.",
+  "options": [
+   "sobald",
+   "desto",
+   "obwohl"
+  ],
+  "correct": 1,
+  "feedback": {
+   "en": "Je … desto links two changing quantities. Desto precedes a comparative.",
+   "vi": "Cặp je … desto diễn tả hai đại lượng biến đổi cùng nhau. Sau desto là dạng so sánh hơn."
+  }
+ },
+ {
+  "id": "b2-04",
+  "level": "B2",
+  "sentence": "Die Frist ist abgelaufen. ____ kann der Antrag noch berücksichtigt werden.",
+  "options": [
+   "Obwohl",
+   "Sobald",
+   "Dennoch"
+  ],
+  "correct": 2,
+  "feedback": {
+   "en": "Dennoch introduces an unexpected outcome in a main clause. Kann follows it directly.",
+   "vi": "Dennoch mở câu chính trái với điều người đọc dự đoán. Động từ kann đứng ngay sau đó."
+  }
+ },
+ {
+  "id": "b2-05",
+  "level": "B2",
+  "sentence": "Die Sicherheit hängt unter anderem ____ ab, wie oft die Anlage gewartet wird.",
+  "options": [
+   "davon",
+   "dafür",
+   "dazu"
+  ],
+  "correct": 0,
+  "feedback": {
+   "en": "Abhängen takes von. Davon anticipates the clause beginning with wie.",
+   "vi": "Von etwas abhängen giữ giới từ von. Davon báo trước mệnh đề bắt đầu bằng wie."
+  }
+ },
+ {
+  "id": "b2-06",
+  "level": "B2",
+  "sentence": "Die gestern ____ Vereinbarung gilt ab dem ersten Juli.",
+  "options": [
+   "unterzeichneten",
+   "unterzeichnete",
+   "unterzeichneter"
+  ],
+  "correct": 1,
+  "feedback": {
+   "en": "The participle modifies a feminine singular subject after die, so it takes -e.",
+   "vi": "Phân từ bổ nghĩa cho die Vereinbarung, chủ ngữ giống cái số ít sau die, nên thêm -e."
+  }
+ },
+ {
+  "id": "b2-07",
+  "level": "B2",
+  "sentence": "Die Abteilung hat weder die Kosten gesenkt ____ den Ablauf vereinfacht.",
+  "options": [
+   "noch",
+   "oder",
+   "als"
+  ],
+  "correct": 0,
+  "feedback": {
+   "en": "Weder … noch negates both actions. No additional nicht is needed.",
+   "vi": "Weder … noch phủ định cả hai việc. Không cần thêm nicht."
+  }
+ },
+ {
+  "id": "b2-08",
+  "level": "B2",
+  "sentence": "Die Miete ist so stark gestiegen, ____ wir uns eine andere Wohnung suchen müssen.",
+  "options": [
+   "denn",
+   "dass",
+   "um"
+  ],
+  "correct": 1,
+  "feedback": {
+   "en": "So stark … dass links degree to consequence. Müssen closes the clause.",
+   "vi": "So stark … dass nối mức độ với hệ quả. Müssen đứng cuối mệnh đề."
+  }
+ },
+ {
+  "id": "b2-09",
+  "level": "B2",
+  "sentence": "Er ging, ohne sich von den Gästen ____.",
+  "options": [
+   "verabschiedet",
+   "verabschieden",
+   "zu verabschieden"
+  ],
+  "correct": 2,
+  "feedback": {
+   "en": "Sich von jemandem verabschieden means to say goodbye to someone. Ohne … zu describes the omitted action.",
+   "vi": "Sich von jemandem verabschieden là chào tạm biệt ai. Ohne … zu diễn tả việc đã bỏ qua."
+  }
+ },
+ {
+  "id": "b2-10",
+  "level": "B2",
+  "sentence": "Anstatt den Fehler zu verschweigen, ____ sie ihn sofort an.",
+  "options": [
+   "angesprochen",
+   "sprechen",
+   "sprach"
+  ],
+  "correct": 2,
+  "feedback": {
+   "en": "The entire anstatt … zu phrase fills first position. Ansprechen separates into sprach … an in the simple past.",
+   "vi": "Cả cụm anstatt … zu chiếm vị trí đầu. Ansprechen tách thành sprach … an ở Präteritum."
+  }
+ },
+ {
+  "id": "c1-01",
+  "level": "C1",
+  "sentence": "Der Bericht lässt außer ____, dass die Stichprobe sehr klein war.",
+  "options": [
+   "Kraft",
+   "Acht",
+   "Sicht"
+  ],
+  "correct": 1,
+  "feedback": {
+   "en": "Etwas außer Acht lassen means to leave a factor out of consideration.",
+   "vi": "Etwas außer Acht lassen là bỏ qua một yếu tố khi đánh giá."
+  }
+ },
+ {
+  "id": "c1-02",
+  "level": "C1",
+  "sentence": "Die bereits im Vorjahr ____ Maßnahmen zeigen erste Wirkung.",
+  "options": [
+   "beschlossener",
+   "beschlossenen",
+   "beschlossene"
+  ],
+  "correct": 1,
+  "feedback": {
+   "en": "A participle used as an adjective takes -en after plural die.",
+   "vi": "Sau die ở số nhiều, phân từ dùng như tính từ nhận đuôi -en."
+  }
+ },
+ {
+  "id": "c1-03",
+  "level": "C1",
+  "sentence": "Er tat so, als ____ er von der Entscheidung nichts gewusst.",
+  "options": [
+   "hätte",
+   "sei",
+   "würde"
+  ],
+  "correct": 0,
+  "feedback": {
+   "en": "In so tun, als hätte … gewusst, the finite verb follows als. The supposed lack of knowledge predates the action.",
+   "vi": "Trong so tun, als hätte … gewusst, động từ chia đứng ngay sau als. Việc được giả định xảy ra trước hành động được kể."
+  }
+ },
+ {
+  "id": "c1-04",
+  "level": "C1",
+  "sentence": "____ sich die Lage nicht bessert, müssen wir den Zeitplan ändern.",
+  "options": [
+   "Infolgedessen",
+   "Sofern",
+   "Andernfalls"
+  ],
+  "correct": 1,
+  "feedback": {
+   "en": "Sofern introduces a condition. Bessert goes at the end of that clause.",
+   "vi": "Sofern mở mệnh đề điều kiện. Bessert ở cuối trước dấu phẩy."
+  }
+ },
+ {
+  "id": "c1-05",
+  "level": "C1",
+  "sentence": "Diese Beobachtung steht im ____ zu den bisher veröffentlichten Zahlen.",
+  "options": [
+   "Widerspruch",
+   "Widerstand",
+   "Einwand"
+  ],
+  "correct": 0,
+  "feedback": {
+   "en": "Im Widerspruch zu etwas stehen means to conflict with other evidence. Zu takes the dative.",
+   "vi": "Im Widerspruch zu etwas stehen diễn tả sự mâu thuẫn với dữ kiện khác. Sau zu là Dativ."
+  }
+ },
+ {
+  "id": "c1-06",
+  "level": "C1",
+  "sentence": "Die Entscheidung hätte schon vor Wochen getroffen ____ müssen.",
+  "options": [
+   "werden",
+   "geworden",
+   "worden"
+  ],
+  "correct": 0,
+  "feedback": {
+   "en": "In the unreal past, a passive with müssen takes hätte … getroffen werden müssen.",
+   "vi": "Bị động đi với müssen trong quá khứ giả định dùng hätte … getroffen werden müssen."
+  }
+ },
+ {
+  "id": "c1-07",
+  "level": "C1",
+  "sentence": "Die neue Regelung trat in Kraft, ____ die Verhandlungen noch andauerten.",
+  "options": [
+   "ungeachtet",
+   "während",
+   "währenddessen"
+  ],
+  "correct": 1,
+  "feedback": {
+   "en": "Während can introduce two simultaneous events in a subordinate clause ending in the finite verb.",
+   "vi": "Trong khi hai việc cùng diễn ra, während có thể mở mệnh đề có động từ ở cuối."
+  }
+ },
+ {
+  "id": "c1-08",
+  "level": "C1",
+  "sentence": "Die Ursache ist darin zu ____, dass mehrere Messwerte fehlen.",
+  "options": [
+   "sehen",
+   "zusehen",
+   "ansehen"
+  ],
+  "correct": 0,
+  "feedback": {
+   "en": "Die Ursache ist in etwas zu sehen identifies the cause. Darin stands for in etwas before dass.",
+   "vi": "Die Ursache ist in etwas zu sehen dùng để nêu nguyên nhân. Darin thay cho in etwas trước dass."
+  }
+ },
+ {
+  "id": "c1-09",
+  "level": "C1",
+  "sentence": "Die Studie wirft die Frage ____, unter welchen Bedingungen der Effekt eintritt.",
+  "options": [
+   "auf",
+   "vor",
+   "aus"
+  ],
+  "correct": 0,
+  "feedback": {
+   "en": "Eine Frage aufwerfen means to raise an issue. Auf separates in the main clause.",
+   "vi": "Eine Frage aufwerfen là đặt ra một vấn đề. Auf tách ra trong câu chính."
+  }
+ },
+ {
+  "id": "c1-10",
+  "level": "C1",
+  "sentence": "Sie räumte ein, die Folgen zunächst unterschätzt ____ haben.",
+  "options": [
+   "für",
+   "um",
+   "zu"
+  ],
+  "correct": 2,
+  "feedback": {
+   "en": "Unterschätzt zu haben is a perfect infinitive. The misjudgment preceded the admission.",
+   "vi": "Die Folgen unterschätzt zu haben là nguyên mẫu hoàn thành, chỉ việc xảy ra trước lời thừa nhận."
+  }
+ },
+ {
+  "id": "c2-01",
+  "level": "C2",
+  "sentence": "Die These hält einer näheren Prüfung nur ____ stand.",
+  "options": [
+   "bedingt",
+   "bedingen",
+   "bedingend"
+  ],
+  "correct": 0,
+  "feedback": {
+   "en": "Nur bedingt standhalten means to withstand scrutiny only to a limited extent.",
+   "vi": "Nur bedingt standhalten nghĩa là chỉ đứng vững ở mức hạn chế khi xem xét kỹ."
+  }
+ },
+ {
+  "id": "c2-02",
+  "level": "C2",
+  "sentence": "Die Befunde sind insofern bemerkenswert, ____ sie früheren Annahmen widersprechen.",
+  "options": [
+   "als",
+   "denn",
+   "wie"
+  ],
+  "correct": 0,
+  "feedback": {
+   "en": "Insofern … als specifies the respect in which a statement applies, here the contradiction of prior assumptions.",
+   "vi": "Insofern … als giới hạn khía cạnh khiến nhận định đúng. Ở đây là điểm trái giả định trước."
+  }
+ },
+ {
+  "id": "c2-03",
+  "level": "C2",
+  "sentence": "Mit der Reform ging eine Verschiebung der Zuständigkeiten ____.",
+  "options": [
+   "voran",
+   "einher",
+   "hervor"
+  ],
+  "correct": 1,
+  "feedback": {
+   "en": "Mit etwas einhergehen means to accompany something. Einher separates in the main clause.",
+   "vi": "Mit etwas einhergehen nghĩa là đi kèm một sự thay đổi. Einher tách ra ở cuối câu."
+  }
+ },
+ {
+  "id": "c2-04",
+  "level": "C2",
+  "sentence": "An der grundsätzlichen Gültigkeit des Befunds besteht ____ Zweifel.",
+  "options": [
+   "keinem",
+   "kein",
+   "keinen"
+  ],
+  "correct": 1,
+  "feedback": {
+   "en": "In an etwas besteht kein Zweifel, Zweifel is the masculine nominative subject.",
+   "vi": "An etwas besteht kein Zweifel. Zweifel là chủ ngữ giống đực ở Nominativ."
+  }
+ },
+ {
+  "id": "c2-05",
+  "level": "C2",
+  "sentence": "Seine Darstellung erweckt den Anschein, als ____ der Ausgang längst festgestanden.",
+  "options": [
+   "würde",
+   "sei",
+   "hätte"
+  ],
+  "correct": 2,
+  "feedback": {
+   "en": "Feststehen takes haben. Als hätte … festgestanden presents an impression of a previously settled outcome.",
+   "vi": "Feststehen dùng haben. Als hätte … festgestanden diễn tả ấn tượng về điều được cho là đã định từ trước."
+  }
+ },
+ {
+  "id": "c2-06",
+  "level": "C2",
+  "sentence": "Das Argument greift zu ____, weil es die Wechselwirkungen unberücksichtigt lässt.",
+  "options": [
+   "kurz",
+   "niedrig",
+   "klein"
+  ],
+  "correct": 0,
+  "feedback": {
+   "en": "Zu kurz greifen means to fail to account for relevant aspects.",
+   "vi": "Zu kurz greifen phê bình cách lập luận chưa xét đủ các khía cạnh liên quan."
+  }
+ },
+ {
+  "id": "c2-07",
+  "level": "C2",
+  "sentence": "Die beiden Begriffe sind keineswegs ____ zu verwenden.",
+  "options": [
+   "synonymem",
+   "synonym",
+   "Synonyme"
+  ],
+  "correct": 1,
+  "feedback": {
+   "en": "Synonym modifies verwenden adverbially here and takes no ending.",
+   "vi": "Synonym dùng như trạng từ bổ nghĩa cho verwenden nên giữ nguyên dạng."
+  }
+ },
+ {
+  "id": "c2-08",
+  "level": "C2",
+  "sentence": "Die Tragweite der Entscheidung lässt sich erst im Nachhinein ____.",
+  "options": [
+   "ermessend",
+   "ermisst",
+   "ermessen"
+  ],
+  "correct": 2,
+  "feedback": {
+   "en": "Sich lassen plus an infinitive expresses possibility. Die Tragweite ermessen means to gauge the full implications.",
+   "vi": "Sich lassen + nguyên mẫu diễn tả khả năng. Die Tragweite ermessen là đánh giá đầy đủ tầm ảnh hưởng."
+  }
+ },
+ {
+  "id": "c2-09",
+  "level": "C2",
+  "sentence": "So einleuchtend der Vorschlag auch ____ mag, er löst das Kernproblem nicht.",
+  "options": [
+   "sein",
+   "wäre",
+   "ist"
+  ],
+  "correct": 0,
+  "feedback": {
+   "en": "So … auch sein mag concedes a point. The modal mag takes an infinitive.",
+   "vi": "So … auch sein mag diễn tả nhượng bộ. Mag cần động từ nguyên mẫu."
+  }
+ },
+ {
+  "id": "c2-10",
+  "level": "C2",
+  "sentence": "Diese Einschränkung tut dem Wert der Untersuchung keinen ____.",
+  "options": [
+   "Vorzug",
+   "Abbruch",
+   "Abstand"
+  ],
+  "correct": 1,
+  "feedback": {
+   "en": "Einer Sache keinen Abbruch tun means not to detract from it. Dem Wert is dative.",
+   "vi": "Einer Sache keinen Abbruch tun nghĩa là không làm giảm giá trị của điều đó. Dem Wert ở Dativ."
+  }
+ }
+]

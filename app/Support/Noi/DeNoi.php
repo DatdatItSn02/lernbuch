@@ -6,6 +6,7 @@ use App\Http\Middleware\KhachXemThu;
 use App\Models\User;
 use App\Support\De\DeThi;
 use App\Support\Doc\BaiDoc;
+use App\Support\GoiYBaiHoc;
 use App\Support\NoiDung;
 use App\Support\PhatAm\CaiDatPhatAm;
 use App\Support\PhatAm\CheDoPhatAm;
@@ -104,6 +105,7 @@ final class DeNoi
             'quota' => ChamBaiNoi::luot($user),
             'mode' => CheDoPhatAm::cua(),
             'kind' => (string) $de->kind,
+            ...GoiYBaiHoc::noi($de->code ?? null),
             // Đức–Anh đợt 6: đề nói dài
             ...($de->kind === 'long' ? self::phanDai($de) : []),
         ];

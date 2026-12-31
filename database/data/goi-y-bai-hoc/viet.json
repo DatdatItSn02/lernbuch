@@ -1,0 +1,194 @@
+{
+ "schreiben-goethe-a1-new-09": {
+  "text": {
+   "en": "Familienname means surname. Keep all digits of the postcode, including any initial zero.",
+   "vi": "Familienname là họ. Postleitzahl là mã bưu chính, cần giữ đủ từng chữ số."
+  }
+ },
+ "schreiben-goethe-a1-new-10": {
+  "text": {
+   "en": "Wohnort is the town. Put the street and house number in their own field. Ausweisart asks for the type of card.",
+   "vi": "Wohnort chỉ tên thành phố. Tách đường và số nhà sang ô riêng. Ausweisart là loại thẻ."
+  }
+ },
+ "schreiben-goethe-a1-v2-01": {
+  "text": {
+   "en": "Separate hometown and current address. Insgesamt includes the person making the booking.",
+   "vi": "Phân biệt nơi xuất thân và nơi đang sống. Insgesamt tính cả người đăng ký."
+  }
+ },
+ "schreiben-goethe-a1-v2-02": {
+  "text": {
+   "en": "Separate date of birth from the weekday available for classes. Instrument asks what the person wants to play.",
+   "vi": "Đừng nhầm ngày sinh với thứ có thể học. Instrument là nhạc cụ."
+  }
+ },
+ "schreiben-goethe-a1-v2-03": {
+  "text": {
+   "en": "Anreise means arrival and Abreise means departure. Check the room type and breakfast separately.",
+   "vi": "Anreise là ngày đến, Abreise là ngày rời đi. Kiểm tra riêng loại phòng và bữa sáng."
+  }
+ },
+ "schreiben-goethe-a1-v2-04": {
+  "text": {
+   "en": "Include the course name, weekday and time. Copy the address in the task, including the dots.",
+   "vi": "Ghi đủ tên khóa, thứ và giờ. Sao đúng địa chỉ thư trong đề, kể cả dấu chấm."
+  }
+ },
+ "schreiben-goethe-a1-mod-01": {
+  "text": {
+   "en": "Give the date and purpose of the Dresden visit. Ask about cultural events and hotel contact details separately.",
+   "vi": "Nói thời điểm và mục đích đến Dresden. Hỏi riêng về văn hóa và cách liên hệ khách sạn."
+  }
+ },
+ "schreiben-goethe-a1-new-01": {
+  "text": {
+   "en": "Give a reason and preferred course time. Use Wie viel kostet …? to ask about the fee.",
+   "vi": "Nêu lý do học và thời gian muốn học. Hỏi giá bằng Wie viel kostet …?"
+  }
+ },
+ "schreiben-goethe-a1-new-02": {
+  "text": {
+   "en": "Wish Jonas a happy birthday, accept the invitation and ask what he would like. Use du.",
+   "vi": "Chúc mừng sinh nhật, nhận lời rồi hỏi Jonas muốn quà gì. Dùng du."
+  }
+ },
+ "schreiben-goethe-a1-new-03": {
+  "text": {
+   "en": "Identify the appointment you need to cancel, explain why and ask for another slot.",
+   "vi": "Nêu cuộc hẹn phải hủy và lý do. Kết thư bằng câu xin một lịch khác."
+  }
+ },
+ "schreiben-goethe-a1-new-04": {
+  "text": {
+   "en": "Specify the room and move-in date. Ask when you can view it.",
+   "vi": "Nêu căn phòng bạn quan tâm và ngày có thể dọn đến. Hỏi khi nào có thể xem phòng."
+  }
+ },
+ "schreiben-goethe-a1-new-05": {
+  "text": {
+   "en": "Express delight, arrange where to pick up Aylin and suggest doing something together.",
+   "vi": "Bày tỏ niềm vui, hẹn chỗ đón Aylin rồi đề xuất một hoạt động chung."
+  }
+ },
+ "schreiben-goethe-a1-new-06": {
+  "text": {
+   "en": "Describe a distinctive feature of the bag, say where and when you left it and request a reply.",
+   "vi": "Tả đặc điểm dễ nhận ra của túi, nêu thời gian và địa điểm bỏ quên rồi nhờ báo tin."
+  }
+ },
+ "schreiben-goethe-a1-new-07": {
+  "text": {
+   "en": "Give a time and place for dinner and say what your friend should bring. Use mitbringen.",
+   "vi": "Nêu giờ, chỗ ăn tối và thứ người bạn cần mang theo. Dùng mitbringen khi nhờ mang đồ."
+  }
+ },
+ "schreiben-goethe-a1-new-08": {
+  "text": {
+   "en": "Specify the travel date and room type. Ask about breakfast. Im Preis inbegriffen means included in the price.",
+   "vi": "Ghi ngày đến Hamburg, loại phòng và câu hỏi về bữa sáng. Im Preis inbegriffen nghĩa là đã gồm trong giá."
+  }
+ },
+ "schreiben-goethe-a1-v2-05": {
+  "text": {
+   "en": "Thank Paul for taking in the parcel, suggest a pickup time and check whether he will be home.",
+   "vi": "Cảm ơn Paul đã nhận hộ bưu kiện. Nêu giờ đến lấy và hỏi lúc đó Paul có ở nhà không."
+  }
+ },
+ "schreiben-goethe-a2-mod-01": {
+  "text": {
+   "en": "Apologise, explain the delay and suggest a different meeting point and a new time.",
+   "vi": "Xin lỗi, nêu lý do đến muộn và hẹn địa điểm khác kèm giờ mới."
+  }
+ },
+ "schreiben-goethe-a2-new-01": {
+  "text": {
+   "en": "Explain that you are waiting for a parcel. Apologise to Lea and give a new arrival time.",
+   "vi": "Bạn đang chờ kiện hàng. Xin lỗi Lea và nói giờ mới sẽ đến, không chỉ nói sẽ muộn."
+  }
+ },
+ "schreiben-goethe-a2-new-02": {
+  "text": {
+   "en": "Name the film, arrange a specific place and time and ask Amir to reply.",
+   "vi": "Nêu tên phim rồi hẹn chính xác nơi và giờ gặp. Nhờ Amir trả lời."
+  }
+ },
+ "schreiben-goethe-a2-new-03": {
+  "text": {
+   "en": "Briefly explain your situation, ask Emma for one specific favour and thank her.",
+   "vi": "Nói ngắn gọn tình trạng của bạn. Nhờ Emma một việc cụ thể rồi cảm ơn."
+  }
+ },
+ "schreiben-goethe-a2-new-04": {
+  "text": {
+   "en": "Cancel the trip because of the rain. Suggest a different activity or day to Tom.",
+   "vi": "Báo hủy chuyến đi do mưa. Đề xuất với Tom một việc khác hoặc ngày khác."
+  }
+ },
+ "schreiben-goethe-a2-new-05": {
+  "text": {
+   "en": "Mention the problem with your bike, apologise and say when you will arrive for training.",
+   "vi": "Nói xe đạp gặp trục trặc, xin lỗi rồi báo giờ bạn đến chỗ tập."
+  }
+ },
+ "schreiben-goethe-a2-v2-01": {
+  "text": {
+   "en": "Explain why you cannot get in. Ask where your flatmate is and request help getting inside.",
+   "vi": "Giải thích vì sao chưa vào được nhà. Hỏi bạn cùng nhà đang ở đâu và nhờ mở cửa."
+  }
+ },
+ "schreiben-goethe-a2-v2-02": {
+  "text": {
+   "en": "Suggest a gift, ask what Lina thinks and arrange a time to buy it together.",
+   "vi": "Nêu ý tưởng quà tặng, hỏi Lina thấy sao rồi hẹn lúc cùng đi mua."
+  }
+ },
+ "schreiben-goethe-a2-new-06": {
+  "text": {
+   "en": "Explain the reason for changing, identify the course you want and request confirmation.",
+   "vi": "Nêu lý do cần chuyển lớp, chỉ rõ khóa muốn chuyển sang và xin xác nhận."
+  }
+ },
+ "schreiben-goethe-a2-new-07": {
+  "text": {
+   "en": "Say how long the heating has been faulty and ask the landlady for a repair appointment.",
+   "vi": "Nói hệ thống sưởi hỏng từ khi nào. Hỏi chủ nhà lúc nào có người đến sửa."
+  }
+ },
+ "schreiben-goethe-a2-new-08": {
+  "text": {
+   "en": "Give both dates for the leave, explain why and request a reply.",
+   "vi": "Ghi rõ ngày bắt đầu và kết thúc kỳ nghỉ. Nêu lý do rồi xin phản hồi."
+  }
+ },
+ "schreiben-goethe-a2-new-09": {
+  "text": {
+   "en": "Say the book is overdue, explain why and ask for an extension to a specific date.",
+   "vi": "Nói sách đã quá hạn, giải thích lý do và hỏi có thể gia hạn đến ngày nào."
+  }
+ },
+ "schreiben-goethe-a2-new-10": {
+  "text": {
+   "en": "Give a reason for your interest, your availability and a question about duties.",
+   "vi": "Nêu lý do quan tâm đến thực tập, thời gian bạn có thể tham gia và hỏi về nhiệm vụ."
+  }
+ },
+ "schreiben-goethe-a2-v2-03": {
+  "text": {
+   "en": "Distinguish the incorrect amount from the agreed price. Request a corrected invoice.",
+   "vi": "Tách số tiền ghi sai trên hóa đơn khỏi giá đã thỏa thuận. Xin hóa đơn mới."
+  }
+ },
+ "schreiben-goethe-a2-v2-04": {
+  "text": {
+   "en": "Explain the delay to Mr Brandt, suggest a new viewing time and ask whether it works.",
+   "vi": "Giải thích với ông Brandt vì sao bạn đến muộn, đề nghị giờ xem nhà mới và xin xác nhận."
+  }
+ },
+ "schreiben-goethe-a2-v2-05": {
+  "text": {
+   "en": "Identify the swimming course, say when you are available and ask whether there are places left.",
+   "vi": "Nêu khóa bơi bạn muốn học, lịch rảnh và câu hỏi xem còn chỗ trống hay không."
+  }
+ }
+}

@@ -9,6 +9,7 @@ use App\Support\BanDichAnh;
 use App\Support\DichMay\KhoBanDich;
 use App\Support\DichMay\NguonDich;
 use App\Support\Goi\KhoaNoiDung;
+use App\Support\GoiYBaiHoc;
 use App\Support\Hoc\HuyHieu;
 use App\Support\Hoc\LapLich;
 use App\Support\KhoaHocChuong;
@@ -302,7 +303,7 @@ final class BaiTap
 
     /** Cột của một câu khi dựng câu cho app (phiên làm bài, tải bộ). */
     private const COT_CAU = [
-        'exercises.id', 'exercises.kind', 'exercises.prompt', 'exercises.answers', 'exercises.choices', 'exercises.hint',
+        'exercises.id', 'exercises.sig', 'exercises.kind', 'exercises.prompt', 'exercises.answers', 'exercises.choices', 'exercises.hint',
         'exercises.explanation', 'exercises.extra', 'exercise_sets.slug as set_slug', 'exercise_sets.title as set_title',
         'exercise_sets.group_name as set_group', 'exercise_sets.description as set_note',
         'exercise_sets.title_en as set_title_en', 'exercise_sets.group_name_en as set_group_en', 'exercise_sets.base_lang as set_base_lang',
@@ -368,6 +369,7 @@ final class BaiTap
                 'mode' => in_array($extra['mode'] ?? null, ['write', 'say'], true) ? (string) $extra['mode'] : null,
                 'example' => (bool) ($extra['example'] ?? false),
                 'grp' => self::chuHoacNull($extra['grp'] ?? null),
+                ...GoiYBaiHoc::nguLieu($e->sig ?? null),
                 'set' => [
                     'slug' => (string) $e->set_slug,
                     'title' => $ten['title'],

@@ -5,6 +5,7 @@ namespace App\Support\LuyenTap;
 use App\Support\BanDichAnh;
 use App\Support\DichMay\KhoBanDich;
 use App\Support\DichMay\NguonDich;
+use App\Support\GoiYBaiHoc;
 use App\Support\KhoaHocChuong;
 use App\Support\NoiDung;
 use Illuminate\Database\Query\Builder;
@@ -189,6 +190,8 @@ final class NguPhap
             ...self::truongTen($b),
             'topics' => self::chuDeCuaBai((int) $b->id),
             'course' => KhoaHocChuong::cuaBaiNguPhap((int) $b->id),
+            // Thẻ tóm tắt (cards), chỉ có ở bài của khoá học
+            ...GoiYBaiHoc::nguPhap((string) $b->slug),
         ];
     }
 

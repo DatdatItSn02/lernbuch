@@ -1,0 +1,402 @@
+{
+ "lesen-a1-01": {
+  "en": "Separate where Jack comes from, where he lives and what language he speaks at home.",
+  "vi": "Jack đến từ đâu, hiện sống ở đâu và nói tiếng gì ở nhà? Tách ba thông tin này."
+ },
+ "lesen-a1-02": {
+  "en": "Match foods to places and find out why Jack often eats out.",
+  "vi": "Món nào gắn với địa điểm nào? Tìm lý do Jack hay ăn ngoài."
+ },
+ "lesen-a1-03": {
+  "en": "Identify who studies what and what goes wrong with the coffee.",
+  "vi": "Ai đang học gì? Chuyện gì xảy ra với cà phê?"
+ },
+ "lesen-a1-04": {
+  "en": "Locate the objects in the flat and compare two ways of living.",
+  "vi": "Tìm vị trí từng đồ vật trong căn hộ. Hai cách sống khác nhau ở điểm nào?"
+ },
+ "lesen-a1-05": {
+  "en": "Tell apart the film, Jack’s opinion and the conversation after it.",
+  "vi": "Phân biệt nội dung phim, nhận xét của Jack và chuyện mọi người nói sau khi xem."
+ },
+ "lesen-a1-06": {
+  "en": "Compare possible swimming spots with the place the group finally chooses.",
+  "vi": "Nhóm định đi bơi ở đâu và cuối cùng chọn chỗ nào?"
+ },
+ "lesen-a1-07": {
+  "en": "Compare the two brothers’ time, money and work.",
+  "vi": "So sánh thời gian, tiền bạc và công việc của hai anh em."
+ },
+ "lesen-a1-08": {
+  "en": "Put the steps for using the stove in order and find the heating cost.",
+  "vi": "Xếp các bước dùng lò sưởi theo thứ tự. Chi phí sưởi là bao nhiêu?"
+ },
+ "lesen-a1-09": {
+  "en": "Track the dog’s movements and identify its owner.",
+  "vi": "Theo dõi con chó đi qua những đâu. Ai là chủ của nó?"
+ },
+ "lesen-a1-10": {
+  "en": "Find the travel date, the gifts and what Jack is still unsure about.",
+  "vi": "Tìm ngày đi, quà mang theo và điều Jack vẫn còn băn khoăn."
+ },
+ "lesen-a1-11": {
+  "en": "Extract the flight details and the information requested at the airport.",
+  "vi": "Tách thông tin chuyến bay khỏi những điều nhân viên sân bay cần hỏi."
+ },
+ "lesen-a1-12": {
+  "en": "Use the river’s name to distinguish two cities with the same name.",
+  "vi": "Hai thành phố trùng tên. Dựa vào tên sông để phân biệt."
+ },
+ "lesen-a1-13": {
+  "en": "Identify where Jack goes and how he learns German on his own.",
+  "vi": "Jack đến những nơi nào và tự học tiếng Đức ra sao?"
+ },
+ "lesen-a1-14": {
+  "en": "Work out who Rachel is and what she suggests doing first.",
+  "vi": "Rachel là ai? Cô ấy đề nghị làm gì trước?"
+ },
+ "lesen-a1-15": {
+  "en": "Match local names for food and drinks to the explanations in the dialogue.",
+  "vi": "Ghép tên địa phương của từng món ăn, thức uống với lời giải thích trong bài."
+ },
+ "lesen-a1-16": {
+  "en": "Identify the landmarks and distinguish the old buildings from the reconstructions.",
+  "vi": "Địa danh nào được nhắc đến? Phân biệt công trình cũ với công trình được dựng lại."
+ },
+ "lesen-a1-17": {
+  "en": "Find out what happened to the suitcase and what the brothers discuss next.",
+  "vi": "Chuyện gì xảy ra với chiếc vali? Sau đó hai anh em bàn việc gì?"
+ },
+ "lesen-a1-18": {
+  "en": "Use the flight times to work out how long Mike can stay.",
+  "vi": "Dùng giờ bay để tính thời gian Mike có thể ở lại."
+ },
+ "lesen-a1-19": {
+  "en": "Follow Henry’s reaction to the food offer and the incident outside.",
+  "vi": "Henry phản ứng thế nào khi được mời ăn và khi có chuyện bên ngoài?"
+ },
+ "lesen-a1-20": {
+  "en": "Compare prices and identify the speaker of the parting advice.",
+  "vi": "So sánh giá vé. Ai là người đưa ra lời khuyên lúc chia tay?"
+ },
+ "lesen-a2-01": {
+  "en": "Extract the rent, size and location from Chloe’s offer.",
+  "vi": "Tìm giá thuê, diện tích và vị trí trong lời đề nghị của Chloe."
+ },
+ "lesen-a2-02": {
+  "en": "Connect the low rent with the work expected of Jack.",
+  "vi": "Vì sao giá thuê thấp? Đổi lại, Jack phải làm những việc gì?"
+ },
+ "lesen-a2-03": {
+  "en": "Interpret a regional greeting and identify the favour Mr Brown needs.",
+  "vi": "Lời chào địa phương có nghĩa gì? Ông Brown cần nhờ việc gì?"
+ },
+ "lesen-a2-04": {
+  "en": "Explain the misunderstanding at the kiosk using the shopping request.",
+  "vi": "Đọc lại yêu cầu mua hàng để tìm nguyên nhân hiểu lầm ở quầy."
+ },
+ "lesen-a2-05": {
+  "en": "Use dates and objects to reconstruct Mr Brown’s story.",
+  "vi": "Dựa vào mốc thời gian và các đồ vật để kể lại câu chuyện của ông Brown."
+ },
+ "lesen-a2-06": {
+  "en": "Identify the caller, the complaint and what Jack does about it.",
+  "vi": "Ai gọi điện, phàn nàn điều gì và Jack xử lý thế nào?"
+ },
+ "lesen-a2-07": {
+  "en": "Connect places in St. Pauli with people, drinks and music.",
+  "vi": "Ở mỗi nơi trên phố St. Pauli, Jack gặp ai, uống gì và nghe nhạc gì?"
+ },
+ "lesen-a2-08": {
+  "en": "Distinguish Daniel’s family background from Amy’s reason for returning.",
+  "vi": "Tách thông tin về gia đình Daniel khỏi lý do Amy quay lại."
+ },
+ "lesen-a2-09": {
+  "en": "Trace the water leak and compare how the neighbours respond.",
+  "vi": "Nước rò từ đâu? Những người hàng xóm phản ứng khác nhau thế nào?"
+ },
+ "lesen-a2-10": {
+  "en": "Separate what Jack sees at the station from what he suspects about Chloe.",
+  "vi": "Ở nhà ga, Jack tận mắt thấy gì và chỉ suy đoán điều gì về Chloe?"
+ },
+ "lesen-a2-11": {
+  "en": "Find Jack’s actual duties and the reason he likes the submarine.",
+  "vi": "Jack thực sự làm công việc gì? Vì sao anh thích chiếc tàu ngầm?"
+ },
+ "lesen-a2-12": {
+  "en": "Decode Ben’s Bavarian expressions using his demonstrations and explanations.",
+  "vi": "Dùng lời giải thích và động tác minh họa của Ben để đoán nghĩa câu tiếng Bayern."
+ },
+ "lesen-a2-13": {
+  "en": "Find Ben’s explanations for the festival dates and unusual park activities.",
+  "vi": "Ben giải thích thời gian tổ chức lễ hội và hoạt động lạ trong công viên ra sao?"
+ },
+ "lesen-a2-14": {
+  "en": "Reconstruct the morning routine and the encounter on the gravel path.",
+  "vi": "Sắp xếp các việc buổi sáng và cuộc gặp trên lối đi rải sỏi."
+ },
+ "lesen-a2-15": {
+  "en": "Connect Emma’s language skills to her family history.",
+  "vi": "Chuyện gia đình giúp giải thích khả năng ngôn ngữ của Emma ra sao?"
+ },
+ "lesen-a2-16": {
+  "en": "Identify the people in the tent and paraphrase Zoe’s advice.",
+  "vi": "Nhận diện từng người trong lều bia. Kể lại lời khuyên của Zoe bằng lời của bạn."
+ },
+ "lesen-a2-17": {
+  "en": "Use the fairground scene to explain the message on the gingerbread heart.",
+  "vi": "Chi tiết nào ở hội chợ giúp bạn hiểu dòng chữ trên bánh hình trái tim?"
+ },
+ "lesen-a2-18": {
+  "en": "Distinguish Emma’s spoken reply from what her behaviour might suggest.",
+  "vi": "Emma nói gì? Hành động của cô gợi ra điều gì khác?"
+ },
+ "lesen-a2-19": {
+  "en": "Identify both reasons for the dismissal and Henry’s offer afterwards.",
+  "vi": "Tìm hai lý do bị cho nghỉ việc. Sau đó Henry đề nghị gì?"
+ },
+ "lesen-a2-20": {
+  "en": "Compare the jobs Jack and Emma described with the work they actually did.",
+  "vi": "So sánh công việc Jack và Emma từng kể với việc họ thực sự làm."
+ },
+ "lesen-a2-21": {
+  "en": "Distinguish walking together from being a couple in the children’s dialogue.",
+  "vi": "Theo các bạn nhỏ, đi học cùng đường khác với hẹn hò ở điểm nào?"
+ },
+ "lesen-a2-22": {
+  "en": "Recognise how the children use illness as an image for falling in love.",
+  "vi": "Tìm những cách trẻ con ví việc phải lòng ai đó với bị ốm."
+ },
+ "lesen-a2-23": {
+  "en": "Compare Ruby’s explanation of being in love with the mother’s explanation.",
+  "vi": "Ruby lý giải cảm giác thích một người thế nào? Người mẹ giải thích ra sao?"
+ },
+ "lesen-a2-24": {
+  "en": "Separate the points on Lily’s list from Mrs Gibson’s advice.",
+  "vi": "Phân biệt những việc Lily liệt kê và lời khuyên của bà Gibson."
+ },
+ "lesen-a2-25": {
+  "en": "Follow Lily’s plan for the glass and identify where she leaves it.",
+  "vi": "Lily định làm gì với chiếc cốc và để nó ở đâu?"
+ },
+ "lesen-a2-26": {
+  "en": "Put the ingredients in sequence and identify what causes the surprise.",
+  "vi": "Xếp nguyên liệu theo thứ tự được cho vào. Điều gì dẫn đến kết quả bất ngờ?"
+ },
+ "lesen-a2-27": {
+  "en": "Tell the dream apart from the events that really happened.",
+  "vi": "Tách những gì diễn ra trong mơ khỏi sự việc có thật."
+ },
+ "lesen-a2-28": {
+  "en": "Identify the clue that nearly gives Lily away and how Grace interprets it.",
+  "vi": "Chi tiết nào suýt làm lộ Lily? Grace hiểu chi tiết ấy thế nào?"
+ },
+ "lesen-a2-29": {
+  "en": "Track where the letter was hidden and when its absence is noticed.",
+  "vi": "Lá thư được giấu ở đâu? Khi nào người ta phát hiện nó không còn ở đó?"
+ },
+ "lesen-a2-30": {
+  "en": "Distinguish the person on the phone from the writer of the notes.",
+  "vi": "Phân biệt người nói trên điện thoại với người viết các mẩu giấy."
+ },
+ "lesen-a2-31": {
+  "en": "Separate what Lily admits from what Grace denies.",
+  "vi": "Lily thừa nhận điều gì? Grace phủ nhận điều gì?"
+ },
+ "lesen-a2-32": {
+  "en": "Use handwriting and spelling as clues to test Grace’s theory.",
+  "vi": "Dùng chữ viết tay và cách viết từ để kiểm tra suy đoán của Grace."
+ },
+ "lesen-a2-33": {
+  "en": "Explain the change to the doorbell label and the intended result.",
+  "vi": "Vì sao nhãn trên chuông cửa bị đổi? Người đổi muốn chuyện gì xảy ra?"
+ },
+ "lesen-a2-34": {
+  "en": "Trace how Lily’s feelings change during the conversation with Luke.",
+  "vi": "Cảm xúc của Lily thay đổi thế nào trong lúc nói chuyện với Luke?"
+ },
+ "lesen-b1-01": {
+  "en": "Reconstruct the arrival in Zurich and compare the expected greeting with the actual one.",
+  "vi": "Khi đến Zürich, nhân vật mong được đón ra sao? Thực tế diễn ra thế nào?"
+ },
+ "lesen-b1-02": {
+  "en": "Use the description of the kitchen to work out the meaning of a Swiss German word.",
+  "vi": "Dùng mô tả căn bếp để đoán nghĩa từ tiếng Đức Thụy Sĩ chỉ tủ bếp."
+ },
+ "lesen-b1-03": {
+  "en": "Interpret the price at the kiosk and Jack’s reaction to the money transfer.",
+  "vi": "Đọc kỹ giá bán ở quầy rồi giải thích phản ứng của Jack khi nhìn số tiền."
+ },
+ "lesen-b1-04": {
+  "en": "Find out why the pair enter the basement and why they cannot leave.",
+  "vi": "Hai người xuống tầng hầm làm gì và vì sao không ra được?"
+ },
+ "lesen-b1-05": {
+  "en": "Trace how the call for help reaches someone outside the room.",
+  "vi": "Lời kêu cứu đến tai người ở bên ngoài bằng cách nào?"
+ },
+ "lesen-b1-06": {
+  "en": "Explain the birthday custom and reconstruct who agrees to pay the bill.",
+  "vi": "Tìm phong tục sinh nhật. Lần theo cuộc trò chuyện để biết ai nhận trả tiền."
+ },
+ "lesen-b1-07": {
+  "en": "Distinguish the journey up the mountain from the walk at the top.",
+  "vi": "Tách chặng lên núi khỏi đoạn đi bộ trên đỉnh."
+ },
+ "lesen-b1-08": {
+  "en": "Compare the watches by price and warranty and identify the problem at checkout.",
+  "vi": "So sánh giá và bảo hành của các đồng hồ. Vướng mắc nằm ở đâu?"
+ },
+ "lesen-b1-09": {
+  "en": "Connect the message, the bank balance and Jack’s second visit to the shop.",
+  "vi": "Tin nhắn và số dư tài khoản liên quan thế nào đến lần Jack quay lại cửa hàng?"
+ },
+ "lesen-b1-10": {
+  "en": "Identify who owes money and how the proverb comments on the situation.",
+  "vi": "Ai nợ ai? Câu tục ngữ nhận xét gì về tình huống này?"
+ },
+ "lesen-b1-11": {
+  "en": "Compare the rules for a convincing review with Jack’s actual experience.",
+  "vi": "Đối chiếu yêu cầu của một bài đánh giá thuyết phục với trải nghiệm thật của Jack."
+ },
+ "lesen-b1-12": {
+  "en": "Trace what Jack discovers about the profiles and what happens at his desk.",
+  "vi": "Jack phát hiện gì về các hồ sơ? Sau đó chuyện gì xảy ra tại bàn làm việc?"
+ },
+ "lesen-b1-13": {
+  "en": "Contrast Jack’s earlier assignments with the comments he now writes.",
+  "vi": "So sánh nhiệm vụ cũ của Jack với những bình luận anh viết lúc này."
+ },
+ "lesen-b1-14": {
+  "en": "Distinguish what Jack witnesses outside the office from what he learns at home.",
+  "vi": "Tách điều Jack thấy bên ngoài văn phòng khỏi điều anh biết được khi về nhà."
+ },
+ "lesen-b1-15": {
+  "en": "Follow the change of workplace and identify why a particular food matters to Oscar.",
+  "vi": "Nơi làm việc thay đổi ra sao? Vì sao một món ăn lại quan trọng với Oscar?"
+ },
+ "lesen-b1-16": {
+  "en": "Use the phone call and the photo to explain what changes in Jack’s family.",
+  "vi": "Cuộc gọi và bức ảnh cho biết gia đình Jack có thay đổi gì?"
+ },
+ "lesen-b1-17": {
+  "en": "Connect the class film to the observation task and the bird in the tree.",
+  "vi": "Bộ phim cả lớp xem liên quan gì đến nhiệm vụ quan sát và con chim trên cây?"
+ },
+ "lesen-b1-18": {
+  "en": "Explain the purpose of the fence and buckets during the spring migration.",
+  "vi": "Hàng rào và những chiếc xô có tác dụng gì trong mùa di cư?"
+ },
+ "lesen-b1-19": {
+  "en": "Identify the physical features used to distinguish frogs and toads.",
+  "vi": "Dấu hiệu nào trên cơ thể giúp phân biệt ếch với cóc?"
+ },
+ "lesen-b1-20": {
+  "en": "Compare the enthusiasm in class with the conditions for joining the rescue.",
+  "vi": "So sánh sự hào hứng ở lớp với điều kiện thực tế để tham gia cứu hộ."
+ },
+ "lesen-b1-21": {
+  "en": "Trace the sequence from the crash at the window to the visit to the vet.",
+  "vi": "Lần theo các sự việc từ lúc chim đâm vào cửa kính đến khi đi khám."
+ },
+ "lesen-b1-22": {
+  "en": "Distinguish the vet’s findings from the conditions for keeping the bird temporarily.",
+  "vi": "Bác sĩ thú y phát hiện gì? Muốn nuôi tạm con chim thì phải đáp ứng điều kiện nào?"
+ },
+ "lesen-b1-23": {
+  "en": "Identify why the expected helpers are missing and who steps in.",
+  "vi": "Vì sao những người dự kiến đến giúp lại vắng mặt? Ai đến thay?"
+ },
+ "lesen-b1-24": {
+  "en": "Connect the family rule, the missing bird and the attempt to lure it back.",
+  "vi": "Nội quy gia đình, việc con chim biến mất và cách dụ nó về liên quan ra sao?"
+ },
+ "lesen-b1-25": {
+  "en": "Explain how the second jackdaw changes Lily’s decision about the cage.",
+  "vi": "Con quạ thứ hai khiến Lily thay đổi quyết định về chiếc lồng thế nào?"
+ },
+ "lesen-b1-26": {
+  "en": "Compare the neighbours’ responses and identify the purpose of the money collected.",
+  "vi": "So sánh phản ứng của hàng xóm. Tiền quyên góp sẽ dùng vào việc gì?"
+ },
+ "lesen-b1-27": {
+  "en": "Contrast Lily’s intention with the warning she hears in the talk.",
+  "vi": "Lily định làm gì và lời cảnh báo trong buổi nói chuyện có liên quan gì?"
+ },
+ "lesen-b1-28": {
+  "en": "Explain the choice of plants and animals for the new pond and Grace’s changing reaction.",
+  "vi": "Vì sao người ta chọn các loài cây và con vật ấy cho ao mới? Grace thay đổi thái độ ra sao?"
+ },
+ "lesen-b1-29": {
+  "en": "Identify what the final discovery changes about Lily’s earlier fear.",
+  "vi": "Phát hiện cuối bài thay đổi cách nhìn về nỗi lo trước đó của Lily thế nào?"
+ },
+ "lesen-b2-01": {
+  "en": "Separate what a pilot can control from what remains uncertain and locate the event details.",
+  "vi": "Phi công điều khiển được điều gì và điều gì còn tùy điều kiện bên ngoài? Tìm thông tin sự kiện."
+ },
+ "lesen-b2-02": {
+  "en": "Follow the product timeline and explain how a brand name becomes a generic term.",
+  "vi": "Theo dõi quá trình phát triển của sản phẩm. Vì sao tên nhãn hàng thành tên gọi thông dụng?"
+ },
+ "lesen-b2-03": {
+  "en": "Relate the publishing change to price, readership and the colours of the editions.",
+  "vi": "Thay đổi trong xuất bản ảnh hưởng thế nào đến giá, độc giả và màu bìa?"
+ },
+ "lesen-b2-04": {
+  "en": "Distinguish the invention’s timeline from the date of the scene in the novel.",
+  "vi": "Phân biệt mốc ra đời của sáng chế và thời điểm của cảnh được kể."
+ },
+ "lesen-b2-05": {
+  "en": "Compare the roles of municipal collection, recycling and reuse.",
+  "vi": "Phân biệt thu gom rác, tái chế và tái sử dụng. Ai đảm nhận việc gì?"
+ },
+ "lesen-b2-06": {
+  "en": "Classify regional differences in vocabulary, grammar and attitudes towards speakers.",
+  "vi": "Xếp các khác biệt vùng miền vào ba nhóm từ vựng, ngữ pháp và thái độ."
+ },
+ "lesen-b2-07": {
+  "en": "Separate customs, stereotypes and rules in the examples given by the author.",
+  "vi": "Tách thói quen, định kiến và quy định thực sự trong từng ví dụ."
+ },
+ "lesen-b2-08": {
+  "en": "Match everyday questions with the historical or economic explanations in the article.",
+  "vi": "Ghép từng thắc mắc thường ngày với nguyên nhân lịch sử hoặc kinh tế tương ứng."
+ },
+ "lesen-b2-09": {
+  "en": "Distinguish search channels, warning signs and the documents requested for a viewing.",
+  "vi": "Tìm kênh tìm nhà, dấu hiệu cần cảnh giác và giấy tờ được yêu cầu."
+ },
+ "lesen-b2-10": {
+  "en": "Identify the claims the article rejects and explain the role of mosquitoes in the food chain.",
+  "vi": "Bài viết bác bỏ nhận định nào? Muỗi có vai trò gì trong chuỗi thức ăn?"
+ },
+ "lesen-b2-11": {
+  "en": "Weigh the view and rewards of tower life against daily routines and physical demands.",
+  "vi": "Đối chiếu cảnh đẹp và niềm vui khi ở trên tháp với việc thường nhật và sức lực cần có."
+ },
+ "lesen-b2-12": {
+  "en": "Distinguish the company’s stated aim from the worker’s personal experience.",
+  "vi": "Phân biệt mục tiêu doanh nghiệp công bố với trải nghiệm của người lao động."
+ },
+ "lesen-b2-13": {
+  "en": "Identify how everyday observations and other people’s comments explain Loriot’s appeal.",
+  "vi": "Những quan sát thường ngày và nhận xét của người khác giúp hiểu lối hài hước này thế nào?"
+ },
+ "lesen-b2-14": {
+  "en": "Trace the changes in the market business and explain why recruiting new sellers is difficult.",
+  "vi": "Công việc ở chợ đã thay đổi ra sao và việc tuyển người gặp trở ngại gì?"
+ },
+ "lesen-b2-15": {
+  "en": "Compare audience, rules and scoring across the card games in the article.",
+  "vi": "So sánh người chơi, luật và cách tính điểm của từng trò bài."
+ },
+ "lesen-b2-16": {
+  "en": "Separate the narrator’s taste from the marketing explanation for large eyes.",
+  "vi": "Phân biệt sở thích của người kể với cách giới tiếp thị lý giải sức hút của thú bông."
+ },
+ "lesen-b2-17": {
+  "en": "Compare Alice’s language choices with the researchers’ claims about bilingualism.",
+  "vi": "So sánh cách Alice chọn ngôn ngữ với nhận xét của các nhà nghiên cứu về song ngữ."
+ }
+}

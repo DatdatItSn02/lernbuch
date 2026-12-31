@@ -1,0 +1,4872 @@
+{
+ "lw-k01a-grammatik": [
+  {
+   "title": {
+    "en": "Sie or du?",
+    "vi": "Sie hay du?"
+   },
+   "rule": {
+    "en": "If unsure, start with polite Sie. Use du for one familiar person and ihr when addressing a group informally.",
+    "vi": "Nếu chưa rõ cách xưng hô, hãy bắt đầu bằng Sie. Dùng du với một người thân quen và ihr với nhiều người thân quen."
+   },
+   "examples": [
+    {
+     "de": "Wie heißen Sie?",
+     "gloss": {
+      "en": "What’s your name? (formal)",
+      "vi": "Anh/chị tên gì ạ?"
+     }
+    },
+    {
+     "de": "Wie heißt du?",
+     "gloss": {
+      "en": "What’s your name? (informal)",
+      "vi": "Bạn tên gì?"
+     }
+    },
+    {
+     "de": "Und wie heißt ihr beiden?",
+     "gloss": {
+      "en": "And what are your names?",
+      "vi": "Còn hai bạn tên gì?"
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Position of the verb",
+    "vi": "Vị trí động từ"
+   },
+   "rule": {
+    "en": "In a standard statement or direct question beginning with a question word, the finite verb comes second. A whole phrase can fill the first position.",
+    "vi": "Trong câu kể chính thông thường và câu hỏi trực tiếp mở đầu bằng từ hỏi, động từ đã chia đứng thứ hai. Cả một cụm có thể chiếm vị trí đầu."
+   },
+   "examples": [
+    {
+     "de": "Mein neuer Kollege heißt Ben.",
+     "gloss": {
+      "en": "My new colleague’s name is Ben.",
+      "vi": "Đồng nghiệp mới của tôi tên Ben."
+     }
+    },
+    {
+     "de": "Wie heißt dein Kollege?",
+     "gloss": {
+      "en": "What’s your colleague’s name?",
+      "vi": "Đồng nghiệp của bạn tên gì?"
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Giving your name",
+    "vi": "Nói tên"
+   },
+   "rule": {
+    "en": "Introduce yourself with ich heiße or ich bin. The forms of sein include ich bin, du bist and er ist.",
+    "vi": "Dùng ich heiße hoặc ich bin để giới thiệu. Sein đổi thành bin, bist, ist tùy người."
+   },
+   "examples": [
+    {
+     "de": "Ich bin Lina. Bist du Paul?",
+     "gloss": {
+      "en": "I’m Lina. Are you Paul?",
+      "vi": "Mình là Lina. Bạn là Paul à?"
+     }
+    },
+    {
+     "de": "Das ist mein Kollege Ben.",
+     "gloss": {
+      "en": "This is my colleague Ben.",
+      "vi": "Đây là đồng nghiệp của tôi, Ben."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k01b-grammatik": [
+  {
+   "title": {
+    "en": "Who does Sie refer to?",
+    "vi": "Đại từ"
+   },
+   "rule": {
+    "en": "At the start of a sentence, Sie can mean she, they or formal you. Check the verb and the context.",
+    "vi": "Sie ở đầu câu có thể là cô ấy, họ hoặc cách gọi lịch sự. Xem động từ và ngữ cảnh."
+   },
+   "examples": [
+    {
+     "de": "Sie kommt aus Wien.",
+     "gloss": {
+      "en": "She’s from Vienna.",
+      "vi": "Cô ấy đến từ Viên."
+     }
+    },
+    {
+     "de": "Frau Koch, kommen Sie auch aus Wien?",
+     "gloss": {
+      "en": "Are you from Vienna too, Ms Koch?",
+      "vi": "Bà Koch cũng đến từ Viên ạ?"
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Matching the verb to the subject",
+    "vi": "Chia động từ"
+   },
+   "rule": {
+    "en": "Compare ich wohne, du wohnst and er wohnt. In sprechen, e changes to i with du and er, sie or es.",
+    "vi": "Với wohnen, dùng ich wohne, du wohnst, er wohnt. Sprechen đổi e thành i ở du và er, sie, es."
+   },
+   "examples": [
+    {
+     "de": "Ich spreche Deutsch. Sprichst du auch Deutsch?",
+     "gloss": {
+      "en": "I speak German. Do you speak German too?",
+      "vi": "Mình nói tiếng Đức. Bạn cũng nói tiếng Đức à?"
+     }
+    },
+    {
+     "de": "Er spricht Deutsch und Spanisch.",
+     "gloss": {
+      "en": "He speaks German and Spanish.",
+      "vi": "Anh ấy nói tiếng Đức và tiếng Tây Ban Nha."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Wo or woher?",
+    "vi": "Wo hay woher?"
+   },
+   "rule": {
+    "en": "Wo asks for a location. Woher asks about origin. Compare in der Schweiz with aus der Schweiz.",
+    "vi": "Wo hỏi địa điểm, woher hỏi nơi xuất phát. Nhớ aus der Schweiz và in der Schweiz."
+   },
+   "examples": [
+    {
+     "de": "Woher kommst du? Ich komme aus der Schweiz.",
+     "gloss": {
+      "en": "Where are you from? I’m from Switzerland.",
+      "vi": "Bạn đến từ đâu? Mình đến từ Thụy Sĩ."
+     }
+    },
+    {
+     "de": "Wo wohnst du jetzt? Ich wohne jetzt in Leipzig.",
+     "gloss": {
+      "en": "Where do you live now? I live in Leipzig now.",
+      "vi": "Giờ bạn sống ở đâu? Mình đang sống ở Leipzig."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k01c-grammatik": [
+  {
+   "title": {
+    "en": "Spelling out a name",
+    "vi": "Đánh vần"
+   },
+   "rule": {
+    "en": "Say each letter by name. The letter ß is called Eszett. In Straße and heißen it represents a voiceless s after a long vowel or a diphthong.",
+    "vi": "Đọc tên từng chữ cái. ß có tên là Eszett. Trong Straße và heißen, ß ghi âm s vô thanh sau nguyên âm dài hoặc nguyên âm đôi."
+   },
+   "examples": [
+    {
+     "de": "Wie schreibt man den Nachnamen Weiß?",
+     "gloss": {
+      "en": "How do you spell the surname Weiß?",
+      "vi": "Họ Weiß viết thế nào ạ?"
+     }
+    },
+    {
+     "de": "Schreibt man das mit ss oder mit ß?",
+     "gloss": {
+      "en": "Do you spell that with ss or ß?",
+      "vi": "Từ ấy viết bằng ss hay ß?"
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Yes-or-no questions",
+    "vi": "Câu hỏi có hoặc không"
+   },
+   "rule": {
+    "en": "Start with the finite verb, then the subject. This lets the other person confirm or deny the information.",
+    "vi": "Đưa động từ chia lên đầu, sau đó là chủ ngữ."
+   },
+   "examples": [
+    {
+     "de": "Wohnen Sie seit Mai in Köln?",
+     "gloss": {
+      "en": "Have you been living in Cologne since May?",
+      "vi": "Anh/chị sống ở Köln từ tháng Năm đến giờ ạ?"
+     }
+    },
+    {
+     "de": "Sprichst du schon ein bisschen Deutsch?",
+     "gloss": {
+      "en": "Can you speak a little German yet?",
+      "vi": "Bạn đã nói được một chút tiếng Đức chưa?"
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Where to put nicht",
+    "vi": "Đặt nicht"
+   },
+   "rule": {
+    "en": "To negate a place, put nicht before the location phrase. In short clauses with nothing else following, nicht often comes at the end.",
+    "vi": "Phủ định địa điểm thì đặt nicht trước cụm chỉ nơi. Với câu đơn không có cụm theo sau, nicht thường ở cuối."
+   },
+   "examples": [
+    {
+     "de": "Ich wohne nicht in Bonn, sondern in Köln.",
+     "gloss": {
+      "en": "I live in Cologne, not Bonn.",
+      "vi": "Tôi sống ở Köln, chứ không phải Bonn."
+     }
+    },
+    {
+     "de": "Ich komme heute nicht.",
+     "gloss": {
+      "en": "I’m not coming today.",
+      "vi": "Hôm nay mình không đến."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Hearing numbers",
+    "vi": "Nghe số"
+   },
+   "rule": {
+    "en": "Listen for the different endings in -zehn and -zig. You can clarify a telephone number by reading it digit by digit.",
+    "vi": "Phân biệt đuôi -zehn và -zig. Khi đọc số liên lạc, có thể tách từng chữ số."
+   },
+   "examples": [
+    {
+     "de": "Meinen Sie vierzehn oder vierzig?",
+     "gloss": {
+      "en": "Do you mean fourteen or forty?",
+      "vi": "Ý anh/chị là mười bốn hay bốn mươi ạ?"
+     }
+    },
+    {
+     "de": "Meine Nummer endet auf null sieben.",
+     "gloss": {
+      "en": "My number ends in zero seven.",
+      "vi": "Số của tôi có hai chữ số cuối là không, bảy."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k02a-grammatik": [
+  {
+   "title": {
+    "en": "Age and numbers",
+    "vi": "Tuổi và số đếm"
+   },
+   "rule": {
+    "en": "Use sein for age and haben for having children. In 24, say the units first and link them to the tens with und.",
+    "vi": "Khi nói tuổi dùng sein, khi nói có con dùng haben. Số 24 đọc hàng đơn vị trước rồi nối với hàng chục bằng und."
+   },
+   "examples": [
+    {
+     "de": "Ich bin vierundzwanzig Jahre alt und habe zwei Kinder.",
+     "gloss": {
+      "en": "I’m twenty-four and have two children.",
+      "vi": "Tôi 24 tuổi và có hai con."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k02b-grammatik": [
+  {
+   "title": {
+    "en": "Possession",
+    "vi": "Chọn từ sở hữu"
+   },
+   "rule": {
+    "en": "Choose sein- or ihr- according to the owner, then the ending according to the noun and its case. For Lea, compare ihr Bruder with ihre Schwester.",
+    "vi": "Chọn sein- hay ihr- theo người sở hữu, rồi chọn đuôi theo giống, số và cách của danh từ. Khi nói về Lea, so sánh ihr Bruder với ihre Schwester."
+   },
+   "examples": [
+    {
+     "de": "Das ist Lea. Ihr Bruder wohnt in Bonn, ihre Schwester in Essen.",
+     "gloss": {
+      "en": "This is Lea. Her brother lives in Bonn and her sister in Essen.",
+      "vi": "Đây là Lea. Anh trai cô ấy sống ở Bonn, còn chị gái sống ở Essen."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k02c-grammatik": [
+  {
+   "title": {
+    "en": "Jobs and employers",
+    "vi": "Nghề và nơi làm"
+   },
+   "rule": {
+    "en": "Use als for the job and bei for the employer. Arbeiten inserts e before -st and -t in du arbeitest and er arbeitet.",
+    "vi": "Dùng als trước tên nghề, bei trước tên đơn vị làm việc. Với arbeiten, chèn e trước đuôi -st hoặc -t, như du arbeitest và er arbeitet."
+   },
+   "examples": [
+    {
+     "de": "Arbeitest du noch als Verkäuferin bei derselben Firma?",
+     "gloss": {
+      "en": "Do you still work as a sales assistant for the same company?",
+      "vi": "Bạn vẫn làm nhân viên bán hàng ở cùng công ty đó à?"
+     }
+    },
+    {
+     "de": "Ich arbeite als Pfleger im Krankenhaus.",
+     "gloss": {
+      "en": "I work as a nurse in a hospital.",
+      "vi": "Tôi làm điều dưỡng ở bệnh viện."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k03a-grammatik": [
+  {
+   "title": {
+    "en": "Referring back to things",
+    "vi": "Nhắc lại đồ vật"
+   },
+   "rule": {
+    "en": "In subject position, use er, sie or es to match the noun’s grammatical gender. Use es for das Handy.",
+    "vi": "Dùng er, sie, es theo giống ngữ pháp của danh từ. Khi nhắc lại das Handy, dùng es dù đó là đồ vật."
+   },
+   "examples": [
+    {
+     "de": "Mein Handy ist noch da. Es liegt neben deiner Tasche.",
+     "gloss": {
+      "en": "My phone is still there. It’s next to your bag.",
+      "vi": "Điện thoại của mình vẫn ở đó. Nó nằm cạnh túi của bạn."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k03b-grammatik": [
+  {
+   "title": {
+    "en": "Negatives and replies",
+    "vi": "Phủ định và đáp lại"
+   },
+   "rule": {
+    "en": "Kein negates a noun that would otherwise have ein or no article. Use doch to contradict a negative question.",
+    "vi": "Kein phủ định danh từ dùng với ein hoặc không có mạo từ. Dùng doch để bác lại một câu hỏi phủ định."
+   },
+   "examples": [
+    {
+     "de": "Habt ihr keine Stühle mehr? Doch, zwei sind noch frei.",
+     "gloss": {
+      "en": "Have you run out of chairs? No, there are still two free.",
+      "vi": "Các bạn hết ghế rồi à? Vẫn còn chứ, còn hai ghế trống."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k03c-grammatik": [
+  {
+   "title": {
+    "en": "Descriptions and opinions",
+    "vi": "Miêu tả hay đánh giá"
+   },
+   "rule": {
+    "en": "An adjective describing the subject after sein or the object after finden has no ending. Before a noun it takes an ending.",
+    "vi": "Trong hai cách dùng này, tính từ đứng sau sein hoặc miêu tả tân ngữ của finden không nhận đuôi. Khi đứng trước danh từ, nó nhận đuôi tương ứng."
+   },
+   "examples": [
+    {
+     "de": "Ich finde den kleinen Tisch schön, aber der große ist zu teuer.",
+     "gloss": {
+      "en": "I like the small table, but the large one is too expensive.",
+      "vi": "Mình thấy chiếc bàn nhỏ đẹp, nhưng chiếc lớn thì đắt quá."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k04a-grammatik": [
+  {
+   "title": {
+    "en": "Direct objects",
+    "vi": "Nhận ra tân ngữ"
+   },
+   "rule": {
+    "en": "Ask what is being bought. In the masculine accusative, ein becomes einen. Feminine eine and neuter ein keep their form.",
+    "vi": "Hỏi người nói mua gì. Ở Akkusativ, ein của giống đực đổi thành einen. Giống cái eine và giống trung ein giữ nguyên."
+   },
+   "examples": [
+    {
+     "de": "Ich kaufe einen Salat, eine Gurke und ein Brot.",
+     "gloss": {
+      "en": "I’m buying a salad, a cucumber and a loaf of bread.",
+      "vi": "Tôi mua một phần salad, một quả dưa chuột và một ổ bánh mì."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k04b-grammatik": [
+  {
+   "title": {
+    "en": "Preferences and orders",
+    "vi": "Thích hay muốn gọi"
+   },
+   "rule": {
+    "en": "Ich mag expresses a preference. Ich möchte states what you would like now. Use gern with an activity you enjoy.",
+    "vi": "Ich mag nói sở thích. Ich möchte dùng để yêu cầu một món ngay lúc này. Với hành động, dùng động từ và gern."
+   },
+   "examples": [
+    {
+     "de": "Ich mag Kaffee, aber jetzt möchte ich lieber einen Tee.",
+     "gloss": {
+      "en": "I like coffee, but right now I’d rather have some tea.",
+      "vi": "Mình thích cà phê, nhưng lúc này mình muốn uống trà hơn."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k04c-grammatik": [
+  {
+   "title": {
+    "en": "Ordering politely",
+    "vi": "Gọi món và đáp lời"
+   },
+   "rule": {
+    "en": "The item after ich hätte gern takes the accusative, just as it does after nehmen. For one serving say einen Salat. At the end of an order, bitte means please.",
+    "vi": "Sau ich hätte gern, tên món ăn ở Akkusativ như sau nehmen. Khi gọi một suất salad, dùng einen Salat. Bitte ở cuối lời gọi món giúp câu lịch sự hơn."
+   },
+   "examples": [
+    {
+     "de": "Ich hätte gern einen Salat ohne Zwiebeln und dazu ein Wasser, bitte.",
+     "gloss": {
+      "en": "I’d like a salad without onions and some water with it, please.",
+      "vi": "Cho tôi một phần salad không hành tây và một ly nước lọc với ạ."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k05a-grammatik": [
+  {
+   "title": {
+    "en": "Times and intervals",
+    "vi": "Giờ, thứ và khoảng giờ"
+   },
+   "rule": {
+    "en": "Use um for a clock time, am for a day and von … bis for a time range. Halb neun means half past eight.",
+    "vi": "Um chỉ giờ cụ thể, am chỉ thứ. Sau von có thể dùng bis để nêu thời điểm kết thúc. Halb neun là 8 giờ 30."
+   },
+   "examples": [
+    {
+     "de": "Am Mittwoch bin ich von halb neun bis elf im Büro.",
+     "gloss": {
+      "en": "On Wednesday I’ll be in the office from half past eight until eleven.",
+      "vi": "Thứ Tư tôi ở văn phòng từ tám giờ rưỡi đến mười một giờ."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k05b-grammatik": [
+  {
+   "title": {
+    "en": "Separable verbs",
+    "vi": "Động từ tách"
+   },
+   "rule": {
+    "en": "In a statement, the finite verb comes second and the prefix moves to the end. After müssen, use the complete infinitive at the end.",
+    "vi": "Câu kể đặt phần đã chia ở vị trí thứ hai. Khi có müssen, động từ tách trở lại nguyên mẫu ở cuối."
+   },
+   "examples": [
+    {
+     "de": "Morgen stehe ich früh auf. Am Sonntag muss ich auch früh aufstehen.",
+     "gloss": {
+      "en": "I’m getting up early tomorrow. I have to get up early on Sunday too.",
+      "vi": "Mai mình dậy sớm. Chủ nhật mình cũng phải dậy sớm."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k05c-grammatik": [
+  {
+   "title": {
+    "en": "Dates and object pronouns",
+    "vi": "Ngày và đại từ"
+   },
+   "rule": {
+    "en": "After am, the day is an ordinal ending in -en. The person you phone or pick up takes the accusative, such as mich, dich or ihn.",
+    "vi": "Am đi với số thứ tự có đuôi -en. Khi nói ai được gọi hoặc được đón, dùng mich, dich, ihn…"
+   },
+   "examples": [
+    {
+     "de": "Am dritten Mai komme ich an. Holst du mich am Bahnhof ab?",
+     "gloss": {
+      "en": "I arrive on 3 May. Will you pick me up at the station?",
+      "vi": "Mình sẽ đến ngày 3 tháng 5. Bạn đón mình ở ga nhé?"
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k06a-grammatik": [
+  {
+   "title": {
+    "en": "Ability and degree",
+    "vi": "Khả năng và mức độ"
+   },
+   "rule": {
+    "en": "Conjugate können and place the main verb at the end. Nicht gut means not well, while gar nicht means not at all.",
+    "vi": "Chia können theo chủ ngữ. Động từ chính giữ dạng nguyên mẫu ở cuối. Nicht gut là không giỏi, còn gar nicht là hoàn toàn không làm được."
+   },
+   "examples": [
+    {
+     "de": "Ich kann noch nicht gut schwimmen, aber ich kann schon ein bisschen tauchen.",
+     "gloss": {
+      "en": "I can’t swim very well yet, but I can already dive a little.",
+      "vi": "Mình bơi chưa giỏi, nhưng đã lặn được một chút rồi."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k06b-grammatik": [
+  {
+   "title": {
+    "en": "Suggestion or obligation?",
+    "vi": "Rủ hay bắt buộc"
+   },
+   "rule": {
+    "en": "Wollen wir …? suggests an activity. Müssen wir …? asks if it is necessary. Both leave the main verb at the end.",
+    "vi": "Wollen wir …? là lời rủ. Müssen wir …? hỏi có bắt buộc không. Cả hai đều đặt động từ chính cuối câu."
+   },
+   "examples": [
+    {
+     "de": "Wollen wir zu Fuß gehen oder müssen wir den Bus nehmen?",
+     "gloss": {
+      "en": "Shall we walk or do we have to take the bus?",
+      "vi": "Mình đi bộ nhé, hay phải đi xe buýt?"
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k06c-grammatik": [
+  {
+   "title": {
+    "en": "Forbidden or optional?",
+    "vi": "Cấm hay không bắt buộc"
+   },
+   "rule": {
+    "en": "Nicht dürfen means something is forbidden. Nicht müssen means it is unnecessary. The general pronoun man takes a singular verb.",
+    "vi": "Nicht dürfen là không được phép. Nicht müssen là không bắt buộc. Man chỉ người nói chung và đi với động từ số ít."
+   },
+   "examples": [
+    {
+     "de": "Hier darf man nicht parken. Auf dem Parkplatz nebenan muss man nicht bezahlen.",
+     "gloss": {
+      "en": "You mustn’t park here. You don’t have to pay in the car park next door.",
+      "vi": "Ở đây cấm đỗ xe. Bãi bên cạnh thì không phải trả tiền."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k07a-grammatik": [
+  {
+   "title": {
+    "en": "What is there?",
+    "vi": "Trong nhà có gì"
+   },
+   "rule": {
+    "en": "Es gibt takes an accusative object even in the plural. If the thing itself is the subject, choose ist or sind to match it.",
+    "vi": "Es gibt đi với Akkusativ kể cả khi vật ở số nhiều. Muốn lấy vật làm chủ ngữ thì dùng ist hoặc sind."
+   },
+   "examples": [
+    {
+     "de": "Im Haus gibt es einen Aufzug. Zwei Waschmaschinen sind im Keller.",
+     "gloss": {
+      "en": "The building has a lift. There are two washing machines in the basement.",
+      "vi": "Tòa nhà có thang máy. Dưới tầng hầm có hai máy giặt."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k07b-grammatik": [
+  {
+   "title": {
+    "en": "Location or destination?",
+    "vi": "Vị trí và đích đến"
+   },
+   "rule": {
+    "en": "With auf, use the dative for a location and the accusative for a destination. Moving around on one surface still counts as a location.",
+    "vi": "Với auf, dùng Dativ cho vị trí và Akkusativ cho đích đến. Đi qua lại trên cùng mặt bàn vẫn là hoạt động diễn ra tại một vị trí."
+   },
+   "examples": [
+    {
+     "de": "Die Katze läuft auf dem Tisch hin und her. Dann springt sie auf den Stuhl.",
+     "gloss": {
+      "en": "The cat walks back and forth on the table. Then it jumps onto the chair.",
+      "vi": "Con mèo đi qua đi lại trên bàn. Sau đó nó nhảy lên ghế."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k07c-grammatik": [
+  {
+   "title": {
+    "en": "Reading a rental listing",
+    "vi": "Đọc tin thuê nhà"
+   },
+   "rule": {
+    "en": "Kaltmiete is the basic rent. Inklusive signals something included. The abbreviation zzgl. signals an extra charge.",
+    "vi": "Kaltmiete là tiền thuê cơ bản. Khi thấy inklusive hoặc zzgl., xác định khoản nào đã tính và khoản nào phải cộng thêm."
+   },
+   "examples": [
+    {
+     "de": "Sind die Heizkosten schon in der Miete enthalten oder kommen sie noch dazu?",
+     "gloss": {
+      "en": "Is heating included in the rent or does it cost extra?",
+      "vi": "Tiền sưởi đã tính vào tiền thuê nhà hay phải trả thêm ạ?"
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k08a-grammatik": [
+  {
+   "title": {
+    "en": "Opposite a place",
+    "vi": "Sau gegenüber"
+   },
+   "rule": {
+    "en": "Gegenüber can precede or follow a dative noun. With pronouns it usually comes second, as in mir gegenüber.",
+    "vi": "Gegenüber có thể đứng trước hoặc sau danh từ ở Dativ. Với đại từ, thường đặt sau. Mir gegenüber nghĩa là đối diện tôi."
+   },
+   "examples": [
+    {
+     "de": "Die Bank liegt dem Rathaus gegenüber, gleich neben der Apotheke.",
+     "gloss": {
+      "en": "The bank is opposite the town hall, right next to the pharmacy.",
+      "vi": "Ngân hàng đối diện tòa thị chính, ngay cạnh hiệu thuốc."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k08b-grammatik": [
+  {
+   "title": {
+    "en": "Giving directions",
+    "vi": "Chỉ đường"
+   },
+   "rule": {
+    "en": "For a polite instruction, put the verb before Sie. With du, you can use geh. Zum means zu dem and zur means zu der.",
+    "vi": "Khi ra chỉ dẫn lịch sự, đặt động từ trước Sie. Với du, có thể dùng geh. Zum là zu dem, zur là zu der."
+   },
+   "examples": [
+    {
+     "de": "Gehen Sie bis zur Ampel und biegen Sie dort rechts ab.",
+     "gloss": {
+      "en": "Go as far as the traffic lights and turn right there.",
+      "vi": "Anh/chị đi đến đèn giao thông rồi rẽ phải ở đó."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k08c-grammatik": [
+  {
+   "title": {
+    "en": "Travel and destinations",
+    "vi": "Phương tiện và đích đến"
+   },
+   "rule": {
+    "en": "Mit introduces the means of transport. Use nach with city names without an article. The separable prefixes in abfahren and umsteigen come last here.",
+    "vi": "Mit chỉ phương tiện, nach đi với tên thành phố không có mạo từ. Trong hai câu này, phần tách của abfahren và umsteigen nằm cuối câu."
+   },
+   "examples": [
+    {
+     "de": "Der Zug fährt um neun ab. In Mainz steigen wir in den Bus um.",
+     "gloss": {
+      "en": "The train leaves at nine. In Mainz we change to a bus.",
+      "vi": "Tàu khởi hành lúc chín giờ. Đến Mainz, chúng tôi chuyển sang xe buýt."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k09a-grammatik": [
+  {
+   "title": {
+    "en": "Adjective endings",
+    "vi": "Đuôi tính từ"
+   },
+   "rule": {
+    "en": "In the masculine accusative, the adjective ends in -en after den or einen. For a neuter noun compare ein weißes Hemd and das weiße Hemd.",
+    "vi": "Ở Akkusativ giống đực, sau einen và den đều là -en. Với das Hemd, so sánh ein weißes Hemd và das weiße Hemd."
+   },
+   "examples": [
+    {
+     "de": "Ich nehme den blauen Pullover und ein weißes Hemd.",
+     "gloss": {
+      "en": "I’ll take the blue jumper and a white shirt.",
+      "vi": "Tôi lấy chiếc áo len xanh dương đó và một chiếc sơ mi trắng."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k09b-grammatik": [
+  {
+   "title": {
+    "en": "What is the subject?",
+    "vi": "Vật nào làm chủ ngữ?"
+   },
+   "rule": {
+    "en": "With gefallen, the thing liked is the subject. Plural shoes take gefallen. Use als after a comparative such as besser.",
+    "vi": "Hỏi Was gefällt dir? để tìm vật được thích. Giày số nhiều dùng gefallen. Với so sánh hơn, nối hai vế bằng als."
+   },
+   "examples": [
+    {
+     "de": "Die braunen Schuhe gefallen mir besser als die schwarzen.",
+     "gloss": {
+      "en": "I like the brown shoes better than the black ones.",
+      "vi": "Mình thích đôi giày màu nâu hơn đôi màu đen."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k09c-grammatik": [
+  {
+   "title": {
+    "en": "Asking for another size",
+    "vi": "Đổi cỡ và thay danh từ"
+   },
+   "rule": {
+    "en": "Für takes the accusative. When referring back to a coat as an object, replace den Mantel with ihn. For die Jacke use sie.",
+    "vi": "Sau für dùng Akkusativ. Khi nhắc lại der Mantel làm tân ngữ, đổi thành ihn. Với die Jacke dùng sie."
+   },
+   "examples": [
+    {
+     "de": "Der Mantel ist zu eng für mich. Haben Sie ihn eine Nummer größer?",
+     "gloss": {
+      "en": "This coat is too tight for me. Do you have it one size up?",
+      "vi": "Áo khoác này hơi chật với tôi. Anh/chị có cỡ lớn hơn một số không?"
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k10a-grammatik": [
+  {
+   "title": {
+    "en": "Talking about pain",
+    "vi": "Nói chỗ bị đau"
+   },
+   "rule": {
+    "en": "The body part determines tut or tun. The person in pain is in the dative, such as mir, dir or Ihnen. With haben, use a noun such as Kopfschmerzen.",
+    "vi": "Bộ phận bị đau quyết định dùng tut hay tun. Người thấy đau ở Dativ, chẳng hạn mir, dir hoặc Ihnen. Với haben, có thể dùng danh từ như Kopfschmerzen."
+   },
+   "examples": [
+    {
+     "de": "Mir tut der Kopf weh. Meiner Schwester tun die Füße weh. Sie hat auch Rückenschmerzen.",
+     "gloss": {
+      "en": "My head hurts. My sister’s feet hurt and she has back pain too.",
+      "vi": "Tôi bị đau đầu. Chị tôi đau hai bàn chân và còn bị đau lưng nữa."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k10b-grammatik": [
+  {
+   "title": {
+    "en": "Duration and instructions",
+    "vi": "Thời gian và lời dặn"
+   },
+   "rule": {
+    "en": "Seit wann asks when an ongoing condition began. Wie oft asks how frequently. Sollen can report what someone has told you to do.",
+    "vi": "Seit wann hỏi tình trạng bắt đầu từ khi nào. Wie oft hỏi tần suất. Sollen có thể thuật lại lời người khác dặn."
+   },
+   "examples": [
+    {
+     "de": "Seit Montag bin ich zu Hause. Ich soll mich am Freitag wieder melden.",
+     "gloss": {
+      "en": "I’ve been at home since Monday. I was asked to get back in touch on Friday.",
+      "vi": "Tôi ở nhà từ thứ Hai. Người ta dặn tôi liên hệ lại vào thứ Sáu."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k10c-grammatik": [
+  {
+   "title": {
+    "en": "Two uses of gegen",
+    "vi": "Hai nghĩa của gegen"
+   },
+   "rule": {
+    "en": "Etwas gegen Husten means a remedy for a cough. Allergisch gegen identifies an allergy trigger. Both take the accusative.",
+    "vi": "Etwas gegen Husten nghĩa là thứ giúp giảm ho. Allergisch gegen lại chỉ tác nhân gây dị ứng. Cả hai dùng Akkusativ."
+   },
+   "examples": [
+    {
+     "de": "Ich suche etwas gegen Husten. Ich bin gegen diesen Wirkstoff allergisch.",
+     "gloss": {
+      "en": "I’m looking for something for a cough. I’m allergic to this active ingredient.",
+      "vi": "Tôi cần tìm thứ gì đó trị ho. Tôi dị ứng với hoạt chất này."
+     }
+    },
+    {
+     "de": "Ich bin gegen Nüsse allergisch. Sind in dem Kuchen Nüsse?",
+     "gloss": {
+      "en": "I’m allergic to nuts. Does this cake contain any nuts?",
+      "vi": "Tôi dị ứng với các loại hạt. Trong bánh này có hạt không ạ?"
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k11a-grammatik": [
+  {
+   "title": {
+    "en": "State or change?",
+    "vi": "Hiện trạng và thay đổi"
+   },
+   "rule": {
+    "en": "Es ist kalt describes the cold. Es wird kalt means it is getting cold. Keep es even if a time phrase comes first.",
+    "vi": "Es ist kalt miêu tả trời đang lạnh. Es wird kalt nhấn mạnh trời chuyển lạnh. Dù đưa thời gian lên đầu vẫn giữ es."
+   },
+   "examples": [
+    {
+     "de": "Heute ist es noch warm, aber morgen wird es deutlich kälter.",
+     "gloss": {
+      "en": "It’s still warm today, but tomorrow will be noticeably colder.",
+      "vi": "Hôm nay trời vẫn ấm, nhưng ngày mai sẽ lạnh hơn hẳn."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k11b-grammatik": [
+  {
+   "title": {
+    "en": "Describing a trip",
+    "vi": "Kể chuyến đi"
+   },
+   "rule": {
+    "en": "Fahren takes sein when the subject travels somewhere. Use haben for buchen, kaufen and mieten. The participle finishes each main clause here.",
+    "vi": "Khi chủ ngữ di chuyển tới nơi khác bằng phương tiện, fahren đi với sein. Các động từ buchen, kaufen và mieten dùng haben. Trong ví dụ, mỗi vế kết thúc bằng phân từ."
+   },
+   "examples": [
+    {
+     "de": "Wir sind nach Wien gefahren und haben dort ein Zimmer gemietet.",
+     "gloss": {
+      "en": "We travelled to Vienna and rented a room there.",
+      "vi": "Chúng tôi đã đến Viên và thuê một phòng ở đó."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k11c-grammatik": [
+  {
+   "title": {
+    "en": "Experience and timing",
+    "vi": "Trải nghiệm và thời hạn"
+   },
+   "rule": {
+    "en": "Schon einmal asks about previous experience. Noch nie means never before. Bis wann asks for a deadline and ab wann for a starting point.",
+    "vi": "Schon einmal hỏi đã từng chưa. Noch nie là chưa bao giờ. Bis wann hỏi hạn cuối, ab wann hỏi thời điểm bắt đầu."
+   },
+   "examples": [
+    {
+     "de": "Waren Sie schon einmal bei uns?",
+     "gloss": {
+      "en": "Have you been here before?",
+      "vi": "Anh/chị đã từng đến chỗ chúng tôi chưa ạ?"
+     }
+    },
+    {
+     "de": "Ich war noch nie in Bonn. Ab wann ist das Zimmer frei?",
+     "gloss": {
+      "en": "I’ve never been to Bonn. When is the room available from?",
+      "vi": "Tôi chưa từng đến Bonn. Phòng trống từ khi nào ạ?"
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k12a-grammatik": [
+  {
+   "title": {
+    "en": "Giving reasons",
+    "vi": "Đưa lý do"
+   },
+   "rule": {
+    "en": "Weil moves the finite verb to the end. Denn is followed by ordinary main-clause order. Separate the clauses with a comma.",
+    "vi": "Weil đưa động từ chia về cuối. Sau denn vẫn dùng trật tự câu chính. Giữ dấu phẩy giữa hai mệnh đề."
+   },
+   "examples": [
+    {
+     "de": "Ich gehe früher, weil ich einen Termin habe. Ich gehe früher, denn ich habe einen Termin.",
+     "gloss": {
+      "en": "Both sentences mean “I’m leaving early because I have an appointment.”",
+      "vi": "Cả hai câu đều có nghĩa “Tôi về sớm vì có hẹn”."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k12b-grammatik": [
+  {
+   "title": {
+    "en": "Different kinds of knowing",
+    "vi": "Biết gì và biết làm gì"
+   },
+   "rule": {
+    "en": "Kennen means being familiar with someone or something. Wissen concerns facts. Können with an infinitive expresses ability.",
+    "vi": "Kennen đi với người hoặc sự vật. Wissen thường dẫn thông tin. Können với nguyên mẫu diễn đạt khả năng thực hiện."
+   },
+   "examples": [
+    {
+     "de": "Ich kenne die Regel und weiß, wie sie funktioniert, aber ich kann sie noch nicht erklären.",
+     "gloss": {
+      "en": "I know the rule and how it works, but I can’t explain it yet.",
+      "vi": "Mình biết quy tắc và hiểu cách dùng, nhưng vẫn chưa giải thích được."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k12c-grammatik": [
+  {
+   "title": {
+    "en": "Indirect questions",
+    "vi": "Kiểm tra trật tự từ"
+   },
+   "rule": {
+    "en": "Compare a direct yes-or-no question with an indirect one. After ob, the finite verb comes last even if the main clause is a question.",
+    "vi": "So sánh câu hỏi có hoặc không với câu hỏi gián tiếp. Sau ob, động từ chia xuống cuối, kể cả khi câu chính là câu hỏi."
+   },
+   "examples": [
+    {
+     "de": "Fährt der Zug heute?",
+     "gloss": {
+      "en": "Is the train running today?",
+      "vi": "Hôm nay tàu có chạy không?"
+     }
+    },
+    {
+     "de": "Können Sie mir sagen, ob der Zug heute fährt?",
+     "gloss": {
+      "en": "Could you tell me whether the train is running today?",
+      "vi": "Anh/chị cho tôi hỏi hôm nay tàu có chạy không ạ?"
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k13a-grammatik": [
+  {
+   "title": {
+    "en": "After moving in",
+    "vi": "Kể sau khi chuyển nhà"
+   },
+   "rule": {
+    "en": "Einziehen in the sense of moving in takes sein. Auspacken takes haben. Both participles place ge- after the separable prefix.",
+    "vi": "Einziehen với nghĩa dọn vào dùng sein. Auspacken dùng haben. Cả hai phân từ đều có ge- đặt ngay sau tiền tố tách."
+   },
+   "examples": [
+    {
+     "de": "Wir sind am Freitag eingezogen und haben erst am Sonntag alles ausgepackt.",
+     "gloss": {
+      "en": "We moved in on Friday and didn’t finish unpacking until Sunday.",
+      "vi": "Chúng tôi dọn vào thứ Sáu, đến Chủ nhật mới dỡ hết đồ."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k13b-grammatik": [
+  {
+   "title": {
+    "en": "Two verbs after weil",
+    "vi": "Weil với hai động từ"
+   },
+   "rule": {
+    "en": "In a simple subordinate clause with a modal verb, put the infinitive before the finite modal. Keep a separable verb together in the infinitive.",
+    "vi": "Trong mệnh đề phụ ở hiện tại có động từ khuyết thiếu, đặt nguyên mẫu trước động từ khuyết thiếu đã chia. Động từ tách ở dạng nguyên mẫu viết liền."
+   },
+   "examples": [
+    {
+     "de": "Ich gehe früh ins Bett, weil ich morgen um fünf aufstehen muss.",
+     "gloss": {
+      "en": "I’m going to bed early because I have to get up at five tomorrow.",
+      "vi": "Mình đi ngủ sớm vì mai phải dậy lúc năm giờ."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k13c-grammatik": [
+  {
+   "title": {
+    "en": "Sequencing events",
+    "vi": "Nối các sự kiện"
+   },
+   "rule": {
+    "en": "When zuerst, dann or danach comes first in a statement, the finite verb precedes the subject. Use war or hatte for background information.",
+    "vi": "Sau zuerst, dann hoặc danach, đặt động từ chia trước chủ ngữ nếu từ nối đứng đầu. Dùng war hoặc hatte để tả bối cảnh."
+   },
+   "examples": [
+    {
+     "de": "Zuerst war es ganz still. Dann hat jemand an die Tür geklopft.",
+     "gloss": {
+      "en": "At first it was completely quiet. Then someone knocked on the door.",
+      "vi": "Lúc đầu im phăng phắc. Sau đó có người gõ cửa."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k14a-grammatik": [
+  {
+   "title": {
+    "en": "Position or placement?",
+    "vi": "Đặt hay đang nằm"
+   },
+   "rule": {
+    "en": "Legen means to lay something down. Liegen describes its position. With in, use the accusative for the destination and the dative for the resulting location.",
+    "vi": "Legen chỉ hành động đặt nằm. Liegen tả vị trí. Với in, dùng Akkusativ cho đích đặt và Dativ cho nơi đang nằm."
+   },
+   "examples": [
+    {
+     "de": "Ich lege das Buch ins Regal. Jetzt liegt es im Regal.",
+     "gloss": {
+      "en": "I put the book on the shelf. Now it’s lying on the shelf.",
+      "vi": "Mình đặt sách lên kệ. Bây giờ sách nằm trên kệ."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k14b-grammatik": [
+  {
+   "title": {
+    "en": "Here, from where or to where?",
+    "vi": "Ở đâu, từ đâu, đến đâu"
+   },
+   "rule": {
+    "en": "Hier means here, hierher means towards the speaker and dorthin means to that place. Woher asks where something comes from.",
+    "vi": "Hier là ở đây, hierher là về phía người nói, dorthin là tới chỗ đằng kia. Woher hỏi điểm xuất phát."
+   },
+   "examples": [
+    {
+     "de": "Komm bitte hierher und stell die Kiste dorthin, neben die Tür.",
+     "gloss": {
+      "en": "Please come over here and put the box over there, next to the door.",
+      "vi": "Bạn lại đây và đặt thùng đằng kia, cạnh cửa nhé."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k14c-grammatik": [
+  {
+   "title": {
+    "en": "Asking for help",
+    "vi": "Nhờ giúp đỡ"
+   },
+   "rule": {
+    "en": "Könnten Sie …? makes a polite request. If you cannot help immediately, say what you can do and give a specific time.",
+    "vi": "Könnten Sie …? là lời nhờ lịch sự. Đáp lại bằng việc có thể làm và thời gian cụ thể khi chưa giúp ngay được."
+   },
+   "examples": [
+    {
+     "de": "Könnten Sie kurz nachsehen?",
+     "gloss": {
+      "en": "Could you take a quick look?",
+      "vi": "Anh/chị kiểm tra giúp tôi một chút được không?"
+     }
+    },
+    {
+     "de": "Ich kann in zehn Minuten vorbeikommen.",
+     "gloss": {
+      "en": "I can stop by in ten minutes.",
+      "vi": "Mười phút nữa tôi có thể ghé qua."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k15a-grammatik": [
+  {
+   "title": {
+    "en": "Quantities and units",
+    "vi": "Lượng và đơn vị"
+   },
+   "rule": {
+    "en": "The food usually follows the unit directly. Ein paar counts a few items. Ein bisschen measures a small amount.",
+    "vi": "Sau đơn vị đo thường đặt ngay tên thực phẩm. Ein paar dùng cho vài thứ đếm được. Ein bisschen dùng cho một lượng nhỏ."
+   },
+   "examples": [
+    {
+     "de": "Wir brauchen zwei Kilo Kartoffeln, ein paar Eier und ein bisschen Salz.",
+     "gloss": {
+      "en": "We need two kilos of potatoes, a few eggs and a little salt.",
+      "vi": "Chúng ta cần hai ký khoai tây, vài quả trứng và một ít muối."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k15b-grammatik": [
+  {
+   "title": {
+    "en": "Leaving out a repeated noun",
+    "vi": "Nhắc lại vật đã biết"
+   },
+   "rule": {
+    "en": "In the accusative, replace einen Löffel with einen, eine Gabel with eine and ein Messer with eins. Use welche for an indefinite plural.",
+    "vi": "Với haben, thay einen Löffel bằng einen, eine Gabel bằng eine, ein Messer bằng eins. Số nhiều không xác định dùng welche."
+   },
+   "examples": [
+    {
+     "de": "Ich brauche noch ein Messer. Hier ist eins. Gabeln fehlen auch. Hast du noch welche?",
+     "gloss": {
+      "en": "I still need a knife. Here’s one. We’re short of forks too. Do you have any more?",
+      "vi": "Mình còn cần một con dao. Đây có một con. Cũng thiếu nĩa nữa. Bạn còn cái nào không?"
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k15c-grammatik": [
+  {
+   "title": {
+    "en": "Giving instructions in order",
+    "vi": "Hướng dẫn theo thứ tự"
+   },
+   "rule": {
+    "en": "Recipes often leave an infinitive at the end of each step. When addressing a friend directly, use imperatives such as schneide or gib.",
+    "vi": "Công thức thường viết nguyên mẫu cuối cụm. Khi hướng dẫn trực tiếp một người quen, dùng mệnh lệnh như schneide hoặc gib."
+   },
+   "examples": [
+    {
+     "de": "Zuerst die Zwiebel schneiden. Dann etwas Öl in die Pfanne geben.",
+     "gloss": {
+      "en": "First chop the onion. Then add a little oil to the pan.",
+      "vi": "Trước tiên cắt hành tây. Sau đó cho ít dầu vào chảo."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k16a-grammatik": [
+  {
+   "title": {
+    "en": "Applying for a job",
+    "vi": "Ứng tuyển"
+   },
+   "rule": {
+    "en": "With sich bewerben, bei plus dative identifies the employer and um plus accusative the job. Use seit with the present tense for experience that continues today.",
+    "vi": "Sich bewerben bei đi với đơn vị ở Dativ, um đi với vị trí ở Akkusativ. Khi nêu kinh nghiệm đang tiếp diễn dùng seit và hiện tại."
+   },
+   "examples": [
+    {
+     "de": "Ich bewerbe mich bei Ihnen um die Stelle als Verkäuferin.",
+     "gloss": {
+      "en": "I’m applying for the sales assistant position with your company.",
+      "vi": "Tôi ứng tuyển vào vị trí nhân viên bán hàng tại quý công ty."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k16b-grammatik": [
+  {
+   "title": {
+    "en": "Conditions at work",
+    "vi": "Điều kiện ở chỗ làm"
+   },
+   "rule": {
+    "en": "Wenn can mean when or if. The finite verb comes last in the wenn clause. If this clause comes first, start the main clause with its verb.",
+    "vi": "Wenn có thể là khi hoặc nếu. Động từ chia đứng cuối mệnh đề wenn. Nếu đặt mệnh đề này trước, câu chính mở bằng động từ."
+   },
+   "examples": [
+    {
+     "de": "Wenn du morgen später kommst, sag mir bitte vorher Bescheid.",
+     "gloss": {
+      "en": "If you’re coming later tomorrow, please let me know in advance.",
+      "vi": "Nếu mai bạn đến muộn hơn thì báo trước cho mình nhé."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k16c-grammatik": [
+  {
+   "title": {
+    "en": "Advice and suggestions",
+    "vi": "Khuyên và đề nghị"
+   },
+   "rule": {
+    "en": "Du solltest offers advice. Wir könnten suggests doing something together. Use the infinitive without zu after both.",
+    "vi": "Du solltest là lời khuyên. Wir könnten gợi ý cùng hành động. Sau hai dạng này dùng nguyên mẫu không có zu."
+   },
+   "examples": [
+    {
+     "de": "Du solltest mit der Chefin sprechen. Wir könnten auch zusammen zu ihr gehen.",
+     "gloss": {
+      "en": "You should talk to the manager. We could also go and see her together.",
+      "vi": "Bạn nên nói chuyện với sếp. Hai đứa mình cũng có thể cùng gặp cô ấy."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k17a-grammatik": [
+  {
+   "title": {
+    "en": "Reflexive pronouns",
+    "vi": "Phản thân"
+   },
+   "rule": {
+    "en": "The pronoun in sich beeilen changes with the person. With müssen, place it between the modal verb and the final infinitive.",
+    "vi": "Trong sich beeilen, đại từ thay đổi theo người. Khi có müssen, giữ đại từ bên trong khung câu, trước nguyên mẫu."
+   },
+   "examples": [
+    {
+     "de": "Ich muss mich beeilen. Beeilst du dich bitte auch?",
+     "gloss": {
+      "en": "I need to hurry. Could you hurry up too, please?",
+      "vi": "Mình phải nhanh lên. Bạn cũng nhanh lên giúp mình nhé?"
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k17b-grammatik": [
+  {
+   "title": {
+    "en": "Body parts and the dative",
+    "vi": "Người và bộ phận cơ thể"
+   },
+   "rule": {
+    "en": "In washing your hands, die Hände is the thing washed. Use mir for the person whose hands they are, instead of the direct object mich.",
+    "vi": "Khi rửa tay, die Hände là vật được rửa. Người thực hiện đồng thời là người có đôi tay, nên dùng mir thay cho mich."
+   },
+   "examples": [
+    {
+     "de": "Ich wasche mich. Vor dem Essen wasche ich mir die Hände.",
+     "gloss": {
+      "en": "I wash myself. Before eating, I wash my hands.",
+      "vi": "Mình đi rửa ráy. Trước khi ăn mình rửa tay."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k17c-grammatik": [
+  {
+   "title": {
+    "en": "Looking forward and being pleased",
+    "vi": "Mong chờ và vui vì"
+   },
+   "rule": {
+    "en": "Sich freuen auf looks forward to something. Sich freuen über expresses delight about something. Ask auf wen about a person and worauf about a thing.",
+    "vi": "Sich freuen auf diễn tả mong chờ, sich freuen über nêu điều khiến mình vui. Với giới từ auf, hỏi về người bằng auf wen và về sự việc bằng worauf."
+   },
+   "examples": [
+    {
+     "de": "Ich freue mich über deine Einladung und auf das Wiedersehen am Samstag.",
+     "gloss": {
+      "en": "I’m delighted about your invitation and look forward to seeing you again on Saturday.",
+      "vi": "Mình rất vui vì được bạn mời và mong đến thứ Bảy để gặp lại bạn."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k18a-grammatik": [
+  {
+   "title": {
+    "en": "Past obligations and permission",
+    "vi": "Kể điều phải làm"
+   },
+   "rule": {
+    "en": "Musste means had to. Durfte means was allowed to. Unlike müsste and dürfte, these past forms have no umlaut.",
+    "vi": "Musste là đã phải làm. Durfte là đã được phép. Khác với müsste và dürfte có dấu biến âm, hai dạng quá khứ này không có Umlaut."
+   },
+   "examples": [
+    {
+     "de": "Früher musste ich früh aufstehen, aber sonntags durfte ich ausschlafen.",
+     "gloss": {
+      "en": "I used to have to get up early, but on Sundays I was allowed to sleep in.",
+      "vi": "Trước đây mình phải dậy sớm, nhưng Chủ nhật thì được ngủ nướng."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k18b-grammatik": [
+  {
+   "title": {
+    "en": "A past period or repeated events?",
+    "vi": "Một lần hay lặp lại"
+   },
+   "rule": {
+    "en": "Use als for a single past occasion or period. Use wenn for repeated occasions, optionally with immer for emphasis.",
+    "vi": "Als chỉ một lần hoặc một giai đoạn đã qua. Wenn đi với sự kiện lặp lại, có thể thêm immer để nhấn mạnh."
+   },
+   "examples": [
+    {
+     "de": "Als ich in Köln wohnte, fuhr ich immer mit dem Rad, wenn das Wetter gut war.",
+     "gloss": {
+      "en": "When I lived in Cologne, I always cycled when the weather was good.",
+      "vi": "Hồi sống ở Köln, cứ khi nào trời đẹp là mình đi xe đạp."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k18c-grammatik": [
+  {
+   "title": {
+    "en": "Das and dass",
+    "vi": "Das và dass"
+   },
+   "rule": {
+    "en": "Das can be an article or a pronoun. Dass introduces the content of a statement or thought, with the finite verb at the end.",
+    "vi": "Das có thể đi trước danh từ hoặc thay cho vật. Dass nối một nội dung với câu chính. Trong mệnh đề dass, động từ chia ở cuối."
+   },
+   "examples": [
+    {
+     "de": "Ich glaube, dass das Buch noch auf deinem Tisch liegt.",
+     "gloss": {
+      "en": "I think the book is still on your desk.",
+      "vi": "Mình nghĩ cuốn sách vẫn nằm trên bàn bạn."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k19a-grammatik": [
+  {
+   "title": {
+    "en": "Giving someone something",
+    "vi": "Trao thứ gì cho ai"
+   },
+   "rule": {
+    "en": "The recipient takes the dative and the gift takes the accusative. When both are nouns, the recipient often comes first.",
+    "vi": "Dativ nêu người nhận, Akkusativ nêu vật. Nếu cả hai đều là danh từ, người nhận thường đứng trước vật."
+   },
+   "examples": [
+    {
+     "de": "Ich schenke meinem Bruder einen Gutschein für seinen Lieblingsladen.",
+     "gloss": {
+      "en": "I’m giving my brother a gift voucher for his favourite shop.",
+      "vi": "Tôi tặng anh trai một phiếu mua hàng ở cửa hàng anh ấy thích nhất."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k19b-grammatik": [
+  {
+   "title": {
+    "en": "Two object pronouns",
+    "vi": "Thứ tự hai đại từ"
+   },
+   "rule": {
+    "en": "When both objects are unstressed personal pronouns, the accusative usually precedes the dative. Die Karte becomes sie here.",
+    "vi": "Khi cả hai tân ngữ đều là đại từ không nhấn mạnh, thường đặt Akkusativ trước Dativ. Die Karte được thay bằng sie."
+   },
+   "examples": [
+    {
+     "de": "Ich habe die Karte dabei. Ich gebe sie dir gleich.",
+     "gloss": {
+      "en": "I’ve got the card with me. I’ll give it to you in a moment.",
+      "vi": "Mình có mang tấm thẻ theo. Mình đưa cho bạn ngay đây."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k19c-grammatik": [
+  {
+   "title": {
+    "en": "Congratulations and thanks",
+    "vi": "Chúc mừng và cảm ơn"
+   },
+   "rule": {
+    "en": "Gratulieren takes a dative person and zu for the occasion. Danken also takes the dative, with für introducing the reason.",
+    "vi": "Gratulieren đi với người ở Dativ và zu chỉ dịp. Danken cũng cần Dativ, còn lý do đi sau für."
+   },
+   "examples": [
+    {
+     "de": "Ich gratuliere dir zum Geburtstag und danke dir für die Einladung.",
+     "gloss": {
+      "en": "Happy birthday, and thank you for inviting me.",
+      "vi": "Chúc bạn sinh nhật vui vẻ và cảm ơn bạn đã mời mình."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k20a-grammatik": [
+  {
+   "title": {
+    "en": "Present wishes",
+    "vi": "Mong muốn ở hiện tại"
+   },
+   "rule": {
+    "en": "Use hätte gern to say what you would like to have, wäre gern for a desired state or place, and würde gern plus an infinitive for a desired action.",
+    "vi": "Hätte gern diễn tả điều đang muốn có. Wäre gern nói nơi hoặc trạng thái mong muốn. Muốn làm gì thì dùng würde gern với động từ nguyên mẫu."
+   },
+   "examples": [
+    {
+     "de": "Ich hätte gern mehr Zeit für meine Familie.",
+     "gloss": {
+      "en": "I’d like more time for my family.",
+      "vi": "Tôi muốn có nhiều thời gian hơn cho gia đình."
+     }
+    },
+    {
+     "de": "Ich wäre jetzt gern am Meer.",
+     "gloss": {
+      "en": "I wish I were by the sea right now.",
+      "vi": "Ước gì giờ này mình đang ở bên bờ biển."
+     }
+    },
+    {
+     "de": "Ich würde gern öfter mit dir schwimmen gehen.",
+     "gloss": {
+      "en": "I’d like to go swimming with you more often.",
+      "vi": "Mình muốn đi bơi cùng bạn thường xuyên hơn."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Changing the time frame",
+    "vi": "Đổi mốc thời gian"
+   },
+   "rule": {
+    "en": "In Ich hätte gern Zeit, gern is an adverb. Add the participle gehabt for a past wish about having time.",
+    "vi": "Trong Ich hätte gern Zeit, gern là trạng từ. Khi tiếc một việc đã qua, dùng hätte … gehabt."
+   },
+   "examples": [
+    {
+     "de": "Ich hätte gestern gern mehr Zeit gehabt.",
+     "gloss": {
+      "en": "I wish I’d had more time yesterday.",
+      "vi": "Giá mà hôm qua mình có nhiều thời gian hơn."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k20b-grammatik": [
+  {
+   "title": {
+    "en": "Negotiating a time",
+    "vi": "Thương lượng giờ hẹn"
+   },
+   "rule": {
+    "en": "Wie wäre es mit …? takes the dative. To suggest an entire action, use wenn with the finite verb at the end.",
+    "vi": "Wie wäre es mit …? đi với Dativ. Nếu sau đó là một mệnh đề, dùng wenn với động từ chia ở cuối."
+   },
+   "examples": [
+    {
+     "de": "Wie wäre es, wenn wir uns erst nach der Arbeit treffen?",
+     "gloss": {
+      "en": "How about waiting until after work to meet?",
+      "vi": "Hay mình đợi đến sau giờ làm rồi gặp nhau nhé?"
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k20c-grammatik": [
+  {
+   "title": {
+    "en": "Correction or contrast?",
+    "vi": "Sửa ý hoặc nêu tương phản"
+   },
+   "rule": {
+    "en": "Nicht … sondern rejects one idea and replaces it. With trotzdem, both ideas hold even though the outcome is unexpected.",
+    "vi": "Dùng nicht … sondern khi bác ý trước rồi thay bằng ý đúng. Với trotzdem, cả hai ý đều đúng dù kết quả trái dự đoán."
+   },
+   "examples": [
+    {
+     "de": "Wir fahren nicht am Montag, sondern am Dienstag. Trotzdem kommen wir noch rechtzeitig an.",
+     "gloss": {
+      "en": "We’re travelling on Tuesday rather than Monday. We’ll still arrive in time.",
+      "vi": "Chúng tôi đi thứ Ba chứ không đi thứ Hai. Dù vậy, chúng tôi vẫn đến kịp."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k21a-grammatik": [
+  {
+   "title": {
+    "en": "Changing the article",
+    "vi": "Đuôi khi đổi mạo từ"
+   },
+   "rule": {
+    "en": "For a neuter singular noun in the nominative or accusative, compare ein neues Handy and das neue Handy. After mit einem the adjective ends in -en.",
+    "vi": "Với danh từ trung tính số ít ở Nominativ hoặc Akkusativ, so sánh ein neues Handy và das neue Handy. Sau mit einem dùng -en."
+   },
+   "examples": [
+    {
+     "de": "Ich suche ein neues Handy mit einem großen Bildschirm.",
+     "gloss": {
+      "en": "I’m looking for a new phone with a large screen.",
+      "vi": "Tôi đang tìm điện thoại mới có màn hình lớn."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k21b-grammatik": [
+  {
+   "title": {
+    "en": "Comparatives before nouns",
+    "vi": "So sánh trước danh từ"
+   },
+   "rule": {
+    "en": "In ein günstigeres Modell, günstiger marks comparison and -es is the adjective ending. Use als for inequality and wie for equality.",
+    "vi": "Trong ein günstigeres Modell, günstiger là dạng so sánh hơn và -es là đuôi tính từ. Dùng als khi so sánh hơn và wie khi so sánh bằng."
+   },
+   "examples": [
+    {
+     "de": "Ich suche ein günstigeres Modell. Das günstigere Modell ist genauso schnell wie das teure.",
+     "gloss": {
+      "en": "I’m looking for a cheaper model. The cheaper one is just as fast as the expensive one.",
+      "vi": "Tôi tìm mẫu có giá mềm hơn. Mẫu rẻ hơn chạy nhanh ngang mẫu đắt tiền."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k21c-grammatik": [
+  {
+   "title": {
+    "en": "Reading a sales listing",
+    "vi": "Đọc tin rao bán"
+   },
+   "rule": {
+    "en": "Noch zu haben means still available. VB signals a negotiable price. Nur Abholung means the buyer has to collect the item.",
+    "vi": "Noch zu haben nghĩa là vẫn còn bán. VB là giá có thể thương lượng. Nur Abholung cho biết người mua tự đến lấy."
+   },
+   "examples": [
+    {
+     "de": "Ist der Schreibtisch noch zu haben? Ich könnte ihn am Samstag abholen.",
+     "gloss": {
+      "en": "Is the desk still available? I could pick it up on Saturday.",
+      "vi": "Bàn làm việc còn bán không ạ? Thứ Bảy tôi có thể đến lấy."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k22a-grammatik": [
+  {
+   "title": {
+    "en": "Following a route",
+    "vi": "Theo đường đi"
+   },
+   "rule": {
+    "en": "Use an … vorbei with the dative, durch with the accusative and bis zu with the dative. Distinguish landmarks from the destination.",
+    "vi": "An … vorbei dùng Dativ, durch dùng Akkusativ, bis zu dùng Dativ. Xác định mốc đi qua và đích đến riêng."
+   },
+   "examples": [
+    {
+     "de": "Gehen Sie am Park vorbei und dann durch die Unterführung bis zur Haltestelle.",
+     "gloss": {
+      "en": "Walk past the park, then through the underpass to the stop.",
+      "vi": "Anh/chị đi ngang qua công viên, rồi qua hầm đi bộ đến trạm."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k22b-grammatik": [
+  {
+   "title": {
+    "en": "When and for how long?",
+    "vi": "Khi nào và bao lâu"
+   },
+   "rule": {
+    "en": "Vor zwei Tagen means two days ago, seit zwei Tagen for the last two days and in zwei Tagen two days from now. Für gives a planned duration.",
+    "vi": "Vor zwei Tagen là hai ngày trước, seit zwei Tagen là từ hai ngày nay, in zwei Tagen là hai ngày nữa. Für nêu độ dài dự kiến."
+   },
+   "examples": [
+    {
+     "de": "In zwei Tagen fahre ich für eine Woche nach Wien.",
+     "gloss": {
+      "en": "In two days I’m going to Vienna for a week.",
+      "vi": "Hai ngày nữa tôi đi Viên và sẽ ở đó một tuần."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k22c-grammatik": [
+  {
+   "title": {
+    "en": "Platform changes",
+    "vi": "Nghe thông báo đổi đường tàu"
+   },
+   "rule": {
+    "en": "Von Gleis plus a number gives the departure track. In the example, statt introduces the old track number. Today the train leaves from track 7 instead of track 4.",
+    "vi": "Von Gleis kèm số hiệu cho biết đường ray nơi tàu khởi hành. Trong ví dụ, số cũ đứng sau statt. Tàu hôm nay đi từ đường số 7, thay cho đường số 4."
+   },
+   "examples": [
+    {
+     "de": "Der Zug nach Bonn fährt heute von Gleis sieben statt von Gleis vier ab.",
+     "gloss": {
+      "en": "Today the train to Bonn leaves from platform seven instead of platform four.",
+      "vi": "Hôm nay tàu đi Bonn khởi hành ở đường tàu số 7 thay vì số 4."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k23a-grammatik": [
+  {
+   "title": {
+    "en": "Indirect questions",
+    "vi": "Hỏi gián tiếp"
+   },
+   "rule": {
+    "en": "Keep the original question word if there is one. Use ob when the direct question expects a yes-or-no answer.",
+    "vi": "Câu gốc có từ hỏi thì giữ từ hỏi đó. Chỉ dùng ob khi câu gốc đòi câu trả lời có hoặc không."
+   },
+   "examples": [
+    {
+     "de": "Wo ist der Automat?",
+     "gloss": {
+      "en": "Where is the machine?",
+      "vi": "Máy tự động ở đâu?"
+     }
+    },
+    {
+     "de": "Wissen Sie, wo der Automat ist?",
+     "gloss": {
+      "en": "Do you know where the machine is?",
+      "vi": "Anh/chị có biết máy tự động ở đâu không ạ?"
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k23b-grammatik": [
+  {
+   "title": {
+    "en": "Present passive",
+    "vi": "Bị động ở hiện tại"
+   },
+   "rule": {
+    "en": "Make the affected object the subject, match werden to it and put the participle last. Sein can describe the resulting state.",
+    "vi": "Lấy vật chịu tác động làm chủ ngữ, chia werden theo số và giữ Partizip II ở cuối. Phân biệt với sein chỉ trạng thái."
+   },
+   "examples": [
+    {
+     "de": "Die Tür wird um acht geöffnet. Ab acht ist sie geöffnet.",
+     "gloss": {
+      "en": "The door is opened at eight. From eight onwards it is open.",
+      "vi": "Người ta mở cửa lúc tám giờ. Từ tám giờ trở đi cửa ở trạng thái mở."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k23c-grammatik": [
+  {
+   "title": {
+    "en": "Having something done",
+    "vi": "Nhờ người khác làm"
+   },
+   "rule": {
+    "en": "Conjugate lassen to match the subject. The action performed by someone else stays in the infinitive without zu.",
+    "vi": "Lassen được chia theo chủ ngữ. Động từ chỉ việc được thuê hoặc nhờ làm giữ dạng nguyên mẫu, không có zu."
+   },
+   "examples": [
+    {
+     "de": "Ich lasse meinen Mantel kürzen und hole ihn nächste Woche ab.",
+     "gloss": {
+      "en": "I’m having my coat shortened and will pick it up next week.",
+      "vi": "Tôi mang áo khoác đi nhờ cắt ngắn và tuần sau sẽ đến lấy."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k24a-grammatik": [
+  {
+   "title": {
+    "en": "Who performs the action?",
+    "vi": "Ai thực hiện hành động?"
+   },
+   "rule": {
+    "en": "The preceding noun determines the relative pronoun’s gender and number. Its role inside the relative clause determines its case.",
+    "vi": "Giống và số theo danh từ trước dấu phẩy. Cách của đại từ quan hệ do nhiệm vụ trong mệnh đề sau quyết định."
+   },
+   "examples": [
+    {
+     "de": "Das ist der Mann, der neben uns wohnt. Er ist der Nachbar, den ich gestern getroffen habe.",
+     "gloss": {
+      "en": "That’s the man who lives next door to us. He’s the neighbour I met yesterday.",
+      "vi": "Đó là người đàn ông sống cạnh nhà chúng tôi. Ông ấy là người hàng xóm tôi đã gặp hôm qua."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k24b-grammatik": [
+  {
+   "title": {
+    "en": "Becoming and future plans",
+    "vi": "Trở thành hay sẽ làm"
+   },
+   "rule": {
+    "en": "Werden with a job title means to become. Werden with an infinitive forms the future tense. The present often works when the time is clear.",
+    "vi": "Werden đi với tên nghề nghĩa là trở thành. Werden với động từ nguyên mẫu tạo Futur I. Khi thời gian đã rõ, hiện tại thường đủ."
+   },
+   "examples": [
+    {
+     "de": "Im August beginne ich meine Ausbildung. Ich werde Elektriker.",
+     "gloss": {
+      "en": "I start my vocational training in August. I’m going to be an electrician.",
+      "vi": "Tháng Tám mình bắt đầu học nghề. Mình sẽ trở thành thợ điện."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k24c-grammatik": [
+  {
+   "title": {
+    "en": "Reading past events",
+    "vi": "Đọc chuyện ở quá khứ"
+   },
+   "rule": {
+    "en": "Connect ging with gehen, kam with kommen and wusste with wissen. In conversation you may also encounter the corresponding perfect forms.",
+    "vi": "Khi đọc, nối ging với gehen, kam với kommen và wusste với wissen. Trong lời kể thường ngày có thể gặp dạng Perfekt tương ứng."
+   },
+   "examples": [
+    {
+     "de": "Sie kam zu spät, weil der Bus ausfiel. Im Gespräch erzählt sie, dass der Bus ausgefallen ist.",
+     "gloss": {
+      "en": "She was late because the bus was cancelled. In conversation she says that the bus was cancelled.",
+      "vi": "Cô ấy đến muộn vì chuyến xe buýt bị hủy. Khi trò chuyện, cô ấy kể lại rằng chuyến xe đã bị hủy."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k25a-grammatik": [
+  {
+   "title": {
+    "en": "The narrative past",
+    "vi": "Quá khứ khi kể chuyện"
+   },
+   "rule": {
+    "en": "Präteritum is common in written narratives. It is also natural in speech with sein, haben and modal verbs. Ging corresponds to ist gegangen.",
+    "vi": "Präteritum thường gặp trong văn kể. Với sein, haben và động từ khuyết thiếu, thì này cũng tự nhiên trong lời nói. Ging tương ứng với ist gegangen."
+   },
+   "examples": [
+    {
+     "de": "Damals hatte ich kein Auto und ging jeden Morgen zu Fuß zur Arbeit.",
+     "gloss": {
+      "en": "Back then I had no car and walked to work every morning.",
+      "vi": "Hồi đó tôi không có ô tô, sáng nào cũng đi bộ đi làm."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k25b-grammatik": [
+  {
+   "title": {
+    "en": "Two past events",
+    "vi": "Hai mốc trong quá khứ"
+   },
+   "rule": {
+    "en": "Take the later event as your reference point. For the earlier completed event use hatte or war with the participle, following the auxiliary choice in the perfect.",
+    "vi": "Lấy hành động muộn làm mốc. Hành động xong trước dùng hatte hoặc war và phân từ. Chọn trợ động từ như ở Perfekt."
+   },
+   "examples": [
+    {
+     "de": "Als ich das Büro erreichte, hatte die Sitzung bereits begonnen.",
+     "gloss": {
+      "en": "When I got to the office, the meeting had already started.",
+      "vi": "Khi tôi đến văn phòng, cuộc họp đã bắt đầu rồi."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k25c-grammatik": [
+  {
+   "title": {
+    "en": "Before, after and while",
+    "vi": "Trước, sau và trong khi"
+   },
+   "rule": {
+    "en": "Bevor introduces the later event. Nachdem introduces the earlier one. Während signals that two actions overlap.",
+    "vi": "Bevor mở sự việc xảy ra sau hành động chính. Nachdem mở sự việc đã xảy ra trước. Während báo hai việc cùng diễn ra."
+   },
+   "examples": [
+    {
+     "de": "Bevor ich unterschrieb, las ich alles durch. Nachdem ich unterschrieben hatte, bekam ich eine Kopie.",
+     "gloss": {
+      "en": "Before I signed, I read everything through. After I had signed, I was given a copy.",
+      "vi": "Trước khi ký, tôi đọc kỹ hết. Ký xong, tôi được nhận một bản sao."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k26a-grammatik": [
+  {
+   "title": {
+    "en": "Relative pronouns",
+    "vi": "Đại từ quan hệ"
+   },
+   "rule": {
+    "en": "Reconstruct the relative clause as a sentence. Ich habe den Mann angerufen shows why den is needed even though the main clause starts with der Mann.",
+    "vi": "Tách vế phụ thành câu riêng để xác định cách. Trong ví dụ, ich habe den Mann angerufen cho thấy phải dùng den dù câu chính mở đầu bằng der Mann."
+   },
+   "examples": [
+    {
+     "de": "Der Mann, den ich gestern angerufen habe, ist unser neuer Vermieter.",
+     "gloss": {
+      "en": "The man I phoned yesterday is our new landlord.",
+      "vi": "Người đàn ông hôm qua tôi gọi điện là chủ nhà mới của chúng tôi."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k26b-grammatik": [
+  {
+   "title": {
+    "en": "Prepositions in relative clauses",
+    "vi": "Giới từ trong câu quan hệ"
+   },
+   "rule": {
+    "en": "Keep the preposition required by the verb. Sprechen mit takes a dative relative pronoun, such as mit dem or mit der.",
+    "vi": "Giữ giới từ mà động từ cần. Sprechen mit đi với đại từ quan hệ ở Dativ, như mit dem hoặc mit der."
+   },
+   "examples": [
+    {
+     "de": "Das ist die Kollegin, mit der ich gestern über den Mietvertrag gesprochen habe.",
+     "gloss": {
+      "en": "That's the colleague I talked to about the lease yesterday.",
+      "vi": "Đó là chị đồng nghiệp hôm qua tôi đã trao đổi về hợp đồng thuê nhà."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k26c-grammatik": [
+  {
+   "title": {
+    "en": "What does was refer to?",
+    "vi": "Was thay cho điều gì?"
+   },
+   "rule": {
+    "en": "Was can refer to the entire preceding idea or follow alles, etwas or nichts. A specific noun generally takes a relative pronoun matching it.",
+    "vi": "Dùng was khi nói về cả ý phía trước hoặc sau alles, etwas, nichts. Có danh từ cụ thể thì thường chọn đại từ theo danh từ đó."
+   },
+   "examples": [
+    {
+     "de": "Der Aufzug fällt ständig aus, was für ältere Mieter besonders schwierig ist.",
+     "gloss": {
+      "en": "The lift keeps breaking down, which is especially hard on older tenants.",
+      "vi": "Thang máy hỏng suốt, điều này đặc biệt vất vả cho những người thuê nhà lớn tuổi."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k27a-grammatik": [
+  {
+   "title": {
+    "en": "Genitive possession",
+    "vi": "Sở hữu với Genitiv"
+   },
+   "rule": {
+    "en": "Masculine and neuter nouns often take des and -s or -es. Feminine and plural nouns use der. Identify the main noun first.",
+    "vi": "Giống đực và trung thường dùng des và đuôi -s hoặc -es. Giống cái và số nhiều dùng der. Đọc từ danh từ chính trước."
+   },
+   "examples": [
+    {
+     "de": "Die Überschrift des Artikels passt kaum zum Inhalt der Meldung.",
+     "gloss": {
+      "en": "The headline of the article hardly matches what the report says.",
+      "vi": "Tiêu đề bài báo hầu như không khớp với nội dung bản tin."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k27b-grammatik": [
+  {
+   "title": {
+    "en": "Weak masculine nouns",
+    "vi": "Danh từ giống đực yếu"
+   },
+   "rule": {
+    "en": "Der Kollege adds -n and der Student adds -en in the singular accusative, dative and genitive. The nominative singular keeps the base form.",
+    "vi": "Der Kollege thêm -n ở Akkusativ, Dativ và Genitiv số ít. Der Student thêm -en. Chủ ngữ số ít giữ dạng gốc."
+   },
+   "examples": [
+    {
+     "de": "Der Student fragt den Kollegen. Der Kollege antwortet dem Studenten.",
+     "gloss": {
+      "en": "The student asks the colleague. The colleague answers the student.",
+      "vi": "Cậu sinh viên hỏi người đồng nghiệp. Người đồng nghiệp trả lời cậu sinh viên."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k27c-grammatik": [
+  {
+   "title": {
+    "en": "Two sides of an argument",
+    "vi": "Lập luận hai mặt"
+   },
+   "rule": {
+    "en": "Einerseits and andererseits introduce contrasting perspectives. When either starts a main clause, the finite verb follows it.",
+    "vi": "Einerseits và andererseits nêu hai góc nhìn. Khi mỗi từ mở đầu một câu chính, động từ đã chia đứng ngay sau từ đó."
+   },
+   "examples": [
+    {
+     "de": "Einerseits ist die Wohnung günstig, andererseits brauche ich von dort fast eine Stunde zur Arbeit.",
+     "gloss": {
+      "en": "On the one hand the flat is cheap, on the other it takes me almost an hour to get to work from there.",
+      "vi": "Một mặt căn hộ rẻ, mặt khác từ đó tôi mất gần một tiếng mới đến chỗ làm."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k28a-grammatik": [
+  {
+   "title": {
+    "en": "Singular and plural passive",
+    "vi": "Bị động số ít và số nhiều"
+   },
+   "rule": {
+    "en": "The accusative object becomes the new subject. Choose wird or werden according to that subject, irrespective of who performs the action.",
+    "vi": "Đổi tân ngữ Akkusativ thành chủ ngữ mới. Chọn wird hoặc werden theo chủ ngữ này, không theo người làm."
+   },
+   "examples": [
+    {
+     "de": "Heute wird der Vertrag geprüft. Morgen werden die Unterlagen verschickt.",
+     "gloss": {
+      "en": "The contract is being checked today. The documents will be sent out tomorrow.",
+      "vi": "Hôm nay hợp đồng được kiểm tra. Ngày mai giấy tờ sẽ được gửi đi."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k28b-grammatik": [
+  {
+   "title": {
+    "en": "Past passive forms",
+    "vi": "Kể lại việc đã được làm"
+   },
+   "rule": {
+    "en": "Wurde geprüft is the simple past passive. Ist geprüft worden is the perfect passive. This construction takes worden rather than geworden.",
+    "vi": "Wurde geprüft là bị động Präteritum. Ist geprüft worden là bị động Perfekt. Không dùng geworden cho mẫu bị động này."
+   },
+   "examples": [
+    {
+     "de": "Die Stelle wurde im Mai ausgeschrieben. Sie ist inzwischen besetzt worden.",
+     "gloss": {
+      "en": "The job was advertised in May. It has since been filled.",
+      "vi": "Vị trí này được đăng tuyển hồi tháng Năm. Đến nay đã có người nhận."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k28c-grammatik": [
+  {
+   "title": {
+    "en": "Passive with a modal verb",
+    "vi": "Bị động với động từ khuyết thiếu"
+   },
+   "rule": {
+    "en": "Conjugate müssen, können or dürfen. End the main clause with a participle followed by werden. In a simple dass clause the finite modal comes last.",
+    "vi": "Chia müssen, können hoặc dürfen. Cuối câu chính đặt phân từ rồi đến werden. Trong mệnh đề phụ, động từ chia về sau cùng."
+   },
+   "examples": [
+    {
+     "de": "Bitte beachten Sie, dass der Antrag bis Freitag eingereicht werden muss.",
+     "gloss": {
+      "en": "Please note that the application must be submitted by Friday.",
+      "vi": "Xin lưu ý đơn phải được nộp trước hết thứ Sáu."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k29a-grammatik": [
+  {
+   "title": {
+    "en": "Making a suggestion",
+    "vi": "Đưa ra đề nghị"
+   },
+   "rule": {
+    "en": "Wir können states a possibility. Wir könnten invites the listener to consider an option. The main verb remains an infinitive.",
+    "vi": "Wir können nêu khả năng. Wir könnten mở ra một phương án để người nghe cùng cân nhắc. Động từ chính vẫn ở nguyên mẫu."
+   },
+   "examples": [
+    {
+     "de": "Wir könnten den Besprechungsraum teilen, statt einen zweiten Raum zu mieten.",
+     "gloss": {
+      "en": "We could share the meeting room instead of renting a second one.",
+      "vi": "Chúng ta có thể dùng chung phòng họp thay vì thuê thêm phòng thứ hai."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k29b-grammatik": [
+  {
+   "title": {
+    "en": "An unreal past",
+    "vi": "Giả định trái với quá khứ"
+   },
+   "rule": {
+    "en": "For an unreal past, use hätte or wäre with a past participle. In hätte Zeit gehabt, gehabt marks the past. A modal with another verb may give two final infinitives, as in abholen können.",
+    "vi": "Giả định trái với quá khứ thường dùng hätte hoặc wäre kèm phân từ. Trong hätte Zeit gehabt, chính gehabt cho biết đang nói về quá khứ. Nếu có động từ khuyết thiếu, cuối câu có thể có hai nguyên mẫu như abholen können."
+   },
+   "examples": [
+    {
+     "de": "Ich hätte gestern gern mehr Zeit für meine Familie gehabt.",
+     "gloss": {
+      "en": "I wish I'd had more time for my family yesterday.",
+      "vi": "Giá mà hôm qua tôi có nhiều thời gian hơn cho gia đình."
+     }
+    },
+    {
+     "de": "Wenn du mich angerufen hättest, hätte ich dich abholen können.",
+     "gloss": {
+      "en": "If you had called me, I could have picked you up.",
+      "vi": "Nếu bạn gọi cho tôi thì tôi đã đến đón bạn được rồi."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k29c-grammatik": [
+  {
+   "title": {
+    "en": "Wishes and advice",
+    "vi": "Ước và góp ý"
+   },
+   "rule": {
+    "en": "A wenn clause with doch can stand alone as a wish. An deiner Stelle introduces advice about what the listener could do.",
+    "vi": "Wenn doch …! diễn đạt ước muốn, có thể đứng riêng. An deiner Stelle mở lời khuyên về việc người nghe có thể làm."
+   },
+   "examples": [
+    {
+     "de": "Wenn ich doch mehr Zeit hätte! An deiner Stelle würde ich den Termin verschieben.",
+     "gloss": {
+      "en": "If only I had more time! If I were you, I'd move the appointment.",
+      "vi": "Ước gì tôi có thêm thời gian! Nếu là bạn, tôi sẽ dời lịch hẹn."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k30a-grammatik": [
+  {
+   "title": {
+    "en": "Where zu goes",
+    "vi": "Vị trí của zu"
+   },
+   "rule": {
+    "en": "Insert zu inside a separable verb, as in anzurufen. Write it as a separate word before a verb with an inseparable prefix, as in zu besuchen.",
+    "vi": "Với tiền tố tách, chèn zu vào giữa, như anzurufen. Với tiền tố không tách, viết zu riêng trước động từ, như zu besuchen."
+   },
+   "examples": [
+    {
+     "de": "Ich habe versucht, dich anzurufen. Ich hätte Zeit, dich morgen zu besuchen.",
+     "gloss": {
+      "en": "I tried to call you. I'd have time to visit you tomorrow.",
+      "vi": "Tôi đã thử gọi cho bạn. Ngày mai tôi có thời gian ghé thăm bạn."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k30b-grammatik": [
+  {
+   "title": {
+    "en": "Purpose and omission",
+    "vi": "Mục đích và việc không làm"
+   },
+   "rule": {
+    "en": "Um … zu expresses a goal. Ohne … zu names an action left undone. The subject of ging intended to catch the train and left without saying goodbye.",
+    "vi": "Um … zu trả lời để làm gì. Ohne … zu nêu việc không làm. Trong ví dụ, người ra về cũng là người không chào và muốn kịp chuyến tàu."
+   },
+   "examples": [
+    {
+     "de": "Sie ging, ohne sich zu verabschieden, um den letzten Zug noch zu erreichen.",
+     "gloss": {
+      "en": "She left without saying goodbye so that she could still catch the last train.",
+      "vi": "Cô ấy đi mà không chào ai để còn kịp chuyến tàu cuối."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k30c-grammatik": [
+  {
+   "title": {
+    "en": "Necessity",
+    "vi": "Không cần và phải làm"
+   },
+   "rule": {
+    "en": "Nicht brauchen zu means there is no need to act. Haben zu can express an obligation. In einreichen, insert zu between ein and reichen.",
+    "vi": "Nicht brauchen zu nghĩa là không cần. Haben zu có thể chỉ nghĩa vụ. Trong động từ tách einreichen, đặt zu giữa ein và reichen."
+   },
+   "examples": [
+    {
+     "de": "Du brauchst nichts auszudrucken. Wir haben das Formular ausschließlich digital einzureichen.",
+     "gloss": {
+      "en": "You don't need to print anything. We have to submit the form in digital form only.",
+      "vi": "Bạn không cần in gì cả. Chúng ta chỉ phải nộp biểu mẫu dưới dạng điện tử."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k31a-grammatik": [
+  {
+   "title": {
+    "en": "Asking about people or things",
+    "vi": "Hỏi người hay vật"
+   },
+   "rule": {
+    "en": "Keep the preposition required by the verb. For people use auf wen or mit wem. For things use worauf or womit. Insert r before a vowel.",
+    "vi": "Giữ đúng giới từ của động từ. Với người, hỏi auf wen hoặc mit wem. Với vật, dùng worauf hoặc womit. Thêm r trước nguyên âm."
+   },
+   "examples": [
+    {
+     "de": "Auf wen wartest du gerade?",
+     "gloss": {
+      "en": "Who are you waiting for right now?",
+      "vi": "Bạn đang đợi ai thế?"
+     }
+    },
+    {
+     "de": "Worauf wartest du noch? Auf eine Antwort?",
+     "gloss": {
+      "en": "What are you still waiting for? An answer?",
+      "vi": "Bạn còn chờ gì nữa? Chờ câu trả lời à?"
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k31b-grammatik": [
+  {
+   "title": {
+    "en": "Method and result",
+    "vi": "Cách làm và kết quả"
+   },
+   "rule": {
+    "en": "Indem explains how something is done. Sodass introduces the resulting effect. Both place the finite verb at the end of the clause.",
+    "vi": "Indem cho biết bằng cách nào. Sodass cho biết kết quả thực tế. Cả hai đưa động từ chia xuống cuối."
+   },
+   "examples": [
+    {
+     "de": "Ich spare Zeit, indem ich vorkoche, sodass ich abends früher essen kann.",
+     "gloss": {
+      "en": "I save time by cooking ahead, so I can eat earlier in the evening.",
+      "vi": "Tôi tiết kiệm thời gian bằng cách nấu sẵn, nhờ vậy buổi tối ăn được sớm hơn."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k31c-grammatik": [
+  {
+   "title": {
+    "en": "Condition or reason?",
+    "vi": "Điều kiện hay lý do"
+   },
+   "rule": {
+    "en": "Falls introduces an uncertain possibility. Da can introduce a reason that is already known. In this use it means since or because.",
+    "vi": "Falls nêu khả năng chưa chắc xảy ra. Da có thể giới thiệu nguyên nhân đã biết. Đừng dịch da là ở đó khi nó mở mệnh đề nguyên nhân."
+   },
+   "examples": [
+    {
+     "de": "Da es schon spät ist, nehme ich ein Taxi, falls kein Bus mehr fährt.",
+     "gloss": {
+      "en": "Since it's already late, I'll take a taxi if there are no more buses.",
+      "vi": "Vì đã muộn nên tôi sẽ đi taxi nếu không còn chuyến xe buýt nào."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k32a-grammatik": [
+  {
+   "title": {
+    "en": "Two possibilities",
+    "vi": "Hai khả năng"
+   },
+   "rule": {
+    "en": "Entweder … oder offers a choice. Weder … noch rules out both options, normally without an additional nicht.",
+    "vi": "Entweder … oder cho chọn một trong hai. Weder … noch phủ định cả hai, thường không thêm nicht."
+   },
+   "examples": [
+    {
+     "de": "Normalerweise können Sie entweder anrufen oder schreiben. Heute geht leider weder das eine noch das andere.",
+     "gloss": {
+      "en": "You can normally either call or write. Today, unfortunately, neither works.",
+      "vi": "Bình thường bạn có thể gọi điện hoặc viết thư. Tiếc là hôm nay cả hai cách đều không được."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k32b-grammatik": [
+  {
+   "title": {
+    "en": "Adding ideas",
+    "vi": "Gộp hai ý"
+   },
+   "rule": {
+    "en": "Sowohl … als auch combines parallel terms. Nicht nur … sondern auch places extra emphasis on the second point.",
+    "vi": "Sowohl … als auch nối các thành phần cùng chức năng. Nicht nur … sondern auch thêm nhấn mạnh vào điều thứ hai."
+   },
+   "examples": [
+    {
+     "de": "Die Jacke ist nicht nur zu klein, sondern auch an der Seite eingerissen.",
+     "gloss": {
+      "en": "The jacket is not only too small but also torn at the side.",
+      "vi": "Chiếc áo khoác không những quá nhỏ mà còn bị rách bên hông."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k32c-grammatik": [
+  {
+   "title": {
+    "en": "Scope of negation",
+    "vi": "Phạm vi phủ định"
+   },
+   "rule": {
+    "en": "Put nicht directly before the element you wish to correct. To negate the entire action in a simple perfect clause, nicht often precedes the participle.",
+    "vi": "Đặt nicht ngay trước thành phần muốn đính chính. Nếu phủ định cả hành động ở Perfekt, nicht thường đứng trước phân từ."
+   },
+   "examples": [
+    {
+     "de": "Ich habe den Vertrag nicht gekündigt. Ich habe nur meine Adresse geändert.",
+     "gloss": {
+      "en": "I haven't cancelled the contract. I've only changed my address.",
+      "vi": "Tôi không huỷ hợp đồng. Tôi chỉ đổi địa chỉ thôi."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k33a-grammatik": [
+  {
+   "title": {
+    "en": "A participle describing a result",
+    "vi": "Phân từ chỉ kết quả"
+   },
+   "rule": {
+    "en": "Das reservierte Zimmer can be expanded to das Zimmer, das reserviert wurde. A participle before a noun takes an adjective ending.",
+    "vi": "Có thể đổi das reservierte Zimmer thành das Zimmer, das reserviert wurde. Khi đứng trước danh từ, phân từ nhận đuôi tính từ."
+   },
+   "examples": [
+    {
+     "de": "Die für Freitag gebuchten Plätze liegen leider nicht nebeneinander.",
+     "gloss": {
+      "en": "Unfortunately, the seats booked for Friday aren't next to each other.",
+      "vi": "Tiếc là các chỗ đã đặt cho thứ Sáu không liền nhau."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k33b-grammatik": [
+  {
+   "title": {
+    "en": "An ongoing action",
+    "vi": "Phân từ chỉ việc đang diễn ra"
+   },
+   "rule": {
+    "en": "Add d to the infinitive, then the adjective ending. The travellers are waiting, whereas the train has been cancelled. The two roles need different participles.",
+    "vi": "Thêm d vào nguyên mẫu rồi chia đuôi như tính từ. Hành khách tự chờ, còn chuyến tàu bị hủy, nên hai cụm dùng hai loại phân từ."
+   },
+   "examples": [
+    {
+     "de": "Die wartenden Reisenden erkundigen sich nach dem gestrichenen Zug.",
+     "gloss": {
+      "en": "The waiting passengers are asking about the cancelled train.",
+      "vi": "Những hành khách đang chờ hỏi về chuyến tàu đã bị huỷ."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k33c-grammatik": [
+  {
+   "title": {
+    "en": "Comparing with a reference point",
+    "vi": "So sánh bằng giới từ"
+   },
+   "rule": {
+    "en": "Im Vergleich zu and im Gegensatz zu take the dative. They introduce a reference point without requiring a comparative adjective.",
+    "vi": "Im Vergleich zu và im Gegensatz zu đều đi với Dativ. Cụm sau zu là mốc đối chiếu. Không bắt buộc phải có tính từ ở dạng so sánh hơn."
+   },
+   "examples": [
+    {
+     "de": "Im Vergleich zum letzten Jahr fahren mehr Menschen mit der Bahn. Im Gegensatz zu meiner Schwester fahre ich lieber mit dem Bus.",
+     "gloss": {
+      "en": "More people are travelling by train than last year. Unlike my sister, I prefer to take the bus.",
+      "vi": "So với năm ngoái, nhiều người đi tàu hơn. Khác với chị tôi, tôi thích đi xe buýt hơn."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k34a-grammatik": [
+  {
+   "title": {
+    "en": "Prediction or assumption?",
+    "vi": "Dự định hay suy đoán"
+   },
+   "rule": {
+    "en": "Werden with an infinitive can predict a future event or suggest a current situation. Jetzt and wohl help identify a present assumption.",
+    "vi": "Werden với nguyên mẫu có thể dự báo tương lai hoặc phỏng đoán về hiện tại. Jetzt và wohl giúp nhận ra nghĩa thứ hai."
+   },
+   "examples": [
+    {
+     "de": "Ruf später an. Er wird jetzt wohl noch im Zug sitzen.",
+     "gloss": {
+      "en": "Call later. He's probably still on the train right now.",
+      "vi": "Gọi lại sau nhé. Giờ này chắc anh ấy vẫn còn trên tàu."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k34b-grammatik": [
+  {
+   "title": {
+    "en": "Using a verb as a noun",
+    "vi": "Danh từ hóa động từ"
+   },
+   "rule": {
+    "en": "Capitalize the infinitive when it functions as a noun after beim. To rephrase it as a während clause, supply a subject and a finite verb.",
+    "vi": "Sau beim, động từ nguyên mẫu dùng như danh từ và viết hoa. Khi đổi về mệnh đề có während, cần chủ ngữ và động từ chia."
+   },
+   "examples": [
+    {
+     "de": "Beim Lesen mache ich mir Notizen. Ich schreibe Stichwörter auf, während ich lese.",
+     "gloss": {
+      "en": "I take notes when I read. I write down keywords while I'm reading.",
+      "vi": "Khi đọc, tôi ghi chú. Tôi viết lại các từ khoá trong lúc đọc."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k34c-grammatik": [
+  {
+   "title": {
+    "en": "Degrees of certainty",
+    "vi": "Mức độ chắc chắn"
+   },
+   "rule": {
+    "en": "Vielleicht leaves a possibility open. Wahrscheinlich suggests a higher likelihood. Preserve this degree of uncertainty when reporting a prediction.",
+    "vi": "Vielleicht để ngỏ khả năng, wahrscheinlich nghiêng về khả năng cao hơn. Đừng biến một dự báo thành sự thật khi thuật lại."
+   },
+   "examples": [
+    {
+     "de": "Vermutlich wird der Preis steigen. Sicher ist das aber noch nicht.",
+     "gloss": {
+      "en": "The price will probably go up. But that isn't certain yet.",
+      "vi": "Có lẽ giá sẽ tăng. Nhưng điều đó chưa chắc chắn."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k35a-grammatik": [
+  {
+   "title": {
+    "en": "Years and dates",
+    "vi": "Năm và ngày tháng"
+   },
+   "rule": {
+    "en": "Use a year on its own or after im Jahr. For a specific date use am with an ordinal. The 3 in am 3. Oktober is pronounced dritten.",
+    "vi": "Nêu năm bằng số năm đứng riêng hoặc im Jahr kèm số năm. Ngày cụ thể đi với am và số thứ tự. Đọc am 3. Oktober là am dritten Oktober."
+   },
+   "examples": [
+    {
+     "de": "1989 fiel die Berliner Mauer.",
+     "gloss": {
+      "en": "The Berlin Wall fell in 1989.",
+      "vi": "Năm 1989, Bức tường Berlin sụp đổ."
+     }
+    },
+    {
+     "de": "Im Jahr 1990 folgte die deutsche Wiedervereinigung.",
+     "gloss": {
+      "en": "German reunification followed in 1990.",
+      "vi": "Năm 1990, nước Đức tái thống nhất."
+     }
+    },
+    {
+     "de": "Am dritten Oktober ist der Tag der Deutschen Einheit.",
+     "gloss": {
+      "en": "The Day of German Unity is on the third of October.",
+      "vi": "Ngày mùng ba tháng Mười là ngày Thống nhất nước Đức."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k35b-grammatik": [
+  {
+   "title": {
+    "en": "Agents in the passive",
+    "vi": "Tác nhân trong bị động"
+   },
+   "rule": {
+    "en": "Von with the dative often names the agent. Durch with the accusative often points to a means or a cause. Distinguish the voters from the person elected.",
+    "vi": "Von với Dativ nêu người thực hiện. Sau durch với Akkusativ thường là phương tiện hoặc nguyên nhân. Đừng đảo người bầu và người được bầu."
+   },
+   "examples": [
+    {
+     "de": "Die Vorsitzende wird von den Mitgliedern gewählt.",
+     "gloss": {
+      "en": "The chairwoman is elected by the members.",
+      "vi": "Nữ chủ tịch được các thành viên bầu ra."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k35c-grammatik": [
+  {
+   "title": {
+    "en": "An unspecified number",
+    "vi": "Lượng không xác định"
+   },
+   "rule": {
+    "en": "Manche and einige refer to part of a group. Alle includes everyone. Compare plural manche sagen with singular man sagt.",
+    "vi": "Manche và einige chỉ một phần của nhóm. Alle là toàn bộ. Động từ số nhiều trong manche sagen khác với man sagt ở số ít."
+   },
+   "examples": [
+    {
+     "de": "Manche fahren täglich ins Büro, andere arbeiten fast nur von zu Hause.",
+     "gloss": {
+      "en": "Some people go to the office every day, others work almost entirely from home.",
+      "vi": "Có người ngày nào cũng đến văn phòng, có người hầu như chỉ làm ở nhà."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k36a-grammatik": [
+  {
+   "title": {
+    "en": "Corrected information",
+    "vi": "Thông tin bị sửa"
+   },
+   "rule": {
+    "en": "Words such as erst, doch and statt can signal a change of time or place. Keep the earlier plan distinct from the final arrangement.",
+    "vi": "Trong câu có erst, doch hoặc statt, kiểm tra lại giờ hay địa điểm sau đính chính. Ghi riêng mốc cũ để không chọn nhầm."
+   },
+   "examples": [
+    {
+     "de": "Der Termin war für Montag geplant, findet nun aber erst am Mittwoch statt.",
+     "gloss": {
+      "en": "The appointment was planned for Monday but is now taking place on Wednesday.",
+      "vi": "Buổi hẹn dự kiến vào thứ Hai nhưng nay lùi đến thứ Tư mới diễn ra."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k36b-grammatik": [
+  {
+   "title": {
+    "en": "Polite email",
+    "vi": "Email lịch sự"
+   },
+   "rule": {
+    "en": "After a greeting ending in a comma, keep the next word lowercase if it normally is. Do not add a comma after Mit freundlichen Grüßen.",
+    "vi": "Sau lời chào kết thúc bằng dấu phẩy, viết thường từ mở đầu nếu từ đó vốn viết thường. Sau lời kết Mit freundlichen Grüßen không thêm dấu phẩy."
+   },
+   "examples": [
+    {
+     "de": "Könnten Sie mir bitte mitteilen, bis wann Sie die Unterlagen brauchen?",
+     "gloss": {
+      "en": "Could you please let me know by when you need the documents?",
+      "vi": "Xin bà cho tôi biết bà cần giấy tờ muộn nhất là khi nào ạ?"
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k36c-grammatik": [
+  {
+   "title": {
+    "en": "Contrast and word order",
+    "vi": "Trật tự khi đổi liên từ"
+   },
+   "rule": {
+    "en": "Obwohl introduces a subordinate clause. With trotzdem first in a main clause, the finite verb follows immediately. Both can express an unexpected outcome.",
+    "vi": "Obwohl mở mệnh đề phụ. Trotzdem mở câu chính với động từ chia ở vị trí thứ hai. Hai cách diễn tả cùng quan hệ trái dự đoán."
+   },
+   "examples": [
+    {
+     "de": "Obwohl es regnete, gingen wir los. Es regnete. Trotzdem gingen wir los.",
+     "gloss": {
+      "en": "Although it was raining, we set off. It was raining. We set off anyway.",
+      "vi": "Dù trời mưa, chúng tôi vẫn lên đường. Trời mưa. Vậy mà chúng tôi vẫn lên đường."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k37a-grammatik": [
+  {
+   "title": {
+    "en": "A long first element",
+    "vi": "Thành phần đầu câu"
+   },
+   "rule": {
+    "en": "A long phrase can occupy just one position. When it opens a statement, the finite verb follows the entire phrase, often before the subject.",
+    "vi": "Một cụm dài vẫn chỉ chiếm một vị trí. Khi đưa cả cụm lên đầu, đặt động từ chia ngay sau cụm rồi mới đến chủ ngữ nếu phù hợp."
+   },
+   "examples": [
+    {
+     "de": "Nach dem ersten Gespräch mit der Kundin fiel mir das Telefonieren leichter.",
+     "gloss": {
+      "en": "After the first call with the customer, I found phoning easier.",
+      "vi": "Sau cuộc nói chuyện đầu tiên với khách, tôi thấy gọi điện dễ hơn."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k37b-grammatik": [
+  {
+   "title": {
+    "en": "Using da- as a link",
+    "vi": "Da(r) làm cầu nối"
+   },
+   "rule": {
+    "en": "Warten auf normally takes a noun phrase. To introduce a whole clause, use darauf followed by dass. Insert r before auf, but not before mit in damit.",
+    "vi": "Warten auf đi với một danh từ. Nếu điều chờ đợi là cả mệnh đề, dùng darauf rồi đến dass. Trước mit không thêm r trong damit."
+   },
+   "examples": [
+    {
+     "de": "Ich warte darauf, dass die Schule mir den Termin bestätigt.",
+     "gloss": {
+      "en": "I'm waiting for the school to confirm the appointment.",
+      "vi": "Tôi đang chờ trường xác nhận lịch hẹn."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k37c-grammatik": [
+  {
+   "title": {
+    "en": "Compound nouns",
+    "vi": "Từ ghép"
+   },
+   "rule": {
+    "en": "The final component tells you the basic type and gender. Sprache is the head of die Alltagssprache. The first component narrows its meaning.",
+    "vi": "Đọc thành phần cuối để xác định loại sự vật và giống của danh từ ghép. Trong die Alltagssprache, từ chính là Sprache. Alltag giới hạn nghĩa."
+   },
+   "examples": [
+    {
+     "de": "Die Alltagssprache unterscheidet sich in manchen Punkten deutlich von der Schriftsprache.",
+     "gloss": {
+      "en": "Everyday language differs clearly from written language in some ways.",
+      "vi": "Ở một số điểm, ngôn ngữ hằng ngày khác hẳn ngôn ngữ viết."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k38a-grammatik": [
+  {
+   "title": {
+    "en": "The recipient as subject",
+    "vi": "Người nhận thành chủ ngữ"
+   },
+   "rule": {
+    "en": "With bekommen plus a participle, the recipient becomes the subject. Compare the dative mir in the active sentence with ich in the second sentence.",
+    "vi": "Trong bekommen và Partizip II, người nhận giữ vị trí chủ ngữ. So sánh mir trong câu chủ động với ich trong câu sau."
+   },
+   "examples": [
+    {
+     "de": "Die Firma erstattet mir die Kosten. Ich bekomme die Kosten erstattet.",
+     "gloss": {
+      "en": "The company is refunding my costs. I'm getting my costs refunded.",
+      "vi": "Công ty hoàn lại chi phí cho tôi. Tôi được hoàn lại chi phí."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k38b-grammatik": [
+  {
+   "title": {
+    "en": "A noun and a verb",
+    "vi": "Cụm danh từ và động từ"
+   },
+   "rule": {
+    "en": "Eine Entscheidung treffen often means entscheiden. When using the shorter verb, keep track of who decides and what they decide.",
+    "vi": "Eine Entscheidung treffen thường tương ứng với entscheiden. Khi đổi sang động từ đơn, kiểm tra lại ai là người quyết định và quyết định điều gì."
+   },
+   "examples": [
+    {
+     "de": "Wir müssen heute eine Entscheidung treffen, sonst läuft das Angebot aus.",
+     "gloss": {
+      "en": "We have to make a decision today, otherwise the offer will expire.",
+      "vi": "Hôm nay chúng ta phải quyết định, nếu không ưu đãi sẽ hết hạn."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k38c-grammatik": [
+  {
+   "title": {
+    "en": "A formal way to give reasons",
+    "vi": "Nguyên nhân trang trọng"
+   },
+   "rule": {
+    "en": "In formal writing, aufgrund can introduce a genitive phrase. Replacing it with weil requires a clause with a subject and finite verb.",
+    "vi": "Trong văn viết, aufgrund có thể dẫn cụm danh từ ở Genitiv. Khi đổi sang weil, diễn đạt nguyên nhân bằng mệnh đề có chủ ngữ và động từ đã chia."
+   },
+   "examples": [
+    {
+     "de": "Aufgrund eines Defekts an der Tür fällt der Zug aus. Der Zug fällt aus, weil die Tür defekt ist.",
+     "gloss": {
+      "en": "The train is cancelled because of a faulty door. The train is cancelled because the door is faulty.",
+      "vi": "Chuyến tàu bị huỷ do cửa trục trặc. Chuyến tàu bị huỷ vì cửa bị hỏng."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k39a-grammatik": [
+  {
+   "title": {
+    "en": "Reporting with Konjunktiv I",
+    "vi": "Thuật lời bằng Konjunktiv I"
+   },
+   "rule": {
+    "en": "Adjust pronouns to the speaker’s perspective. Ich bin can become sie sei. The mood alone does not certify or disprove the claim.",
+    "vi": "Đổi ngôi theo góc nhìn người thuật lại. Khi dẫn lời một phụ nữ, ich bin có thể thành sie sei. Konjunktiv I tự nó không xác nhận lời nói đúng hay sai."
+   },
+   "examples": [
+    {
+     "de": "Die Sprecherin sagte, sie sei mit dem Ergebnis zufrieden.",
+     "gloss": {
+      "en": "The spokeswoman said she was satisfied with the result.",
+      "vi": "Nữ phát ngôn viên nói bà hài lòng với kết quả."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k39b-grammatik": [
+  {
+   "title": {
+    "en": "Reporting questions and requests",
+    "vi": "Câu hỏi và lời yêu cầu gián tiếp"
+   },
+   "rule": {
+    "en": "Use ob for a yes-or-no question. To report a request for action, use bitten and a zu infinitive.",
+    "vi": "Với câu hỏi có hoặc không dùng ob. Với yêu cầu có thể dùng bitten và nguyên mẫu có zu. Phân biệt hỏi thông tin với nhờ hành động."
+   },
+   "examples": [
+    {
+     "de": "Er fragte, ob ich Zeit habe, und bat mich, die Meldung zu prüfen.",
+     "gloss": {
+      "en": "He asked whether I had time and asked me to check the report.",
+      "vi": "Anh ấy hỏi tôi có thời gian không và nhờ tôi kiểm tra bản tin."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k39c-grammatik": [
+  {
+   "title": {
+    "en": "Events before the statement",
+    "vi": "Hành động xảy ra trước lời nói"
+   },
+   "rule": {
+    "en": "To report an earlier completed event, use habe or sei with a participle. Choose the auxiliary as you would in the perfect.",
+    "vi": "Dùng habe hoặc sei và Partizip II cho việc đã hoàn thành trước lúc phát biểu. Chọn trợ động từ như ở Perfekt."
+   },
+   "examples": [
+    {
+     "de": "Die Zeugin erklärte, der Fahrer sei vor dem Unfall mehrmals stehen geblieben.",
+     "gloss": {
+      "en": "The witness stated that the driver had stopped several times before the accident.",
+      "vi": "Nữ nhân chứng cho biết người lái xe đã dừng lại mấy lần trước khi xảy ra tai nạn."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k40a-grammatik": [
+  {
+   "title": {
+    "en": "From clause to noun phrase",
+    "vi": "Từ mệnh đề sang cụm danh từ"
+   },
+   "rule": {
+    "en": "Identify the logical link first. Wegen gives a reason and trotz a concession. Keep essential information when turning the action into a noun.",
+    "vi": "Xác định mối quan hệ trước khi rút gọn. Dùng wegen cho nguyên nhân và trotz cho ý nhượng bộ. Giữ đủ ý khi chuyển động từ thành danh từ."
+   },
+   "examples": [
+    {
+     "de": "Obwohl es stark regnete, spielten sie weiter. Trotz des starken Regens spielten sie weiter.",
+     "gloss": {
+      "en": "Although it was raining heavily, they played on. Despite the heavy rain, they played on.",
+      "vi": "Dù trời mưa to, họ vẫn chơi tiếp. Mặc cho mưa to, họ vẫn chơi tiếp."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k40b-grammatik": [
+  {
+   "title": {
+    "en": "Nested genitives",
+    "vi": "Cụm sở hữu lồng nhau"
+   },
+   "rule": {
+    "en": "Locate the head noun, then ask who or what each following phrase refers to. The verb agrees with the head, even when another noun is closer.",
+    "vi": "Tìm danh từ chính rồi lần lượt hỏi của ai hoặc của cái gì. Động từ theo danh từ chính, không theo danh từ gần nhất."
+   },
+   "examples": [
+    {
+     "de": "Die Reparatur der beiden alten Maschinen dauert länger als erwartet.",
+     "gloss": {
+      "en": "Repairing the two old machines is taking longer than expected.",
+      "vi": "Việc sửa hai cỗ máy cũ kéo dài hơn dự kiến."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k40c-grammatik": [
+  {
+   "title": {
+    "en": "Reason, purpose and consequence",
+    "vi": "Lý do, mục đích, hệ quả"
+   },
+   "rule": {
+    "en": "Weil answers why. Damit introduces a purpose. Deshalb introduces a consequence using main-clause word order.",
+    "vi": "Weil trả lời vì sao. Damit trả lời nhằm mục đích gì. Deshalb mở kết quả bằng trật tự câu chính."
+   },
+   "examples": [
+    {
+     "de": "Weil der Bus ausfällt, gehe ich früher los, damit ich den Zug noch erreiche. Der Bus fällt aus. Deshalb gehe ich früher los.",
+     "gloss": {
+      "en": "Because the bus is cancelled, I'm leaving earlier so that I can still catch the train. The bus is cancelled. That's why I'm leaving earlier.",
+      "vi": "Vì chuyến xe buýt bị huỷ nên tôi đi sớm hơn để còn kịp tàu. Xe buýt bị huỷ. Vì thế tôi đi sớm hơn."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k41a-grammatik": [
+  {
+   "title": {
+    "en": "A reported claim or an instruction?",
+    "vi": "Sollen trong lời thuật lại"
+   },
+   "rule": {
+    "en": "Sollen may report what others say or convey what someone is expected to do. Look for a source of information or a person giving instructions.",
+    "vi": "Sollen có thể thuật lại thông tin nghe được hoặc nêu việc ai đó được yêu cầu làm. Tìm dấu hiệu về nguồn tin hoặc người giao nhiệm vụ."
+   },
+   "examples": [
+    {
+     "de": "Die neue Filiale soll schon geöffnet sein. Ich war selbst noch nicht dort.",
+     "gloss": {
+      "en": "The new branch is said to be open already. I haven't been there myself yet.",
+      "vi": "Nghe nói chi nhánh mới đã mở cửa. Bản thân tôi chưa đến đó."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k41b-grammatik": [
+  {
+   "title": {
+    "en": "Deductions about the past",
+    "vi": "Suy đoán về quá khứ"
+   },
+   "rule": {
+    "en": "A modal with a participle and haben or sein can refer to an earlier event. Muss suggests a strong deduction, while könnte leaves it open.",
+    "vi": "Modalverb cộng phân từ và haben hoặc sein hướng về một việc đã xảy ra. Muss biểu thị suy luận mạnh, könnte để ngỏ khả năng."
+   },
+   "examples": [
+    {
+     "de": "Die Tür ist offen. Jemand muss den Schlüssel gefunden haben.",
+     "gloss": {
+      "en": "The door is open. Someone must have found the key.",
+      "vi": "Cửa đang mở. Chắc hẳn ai đó đã tìm thấy chìa khoá."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k41c-grammatik": [
+  {
+   "title": {
+    "en": "Words for probability",
+    "vi": "Trạng từ phỏng đoán"
+   },
+   "rule": {
+    "en": "Vermutlich marks an assumption. Nachweislich indicates something that can be demonstrated. Preserve this distinction in a summary.",
+    "vi": "Vermutlich nêu phỏng đoán, nachweislich đòi hỏi bằng chứng. Không thay hai từ cho nhau khi tóm tắt một bài báo."
+   },
+   "examples": [
+    {
+     "de": "Vermutlich ist der Sensor defekt. Die Ursache wird noch untersucht.",
+     "gloss": {
+      "en": "The sensor is probably faulty. The cause is still being investigated.",
+      "vi": "Có lẽ cảm biến bị hỏng. Nguyên nhân vẫn đang được tìm hiểu."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k42a-grammatik": [
+  {
+   "title": {
+    "en": "Adjectives without an article",
+    "vi": "Đuôi tính từ khi thiếu mạo từ"
+   },
+   "rule": {
+    "en": "When no article marks the case, the adjective often supplies the ending. Compare wegen hoher Kosten with wegen der hohen Kosten.",
+    "vi": "Khi không có mạo từ mang dấu hiệu cách, tính từ phải gánh dấu hiệu đó. So sánh wegen hoher Kosten với wegen der hohen Kosten."
+   },
+   "examples": [
+    {
+     "de": "Trotz steigender Preise blieb die Nachfrage nach kleinen Wohnungen hoch.",
+     "gloss": {
+      "en": "Despite rising prices, demand for small flats stayed high.",
+      "vi": "Dù giá tăng, nhu cầu thuê mua căn hộ nhỏ vẫn cao."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k42b-grammatik": [
+  {
+   "title": {
+    "en": "Extended participle phrases",
+    "vi": "Cụm phân từ dài"
+   },
+   "rule": {
+    "en": "Find the noun at the end of the group, then work back to the participle. Rephrase the group as a relative clause to clarify who does what.",
+    "vi": "Tìm danh từ cuối cụm rồi đọc ngược về phân từ. Thử diễn đạt lại bằng mệnh đề quan hệ để xác định ai làm gì."
+   },
+   "examples": [
+    {
+     "de": "Die gestern wegen Bauarbeiten gesperrte Straße ist heute wieder frei.",
+     "gloss": {
+      "en": "The road that was closed yesterday for construction work is open again today.",
+      "vi": "Con đường hôm qua bị chặn để thi công, hôm nay đã thông trở lại."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k42c-grammatik": [
+  {
+   "title": {
+    "en": "Relative clauses without a preceding noun",
+    "vi": "Đại từ quan hệ không có danh từ trước"
+   },
+   "rule": {
+    "en": "Wer is a subject, wen a direct object and wem a dative form. A pronoun in the main clause can have a different case.",
+    "vi": "Wer làm chủ ngữ, wen làm tân ngữ trực tiếp, wem theo động từ cần Dativ. Đại từ ở vế sau có thể ở cách khác."
+   },
+   "examples": [
+    {
+     "de": "Wem der Termin nicht passt, der kann sich bis Freitag bei uns melden.",
+     "gloss": {
+      "en": "Anyone who can't make the appointment can contact us by Friday.",
+      "vi": "Ai không sắp xếp được theo lịch hẹn thì có thể liên hệ với chúng tôi đến hết thứ Sáu."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k43a-grammatik": [
+  {
+   "title": {
+    "en": "Conditions and limits",
+    "vi": "Điều kiện và giới hạn"
+   },
+   "rule": {
+    "en": "Sofern sets a condition. Soweit ich weiß restricts the statement to what the speaker knows. Both put the finite verb last in their clause.",
+    "vi": "Sofern nêu điều kiện cần thỏa. Soweit ich weiß giới hạn phát biểu trong phạm vi người nói biết. Cả hai đặt động từ ở cuối mệnh đề phụ."
+   },
+   "examples": [
+    {
+     "de": "Sie können das Rad zurückgeben, sofern Sie noch den Kaufbeleg haben.",
+     "gloss": {
+      "en": "You can return the bike as long as you still have the receipt.",
+      "vi": "Bạn có thể trả lại xe đạp, miễn là còn giữ hoá đơn."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k43b-grammatik": [
+  {
+   "title": {
+    "en": "Time or contrast?",
+    "vi": "Trong khi hay trái lại"
+   },
+   "rule": {
+    "en": "Während can show simultaneous events or contrast. If wohingegen preserves the meaning, a contrast is intended.",
+    "vi": "Während có thể chỉ thời gian hoặc đối lập. Thử thay bằng wohingegen. Nếu ý vẫn hợp, câu đang đối chiếu hai điều."
+   },
+   "examples": [
+    {
+     "de": "Während die Mieten im Zentrum steigen, bleiben sie am Stadtrand fast gleich.",
+     "gloss": {
+      "en": "While rents in the centre are rising, they are staying almost the same on the outskirts.",
+      "vi": "Trong khi tiền thuê nhà ở trung tâm tăng, ở ngoại ô gần như giữ nguyên."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k43c-grammatik": [
+  {
+   "title": {
+    "en": "Percent and percentage points",
+    "vi": "Phần trăm và điểm phần trăm"
+   },
+   "rule": {
+    "en": "A rise from 20% to 25% is five percentage points, or 25% relative to the original share. Um gives the change and auf the final level.",
+    "vi": "Từ 20% lên 25% là tăng 5 điểm phần trăm, tương ứng mức tăng 25% so với mốc cũ. Um nêu mức tăng, auf nêu giá trị cuối."
+   },
+   "examples": [
+    {
+     "de": "Der Anteil stieg von 20 auf 25 Prozent, also um fünf Prozentpunkte.",
+     "gloss": {
+      "en": "The share rose from 20 to 25 percent, that is, by five percentage points.",
+      "vi": "Tỉ lệ tăng từ 20 lên 25 phần trăm, tức là tăng năm điểm phần trăm."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k44a-grammatik": [
+  {
+   "title": {
+    "en": "The tone of denn",
+    "vi": "Sắc thái của denn"
+   },
+   "rule": {
+    "en": "In a question, denn can signal curiosity or surprise. When linking two statements it introduces a reason.",
+    "vi": "Trong câu hỏi, denn có thể thể hiện tò mò hoặc ngạc nhiên. Khi nối hai câu kể, denn lại giải thích nguyên nhân."
+   },
+   "examples": [
+    {
+     "de": "Wo bist du denn? Wir warten schon seit einer halben Stunde auf dich.",
+     "gloss": {
+      "en": "Where on earth are you? We've been waiting for you for half an hour.",
+      "vi": "Bạn đang ở đâu thế? Bọn mình đợi bạn nửa tiếng rồi đấy."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k44b-grammatik": [
+  {
+   "title": {
+    "en": "Position of the focus word",
+    "vi": "Vị trí từ nhấn"
+   },
+   "rule": {
+    "en": "Sogar comes before the unexpected element. Moving it shifts the emphasis from who attended to when the person attended.",
+    "vi": "Sogar đứng trước điều gây bất ngờ. Đưa sogar sang chỗ khác có thể đổi trọng tâm dù dữ kiện cơ bản không đổi."
+   },
+   "examples": [
+    {
+     "de": "Sogar Tom kam zur Sitzung. Tom kam sogar am Sonntag zur Sitzung.",
+     "gloss": {
+      "en": "Even Tom came to the meeting. Tom even came to the meeting on Sunday.",
+      "vi": "Đến cả Tom cũng đến họp. Tom đến họp cả vào Chủ nhật."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k44c-grammatik": [
+  {
+   "title": {
+    "en": "Supporting an opinion",
+    "vi": "Nhận xét có căn cứ"
+   },
+   "rule": {
+    "en": "Separate facts about a work from your judgement. After überzeugt durch, name a strength and illustrate it with a specific detail.",
+    "vi": "Tách thông tin về tác phẩm khỏi đánh giá. Sau überzeugt durch nêu đặc điểm làm nên sức thuyết phục và minh họa bằng chi tiết."
+   },
+   "examples": [
+    {
+     "de": "Der Film überzeugt durch seine Dialoge, besonders im letzten Gespräch zwischen Vater und Tochter.",
+     "gloss": {
+      "en": "The film wins you over with its dialogue, especially in the last conversation between father and daughter.",
+      "vi": "Bộ phim thuyết phục nhờ lời thoại, nhất là ở cuộc trò chuyện cuối giữa cha và con gái."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k45a-grammatik": [
+  {
+   "title": {
+    "en": "When can es disappear?",
+    "vi": "Es có thể bỏ khi nào?"
+   },
+   "rule": {
+    "en": "Placeholder es disappears when another element fills first position. The grammatical subject of es regnet remains even when the time comes first.",
+    "vi": "Es giữ chỗ đầu câu biến mất khi đưa thành phần khác lên đầu. Es trong es regnet là chủ ngữ ngữ pháp và vẫn phải giữ."
+   },
+   "examples": [
+    {
+     "de": "Es kamen drei Gäste. Gegen acht kamen drei Gäste. Gegen acht regnete es.",
+     "gloss": {
+      "en": "Three guests came. Around eight, three guests came. Around eight it was raining.",
+      "vi": "Có ba vị khách đến. Khoảng tám giờ có ba vị khách đến. Khoảng tám giờ trời mưa."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k45b-grammatik": [
+  {
+   "title": {
+    "en": "An earlier action",
+    "vi": "Hành động xảy ra trước"
+   },
+   "rule": {
+    "en": "An ordinary zu infinitive often refers to a simultaneous or later action. A participle followed by zu haben or zu sein points to an earlier event.",
+    "vi": "Nguyên mẫu có zu thường diễn tả việc cùng lúc hoặc về sau. Phân từ đi với zu haben hoặc zu sein diễn tả việc xảy ra trước."
+   },
+   "examples": [
+    {
+     "de": "Sie hofft, den Zug zu erreichen. Sie ist froh, ihn erreicht zu haben.",
+     "gloss": {
+      "en": "She hopes to catch the train. She is glad to have caught it.",
+      "vi": "Cô ấy hy vọng kịp chuyến tàu. Cô ấy mừng vì đã kịp tàu."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k45c-grammatik": [
+  {
+   "title": {
+    "en": "Completing a noun phrase",
+    "vi": "Bổ nghĩa cho danh từ"
+   },
+   "rule": {
+    "en": "After die Möglichkeit use a zu infinitive when the actor is clear. A dass clause can introduce its own subject or situation.",
+    "vi": "Sau die Möglichkeit có thể dùng zu khi chủ thể được hiểu rõ. Dùng dass nếu cần nêu riêng một chủ thể hoặc sự việc."
+   },
+   "examples": [
+    {
+     "de": "Wir haben die Möglichkeit, Fragen zu stellen. Es besteht die Möglichkeit, dass sich der Termin ändert.",
+     "gloss": {
+      "en": "We have the opportunity to ask questions. It is possible that the date will change.",
+      "vi": "Chúng ta có cơ hội đặt câu hỏi. Có khả năng lịch hẹn sẽ thay đổi."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k46a-grammatik": [
+  {
+   "title": {
+    "en": "Strength of evidence",
+    "vi": "Diễn đạt mức độ bằng chứng"
+   },
+   "rule": {
+    "en": "Hinweisen auf and hindeuten auf suggest an explanation. Beweisen makes a stronger claim of proof. Preserve that difference when paraphrasing.",
+    "vi": "Auf etwas hinweisen và auf etwas hindeuten gợi một cách giải thích. Beweisen nghĩa là chứng minh, mức khẳng định mạnh hơn. Khi diễn đạt lại cần giữ đúng mức độ chắc chắn."
+   },
+   "examples": [
+    {
+     "de": "Die Zahlen deuten auf einen Zusammenhang hin, belegen aber keine eindeutige Ursache.",
+     "gloss": {
+      "en": "The figures point to a connection but don't prove a clear cause.",
+      "vi": "Các con số cho thấy có mối liên hệ nhưng không chứng minh được nguyên nhân rõ ràng."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k46b-grammatik": [
+  {
+   "title": {
+    "en": "Purpose and tools",
+    "vi": "Chức năng và công cụ"
+   },
+   "rule": {
+    "en": "Dazu dienen introduces a purpose. Mithilfe or mit names a tool. Indem explains a method in a subordinate clause.",
+    "vi": "Dazu dienen nêu mục đích. Mithilfe hoặc mit nêu công cụ. Nếu muốn nêu cách làm bằng một mệnh đề, dùng indem."
+   },
+   "examples": [
+    {
+     "de": "Die App dient dazu, Belege zu sammeln. Mit der Kamera lassen sie sich direkt erfassen.",
+     "gloss": {
+      "en": "The app is used to collect receipts. You can capture them directly with the camera.",
+      "vi": "Ứng dụng dùng để lưu hoá đơn. Có thể chụp lại trực tiếp bằng camera."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k46c-grammatik": [
+  {
+   "title": {
+    "en": "Concession",
+    "vi": "Nhượng bộ"
+   },
+   "rule": {
+    "en": "Obwohl introduces a clause, trotz a noun phrase and dennoch a contrast in a main clause. Keep the unexpected relationship when changing form.",
+    "vi": "Obwohl nối mệnh đề, trotz đứng trước cụm danh từ, dennoch đứng trong câu chính. Đổi cấu trúc phải giữ quan hệ trái dự đoán."
+   },
+   "examples": [
+    {
+     "de": "Trotz mehrerer Rückfragen blieb die Antwort unklar. Dennoch stimmte der Ausschuss zu.",
+     "gloss": {
+      "en": "Despite several follow-up questions, the answer remained unclear. The committee agreed nevertheless.",
+      "vi": "Dù đã hỏi lại nhiều lần, câu trả lời vẫn không rõ. Tuy vậy, uỷ ban vẫn đồng ý."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k47a-grammatik": [
+  {
+   "title": {
+    "en": "Looking back or making a request?",
+    "vi": "Góp ý sau sự việc"
+   },
+   "rule": {
+    "en": "Hättest … können can sound critical about a missed opportunity. For a future request, Könntest du …? is often more appropriate.",
+    "vi": "Hättest … können có thể mang ý trách người kia đã có thể làm khác. Khi nhờ việc sắp tới, dùng Könntest du …? để lời nói nhẹ hơn."
+   },
+   "examples": [
+    {
+     "de": "Du hättest früher anrufen können. Könntest du mir beim nächsten Mal kurz Bescheid geben?",
+     "gloss": {
+      "en": "You could have called earlier. Could you let me know next time?",
+      "vi": "Đáng lẽ bạn có thể gọi sớm hơn. Lần sau bạn báo tôi một tiếng được không?"
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k47b-grammatik": [
+  {
+   "title": {
+    "en": "Marking the speaker’s stance",
+    "vi": "Đánh dấu thái độ"
+   },
+   "rule": {
+    "en": "Offenbar signals a conclusion based on clues. Angeblich attributes a claim to others and can imply doubt. Laut with a source is more neutral.",
+    "vi": "Offenbar báo kết luận từ dấu hiệu. Angeblich quy phát ngôn cho nguồn khác và có thể gợi hoài nghi. Muốn trung tính dùng laut kèm nguồn."
+   },
+   "examples": [
+    {
+     "de": "Offenbar ist niemand zu Hause. Seit zehn Minuten reagiert keiner auf die Klingel.",
+     "gloss": {
+      "en": "Apparently nobody is home. Nobody has answered the doorbell for ten minutes.",
+      "vi": "Có vẻ không ai ở nhà. Đã mười phút rồi mà không ai trả lời chuông cửa."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k47c-grammatik": [
+  {
+   "title": {
+    "en": "Linking sentences",
+    "vi": "Nối ý qua câu"
+   },
+   "rule": {
+    "en": "Dadurch often identifies how a result came about. Deshalb connects a result with its reason. Make sure the reference is clear to the reader.",
+    "vi": "Dadurch thường gắn với cơ chế tạo ra kết quả. Deshalb nối hệ quả với lý do. Kiểm tra người đọc có nhận ra sự kiện mà từ đó chỉ tới không."
+   },
+   "examples": [
+    {
+     "de": "Der Eingang wurde verlegt. Deshalb finden viele Besucher den Empfang nicht mehr.",
+     "gloss": {
+      "en": "The entrance has been moved. That's why many visitors can no longer find reception.",
+      "vi": "Lối vào đã được chuyển chỗ. Vì thế nhiều khách không còn tìm thấy quầy lễ tân."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k48a-grammatik": [
+  {
+   "title": {
+    "en": "An exception",
+    "vi": "Điều kiện ngoại lệ"
+   },
+   "rule": {
+    "en": "Es sei denn introduces a condition that overrides the previous statement. When you add dass, the finite verb goes to the end of the dass clause.",
+    "vi": "Es sei denn dẫn trường hợp khiến phát biểu trước không còn đúng. Nếu thêm dass, chuyển động từ xuống cuối mệnh đề dass."
+   },
+   "examples": [
+    {
+     "de": "Wir fahren morgen, es sei denn, dass der Streik verlängert wird.",
+     "gloss": {
+      "en": "We're leaving tomorrow unless the strike is extended.",
+      "vi": "Ngày mai chúng tôi đi, trừ khi cuộc đình công kéo dài thêm."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k48b-grammatik": [
+  {
+   "title": {
+    "en": "Conceding a point",
+    "vi": "Nhượng bộ rồi phản biện"
+   },
+   "rule": {
+    "en": "Zwar admits a point and aber limits it. Identify the main conclusion before rephrasing with obwohl.",
+    "vi": "Zwar thừa nhận một phần, aber đưa ra giới hạn. Xác định bên nào là kết luận chính trước khi viết lại bằng obwohl."
+   },
+   "examples": [
+    {
+     "de": "Zwar ist die Fahrt günstiger, aber wir müssten zweimal umsteigen.",
+     "gloss": {
+      "en": "The trip is cheaper, it's true, but we'd have to change twice.",
+      "vi": "Đúng là chuyến đi rẻ hơn, nhưng chúng ta phải chuyển tàu hai lần."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k48c-grammatik": [
+  {
+   "title": {
+    "en": "Changing the structure",
+    "vi": "Đổi cách diễn đạt"
+   },
+   "rule": {
+    "en": "When turning nach plus a noun into a nachdem clause, recover the actor, sequence and voice from the context.",
+    "vi": "Khi đổi nach và danh từ thành nachdem, khôi phục chủ thể, thứ tự sự kiện và thể chủ động hay bị động theo ngữ cảnh."
+   },
+   "examples": [
+    {
+     "de": "Nach der Prüfung der Unterlagen erhalten Sie Bescheid. Sie erhalten Bescheid, nachdem wir Ihre Unterlagen geprüft haben.",
+     "gloss": {
+      "en": "You will hear from us after the documents have been checked. You will hear from us after we have checked your documents.",
+      "vi": "Sau khi kiểm tra giấy tờ, bạn sẽ nhận được thông báo. Bạn sẽ nhận được thông báo sau khi chúng tôi kiểm tra xong giấy tờ của bạn."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k49a-grammatik": [
+  {
+   "title": {
+    "en": "Correcting an explanation",
+    "vi": "Đính chính lập luận"
+   },
+   "rule": {
+    "en": "Vielmehr replaces a rejected explanation with a different one. Außerdem simply adds information without rejecting anything.",
+    "vi": "Vielmehr thay cách lý giải vừa bị bác bằng một cách khác. Dùng außerdem khi chỉ bổ sung thông tin mà không phủ định ý trước."
+   },
+   "examples": [
+    {
+     "de": "Die Nachfrage ist nicht gesunken. Vielmehr fehlen uns die Mittel, um alle Bestellungen zu bearbeiten.",
+     "gloss": {
+      "en": "Demand hasn't fallen. Rather, we lack the means to process all the orders.",
+      "vi": "Nhu cầu không giảm. Đúng hơn là chúng tôi thiếu nguồn lực để xử lý hết đơn hàng."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k49b-grammatik": [
+  {
+   "title": {
+    "en": "Recovering the time relationship",
+    "vi": "Khôi phục mốc thời gian"
+   },
+   "rule": {
+    "en": "Beim with a verbal noun often marks overlapping events. Nach identifies the earlier completed event. Preserve that sequence in a full clause.",
+    "vi": "Beim và danh từ hóa thường gợi hai việc cùng thời điểm. Nach nêu việc trước đã xong. Đổi sang mệnh đề phải chọn đúng quan hệ."
+   },
+   "examples": [
+    {
+     "de": "Beim Durchsehen der Akten fiel ihr der Fehler auf. Nach der Durchsicht rief sie den Kunden an.",
+     "gloss": {
+      "en": "She noticed the mistake while going through the files. After going through them, she called the customer.",
+      "vi": "Trong lúc xem hồ sơ, cô ấy phát hiện ra lỗi. Xem xong, cô ấy gọi cho khách."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k49c-grammatik": [
+  {
+   "title": {
+    "en": "Narrative flashbacks",
+    "vi": "Rời và trở lại mạch kể"
+   },
+   "rule": {
+    "en": "Use the past perfect to step back from the main narrative. Return to the original tense when the main sequence resumes.",
+    "vi": "Dùng Plusquamperfekt để lùi về việc trước mốc kể. Khi trở về diễn biến chính, dùng lại thì kể ban đầu."
+   },
+   "examples": [
+    {
+     "de": "Sie öffnete den Umschlag. Zwei Wochen zuvor hatte sie den Antrag eingereicht. Jetzt lag die Antwort vor ihr.",
+     "gloss": {
+      "en": "She opened the envelope. Two weeks earlier she had submitted the application. Now the answer lay in front of her.",
+      "vi": "Cô ấy mở phong bì. Hai tuần trước đó cô đã nộp đơn. Giờ câu trả lời nằm ngay trước mặt."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k50a-grammatik": [
+  {
+   "title": {
+    "en": "Ability and possibility",
+    "vi": "Khả năng và sự phù hợp"
+   },
+   "rule": {
+    "en": "The suffix -fähig often indicates a capacity. Many adjectives in -bar describe what can be done to something. Compare lernfähig and erlernbar.",
+    "vi": "Đuôi -fähig thường nói đến năng lực. Đuôi -bar trong nhiều từ cho biết đối tượng có thể chịu một tác động. So sánh lernfähig với erlernbar."
+   },
+   "examples": [
+    {
+     "de": "Die Methode ist leicht erlernbar, wenn man sie an einem konkreten Fall ausprobiert.",
+     "gloss": {
+      "en": "The method is easy to learn if you try it out on a concrete case.",
+      "vi": "Phương pháp này dễ học nếu ta thử trên một trường hợp cụ thể."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k50b-grammatik": [
+  {
+   "title": {
+    "en": "Adjectives with prepositions",
+    "vi": "Tính từ có giới từ cố định"
+   },
+   "rule": {
+    "en": "Learn the case with the combination. Erleichtert über takes the accusative and zufrieden mit the dative. Use darüber before a dass clause with erleichtert.",
+    "vi": "Học kèm cách của danh từ. Erleichtert über đi với Akkusativ, zufrieden mit đi với Dativ. Dùng darüber trước một mệnh đề dass với erleichtert."
+   },
+   "examples": [
+    {
+     "de": "Sie war erleichtert darüber, dass niemand verletzt worden war.",
+     "gloss": {
+      "en": "She was relieved that nobody had been hurt.",
+      "vi": "Cô ấy nhẹ nhõm vì không ai bị thương."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k50c-grammatik": [
+  {
+   "title": {
+    "en": "Two changing quantities",
+    "vi": "Hai đại lượng cùng biến đổi"
+   },
+   "rule": {
+    "en": "Je introduces a comparative in a subordinate clause. After desto or umso, put the comparative phrase before the finite verb of the main clause.",
+    "vi": "Sau je là dạng so sánh hơn và mệnh đề phụ. Sau desto hoặc umso là cụm so sánh hơn rồi đến động từ chia của câu chính."
+   },
+   "examples": [
+    {
+     "de": "Je länger wir warten, desto schwieriger wird es, eine gemeinsame Lösung zu finden.",
+     "gloss": {
+      "en": "The longer we wait, the harder it will be to find a common solution.",
+      "vi": "Càng chờ lâu, càng khó tìm được giải pháp chung."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k51a-grammatik": [
+  {
+   "title": {
+    "en": "Process and result",
+    "vi": "Quá trình và kết quả"
+   },
+   "rule": {
+    "en": "Wird geprüft describes an ongoing check. Ist geprüft describes the resulting state. Ist geprüft worden reports a completed checking process.",
+    "vi": "Wird geprüft cho biết quá trình kiểm tra. Ist geprüft mô tả trạng thái đã được kiểm tra. Ist geprüft worden nhấn mạnh hành động đã hoàn tất."
+   },
+   "examples": [
+    {
+     "de": "Der Antrag wird noch geprüft. Die Unterlagen sind bereits geprüft. Der Vertrag ist gestern geprüft worden.",
+     "gloss": {
+      "en": "The application is still being checked. The documents have already been checked. The contract was checked yesterday.",
+      "vi": "Đơn vẫn đang được xem xét. Giấy tờ đã kiểm tra xong. Hợp đồng đã được kiểm tra hôm qua."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k51b-grammatik": [
+  {
+   "title": {
+    "en": "Past duty or deduction?",
+    "vi": "Nghĩa vụ trong quá khứ"
+   },
+   "rule": {
+    "en": "Musste geprüft werden expresses a past requirement. Muss geprüft worden sein expresses the inference that the check must have taken place.",
+    "vi": "Musste geprüft werden nêu việc cần làm ở quá khứ. Muss geprüft worden sein là suy luận rằng việc kiểm tra hẳn đã diễn ra."
+   },
+   "examples": [
+    {
+     "de": "Der Bericht musste vor der Veröffentlichung von zwei Personen geprüft werden.",
+     "gloss": {
+      "en": "The report had to be checked by two people before it was published.",
+      "vi": "Báo cáo phải được hai người kiểm tra trước khi công bố."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k51c-grammatik": [
+  {
+   "title": {
+    "en": "Administrative language",
+    "vi": "Văn phong hành chính"
+   },
+   "rule": {
+    "en": "Unter Bezugnahme auf takes the accusative. For a more direct style, use sich beziehen auf while keeping the date of the letter.",
+    "vi": "Unter Bezugnahme auf cần Akkusativ. Để viết gần gũi hơn, có thể nêu hành động cụ thể bằng sich beziehen auf và giữ nguyên mốc thư."
+   },
+   "examples": [
+    {
+     "de": "Ich beziehe mich auf Ihren Brief vom 12. Mai und bitte um eine kurze Rückmeldung.",
+     "gloss": {
+      "en": "I refer to your letter of 12 May and would appreciate a brief reply.",
+      "vi": "Liên quan đến thư của quý vị ngày 12 tháng 5, tôi mong nhận được phản hồi ngắn."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k52a-grammatik": [
+  {
+   "title": {
+    "en": "A clause as a subject",
+    "vi": "Mệnh đề làm thành phần câu"
+   },
+   "rule": {
+    "en": "Replace the whole ob clause with das. In Das hängt davon ab, das is the subject. The original clause fills that same role.",
+    "vi": "Thử thay cả mệnh đề ob bằng das. Trong Das hängt davon ab, das là chủ ngữ. Mệnh đề ob ban đầu cũng giữ vai trò này."
+   },
+   "examples": [
+    {
+     "de": "Ob wir den Kurs anbieten können, hängt von der Zahl der Anmeldungen ab.",
+     "gloss": {
+      "en": "Whether we can offer the course depends on the number of registrations.",
+      "vi": "Chúng tôi có mở được khoá học hay không còn tuỳ vào số người đăng ký."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k52b-grammatik": [
+  {
+   "title": {
+    "en": "Commenting on an entire event",
+    "vi": "Bình luận về cả câu"
+   },
+   "rule": {
+    "en": "After a comma, was can refer to the whole preceding event. To refer to a particular noun, use the relative pronoun that matches it.",
+    "vi": "Sau dấu phẩy, was có thể quy chiếu toàn bộ sự việc. Nếu chỉ nói thêm về một danh từ xác định, dùng đại từ phù hợp với danh từ đó."
+   },
+   "examples": [
+    {
+     "de": "Der Betrieb änderte kurzfristig die Schichtzeiten, was viele Eltern vor Probleme stellte.",
+     "gloss": {
+      "en": "The company changed the shifts at short notice, which caused problems for many parents.",
+      "vi": "Công ty đổi ca làm gấp, khiến nhiều phụ huynh gặp khó khăn."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k52c-grammatik": [
+  {
+   "title": {
+    "en": "Promise or completed action?",
+    "vi": "Phân biệt lời hứa và kết quả"
+   },
+   "rule": {
+    "en": "In reported speech, werde with an infinitive can convey a plan. Habe with a participle reports something said to be complete.",
+    "vi": "Trong biên bản, werde với nguyên mẫu có thể thuật lại dự định. Habe với phân từ thuật lại việc được báo là đã xong."
+   },
+   "examples": [
+    {
+     "de": "Der Leiter erklärte, er habe den Entwurf gelesen und werde morgen Stellung nehmen.",
+     "gloss": {
+      "en": "The director stated that he had read the draft and would comment tomorrow.",
+      "vi": "Người đứng đầu cho biết ông đã đọc bản dự thảo và ngày mai sẽ nêu ý kiến."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k53a-grammatik": [
+  {
+   "title": {
+    "en": "Quantifiers and adjectives",
+    "vi": "Lượng từ và đuôi tính từ"
+   },
+   "rule": {
+    "en": "In the nominative plural, adjectives typically take -e after einige, mehrere or etliche and -en after alle. Etliche means quite a few, not necessarily most.",
+    "vi": "Sau einige, mehrere, etliche ở Nominativ số nhiều, tính từ thường mang -e. Sau alle là -en. Etliche không có nghĩa là đa số."
+   },
+   "examples": [
+    {
+     "de": "Etliche kleine Betriebe haben zugestimmt, aber längst nicht alle betroffenen Unternehmen.",
+     "gloss": {
+      "en": "A good many small businesses have agreed, but by no means all the companies affected.",
+      "vi": "Khá nhiều doanh nghiệp nhỏ đã đồng ý, nhưng còn lâu mới đủ tất cả các công ty liên quan."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k53b-grammatik": [
+  {
+   "title": {
+    "en": "Approximate figures",
+    "vi": "Mốc gần đúng"
+   },
+   "rule": {
+    "en": "Knapp means just below, gut just above and rund approximately. Retain this approximation when giving figures in a summary.",
+    "vi": "Knapp dưới một mốc, gut nhỉnh hơn mốc, rund chỉ xấp xỉ. Khi đổi sang số, giữ lại dấu hiệu gần đúng thay vì làm tròn thành dữ kiện chắc chắn."
+   },
+   "examples": [
+    {
+     "de": "Knapp die Hälfte stimmte zu, gut ein Drittel lehnte den Vorschlag ab.",
+     "gloss": {
+      "en": "Just under half agreed, a good third rejected the proposal.",
+      "vi": "Gần một nửa đồng ý, hơn một phần ba bác đề xuất."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k53c-grammatik": [
+  {
+   "title": {
+    "en": "Conceding a degree",
+    "vi": "Thừa nhận mức độ"
+   },
+   "rule": {
+    "en": "Wie … auch sein mag concedes that the first point can hold to any degree. The conclusion in the second clause still stands.",
+    "vi": "Wie … auch sein mag thừa nhận điều ở vế trước dù ở mức độ nào. Kết luận ở vế sau vẫn giữ nguyên."
+   },
+   "examples": [
+    {
+     "de": "Wie überzeugend der Vorschlag auch klingen mag, seine Finanzierung bleibt ungeklärt.",
+     "gloss": {
+      "en": "However convincing the proposal may sound, its funding remains unresolved.",
+      "vi": "Dù đề xuất nghe thuyết phục đến đâu, vấn đề kinh phí vẫn chưa được giải quyết."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k54a-grammatik": [
+  {
+   "title": {
+    "en": "A basis for comparison",
+    "vi": "Rút gọn có điểm tựa"
+   },
+   "rule": {
+    "en": "When shortening a clause with a participle, check what it modifies. Gemessen an takes the dative and identifies the standard of judgement.",
+    "vi": "Khi dùng phân từ rút gọn, kiểm tra cụm đó bổ nghĩa cho điều gì. Gemessen an đi với Dativ và nêu chuẩn dùng để đánh giá."
+   },
+   "examples": [
+    {
+     "de": "Gemessen an den verfügbaren Mitteln ist das Ergebnis beachtlich.",
+     "gloss": {
+      "en": "Measured against the resources available, the result is remarkable.",
+      "vi": "So với nguồn lực hiện có, kết quả này rất đáng kể."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k54b-grammatik": [
+  {
+   "title": {
+    "en": "Expressing purpose with nouns",
+    "vi": "Danh từ hóa mục đích"
+   },
+   "rule": {
+    "en": "Replace um … zu with zur or zum plus a noun. Keep the person acting or benefiting clear in the new structure.",
+    "vi": "Đổi um … zu sang zur hoặc zum với danh từ. Nếu cụm mới làm mất người hưởng lợi hoặc người thực hiện, bổ sung lại thông tin đó."
+   },
+   "examples": [
+    {
+     "de": "Zur Entlastung der Lehrkräfte übernimmt das Sekretariat die Anmeldung.",
+     "gloss": {
+      "en": "To ease the load on the teachers, the office is handling registration.",
+      "vi": "Để giảm tải cho giáo viên, văn phòng nhận phần đăng ký."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k54c-grammatik": [
+  {
+   "title": {
+    "en": "An unrealized result",
+    "vi": "Kết quả không xảy ra"
+   },
+   "rule": {
+    "en": "So … dass introduces a result. Zu … als dass often indicates that the degree of something prevents the proposed outcome.",
+    "vi": "So … dass nối với kết quả. Zu … als dass thường cho biết mức độ khiến một kết quả không thể đạt được và hay đi với Konjunktiv II."
+   },
+   "examples": [
+    {
+     "de": "Die Stichprobe war zu klein, als dass man daraus allgemeine Schlüsse hätte ziehen können.",
+     "gloss": {
+      "en": "The sample was too small to draw general conclusions from.",
+      "vi": "Mẫu khảo sát quá nhỏ nên không thể rút ra kết luận chung."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k55a-grammatik": [
+  {
+   "title": {
+    "en": "Defining a term",
+    "vi": "Đặt phạm vi một định nghĩa"
+   },
+   "rule": {
+    "en": "When giving a definition with unter etwas verstehen, the phrase with unter takes the dative. Specify where the definition applies.",
+    "vi": "Unter etwas verstehen đi với Dativ ở cụm có unter khi nêu nghĩa một khái niệm. Cho biết định nghĩa áp dụng trong phạm vi nào."
+   },
+   "examples": [
+    {
+     "de": "Unter Teilhabe verstehen wir in dieser Studie auch die Möglichkeit, Entscheidungen mitzugestalten.",
+     "gloss": {
+      "en": "In this study, participation also means having the opportunity to help shape decisions.",
+      "vi": "Trong nghiên cứu này, sự tham gia còn được hiểu là có cơ hội cùng đưa ra quyết định."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k55b-grammatik": [
+  {
+   "title": {
+    "en": "Choosing a reporting verb",
+    "vi": "Chọn đúng động từ dẫn"
+   },
+   "rule": {
+    "en": "Einräumen concedes a potentially unfavourable point. Betonen emphasizes a point. Use erklären for a neutral explanation.",
+    "vi": "Einräumen là thừa nhận một điểm có thể bất lợi. Betonen là nhấn mạnh. Dùng erklären nếu nguồn chỉ trình bày và không có tín hiệu nhượng bộ."
+   },
+   "examples": [
+    {
+     "de": "Die Autorin räumt ein, dass die Befragung nur einen Teil der Bevölkerung erfasst.",
+     "gloss": {
+      "en": "The author concedes that the survey covers only part of the population.",
+      "vi": "Tác giả thừa nhận khảo sát chỉ bao gồm một phần dân số."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k55c-grammatik": [
+  {
+   "title": {
+    "en": "Avoiding vague references",
+    "vi": "Tránh quy chiếu mơ hồ"
+   },
+   "rule": {
+    "en": "When two facts are close together, use a precise noun phrase such as dieser Rückgang in place of dies to identify which trend you mean.",
+    "vi": "Khi hai dữ kiện đứng gần nhau, thay dies bằng danh từ rõ nghĩa như dieser Rückgang. Xác định câu sau nhắc đến xu hướng nào."
+   },
+   "examples": [
+    {
+     "de": "Die Zahl der Bewerbungen sank, die Zahl der Plätze blieb gleich. Dieser Rückgang betraf vor allem kleinere Orte.",
+     "gloss": {
+      "en": "The number of applications fell while the number of places stayed the same. This decline mainly affected smaller towns.",
+      "vi": "Số đơn đăng ký giảm, số chỗ vẫn giữ nguyên. Sự sụt giảm này chủ yếu ở các địa phương nhỏ."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k56a-grammatik": [
+  {
+   "title": {
+    "en": "A qualified forecast",
+    "vi": "Dự báo có mức độ"
+   },
+   "rule": {
+    "en": "Dürfte expresses probability here. With the deadline bis zum Jahresende, the perfect infinitive sich entspannt haben suggests what is likely to have happened by then.",
+    "vi": "Dürfte ở đây biểu thị phỏng đoán. Bis zum Jahresende đặt mốc cuối năm. Sich entspannt haben diễn tả sự thay đổi được dự đoán là sẽ hoàn tất trước mốc đó."
+   },
+   "examples": [
+    {
+     "de": "Bis zum Jahresende dürfte sich die Lage etwas entspannt haben.",
+     "gloss": {
+      "en": "By the end of the year the situation will probably have eased a little.",
+      "vi": "Đến cuối năm, tình hình có lẽ sẽ bớt căng thẳng phần nào."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k56b-grammatik": [
+  {
+   "title": {
+    "en": "Imagined scenarios",
+    "vi": "Dựng giả định"
+   },
+   "rule": {
+    "en": "Angenommen introduces a premise. If the scenario is remote, keep the corresponding consequence in Konjunktiv II.",
+    "vi": "Dùng angenommen để đặt tiền đề. Nếu xem kịch bản là giả định xa thực tế, giữ Konjunktiv II trong hệ quả tương ứng."
+   },
+   "examples": [
+    {
+     "de": "Angenommen, der Zuschuss fiele weg, wie ließe sich das Angebot dann finanzieren?",
+     "gloss": {
+      "en": "Suppose the subsidy were dropped, how could the programme be funded then?",
+      "vi": "Giả sử không còn trợ cấp thì lấy gì chi trả cho chương trình này?"
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k56c-grammatik": [
+  {
+   "title": {
+    "en": "How firm is the request?",
+    "vi": "Mức độ của đề nghị"
+   },
+   "rule": {
+    "en": "Es wäre zu prüfen cautiously suggests a review. Es ist sicherzustellen expresses a stronger requirement. Choose according to the writer’s authority.",
+    "vi": "Es wäre zu prüfen đề nghị xem xét thận trọng. Es ist sicherzustellen đặt yêu cầu mạnh hơn. Chọn mẫu theo quyền hạn người viết."
+   },
+   "examples": [
+    {
+     "de": "Vor einer Entscheidung wäre zu klären, wer die laufenden Kosten trägt.",
+     "gloss": {
+      "en": "Before a decision is made, it would have to be clarified who bears the running costs.",
+      "vi": "Trước khi quyết định, cần làm rõ ai chịu chi phí vận hành."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k57a-grammatik": [
+  {
+   "title": {
+    "en": "Attributing a figure",
+    "vi": "Nêu nguồn của con số"
+   },
+   "rule": {
+    "en": "Nach Angaben followed by the genitive or von plus the dative identifies a source. Attribute each figure individually when the sources differ.",
+    "vi": "Nach Angaben cộng Genitiv hoặc von với Dativ chỉ bên cung cấp thông tin. Khi hai nguồn khác nhau, gắn riêng mỗi con số với nguồn của nó."
+   },
+   "examples": [
+    {
+     "de": "Nach Angaben des Vereins nahmen rund 500 Personen teil. Die Stadt nannte keine Zahl.",
+     "gloss": {
+      "en": "According to the association, around 500 people took part. The city gave no figure.",
+      "vi": "Theo hội, có khoảng 500 người tham gia. Thành phố không đưa ra con số nào."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k57b-grammatik": [
+  {
+   "title": {
+    "en": "Rhetorical questions",
+    "vi": "Câu hỏi tu từ"
+   },
+   "rule": {
+    "en": "Wer … schon? often suggests that few people would want something. Try restating the implied claim and check its tone in context.",
+    "vi": "Wer … schon? thường ngụ ý rất ít người muốn điều đó. Viết lại dưới dạng khẳng định rồi kiểm tra giọng điệu dựa vào ngữ cảnh."
+   },
+   "examples": [
+    {
+     "de": "Wer will schon eine Stunde in der Schlange stehen, wenn es auch online geht?",
+     "gloss": {
+      "en": "Who wants to queue for an hour when you can do it online?",
+      "vi": "Ai lại muốn xếp hàng cả tiếng khi có thể làm trên mạng?"
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k57c-grammatik": [
+  {
+   "title": {
+    "en": "Returning to the point",
+    "vi": "Quay về luận điểm"
+   },
+   "rule": {
+    "en": "Auf etwas hinauswollen introduces the point of an argument. Follow it with a concrete implication or need.",
+    "vi": "Auf etwas hinauswollen dùng khi muốn nói rõ ý chính. Sau đó nên nêu nhu cầu hoặc hệ quả cụ thể."
+   },
+   "examples": [
+    {
+     "de": "Ich möchte auf Folgendes hinaus. Wir brauchen eine Lösung, die auch am Wochenende funktioniert.",
+     "gloss": {
+      "en": "My point is this: we need a solution that also works at the weekend.",
+      "vi": "Ý tôi là thế này: chúng ta cần một giải pháp dùng được cả vào cuối tuần."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k58a-grammatik": [
+  {
+   "title": {
+    "en": "Summarizing a plot",
+    "vi": "Tóm tắt cốt truyện"
+   },
+   "rule": {
+    "en": "Use the present for the main plot. The perfect can refer to earlier events. Distinguish the narrator from the author.",
+    "vi": "Dùng hiện tại cho mạch truyện chính. Có thể dùng Perfekt cho sự việc xảy ra trước mốc truyện. Phân biệt người kể với tác giả."
+   },
+   "examples": [
+    {
+     "de": "Als die Erzählerin in ihr Dorf zurückkehrt, erkennt sie, wie sehr sich der Ort verändert hat.",
+     "gloss": {
+      "en": "When the narrator returns to her village, she realises how much the place has changed.",
+      "vi": "Khi người kể chuyện trở về làng, cô nhận ra nơi đây đã thay đổi nhiều thế nào."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k58b-grammatik": [
+  {
+   "title": {
+    "en": "Describing a film’s effect",
+    "vi": "Mô tả hiệu ứng phim"
+   },
+   "rule": {
+    "en": "State what the camera shows separately from your interpretation. Wirkt or lässt vermuten indicates that you are interpreting the image.",
+    "vi": "Tách điều quan sát được khỏi cách diễn giải. Câu mô tả nói máy quay ghi gì. Wirkt hoặc lässt vermuten cho thấy đây là nhận xét."
+   },
+   "examples": [
+    {
+     "de": "Die Kamera verharrt auf der geschlossenen Tür. Die lange Einstellung lässt die Stille bedrohlich wirken.",
+     "gloss": {
+      "en": "The camera lingers on the closed door. The long shot makes the silence feel threatening.",
+      "vi": "Máy quay dừng lại ở cánh cửa đóng. Cảnh quay dài khiến sự im lặng trở nên đáng sợ."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k58c-grammatik": [
+  {
+   "title": {
+    "en": "Composition and inference",
+    "vi": "Bố cục và suy luận"
+   },
+   "rule": {
+    "en": "Locate details with im Vordergrund, am linken Rand or in der Bildmitte. Use könnte or scheint when interpreting something uncertain.",
+    "vi": "Nêu vị trí bằng im Vordergrund, am linken Rand, in der Bildmitte. Với chi tiết chưa xác định, dùng könnte hoặc scheint."
+   },
+   "examples": [
+    {
+     "de": "Am rechten Bildrand ist eine Gestalt zu erkennen. Sie scheint auf jemanden zu warten.",
+     "gloss": {
+      "en": "A figure can be made out at the right edge of the picture. It seems to be waiting for someone.",
+      "vi": "Ở mép phải bức ảnh có thể thấy một bóng người. Dường như người đó đang đợi ai."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k59a-grammatik": [
+  {
+   "title": {
+    "en": "Sequence and cause",
+    "vi": "Diễn biến và nguyên nhân"
+   },
+   "rule": {
+    "en": "Im Anschluss an indicates sequence. Infolge implies a consequence. An event following another does not by itself establish causation.",
+    "vi": "Im Anschluss an chỉ trình tự. Infolge diễn đạt hệ quả. Không suy ra quan hệ nhân quả chỉ vì một sự kiện xảy ra sau sự kiện khác."
+   },
+   "examples": [
+    {
+     "de": "Im Anschluss an die Debatte kam es zu Protesten. Was sie ausgelöst hatte, blieb zunächst unklar.",
+     "gloss": {
+      "en": "Protests broke out after the debate. What had triggered them was unclear at first.",
+      "vi": "Sau cuộc tranh luận, biểu tình đã nổ ra. Ban đầu chưa rõ điều gì gây ra chúng."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k59b-grammatik": [
+  {
+   "title": {
+    "en": "People described by nominalized adjectives",
+    "vi": "Danh từ chỉ người từ tính từ"
+   },
+   "rule": {
+    "en": "Capitalize Abgeordnete but keep adjective endings. Compare ein Abgeordneter, der Abgeordnete and mit einem Abgeordneten.",
+    "vi": "Abgeordnete viết hoa nhưng nhận đuôi tính từ. So sánh ein Abgeordneter, der Abgeordnete và mit einem Abgeordneten."
+   },
+   "examples": [
+    {
+     "de": "Eine Abgeordnete sprach nach der Sitzung mit zwei neu gewählten Abgeordneten.",
+     "gloss": {
+      "en": "A member of parliament spoke with two newly elected members after the session.",
+      "vi": "Sau phiên họp, một nữ nghị sĩ nói chuyện với hai nghị sĩ mới đắc cử."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k59c-grammatik": [
+  {
+   "title": {
+    "en": "Assigning responsibilities",
+    "vi": "Phân công trách nhiệm"
+   },
+   "rule": {
+    "en": "Zuständig für takes the accusative. In jemandem obliegt etwas, the responsible party is dative and the task is the grammatical subject.",
+    "vi": "Zuständig für cộng Akkusativ nêu phạm vi phụ trách. Jemandem obliegt etwas có người ở Dativ và nhiệm vụ làm chủ ngữ."
+   },
+   "examples": [
+    {
+     "de": "Die Prüfung der Anträge obliegt dem Ausschuss. Für die Auszahlung ist die Verwaltung zuständig.",
+     "gloss": {
+      "en": "The committee is responsible for reviewing the applications. The administration is in charge of payment.",
+      "vi": "Việc xét đơn thuộc trách nhiệm của uỷ ban. Cơ quan hành chính lo phần chi trả."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k60a-grammatik": [
+  {
+   "title": {
+    "en": "Limiting an inference",
+    "vi": "Giới hạn suy luận"
+   },
+   "rule": {
+    "en": "Aus etwas folgt nicht, dass … rejects a particular inference. It leaves open whether the conclusion might hold for another reason.",
+    "vi": "Aus etwas folgt nicht, dass … bác quan hệ suy luận. Nó vẫn để ngỏ kết luận đó có đúng vì một lý do khác hay không."
+   },
+   "examples": [
+    {
+     "de": "Dass die Zahl der Anmeldungen steigt, bedeutet noch lange nicht, dass alle Plätze belegt sind.",
+     "gloss": {
+      "en": "The fact that registrations are rising by no means implies that all the places are taken.",
+      "vi": "Số đăng ký tăng hoàn toàn không có nghĩa là mọi chỗ đều đã kín."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k60b-grammatik": [
+  {
+   "title": {
+    "en": "Stating a position",
+    "vi": "Vị trí của người viết"
+   },
+   "rule": {
+    "en": "Aus meiner Sicht introduces a personal assessment. In formal writing, support it with a criterion and a verifiable example.",
+    "vi": "Aus meiner Sicht giới thiệu nhận định cá nhân. Trong văn bản chính thức, gắn đánh giá với một tiêu chí và ví dụ có thể kiểm tra."
+   },
+   "examples": [
+    {
+     "de": "Aus meiner Sicht greift der Vorschlag zu kurz, weil die Betreuung am Nachmittag ungeklärt bleibt.",
+     "gloss": {
+      "en": "In my view the proposal doesn't go far enough, because afternoon childcare is still unresolved.",
+      "vi": "Theo tôi, đề xuất này chưa đủ, vì việc trông trẻ buổi chiều vẫn chưa được giải quyết."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k60c-grammatik": [
+  {
+   "title": {
+    "en": "Choosing a baseline",
+    "vi": "Chọn mốc so sánh"
+   },
+   "rule": {
+    "en": "Verglichen mit takes the dative. Use um for a change and auf for the final value. Keep units, skills and scoring scales comparable.",
+    "vi": "Verglichen mit cần Dativ. Dùng um cho mức chênh và auf cho giá trị cuối. So sánh cùng đơn vị, cùng kỹ năng và cùng thang điểm."
+   },
+   "examples": [
+    {
+     "de": "Verglichen mit dem ersten Durchgang stieg die Zahl der richtigen Antworten von zwölf auf fünfzehn.",
+     "gloss": {
+      "en": "Compared with the first round, the number of correct answers rose from twelve to fifteen.",
+      "vi": "So với lượt đầu, số câu trả lời đúng tăng từ mười hai lên mười lăm."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k61a-grammatik": [
+  {
+   "title": {
+    "en": "Turning an action into a noun",
+    "vi": "Đưa hành động về dạng danh từ"
+   },
+   "rule": {
+    "en": "Identify the actor and object first. With Anerkennung, durch can specify who recognizes something and distinguish them from what is recognized.",
+    "vi": "Xác định chủ thể và đối tượng trước khi rút gọn. Với Anerkennung, dùng durch nếu cần phân biệt ai công nhận và điều gì được công nhận."
+   },
+   "examples": [
+    {
+     "de": "Die Anerkennung des Abschlusses durch die Behörde dauerte mehrere Monate.",
+     "gloss": {
+      "en": "It took the authority several months to recognise the qualification.",
+      "vi": "Cơ quan chức năng mất mấy tháng mới công nhận bằng cấp."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k61b-grammatik": [
+  {
+   "title": {
+    "en": "From a phrase to one verb",
+    "vi": "Từ cụm danh từ sang động từ"
+   },
+   "rule": {
+    "en": "Einwände gegen einen Vorschlag erheben is close to einem Vorschlag widersprechen. Replace gegen plus accusative with the dative and preserve any negation.",
+    "vi": "Einwände gegen einen Vorschlag erheben gần nghĩa với einem Vorschlag widersprechen. Đổi gegen kèm Akkusativ sang Dativ và giữ nguyên phủ định nếu có."
+   },
+   "examples": [
+    {
+     "de": "Niemand erhob Einwände gegen den Vorschlag. Niemand widersprach dem Vorschlag.",
+     "gloss": {
+      "en": "Nobody raised any objections to the proposal. Nobody opposed the proposal.",
+      "vi": "Không ai nêu ý kiến phản đối đề xuất. Không ai phản đối đề xuất."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k61c-grammatik": [
+  {
+   "title": {
+    "en": "Keeping the same intensity",
+    "vi": "Giữ cường độ khi chuyển câu"
+   },
+   "rule": {
+    "en": "When a noun becomes a verb, an adjective describing the action may become an uninflected adverb. Retain who made the criticism and its target.",
+    "vi": "Khi chuyển danh từ thành động từ, tính từ miêu tả cách hành động có thể thành trạng từ không chia đuôi. Giữ cả nguồn và đối tượng bị phê bình."
+   },
+   "examples": [
+    {
+     "de": "Der Verband übte scharfe Kritik an dem Entwurf. Der Verband kritisierte den Entwurf scharf.",
+     "gloss": {
+      "en": "The association voiced sharp criticism of the draft. The association sharply criticised the draft.",
+      "vi": "Hiệp hội đưa ra lời chỉ trích gay gắt đối với bản dự thảo. Hiệp hội chỉ trích gay gắt bản dự thảo."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k62a-grammatik": [
+  {
+   "title": {
+    "en": "The gerundive",
+    "vi": "Gerundiv"
+   },
+   "rule": {
+    "en": "Zu with a present participle before a noun can express something to be done or something that can be done. Choose müssen or können from the context.",
+    "vi": "Zu cộng Partizip I đứng trước danh từ có thể diễn đạt cần hoặc có thể được làm. Dựa vào ngữ cảnh để chọn müssen hay können khi khai triển."
+   },
+   "examples": [
+    {
+     "de": "Die noch zu prüfenden Angaben sind markiert. Diese Angaben müssen wir noch prüfen.",
+     "gloss": {
+      "en": "The details still to be checked are marked. We still have to check these details.",
+      "vi": "Những thông tin còn phải kiểm tra đã được đánh dấu. Chúng tôi vẫn phải kiểm tra những thông tin này."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k62b-grammatik": [
+  {
+   "title": {
+    "en": "Possibility or obligation?",
+    "vi": "Khả năng hay nghĩa vụ"
+   },
+   "rule": {
+    "en": "Sich lassen plus an infinitive often expresses possibility. Sein zu can express either possibility or obligation. Look for deadlines and rules.",
+    "vi": "Sich lassen và nguyên mẫu thường diễn đạt khả năng. Sein zu có thể diễn đạt khả năng hoặc bắt buộc. Tìm dấu hiệu về hạn chót và quy định."
+   },
+   "examples": [
+    {
+     "de": "Der Fehler lässt sich leicht beheben. Die Korrektur ist bis Freitag vorzunehmen.",
+     "gloss": {
+      "en": "The error is easy to fix. The correction must be made by Friday.",
+      "vi": "Lỗi này dễ khắc phục. Việc sửa phải xong trước hết thứ Sáu."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k62c-grammatik": [
+  {
+   "title": {
+    "en": "Summarizing an argument",
+    "vi": "Tóm lược luận điểm"
+   },
+   "rule": {
+    "en": "Separate the source’s position from your own. Lead with the central point and preserve the conditions that limit its scope.",
+    "vi": "Phân biệt nhận định của nguồn với lời người tóm tắt. Đưa một ý trung tâm lên trước và giữ các điều kiện hạn chế phạm vi kết luận."
+   },
+   "examples": [
+    {
+     "de": "Der Beitrag geht der Frage nach, unter welchen Bedingungen kürzere Arbeitszeiten die Produktivität erhöhen könnten.",
+     "gloss": {
+      "en": "The article explores the conditions under which shorter working hours could raise productivity.",
+      "vi": "Bài viết tìm hiểu trong điều kiện nào giờ làm ngắn hơn có thể nâng cao năng suất."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k63a-grammatik": [
+  {
+   "title": {
+    "en": "At, after and since nightfall",
+    "vi": "Trước, trong và sau"
+   },
+   "rule": {
+    "en": "Bei Einbruch marks the onset. Nach Einbruch means after it. Seit Einbruch describes a situation continuing from that point.",
+    "vi": "Bei Einbruch chỉ lúc bắt đầu. Nach Einbruch chỉ khoảng sau đó. Seit Einbruch nêu mốc khởi đầu kéo dài đến thời điểm xét."
+   },
+   "examples": [
+    {
+     "de": "Seit Einbruch der Dunkelheit ist die Strecke gesperrt. Zuvor war sie noch befahrbar.",
+     "gloss": {
+      "en": "The route has been closed since nightfall. Before that it was still passable.",
+      "vi": "Tuyến đường bị chặn từ lúc trời tối. Trước đó vẫn còn đi được."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k63b-grammatik": [
+  {
+   "title": {
+    "en": "Location with the genitive",
+    "vi": "Vị trí và Genitiv"
+   },
+   "rule": {
+    "en": "Inmitten means in the middle of, unweit means near and jenseits means beyond. Look for genitive markings on the article and noun.",
+    "vi": "Inmitten là ở giữa, unweit là cách không xa, jenseits là phía bên kia. Với danh từ có mạo từ, chú ý dấu hiệu Genitiv."
+   },
+   "examples": [
+    {
+     "de": "Unweit des Bahnhofs führt ein schmaler Weg ans Ufer jenseits der alten Brücke.",
+     "gloss": {
+      "en": "Not far from the station, a narrow path leads to the bank beyond the old bridge.",
+      "vi": "Cách nhà ga không xa có một lối nhỏ dẫn ra bờ sông phía bên kia cây cầu cũ."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k63c-grammatik": [
+  {
+   "title": {
+    "en": "Event and state",
+    "vi": "Hành động khác trạng thái"
+   },
+   "rule": {
+    "en": "Wurde gesperrt reports a closure. War gesperrt describes the state at a particular time. War gesperrt worden places the act of closing before that time.",
+    "vi": "Wurde gesperrt nói việc phong tỏa diễn ra. War gesperrt tả tình trạng lúc quan sát. War gesperrt worden lùi hành động về trước mốc kể."
+   },
+   "examples": [
+    {
+     "de": "Als wir eintrafen, war die Straße schon gesperrt. Sie war kurz zuvor gesperrt worden.",
+     "gloss": {
+      "en": "When we arrived, the road was already closed. It had been closed shortly before.",
+      "vi": "Khi chúng tôi đến nơi, đường đã bị chặn. Nó vừa bị chặn trước đó không lâu."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k64a-grammatik": [
+  {
+   "title": {
+    "en": "A lack as the cause",
+    "vi": "Nguyên nhân do thiếu"
+   },
+   "rule": {
+    "en": "Mangels identifies a shortage as the cause. Use fehlen or nicht genug when reformulating with weil to preserve this meaning.",
+    "vi": "Mangels chỉ nguyên nhân là sự thiếu hụt. Khi đổi sang weil, thêm fehlen hoặc nicht genug để không đảo nghĩa."
+   },
+   "examples": [
+    {
+     "de": "Mangels geeigneter Räume fiel der Kurs aus. Er fiel aus, weil geeignete Räume fehlten.",
+     "gloss": {
+      "en": "The course was cancelled for lack of suitable rooms. It was cancelled because there were no suitable rooms.",
+      "vi": "Do thiếu phòng phù hợp, khoá học bị huỷ. Khoá học bị huỷ vì không có phòng phù hợp."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k64b-grammatik": [
+  {
+   "title": {
+    "en": "Adding a strong reason",
+    "vi": "Lý do được nhấn thêm"
+   },
+   "rule": {
+    "en": "Zumal introduces an additional reason of particular weight. Its finite verb goes last. Deshalb introduces the consequence instead.",
+    "vi": "Zumal mở đầu một lý do bổ sung có sức nặng và đưa động từ chia về cuối vế. Deshalb lại báo hiệu hệ quả."
+   },
+   "examples": [
+    {
+     "de": "Wir sollten den Entwurf überarbeiten, zumal zwei wichtige Fragen noch offen sind.",
+     "gloss": {
+      "en": "We should revise the draft, especially since two important questions are still open.",
+      "vi": "Chúng ta nên sửa lại bản dự thảo, nhất là khi còn hai vấn đề quan trọng chưa giải quyết."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k64c-grammatik": [
+  {
+   "title": {
+    "en": "An assumed earlier event",
+    "vi": "Phỏng đoán về việc đã xảy ra"
+   },
+   "rule": {
+    "en": "Wird wohl with an infinitive can express an assumption. Use a participle with haben or sein if the event is likely to have happened already.",
+    "vi": "Wird wohl kết hợp nguyên mẫu có thể diễn tả phỏng đoán. Dùng phân từ và haben hoặc sein nếu người nói đoán sự việc đã hoàn tất."
+   },
+   "examples": [
+    {
+     "de": "Sie wird die Nachricht wohl schon gelesen haben, sonst hätte sie kaum so schnell reagiert.",
+     "gloss": {
+      "en": "She has probably read the message already, otherwise she would hardly have reacted so quickly.",
+      "vi": "Chắc cô ấy đã đọc tin nhắn rồi, nếu không thì khó mà phản ứng nhanh như vậy."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k65a-grammatik": [
+  {
+   "title": {
+    "en": "Means and methods",
+    "vi": "Phương tiện và cách làm"
+   },
+   "rule": {
+    "en": "Indem tells us how. Dadurch, dass identifies the event producing the effect. Damit would shift the emphasis towards a purpose.",
+    "vi": "Indem trả lời bằng cách nào. Dadurch, dass cho phép nêu rõ sự việc tạo ra hiệu quả. Không đổi thành damit nếu muốn giữ nghĩa phương tiện."
+   },
+   "examples": [
+    {
+     "de": "Der Verein senkt die Kosten, indem er Räume gemeinsam mit der Schule nutzt.",
+     "gloss": {
+      "en": "The club cuts its costs by sharing rooms with the school.",
+      "vi": "Câu lạc bộ giảm chi phí bằng cách dùng chung phòng với trường học."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k65b-grammatik": [
+  {
+   "title": {
+    "en": "Infinitives with modal verbs",
+    "vi": "Nguyên mẫu với động từ khuyết thiếu"
+   },
+   "rule": {
+    "en": "With ohne … zu and können, put the action before zu können. Use ohne dass to make a different subject explicit.",
+    "vi": "Khi dùng ohne … zu cùng können, đặt động từ chỉ hành động ngay trước zu können. Dùng ohne dass để nêu rõ một chủ thể khác."
+   },
+   "examples": [
+    {
+     "de": "Er ging, ohne sich verabschieden zu können. Er verließ den Raum, ohne dass die anderen es bemerkten.",
+     "gloss": {
+      "en": "He left without being able to say goodbye. He left the room without the others noticing.",
+      "vi": "Anh ấy đi mà không kịp chào tạm biệt. Anh ấy rời phòng mà những người khác không hay biết."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k65c-grammatik": [
+  {
+   "title": {
+    "en": "Parallel structure",
+    "vi": "Tính song song"
+   },
+   "rule": {
+    "en": "Place weder and noch before parallel elements. Avoid an additional nicht. When connecting main clauses, check the finite verb after noch.",
+    "vi": "Đặt weder và noch trước hai thành phần cùng chức năng. Không thêm nicht. Khi nối hai mệnh đề chính, chú ý động từ sau noch."
+   },
+   "examples": [
+    {
+     "de": "Weder hat die Schule die Eltern informiert, noch hat sie einen Ersatztermin angeboten.",
+     "gloss": {
+      "en": "The school has neither informed the parents nor offered another date.",
+      "vi": "Nhà trường không báo cho phụ huynh, cũng không đưa ra lịch thay thế."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k66a-grammatik": [
+  {
+   "title": {
+    "en": "Conditions without wenn",
+    "vi": "Điều kiện lược wenn"
+   },
+   "rule": {
+    "en": "When wenn is omitted, move the finite verb to the front. So or dann can introduce the consequence. Look for that consequence before reading the opening as a question.",
+    "vi": "Khi lược wenn, đưa động từ chia lên đầu. Có thể mở hệ quả bằng so hoặc dann. Phân biệt cả cấu trúc với một câu hỏi độc lập."
+   },
+   "examples": [
+    {
+     "de": "Sinkt der Pegel weiter, so muss die Schifffahrt eingestellt werden.",
+     "gloss": {
+      "en": "If the water level keeps falling, shipping will have to be suspended.",
+      "vi": "Nếu mực nước tiếp tục giảm, tàu thuyền sẽ phải ngừng chạy."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k66b-grammatik": [
+  {
+   "title": {
+    "en": "Recognizing an obligation",
+    "vi": "Cách đọc nghĩa bắt buộc"
+   },
+   "rule": {
+    "en": "In a rule, ist vorzulegen corresponds to muss vorgelegt werden. In a description, ist kaum zu erkennen can mean kann kaum erkannt werden.",
+    "vi": "Trong quy định, ist vorzulegen tương ứng với muss vorgelegt werden. Trong mô tả khả năng, ist kaum zu erkennen tương ứng với kann kaum erkannt werden."
+   },
+   "examples": [
+    {
+     "de": "Der Ausweis ist beim Eintritt vorzulegen. Das Foto darauf ist kaum noch zu erkennen.",
+     "gloss": {
+      "en": "The ID card must be shown on entry. The photo on it is barely recognisable any more.",
+      "vi": "Phải xuất trình giấy tờ tuỳ thân khi vào cửa. Ảnh trên đó gần như không còn nhìn ra nữa."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k66c-grammatik": [
+  {
+   "title": {
+    "en": "A purpose with a different subject",
+    "vi": "Mục đích với chủ thể khác nhau"
+   },
+   "rule": {
+    "en": "When the action and its goal have different subjects, use damit to state the second subject. Um … zu usually shares an understood subject.",
+    "vi": "Khi người thực hiện mục tiêu khác người làm việc ban đầu, cần nêu chủ thể bằng damit. Um … zu thích hợp khi cùng chủ thể ngầm hiểu."
+   },
+   "examples": [
+    {
+     "de": "Die Lehrerin spricht langsamer, damit die Gruppe folgen kann. Sie macht Pausen, um Fragen zu beantworten.",
+     "gloss": {
+      "en": "The teacher speaks more slowly so that the group can follow. She pauses to answer questions.",
+      "vi": "Cô giáo nói chậm lại để cả nhóm theo kịp. Cô dừng lại để trả lời câu hỏi."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k67a-grammatik": [
+  {
+   "title": {
+    "en": "Acknowledging a point",
+    "vi": "Thừa nhận một giới hạn"
+   },
+   "rule": {
+    "en": "Bei aller or bei allem acknowledges a point before introducing a contrast. Compare bei allem Verständnis with bei aller Kritik.",
+    "vi": "Bei aller hoặc bei allem thừa nhận một điểm trước khi nêu điều trái với kỳ vọng. Dùng bei allem Verständnis và bei aller Kritik theo giống của danh từ."
+   },
+   "examples": [
+    {
+     "de": "Bei allem Verständnis für die Eile dürfen wir die Sicherheit nicht vernachlässigen.",
+     "gloss": {
+      "en": "However much we understand the urgency, we must not neglect safety.",
+      "vi": "Dù rất hiểu việc này gấp, chúng ta cũng không được lơ là an toàn."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k67b-grammatik": [
+  {
+   "title": {
+    "en": "Case in apposition",
+    "vi": "Cách của thành phần đồng vị"
+   },
+   "rule": {
+    "en": "In this construction the added noun phrase shares the case of the phrase it explains. Removing the words between commas leaves a complete sentence.",
+    "vi": "Ở cấu trúc này, cụm bổ sung có cùng cách với cụm được giải thích. Bỏ phần giữa hai dấu phẩy, câu vẫn phải hoàn chỉnh."
+   },
+   "examples": [
+    {
+     "de": "Wir sprachen mit der Projektleiterin, einer erfahrenen Ingenieurin, über den Zeitplan.",
+     "gloss": {
+      "en": "We talked to the project manager, an experienced engineer, about the schedule.",
+      "vi": "Chúng tôi trao đổi về tiến độ với trưởng dự án, một nữ kỹ sư giàu kinh nghiệm."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k67c-grammatik": [
+  {
+   "title": {
+    "en": "Choosing a denominator",
+    "vi": "Chọn mẫu số"
+   },
+   "rule": {
+    "en": "A per-person value differs from a total. Specify the numerator, denominator and period. A rising count can still represent a falling share.",
+    "vi": "Pro Kopf khác với tổng số. Muốn đánh giá tỷ lệ, nói rõ tử số, mẫu số và giai đoạn. Một số tăng tuyệt đối vẫn có thể giảm về tỷ trọng."
+   },
+   "examples": [
+    {
+     "de": "Die Zahl der Fahrten stieg, ihr Anteil am gesamten Verkehr ging jedoch zurück.",
+     "gloss": {
+      "en": "The number of trips rose, but their share of total traffic went down.",
+      "vi": "Số chuyến đi tăng, nhưng tỉ lệ của chúng trong tổng lưu lượng giao thông lại giảm."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k68a-grammatik": [
+  {
+   "title": {
+    "en": "Comparing multiples",
+    "vi": "So sánh bội số"
+   },
+   "rule": {
+    "en": "Doppelt so … wie expresses twice as much. Um … länger als gives an absolute difference in duration. Include numbers if the wording might be ambiguous.",
+    "vi": "Dùng doppelt so … wie với mức gấp đôi. Dùng um … länger als cho chênh lệch thời gian tuyệt đối. Nêu số cụ thể nếu cần tránh mơ hồ."
+   },
+   "examples": [
+    {
+     "de": "Die Fahrt dauert vierzig statt zwanzig Minuten, also doppelt so lange wie früher.",
+     "gloss": {
+      "en": "The journey takes forty minutes instead of twenty, twice as long as before.",
+      "vi": "Chuyến đi mất bốn mươi phút thay vì hai mươi, tức là lâu gấp đôi trước đây."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k68b-grammatik": [
+  {
+   "title": {
+    "en": "Hypothetical comparisons",
+    "vi": "So sánh giả định"
+   },
+   "rule": {
+    "en": "In a comparison, the finite verb follows als directly or comes last after als ob. Wäre with a noun can describe a present impression. Hätte with gewusst refers to earlier knowledge.",
+    "vi": "Khi so sánh giả định, động từ đã chia đứng ngay sau als hoặc cuối vế als ob. Wäre kèm danh từ có thể nêu ấn tượng hiện tại. Hätte kèm gewusst nói đến điều đã biết trước đó."
+   },
+   "examples": [
+    {
+     "de": "Die Schachtel sieht aus, als wäre sie ein Geschenk.",
+     "gloss": {
+      "en": "The box looks as if it were a present.",
+      "vi": "Chiếc hộp trông cứ như một món quà."
+     }
+    },
+    {
+     "de": "Er tut so, als ob er nichts gewusst hätte.",
+     "gloss": {
+      "en": "He acts as if he hadn't known anything about it.",
+      "vi": "Anh ta làm như thể chẳng biết gì cả."
+     }
+    },
+    {
+     "de": "Er tut so, als hätte er nichts gewusst.",
+     "gloss": {
+      "en": "He's behaving as if he had known nothing.",
+      "vi": "Anh ta làm ra vẻ không hề biết gì."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k68c-grammatik": [
+  {
+   "title": {
+    "en": "A scheduled or completed debit?",
+    "vi": "Đã trừ tiền hay đang xử lý?"
+   },
+   "rule": {
+    "en": "Ist abgebucht describes the resulting state. Wurde abgebucht reports a transaction. Wird abgebucht can refer to a scheduled debit if the time indicates this.",
+    "vi": "Ist abgebucht mô tả kết quả nhìn thấy. Wurde abgebucht tường thuật giao dịch. Wird abgebucht có thể là quy trình dự kiến, tùy mốc thời gian."
+   },
+   "examples": [
+    {
+     "de": "Der Beitrag für April wird am Freitag abgebucht. Der Beitrag für März ist bereits abgebucht.",
+     "gloss": {
+      "en": "The April fee will be debited on Friday. The March fee has already been debited.",
+      "vi": "Phí tháng Tư sẽ được trừ vào thứ Sáu. Phí tháng Ba đã trừ rồi."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k69a-grammatik": [
+  {
+   "title": {
+    "en": "Passive and reproducibility",
+    "vi": "Bị động và khả năng tái lập"
+   },
+   "rule": {
+    "en": "Lässt sich reproduzieren can be rephrased as kann reproduziert werden. Keep the same conditions and scope when shortening the statement.",
+    "vi": "Có thể đổi lässt sich reproduzieren thành kann reproduziert werden. Khi rút gọn phải giữ điều kiện thí nghiệm và phạm vi kết quả."
+   },
+   "examples": [
+    {
+     "de": "Das Ergebnis kann nur unter denselben Bedingungen reproduziert werden.",
+     "gloss": {
+      "en": "The result can only be reproduced under the same conditions.",
+      "vi": "Kết quả chỉ có thể lặp lại được trong cùng điều kiện."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k69b-grammatik": [
+  {
+   "title": {
+    "en": "Distancing in reported speech",
+    "vi": "Khoảng cách với lời được dẫn"
+   },
+   "rule": {
+    "en": "When Konjunktiv I is identical to the indicative, Konjunktiv II can mark reported speech. This substitution alone does not imply disbelief.",
+    "vi": "Khi Konjunktiv I giống hệt dạng trần thuật, có thể dùng Konjunktiv II thay thế để đánh dấu lời dẫn. Dạng này không mặc nhiên thể hiện hoài nghi."
+   },
+   "examples": [
+    {
+     "de": "Die Forschenden erklärten, sie hätten die Messung unabhängig voneinander wiederholt.",
+     "gloss": {
+      "en": "The researchers stated that they had repeated the measurement independently of each other.",
+      "vi": "Các nhà nghiên cứu cho biết họ đã đo lại một cách độc lập với nhau."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k69c-grammatik": [
+  {
+   "title": {
+    "en": "Participles with modifiers",
+    "vi": "Phân từ có phần bổ nghĩa"
+   },
+   "rule": {
+    "en": "Identify the head noun and decide whether it performs or receives the action. Expand the participle into a relative clause to check the other elements.",
+    "vi": "Xác định danh từ cuối, rồi tìm xem nó thực hiện hay chịu tác động. Đổi cụm phân từ sang câu quan hệ để kiểm tra các thành phần còn lại."
+   },
+   "examples": [
+    {
+     "de": "Das mit älteren Daten trainierte Modell lieferte bei neuen Fällen ungenaue Ergebnisse.",
+     "gloss": {
+      "en": "The model, trained on older data, produced inaccurate results for new cases.",
+      "vi": "Mô hình được huấn luyện bằng dữ liệu cũ cho kết quả thiếu chính xác ở các trường hợp mới."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k70a-grammatik": [
+  {
+   "title": {
+    "en": "The meaning of an idiom",
+    "vi": "Nghĩa của thành ngữ"
+   },
+   "rule": {
+    "en": "Aneinander vorbeireden means talking past each other. When paraphrasing, identify what the two speakers understand differently.",
+    "vi": "Aneinander vorbeireden chỉ việc hai bên nói mà không chạm đúng vấn đề của nhau. Khi diễn đạt lại, nói rõ hai bên hiểu khác nhau ở đâu."
+   },
+   "examples": [
+    {
+     "de": "Wir reden aneinander vorbei. Du meinst die Kosten pro Monat, ich meine die Gesamtsumme.",
+     "gloss": {
+      "en": "We're talking at cross purposes. You mean the cost per month, I mean the total.",
+      "vi": "Chúng ta đang nói lệch nhau rồi. Bạn nói chi phí mỗi tháng, còn tôi nói tổng số tiền."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k70b-grammatik": [
+  {
+   "title": {
+    "en": "Irony in context",
+    "vi": "Mỉa mai trong ngữ cảnh"
+   },
+   "rule": {
+    "en": "Praise can imply criticism when events contradict it. Neither ja nor prima alone is enough to establish irony.",
+    "vi": "Cùng một câu khen có thể hàm ý phê bình nếu sự việc trái hẳn lời khen. Không suy ra giọng mỉa mai chỉ từ ja hoặc prima."
+   },
+   "examples": [
+    {
+     "de": "Erst fällt der Zug aus, dann schließt das Hotel. Das hat ja prima geklappt!",
+     "gloss": {
+      "en": "First the train is cancelled, then the hotel closes. Well, that went brilliantly!",
+      "vi": "Đầu tiên tàu bị huỷ, rồi khách sạn đóng cửa. Suôn sẻ quá nhỉ!"
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k70c-grammatik": [
+  {
+   "title": {
+    "en": "Meaning in context",
+    "vi": "Hiểu nghĩa theo ngữ cảnh"
+   },
+   "rule": {
+    "en": "Runde may refer to a walk or a group of people. The expression eine Runde drehen and the reference to the park point to a walk.",
+    "vi": "Runde có thể chỉ một vòng đi bộ hoặc một nhóm người. Trong ví dụ, cụm eine Runde drehen và chi tiết công viên giúp nhận ra nghĩa đi dạo một vòng."
+   },
+   "examples": [
+    {
+     "de": "Nach Feierabend drehe ich mit dem Hund noch eine kleine Runde durch den Park.",
+     "gloss": {
+      "en": "After work I take the dog for a little stroll through the park.",
+      "vi": "Tan làm, tôi dắt chó đi một vòng nhỏ trong công viên."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k71a-grammatik": [
+  {
+   "title": {
+    "en": "Evaluating by comparison",
+    "vi": "Đánh giá bằng đối chiếu"
+   },
+   "rule": {
+    "en": "Weniger … als … gives greater emphasis to the second element without necessarily rejecting the first. Support your judgement with a detail.",
+    "vi": "Weniger … als … đặt trọng tâm vào vế sau mà không phủ nhận hoàn toàn vế đầu. Khi viết nhận xét, hãy nêu chi tiết làm căn cứ."
+   },
+   "examples": [
+    {
+     "de": "Die Stärke des Romans liegt weniger in der Handlung als in den präzisen Beobachtungen des Alltags.",
+     "gloss": {
+      "en": "The strength of the novel lies less in the plot than in its precise observations of everyday life.",
+      "vi": "Điểm mạnh của cuốn tiểu thuyết không nằm nhiều ở cốt truyện mà ở những quan sát tinh tế về đời thường."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k71b-grammatik": [
+  {
+   "title": {
+    "en": "Fact and evaluation",
+    "vi": "Sự kiện và lời bình"
+   },
+   "rule": {
+    "en": "A number may be accurate while its presentation suggests a judgement. Remove nur or immerhin and compare the change in tone.",
+    "vi": "Con số có thể giữ nguyên trong khi thái độ thay đổi. Thử bỏ nur hoặc immerhin rồi so sánh sắc thái của hai cách nói."
+   },
+   "examples": [
+    {
+     "de": "Nur zwölf Personen kamen. Immerhin zwölf Personen kamen. Die Zahl bleibt gleich, die Wertung ändert sich.",
+     "gloss": {
+      "en": "Only twelve people came. At least twelve people came. The number stays the same, the judgement changes.",
+      "vi": "Chỉ có mười hai người đến. Dù sao cũng có mười hai người đến. Con số không đổi, cách đánh giá thì khác."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k71c-grammatik": [
+  {
+   "title": {
+    "en": "Adjusting formality",
+    "vi": "Đổi mức trang trọng"
+   },
+   "rule": {
+    "en": "Keep the request itself intact while adapting pronouns, vocabulary and directness. Compare du with a friend and polite Sie in formal correspondence.",
+    "vi": "Giữ nguyên điều cần hỏi, đổi đại từ, từ vựng và mức trực tiếp. So sánh du khi hỏi bạn với Sie trong thư trang trọng."
+   },
+   "examples": [
+    {
+     "de": "Wie kommst du auf die Summe?",
+     "gloss": {
+      "en": "How did you arrive at that amount?",
+      "vi": "Sao bạn ra được con số đó?"
+     }
+    },
+    {
+     "de": "Könnten Sie mir die Berechnung des Betrags bitte erläutern?",
+     "gloss": {
+      "en": "Could you please explain how the amount was calculated?",
+      "vi": "Ông bà có thể giải thích giúp tôi cách tính số tiền này được không ạ?"
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k72a-grammatik": [
+  {
+   "title": {
+    "en": "Scope of a claim",
+    "vi": "Bẫy mở rộng phạm vi"
+   },
+   "rule": {
+    "en": "Einige does not imply alle, and bislang does not imply dauerhaft. Check quantity, time and certainty separately.",
+    "vi": "Einige không suy ra alle và bislang không suy ra dauerhaft. So sánh riêng lượng từ, thời gian và mức độ chắc chắn trước khi chọn đáp án."
+   },
+   "examples": [
+    {
+     "de": "Bislang wurden einzelne Fälle gemeldet. Wie verbreitet das Problem ist, bleibt offen.",
+     "gloss": {
+      "en": "So far only isolated cases have been reported. How widespread the problem is remains unclear.",
+      "vi": "Đến nay mới ghi nhận vài trường hợp riêng lẻ. Vấn đề phổ biến đến mức nào vẫn chưa rõ."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k72b-grammatik": [
+  {
+   "title": {
+    "en": "Preserving meaning in a rewrite",
+    "vi": "Biến đổi có điều kiện bảo toàn nghĩa"
+   },
+   "rule": {
+    "en": "When replacing ungeachtet with obwohl, supply the relevant subject and move the finite verb to the end. Keep the concession rather than introducing a cause.",
+    "vi": "Khi đổi ungeachtet thành obwohl, khôi phục người hoặc sự việc liên quan và đưa động từ về cuối. Không được biến nhượng bộ thành nguyên nhân."
+   },
+   "examples": [
+    {
+     "de": "Ungeachtet der Kritik an ihrem Vorgehen setzte sie den Versuch fort. Obwohl ihr Vorgehen kritisiert wurde, setzte sie den Versuch fort.",
+     "gloss": {
+      "en": "Regardless of the criticism of her approach, she continued the experiment. Although her approach was criticised, she continued the experiment.",
+      "vi": "Bất chấp những lời chỉ trích về cách làm của mình, cô vẫn tiếp tục thí nghiệm. Dù cách làm bị chỉ trích, cô vẫn tiếp tục thí nghiệm."
+     }
+    }
+   ]
+  }
+ ],
+ "lw-k72c-grammatik": [
+  {
+   "title": {
+    "en": "Finding the source of an error",
+    "vi": "Xác định nguồn sai"
+   },
+   "rule": {
+    "en": "Distinguish a misheard date from a misunderstood structure. With nicht … sondern, identify the corrected detail and restate it in your own words.",
+    "vi": "Phân biệt lỗi nghe nhầm mốc với lỗi hiểu sai cấu trúc. Khi nghe nicht … sondern, tìm giá trị cuối cùng được xác nhận rồi diễn đạt lại bằng lời của mình."
+   },
+   "examples": [
+    {
+     "de": "Die Frist endet nicht wie angekündigt im Mai, sondern bereits Ende April. Wir müssen also früher reagieren.",
+     "gloss": {
+      "en": "The deadline is not in May as announced but at the end of April. So we have to act sooner.",
+      "vi": "Hạn chót không phải vào tháng Năm như đã thông báo mà ngay cuối tháng Tư. Vì vậy chúng ta phải hành động sớm hơn."
+     }
+    }
+   ]
+  }
+ ]
+}

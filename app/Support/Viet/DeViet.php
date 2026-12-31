@@ -7,6 +7,7 @@ use App\Models\ContentSource;
 use App\Models\User;
 use App\Support\De\DeThi;
 use App\Support\Doc\BaiDoc;
+use App\Support\GoiYBaiHoc;
 use App\Support\NoiDung;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
@@ -299,6 +300,7 @@ final class DeViet
             'points' => self::cacY($de), 'min_words' => (int) $de->min_words,
             'max_words' => ($de->max_words ?? null) !== null ? (int) $de->max_words : null, 'kind' => $kieu,
             'criteria' => $tieuChi, 'max' => $tong,
+            ...GoiYBaiHoc::viet($de->code ?? null),
             ...($bang !== null ? ['rubric' => ['code' => (string) $bang->code, 'certificate' => (string) $bang->certificate, 'part' => $bang->part !== null ? (int) $bang->part : null,
                 ...(($nguong = self::thangMuc($bang)) !== [] ? ['thresholds' => $nguong] : [])]] : []),
             // Biểu mẫu: không lộ khoá; viết lại: câu mẫu có sẵn (bài tự học)

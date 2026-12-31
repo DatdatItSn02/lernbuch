@@ -8,6 +8,7 @@ use App\Models\ReadingQuestion;
 use App\Models\User;
 use App\Support\BanDichAnh;
 use App\Support\De\DeThi;
+use App\Support\GoiYBaiHoc;
 use App\Support\NoiDung;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Collection;
@@ -288,6 +289,7 @@ final class BaiDoc
             'source_url' => $b->source_url !== null ? (string) $b->source_url : null,
             // Đức–Anh đợt 4: chỉ có khi bài có (bài cũ không đổi JSON)
             ...(($b->objective ?? null) !== null ? ['objective' => (string) $b->objective] : []),
+            ...GoiYBaiHoc::doc($b->code ?? null),
             ...(($b->minutes ?? null) !== null ? ['minutes' => (int) $b->minutes] : []),
             ...(($b->glossary ?? null) !== null ? ['glossary' => $bangTu] : []),
             'questions' => $cauHoi

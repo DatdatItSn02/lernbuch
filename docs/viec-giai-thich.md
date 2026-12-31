@@ -20,10 +20,14 @@ Lên `main` xong thì ghi ba gói `khoa-hoc`, `ban-dich`, `doc` (đều hỏi ng
 
 Còn sót: chừng mười dòng dữ liệu gốc lồng nghiêng trong nghiêng (K11, K12, K22, K28, K38, K42, K56, K66) vẫn lộ dấu sao.
 
-## Đợt 2 (chờ duyệt bản mẫu)
+## Đợt 2
 
-Thẻ tóm tắt ngữ pháp (224 thẻ), nút xem lại hội thoại hay bài đọc của câu hỏi (289 nhóm), gợi ý trước khi đọc (100), dàn ý nói và viết (62), 60 câu
-luyện nhanh (vào ô Điền câu có sẵn, không thêm ô mới). Bản mẫu: https://claude.ai/artifact/MGSVDkCiS9qKBVFxYx1dDP (bảy khung, 01/01/2027). Dữ liệu ở phần `public` của file người dùng gửi.
+Người dùng 01/01/2027 01:07: phiên Nội dung chỉ làm hệ thống và dữ liệu, phần giao diện giao phiên khác theo kế hoạch.
+
+- **Dữ liệu và API** (nhánh `work/du-lieu-dot-2`): `database/data/goi-y-bai-hoc/{ngu-phap,doc,noi,viet,ngu-lieu,dien-cau}.json`, đọc thẳng từ mã nguồn bằng
+  `App\Support\GoiYBaiHoc`: không có bảng, không phải nhập, lên `main` là có. Chữ giải thích là `{en, vi}`; thêm tiếng thứ ba thì thêm khoá. 151 câu ví dụ thiếu
+  bản dịch trong file gốc đã dịch đủ hai tiếng. Trường mới: `cards` (ngữ pháp), `focus` (đọc), `plan` (nói, viết), `refs` (câu bài tập), `quick` (Điền câu khi rỗng).
+- **Giao diện**: `docs/viec-giao-dien-goi-y-bai-hoc.md`.
 
 ## Đợt 3 (chưa duyệt chi tiết)
 

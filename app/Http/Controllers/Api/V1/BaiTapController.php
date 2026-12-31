@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Support\Goi\Goi;
 use App\Support\Goi\KhoaNoiDung;
+use App\Support\GoiYBaiHoc;
 use App\Support\KhoaHocChuong;
 use App\Support\LuyenTap\BaiTap;
 use App\Support\LuyenTap\DienCau;
@@ -159,7 +160,11 @@ class BaiTapController extends Controller
             'n' => ['sometimes', 'integer', 'min:1', 'max:1000'],
         ]);
 
-        return response()->json(['data' => DienCau::phien($user, NoiDung::docCap($hopLe['cap'] ?? null), (int) ($hopLe['n'] ?? 15))]);
+        $cap = NoiDung::docCap($hopLe['cap'] ?? null);
+        $ds = DienCau::phien($user, $cap, (int) ($hopLe['n'] ?? 15));
+
+        // Chưa có câu nào từ thẻ của mình: kèm câu tự luyện (không ghi kết quả), theo cấp đang lọc, không lọc thì theo trình độ
+        return response()->json(['data' => $ds, ...($ds === [] ? ['quick' => GoiYBaiHoc::dienCau($cap !== [] ? $cap : [KhoaHocChuong::trinhDo($user) ?? 1])] : [])]);
     }
 
     /** Thẻ để đặt câu ở dạng Viết câu (AI chấm ở POST ai/viet-cau): 3 đến 10 thẻ, mặc định 5. */
