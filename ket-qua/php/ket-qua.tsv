@@ -23,7 +23,7 @@ dat	pest	-	tests/Unit/BanDichAnhTest.php	đọc file: dòng sai báo tên file, 
 dat	pest	-	tests/Unit/BanDichAnhTest.php	đọc file: dòng sai báo tên file, số dòng, lý do with data set "dataset "dấu * không đóng""
 dat	pest	-	tests/Unit/BanDichAnhTest.php	đọc file: dòng sai báo tên file, số dòng, lý do with data set "dataset "hai bản dịch khác nhau""
 dat	pest	-	tests/Unit/BanDichAnhTest.php	đọc file: không có file nào của tiếng thì ném lỗi
-dat	pest	-	tests/Unit/BanDichAnhTest.php	file thật database/data/ban-dich: không lỗi, đủ số mảnh ghi ở config, bản tiếng Việt không bỏ quên chữ Anh dài
+hong	pest	-	tests/Unit/BanDichAnhTest.php	file thật database/data/ban-dich: không lỗi, đủ số mảnh ghi ở config, bản tiếng Việt không bỏ quên chữ Anh dài
 dat	pest	-	tests/Unit/BangTieuChiTest.php	dòng gửi AI: mã, tên, tối đa N, mô tả từng bậc; bỏ dấu | và xuống dòng
 dat	pest	-	tests/Unit/BangTieuChiTest.php	đổi bậc ra mức và điểm lẻ; bậc ngoài khoảng kẹp lại
 dat	pest	-	tests/Unit/BangTieuChiTest.php	hệ số nhân vào từng tiêu chí và tổng; tổng không vượt tối đa
@@ -2561,6 +2561,8 @@ dat	pest	-	tests/Feature/SuaKhoaHocTest.php	mã lạ, đoạn không thấy, l�
 dat	pest	-	tests/Feature/SuaKhoaHocTest.php	mã lạ, đoạn không thấy, lựa chọn lạ, ẩn hết câu của khối: mã 1, không ghi gì with data set "dataset "thêm đáp án cho trắc nghiệm""
 dat	pest	-	tests/Feature/SuaKhoaHocTest.php	mã lạ, đoạn không thấy, lựa chọn lạ, ẩn hết câu của khối: mã 1, không ghi gì with data set "dataset "ẩn hết""
 dat	pest	-	tests/Feature/SuaKhoaHocTest.php	chương trùng mã khác số câu thì không đụng; file hỏng thì dừng, mã 2
+dat	pest	-	tests/Feature/SuaKhoaHocTest.php	lời giải thích vào câu mọi dạng, câu ẩn thì không; mã lạ là lỗi; file hỏng thì dừng
+dat	pest	-	tests/Feature/SuaKhoaHocTest.php	lời giải thích thật: đủ bản tiếng Việt, không giải thích câu đã ẩn, chương nào cũng có số câu
 dat	pest	-	tests/Feature/SuaKhoaHocTest.php	file sửa thật: đọc được, không vừa ẩn vừa sửa một câu, số khớp config
 dat	pest	-	tests/Feature/SuaTuTest.php	gói tu-vung: nghĩa, ghi chú, câu ví dụ theo file sửa; bản dịch tiếng Việt của câu không đổi còn nguyên; chạy lại 0 sửa
 dat	pest	-	tests/Feature/SuaTuTest.php	gói cum-tu: ghi chú của thẻ mẫu giới từ theo file sửa
