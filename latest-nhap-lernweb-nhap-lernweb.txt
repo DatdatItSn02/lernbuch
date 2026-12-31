@@ -1,14 +1,12 @@
 workflow: nhap-lernweb  job: nhap-lernweb  status: success
-commit: be069be7ec81d4489871682395bba061d759063b  ref: main  run: 53017999515
+commit: be069be7ec81d4489871682395bba061d759063b  ref: main  run: 53018184585
 
 
 ----- cuối log -----
-Chép raw_v7 từ work/raw-lernweb (276ac15, 7763805 byte)
-Có 92 file trong raw_v7
-== app:nhap-lernweb khoa-hoc (chay-thu, nháp: khong), bản 20261231183258-be069be
-Gói khoa-hoc: /home/lernbuch/lernbuch/shared/lernweb/lo-trinh/raw_v7
-Đọc được: chuong 72 · cap A1 12 · bai_ngu_phap 216 · sua_cau 149 · sua_bo_bai 18 · sua_doan 39 · giai_thich 415 · phan 577 · khoi goals 216 · khoi vocab 216 · khoi dialog 216 · khoi grammar 216 · khoi exercises 432 · bo 720 · bo_co_ngu_canh 152 · bo_co_loi_thoai 72 · cau mc 6.419 · cau_tu_cham 2.200 · cau fill 4.994 · cau order 574 · cau open 1.487 · khoi reading 72 · khoi listening 72 · khoi script 72 · khoi writing 72 · khoi speaking 72 · cau_an 5 · cap A2 12 · cap B1 12 · khoi text 135 · cap B2 12 · cap C1 12 · cap C2 12
-Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
+== app:nhap-lernweb doc (chay-thu, nháp: khong), bản 20261231183258-be069be
+Gói doc: /home/lernbuch/lernbuch/shared/lernweb/lesen/lesen.json
+Đọc được: bai 100 · cap A1 20 · muc_tu 4.729 · muc_tu_co_dinh_nghia 591 · cau tfn 973 · cau_tu_vung 600 · cau choice 801 · cau order 100 · cau match 64 · cau gap 416 · cau open 100 · cap A2 34 · cap B1 39 · cap B2 7
+Nguồn: lernweb-lesen (đã có, quyền dùng allowed)
 Chạy thử xong, chưa ghi gì. Thêm --ghi để ghi vào database.
 == app:soat-cap
 == A1
