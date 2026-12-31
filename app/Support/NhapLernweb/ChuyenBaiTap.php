@@ -75,6 +75,10 @@ final class ChuyenBaiTap
                 unset($kq['canh']);
             }
 
+            if (is_string($i['giai_thich'] ?? null) && trim($i['giai_thich']) !== '') {
+                $kq['explanation'] = trim($i['giai_thich']);
+            }
+
             $sig = 'lw:'.$i['item_id'];
 
             if (strlen($sig) > 64) {

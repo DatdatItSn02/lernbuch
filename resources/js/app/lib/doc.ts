@@ -7,7 +7,7 @@ import { quenDaTai } from './useApi';
 /** Nhãn ba đáp án của câu Đúng / Sai / Không có trong bài. */
 export const NHAN_TFN: Record<string, Khoa> = { richtig: 'doc.tfnDung', falsch: 'doc.tfnSai', nicht: 'doc.tfnKhongCo' };
 
-export type KieuBaiDoc = 'story' | 'news';
+export type KieuBaiDoc = 'story' | 'news' | 'article';
 
 export type DiemDoc = { correct: number; total: number };
 

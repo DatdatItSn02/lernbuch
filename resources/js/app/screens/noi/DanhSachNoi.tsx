@@ -1,5 +1,5 @@
 import { ArrowRight, MessagesSquare, Mic, Repeat2, type LucideIcon } from 'lucide-react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { DauLon, NutLon, XuongDauLon } from '../../components/thuVien/DauLon';
 import { CacY, DongBai, LUOI_DONG } from '../../components/thuVien/DongBai';
 import { TrangThuVien, type KieuRieng } from '../../components/thuVien/TrangThuVien';
@@ -68,9 +68,12 @@ export function DanhSachNoi() {
     const co = tai.duLieu?.extra;
     const tu = useDuongNay();
     const theoMa = new Map<number | string, DeNoiTomTat>((tai.duLieu?.data ?? []).map((d) => [d.id, d]));
+    // Đang xem một cấp khác thì hai lối vào mở đúng cấp đó
+    const cap = useSearchParams()[0].get('cap');
+    const kemCap = cap ? `?cap=${encodeURIComponent(cap)}` : '';
     const loiVao: { to: string; hinh: LucideIcon; ten: string }[] = [
-        ...(co?.sentences ? [{ to: '/noi/doc-theo', hinh: Repeat2, ten: t('docTheo.tieuDe') }] : []),
-        ...(co?.sets ? [{ to: '/noi/bo-de', hinh: MessagesSquare, ten: t('boDeNoi.tieuDe') }] : []),
+        ...(co?.sentences ? [{ to: `/noi/doc-theo${kemCap}`, hinh: Repeat2, ten: t('docTheo.tieuDe') }] : []),
+        ...(co?.sets ? [{ to: `/noi/bo-de${kemCap}`, hinh: MessagesSquare, ten: t('boDeNoi.tieuDe') }] : []),
     ];
 
     return (

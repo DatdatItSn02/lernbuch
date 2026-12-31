@@ -51,6 +51,9 @@ describe('manhMd', () => {
         expect(gon('**2. *haben* or *sein*?** Most verbs take *haben*.')).toEqual(['đ:2. ', 'đn:haben', 'đ: or ', 'đn:sein', 'đ:?', ': Most verbs take ', 'n:haben', ':.']);
         expect(gon('**Verbs of movement take *sein***')).toEqual(['đ:Verbs of movement take ', 'đn:sein']);
         expect(gon('***a* b**')).toEqual(['đn:a', 'đ: b']);
+        // Câu nghiêng mở đầu bằng chữ đậm (31/12)
+        expect(gon('***Wenn** ich krank **bin**, rufe ich an.*')).toEqual(['đn:Wenn', 'n: ich krank ', 'đn:bin', 'n:, rufe ich an.']);
+        expect(gon('***Freust du dich**?* – ja')).toEqual(['đn:Freust du dich', 'n:?', ': – ja']);
         expect(gon('*Er **hat***')).toEqual(['n:Er ', 'đn:hat']);
     });
 

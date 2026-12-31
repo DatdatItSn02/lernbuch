@@ -47,6 +47,13 @@ describe('Bài nói: danh sách', () => {
         expect(screen.getByRole('link', { name: 'Bộ đề nói' }).getAttribute('href')).toBe('/noi/bo-de');
     });
 
+    it('đang xem cấp nào thì lối vào mở đúng cấp đó', async () => {
+        giaNoiDung({ 'GET /api/v1/noi': () => ({ json: { data: [de(1, 'Eins'), de(2, 'Zwei', { level: 'A2' })], extra: { sentences: true, sets: true } } }) });
+        renderApp('/noi?cap=A2');
+        expect((await screen.findByRole('link', { name: 'Đọc theo' })).getAttribute('href')).toBe('/noi/doc-theo?cap=A2');
+        expect(screen.getByRole('link', { name: 'Bộ đề nói' }).getAttribute('href')).toBe('/noi/bo-de?cap=A2');
+    });
+
     it('chưa có đề thì có câu báo', async () => {
         giaNoiDung({ 'GET /api/v1/noi': ds([]) });
         renderApp('/noi');

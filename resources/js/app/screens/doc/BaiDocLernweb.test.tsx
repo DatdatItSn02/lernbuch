@@ -97,6 +97,11 @@ describe('Bài đọc nhập (Đức–Anh đợt 4)', () => {
         expect(screen.getByRole('region', { name: 'Câu hỏi' })).toBeTruthy();
     });
 
+    it('số câu ở tên chặng chỉ tính câu có chấm, không tính câu tự viết', async () => {
+        await mo();
+        expect(screen.getByRole('button', { name: `Câu hỏi · ${baiMau.questions.filter((q) => q.type !== 'open').length}` })).toBeTruthy();
+    });
+
     const ghep = (ten: RegExp, value: string) => fireEvent.change(screen.getByRole('combobox', { name: ten }), { target: { value } });
     const lam = { 'POST /api/v1/doc/7/kiem-cau': kiemTheo(ketQua), 'POST /api/v1/doc/7/tra-loi': ketQua };
 

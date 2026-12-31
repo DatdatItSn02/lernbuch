@@ -1,5 +1,5 @@
 {
-  "ghi_chu": "Sửa nội dung khoá học A1, A2 (người dùng duyệt 22/12/2026, docs/bao-cao-a1-a2.md phần 2). Đọc bởi App\\Support\\NhapLernweb\\SuaKhoaHoc; chỉ áp dụng cho chương có đúng mã và số câu bài tập ở mục chuong.",
+  "ghi_chu": "Sửa nội dung khoá học A1, A2 (người dùng duyệt 22/12/2026, docs/bao-cao-a1-a2.md phần 2; thêm 31/12/2026, docs/viec-giai-thich.md). Đọc bởi App\\Support\\NhapLernweb\\SuaKhoaHoc; chỉ áp dụng cho chương có đúng mã và số câu bài tập ở mục chuong.",
   "chuong": {
     "K01": 114,
     "K02": 129,
@@ -25,7 +25,35 @@
     "K22": 184,
     "K23": 189,
     "K24": 213,
-    "K35": 208
+    "K25": 198,
+    "K28": 180,
+    "K29": 186,
+    "K31": 203,
+    "K34": 205,
+    "K35": 208,
+    "K36": 206,
+    "K37": 223,
+    "K38": 213,
+    "K40": 217,
+    "K42": 221,
+    "K44": 220,
+    "K45": 213,
+    "K46": 215,
+    "K47": 218,
+    "K48": 217,
+    "K49": 216,
+    "K51": 197,
+    "K53": 198,
+    "K55": 198,
+    "K56": 197,
+    "K59": 193,
+    "K61": 212,
+    "K62": 220,
+    "K63": 218,
+    "K64": 220,
+    "K65": 223,
+    "K66": 211,
+    "K68": 221
   },
   "bo": [
     "K03.S03.B04.Ü15.02",
@@ -84,6 +112,12 @@
     },
     "K24.S03.B04.Ü35": {
       "loi_dan": "Schreiben Sie mit *um … zu*. — Optional extra (B1). Write with *um … zu*."
+    },
+    "K01.S01.B04.Ü1": {
+      "loi_dan": "Was sagen Sie? — What do you say?"
+    },
+    "K01.S02.B04.Ü6": {
+      "loi_dan": "Ergänzen Sie das Verb. — Add the correct verb form."
     }
   },
   "cau": {
@@ -658,6 +692,63 @@
       "them": [
         "lernten"
       ]
+    },
+    "K01.S01.B04.Ü1.01": {
+      "q": "Um acht Uhr morgens kommen Sie in den Kurs. Was sagen Sie?"
+    },
+    "K01.S01.B04.Ü1.02": {
+      "q": "Es ist 15 Uhr. Sie kommen in die Praxis und grüßen am Empfang."
+    },
+    "K01.S01.B04.Ü1.03": {
+      "q": "Sie kommen um 19 Uhr ins Restaurant. Wie begrüßen Sie den Kellner?"
+    },
+    "K01.S01.B04.Ü1.04": {
+      "q": "Ihr Kind geht jetzt schlafen. Was sagen Sie?"
+    },
+    "K01.S01.B04.Ü1.05": {
+      "q": "Sie verlassen die Bank. Wie verabschieden Sie sich höflich?"
+    },
+    "K01.S02.B04.Ü7.05": {
+      "q": "Welche Sprache sprichst du?"
+    },
+    "K02.S01.B04.Ü3.06": {
+      "q": "Mia und Ben leben in Bonn. Sie ___ zwei Kinder. (haben)"
+    },
+    "K25.S01.B05.Ü3.04": {
+      "q": "Lea ___ nach Hause. (gehen)"
+    },
+    "K25.S01.B05.Ü9.04": {
+      "q": "Lea ___ die Antwort nicht. (wissen)"
+    },
+    "K37.S01.B05.Ü2.02": {
+      "q": "Lea ___ Englisch und Spanisch fließend."
+    },
+    "K44.S01.B05.Ü2.03": {
+      "q": "Lea ___ jedes Jahr über fünfzig Bücher. (verschlingen)"
+    },
+    "K48.S01.B05.Ü6.03": {
+      "q": "Lea ___ den Test bestehen. (Futur I; Plan; *werden*)"
+    },
+    "K49.S03.B05.Ü27.06": {
+      "q": "Lea ___ vorher nie in Deutschland gewesen. (sein, Plusquamperfekt)"
+    },
+    "K14.S03.B04.Ü19.04": {
+      "q": "Mia hat Fieber. ___ ist heiß. (Mia, Dativ)"
+    },
+    "K02.S04.B00.Ü16.01": {
+      "q": "Die Rechnung beträgt 60 Euro. Welches Zahlwort passt zu 60?"
+    },
+    "K02.S04.B00.Ü16.02": {
+      "q": "Der Bus fährt um 13 Uhr. Welches Zahlwort passt zu 13?"
+    },
+    "K36.S04.B00.Ü34.03": {
+      "a": "a"
+    },
+    "K53.S04.B00.Ü34.05": {
+      "q": "Welches Wort trägt den Akzent auf der letzten Silbe?",
+      "lua_chon": {
+        "c": "Kartell"
+      }
     }
   },
   "doan": [
@@ -795,6 +886,66 @@
       "ma": "K24.S06.B02",
       "cu": "weil mein Mitbewohner auszieht",
       "moi": "weil ich näher an der Arbeit wohnen möchte"
+    },
+    {
+      "ma": "K01.S01.B03",
+      "cu": "German has two ways to say \"you\".",
+      "moi": "Use **du** for one person you know well and **ihr** for several people you know well. The polite **Sie** works for one person or more."
+    },
+    {
+      "ma": "K20.S01.B03",
+      "cu": "and the modals; for all other verbs use **würde + infinitive**.",
+      "moi": "and the modals. For most other verbs, use **würde + infinitive**. A few short forms such as *käme* and *ginge* are common too."
+    },
+    {
+      "ma": "K02.S04",
+      "cu": "**Numbers and word stress.** Many learners mix up pairs such as **16 / 60** and **13 / 30**. The secret is the **stress**.",
+      "moi": "**16 or 60?** Many learners mix up pairs such as **16 / 60** and **13 / 30**. The stress is on the first syllable in all four, so listen to the **ending**."
+    },
+    {
+      "ma": "K02.S04",
+      "cu": "| | Stress | Say it like … |",
+      "moi": "| | Ending | Example |"
+    },
+    {
+      "ma": "K02.S04",
+      "cu": "sech**zehn** (16) | on **-zehn** | sech-**ZEHN**",
+      "moi": "sech**zehn** (16) | long *e*, as in *zehn* | sechzehn"
+    },
+    {
+      "ma": "K02.S04",
+      "cu": "**sech**zig (60) | on the first syllable | **SECH**-tsich",
+      "moi": "sech**zig** (60) | short, *z* like *ts* | sechzig"
+    },
+    {
+      "ma": "K02.S04",
+      "cu": "drei**zehn** (13) | on **-zehn** | drei-**ZEHN**",
+      "moi": "drei**zehn** (13) | long *e*, as in *zehn* | dreizehn"
+    },
+    {
+      "ma": "K02.S04",
+      "cu": "**drei**ßig (30) | on the first syllable | **DREI**-ssich",
+      "moi": "drei**ßig** (30) | short, *ß* like *ss* | dreißig"
+    },
+    {
+      "ma": "K02.S04",
+      "cu": "**-ig at the end of a word** is pronounced like the soft **ch** in *ich*: *zwanzig, vierzig, fertig*.",
+      "moi": "**-ig at the end of a word** is usually pronounced like the soft **ch** in *ich*: *zwanzig, vierzig, fertig*. In some regions it sounds like *-ik*."
+    },
+    {
+      "ma": "K36.S04",
+      "cu": "**Numbers.** In *dreizehn, vierzehn … siebzehn* the stress is on **-zehn**: *sieb-ZEHN*. In *dreißig, vierzig … siebzig* it is on the **first part**: *SIEB-zig*. Say them slowly in the exam, because *13* and *30* sound similar.",
+      "moi": "**Numbers.** *Dreizehn, siebzehn* and *dreißig, siebzig* are all stressed on the **first part**: *SIEB-zehn, SIEB-zig*. Only the **ending** tells them apart: *-zehn* has a long *e*, *-zig* is short. Say the ending clearly in the exam, because *13* and *30* sound similar."
+    },
+    {
+      "ma": "K53.S04",
+      "cu": "*-zehn* und *-zig* klingen ähnlich, werden aber verschieden betont: drei**ZEHN**, aber **DREI**ßig; sech**ZEHN**, aber **SECH**zig. Bei *-zehn* trägt die **letzte** Silbe den Akzent, bei *-zig* die **erste**.",
+      "moi": "*-zehn* und *-zig* klingen ähnlich, und beide Formen tragen den Akzent auf der **ersten** Silbe: **DREI**zehn, **DREI**ßig; **SECH**zehn, **SECH**zig. Achten Sie auf die **Endung**: *-zehn* hat ein langes *e*, *-zig* ist kurz."
+    },
+    {
+      "ma": "K53.S04",
+      "cu": "dreiZEHN has the stress at the end, DREIßig at the beginning.",
+      "moi": "DREIzehn and DREIßig are both stressed at the beginning, so listen to the ending."
     }
   ]
 }

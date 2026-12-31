@@ -273,6 +273,7 @@ export const en: TuDien = {
         tatCaKieu: 'All',
         truyen: 'Story',
         tin: 'News',
+        baiBao: 'Article',
         soTu: '{n} word||{n} words',
         daDoc: 'Read',
         diem: 'Questions: {x}/{n}',

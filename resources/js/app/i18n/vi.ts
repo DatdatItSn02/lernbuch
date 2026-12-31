@@ -270,6 +270,7 @@ export const vi = {
         tatCaKieu: 'Tất cả',
         truyen: 'Truyện',
         tin: 'Tin',
+        baiBao: 'Bài báo',
         soTu: '{n} từ',
         daDoc: 'Đã đọc',
         diem: 'Câu hỏi: {x}/{n}',

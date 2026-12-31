@@ -131,7 +131,7 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
         }
     };
 
-    const nhan = (c: Chang) => (c === 'tu' ? t('doc.changTu') : c === 'bai' ? t('doc.changBai') : `${t('doc.cauHoi')} · ${so(bai.questions.length)}`);
+    const nhan = (c: Chang) => (c === 'tu' ? t('doc.changTu') : c === 'bai' ? t('doc.changBai') : `${t('doc.cauHoi')} · ${so(cauDong.length || bai.questions.length)}`);
     const dauBai = (
         <header className={`flex flex-wrap items-center gap-x-4 gap-y-3 px-5 py-3 ${nay === 'tu' ? 'md:px-0' : 'border-b border-line lg:px-6'}`}>
             <NutVe macDinh="/doc" nhan={t('doc.veDanhSach')} />

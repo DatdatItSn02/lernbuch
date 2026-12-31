@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\User;
+use App\Support\DichMay\KhoBanDich;
+use App\Support\NhapLernweb\DocBanDich;
 use App\Support\NhapLernweb\SuaKhoaHoc;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -10,12 +12,17 @@ use Illuminate\Support\Str;
 
 beforeEach(fn () => $this->seed());
 
-/** @param  array<string, mixed>  $d */
-function datFileSua(array $d): void
+/**
+ * @param  array<string, mixed>  $d
+ * @param  array<string, string>  $giai  mã câu → lời giải thích
+ */
+function datFileSua(array $d, array $giai = []): void
 {
     $tep = tempnam(sys_get_temp_dir(), 'sua');
     file_put_contents($tep, json_encode(['chuong' => ['K01' => 24], ...$d], JSON_UNESCAPED_UNICODE));
-    config(['lernweb.sua' => $tep]);
+    $tepGiai = tempnam(sys_get_temp_dir(), 'giai');
+    file_put_contents($tepGiai, json_encode(['cau' => $giai], JSON_UNESCAPED_UNICODE));
+    config(['lernweb.sua' => $tep, 'lernweb.giai_thich' => $tepGiai]);
 }
 
 /** @return array<string, mixed> */
@@ -121,6 +128,38 @@ it('chương trùng mã khác số câu thì không đụng; file hỏng thì d�
 
     config(['lernweb.sua' => '/khong/co.json']);
     nhapCoSua(2);
+});
+
+it('lời giải thích vào câu mọi dạng, câu ẩn thì không; mã lạ là lỗi; file hỏng thì dừng', function () {
+    datFileSua(['bo' => ['K01.S01.B04.Ü2.02'], 'cau' => ['K01.S01.B04.Ü2.01' => ['them' => ['war']]]], [
+        'K01.S01.B04.Ü1.01' => 'Use it at night.', 'K01.S01.B04.Ü2.01' => 'Er takes ist.', 'K01.S01.B04.Ü2.02' => 'Hidden.', 'K01.S01.B04.Ü4.01' => 'The verb is second.',
+    ]);
+    $bc = nhapCoSua();
+    expect($bc['loi'])->toBe([])->and($bc['so']['giai_thich'])->toBe(3)
+        ->and(cauSua('S01.B04.Ü1.01')->explanation)->toBe('Use it at night.')
+        ->and(cauSua('S01.B04.Ü2.01')->explanation)->toBe('Er takes ist.')
+        ->and(cauSua('S01.B04.Ü4.01')->explanation)->toBe('The verb is second.')
+        ->and(cauSua('S01.B04.Ü3.01')->explanation)->toBeNull()
+        ->and(nhapCoSua()['ghi']['cau'])->toMatchArray(['tao' => 0, 'sua' => 0]);
+
+    datFileSua([], ['K01.S01.B04.Ü2.99' => 'x']);
+    expect(implode("\n", nhapCoSua(1)['loi']))->toContain('K01.S01.B04.Ü2.99');
+
+    config(['lernweb.giai_thich' => '/khong/co.json']);
+    nhapCoSua(2);
+});
+
+it('lời giải thích thật: đủ bản tiếng Việt, không giải thích câu đã ẩn, chương nào cũng có số câu', function () {
+    $sua = json_decode((string) file_get_contents(config('lernweb.sua')), true);
+    $giai = json_decode((string) file_get_contents(config('lernweb.giai_thich')), true)['cau'];
+    [$dich, $loi] = DocBanDich::doc(database_path('data/ban-dich'), 'vi');
+
+    expect($loi)->toBe([])->and($giai)->toHaveCount(config('lernweb.mong_doi.khoa-hoc.giai_thich'))
+        ->and(array_intersect($sua['bo'], array_keys($giai)))->toBe([]);
+
+    foreach ($giai as $ma => $chu) {
+        expect($sua['chuong'])->toHaveKey(substr($ma, 0, 3))->and($dich)->toHaveKey(KhoBanDich::khoa($chu));
+    }
 });
 
 it('file sửa thật: đọc được, không vừa ẩn vừa sửa một câu, số khớp config', function () {

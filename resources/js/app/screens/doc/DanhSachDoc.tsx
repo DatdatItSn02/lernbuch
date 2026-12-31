@@ -12,7 +12,7 @@ import { useTitle } from '../../lib/useTitle';
 import { so, t } from '../../i18n';
 
 export function tenKieu(k: KieuBaiDoc): string {
-    return k === 'news' ? t('doc.tin') : t('doc.truyen');
+    return k === 'news' ? t('doc.tin') : k === 'article' ? t('doc.baiBao') : t('doc.truyen');
 }
 
 /** Dòng phụ của một bài: "A1 · Truyện · 68 từ". */
@@ -107,6 +107,7 @@ export function DanhSachDoc() {
                                 { value: '', label: t('doc.moiKieu') },
                                 { value: 'story', label: t('doc.truyen') },
                                 { value: 'news', label: t('doc.tin') },
+                                { value: 'article', label: t('doc.baiBao') },
                             ]}
                         />
                     </DayLoc>

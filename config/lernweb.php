@@ -10,6 +10,9 @@ return [
     // Sửa nội dung khoá học đã duyệt (docs/viec-hoan-thien-a1-a2.md chặng 2), đè lên dữ liệu gốc lúc nhập gói khoa-hoc
     'sua' => dirname(__DIR__).'/database/data/lernweb-sua.json',
 
+    // Lời giải thích của câu bài tập khoá học (tiếng Anh, hiện sau khi trả lời); bản tiếng Việt ở ban-dich/vi/giai-thich.jsonl
+    'giai_thich' => dirname(__DIR__).'/database/data/lernweb-giai-thich.json',
+
     // Sửa nghĩa tiếng Anh, ghi chú, câu ví dụ của thẻ từ và thẻ mẫu giới từ (docs/viec-moi-tieng.md), đè lên dữ liệu gốc lúc nhập gói tu-vung, cum-tu
     'sua_tu' => dirname(__DIR__).'/database/data/lernweb-tu-sua.json',
 
@@ -39,7 +42,9 @@ return [
             'chuong' => 72, 'phan' => 577, 'bai_ngu_phap' => 216, 'bo' => 720, 'bo_co_ngu_canh' => 152, 'bo_co_loi_thoai' => 72,
             'cau_tu_cham' => 2200, 'tong:cau ' => 13474,
             // Hoàn thiện A1, A2 chặng 2
-            'sua_cau' => 131, 'sua_bo_bai' => 16, 'sua_doan' => 27, 'cau_an' => 5,
+            'sua_cau' => 149, 'sua_bo_bai' => 18, 'sua_doan' => 39, 'cau_an' => 5,
+            // Lời giải thích sau khi trả lời (docs/viec-giai-thich.md)
+            'giai_thich' => 415,
         ],
         'doc' => ['bai' => 100, 'muc_tu' => 4729, 'muc_tu_co_dinh_nghia' => 591, 'tong:cau ' => 2454],
         'viet' => [

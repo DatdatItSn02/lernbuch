@@ -144,7 +144,8 @@ final class ChuyenBaiDoc
 
         return [
             'bai' => $loi === [] ? [
-                'code' => 'lesen-'.$ma, 'lang' => 'de', 'kind' => 'story', 'title' => $tieuDe, 'intro' => null, 'body' => $than,
+                // Các bài B2 là phỏng vấn, phóng sự, hướng dẫn, không phải truyện (31/12/2026)
+                'code' => 'lesen-'.$ma, 'lang' => 'de', 'kind' => $nhom === self::CAP['B2'] ? 'article' : 'story', 'title' => $tieuDe, 'intro' => null, 'body' => $than,
                 'word_count' => min(65535, max(0, (int) ($b['words'] ?? 0))), 'level' => $cap,
                 'objective' => is_string($b['objective_en'] ?? null) && trim($b['objective_en']) !== '' ? mb_substr(trim($b['objective_en']), 0, 200) : null,
                 'minutes' => is_int($b['minutes'] ?? null) && $b['minutes'] > 0 && $b['minutes'] < 256 ? $b['minutes'] : null,

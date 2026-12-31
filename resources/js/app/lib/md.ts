@@ -64,9 +64,10 @@ export function tachMd(chu: string): KhoiMd[] {
     return ra;
 }
 
-// Trong đậm được có đoạn *nghiêng*, trong nghiêng được có đoạn **đậm** (nội dung khoá học: "**3. *sein*.**").
+// Trong đậm được có đoạn *nghiêng*, trong nghiêng được có đoạn **đậm** (nội dung khoá học: "**3. *sein*.**"),
+// kể cả khi câu nghiêng mở đầu bằng chữ đậm ("***Wenn** ich krank bin, …*").
 const MANH =
-    /\*\*\*([^*\n]+?)\*\*\*|\*\*((?:[^*\n]|\*(?!\*)[^*\n]+?\*(?=\*\*(?!\*)|[^*]))+?)\*\*|(?<![*\w])\*(?![\s*])((?:[^*\n]|\*\*[^*\n]+?\*\*)+?)(?<!\s)\*(?![*\w])/g;
+    /\*\*\*([^*\n]+?)\*\*\*|(?<![*\w])\*(\*\*[^*\s][^*\n]*?\*\*(?:[^*\n]|\*\*[^*\n]+?\*\*)*?)(?<!\s)\*(?![*\w])|\*\*((?:[^*\n]|\*(?!\*)[^*\n]+?\*(?=\*\*(?!\*)|[^*]))+?)\*\*|(?<![*\w])\*(?![\s*])((?:[^*\n]|\*\*[^*\n]+?\*\*)+?)(?<!\s)\*(?![*\w])/g;
 
 /** Chữ trong một dòng thành mảnh thường, đậm, nghiêng, đậm nghiêng; đậm lồng nghiêng (và ngược lại) ra đủ hai. Dấu * lẻ để nguyên. */
 export function manhMd(chu: string, dam = false, nghieng = false): ManhMd[] {
@@ -75,8 +76,8 @@ export function manhMd(chu: string, dam = false, nghieng = false): ManhMd[] {
     for (const m of chu.matchAll(MANH)) {
         if (m.index > cuoi) ra.push({ chu: chu.slice(cuoi, m.index), dam, nghieng });
         if (m[1] !== undefined) ra.push({ chu: m[1], dam: true, nghieng: true });
-        else if (m[2] !== undefined) ra.push(...manhMd(m[2], true, nghieng));
-        else ra.push(...manhMd(m[3], dam, true));
+        else if (m[3] !== undefined) ra.push(...manhMd(m[3], true, nghieng));
+        else ra.push(...manhMd(m[2] ?? m[4], dam, true));
         cuoi = m.index + m[0].length;
     }
     if (cuoi < chu.length) ra.push({ chu: chu.slice(cuoi), dam, nghieng });

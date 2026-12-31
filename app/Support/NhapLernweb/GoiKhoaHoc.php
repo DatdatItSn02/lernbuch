@@ -60,7 +60,7 @@ final class GoiKhoaHoc
         $this->bc = new BaoCao('khoa-hoc', $this->raw);
         $this->bay = time();
         $ghi = $this->tuyChon['ghi'];
-        $this->sua = SuaKhoaHoc::doc(config('lernweb.sua'));
+        $this->sua = SuaKhoaHoc::doc(config('lernweb.sua'), config('lernweb.giai_thich'));
 
         $maNguon = $this->tuyChon['nguon_ma'] ?? self::NGUON;
         $nguon = NguonMacDinh::bao($maNguon, false) ?? throw new RuntimeException("Không có nguồn mã \"{$maNguon}\" (Quản trị → Nguồn).");

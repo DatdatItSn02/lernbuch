@@ -15,10 +15,10 @@ final class SuaKhoaHoc
     /** @var list<string> lỗi của lần apDung gần nhất */
     public array $loi = [];
 
-    /** @var array{sua_cau: int, sua_bo_bai: int, sua_doan: int, cau_an: int} số của lần apDung gần nhất */
+    /** @var array{sua_cau: int, sua_bo_bai: int, sua_doan: int, cau_an: int, giai_thich: int} số của lần apDung gần nhất */
     public array $so = self::KHONG;
 
-    private const KHONG = ['sua_cau' => 0, 'sua_bo_bai' => 0, 'sua_doan' => 0, 'cau_an' => 0];
+    private const KHONG = ['sua_cau' => 0, 'sua_bo_bai' => 0, 'sua_doan' => 0, 'cau_an' => 0, 'giai_thich' => 0];
 
     /** @var array<string, true> mã đã gặp trong chương đang đọc */
     private array $gap = [];
@@ -29,25 +29,36 @@ final class SuaKhoaHoc
      * @param  array<string, array{loi_dan?: string, lua_chon?: array<string, string>}>  $nhom
      * @param  array<string, array{q?: string, a?: string, them?: list<string>, lua_chon?: array<string, string>}>  $cau
      * @param  list<array{ma: string, cu: string, moi: string}>  $doan
+     * @param  array<string, string>  $giai  mã câu → lời giải thích bằng tiếng Anh, hiện sau khi trả lời
      */
     private function __construct(
         private readonly array $chuong, private readonly array $bo, private readonly array $nhom, private readonly array $cau, private readonly array $doan,
+        private readonly array $giai = [],
     ) {}
 
-    /** Không có đường dẫn thì không sửa gì; có mà file thiếu hay hỏng thì dừng. */
-    public static function doc(?string $tep): self
+    /** Không có đường dẫn thì không sửa gì; có mà file thiếu hay hỏng thì dừng. $tepGiai: file lời giải thích (config lernweb.giai_thich). */
+    public static function doc(?string $tep, ?string $tepGiai = null): self
     {
         if ($tep === null || $tep === '') {
             return new self([], [], [], [], []);
         }
 
+        $d = self::json($tep);
+        $giai = $tepGiai === null || $tepGiai === '' ? [] : (self::json($tepGiai)['cau'] ?? []);
+
+        return new self($d['chuong'] ?? [], $d['bo'] ?? [], $d['nhom'] ?? [], $d['cau'] ?? [], $d['doan'] ?? [], $giai);
+    }
+
+    /** @return array<string, mixed> */
+    private static function json(string $tep): array
+    {
         $d = is_file($tep) ? json_decode((string) file_get_contents($tep), true) : null;
 
         if (! is_array($d)) {
             throw new RuntimeException('File sửa nội dung '.basename($tep).' thiếu hoặc không phải JSON hợp lệ.');
         }
 
-        return new self($d['chuong'] ?? [], $d['bo'] ?? [], $d['nhom'] ?? [], $d['cau'] ?? [], $d['doan'] ?? []);
+        return $d;
     }
 
     /**
@@ -85,7 +96,7 @@ final class SuaKhoaHoc
             $d['sections'][$si] = $s;
         }
 
-        foreach ([...$this->bo, ...array_keys($this->nhom), ...array_keys($this->cau), ...array_column($this->doan, 'ma')] as $x) {
+        foreach ([...$this->bo, ...array_keys($this->nhom), ...array_keys($this->cau), ...array_keys($this->giai), ...array_column($this->doan, 'ma')] as $x) {
             if (str_starts_with($x, $ma.'.') && ! isset($this->gap[$x])) {
                 $this->loi[] = "{$x}: file sửa có mã này mà chương không có.";
             }
@@ -172,6 +183,11 @@ final class SuaKhoaHoc
      */
     private function cau(string $ma, array $i): array
     {
+        if (isset($this->giai[$ma])) {
+            $i['giai_thich'] = $this->giai[$ma];
+            $this->so['giai_thich']++;
+        }
+
         $doan = $this->doanCua($ma);
         $sp = is_array($i['answer_spec'] ?? null) ? $i['answer_spec'] : [];
 

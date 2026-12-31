@@ -39,7 +39,7 @@ final class BaiDoc
     /** Độ dài đoạn mở đầu ở danh sách. */
     public const MO_DAU_TOI_DA = 220;
 
-    public const KIEU = ['story' => 'Truyện', 'news' => 'Tin viết lại'];
+    public const KIEU = ['story' => 'Truyện', 'news' => 'Tin viết lại', 'article' => 'Bài báo'];
 
     public const QUYEN_DUOC = ['allowed', 'licensed'];
 
