@@ -1,12 +1,13 @@
 workflow: nhap-lernweb  job: nhap-lernweb  status: success
-commit: be069be7ec81d4489871682395bba061d759063b  ref: main  run: 53018307665
+commit: be069be7ec81d4489871682395bba061d759063b  ref: main  run: 53018487463
 
 
 ----- cuối log -----
-== app:nhap-lernweb ban-dich (chay-thu, nháp: khong), bản 20261231183258-be069be
+== app:nhap-lernweb ban-dich (ghi, nháp: khong), bản 20261231183258-be069be
 Gói ban-dich: /home/lernbuch/lernbuch/releases/20261231183258-be069be/database/data/ban-dich (trong mã nguồn; không đọc /home/lernbuch/lernbuch/shared/lernweb/lo-trinh)
-Đọc được: manh_vi 34.745 · ban_dich_vi sẽ tạo 426 · ban_dich_vi sẽ sửa 1
-Chạy thử xong, chưa ghi gì. Thêm --ghi để ghi vào database.
+Đọc được: manh_vi 34.745
+Đã ghi vào database:
+  Bản dịch tiếng Việt của nội dung tiếng Anh: mới 426, sửa 1, giữ nguyên 34.318
 == app:soat-cap
 == A1
   Thẻ từ: tong 1.217 · nghia_vi 1.217 · nghia_en 1.217 · co_vi_du 1.217 · vi_du_vi 1.217 · vi_du_en 1.217 · cau_thieu_vi 0 · cau_thieu_en 0 · danh_tu 619 · co_meo 345 · co_anh 1.217 · danh_tu_chua_anh 0
