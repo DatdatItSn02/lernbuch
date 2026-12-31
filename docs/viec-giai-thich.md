@@ -23,7 +23,7 @@ Còn sót: chừng mười dòng dữ liệu gốc lồng nghiêng trong nghiên
 ## Đợt 2 (chờ duyệt bản mẫu)
 
 Thẻ tóm tắt ngữ pháp (224 thẻ), nút xem lại hội thoại hay bài đọc của câu hỏi (289 nhóm), gợi ý trước khi đọc (100), dàn ý nói và viết (62), 60 câu
-luyện nhanh. Dữ liệu ở phần `public` của file người dùng gửi.
+luyện nhanh (vào ô Điền câu có sẵn, không thêm ô mới). Bản mẫu: https://claude.ai/artifact/MGSVDkCiS9qKBVFxYx1dDP (bảy khung, 01/01/2027). Dữ liệu ở phần `public` của file người dùng gửi.
 
 ## Đợt 3 (chưa duyệt chi tiết)
 
