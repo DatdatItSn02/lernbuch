@@ -23,7 +23,7 @@ dat	pest	-	tests/Unit/BanDichAnhTest.php	đọc file: dòng sai báo tên file, 
 dat	pest	-	tests/Unit/BanDichAnhTest.php	đọc file: dòng sai báo tên file, số dòng, lý do with data set "dataset "dấu * không đóng""
 dat	pest	-	tests/Unit/BanDichAnhTest.php	đọc file: dòng sai báo tên file, số dòng, lý do with data set "dataset "hai bản dịch khác nhau""
 dat	pest	-	tests/Unit/BanDichAnhTest.php	đọc file: không có file nào của tiếng thì ném lỗi
-hong	pest	-	tests/Unit/BanDichAnhTest.php	file thật database/data/ban-dich: không lỗi, đủ số mảnh ghi ở config, bản tiếng Việt không bỏ quên chữ Anh dài
+dat	pest	-	tests/Unit/BanDichAnhTest.php	file thật database/data/ban-dich: không lỗi, đủ số mảnh ghi ở config, bản tiếng Việt không bỏ quên chữ Anh dài
 dat	pest	-	tests/Unit/BangTieuChiTest.php	dòng gửi AI: mã, tên, tối đa N, mô tả từng bậc; bỏ dấu | và xuống dòng
 dat	pest	-	tests/Unit/BangTieuChiTest.php	đổi bậc ra mức và điểm lẻ; bậc ngoài khoảng kẹp lại
 dat	pest	-	tests/Unit/BangTieuChiTest.php	hệ số nhân vào từng tiêu chí và tổng; tổng không vượt tối đa
