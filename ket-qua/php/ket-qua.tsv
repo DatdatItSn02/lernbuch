@@ -2146,6 +2146,16 @@ dat	pest	-	tests/Feature/NhapLernbuchTest.php	kiểm từ đơn của Từ vựn
 dat	pest	-	tests/Feature/NhapLernbuchTest.php	kiểm từ đơn của Từ vựng: bỏ mạo từ, ngoặc, sich; các cách viết ngăn bằng / with data set "('eine Tasse Kaffee', false)"
 dat	pest	-	tests/Feature/NhapLernbuchTest.php	kiểm từ đơn của Từ vựng: bỏ mạo từ, ngoặc, sich; các cách viết ngăn bằng / with data set "('zu Hause', false)"
 dat	pest	-	tests/Feature/NhapLernbuchTest.php	chạy lại bộ nhập Lernbuch cũ sau một lượt nhập file mới: nội dung của lượt nhập vẫn hiện, kể cả nguồn "chưa rõ quyền"
+dat	pest	-	tests/Feature/NhapLernwebBoSungTest.php	chạy thử không ghi; ghi rồi chạy lại không đổi gì; số đúng như mong đợi
+dat	pest	-	tests/Feature/NhapLernwebBoSungTest.php	bộ mở đầu luôn làm cả bộ đúng thứ tự; ôn câu sai thì không ép
+dat	pest	-	tests/Feature/NhapLernwebBoSungTest.php	bài nghe có câu hỏi, người nói, bản dịch và việc nói viết (talk); bài khác không có talk
+dat	pest	-	tests/Feature/NhapLernwebBoSungTest.php	sửa chữ trong file thì sửa đúng dòng; bớt câu thì xoá câu thừa
+dat	pest	-	tests/Feature/NhapLernwebBoSungTest.php	file hỏng thì dừng; dữ liệu sai thì báo lỗi và không ghi gì with data set "dataset "đáp án ngoài lựa chọn""
+dat	pest	-	tests/Feature/NhapLernwebBoSungTest.php	file hỏng thì dừng; dữ liệu sai thì báo lỗi và không ghi gì with data set "dataset "câu chứng minh không có trong bài""
+dat	pest	-	tests/Feature/NhapLernwebBoSungTest.php	file hỏng thì dừng; dữ liệu sai thì báo lỗi và không ghi gì with data set "dataset "thiếu người nói""
+dat	pest	-	tests/Feature/NhapLernwebBoSungTest.php	file hỏng thì dừng; dữ liệu sai thì báo lỗi và không ghi gì with data set "dataset "mã trùng""
+dat	pest	-	tests/Feature/NhapLernwebBoSungTest.php	thiếu file thì lệnh trả mã 2
+dat	pest	-	tests/Feature/NhapLernwebBoSungTest.php	dữ liệu thật: chữ tiếng Anh nào hiện cho người học cũng có bản tiếng Việt, bài nghe nào cũng có talk đúng người nói
 dat	pest	-	tests/Feature/NhapLernwebCumTuTest.php	câu giao tiếp: thẻ comm, cây Redemittel ba tầng, chủ đề lạ vào Weitere; API Giao tiếp thấy nhóm
 dat	pest	-	tests/Feature/NhapLernwebCumTuTest.php	động từ: cột theo file, card_id ưu tiên thẻ khoá học, extra ví dụ, ghi chú, mẫu; API bảng động từ trả ba trường
 dat	pest	-	tests/Feature/NhapLernwebCumTuTest.php	động từ có bản tiếng Việt: nghĩa, câu ví dụ, ghi chú theo tiếng giao diện; mã trùng mà khác động từ hay khác câu thì không lấy; nhập lại không đổi gì
