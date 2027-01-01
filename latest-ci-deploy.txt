@@ -1,11 +1,11 @@
 workflow: ci  job: deploy  status: success
-commit: be069be7ec81d4489871682395bba061d759063b  ref: main  run: 53014160422
+commit: de75c04892539dc59190aa6c129b26ec4d0f56ba  ref: main  run: 53065770517
 
-✔ Web đã chạy bản 20261231183258-be069be sau khoảng 0 giây
-✔ /up trả 200 (20261231183258-be069be)
+✔ Web đã chạy bản 20270101012251-de75c04 sau khoảng 0 giây
+✔ /up trả 200 (20270101012251-de75c04)
 
 ----- cuối log -----
-g composer/class-map-generator (1.9.0)
+ing composer/class-map-generator (1.9.0)
   - Downloading danharrin/date-format-converter (v0.3.1)
   - Downloading danharrin/livewire-rate-limiting (v2.3.0)
   - Downloading dasprid/enum (1.0.7)
@@ -389,19 +389,19 @@ public/build/assets/main-Clo8wlSq.js                                          98
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 1.63s[39m
+[32m✓ built in 1.55s[39m
 APP_URL='https://35-198-247-83.sslip.io'
 DB_HOST='127.0.0.1'
 MAIL_MAILER='log'
--rw-r--r-- 1 runner runner 179M Dec 31 18:33 /tmp/20261231183258-be069be.tgz
+-rw-r--r-- 1 runner runner 179M Jan  1 01:22 /tmp/20270101012251-de75c04.tgz
 Trước deploy: /up trả 200
-Bản đang chạy: 20261230184827-766e771
-Dung lượng: 322M	releases/20261230162702-f489e66
+Bản đang chạy: 20261231183258-be069be
 Dung lượng: 322M	releases/20261230184827-766e771
+Dung lượng: 322M	releases/20261231183258-be069be
 Dung lượng: 2.0G	shared
 Dung lượng: 32K	.
-Nhịp trong 10 phút qua: 10/10 (cần ít nhất 9).
-== Giải nén 20261231183258-be069be
+Nhịp trong 10 phút qua: 9/10 (cần ít nhất 9).
+== Giải nén 20270101012251-de75c04
 == Cập nhật .env (giữ APP_KEY cũ)
 == Sao lưu database (khi có migration mới, giữ 7 bản)
 Không có migration mới, không sao lưu
@@ -417,14 +417,14 @@ Không có migration mới, không sao lưu
 
    INFO  Caching framework bootstrap, configuration, and metadata.  
 
-  config ........................................................ 42.57ms DONE
-  events ......................................................... 6.02ms DONE
-  routes ........................................................ 92.24ms DONE
-  views .......................................................... 1 giây DONE
-  blade-icons .................................................... 5.33ms DONE
-  filament ....................................................... 7.49ms DONE
+  config ........................................................ 47.23ms DONE
+  events ......................................................... 2.24ms DONE
+  routes ........................................................ 87.98ms DONE
+  views ........................................................ 400.68ms DONE
+  blade-icons .................................................... 3.33ms DONE
+  filament ....................................................... 5.09ms DONE
 
-== Đổi current sang 20261231183258-be069be
+== Đổi current sang 20270101012251-de75c04
 
    INFO  Broadcasting queue restart signal.  
 
@@ -432,9 +432,9 @@ Không có migration mới, không sao lưu
 == Dung lượng (gói Free: 1 GB tính chung file, mail và database)
 Thư mục app: 2.7G
 Cả thư mục nhà: 2.7G
-Database: 120.4M (126 bảng)
-Nội dung: 16064 thẻ, 510 chủ đề nhỏ, 216 bài ngữ pháp, 16474 câu bài tập, 935 động từ, 81639 file audio
-Sao lưu: 7 bản, 74.0 MB
-Xong: 20261231183258-be069be
-✔ Web đã chạy bản 20261231183258-be069be sau khoảng 0 giây
-✔ /up trả 200 (20261231183258-be069be)
+Database: 121.4M (126 bảng)
+Nội dung: 16064 thẻ, 510 chủ đề nhỏ, 216 bài ngữ pháp, 16474 câu bài tập, 935 động từ, 81651 file audio
+Sao lưu: 7 bản, 82.8 MB
+Xong: 20270101012251-de75c04
+✔ Web đã chạy bản 20270101012251-de75c04 sau khoảng 0 giây
+✔ /up trả 200 (20270101012251-de75c04)
