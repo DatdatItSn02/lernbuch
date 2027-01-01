@@ -14,10 +14,13 @@ use stdClass;
 /**
  * Giải thích từ: AI viết một lần, máy chủ lưu lại cho mọi người (người dùng 26/12/2026, docs/viec-giai-thich-chung.md).
  * - Một bản cho một thẻ và một tiếng giao diện (bảng card_ai_explanations). Đã có thì trả ngay: không hỏi AI, không trừ lượt, không
- *   qua cổng AI, nên người chưa bật AI cũng xem được. Chưa có thì đi tám chặng của HoiAi như mọi chức năng khác rồi lưu.
+ *   qua cổng AI, nên người chưa bật AI hay đã hết lượt cũng xem được. Chưa có thì đi tám chặng của HoiAi như mọi chức năng khác rồi lưu.
+ * - Danh sách từ nào cũng biết trước từ nào đã có bản lưu (ai_explained của NoiDung::tomTat), để app ghi "Miễn phí" mà không sai: dấu
+ *   này và lay() cùng một luật conHieuLuc().
  * - Nhiều người cùng đọc một bản, nên AI viết theo cấp của thẻ, không theo trình độ của người bấm.
  * - Thẻ đổi từ hay nghĩa thì bản chưa duyệt hết hiệu lực (lần bấm sau viết lại); bản quản trị đã duyệt thì giữ.
  * - Không ghi ai đã bấm.
+ * - Không còn câu ví dụ (người dùng 01/01/2027: thẻ đã có ví dụ riêng). Bản lưu trước ngày đó còn câu ví dụ trong content, không trả ra.
  */
 final class GiaiThichTu
 {
@@ -25,6 +28,9 @@ final class GiaiThichTu
     public const CHO_GIAY = 20;
 
     private const GIU_KHOA_GIAY = 60;
+
+    /** App đang chạy trên máy người học còn đọc khoá này: danh sách rỗng thì khối "Thêm ví dụ" không hiện. Bỏ khi giao diện thôi đọc nó. */
+    private const KHONG_VI_DU = ['examples' => []];
 
     /** Dấu của những gì đã gửi AI: từ và nghĩa. */
     public static function khoaNguon(string $tu, string $nghia): string
@@ -36,7 +42,7 @@ final class GiaiThichTu
      * Bản đang dùng được của một thẻ theo tiếng giao diện: đã duyệt, hoặc còn khớp với từ và nghĩa hiện có. Không có thì null.
      *
      * @param  array<string, string>  $nghia  tiếng => nghĩa của thẻ
-     * @return array{id: int, meaning: string, usage: string, examples: list<array{de: string, vi: string}>, common_mistakes: list<string>, reviewed: bool}|null
+     * @return array{id: int, meaning: string, usage: string, common_mistakes: list<string>, examples: list<never>, reviewed: bool}|null
      */
     public static function lay(int $the, string $tu, array $nghia): ?array
     {
@@ -47,10 +53,10 @@ final class GiaiThichTu
         }
 
         // Đọc lại theo khuôn: MySQL xếp lại khoá của cột JSON, và bản hỏng thì coi như chưa có
-        /** @var array{meaning: string, usage: string, examples: list<array{de: string, vi: string}>, common_mistakes: list<string>}|null $noiDung */
+        /** @var array{meaning: string, usage: string, common_mistakes: list<string>}|null $noiDung */
         $noiDung = KhuonAi::doc('word', (string) $d->content);
 
-        return $noiDung === null ? null : ['id' => (int) $d->id, ...$noiDung, 'reviewed' => $d->reviewed_at !== null];
+        return $noiDung === null ? null : ['id' => (int) $d->id, ...$noiDung, ...self::KHONG_VI_DU, 'reviewed' => $d->reviewed_at !== null];
     }
 
     /**
@@ -120,7 +126,7 @@ final class GiaiThichTu
             ], $tu, 'card', $id);
             self::luu($id, $tu, $nghia, $kq);
 
-            return ['data' => self::lay($id, $tu, $nghia) ?? $kq['data'], 'meta' => $kq['meta']];
+            return ['data' => self::lay($id, $tu, $nghia) ?? [...$kq['data'], ...self::KHONG_VI_DU], 'meta' => $kq['meta']];
         } finally {
             if ($giu) {
                 $khoa->release();

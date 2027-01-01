@@ -282,7 +282,7 @@ class NoiDungThuSeeder extends Seeder
     /** Từ đã có lời giải thích AI lưu sẵn (26/12/2026, dùng ở tests/e2e/ai.spec.ts và trang quản trị Lời giải thích AI). */
     public const TU_CO_GIAI_THICH_AI = 'dreißig';
 
-    /** Một lời giải thích AI đã lưu, chưa duyệt, bản tiếng Việt. Chạy lại không nhân đôi. */
+    /** Một lời giải thích AI đã lưu trước 01/01/2027 (còn câu ví dụ, app không hiện nữa), chưa duyệt, bản tiếng Việt. Chạy lại không nhân đôi. */
     public static function giaiThichAiMau(): void
     {
         $id = DB::table('cards')->whereNull('owner_user_id')->where('front', self::TU_CO_GIAI_THICH_AI)->value('id');

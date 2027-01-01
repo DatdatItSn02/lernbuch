@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\DB;
 /**
  * Bản 2 của ba prompt (G2 tuần 2): chat có chỗ cho các lượt trước; lesson đặt chủ đề và từ người học gõ vào trong thẻ
  * <input>; forms của lookup thành danh sách {label, form} vì Google hay từ chối object tự do trong khuôn.
+ * Từ 01/01/2027 thêm word (Giải thích từ): thôi viết câu ví dụ vì thẻ đã có, và chỉ nói về chính từ tiếng Đức đó (bản 1 gán cho
+ * "die Wolke" nghĩa điện toán đám mây của chữ "cloud"; tiếng Đức gọi cái đó là "die Cloud").
  * seed.sql đã ghi thẳng chữ bản 2 (vẫn version 1); database đã nạp seed cũ thì migration gọi nangCap() để thêm version 2.
  */
 final class PromptBan2
@@ -33,6 +35,13 @@ final class PromptBan2
             'khuon' => '{"lemma":"","pos":"","gender":"m|f|n|","plural":"","forms":[{"label":"","form":""}],"meanings_vi":[""],"examples":[{"de":"","vi":""}],"collocations":[""],"level":""}',
             'mau' => 'Tra từ tiếng Đức: <input>{text}</input> gender là m, f, n; không phải danh từ thì để trống.',
             'max_tokens' => 900,
+        ],
+        'word' => [
+            'khuon' => '{"meaning":"","usage":"","common_mistakes":[""]}',
+            'mau' => 'Giải thích từ {word} ({meaning}). meaning: nghĩa và sắc thái của từ, một hai câu. usage: cách dùng hay gặp nhất, đi với giới từ, '
+                .'động từ hay cách nào; không viết câu ví dụ riêng vì thẻ đã có. common_mistakes: một đến ba lỗi người học hay mắc với đúng từ này. '
+                .'Chỉ nói về từ tiếng Đức này: nghĩa nào người Đức không dùng từ này để nói thì không nhắc, kể cả khi từ tương đương trong tiếng khác có nghĩa đó.',
+            'max_tokens' => 700,
         ],
     ];
 

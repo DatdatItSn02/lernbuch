@@ -14,45 +14,59 @@ function ketQuaWordMau(array $doi = []): array
     return array_merge([
         'meaning' => 'ăn',
         'usage' => 'Dùng khi nói về bữa ăn.',
-        'examples' => [['de' => 'Wir essen um sieben.', 'vi' => 'Chúng tôi ăn lúc bảy giờ.']],
         'common_mistakes' => ['Nhầm essen với Essen (danh từ).'],
     ], $doi);
 }
 
+/** Loại có câu ví dụ kèm bản dịch (danh sách các object): word thôi có ví dụ từ 01/01/2027. @param array<string, mixed> $doi */
+function ketQuaDocMau(array $doi = []): array
+{
+    return array_merge([
+        'summary' => 'Động từ đứng thứ hai.',
+        'points' => ['Chủ ngữ có thể đứng sau động từ.'],
+        'examples' => [['de' => 'Wir essen um sieben.', 'vi' => 'Chúng tôi ăn lúc bảy giờ.']],
+    ], $doi);
+}
+
 it('kết quả đúng khuôn được nhận và giữ nguyên chữ', function () {
-    expect(KhuonAi::doc('word', json_encode(ketQuaWordMau(), JSON_UNESCAPED_UNICODE)))->toBe(ketQuaWordMau());
+    expect(KhuonAi::doc('word', json_encode(ketQuaWordMau(), JSON_UNESCAPED_UNICODE)))->toBe(ketQuaWordMau())
+        ->and(KhuonAi::doc('doc', json_encode(ketQuaDocMau(), JSON_UNESCAPED_UNICODE)))->toBe(ketQuaDocMau());
 });
 
 it('các dạng hỏng bị bỏ', function (string $chu) {
     expect(KhuonAi::doc('word', $chu))->toBeNull();
 })->with([
     'chữ thường' => ['Essen nghĩa là ăn.'],
-    'JSON thiếu trường' => [json_encode(['meaning' => 'ăn', 'usage' => '', 'examples' => []])],
-    'sai kiểu' => [json_encode(ketQuaWordMau(['examples' => 'Wir essen.']))],
+    'JSON thiếu trường' => [json_encode(['meaning' => 'ăn', 'usage' => ''])],
+    'sai kiểu' => [json_encode(ketQuaWordMau(['common_mistakes' => 'Quên mạo từ.']))],
     'chuỗi quá dài' => [json_encode(ketQuaWordMau(['meaning' => str_repeat('a', 601)]))],
     'bị cắt giữa chừng' => [substr((string) json_encode(ketQuaWordMau()), 0, 40)],
     'rỗng' => [''],
     'JSON là mảng' => [json_encode([ketQuaWordMau()])],
     'chuỗi bắt buộc rỗng' => [json_encode(ketQuaWordMau(['meaning' => '   ']))],
-    'phần tử ví dụ thiếu bản dịch' => [json_encode(ketQuaWordMau(['examples' => [['de' => 'Wir essen.']]]))],
     'lỗi hay gặp không phải chuỗi' => [json_encode(ketQuaWordMau(['common_mistakes' => [1]]))],
 ]);
 
-it('chấp nhận rào ```json bọc ngoài, bỏ khoá lạ, cắt danh sách dài, giữ nguyên thẻ HTML như chữ', function () {
-    $kq = ketQuaWordMau([
-        'thua' => 'bỏ',
-        'examples' => array_fill(0, 8, ['de' => 'Wir essen.', 'vi' => 'Chúng tôi ăn.', 'them' => 'x']),
-        'common_mistakes' => ['<b>x</b><script>alert(1)</script>'],
-        'usage' => '',
-    ]);
-    $doc = KhuonAi::doc('word', "```json\n".json_encode($kq, JSON_UNESCAPED_UNICODE)."\n```");
+it('câu ví dụ hỏng thì cả câu trả lời bị bỏ', function (mixed $viDu) {
+    expect(KhuonAi::doc('doc', json_encode(ketQuaDocMau(['examples' => $viDu]))))->toBeNull();
+})->with(['không phải danh sách' => ['Wir essen.'], 'thiếu bản dịch' => [[['de' => 'Wir essen.']]], 'bản dịch rỗng' => [[['de' => 'Wir essen.', 'vi' => ' ']]]]);
 
-    expect($doc)->not->toBeNull()
-        ->and(array_keys($doc))->toBe(['meaning', 'usage', 'examples', 'common_mistakes'])
-        ->and($doc['examples'])->toHaveCount(5)
-        ->and($doc['examples'][0])->toBe(['de' => 'Wir essen.', 'vi' => 'Chúng tôi ăn.'])
-        ->and($doc['common_mistakes'])->toBe(['<b>x</b><script>alert(1)</script>'])
-        ->and($doc['usage'])->toBe('');
+it('chấp nhận rào ```json bọc ngoài, bỏ khoá lạ, cắt danh sách dài, giữ nguyên thẻ HTML như chữ', function () {
+    $rao = fn (array $kq) => "```json\n".json_encode($kq, JSON_UNESCAPED_UNICODE)."\n```";
+    // Bản lưu trước 01/01/2027 còn examples: với word nay là khoá lạ
+    $tu = KhuonAi::doc('word', $rao(ketQuaWordMau([
+        'thua' => 'bỏ', 'examples' => [['de' => 'Wir essen.', 'vi' => 'Chúng tôi ăn.']],
+        'common_mistakes' => ['<b>x</b><script>alert(1)</script>', ...array_fill(0, 7, 'Quên mạo từ.')], 'usage' => '',
+    ])));
+    $doan = KhuonAi::doc('doc', $rao(ketQuaDocMau(['examples' => array_fill(0, 8, ['de' => 'Wir essen.', 'vi' => 'Chúng tôi ăn.', 'them' => 'x'])])));
+
+    expect($tu)->not->toBeNull()
+        ->and(array_keys($tu))->toBe(['meaning', 'usage', 'common_mistakes'])
+        ->and($tu['common_mistakes'])->toHaveCount(5)
+        ->and($tu['common_mistakes'][0])->toBe('<b>x</b><script>alert(1)</script>')
+        ->and($tu['usage'])->toBe('')
+        ->and($doan['examples'])->toHaveCount(5)
+        ->and($doan['examples'][0])->toBe(['de' => 'Wir essen.', 'vi' => 'Chúng tôi ăn.']);
 });
 
 it('loại không có khuôn thì không nhận gì', function () {
@@ -60,16 +74,18 @@ it('loại không có khuôn thì không nhận gì', function () {
         ->and(KhuonAi::jsonSchema('pron'))->toBeNull();
 });
 
-it('JSON Schema của word chỉ dùng type, properties, required, items', function () {
+it('JSON Schema chỉ dùng type, properties, required, items; word không xin câu ví dụ', function () {
     $s = KhuonAi::jsonSchema('word');
+    $d = KhuonAi::jsonSchema('doc');
 
     expect($s['type'])->toBe('object')
-        ->and($s['required'])->toBe(['meaning', 'usage', 'examples', 'common_mistakes'])
-        ->and($s['properties']['examples'])->toBe(['type' => 'array', 'items' => [
+        ->and($s['required'])->toBe(['meaning', 'usage', 'common_mistakes'])
+        ->and($s['properties'])->not->toHaveKey('examples')
+        ->and($s['properties']['common_mistakes'])->toBe(['type' => 'array', 'items' => ['type' => 'string']])
+        ->and($d['properties']['examples'])->toBe(['type' => 'array', 'items' => [
             'type' => 'object', 'properties' => ['de' => ['type' => 'string'], 'vi' => ['type' => 'string']], 'required' => ['de', 'vi'],
-        ]])
-        ->and($s['properties']['common_mistakes'])->toBe(['type' => 'array', 'items' => ['type' => 'string']]);
-    expect(json_encode($s))->not->toContain('maxLength')->not->toContain('maxItems');
+        ]]);
+    expect(json_encode([$s, $d]))->not->toContain('maxLength')->not->toContain('maxItems');
 });
 
 // Phần đường ống: kết quả hỏng không hiện, không lưu cache, không trừ lượt; nhật ký vẫn ghi token và chi phí.

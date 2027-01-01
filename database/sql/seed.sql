@@ -219,8 +219,8 @@ FROM (
          '{"ok":true,"why":"","better":""}',
          'Đáp án mẫu: {expected}. Câu hỏi: {prompt}. Người học trả lời: <input>{text}</input>. Có đúng không?', 400, 0.10
   UNION ALL SELECT 'word',
-         '{"meaning":"","usage":"","examples":[{"de":"","vi":""}],"common_mistakes":[""]}',
-         'Giải thích từ {word} ({meaning}); nêu lỗi người Việt hay mắc.', 700, 0.20
+         '{"meaning":"","usage":"","common_mistakes":[""]}',
+         'Giải thích từ {word} ({meaning}). meaning: nghĩa và sắc thái của từ, một hai câu. usage: cách dùng hay gặp nhất, đi với giới từ, động từ hay cách nào; không viết câu ví dụ riêng vì thẻ đã có. common_mistakes: một đến ba lỗi người học hay mắc với đúng từ này. Chỉ nói về từ tiếng Đức này: nghĩa nào người Đức không dùng từ này để nói thì không nhắc, kể cả khi từ tương đương trong tiếng khác có nghĩa đó.', 700, 0.20
   UNION ALL SELECT 'doc',
          '{"summary":"","points":[""],"examples":[{"de":"","vi":""}]}',
          'Giải thích đoạn ngữ pháp sau: <input>{text}</input>', 900, 0.20

@@ -79,7 +79,8 @@ test('khai ngày sinh, đồng ý trong phiếu, AI viết lời giải thích n
     await expect(khoi(page).getByText(`Nghĩa của ${tu} (AI giả).`)).toBeVisible();
     await expect(phieu).toHaveCount(0);
     await expect(khoi(page).getByRole('heading', { level: 2, name: 'AI giải thích' })).toBeVisible();
-    await expect(khoi(page).getByRole('heading', { level: 3, name: 'Thêm ví dụ' })).toBeVisible();
+    // Người dùng 01/01/2027: thẻ đã có ví dụ riêng, AI không viết thêm
+    await expect(khoi(page).getByText('Thêm ví dụ')).toHaveCount(0);
     await expect(khoi(page).getByText('Lỗi thường gặp')).toBeVisible();
     await expect(khoi(page).getByText('Nội dung do AI viết, có thể có sai sót.')).toBeVisible();
     await expect(nutGiaiThich(page)).toHaveCount(0);
@@ -133,7 +134,8 @@ test('từ đã có lời giải thích: người không dùng AI cũng thấy n
 
     await expect(khoi(page).getByText('Số ba mươi.')).toBeVisible();
     await expect(khoi(page).locator('strong')).toHaveText(['dreizig']);
-    await expect(khoi(page).getByRole('listitem').filter({ hasText: 'Das kostet dreißig Euro.' }).getByRole('button', { name: 'Nghe câu ví dụ' })).toBeVisible();
+    // Bản mẫu lưu kiểu cũ, còn hai câu ví dụ trong database: không hiện ra nữa
+    await expect(khoi(page).getByText('Das kostet dreißig Euro.')).toHaveCount(0);
     expect(lanHoi).toBe(0);
     await kiem(page, info, 'ai-co-san');
 

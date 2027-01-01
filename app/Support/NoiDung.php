@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Models\User;
+use App\Support\Ai\GiaiThichTu;
 use App\Support\AnhTu\KhoAnhTu;
 use App\Support\Hoc\TienDoThe;
 use App\Support\LuyenTap\DongTu;
@@ -269,6 +270,9 @@ final class NoiDung
         $muc = TienDoThe::muc($user, $ids);
         $sao = DB::table('user_card_notes')->where('user_id', $user->id)->whereIn('card_id', $ids)->where('is_starred', 1)->pluck('card_id')
             ->map(fn ($v) => (int) $v)->flip()->all();
+        // Từ nào AI đã giải thích và lưu cho mọi người: mở ra xem không trừ lượt AI (thẻ tự viết không có)
+        $aiCoSan = GiaiThichTu::coSan(array_map(fn (stdClass $t) => ['front' => (string) $t->front, 'meanings' => $nghia[(int) $t->id] ?? []],
+            array_filter($ds, fn (stdClass $t) => ($t->owner_user_id ?? null) === null)));
         $ra = [];
 
         foreach ($ds as $id => $t) {
@@ -299,6 +303,8 @@ final class NoiDung
                 ...(($meo = MeoGiong::cuaExtra($t->extra ?? null)) !== null ? ['gender_tip' => $meo] : []),
                 // Việc từ, nghe, đọc C2: lời giải thích theo tiếng giao diện, chỉ có khi thẻ có
                 ...(isset($giai[$id]) ? ['explain' => $giai[$id]] : []),
+                // 01/01/2027: đã có lời giải thích AI lưu sẵn theo tiếng giao diện, xem miễn phí; chỉ có khi đúng
+                ...(isset($aiCoSan[$id]) ? ['ai_explained' => true] : []),
                 ...(isset($muc[$id]) ? ['box' => $muc[$id]] : []),
                 // G5 tuần 1: thẻ tự viết của người học (chỉ chủ thẻ thấy)
                 ...(($t->owner_user_id ?? null) !== null ? ['own' => true] : []),

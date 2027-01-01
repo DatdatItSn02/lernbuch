@@ -72,12 +72,6 @@ class GiaiThichAiResource extends Resource
             Textarea::make('meaning')->label('Nghĩa')->rows(3)->required()->maxLength(600)
                 ->helperText('Lưu mà đổi chữ thì lời giải thích tính là đã duyệt.'),
             Textarea::make('usage')->label('Cách dùng')->rows(4)->maxLength(800),
-            Repeater::make('examples')->label('Ví dụ')
-                ->schema([
-                    TextInput::make('de')->label('Câu tiếng Đức')->required()->maxLength(200),
-                    TextInput::make('vi')->label('Dịch')->required()->maxLength(300),
-                ])
-                ->columns(2)->maxItems(5)->defaultItems(0)->reorderable()->addActionLabel('Thêm câu ví dụ'),
             Repeater::make('common_mistakes')->label('Lỗi hay gặp')
                 ->simple(TextInput::make('chu')->required()->maxLength(300))
                 ->maxItems(5)->defaultItems(0)->reorderable()->addActionLabel('Thêm lỗi hay gặp'),

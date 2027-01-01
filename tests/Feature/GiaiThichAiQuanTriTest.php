@@ -59,39 +59,46 @@ it('lọc theo trạng thái, theo tiếng; tìm theo từ của thẻ', functio
     Livewire::test(ListGiaiThichAis::class)->searchTable('100%')->assertCountTableRecords(0);
 });
 
-it('sửa: đổi chữ thì lưu cả bốn phần, thành đã duyệt, có nhật ký, người học thấy ngay; không đổi chữ thì giữ nguyên', function () {
+it('sửa: đổi chữ thì lưu cả ba phần, thành đã duyệt, có nhật ký, người học thấy ngay; không đổi chữ thì giữ nguyên; câu ví dụ của bản lưu cũ không có ô sửa và không mất', function () {
     $this->actingAs($this->bienTap);
 
     Livewire::test(EditGiaiThichAi::class, ['record' => $this->brot->id])->assertFormSet(['meaning' => 'Nghĩa của das Brot.', 'usage' => 'Cách dùng.'])
-        ->call('save')->assertHasNoFormErrors();
-    expect($this->brot->fresh()->reviewed_at)->toBeNull();
+        ->assertFormFieldDoesNotExist('examples')->call('save')->assertHasNoFormErrors();
+    expect($this->brot->fresh()->reviewed_at)->toBeNull()->and($this->brot->fresh()->content)->toEqual($this->brot->content);
 
     Livewire::test(EditGiaiThichAi::class, ['record' => $this->brot->id])->fillForm([
         'meaning' => '  Bánh mì nói chung.  ', 'usage' => '',
-        'examples' => [['de' => 'Das Brot ist frisch.', 'vi' => 'Bánh mì còn mới.'], ['de' => 'Ich kaufe Brot.', 'vi' => 'Tôi mua bánh mì.']],
         // Ô lặp một cột: trong form mỗi dòng là một mảng có khoá là tên ô
         'common_mistakes' => [['chu' => ' Nói "ein Brot" khi muốn nói một lát bánh. ']],
     ])->call('save')->assertHasNoFormErrors();
     $d = $this->brot->fresh();
     expect($d->content)->toEqual([
         'meaning' => 'Bánh mì nói chung.', 'usage' => '',
-        'examples' => [['de' => 'Das Brot ist frisch.', 'vi' => 'Bánh mì còn mới.'], ['de' => 'Ich kaufe Brot.', 'vi' => 'Tôi mua bánh mì.']],
         'common_mistakes' => ['Nói "ein Brot" khi muốn nói một lát bánh.'],
+        'examples' => [['de' => 'Ich backe.', 'vi' => 'Tôi nướng bánh.']],
     ])->and($d->reviewed_at)->toBeInt()->toBeGreaterThan(0)->and($d->reviewed_by)->toBe($this->bienTap->id)->and($d->updated_by)->toBe($this->bienTap->id)
         ->and(dongNhatKy('card_ai_explanation.update')['subject_id'])->toBe($d->id);
 
     $this->actingAs(User::factory()->create(['ui_locale' => 'vi']));
-    $this->getJson('/api/v1/the/'.$d->card_id)->assertJsonPath('data.ai_explain.meaning', 'Bánh mì nói chung.')->assertJsonPath('data.ai_explain.reviewed', true);
+    $this->getJson('/api/v1/the/'.$d->card_id)->assertJsonPath('data.ai_explain.meaning', 'Bánh mì nói chung.')->assertJsonPath('data.ai_explain.reviewed', true)
+        ->assertJsonPath('data.ai_explain.examples', []);
+
+    // Bản AI viết từ 01/01/2027 không có câu ví dụ: sửa xong vẫn không có
+    $moi = giaiThichDaLuu('backen', 'nướng (bánh)', ['content' => json_encode(['meaning' => 'Nướng bánh.', 'usage' => '', 'common_mistakes' => []], JSON_UNESCAPED_UNICODE)]);
+    $this->actingAs($this->bienTap);
+    Livewire::test(EditGiaiThichAi::class, ['record' => $moi->id])->fillForm(['usage' => 'Nói về bánh trong lò.'])->call('save')->assertHasNoFormErrors();
+    expect($moi->fresh()->content)->toEqual(['meaning' => 'Nướng bánh.', 'usage' => 'Nói về bánh trong lò.', 'common_mistakes' => []]);
 });
 
-it('sửa hỏng: nghĩa trống, dài quá, câu ví dụ thiếu dịch, quá năm câu thì báo lỗi ở ô, không lưu gì', function () {
+it('sửa hỏng: nghĩa trống, dài quá, lỗi hay gặp trống, quá năm lỗi thì báo lỗi ở ô, không lưu gì', function () {
     $this->actingAs($this->bienTap);
     $sua = fn (array $o) => Livewire::test(EditGiaiThichAi::class, ['record' => $this->brot->id])->fillForm($o)->call('save');
 
     $sua(['meaning' => ''])->assertHasFormErrors(['meaning' => 'required']);
     $sua(['meaning' => str_repeat('a', 601)])->assertHasFormErrors(['meaning' => 'max']);
     $sua(['usage' => str_repeat('a', 801)])->assertHasFormErrors(['usage' => 'max']);
-    $sua(['examples' => array_fill(0, 6, ['de' => 'a', 'vi' => 'b'])])->assertHasFormErrors(['examples']);
+    $sua(['common_mistakes' => array_fill(0, 6, ['chu' => 'a'])])->assertHasFormErrors(['common_mistakes']);
+    $sua(['common_mistakes' => [['chu' => '']]])->assertHasFormErrors();
     expect($this->brot->fresh()->only(['content', 'reviewed_at']))->toEqual($this->brot->only(['content', 'reviewed_at']));
 });
 

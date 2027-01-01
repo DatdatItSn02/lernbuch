@@ -6,6 +6,7 @@ use App\Support\Ai\DongYAi;
 use App\Support\Goi\Goi;
 use App\Support\QuyenLoi;
 use App\Support\TaiKhoan\KhachRieng;
+use Database\Seeders\NoiDungThuSeeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Testing\TestResponse;
 
@@ -166,6 +167,24 @@ it('AI: đã khai và đồng ý thì AI chấm bài viết của khách, bài �
 
     expect(DB::table('writing_submissions')->where('user_id', $khach->id)->count())->toBe(1)
         ->and($this->getJson('/api/v1/toi')->json('data.ai.used'))->toBeGreaterThanOrEqual(1);
+});
+
+it('AI: khách đầu tiên hỏi một từ thì tốn một lượt của tài khoản chung; khách sau, chưa khai gì, xem bản đã lưu mà lượt chung không giảm, kể cả khi lượt chung đã hết', function () {
+    (new NoiDungThuSeeder)->tao();
+    batAi();
+    $brot = theMau('das Brot');
+    khachKhaiVaDongY();
+    giaiThich($brot)->assertOk()->assertJsonPath('meta.cached', false)->assertJsonPath('meta.used', 1);
+
+    // Người khác: trình duyệt khác, chưa khai ngày sinh, chưa đồng ý
+    $this->unencryptedCookies = [];
+    $khach = KhachXemThu::khach();
+    dongAi($khach, 60);
+    $this->getJson('/api/v1/toi')->assertJsonPath('data.ai.state', 'need_birth_date');
+    expect($this->getJson("/api/v1/the/{$brot}")->assertOk()->json('data'))->toHaveKey('ai_explain')
+        ->and(collect($this->getJson('/api/v1/chu-de/banh-mi-tu-vung')->assertOk()->json('data.cards'))->firstWhere('id', $brot)['ai_explained'] ?? null)->toBeTrue();
+    giaiThich($brot)->assertOk()->assertJsonPath('meta.cached', true)->assertJsonPath('meta.used', 61);
+    expect(aiGia()->daNhan)->toHaveCount(1)->and(DB::table('ai_requests')->where('user_id', $khach->id)->count())->toBe(61);
 });
 
 it('AI của khách qua lớp cookie của trình duyệt (yêu cầu từ app, Sanctum): cookie khach_ai đi về nguyên dạng, khai và đồng ý xong thì dùng được', function () {

@@ -11,7 +11,10 @@ use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 use Filament\Support\Exceptions\Halt;
 
-/** Sửa lời giải thích AI: bốn phần của cột content thành bốn ô; đổi chữ thì tính là người sửa đã duyệt. */
+/**
+ * Sửa lời giải thích AI: ba phần của cột content thành ba ô; đổi chữ thì tính là người sửa đã duyệt. Bản lưu trước 01/01/2027 còn câu
+ * ví dụ (app không hiện nữa): giữ nguyên trong content, không có ô sửa.
+ */
 class EditGiaiThichAi extends EditRecord
 {
     protected static string $resource = GiaiThichAiResource::class;
@@ -32,7 +35,7 @@ class EditGiaiThichAi extends EditRecord
      */
     protected function mutateFormDataBeforeFill(array $data): array
     {
-        return $this->dong()->content + ['meaning' => '', 'usage' => '', 'examples' => [], 'common_mistakes' => []];
+        return $this->dong()->content + ['meaning' => '', 'usage' => '', 'common_mistakes' => []];
     }
 
     /**
@@ -41,13 +44,11 @@ class EditGiaiThichAi extends EditRecord
      */
     protected function mutateFormDataBeforeSave(array $data): array
     {
-        $mang = fn (string $o): array => is_array($data[$o] ?? null) ? array_values($data[$o]) : [];
         // Cùng khuôn với câu trả lời của AI, để bản đã sửa luôn đọc lại được
         $moi = KhuonAi::doc('word', json_encode([
             'meaning' => trim((string) $data['meaning']),
             'usage' => trim((string) ($data['usage'] ?? '')),
-            'examples' => array_map(fn (array $v): array => ['de' => trim((string) $v['de']), 'vi' => trim((string) $v['vi'])], $mang('examples')),
-            'common_mistakes' => array_map(fn (mixed $l): string => trim((string) $l), $mang('common_mistakes')),
+            'common_mistakes' => array_map(fn (mixed $l): string => trim((string) $l), is_array($data['common_mistakes'] ?? null) ? array_values($data['common_mistakes']) : []),
         ], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
 
         if ($moi === null) {
@@ -55,6 +56,8 @@ class EditGiaiThichAi extends EditRecord
 
             throw new Halt;
         }
+
+        $moi += $this->dong()->content;
 
         // MySQL xếp lại khoá của cột JSON: so nội dung (==), không so thứ tự khoá
         if ($moi == $this->dong()->content) {

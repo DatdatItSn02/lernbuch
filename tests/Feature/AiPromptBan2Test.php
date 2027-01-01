@@ -1,13 +1,15 @@
 <?php
 
+use App\Models\AiPrompt;
 use App\Support\Ai\PromptBan2;
+use App\Support\QuanTri\PromptAi;
 use Illuminate\Support\Facades\DB;
 
-// G2 tuần 2: bản 2 của ba prompt chat, lesson, lookup (seed mới ghi thẳng; database cũ nâng bằng migration).
+// Bản 2 của bốn prompt: chat, lesson, lookup (G2 tuần 2), word (01/01/2027). Seed mới ghi thẳng; database cũ nâng bằng migration.
 
 beforeEach(fn () => $this->seed());
 
-it('database mới có đúng 13 prompt đang dùng, ba loại khớp chữ bản 2', function () {
+it('database mới có đúng 13 prompt đang dùng, bốn loại khớp chữ bản 2', function () {
     expect(DB::table('ai_prompts')->count())->toBe(13)
         ->and(DB::table('ai_prompts')->where('is_active', 1)->count())->toBe(13);
 
@@ -38,6 +40,27 @@ it('database còn chữ cũ: thêm bản 2 đang dùng, tắt bản 1; chạy l�
 
     expect(PromptBan2::nangCap())->toBe(0)
         ->and(DB::table('ai_prompts')->where('kind', 'chat')->count())->toBe(2);
+});
+
+it('Giải thích từ: web đang chạy chữ cũ thì lên bản 2 không có câu ví dụ; quản trị đã tự sửa thì giữ bản của quản trị', function () {
+    $cu = ['system_prompt' => PromptBan2::DAU.'{"meaning":"","usage":"","examples":[{"de":"","vi":""}],"common_mistakes":[""]}', 'user_template' => 'Giải thích từ {word} ({meaning}); nêu lỗi người Việt hay mắc.'];
+    DB::table('ai_prompts')->where('kind', 'word')->update($cu);
+    $migration = require database_path('migrations/2027_07_20_000001_prompt_giai_thich_tu.php');
+
+    $migration->up();
+    $dung = AiPrompt::dangDung('word');
+    expect((int) $dung?->version)->toBe(2)
+        ->and($dung?->system_prompt)->toBe(PromptBan2::heThong('word'))->not->toContain('examples')
+        ->and(PromptAi::loiHeThong((string) $dung?->system_prompt))->toBeNull()
+        ->and(PromptAi::loiMauCau('word', (string) $dung?->user_template))->toBeNull()
+        ->and(DB::table('ai_prompts')->where('kind', 'word')->where('is_active', 1)->count())->toBe(1);
+    $migration->up();
+    $migration->down();
+    expect(DB::table('ai_prompts')->where('kind', 'word')->count())->toBe(2)->and(DB::table('ai_prompts')->where('kind', '<>', 'word')->max('version'))->toBe(1);
+
+    DB::table('ai_prompts')->where('kind', 'word')->where('version', 2)->update(['user_template' => 'của quản trị {word} {meaning}']);
+    $migration->up();
+    expect(AiPrompt::dangDung('word')?->user_template)->toBe('của quản trị {word} {meaning}')->and(DB::table('ai_prompts')->where('kind', 'word')->count())->toBe(2);
 });
 
 it('đã có phiên bản 2 (sửa ở trang quản trị) thì không đụng; chưa có dòng nào thì không thêm', function () {

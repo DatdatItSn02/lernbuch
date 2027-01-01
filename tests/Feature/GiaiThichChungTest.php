@@ -25,7 +25,7 @@ function nguoiKhongAi(string $tieng = 'vi'): User
     return User::factory()->create(['ui_locale' => $tieng]);
 }
 
-/** Ghi thẳng một bản đã lưu, như GiaiThichTu ghi. @param array<string, mixed> $doi */
+/** Ghi thẳng một bản đã lưu như trước 01/01/2027 (còn câu ví dụ trong content). @param array<string, mixed> $doi */
 function banDaLuu(int $the, string $tu, string $nghia, array $doi = []): int
 {
     $noiDung = ['meaning' => 'Nghĩa đã lưu.', 'usage' => 'Cách dùng đã lưu.', 'examples' => [['de' => 'Ich kaufe Brot.', 'vi' => 'Tôi mua bánh mì.']], 'common_mistakes' => ['Quên mạo từ.']];
@@ -45,7 +45,7 @@ it('người đầu tiên bấm: lưu một dòng, không ghi ai đã bấm', fu
     $luot = DB::table('ai_requests')->sole();
     expect((int) $d->card_id)->toBe($this->brot)
         ->and($d->lang)->toBe('vi')
-        ->and(json_decode((string) $d->content, true))->toEqual(collect($r->json('data'))->except(['id', 'reviewed'])->all())
+        ->and(json_decode((string) $d->content, true))->toEqual(collect($r->json('data'))->except(['id', 'examples', 'reviewed'])->all())
         ->and($r->json('data.id'))->toBe((int) $d->id)
         ->and($d->src_hash)->toBe(GiaiThichTu::khoaNguon('das Brot', 'bánh mì'))
         ->and($d->cache_hash)->toBe(DB::table('ai_cache')->value('hash'))
@@ -85,8 +85,37 @@ it('trang thẻ có ai_explain cho mọi người khi đã có bản lưu; chưa
 
     $this->actingAs($khac);
     expect($this->getJson("/api/v1/the/{$this->brot}")->assertOk()->json('data.ai_explain'))->toBe($kq)
-        ->and(array_keys($kq))->toBe(['id', 'meaning', 'usage', 'examples', 'common_mistakes', 'reviewed'])
+        ->and(array_keys($kq))->toBe(['id', 'meaning', 'usage', 'common_mistakes', 'examples', 'reviewed'])
         ->and($this->getJson('/api/v1/the/'.theMau('das Mehl'))->json('data'))->not->toHaveKey('ai_explain');
+});
+
+it('hết lượt trong ngày: từ đã lưu vẫn mở được, không trừ thêm; từ chưa có bản thì mới báo hết lượt', function () {
+    $user = nguoiHocAi();
+    dongAi($user, 50);
+    banDaLuu($this->brot, 'das Brot', 'bánh mì');
+    $this->actingAs($user);
+
+    $this->getJson('/api/v1/toi')->assertJsonPath('data.ai.used', 50)->assertJsonPath('data.ai.limit', 50);
+    giaiThich($this->brot)->assertOk()->assertJsonPath('meta.cached', true)->assertJsonPath('meta.used', 50)->assertJsonPath('meta.remaining', 0)
+        ->assertJsonPath('data.meaning', 'Nghĩa đã lưu.');
+    giaiThich(theMau('das Mehl'))->assertStatus(429)->assertJson(['code' => 'ai_het_luot']);
+    expect(aiGia()->daNhan)->toBe([])
+        ->and(DB::table('ai_requests')->where('user_id', $user->id)->where('status', 'ok')->count())->toBe(50);
+});
+
+it('không còn câu ví dụ (người dùng 01/01/2027): bản lưu cũ không trả ra, bản mới không xin AI; câu đã lưu vẫn nằm trong database', function () {
+    $ma = banDaLuu($this->brot, 'das Brot', 'bánh mì');
+    $this->actingAs(nguoiHocAi());
+
+    $this->getJson("/api/v1/the/{$this->brot}")->assertOk()->assertJsonPath('data.ai_explain.id', $ma)->assertJsonPath('data.ai_explain.usage', 'Cách dùng đã lưu.')
+        ->assertJsonPath('data.ai_explain.examples', [])->assertJsonPath('data.ai_explain.common_mistakes', ['Quên mạo từ.']);
+    giaiThich($this->brot)->assertOk()->assertJsonPath('data.examples', []);
+    expect(json_decode((string) DB::table('card_ai_explanations')->where('id', $ma)->value('content'), true)['examples'])->toHaveCount(1);
+
+    // AI vẫn gửi ví dụ (lời nhắc quản trị tự viết còn đòi): bỏ, không lưu
+    aiGia()->kich([json_encode(['meaning' => 'Bột mì.', 'usage' => '', 'examples' => [['de' => 'Ich kaufe Mehl.', 'vi' => 'Tôi mua bột.']], 'common_mistakes' => []])]);
+    giaiThich(theMau('das Mehl'))->assertOk()->assertJsonPath('data.examples', []);
+    expect(json_decode((string) DB::table('card_ai_explanations')->where('card_id', theMau('das Mehl'))->value('content'), true))->not->toHaveKey('examples');
 });
 
 it('mỗi tiếng giao diện một bản: bản tiếng Việt không hiện ở giao diện tiếng Anh', function () {
@@ -194,13 +223,48 @@ it('phiên học: thẻ đã có lời giải thích thì ai_explained, không k
         ->and($soSau)->toBeLessThanOrEqual($soTruoc);
 });
 
+it('mọi danh sách từ báo trước từ nào đã có bản lưu, theo đúng tiếng giao diện và đúng nghĩa hiện có; không kèm nội dung', function () {
+    banDaLuu($this->brot, 'das Brot', 'bánh mì');
+    banDaLuu(theMau('das Mehl'), 'das Mehl', 'nghĩa đã đổi từ lúc AI viết');
+    banDaLuu(theMau('backen'), 'backen', 'to bake', ['lang' => 'en']);
+    $this->actingAs($user = nguoiKhongAi());
+    DB::table('user_card_notes')->insert(['user_id' => $user->id, 'card_id' => $this->brot, 'is_starred' => 1, 'created_at' => time(), 'updated_at' => time()]);
+    // mã thẻ => ai_explained của mọi thẻ trong một danh sách
+    $co = fn (string $url, string $o) => collect($this->getJson($url)->assertOk()->json($o))->filter(fn (array $t) => $t['ai_explained'] ?? false)->pluck('id')->values()->all();
+
+    expect($co('/api/v1/chu-de/banh-mi-tu-vung', 'data.cards'))->toBe([$this->brot])
+        ->and($co('/api/v1/tra-tu?q=Brot', 'data'))->toBe([$this->brot])
+        ->and($co('/api/v1/tra-chu?chu=Brot', 'data'))->toBe([$this->brot])
+        ->and($co('/api/v1/so-tay', 'data'))->toBe([$this->brot])
+        ->and($this->getJson('/api/v1/chu-de/banh-mi-tu-vung')->json('data.cards'))->each->not->toHaveKey('ai_explain');
+
+    $user->update(['ui_locale' => 'en']);
+    $this->actingAs($user->fresh());
+    expect($co('/api/v1/chu-de/banh-mi-tu-vung', 'data.cards'))->not->toContain($this->brot);
+});
+
+it('danh sách dài chỉ thêm đúng một truy vấn cho dấu này', function () {
+    $this->actingAs(nguoiKhongAi());
+    $dem = function (): int {
+        DB::flushQueryLog();
+        DB::enableQueryLog();
+        $this->getJson('/api/v1/chu-de/banh-mi-tu-vung')->assertOk();
+        $n = collect(DB::getQueryLog())->filter(fn (array $q) => str_contains($q['query'], 'card_ai_explanations'))->count();
+        DB::disableQueryLog();
+
+        return $n;
+    };
+
+    expect($dem())->toBe(1);
+});
+
 it('thẻ tự viết không có lời giải thích AI, kể cả khi có dòng lạ trong bảng', function () {
     $chu = nguoiHocAi();
     $this->m->themThe('t-banh.v', 'die Brezel', 'noun', 'die Brezeln', 1, 1, 1, ['vi' => 'bánh xoắn'], [], 'die', chu: $chu->id);
     banDaLuu(theMau('die Brezel'), 'die Brezel', 'bánh xoắn');
     $this->actingAs($chu);
 
-    expect($this->getJson('/api/v1/the/'.theMau('die Brezel'))->assertOk()->json('data'))->not->toHaveKey('ai_explain');
+    expect($this->getJson('/api/v1/the/'.theMau('die Brezel'))->assertOk()->json('data'))->not->toHaveKey('ai_explain')->not->toHaveKey('ai_explained');
     giaiThich(theMau('die Brezel'))->assertNotFound();
 });
 
@@ -217,11 +281,9 @@ it('báo lỗi lời giải thích AI: gắn đúng dòng; dòng không có hay 
     $gui(999999)->assertNotFound();
 });
 
-it('bộ tạo giọng đọc gom cả câu ví dụ trong lời giải thích đã lưu, bỏ câu của thẻ nháp và dòng hỏng', function () {
+it('bộ tạo giọng đọc không gom câu ví dụ AI của bản lưu cũ: app không hiện nên không cần file', function () {
     banDaLuu($this->brot, 'das Brot', 'bánh mì');
-    banDaLuu(theMau('der Teig'), 'der Teig', 'bột nhào', ['content' => json_encode(['examples' => [['de' => 'Der Teig ruht.', 'vi' => 'x']]])]);
-    banDaLuu(theMau('das Mehl'), 'das Mehl', 'bột mì', ['content' => '{"examples":"hỏng"}']);
 
     expect(Artisan::call('app:giong-xuat'))->toBe(0);
-    expect(Artisan::output())->toContain('{"k":"cau","t":"Ich kaufe Brot."}')->not->toContain('Der Teig ruht.');
+    expect(Artisan::output())->toContain('"t":"das Brot"')->not->toContain('Ich kaufe Brot.');
 });

@@ -18,10 +18,10 @@ final class KhuonAi
     private const LOI = ['wrong' => ['chu', 200, true], 'right' => ['chu', 200, true], 'why' => ['chu', 400, false]];
 
     public const KHUON = [
+        // Không có câu ví dụ (người dùng 01/01/2027: thẻ đã có ví dụ riêng); bản lưu trước đó còn khoá examples thì khoá ấy bị bỏ lúc đọc
         'word' => [
             'meaning' => ['chu', 600, true],
             'usage' => ['chu', 800, false],
-            'examples' => ['ds', 5, self::VD],
             'common_mistakes' => ['ds', 5, ['chu', 300, true]],
         ],
         'translate' => [

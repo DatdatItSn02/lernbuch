@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\DB;
  * @property int $id
  * @property int $card_id
  * @property string $lang
- * @property array{meaning: string, usage: string, examples: list<array{de: string, vi: string}>, common_mistakes: list<string>} $content
+ * @property array{meaning: string, usage: string, common_mistakes: list<string>, examples?: list<array{de: string, vi: string}>} $content examples: chỉ ở bản lưu trước 01/01/2027, không hiện nữa
  * @property string $src_hash
  * @property string|null $cache_hash
  * @property int|null $prompt_id

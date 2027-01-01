@@ -21,7 +21,8 @@ it('trả đúng khuôn và số lượt; nhật ký ghi loại, thẻ, token v�
 
     $r = $this->actingAs($user)->postJson('/api/v1/ai/giai-thich-tu', ['card_id' => $id])->assertOk();
 
-    expect(array_keys($r->json('data')))->toBe(['id', 'meaning', 'usage', 'examples', 'common_mistakes', 'reviewed'])
+    expect(array_keys($r->json('data')))->toBe(['id', 'meaning', 'usage', 'common_mistakes', 'examples', 'reviewed'])
+        ->and($r->json('data.examples'))->toBe([])
         ->and($r->json('data.meaning'))->toContain('das Brötchen')
         ->and($r->json('meta'))->toBe([
             'cached' => false, 'limit' => 50, 'used' => 1, 'remaining' => 49,
@@ -53,7 +54,8 @@ it('AI nhận đúng từ và nghĩa tiếng Việt của thẻ, gói trong prom
     $yc = aiGia()->daNhan[0];
     expect($yc->loai)->toBe('word')
         ->and($yc->thamSo)->toBe(['word' => 'das Brötchen', 'meaning' => 'bánh mì nhỏ (ổ tròn)', 'level' => 'A1'])
-        ->and($yc->nguoiDung)->toBe('Giải thích từ das Brötchen (bánh mì nhỏ (ổ tròn)); nêu lỗi người Việt hay mắc.')
+        ->and($yc->nguoiDung)->toStartWith('Giải thích từ das Brötchen (bánh mì nhỏ (ổ tròn)).')->toContain('không viết câu ví dụ')
+        ->and($yc->heThong)->toContain('{"meaning":"","usage":"","common_mistakes":[""]}')
         ->and($yc->heThong)->toContain('trình độ người học A1')
         ->and($yc->maxTokens)->toBe(700)
         ->and($yc->khuon)->not->toBeNull();

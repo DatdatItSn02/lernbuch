@@ -71,7 +71,6 @@ final class BoNoiGia implements BoNoiAi
             'word' => [
                 'meaning' => "Nghĩa của {$tu} (AI giả).",
                 'usage' => "Cách dùng {$tu} trong câu hằng ngày.",
-                'examples' => $vd,
                 'common_mistakes' => ["Người Việt hay quên mạo từ khi dùng {$tu}."],
             ],
             'translate' => [
