@@ -1,0 +1,138 @@
+{
+ "alltag-01": {
+  "you": "Thanh",
+  "write": {
+   "en": "Ask the other person for their name.",
+   "vi": "Hỏi lại tên người đối diện."
+  },
+  "example": "Und wie heißen Sie?"
+ },
+ "alltag-02": {
+  "you": "Minh",
+  "write": {
+   "en": "Write where you live.",
+   "vi": "Viết nơi ở của bạn."
+  },
+  "example": "Ich wohne in Berlin."
+ },
+ "alltag-03": {
+  "you": "Jonas",
+  "write": {
+   "en": "Send a message asking for someone's phone number.",
+   "vi": "Nhắn xin số điện thoại."
+  },
+  "example": "Schickst du mir deine Nummer?"
+ },
+ "alltag-13": {
+  "you": "Lena",
+  "write": {
+   "en": "Text your brother where you will be waiting.",
+   "vi": "Nhắn cho anh trai nơi bạn sẽ đợi."
+  },
+  "example": "Ich warte vor dem Haupteingang auf dich."
+ },
+ "alltag-14": {
+  "you": "Mia",
+  "write": {
+   "en": "Text a friend where their key is.",
+   "vi": "Nhắn cho một người bạn vị trí chiếc chìa khóa."
+  },
+  "example": "Dein Schlüssel liegt auf dem Tisch am Fenster."
+ },
+ "alltag-04": {
+  "you": "Kunde",
+  "write": {
+   "en": "Text a friend that the bakery is out of rolls.",
+   "vi": "Nhắn bạn rằng tiệm hết bánh mì nhỏ."
+  },
+  "example": "Die Brötchen sind aus."
+ },
+ "alltag-05": {
+  "you": "Lukas",
+  "write": {
+   "en": "Confirm the time and the meeting place.",
+   "vi": "Xác nhận giờ và nơi gặp."
+  },
+  "example": "Bis 8.15 Uhr an der Kasse!"
+ },
+ "alltag-06": {
+  "you": "Ben",
+  "write": {
+   "en": "Invite a friend to the cinema.",
+   "vi": "Rủ bạn đi xem phim."
+  },
+  "example": "Gehen wir heute ins Kino?"
+ },
+ "alltag-07": {
+  "you": "Mieter",
+  "write": {
+   "en": "Tell your landlady from when you will be at home.",
+   "vi": "Báo giờ có mặt."
+  },
+  "example": "Ab zehn bin ich zu Hause."
+ },
+ "alltag-08": {
+  "you": "Tourist",
+  "write": {
+   "en": "Tell a friend the way to the post office.",
+   "vi": "Chỉ đường đến bưu điện."
+  },
+  "example": "Geh an der Bank vorbei und dann nach links."
+ },
+ "alltag-09": {
+  "you": "Kunde",
+  "write": {
+   "en": "Ask whether they still have it in size L.",
+   "vi": "Hỏi xem còn cỡ L không."
+  },
+  "example": "Haben Sie das noch in Größe L?"
+ },
+ "alltag-10": {
+  "you": "Patient",
+  "write": {
+   "en": "Confirm the time of your appointment.",
+   "vi": "Xác nhận lại lịch."
+  },
+  "example": "Ich komme um 8.45 Uhr."
+ },
+ "alltag-11": {
+  "you": "Gast",
+  "write": {
+   "en": "Reserve a parking space.",
+   "vi": "Đặt chỗ đỗ xe."
+  },
+  "example": "Ich möchte einen Parkplatz reservieren."
+ },
+ "alltag-12": {
+  "you": "Tom",
+  "write": {
+   "en": "Confirm the shift swap.",
+   "vi": "Xác nhận đổi ca."
+  },
+  "example": "Ich übernehme am Freitag deine Spätschicht. Du arbeitest dafür am Dienstag für mich."
+ },
+ "alltag-15": {
+  "you": "Handwerker",
+  "write": {
+   "en": "Confirm the day, the time and the name on the doorbell.",
+   "vi": "Xác nhận ngày, khoảng giờ và tên trên chuông."
+  },
+  "example": "Ich komme am Dienstag zwischen 16 und 17 Uhr und klingele bei Kaya."
+ },
+ "alltag-16": {
+  "you": "Sofia",
+  "write": {
+   "en": "Tell your manager who is working which shift.",
+   "vi": "Báo quản lý ai làm ca nào."
+  },
+  "example": "Alex und ich tauschen die Schichten. Ich übernehme am Donnerstag die Spätschicht, Alex am Freitag die Frühschicht."
+ },
+ "alltag-17": {
+  "you": "Käuferin",
+  "write": {
+   "en": "Send a message confirming the price and the pick-up time.",
+   "vi": "Nhắn xác nhận giá và giờ đến lấy."
+  },
+  "example": "Ich nehme den Tisch für 40 Euro und hole ihn heute gegen 18 Uhr ab."
+ }
+}

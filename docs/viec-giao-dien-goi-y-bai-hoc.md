@@ -8,7 +8,7 @@ theo file này. Phần máy chủ và dữ liệu đã có trên `main` (01/01/2
 Bản mẫu là gợi ý của phiên Nội dung về **chỗ đặt và lượng chữ**, không phải bản vẽ cuối. Hình thức theo `DESIGN.md`; nếu làm khác bản mẫu thì cho người
 dùng xem trước khi lên `main`.
 
-## Luật chung cho cả năm việc
+## Luật chung cho mọi việc
 
 - Trường nào không có trong JSON thì **không hiện gì**: không khung rỗng, không câu "chưa có gợi ý".
 - Chữ đã theo tiếng giao diện sẵn (`vi` hoặc `en`), không cần dịch ở app. Chữ tiếng Đức luôn có `lang="de"`.
@@ -101,6 +101,34 @@ chữ, nên giữ khung này thật gọn: một tiêu đề nhỏ và một câ
 
 **Test.** Có và không có `focus`; chỉ hiện ở chặng Bài đọc.
 
+## Việc 6. Lối vào "Bắt đầu từ số 0" cho người chưa biết gì
+
+Bộ bài tập `bat-dau` (10 bài ngắn, 20 câu: chào hỏi, đánh vần, ei và ie, ö, z, ch, mạo từ, chia động từ, trật tự câu) đã có và chạy được ở
+`/bai-tap/lam?bo=bat-dau`, nhưng đang nằm sâu trong Bài tập → A1 → Tổng hợp.
+
+**Màn.** Một dòng "Bắt đầu từ số 0" ở đầu lộ trình A1, trước chương 1. Tiến độ: bộ có `slug` là `bat-dau` trong `sets` của `GET bai-tap` (`done`, `count`). Làm xong
+thì nút cuối đưa sang chương 1. Người chọn trình độ từ A2 thì không hiện. Ở màn làm bài, bảng "Neu / A / B" là phần dạy của mỗi bài: nên có nút nghe từng dòng.
+
+**Test.** A1 thì có, A2 thì không; làm xong thì sang chương 1.
+
+## Việc 7. Đóng vai và viết sau hội thoại đời thường (17 bài nghe)
+
+**Dữ liệu.** `GET nghe/{id}` của các bài này có thêm `talk`:
+
+```json
+"talk": { "you": "Thanh", "write": "Hỏi lại tên người đối diện.", "example": "Und wie heißen Sie?" }
+```
+
+**Màn.** Bài có `talk` thì thêm chặng "Đóng vai": máy đọc câu của người kia, tới câu của `you` thì dừng, ẩn câu đó, người học tự nói rồi bấm hiện câu. Không chấm điểm,
+không ghi âm gửi đi. Cuối chặng là việc viết `write`, một ô nhập và nút xem `example`.
+
+**Test.** Có và không có `talk`; dừng đúng trước câu của người học; bấm hiện câu rồi đi tiếp.
+
+## Việc 8. Nhãn của bài đọc ngắn
+
+Kiểu `article` nay gồm cả tin nhắn, thông báo, rao bán: đổi nhãn "Bài báo" (`doc.baiBao`) thành "Bài viết", tiếng Anh giữ "Article" hoặc "Short text".
+Bài `minutes` là 1 chỉ có một câu hỏi: cân nhắc mở thẳng chặng Bài đọc thay vì Từ vựng.
+
 ## Chữ mới (thêm vào `vi.ts`, `en.ts`)
 
 | Chỗ | Tiếng Việt | Tiếng Anh |
@@ -111,6 +139,8 @@ chữ, nên giữ khung này thật gọn: một tiêu đề nhỏ và một câ
 | Khung ngữ pháp | Tóm tắt | In short |
 | Nói, Viết | Gợi ý dàn ý | Plan your answer |
 | Bài đọc | Đọc để tìm | What to look for |
+| Lộ trình A1 | Bắt đầu từ số 0 | Start from zero |
+| Chặng của bài nghe | Đóng vai | Role-play |
 
 ## Trước khi giao
 

@@ -28,6 +28,14 @@ Người dùng 01/01/2027 01:07: phiên Nội dung chỉ làm hệ thống và d
   bản dịch trong file gốc đã dịch đủ hai tiếng. Trường mới: `cards` (ngữ pháp), `focus` (đọc), `plan` (nói, viết), `refs` (câu bài tập), `quick` (Điền câu khi rỗng).
 - **Giao diện**: `docs/viec-giao-dien-goi-y-bai-hoc.md`.
 
-## Đợt 3 (chưa duyệt chi tiết)
+## Đợt 3 (người dùng 01/01/2027 09:46: làm rồi đưa lên web thật)
 
-Từ file `Cap_nhat_bai_hoc_A0-C2.json`: 10 bài mở đầu cho người chưa biết gì, 13 bài đọc nhanh, 17 tình huống nói.
+Gói mới `bo-sung` (`GoiBoSung`), đọc `database/data/lernweb-bo-sung.json` trong mã nguồn; tiếng Việt ở `ban-dich/vi/bo-sung.jsonl`. Dùng bảng và màn có sẵn.
+
+- **Bắt đầu từ số 0**: bộ bài tập `bat-dau`, 10 bài ngắn, 20 câu, gói Free làm được. Máy chủ luôn trả cả bộ đúng thứ tự (`BaiTap::BO_BAT_DAU`).
+- **13 bài đọc nhanh** `kurz-01` đến `kurz-13` (A1 đến C2), mỗi bài một câu hỏi, đứng trước các bài dài cùng cấp. C1 và C2 lần đầu có bài đọc.
+- **17 hội thoại đời thường** `alltag-01` đến `alltag-17` ở mục Nghe, xếp vào chương. Tên bài phải có chữ cái của bài ("K02B · …"): thiếu thì app lấy làm tên chương.
+  `GET nghe/{id}` có thêm `talk` (vai người học đóng, việc viết, câu mẫu) từ `goi-y-bai-hoc/nghe.json`.
+- So với file gốc: viết câu hỏi nghe bằng tiếng Đức, thêm lựa chọn sai thứ ba cho bài đọc và bài nghe, thêm người nói, bảng từ, và mọi bản dịch tiếng Anh.
+
+Ghi trên web thật: `bo-sung` rồi `ban-dich`, sau đó giọng (`tao` với `nguon=may-chu`, `chep`). Giao diện: việc 6 đến 8 của `docs/viec-giao-dien-goi-y-bai-hoc.md`.

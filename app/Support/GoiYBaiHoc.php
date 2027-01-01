@@ -42,6 +42,18 @@ final class GoiYBaiHoc
         return self::danY('viet', $ma);
     }
 
+    /**
+     * Việc nói, viết sau hội thoại đời thường: you là người nói mà người học đóng vai, write là việc viết, example là câu mẫu.
+     *
+     * @return array{talk?: array{you: string, write: string, example: string}}
+     */
+    public static function nghe(?string $ma): array
+    {
+        $y = $ma !== null ? (self::tep('nghe')[$ma] ?? null) : null;
+
+        return is_array($y) ? ['talk' => self::dich($y)] : [];
+    }
+
     /** @return array{plan?: array{text: string, example?: string}} */
     private static function danY(string $tep, ?string $ma): array
     {

@@ -10,7 +10,7 @@ use RuntimeException;
  */
 final class NhapLernweb
 {
-    /** @var array<string, class-string<GoiTuVung|GoiTuChuDe|GoiCumTu|GoiTuVi|GoiKhoaHoc|GoiDoc|GoiViet|GoiNoi|GoiNghe|GoiBanDich>> */
+    /** @var array<string, class-string<GoiTuVung|GoiTuChuDe|GoiCumTu|GoiTuVi|GoiKhoaHoc|GoiDoc|GoiViet|GoiNoi|GoiNghe|GoiBoSung|GoiBanDich>> */
     public const GOI = ['tu-vung' => GoiTuVung::class,
         // Đức–Anh đợt 10: từ theo chủ đề của Wortschatz V6
         'tu-chu-de' => GoiTuChuDe::class,
@@ -21,6 +21,8 @@ final class NhapLernweb
         'khoa-hoc' => GoiKhoaHoc::class, 'doc' => GoiDoc::class, 'viet' => GoiViet::class, 'noi' => GoiNoi::class,
         // Đức–Anh đợt 7a: đọc khối khoá học trong database (chạy sau khoa-hoc)
         'nghe' => GoiNghe::class,
+        // docs/viec-giai-thich.md đợt 3: bài mở đầu, bài đọc nhanh, hội thoại đời thường (file trong mã nguồn)
+        'bo-sung' => GoiBoSung::class,
         // docs/viec-moi-tieng.md bước 5: bản dịch của nội dung soạn bằng tiếng Anh (file trong mã nguồn)
         'ban-dich' => GoiBanDich::class,
     ];

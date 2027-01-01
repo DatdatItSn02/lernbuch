@@ -12,7 +12,7 @@ use RuntimeException;
 class NhapLernweb extends Command
 {
     protected $signature = 'app:nhap-lernweb
-        {goi : gói dữ liệu: tu-vung, tu-chu-de (từ theo chủ đề, cần raw_v7/wortschatz/), cum-tu (câu giao tiếp, động từ, mẫu giới từ: raw_v7/phrase/), tu-vi (nghĩa Việt, câu ví dụ, mẹo giống từ: file trong mã nguồn, thư mục không dùng), khoa-hoc, doc, viet, noi, nghe (nghe đọc khối khoá học trong database, thư mục không dùng), ban-dich (bản dịch của nội dung tiếng Anh: file trong mã nguồn, thư mục không dùng)}
+        {goi : gói dữ liệu: tu-vung, tu-chu-de (từ theo chủ đề, cần raw_v7/wortschatz/), cum-tu (câu giao tiếp, động từ, mẫu giới từ: raw_v7/phrase/), tu-vi (nghĩa Việt, câu ví dụ, mẹo giống từ: file trong mã nguồn, thư mục không dùng), khoa-hoc, doc, viet, noi, nghe (nghe đọc khối khoá học trong database, thư mục không dùng), bo-sung (bài mở đầu, bài đọc nhanh, hội thoại đời thường: file trong mã nguồn, thư mục không dùng), ban-dich (bản dịch của nội dung tiếng Anh: file trong mã nguồn, thư mục không dùng)}
         {nguon : thư mục gói Lộ trình (có raw_v7/) hoặc chính raw_v7/}
         {--ghi : ghi vào database (không có thì chỉ chạy thử, in báo cáo)}
         {--ban-nhap : ghi nháp thay vì xuất bản}

@@ -8,6 +8,7 @@ use App\Support\Ai\TuChoiAi;
 use App\Support\BanDichAnh;
 use App\Support\De\DeThi;
 use App\Support\Doc\BaiDoc;
+use App\Support\GoiYBaiHoc;
 use App\Support\NoiDung;
 use App\Support\QuyenLoi;
 use Illuminate\Database\Query\Builder;
@@ -318,6 +319,7 @@ final class BaiNghe
             ...self::tomTat($b, $tienDo->where('passed', 1)->count(), $hoi->count()),
             'audio_url' => $b->kind === 'file' && filled($b->audio_path) ? Storage::disk(self::O)->url((string) $b->audio_path) : null,
             'video_id' => $b->kind === 'youtube' ? $b->video_id : null,
+            ...GoiYBaiHoc::nghe($b->code ?? null),
             'segments' => $cau,
             'segment_count' => count($cau),
             'progress' => (object) $tienDo->mapWithKeys(fn ($p) => [(int) $p->segment_id => ['passed' => (bool) $p->passed, 'score' => (int) $p->score]])->all(),

@@ -23,6 +23,9 @@ return [
     // ghi vào database; tên chủ đề, chương, bài ngữ pháp bằng tiếng Việt lấy từ đây lúc nhập
     'ban_dich' => dirname(__DIR__).'/database/data/ban-dich',
 
+    // Nội dung ngắn soạn thêm (docs/viec-giai-thich.md đợt 3): bài mở đầu, bài đọc nhanh, hội thoại đời thường, gói bo-sung
+    'bo_sung' => dirname(__DIR__).'/database/data/lernweb-bo-sung.json',
+
     // Lộ trình học đợt 3: phần trăm câu đúng (lần trả lời gần nhất của từng câu) để bài tự kiểm cuối chương đạt
     'diem_dat' => 70,
 
@@ -58,7 +61,8 @@ return [
             'bai_nghe' => 288, 'luot_loi' => 3317, 'luot_tach' => 12, 'cau_nghe' => 3329, 'nguoi_noi' => 161, 'bo_noi_bai_nghe' => 72,
             'khoi_noi_bai_nghe' => 288,
         ],
+        'bo-sung' => ['cau_bat_dau' => 20, 'bai_doc' => 13, 'bai_nghe' => 17, 'cau_nghe' => 68],
         // docs/viec-moi-tieng.md bước 4, 5: số mảnh có bản dịch
-        'ban-dich' => ['manh_vi' => 34745],
+        'ban-dich' => ['manh_vi' => 34937],
     ],
 ];

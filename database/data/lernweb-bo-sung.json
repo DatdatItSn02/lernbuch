@@ -1,0 +1,1257 @@
+{
+ "ghi_chu": "Gói bo-sung (docs/viec-giai-thich.md đợt 3): bộ bài mở đầu, bài đọc nhanh, hội thoại đời thường. Bản tiếng Việt ở ban-dich/vi/bo-sung.jsonl.",
+ "bat_dau": [
+  {
+   "ma": "01.1",
+   "prompt": "It is 8 a.m. and you meet the receptionist. What do you say?",
+   "options": [
+    "Gute Nacht!",
+    "Guten Morgen!"
+   ],
+   "correct": 1,
+   "explanation": "At 8 a.m., greet people with Guten Morgen. Gute Nacht is for wishing someone a good night's sleep.",
+   "ctx": "| Wer | Deutsch | English |\n|---|---|---|\n| Neu | **Guten Morgen!** | Good morning! |\n| A | Guten Morgen, ich bin Frau Roth. Wie heißen Sie? | Good morning, I'm Ms Roth. What's your name? |\n| B | Ich heiße Minh. Freut mich! | My name is Minh. Nice to meet you! |"
+  },
+  {
+   "ma": "01.2",
+   "prompt": "You meet a neighbour at 7 p.m. Choose the greeting.",
+   "options": [
+    "Guten Abend!",
+    "Gute Nacht!"
+   ],
+   "correct": 0,
+   "explanation": "When you meet in the evening, say Guten Abend. Use Gute Nacht when you part at bedtime."
+  },
+  {
+   "ma": "02.1",
+   "prompt": "You didn't catch the room number. What do you say?",
+   "options": [
+    "Wie bitte?",
+    "Bis morgen!"
+   ],
+   "correct": 0,
+   "explanation": "Wie bitte? is a polite way to ask someone to repeat. Bis morgen! means see you tomorrow.",
+   "ctx": "| Wer | Deutsch | English |\n|---|---|---|\n| Neu | **Wie bitte?** | Pardon? Could you say that again? |\n| A | Der Kurs ist heute in Raum vierzehn. – Wie bitte? | The class is in room fourteen today. – Pardon? |\n| B | In Raum vierzehn, gleich neben der Treppe. | In room fourteen, right next to the stairs. |"
+  },
+  {
+   "ma": "02.2",
+   "prompt": "The person at the ticket desk speaks too fast. Ask them to slow down.",
+   "options": [
+    "Wie viel kostet das?",
+    "Könnten Sie bitte etwas langsamer sprechen?"
+   ],
+   "correct": 1,
+   "explanation": "Langsamer means more slowly. Wie bitte? asks someone to repeat what you missed."
+  },
+  {
+   "ma": "03.1",
+   "prompt": "Someone spells a name: M-E-I-E-R. Choose the right surname.",
+   "options": [
+    "Meier",
+    "Meyer"
+   ],
+   "correct": 0,
+   "explanation": "When someone spells a name, listen for I and Y. To check, ask Mit I oder mit Y?",
+   "ctx": "| Wer | Deutsch | English |\n|---|---|---|\n| Neu | **Wie schreibt man das?** | How do you spell that? |\n| A | Mein Nachname ist Reim. – Wie schreibt man das? | My surname is Reim. – How do you spell that? |\n| B | R-E-I-M. Am Ende steht ein M. | R-E-I-M. It ends with an M. |"
+  },
+  {
+   "ma": "03.2",
+   "prompt": "Someone says their name is Mayer. You need to write down every letter correctly.",
+   "options": [
+    "Könnten Sie das bitte buchstabieren?",
+    "Woher kommen Sie?"
+   ],
+   "correct": 0,
+   "explanation": "Buchstabieren means to spell. Mayer and Meier sound the same, so ask for the spelling."
+  },
+  {
+   "ma": "04.1",
+   "prompt": "Which word has a long ee sound?",
+   "options": [
+    "mein",
+    "sieben"
+   ],
+   "correct": 1,
+   "explanation": "In sieben, ie is a long ee sound. In mein, ei sounds like the English word eye.",
+   "ctx": "| Wer | Deutsch | English |\n|---|---|---|\n| Neu | **mein · sieben** | my · seven |\n| A | Mein Bus kommt um sieben. Wann kommt deiner? | My bus comes at seven. When does yours come? |\n| B | Erst um acht. Ich warte noch eine Stunde. | Not until eight. I have to wait another hour. |"
+  },
+  {
+   "ma": "04.2",
+   "prompt": "Which sentence means “He loves Berlin”?",
+   "options": [
+    "Er bleibt in Berlin.",
+    "Er liebt Berlin."
+   ],
+   "correct": 1,
+   "explanation": "Lieben has a long ie and means to love. Bleiben has ei and means to stay."
+  },
+  {
+   "ma": "05.1",
+   "prompt": "Complete the compliment: Das ist aber ___!",
+   "options": [
+    "schön",
+    "schon"
+   ],
+   "correct": 0,
+   "explanation": "For ö, hold your tongue as for the e in Tee and round your lips. Ä, ö and ü are called umlauts.",
+   "ctx": "| Wer | Deutsch | English |\n|---|---|---|\n| Neu | **schon · schön** | already · beautiful, nice |\n| A | Bist du schon in Köln? – Ja, seit gestern. | Are you in Cologne already? – Yes, since yesterday. |\n| B | Wie schön! Dann sehen wir uns ja morgen. | How nice! Then we'll see each other tomorrow. |"
+  },
+  {
+   "ma": "05.2",
+   "prompt": "You have got home. Choose the word for Ich bin ___ zu Hause.",
+   "options": [
+    "schön",
+    "schon"
+   ],
+   "correct": 1,
+   "explanation": "Schon means already. Schön means beautiful or nice."
+  },
+  {
+   "ma": "06.1",
+   "prompt": "Which word begins with a ts sound?",
+   "options": [
+    "Zeit",
+    "Schule"
+   ],
+   "correct": 0,
+   "explanation": "Z in Zeit is pronounced ts. Sch in Schule is one sound, like sh in shop.",
+   "ctx": "| Wer | Deutsch | English |\n|---|---|---|\n| Neu | **Zeit · Schule** | time · school |\n| A | Hast du nach der Schule kurz Zeit? | Do you have a moment after school? |\n| B | Ja, ich komme um drei vorbei. | Yes, I'll come by at three. |"
+  },
+  {
+   "ma": "06.2",
+   "prompt": "Which word begins with the same sound as Zeit?",
+   "options": [
+    "Zimmer",
+    "Schirm"
+   ],
+   "correct": 0,
+   "explanation": "Zeit and Zimmer begin with ts. Schirm begins with sch."
+  },
+  {
+   "ma": "07.1",
+   "prompt": "Which word has the same ch sound as ich?",
+   "options": [
+    "Buch",
+    "Licht"
+   ],
+   "correct": 1,
+   "explanation": "The ch in ich and Licht is made further forward in the mouth than the ch in Buch. The ß in Straße is a sharp s.",
+   "ctx": "| Wer | Deutsch | English |\n|---|---|---|\n| Neu | **ich · Buch · Straße** | I · book · street |\n| A | Ich suche ein Buch über die Straßen in Berlin. | I'm looking for a book about the streets of Berlin. |\n| B | Schau mal hier, das ist ein Stadtführer. | Look, here's a city guide. |"
+  },
+  {
+   "ma": "07.2",
+   "prompt": "Which word has a ch sound like the one in Buch?",
+   "options": [
+    "Milch",
+    "Kuchen"
+   ],
+   "correct": 1,
+   "explanation": "In Kuchen, ch follows u and is made further back than the ch in Milch."
+  },
+  {
+   "ma": "08.1",
+   "prompt": "Fill in the article: ___ Bett ist zu klein.",
+   "options": [
+    "Das",
+    "Die"
+   ],
+   "correct": 0,
+   "explanation": "Learn das Bett as one unit. German nouns always start with a capital letter, even in the middle of a sentence.",
+   "ctx": "| Wer | Deutsch | English |\n|---|---|---|\n| Neu | **der Tisch · die Tür · das Bett** | the table · the door · the bed |\n| A | Wo ist das Buch? – Auf dem Tisch neben der Tür. | Where's the book? – On the table next to the door. |\n| B | Danke, jetzt sehe ich es. | Thanks, I can see it now. |"
+  },
+  {
+   "ma": "08.2",
+   "prompt": "You are looking for your key. Fill in the article: Wo ist ___ Schlüssel?",
+   "options": [
+    "der",
+    "das"
+   ],
+   "correct": 0,
+   "explanation": "Learn der Schlüssel as one unit. In this question, Schlüssel is the subject."
+  },
+  {
+   "ma": "09.1",
+   "prompt": "Choose the right form: Woher ___ du?",
+   "options": [
+    "kommst",
+    "komme"
+   ],
+   "correct": 0,
+   "explanation": "With kommen, say ich komme, du kommst and Sie kommen.",
+   "ctx": "| Wer | Deutsch | English |\n|---|---|---|\n| Neu | **ich komme · du kommst** | I come · you come |\n| A | Ich komme aus Bern. Woher kommst du? | I'm from Bern. Where are you from? |\n| B | Aus Basel, aber jetzt wohne ich in Wien. | From Basel, but I live in Vienna now. |"
+  },
+  {
+   "ma": "09.2",
+   "prompt": "Say where you live: Ich ___ jetzt in Wien.",
+   "options": [
+    "wohnst",
+    "wohne"
+   ],
+   "correct": 1,
+   "explanation": "The ending -e goes with ich: ich wohne. Compare du wohnst."
+  },
+  {
+   "ma": "10.1",
+   "prompt": "Heute comes first. Choose the correct sentence.",
+   "options": [
+    "Heute ich lerne Deutsch.",
+    "Heute lerne ich Deutsch."
+   ],
+   "correct": 1,
+   "explanation": "In a statement, the verb is in second position. In a yes/no question, it comes first: Lernst du …?",
+   "ctx": "| Wer | Deutsch | English |\n|---|---|---|\n| Neu | **Heute lerne ich Deutsch.** | Today I'm learning German. |\n| A | Heute lerne ich Deutsch. Lernst du auch Deutsch? | Today I'm learning German. Are you learning German too? |\n| B | Ja, wir sind sogar im selben Kurs! | Yes, we're even in the same class! |"
+  },
+  {
+   "ma": "10.2",
+   "prompt": "You are changing an appointment. Which sentence is correct?",
+   "options": [
+    "Morgen habe ich Zeit.",
+    "Morgen ich habe Zeit."
+   ],
+   "correct": 0,
+   "explanation": "Morgen takes first position. The verb habe comes second, followed by ich."
+  }
+ ],
+ "doc": [
+  {
+   "ma": "01",
+   "level": 1,
+   "title": "Treffpunkt im Café",
+   "body": "Hallo Linh, ich bin schon im Café. Ich sitze am Fenster. Dein Tee ist da. Bis gleich!",
+   "question": "Wo sitzt die Person?",
+   "answer": "Am Fenster",
+   "distractors": [
+    "An der Tür",
+    "Auf dem Balkon"
+   ],
+   "evidence": "Ich sitze am Fenster.",
+   "glossary": [
+    {
+     "de": "am Fenster",
+     "en": "by the window"
+    },
+    {
+     "de": "schon",
+     "en": "already"
+    },
+    {
+     "de": "Bis gleich!",
+     "en": "See you in a minute!"
+    }
+   ]
+  },
+  {
+   "ma": "02",
+   "level": 1,
+   "title": "Heute in Raum 12",
+   "body": "Heute ist der Kurs in Raum 12. Raum 10 ist zu klein. Wir beginnen wie immer um neun.",
+   "question": "In welchem Raum ist der Kurs heute?",
+   "answer": "Raum 12",
+   "distractors": [
+    "Raum 10",
+    "Raum 9"
+   ],
+   "evidence": "Heute ist der Kurs in Raum 12.",
+   "glossary": [
+    {
+     "de": "zu klein",
+     "en": "too small"
+    },
+    {
+     "de": "wie immer",
+     "en": "as always"
+    },
+    {
+     "de": "beginnen",
+     "en": "to begin"
+    }
+   ]
+  },
+  {
+   "ma": "03",
+   "level": 1,
+   "title": "Öffnungszeiten der Bäckerei",
+   "body": "Am Montag haben wir geschlossen. Von Dienstag bis Samstag sind wir ab sieben Uhr für Sie da. Sonntags öffnen wir um acht.",
+   "question": "Wann öffnet die Bäckerei am Sonntag?",
+   "answer": "Um acht",
+   "distractors": [
+    "Um sieben",
+    "Gar nicht"
+   ],
+   "evidence": "Sonntags öffnen wir um acht.",
+   "glossary": [
+    {
+     "de": "geschlossen",
+     "en": "closed"
+    },
+    {
+     "de": "von Dienstag bis Samstag",
+     "en": "from Tuesday to Saturday"
+    },
+    {
+     "de": "sonntags",
+     "en": "on Sundays"
+    },
+    {
+     "de": "öffnen",
+     "en": "to open"
+    }
+   ]
+  },
+  {
+   "ma": "04",
+   "level": 1,
+   "title": "Heute wird es später",
+   "body": "Hi Paul, ich muss heute länger arbeiten. Heute Abend um sechs schaffe ich es nicht. Geht es auch um halb acht? Wir treffen uns vor dem Kino.",
+   "question": "Welche Uhrzeit schlägt die Person vor?",
+   "answer": "19.30 Uhr",
+   "distractors": [
+    "18.30 Uhr",
+    "18.00 Uhr"
+   ],
+   "evidence": "Geht es auch um halb acht?",
+   "glossary": [
+    {
+     "de": "länger arbeiten",
+     "en": "to work longer"
+    },
+    {
+     "de": "Ich schaffe es nicht.",
+     "en": "I can’t make it."
+    },
+    {
+     "de": "halb acht",
+     "en": "half past seven"
+    },
+    {
+     "de": "sich treffen",
+     "en": "to meet"
+    }
+   ]
+  },
+  {
+   "ma": "05",
+   "level": 1,
+   "title": "Ihr Paket ist bei Frau Roth",
+   "body": "Wir haben Sie heute nicht angetroffen. Ihr Paket liegt bei Frau Roth im zweiten Stock. Bitte holen Sie es dort ab.",
+   "question": "Wer hat das Paket?",
+   "answer": "Frau Roth",
+   "distractors": [
+    "Die Postfiliale",
+    "Der Postbote"
+   ],
+   "evidence": "Ihr Paket liegt bei Frau Roth im zweiten Stock.",
+   "glossary": [
+    {
+     "de": "nicht angetroffen",
+     "en": "not at home when we called"
+    },
+    {
+     "de": "bei Frau Roth",
+     "en": "with Ms Roth"
+    },
+    {
+     "de": "im zweiten Stock",
+     "en": "on the second floor"
+    },
+    {
+     "de": "abholen",
+     "en": "to pick up"
+    }
+   ]
+  },
+  {
+   "ma": "06",
+   "level": 1,
+   "title": "Fahrrad zu verkaufen",
+   "body": "Ich verkaufe mein Fahrrad für 60 Euro. Die Lampe ist neu. Die Bremse ist kaputt. Bitte nur abholen. Ich wohne direkt am Markt.",
+   "question": "Was funktioniert nicht?",
+   "answer": "Die Bremse",
+   "distractors": [
+    "Die Lampe",
+    "Das Fahrrad ist neu."
+   ],
+   "evidence": "Die Bremse ist kaputt.",
+   "glossary": [
+    {
+     "de": "verkaufen",
+     "en": "to sell"
+    },
+    {
+     "de": "die Bremse",
+     "en": "brake"
+    },
+    {
+     "de": "kaputt",
+     "en": "broken"
+    },
+    {
+     "de": "nur abholen",
+     "en": "pick-up only"
+    }
+   ]
+  },
+  {
+   "ma": "07",
+   "level": 1,
+   "title": "Achtung, neues Gleis!",
+   "body": "Achtung am Gleis drei. Der Zug nach Bonn fährt heute von Gleis fünf ab. Die Abfahrt ist um zehn Uhr.",
+   "question": "Wo fährt der Zug ab?",
+   "answer": "Gleis 5",
+   "distractors": [
+    "Gleis 3",
+    "Gleis 10"
+   ],
+   "evidence": "Der Zug nach Bonn fährt heute von Gleis fünf ab.",
+   "glossary": [
+    {
+     "de": "Achtung!",
+     "en": "Attention!"
+    },
+    {
+     "de": "das Gleis",
+     "en": "platform, track"
+    },
+    {
+     "de": "abfahren",
+     "en": "to depart"
+    },
+    {
+     "de": "die Abfahrt",
+     "en": "departure"
+    }
+   ]
+  },
+  {
+   "ma": "08",
+   "level": 1,
+   "title": "Gartenfest am Samstag",
+   "body": "Am Samstag feiern wir im Garten. Bringt bitte einen Stuhl mit. Für Essen und Getränke sorgen wir. Bei Regen feiern wir im Haus.",
+   "question": "Was sollen die Gäste mitbringen?",
+   "answer": "Einen Stuhl",
+   "distractors": [
+    "Getränke",
+    "Essen"
+   ],
+   "evidence": "Bringt bitte einen Stuhl mit.",
+   "glossary": [
+    {
+     "de": "feiern",
+     "en": "to celebrate"
+    },
+    {
+     "de": "mitbringen",
+     "en": "to bring along"
+    },
+    {
+     "de": "sorgen für",
+     "en": "to take care of"
+    },
+    {
+     "de": "bei Regen",
+     "en": "if it rains"
+    }
+   ]
+  },
+  {
+   "ma": "09",
+   "level": 2,
+   "title": "Linie 8 hält nicht am Rathaus",
+   "body": "Wegen der Bauarbeiten hält die Linie 8 bis Freitag nicht am Rathaus. Wer zum Markt möchte, steigt am Bahnhof in die Linie 3 um. Ab Samstag gilt wieder der normale Fahrplan.",
+   "question": "Wann hält die Linie 8 wieder am Rathaus?",
+   "answer": "Ab Samstag",
+   "distractors": [
+    "Ab Freitag",
+    "Ab Montag"
+   ],
+   "evidence": "Ab Samstag gilt wieder der normale Fahrplan.",
+   "glossary": [
+    {
+     "de": "wegen der Bauarbeiten",
+     "en": "because of construction work"
+    },
+    {
+     "de": "umsteigen in",
+     "en": "to change to"
+    },
+    {
+     "de": "bis Freitag",
+     "en": "until the end of Friday"
+    },
+    {
+     "de": "gelten",
+     "en": "to apply, to be valid"
+    },
+    {
+     "de": "der Fahrplan",
+     "en": "timetable"
+    }
+   ]
+  },
+  {
+   "ma": "10",
+   "level": 3,
+   "title": "Die Besprechung ist am Mittwoch",
+   "body": "Die Besprechung wurde auf Mittwoch verschoben. Damit wir die Angebote vorher vergleichen können, brauche ich Ihre Zahlen trotzdem bis Montagmittag. Eine kurze Mail reicht. Die vollständigen Unterlagen bringen Sie bitte erst zur Sitzung mit.",
+   "question": "Was wird bis Montagmittag erwartet?",
+   "answer": "Die Zahlen per Mail",
+   "distractors": [
+    "Alle Unterlagen",
+    "Eine Zusage für die Sitzung"
+   ],
+   "evidence": "brauche ich Ihre Zahlen trotzdem bis Montagmittag",
+   "glossary": [
+    {
+     "de": "verschieben auf",
+     "en": "to move to, to postpone until"
+    },
+    {
+     "de": "damit",
+     "en": "so that"
+    },
+    {
+     "de": "vergleichen",
+     "en": "to compare"
+    },
+    {
+     "de": "trotzdem",
+     "en": "nevertheless, all the same"
+    },
+    {
+     "de": "Das reicht.",
+     "en": "That is enough."
+    },
+    {
+     "de": "die Unterlagen",
+     "en": "documents"
+    }
+   ]
+  },
+  {
+   "ma": "11",
+   "level": 4,
+   "title": "Mehr Besuche, mehr Leser?",
+   "body": "Seit die Bibliothek abends länger öffnet, ist die Zahl der Besuche gestiegen. Ob damit auch neue Leser gewonnen wurden, bleibt offen. Die Statistik zählt jeden Eintritt, selbst wenn dieselbe Person mehrmals täglich kommt. Eine Befragung soll nun klären, wer die zusätzlichen Stunden nutzt.",
+   "question": "Welche Aussage ist belegt?",
+   "answer": "Es wurden mehr Besuche erfasst.",
+   "distractors": [
+    "Die Zahl der Leser hat sich erhöht.",
+    "Die meisten Leser kommen abends."
+   ],
+   "evidence": "ist die Zahl der Besuche gestiegen",
+   "glossary": [
+    {
+     "de": "steigen",
+     "en": "to rise"
+    },
+    {
+     "de": "offen bleiben",
+     "en": "to remain unclear"
+    },
+    {
+     "de": "der Eintritt",
+     "en": "here: entry, visit"
+    },
+    {
+     "de": "mehrmals täglich",
+     "en": "several times a day"
+    },
+    {
+     "de": "die Befragung",
+     "en": "survey"
+    },
+    {
+     "de": "klären",
+     "en": "to clarify"
+    }
+   ]
+  },
+  {
+   "ma": "12",
+   "level": 5,
+   "title": "Weniger Beschwerden, mehr Zufriedenheit?",
+   "body": "Der Betrieb meldet einen Rückgang der Beschwerden, seit die Hotline durch ein Onlineformular ersetzt wurde. Dass ausgerechnet jene Kundinnen und Kunden, denen die Umstellung Schwierigkeiten bereitet, im neuen Verfahren kaum noch zu Wort kommen dürften, bleibt in der Bilanz unerwähnt. Der vermeintliche Erfolg könnte somit teilweise auf die Art der Erhebung zurückgehen.",
+   "question": "Welche Erklärung legt der Text nahe?",
+   "answer": "Der Zugang beeinflusst, wessen Kritik erfasst wird.",
+   "distractors": [
+    "Der Betrieb hat die Kritik nachweislich gelöscht.",
+    "Die Kundschaft ist zufriedener als früher."
+   ],
+   "evidence": "Der vermeintliche Erfolg könnte somit teilweise auf die Art der Erhebung zurückgehen.",
+   "glossary": [
+    {
+     "de": "der Rückgang",
+     "en": "decline"
+    },
+    {
+     "de": "ersetzen durch",
+     "en": "to replace with"
+    },
+    {
+     "de": "ausgerechnet",
+     "en": "of all people"
+    },
+    {
+     "de": "die Umstellung",
+     "en": "changeover"
+    },
+    {
+     "de": "zu Wort kommen",
+     "en": "to get a chance to speak"
+    },
+    {
+     "de": "unerwähnt bleiben",
+     "en": "to go unmentioned"
+    },
+    {
+     "de": "vermeintlich",
+     "en": "supposed, apparent"
+    },
+    {
+     "de": "zurückgehen auf",
+     "en": "to be due to"
+    }
+   ]
+  },
+  {
+   "ma": "13",
+   "level": 6,
+   "title": "Die abgeschaffte Wartezeit",
+   "body": "Die Stadt hat die Wartezeit auf einen Termin abgeschafft. Wer sich anmelden möchte, wartet nun darauf, dass ein Termin zur Buchung freigeschaltet wird. Erst mit der Buchung beginnt die amtlich erfasste Frist. Man darf der Verwaltung zugutehalten, dass sie das Warten, wenn schon nicht aus dem Alltag, so doch aus der Statistik verbannt hat.",
+   "question": "Worauf zielt das scheinbare Lob?",
+   "answer": "Auf eine Verschiebung der Messgrenze",
+   "distractors": [
+    "Auf eine nachgewiesene Zeitersparnis",
+    "Auf die Freundlichkeit der Verwaltung"
+   ],
+   "evidence": "Erst mit der Buchung beginnt die amtlich erfasste Frist.",
+   "glossary": [
+    {
+     "de": "abschaffen",
+     "en": "to abolish"
+    },
+    {
+     "de": "freischalten",
+     "en": "to release, to make available"
+    },
+    {
+     "de": "amtlich erfasst",
+     "en": "officially recorded"
+    },
+    {
+     "de": "die Frist",
+     "en": "period, deadline"
+    },
+    {
+     "de": "jemandem etwas zugutehalten",
+     "en": "to give someone credit for something"
+    },
+    {
+     "de": "wenn schon nicht …, so doch …",
+     "en": "if not …, then at least …"
+    },
+    {
+     "de": "verbannen aus",
+     "en": "to banish from"
+    }
+   ]
+  }
+ ],
+ "nghe": [
+  {
+   "ma": "alltag-01",
+   "level": 1,
+   "title": "K01A · Im Kurs",
+   "sort": 191,
+   "segments": [
+    {
+     "speaker": "Frau Weber",
+     "text": "Guten Morgen, mein Name ist Weber. Ich leite heute den Kurs. Wie heißen Sie?",
+     "translation": "Good morning, my name is Weber. I'm teaching the class today. What's your name?"
+    },
+    {
+     "speaker": "Thanh",
+     "text": "Ich heiße Thanh. Freut mich.",
+     "translation": "My name is Thanh. Nice to meet you."
+    },
+    {
+     "speaker": "Frau Weber",
+     "text": "Entschuldigung, könnten Sie Ihren Namen bitte buchstabieren?",
+     "translation": "Excuse me, could you spell your name, please?"
+    },
+    {
+     "speaker": "Thanh",
+     "text": "Ja, T-H-A-N-H.",
+     "translation": "Yes, T-H-A-N-H."
+    }
+   ],
+   "question": "Was möchte Frau Weber zuerst wissen?",
+   "answer": "Den Namen",
+   "distractors": [
+    "Das Alter",
+    "Die Telefonnummer"
+   ],
+   "evidence": "Wie heißen Sie?"
+  },
+  {
+   "ma": "alltag-02",
+   "level": 1,
+   "title": "K01B · Kennenlernen",
+   "sort": 192,
+   "segments": [
+    {
+     "speaker": "Lena",
+     "text": "Ich komme ursprünglich aus Wien, aber jetzt wohne ich in Bonn. Und du?",
+     "translation": "I'm originally from Vienna, but I live in Bonn now. And you?"
+    },
+    {
+     "speaker": "Minh",
+     "text": "Ich komme aus Vietnam und wohne in Berlin.",
+     "translation": "I'm from Vietnam and I live in Berlin."
+    },
+    {
+     "speaker": "Lena",
+     "text": "Und welche Sprachen sprichst du?",
+     "translation": "And which languages do you speak?"
+    },
+    {
+     "speaker": "Minh",
+     "text": "Vietnamesisch und ein bisschen Deutsch.",
+     "translation": "Vietnamese and a little German."
+    }
+   ],
+   "question": "Wo wohnt Lena jetzt?",
+   "answer": "In Bonn",
+   "distractors": [
+    "In Wien",
+    "In Berlin"
+   ],
+   "evidence": "aber jetzt wohne ich in Bonn"
+  },
+  {
+   "ma": "alltag-03",
+   "level": 1,
+   "title": "K01C · Die Telefonnummer",
+   "sort": 193,
+   "segments": [
+    {
+     "speaker": "Nina",
+     "text": "Warte, ich glaube, du hast dich verhört. Meine Nummer endet auf vierzehn, nicht auf vierzig.",
+     "translation": "Wait, I think you misheard. My number ends in fourteen, not forty."
+    },
+    {
+     "speaker": "Jonas",
+     "text": "Also eins vier am Ende, richtig?",
+     "translation": "So one four at the end, right?"
+    },
+    {
+     "speaker": "Nina",
+     "text": "Genau. Soll ich dir die Nummer schicken?",
+     "translation": "Exactly. Shall I send you the number?"
+    },
+    {
+     "speaker": "Jonas",
+     "text": "Ja, bitte. Danke!",
+     "translation": "Yes, please. Thanks!"
+    }
+   ],
+   "question": "Wie endet Ninas Nummer?",
+   "answer": "Mit 14",
+   "distractors": [
+    "Mit 40",
+    "Mit 41"
+   ],
+   "evidence": "Meine Nummer endet auf vierzehn, nicht auf vierzig."
+  },
+  {
+   "ma": "alltag-13",
+   "level": 1,
+   "title": "K02B · Am Bahnhof abholen",
+   "sort": 291,
+   "segments": [
+    {
+     "speaker": "Paul",
+     "text": "Meine ältere Schwester muss heute länger arbeiten. Deshalb hole ich meinen älteren Bruder vom Bahnhof ab.",
+     "translation": "My older sister has to work late today. So I'm picking up my older brother from the station."
+    },
+    {
+     "speaker": "Lena",
+     "text": "Wann kommt sein Zug an? Ich kann dich mit dem Auto mitnehmen.",
+     "translation": "When does his train arrive? I can give you a lift."
+    },
+    {
+     "speaker": "Paul",
+     "text": "Um halb sechs. Wenn es dir passt, treffen wir uns um fünf vor dem Haus.",
+     "translation": "At half past five. If it suits you, we can meet outside the house at five."
+    },
+    {
+     "speaker": "Lena",
+     "text": "Gut, dann bin ich um fünf bei dir.",
+     "translation": "Good, then I'll be at your place at five."
+    }
+   ],
+   "question": "Wen holt Paul ab?",
+   "answer": "Seinen Bruder",
+   "distractors": [
+    "Seine Schwester",
+    "Seinen Vater"
+   ],
+   "evidence": "Deshalb hole ich meinen älteren Bruder vom Bahnhof ab."
+  },
+  {
+   "ma": "alltag-14",
+   "level": 1,
+   "title": "K03A · Wo ist der Schlüssel?",
+   "sort": 391,
+   "segments": [
+    {
+     "speaker": "Jonas",
+     "text": "Ich finde meinen Schlüssel nicht. Hast du ihn gesehen?",
+     "translation": "I can't find my key. Have you seen it?"
+    },
+    {
+     "speaker": "Mia",
+     "text": "Ja, er liegt auf dem Tisch am Fenster, direkt neben deiner Tasche.",
+     "translation": "Yes, it's on the table by the window, right next to your bag."
+    },
+    {
+     "speaker": "Jonas",
+     "text": "Ach, da ist er ja! Ich habe die ganze Zeit auf dem Stuhl an der Tür gesucht.",
+     "translation": "Oh, there it is! I was looking on the chair by the door the whole time."
+    },
+    {
+     "speaker": "Mia",
+     "text": "Gut, dann können wir ja los.",
+     "translation": "Good, then we can go."
+    }
+   ],
+   "question": "Wo liegt der Schlüssel?",
+   "answer": "Auf dem Tisch am Fenster",
+   "distractors": [
+    "Auf dem Stuhl an der Tür",
+    "In der Tasche"
+   ],
+   "evidence": "er liegt auf dem Tisch am Fenster"
+  },
+  {
+   "ma": "alltag-04",
+   "level": 1,
+   "title": "K04A · In der Bäckerei",
+   "sort": 491,
+   "segments": [
+    {
+     "speaker": "Verkäuferin",
+     "text": "Die Brötchen sind leider aus. Möchten Sie stattdessen Brot?",
+     "translation": "I'm afraid we're out of rolls. Would you like bread instead?"
+    },
+    {
+     "speaker": "Kunde",
+     "text": "Ja, dann nehme ich ein halbes Brot, bitte.",
+     "translation": "Yes, then I'll have half a loaf, please."
+    },
+    {
+     "speaker": "Verkäuferin",
+     "text": "Geschnitten oder am Stück?",
+     "translation": "Sliced or unsliced?"
+    },
+    {
+     "speaker": "Kunde",
+     "text": "Geschnitten, bitte. Das ist fürs Frühstück.",
+     "translation": "Sliced, please. It's for breakfast."
+    }
+   ],
+   "question": "Was gibt es nicht mehr?",
+   "answer": "Brötchen",
+   "distractors": [
+    "Brot",
+    "Kuchen"
+   ],
+   "evidence": "Die Brötchen sind leider aus."
+  },
+  {
+   "ma": "alltag-05",
+   "level": 1,
+   "title": "K05C · Eine neue Uhrzeit",
+   "sort": 591,
+   "segments": [
+    {
+     "speaker": "Ana",
+     "text": "Ich muss heute länger arbeiten und kann erst um Viertel nach acht. Passt dir das noch?",
+     "translation": "I have to work late today and can't come until quarter past eight. Does that still work for you?"
+    },
+    {
+     "speaker": "Lukas",
+     "text": "Ja, das passt gut.",
+     "translation": "Yes, that's fine."
+    },
+    {
+     "speaker": "Ana",
+     "text": "Treffen wir uns direkt am Eingang?",
+     "translation": "Shall we meet right at the entrance?"
+    },
+    {
+     "speaker": "Lukas",
+     "text": "Lieber an der Kasse.",
+     "translation": "At the ticket desk would be better."
+    }
+   ],
+   "question": "Wann kann Ana kommen?",
+   "answer": "Um 20.15 Uhr",
+   "distractors": [
+    "Um 19.45 Uhr",
+    "Um 20.45 Uhr"
+   ],
+   "evidence": "kann erst um Viertel nach acht"
+  },
+  {
+   "ma": "alltag-06",
+   "level": 1,
+   "title": "K06B · Pläne bei Regen",
+   "sort": 691,
+   "segments": [
+    {
+     "speaker": "Mia",
+     "text": "Heute regnet es. Wollen wir lieber ins Kino gehen?",
+     "translation": "It's raining today. Shall we go to the cinema instead?"
+    },
+    {
+     "speaker": "Ben",
+     "text": "Gerne. Was läuft denn?",
+     "translation": "I'd love to. What's on?"
+    },
+    {
+     "speaker": "Mia",
+     "text": "Eine Komödie. Die fängt um sechs an.",
+     "translation": "A comedy. It starts at six."
+    },
+    {
+     "speaker": "Ben",
+     "text": "Super, ich hole die Karten.",
+     "translation": "Great, I'll get the tickets."
+    }
+   ],
+   "question": "Was schlägt Mia vor?",
+   "answer": "Ins Kino gehen",
+   "distractors": [
+    "Zu Hause bleiben",
+    "Spazieren gehen"
+   ],
+   "evidence": "Wollen wir lieber ins Kino gehen?"
+  },
+  {
+   "ma": "alltag-07",
+   "level": 1,
+   "title": "K07C · Der Techniker kommt",
+   "sort": 791,
+   "segments": [
+    {
+     "speaker": "Vermieterin",
+     "text": "Der Techniker kommt morgen Vormittag zwischen neun und elf. Sind Sie da?",
+     "translation": "The technician is coming tomorrow morning between nine and eleven. Will you be in?"
+    },
+    {
+     "speaker": "Mieter",
+     "text": "Leider erst ab zehn.",
+     "translation": "Not until ten, I'm afraid."
+    },
+    {
+     "speaker": "Vermieterin",
+     "text": "Dann frage ich, ob er später kommen kann.",
+     "translation": "Then I'll ask whether he can come later."
+    },
+    {
+     "speaker": "Mieter",
+     "text": "Danke. Geben Sie mir bitte Bescheid.",
+     "translation": "Thank you. Please let me know."
+    }
+   ],
+   "question": "Wann soll der Techniker kommen?",
+   "answer": "Morgen Vormittag",
+   "distractors": [
+    "Heute Vormittag",
+    "Morgen Nachmittag"
+   ],
+   "evidence": "Der Techniker kommt morgen Vormittag zwischen neun und elf."
+  },
+  {
+   "ma": "alltag-08",
+   "level": 1,
+   "title": "K08B · Der Weg zur Post",
+   "sort": 891,
+   "segments": [
+    {
+     "speaker": "Passantin",
+     "text": "Gehen Sie an der Bank vorbei und dann nach links.",
+     "translation": "Go past the bank and then turn left."
+    },
+    {
+     "speaker": "Tourist",
+     "text": "Also erst an der Bank vorbei und dann links, richtig?",
+     "translation": "So first past the bank and then left, right?"
+    },
+    {
+     "speaker": "Passantin",
+     "text": "Genau. Nach ein paar Metern sehen Sie auf der linken Seite die Post.",
+     "translation": "Exactly. After a few metres you'll see the post office on the left."
+    },
+    {
+     "speaker": "Tourist",
+     "text": "Vielen Dank!",
+     "translation": "Thank you very much!"
+    }
+   ],
+   "question": "Wie geht man zur Post?",
+   "answer": "An der Bank vorbei, dann links",
+   "distractors": [
+    "Vor der Bank rechts",
+    "Hinter der Bank rechts"
+   ],
+   "evidence": "Gehen Sie an der Bank vorbei und dann nach links."
+  },
+  {
+   "ma": "alltag-09",
+   "level": 1,
+   "title": "K09C · Im Kleidergeschäft",
+   "sort": 991,
+   "segments": [
+    {
+     "speaker": "Verkäuferin",
+     "text": "Das Hemd haben wir in Blau nur noch in Größe M. In Schwarz gibt es auch L.",
+     "translation": "We only have the blue shirt in size M. In black, we also have an L."
+    },
+    {
+     "speaker": "Kunde",
+     "text": "Dann probiere ich das schwarze Hemd in L an.",
+     "translation": "Then I'll try the black shirt in L."
+    },
+    {
+     "speaker": "Verkäuferin",
+     "text": "Soll ich Ihnen das blaue in M zum Vergleich bringen?",
+     "translation": "Shall I bring you the blue one in M to compare?"
+    },
+    {
+     "speaker": "Kunde",
+     "text": "Nein, danke. M ist mir zu klein.",
+     "translation": "No, thank you. M is too small for me."
+    }
+   ],
+   "question": "In welcher Farbe gibt es Größe L?",
+   "answer": "In Schwarz",
+   "distractors": [
+    "In Blau",
+    "In Weiß"
+   ],
+   "evidence": "In Schwarz gibt es auch L."
+  },
+  {
+   "ma": "alltag-10",
+   "level": 1,
+   "title": "K10B · Ein Termin beim Arzt",
+   "sort": 1091,
+   "segments": [
+    {
+     "speaker": "Mitarbeiterin",
+     "text": "Ich sehe gerade im Kalender nach. Ihr Termin ist um Viertel vor neun, nicht um Viertel vor zehn.",
+     "translation": "I'm just checking the calendar. Your appointment is at quarter to nine, not quarter to ten."
+    },
+    {
+     "speaker": "Patient",
+     "text": "Ach so, dann habe ich das falsch verstanden. Danke für den Hinweis!",
+     "translation": "Oh, I got that wrong, then. Thanks for letting me know!"
+    },
+    {
+     "speaker": "Mitarbeiterin",
+     "text": "Können Sie trotzdem kommen?",
+     "translation": "Can you still come?"
+    },
+    {
+     "speaker": "Patient",
+     "text": "Ja, ich schaffe das.",
+     "translation": "Yes, I can make it."
+    }
+   ],
+   "question": "Wann ist der Termin?",
+   "answer": "Um 8.45 Uhr",
+   "distractors": [
+    "Um 9.45 Uhr",
+    "Um 9.15 Uhr"
+   ],
+   "evidence": "Ihr Termin ist um Viertel vor neun"
+  },
+  {
+   "ma": "alltag-11",
+   "level": 1,
+   "title": "K11C · An der Hotelrezeption",
+   "sort": 1191,
+   "segments": [
+    {
+     "speaker": "Rezeptionistin",
+     "text": "Das Frühstück ist im Preis enthalten. Der Parkplatz kostet extra.",
+     "translation": "Breakfast is included in the price. Parking costs extra."
+    },
+    {
+     "speaker": "Gast",
+     "text": "Wie viel kostet der Parkplatz?",
+     "translation": "How much is the parking?"
+    },
+    {
+     "speaker": "Rezeptionistin",
+     "text": "Acht Euro pro Nacht.",
+     "translation": "Eight euros a night."
+    },
+    {
+     "speaker": "Gast",
+     "text": "Dann nehme ich einen Platz für zwei Nächte.",
+     "translation": "Then I'll take a space for two nights."
+    }
+   ],
+   "question": "Was kostet extra?",
+   "answer": "Der Parkplatz",
+   "distractors": [
+    "Das Frühstück",
+    "Das WLAN"
+   ],
+   "evidence": "Der Parkplatz kostet extra."
+  },
+  {
+   "ma": "alltag-12",
+   "level": 1,
+   "title": "K12A · Schicht tauschen",
+   "sort": 1291,
+   "segments": [
+    {
+     "speaker": "Kollegin",
+     "text": "Ich habe am Freitag einen Termin. Kannst du meine Spätschicht übernehmen?",
+     "translation": "I have an appointment on Friday. Can you take my late shift?"
+    },
+    {
+     "speaker": "Tom",
+     "text": "Ja, wenn du am Montag für mich arbeitest.",
+     "translation": "Yes, if you work for me on Monday."
+    },
+    {
+     "speaker": "Kollegin",
+     "text": "Montag geht leider nicht. Wie wäre es mit Dienstag?",
+     "translation": "Monday doesn't work, I'm afraid. How about Tuesday?"
+    },
+    {
+     "speaker": "Tom",
+     "text": "Dienstag passt auch.",
+     "translation": "Tuesday works too."
+    }
+   ],
+   "question": "Worum bittet die Kollegin?",
+   "answer": "Tom soll ihre Spätschicht übernehmen.",
+   "distractors": [
+    "Tom soll am Montag freinehmen.",
+    "Tom soll ihre Frühschicht übernehmen."
+   ],
+   "evidence": "Kannst du meine Spätschicht übernehmen?"
+  },
+  {
+   "ma": "alltag-15",
+   "level": 2,
+   "title": "K14C · Ein Termin mit dem Handwerker",
+   "sort": 1491,
+   "segments": [
+    {
+     "speaker": "Kundin",
+     "text": "Am Montag ist leider niemand zu Hause. Können Sie am Dienstag nach drei kommen?",
+     "translation": "Unfortunately, nobody is home on Monday. Could you come on Tuesday after three?"
+    },
+    {
+     "speaker": "Handwerker",
+     "text": "Ja, ich könnte zwischen vier und fünf bei Ihnen sein.",
+     "translation": "Yes, I could be at your place between four and five."
+    },
+    {
+     "speaker": "Kundin",
+     "text": "Das passt. Klingeln Sie bitte bei Kaya, die Klingel oben ist kaputt.",
+     "translation": "That works. Please ring at Kaya, the bell upstairs is broken."
+    },
+    {
+     "speaker": "Handwerker",
+     "text": "Alles klar, ich klingele bei Kaya. Bis Dienstag!",
+     "translation": "All right, I'll ring at Kaya. See you on Tuesday!"
+    }
+   ],
+   "question": "Wann soll der Handwerker kommen?",
+   "answer": "Am Dienstag nach 15 Uhr",
+   "distractors": [
+    "Am Montag vor 15 Uhr",
+    "Am Dienstag vor 15 Uhr"
+   ],
+   "evidence": "Können Sie am Dienstag nach drei kommen?"
+  },
+  {
+   "ma": "alltag-16",
+   "level": 2,
+   "title": "K16B · Schichtplan im Laden",
+   "sort": 1691,
+   "segments": [
+    {
+     "speaker": "Sofia",
+     "text": "Ich sollte am Freitag die Frühschicht übernehmen, aber da habe ich einen Termin. Kannst du für mich einspringen?",
+     "translation": "I'm supposed to take the early shift on Friday, but I have an appointment. Can you cover for me?"
+    },
+    {
+     "speaker": "Alex",
+     "text": "Ja, wenn du dafür am Donnerstag meine Spätschicht übernimmst.",
+     "translation": "Yes, if you take my late shift on Thursday in return."
+    },
+    {
+     "speaker": "Sofia",
+     "text": "Donnerstag passt mir. Ich sage der Chefin gleich Bescheid, Alex.",
+     "translation": "Thursday suits me. I'll let the boss know right away, Alex."
+    },
+    {
+     "speaker": "Alex",
+     "text": "Danke, dann trage ich den Tausch in den Plan ein.",
+     "translation": "Thanks, then I'll put the swap in the schedule."
+    }
+   ],
+   "question": "Wann arbeitet Sofia für Alex?",
+   "answer": "Am Donnerstag",
+   "distractors": [
+    "Am Freitag",
+    "Am Samstag"
+   ],
+   "evidence": "Donnerstag passt mir."
+  },
+  {
+   "ma": "alltag-17",
+   "level": 2,
+   "title": "K21C · Ein gebrauchter Tisch",
+   "sort": 2191,
+   "segments": [
+    {
+     "speaker": "Verkäufer",
+     "text": "Der Tisch ist noch da. Für vierzig Euro können Sie ihn heute abholen. Liefern kann ich ihn leider nicht.",
+     "translation": "The table is still available. You can pick it up today for forty euros. Unfortunately, I can't deliver it."
+    },
+    {
+     "speaker": "Käuferin",
+     "text": "Könnten Sie mir noch sagen, wie breit er ist? Mein Auto ist ziemlich klein.",
+     "translation": "Could you tell me how wide it is? My car is quite small."
+    },
+    {
+     "speaker": "Verkäufer",
+     "text": "Er ist achtzig Zentimeter breit. Die Beine kann man zum Glück abschrauben.",
+     "translation": "It's eighty centimetres wide. Luckily, the legs can be unscrewed."
+    },
+    {
+     "speaker": "Käuferin",
+     "text": "Prima, dann komme ich gegen sechs und bringe Werkzeug mit.",
+     "translation": "Great, then I'll come around six and bring some tools."
+    }
+   ],
+   "question": "Was gilt für den Tisch?",
+   "answer": "40 Euro, nur Abholung",
+   "distractors": [
+    "40 Euro, mit Lieferung",
+    "80 Euro, nur Abholung"
+   ],
+   "evidence": "Für vierzig Euro können Sie ihn heute abholen."
+  }
+ ]
+}

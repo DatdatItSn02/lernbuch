@@ -16,7 +16,7 @@ on:
       goi:
         description: 'Gói dữ liệu'
         type: choice
-        options: [tu-vung, tu-chu-de, cum-tu, tu-vi, khoa-hoc, doc, viet, noi, nghe, ban-dich, tat-ca]
+        options: [tu-vung, tu-chu-de, cum-tu, tu-vi, khoa-hoc, doc, viet, noi, nghe, bo-sung, ban-dich, tat-ca]
         default: tu-vung
       che_do:
         description: 'chay-thu: chỉ kiểm; ghi: ghi vào database của web thật; kiem-lai (chỉ tat-ca): ghi lại, phải 0 tạo 0 sửa'

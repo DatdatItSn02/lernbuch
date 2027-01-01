@@ -227,6 +227,11 @@ final class BaiTap
      */
     public static function phien(User $user, array $boSlug, array $cap, bool $chiSai, int $n, bool $theoThuTu, ?array $goi = null, int $boQua = 0): array
     {
+        // Bộ bài mở đầu dạy nối tiếp: luôn làm cả bộ, đúng thứ tự
+        if ($boSlug === [self::BO_BAT_DAU] && ! $chiSai) {
+            [$theoThuTu, $n] = [true, self::N_TOI_DA];
+        }
+
         $n = max(self::N_TOI_THIEU, min(self::N_TOI_DA, $n));
         $q = self::cacCau()
             ->leftJoin('user_exercise_stats as s', fn (JoinClause $j) => $j->on('s.exercise_id', '=', 'exercises.id')->where('s.user_id', '=', $user->id));
@@ -539,6 +544,9 @@ final class BaiTap
 
         return $daHieu;
     }
+
+    /** Slug của bộ "Bắt đầu từ số 0" (gói bo-sung). */
+    public const BO_BAT_DAU = 'bat-dau';
 
     /** Trường chữ của một câu trong phiên được thay bằng bản dịch (đáp án, lựa chọn, mảnh câu không bao giờ đổi). */
     public const TRUONG_DICH = ['prompt', 'explanation', 'hint', 'label', 'instr'];
