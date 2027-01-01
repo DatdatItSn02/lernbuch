@@ -54,10 +54,10 @@ it('AI nhận đúng từ và nghĩa tiếng Việt của thẻ, gói trong prom
     $yc = aiGia()->daNhan[0];
     expect($yc->loai)->toBe('word')
         ->and($yc->thamSo)->toBe(['word' => 'das Brötchen', 'meaning' => 'bánh mì nhỏ (ổ tròn)', 'level' => 'A1'])
-        ->and($yc->nguoiDung)->toStartWith('Giải thích từ das Brötchen (bánh mì nhỏ (ổ tròn)).')->toContain('không viết câu ví dụ')
+        ->and($yc->nguoiDung)->toStartWith('Giải thích từ das Brötchen, chỉ theo nghĩa này: bánh mì nhỏ (ổ tròn). ')->toContain('không đặt câu ví dụ')
         ->and($yc->heThong)->toContain('{"meaning":"","usage":"","common_mistakes":[""]}')
         ->and($yc->heThong)->toContain('trình độ người học A1')
-        ->and($yc->maxTokens)->toBe(700)
+        ->and($yc->maxTokens)->toBe(2000)
         ->and($yc->khuon)->not->toBeNull();
 });
 

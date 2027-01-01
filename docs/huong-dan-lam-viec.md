@@ -849,6 +849,7 @@ Lệnh `--cho` thoát với mã 0 khi cả hai job đạt, 1 khi có job hỏng,
 **Lời giải thích AI lưu chung (26/12, `docs/viec-giai-thich-chung.md`)**
 
 - "Giải thích từ này" là chức năng AI duy nhất lưu câu trả lời cho mọi người: bảng `card_ai_explanations`, một dòng cho một thẻ và một tiếng giao diện. Đọc bằng `GiaiThichTu::lay()` (một thẻ) hay `coSan()` (nhiều thẻ, một truy vấn); đừng gọi `HoiAi` loại `word` ở chỗ khác.
+- Từ 01/01/2027: không còn câu ví dụ AI (`examples` luôn rỗng); mọi danh sách đi qua `NoiDung::tomTat()` có `ai_explained: true` ở từ đã có bài lưu, đó là chỗ duy nhất được ghi "Miễn phí". Lời nhắc bản 2 và số đo hai model: `docs/viec-giai-thich-chung.md` mục 8.
 - Đã có bản thì API trả ngay, không qua cổng AI: màn nào hiện `ai_explain` thì hiện cho cả người chưa bật AI. Chỗ mời bấm "Giải thích từ này" mới cần `coTabAi(toi.ai)`.
 - Người khác cũng đọc bản đó nên prompt dùng cấp của thẻ (`GiaiThichTu::trinhDo`), không dùng `TrinhDoAi::cua($user)`.
 - Test: lời giải thích nằm lại trong database, nên hai lần gọi liền nhau cho một thẻ thì lần hai không tới AI. Muốn đếm lượt AI thì xoá dòng giữa hai lần hoặc dùng `hoiTraTuAi()` của `AiCacheTest`. E2E: mỗi ca và mỗi cỡ màn hình một từ riêng.

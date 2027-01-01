@@ -26,7 +26,8 @@ Mọi việc dưới đây làm trong trang quản trị `/admin` (cần quyền
 - Mục **Nhà cung cấp**: "Gemini" hoặc "Dịch vụ kiểu OpenAI"; ô **Model** là model mặc định (ví dụ `gemini-3.1-flash-lite`).
 - Mục **Model và giá theo chức năng** (G5): ô **Model riêng cho từng chức năng**, mỗi dòng `loại = model` (ví dụ `transcribe = gemini-3-flash-preview`); loại không ghi dùng model mặc định. Ô **Giá theo model**, mỗi dòng `model = giá vào, giá ra, giá âm thanh vào` (USD cho 1 triệu token, dấu chấm thập phân); model không ghi dùng giá mặc định.
 - Đổi model của một loại thì bộ nhớ của loại đó bắt đầu lại (câu hỏi lặp lại gọi model mới một lần); các loại khác không đổi.
-- Trước khi đổi hẳn, chạy workflow `ai-thu` với model mới (mục 8).
+- Trước khi đổi hẳn, chạy workflow `ai-thu` với model mới (mục 8). Chỉ thử một chức năng: điền ô `loai`, ví dụ `word` (Giải thích từ); kết quả vào thư mục `ai-thu-word` của nhánh `ci-results`.
+- Giải thích từ (`word`) viết một lần rồi lưu cho mọi người, nên đáng dùng model tốt hơn: thử 01/01/2027, `gemini-3-flash-preview` gần như không sai, khoảng 0,0026 USD một từ (ô giá: `gemini-3-flash-preview = 0.5, 3, 1`; nên ở bậc trả tiền, mục 6); `gemini-3.1-flash-lite` khoảng 0,0003 USD nhưng thỉnh thoảng nói sai ở "Lỗi thường gặp".
 
 ## 5. Hạn mức và trần
 

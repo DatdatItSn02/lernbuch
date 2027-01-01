@@ -7,8 +7,8 @@ use Illuminate\Support\Facades\DB;
 /**
  * Bản 2 của ba prompt (G2 tuần 2): chat có chỗ cho các lượt trước; lesson đặt chủ đề và từ người học gõ vào trong thẻ
  * <input>; forms của lookup thành danh sách {label, form} vì Google hay từ chối object tự do trong khuôn.
- * Từ 01/01/2027 thêm word (Giải thích từ): thôi viết câu ví dụ vì thẻ đã có, và chỉ nói về chính từ tiếng Đức đó (bản 1 gán cho
- * "die Wolke" nghĩa điện toán đám mây của chữ "cloud"; tiếng Đức gọi cái đó là "die Cloud").
+ * Từ 01/01/2027 thêm word (Giải thích từ): thôi viết câu ví dụ vì thẻ đã có, và chỉ nói đúng nghĩa của thẻ (bản 1 gán cho "die Wolke"
+ * nghĩa điện toán đám mây; tiếng Đức gọi cái đó là "die Cloud"). Thử trên AI thật 12 từ, hai tiếng: docs/viec-giai-thich-chung.md mục 8.
  * seed.sql đã ghi thẳng chữ bản 2 (vẫn version 1); database đã nạp seed cũ thì migration gọi nangCap() để thêm version 2.
  */
 final class PromptBan2
@@ -38,10 +38,12 @@ final class PromptBan2
         ],
         'word' => [
             'khuon' => '{"meaning":"","usage":"","common_mistakes":[""]}',
-            'mau' => 'Giải thích từ {word} ({meaning}). meaning: nghĩa và sắc thái của từ, một hai câu. usage: cách dùng hay gặp nhất, đi với giới từ, '
-                .'động từ hay cách nào; không viết câu ví dụ riêng vì thẻ đã có. common_mistakes: một đến ba lỗi người học hay mắc với đúng từ này. '
-                .'Chỉ nói về từ tiếng Đức này: nghĩa nào người Đức không dùng từ này để nói thì không nhắc, kể cả khi từ tương đương trong tiếng khác có nghĩa đó.',
-            'max_tokens' => 700,
+            'mau' => 'Giải thích từ {word}, chỉ theo nghĩa này: {meaning}. meaning: một câu nói rõ nghĩa và sắc thái; không kể thêm nghĩa nào khác. '
+                .'usage: một hai câu về cách người Đức hay dùng từ này: trong tình huống nào, đi với giới từ, động từ hay cách nào; không đặt câu ví dụ vì thẻ đã có, không nói từ này đứng ở vị trí nào trong câu. '
+                .'common_mistakes: tối đa hai lỗi thật sự hay gặp với đúng từ này: nhầm với từ nào, sai giới từ hay cách nào, dùng sai chỗ nào; không ghi lỗi chung '
+                .'(nhầm der, die, das, phát âm, vị trí trong câu); không có lỗi nào đáng nói thì để danh sách rỗng. Điều gì không chắc chắn đúng thì bỏ, không đoán.',
+            // Model có bước suy nghĩ tính cả phần đó vào đây: 700 thì câu trả lời bị cắt giữa chừng
+            'max_tokens' => 2000,
         ],
     ];
 

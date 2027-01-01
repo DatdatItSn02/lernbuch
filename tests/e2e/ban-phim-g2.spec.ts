@@ -48,7 +48,7 @@ test('chỉ bàn phím: Dịch, đổi tab, Giải thích từ trên thẻ, ch�
     await expect(page.getByRole('tab', { name: 'Sửa ngữ pháp' })).toBeFocused();
     await expect(page.getByRole('tab', { name: 'Sửa ngữ pháp' })).toHaveAttribute('aria-selected', 'true');
 
-    // Thẻ từ: Tab tới dòng Giải thích từ này, Enter; tiêu điểm ở lại khối vừa có chữ, Tab đi tiếp vào câu ví dụ mới. Lời giải thích lưu
+    // Thẻ từ: Tab tới dòng Giải thích từ này, Enter; tiêu điểm ở lại khối vừa có chữ, Tab đi tiếp vào nút của khối. Lời giải thích lưu
     // chung cho mọi người, nên mỗi cỡ màn hình một từ, và không trùng từ của ai.spec.ts
     const tu = may === 'may-tinh' ? 'backen' : 'süß';
     await moThe(page, tu);
@@ -56,7 +56,7 @@ test('chỉ bàn phím: Dịch, đổi tab, Giải thích từ trên thẻ, ch�
     await page.keyboard.press('Enter');
     await expect(page.getByText(`Nghĩa của ${tu} (AI giả).`)).toBeVisible();
     await expect(page.getByRole('group', { name: 'Giải thích từ này' })).toBeFocused();
-    await tabToi(page, page.getByRole('group', { name: 'Giải thích từ này' }).getByRole('button', { name: 'Nghe câu ví dụ' }), 5);
+    await tabToi(page, page.getByRole('group', { name: 'Giải thích từ này' }).getByRole('button', { name: 'Báo lỗi lời giải thích' }), 5);
 
     // Chấm phát âm: Enter ở nút micro là ghi luôn, Enter ở nút Dừng
     await moThe(page);
