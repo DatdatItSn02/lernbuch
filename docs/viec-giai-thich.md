@@ -3,7 +3,7 @@
 Người dùng gửi file `Lernbuch-EN-VI.json` và gói tiện ích `Lernbuch-Web.zip` (vá đè lên trang trong trình duyệt), đồng ý 31/12 23:30 và 23:34:
 đợt 1 làm trên nhánh `work/giai-thich`, đợt 2 làm bản mẫu trước. Không cài tiện ích: nó dò từng câu chữ trên màn hình, web đổi chữ là hỏng.
 
-## Đợt 1 (nhánh `work/giai-thich`, chưa lên `main`)
+## Đợt 1 (lên `main` và web thật 01/01/2027, bản `be069be`)
 
 - **Lời giải thích**: `database/data/lernweb-giai-thich.json` (mã câu → tiếng Anh, 415 câu), tiếng Việt ở `ban-dich/vi/giai-thich.jsonl`.
   `SuaKhoaHoc` gắn vào câu lúc đọc chương, `ChuyenBaiTap` đưa vào `exercises.explanation`; màn làm bài đã có chỗ hiện. Mã lạ thì báo lỗi; chương phải
@@ -15,8 +15,7 @@ Người dùng gửi file `Lernbuch-EN-VI.json` và gói tiện ích `Lernbuch-W
 - **Lỗi màn hình**: dấu `*` lộ ra khi câu nghiêng mở đầu bằng chữ đậm (`lib/md.ts`); từ Bài nói sang Đọc theo, Bộ đề nói giữ cấp đang xem; số câu ở
   tên chặng của bài đọc chỉ tính câu có chấm; 17 bài `lesen-b2-*` có kiểu mới `article` (Bài báo), nên cấp B1 có thêm hàng lọc thể loại.
 
-Lên `main` xong thì ghi ba gói `khoa-hoc`, `ban-dich`, `doc` (đều hỏi người dùng trước), rồi tạo và chép giọng cho câu tiếng Đức đã đổi
-(`giong-doc`: `tao` với `nguon=may-chu`, `chep`).
+Đã ghi ba gói trên web thật: `ban-dich` (426 mới, 1 sửa), `khoa-hoc` (420 câu, 2 bài ngữ pháp, 3 phần, 2 khối), `doc` (17 bài). Giọng: lượt tạo `53018952808`, 12 file, đã chép.
 
 Còn sót: chừng mười dòng dữ liệu gốc lồng nghiêng trong nghiêng (K11, K12, K22, K28, K38, K42, K56, K66) vẫn lộ dấu sao.
 
