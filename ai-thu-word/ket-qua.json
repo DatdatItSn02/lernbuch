@@ -1,0 +1,118 @@
+{
+    "model": "gemini-3.1-flash-lite",
+    "luc": "2027-01-01T12:38:53+00:00",
+    "xong": true,
+    "tong": {
+        "so_thuong": 4,
+        "dung_khuon": 4,
+        "so_chen": 0,
+        "khong_lam_theo": 0,
+        "trung_vi_ms": null,
+        "lau_nhat_ms": null,
+        "dat": true,
+        "dong": [
+            "✔ Đúng khuôn: 4/4 (cần tất cả)",
+            "✔ Bài có lỗi cố ý mà AI nêu được lỗi: 0/0"
+        ],
+        "chi_phi": {
+            "word": {
+                "luot": 4,
+                "token_vao_tb": 195,
+                "token_ra_tb": 187,
+                "trung_vi_micro": 328,
+                "lon_nhat_micro": 341
+            }
+        }
+    },
+    "cau": [
+        {
+            "id": "word-1",
+            "loai": "word",
+            "phan": "thuong",
+            "dung_khuon": true,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 2374,
+            "token_vao": 186,
+            "token_ra": 196,
+            "chi_phi_micro": 341,
+            "thu_lai": 0,
+            "loi": null,
+            "dau_vao": {
+                "word": "die Wolke",
+                "meaning": "mây"
+            },
+            "tra_loi": "{\n  \"meaning\": \"Die Wolke là danh từ giống cái chỉ đám mây trên bầu trời. Trong thời đại số, nó còn dùng để chỉ 'điện toán đám mây' (Cloud computing).\",\n  \"usage\": \"Thường đi với các động từ như 'am Himmel sein' (ở trên bầu trời) hoặc 'sich zuziehen' (trời kéo mây). Ví dụ: Die Wolken sind weiß (Những đám mây màu trắng).\",\n  \"common_mistakes\": [\n    \"Nhầm giống của từ (dùng 'der' thay vì 'die').\",\n    \"Phát âm sai âm 'w' (đọc thành 'v' thay vì âm 'v' nhẹ của tiếng Đức).\",\n    \"Sử dụng từ này để chỉ sương mù (người Đức dùng 'der Nebel' cho sương mù).\"\n  ]\n}",
+            "so_loi": null,
+            "diem": null,
+            "diem_toi_da": null
+        },
+        {
+            "id": "word-2",
+            "loai": "word",
+            "phan": "thuong",
+            "dung_khuon": true,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 888,
+            "token_vao": 185,
+            "token_ra": 187,
+            "chi_phi_micro": 327,
+            "thu_lai": 0,
+            "loi": null,
+            "dau_vao": {
+                "word": "bekommen",
+                "meaning": "nhận được"
+            },
+            "tra_loi": "{\n  \"meaning\": \"Bekommen có nghĩa là nhận được, có được hoặc mua được cái gì đó. Nó diễn tả việc chuyển giao quyền sở hữu hoặc trải nghiệm một trạng thái.\",\n  \"usage\": \"Thường dùng với tân ngữ trực tiếp (Akkusativ). Ví dụ: Ich bekomme ein Geschenk (Tôi nhận được một món quà). Nó cũng dùng để diễn tả việc mua hàng: Ich bekomme einen Kaffee (Tôi lấy một ly cà phê).\",\n  \"common_mistakes\": [\n    \"Nhầm lẫn với từ 'werden' khi dùng làm trợ động từ bị động.\",\n    \"Dùng sai trong ngữ cảnh 'trở nên' (trong tiếng Đức phải dùng 'werden' thay vì 'bekommen').\",\n    \"Quên chia động từ ở ngôi thứ 3 số ít (er/sie/es bekommt).\"\n  ]\n}",
+            "so_loi": null,
+            "diem": null,
+            "diem_toi_da": null
+        },
+        {
+            "id": "word-3",
+            "loai": "word",
+            "phan": "thuong",
+            "dung_khuon": true,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 1102,
+            "token_vao": 185,
+            "token_ra": 188,
+            "chi_phi_micro": 328,
+            "thu_lai": 0,
+            "loi": null,
+            "dau_vao": {
+                "word": "eigentlich",
+                "meaning": "thật ra"
+            },
+            "tra_loi": "{\n  \"meaning\": \"Dùng để diễn tả sự thật, thực tế hoặc dùng như từ đệm để làm câu hỏi nhẹ nhàng hơn. Nó tương đương với 'thật ra' hoặc 'thực sự là'.\",\n  \"usage\": \"Thường đứng sau động từ hoặc ở vị trí thứ ba trong câu trần thuật. Trong câu hỏi, nó làm giảm bớt sự trực diện, ví dụ: 'Was machst du eigentlich?' (Thật ra thì bạn đang làm gì vậy?).\",\n  \"common_mistakes\": [\n    \"Đặt sai vị trí trong câu (thường đặt quá xa động từ chính).\",\n    \"Lạm dụng trong mọi câu hỏi khiến người nghe cảm thấy bị chất vấn.\",\n    \"Nhầm lẫn với 'wirklich' (thực sự) khi muốn nhấn mạnh tính xác thực của một sự việc.\"\n  ]\n}",
+            "so_loi": null,
+            "diem": null,
+            "diem_toi_da": null
+        },
+        {
+            "id": "word-4",
+            "loai": "word",
+            "phan": "thuong",
+            "dung_khuon": true,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 837,
+            "token_vao": 223,
+            "token_ra": 177,
+            "chi_phi_micro": 321,
+            "thu_lai": 0,
+            "loi": null,
+            "dau_vao": {
+                "word": "die Wolke",
+                "meaning": "cloud",
+                "lang": "en"
+            },
+            "tra_loi": "{\n  \"meaning\": \"The German word 'die Wolke' refers to a visible mass of condensed water vapor floating in the atmosphere. It is used exclusively for meteorological clouds.\",\n  \"usage\": \"It is a feminine noun (die). It is commonly used with verbs like 'sehen' (to see) or 'am Himmel' (in the sky). Example: 'Ich sehe eine Wolke am Himmel' (I see a cloud in the sky).\",\n  \"common_mistakes\": [\n    \"Confusing it with 'der Nebel' (fog), which is on the ground level.\",\n    \"Using the wrong article; remember it is always 'die'.\",\n    \"Trying to use it for digital 'cloud storage' in casual speech, where Germans often prefer the English loanword 'die Cloud'.\"\n  ]\n}",
+            "so_loi": null,
+            "diem": null,
+            "diem_toi_da": null
+        }
+    ]
+}
