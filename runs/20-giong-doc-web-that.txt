@@ -1,0 +1,21 @@
+workflow: giong-doc  job: web-that  status: success
+commit: 54ed878728c22ab1dab999bf6b3bf0b82d75aae6  ref: main  run: 53082954790
+
+✔ Đã chép giong-1.tar (147 file)
+✔ 147 file, 0.1 giờ tiếng, 2 MB; đọc lại 10; máy nghe còn chép lệch 0 (0.0%)
+✔ Máy chủ có 73332 file giọng Lernbuch; cả thư mục audio 1.5G; ổ đĩa: /dev/root        29G  8.2G   20G  29% /
+✔ https://35-198-247-83.sslip.io/audio/st3-f4/00/00015e250320d25678896049f51caa3d79e037d1.mp3 trả 200 audio/mpeg, 16850 byte
+
+----- cuối log -----
+Lượt 53082124700
+✔ Đã chép giong-1.tar (147 file)
+✔ 147 file, 0.1 giờ tiếng, 2 MB; đọc lại 10; máy nghe còn chép lệch 0 (0.0%)
+   st3-f4: 113
+   st3-m4: 34
+   lệch từ 0.5 tới 9: 0
+   lệch từ 0.25 tới 0.5: 0
+   lệch từ 0.1 tới 0.25: 0
+   lệch từ 0.02 tới 0.1: 0
+Đã ghi 147 file audio (147 mới), bỏ 0 dòng lỗi.
+✔ Máy chủ có 73332 file giọng Lernbuch; cả thư mục audio 1.5G; ổ đĩa: /dev/root        29G  8.2G   20G  29% /
+✔ https://35-198-247-83.sslip.io/audio/st3-f4/00/00015e250320d25678896049f51caa3d79e037d1.mp3 trả 200 audio/mpeg, 16850 byte
