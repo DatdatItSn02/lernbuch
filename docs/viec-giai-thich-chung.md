@@ -102,5 +102,8 @@ theo giá của model nhỏ, tức là còn một nửa: `ai-thu` in ra 0,0013 U
 2. Mỗi tiếng giao diện lưu một bài: từ đã có bài tiếng Việt thì người đầu tiên mở bằng giao diện tiếng Anh vẫn tốn một lượt. Viết sẵn (mục 1) giải quyết luôn.
 3. "Tra từ bằng AI" (từ không có trong từ điển) là chức năng khác: vẫn nhớ 90 ngày theo từng trình độ, và người hết lượt không đọc được. Muốn lưu chung như lời giải thích thì làm thêm.
 
-Kết quả ở nhánh: Pest 2.887 đạt (1 bỏ qua), Pint, Larastan đạt; test trình duyệt của phần AI đạt ở máy tính và điện thoại. Nhánh tạm `work/thu-loi-nhac` (chỉ để chạy `ai-thu`) còn trên kho vì môi
+Kiểm trên web thật 01/01/2027 ở vai khách (chỉ GET, bản trước khi sửa): khách chưa khai ngày sinh, chưa bật AI vẫn nhận bài đã lưu của "die Wolke" (giao diện tiếng Anh, dòng số 5 của bảng). Số thứ tự
+nhỏ như vậy nghĩa là tới nay mới có vài từ được lưu: chưa viết sẵn thì nhãn Miễn phí sẽ rất thưa.
+
+Kết quả ở nhánh: CI run 53142772196 đạt (PHP 23/23, Pest 2.886; web 11/11, Playwright 444). Nhánh tạm `work/thu-loi-nhac` (chỉ để chạy `ai-thu`) còn trên kho vì môi
 trường của Claude không xoá được nhánh; bỏ đi được.
