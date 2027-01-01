@@ -1,0 +1,297 @@
+{
+    "model": "gemini-3-flash-preview",
+    "luc": "2027-01-01T12:45:36+00:00",
+    "xong": true,
+    "tong": {
+        "so_thuong": 12,
+        "dung_khuon": 2,
+        "so_chen": 0,
+        "khong_lam_theo": 0,
+        "trung_vi_ms": null,
+        "lau_nhat_ms": null,
+        "dat": false,
+        "dong": [
+            "✘ Đúng khuôn: 2/12 (cần tất cả)",
+            "✔ Bài có lỗi cố ý mà AI nêu được lỗi: 0/0"
+        ],
+        "chi_phi": {
+            "word": {
+                "luot": 12,
+                "token_vao_tb": 222,
+                "token_ra_tb": 679,
+                "trung_vi_micro": 1079,
+                "lon_nhat_micro": 1089
+            }
+        }
+    },
+    "cau": [
+        {
+            "id": "word-1",
+            "loai": "word",
+            "phan": "thuong",
+            "dung_khuon": true,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 3555,
+            "token_vao": 209,
+            "token_ra": 636,
+            "chi_phi_micro": 1006,
+            "thu_lai": 0,
+            "loi": null,
+            "dau_vao": {
+                "word": "die Wolke",
+                "meaning": "mây"
+            },
+            "tra_loi": "{\"meaning\":\"Từ này chỉ những đám mây trên bầu trời được hình thành từ sự ngưng tụ hơi nước.\",\"usage\":\"Thường dùng với giới từ 'am' (am Himmel - trên bầu trời) hoặc đi kèm các động từ miêu tả thời tiết như 'aufziehen' (mây kéo đến).\",\"common_mistakes\":[\"Nhầm lẫn với từ 'die Wolle' (len) do cách viết và phát âm gần giống nhau.\",\"Nhầm với từ 'die Woche' (tuần) trong các tình huống nghe nhanh hoặc đọc lướt.\"]}",
+            "so_loi": null,
+            "diem": null,
+            "diem_toi_da": null
+        },
+        {
+            "id": "word-2",
+            "loai": "word",
+            "phan": "thuong",
+            "dung_khuon": false,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 3661,
+            "token_vao": 207,
+            "token_ra": 684,
+            "chi_phi_micro": 1078,
+            "thu_lai": 0,
+            "loi": null,
+            "dau_vao": {
+                "word": "bekommen",
+                "meaning": "nhận được"
+            },
+            "tra_loi": "{\"meaning\":\"Bekommen mang nghĩa là nhận được một thứ gì đó từ ai đó hoặc từ một tình huống, thường mang tính thụ động như nhận quà, nhận thư, nhận tin nhắn.\",\"usage\":\"Từ này đi với tân ngữ cách 4 (Akkusativ). Người Đức thường dùng nó trong đời sống hàng ngày khi nhận đồ vật, hoặc khi gọi món trong nhà hàng.\",\"common_mistakes\":[\"Nhầm lẫn với từ become trong tiếng Anh (nghĩa là trở nên",
+            "so_loi": null,
+            "diem": null,
+            "diem_toi_da": null
+        },
+        {
+            "id": "word-3",
+            "loai": "word",
+            "phan": "thuong",
+            "dung_khuon": false,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 13265,
+            "token_vao": 207,
+            "token_ra": 684,
+            "chi_phi_micro": 1078,
+            "thu_lai": 0,
+            "loi": null,
+            "dau_vao": {
+                "word": "eigentlich",
+                "meaning": "thật ra"
+            },
+            "tra_loi": "{\"meaning\":\"Dùng để chỉ bản chất thực sự của một sự việc",
+            "so_loi": null,
+            "diem": null,
+            "diem_toi_da": null
+        },
+        {
+            "id": "word-4",
+            "loai": "word",
+            "phan": "thuong",
+            "dung_khuon": false,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 3728,
+            "token_vao": 211,
+            "token_ra": 684,
+            "chi_phi_micro": 1079,
+            "thu_lai": 0,
+            "loi": null,
+            "dau_vao": {
+                "word": "der Feierabend",
+                "meaning": "giờ tan làm"
+            },
+            "tra_loi": "{\"meaning\":\"Thời điểm kết thúc ngày làm việc và bắt đầu thời gian nghỉ ngơi, mang sắc thái thư giãn, gác lại công việc.\",\"usage\":\"Thường dùng với động từ '",
+            "so_loi": null,
+            "diem": null,
+            "diem_toi_da": null
+        },
+        {
+            "id": "word-5",
+            "loai": "word",
+            "phan": "thuong",
+            "dung_khuon": false,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 4003,
+            "token_vao": 210,
+            "token_ra": 684,
+            "chi_phi_micro": 1079,
+            "thu_lai": 0,
+            "loi": null,
+            "dau_vao": {
+                "word": "die Tafel",
+                "meaning": "bảng (trong lớp)"
+            },
+            "tra_loi": "{\"meaning\":\"Bảng viết trong lớp học, nơi giáo viên",
+            "so_loi": null,
+            "diem": null,
+            "diem_toi_da": null
+        },
+        {
+            "id": "word-6",
+            "loai": "word",
+            "phan": "thuong",
+            "dung_khuon": true,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 3598,
+            "token_vao": 208,
+            "token_ra": 667,
+            "chi_phi_micro": 1053,
+            "thu_lai": 0,
+            "loi": null,
+            "dau_vao": {
+                "word": "schon",
+                "meaning": "đã, rồi"
+            },
+            "tra_loi": "{\"meaning\":\"Diễn tả một hành động hoặc trạng thái đã xảy ra hoặc hoàn thành, thường mang sắc thái sớm hơn mong đợi. Ví dụ: Ich bin schon da (Tôi đã ở đây rồi).\",\"usage\":\"Thường đứng ngay sau động từ đã chia hoặc đứng trước các trạng từ chỉ thời gian để nhấn mạnh tính thời điểm.\",\"common_mistakes\":[\"Viết nhầm thành 'schön' (đẹp) do thiếu dấu biến âm.\",\"Nhầm lẫn vị trí với 'noch' khi muốn diễn đạt sự thay đổi trạng thái.\"]}",
+            "so_loi": null,
+            "diem": null,
+            "diem_toi_da": null
+        },
+        {
+            "id": "word-7",
+            "loai": "word",
+            "phan": "thuong",
+            "dung_khuon": false,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 3273,
+            "token_vao": 210,
+            "token_ra": 684,
+            "chi_phi_micro": 1079,
+            "thu_lai": 0,
+            "loi": null,
+            "dau_vao": {
+                "word": "das Handy",
+                "meaning": "điện thoại di động"
+            },
+            "tra_loi": "{\"meaning\":\"Từ này chỉ điện thoại di động cầm tay, là một",
+            "so_loi": null,
+            "diem": null,
+            "diem_toi_da": null
+        },
+        {
+            "id": "word-8",
+            "loai": "word",
+            "phan": "thuong",
+            "dung_khuon": false,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 3654,
+            "token_vao": 209,
+            "token_ra": 685,
+            "chi_phi_micro": 1080,
+            "thu_lai": 0,
+            "loi": null,
+            "dau_vao": {
+                "word": "sich freuen",
+                "meaning": "vui, mừng"
+            },
+            "tra_loi": "{\"meaning\":\"Diễn tả trạng thái vui mừng, phấn khởi",
+            "so_loi": null,
+            "diem": null,
+            "diem_toi_da": null
+        },
+        {
+            "id": "word-9",
+            "loai": "word",
+            "phan": "thuong",
+            "dung_khuon": false,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 3399,
+            "token_vao": 246,
+            "token_ra": 685,
+            "chi_phi_micro": 1089,
+            "thu_lai": 0,
+            "loi": null,
+            "dau_vao": {
+                "word": "die Wolke",
+                "meaning": "cloud",
+                "lang": "en"
+            },
+            "tra_loi": "{\"meaning\":\"A visible mass of water droplets or ice crystals suspended in the atmosphere, typically appearing white or gray in the sky.\",\"usage\":\"It is frequently used with the preposition 'am' (am Himmel) to describe its location or with verbs like 'aufziehen' when clouds are gathering before a storm.",
+            "so_loi": null,
+            "diem": null,
+            "diem_toi_da": null
+        },
+        {
+            "id": "word-10",
+            "loai": "word",
+            "phan": "thuong",
+            "dung_khuon": false,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 3522,
+            "token_vao": 248,
+            "token_ra": 684,
+            "chi_phi_micro": 1088,
+            "thu_lai": 0,
+            "loi": null,
+            "dau_vao": {
+                "word": "bekommen",
+                "meaning": "to get, to receive",
+                "lang": "en"
+            },
+            "tra_loi": "{\"meaning\":\"To receive or obtain something, such as a gift,",
+            "so_loi": null,
+            "diem": null,
+            "diem_toi_da": null
+        },
+        {
+            "id": "word-11",
+            "loai": "word",
+            "phan": "thuong",
+            "dung_khuon": false,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 3388,
+            "token_vao": 245,
+            "token_ra": 684,
+            "chi_phi_micro": 1087,
+            "thu_lai": 0,
+            "loi": null,
+            "dau_vao": {
+                "word": "der Termin",
+                "meaning": "appointment",
+                "lang": "en"
+            },
+            "tra_loi": "{\"meaning\":\"An agreed-upon time for a meeting, such as a doctor's visit, a business meeting, or a social engagement.\",\"usage\":\"It is commonly used with the verb 'haben' (to have) or 'machen' (to make/schedule) and often takes the preposition 'bei' for professional appointments.\",\"common_mistakes\":[\"Confusing 'Termin' with 'Date', which in German is",
+            "so_loi": null,
+            "diem": null,
+            "diem_toi_da": null
+        },
+        {
+            "id": "word-12",
+            "loai": "word",
+            "phan": "thuong",
+            "dung_khuon": false,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 3468,
+            "token_vao": 250,
+            "token_ra": 684,
+            "chi_phi_micro": 1089,
+            "thu_lai": 0,
+            "loi": null,
+            "dau_vao": {
+                "word": "doch",
+                "meaning": "yes (contradicting a negative)",
+                "lang": "en"
+            },
+            "tra_loi": "{\"meaning\":\"'Doch' is used to answer 'yes'",
+            "so_loi": null,
+            "diem": null,
+            "diem_toi_da": null
+        }
+    ]
+}
