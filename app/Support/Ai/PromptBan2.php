@@ -38,9 +38,10 @@ final class PromptBan2
         ],
         'word' => [
             'khuon' => '{"meaning":"","usage":"","common_mistakes":[""]}',
-            'mau' => 'Giải thích từ {word} ({meaning}). meaning: nghĩa và sắc thái của từ, một hai câu. usage: cách dùng hay gặp nhất, đi với giới từ, '
-                .'động từ hay cách nào; không viết câu ví dụ riêng vì thẻ đã có. common_mistakes: một đến ba lỗi người học hay mắc với đúng từ này. '
-                .'Chỉ nói về từ tiếng Đức này: nghĩa nào người Đức không dùng từ này để nói thì không nhắc, kể cả khi từ tương đương trong tiếng khác có nghĩa đó.',
+            'mau' => 'Giải thích từ {word}, chỉ theo nghĩa này: {meaning}. meaning: một câu nói rõ nghĩa và sắc thái; không kể thêm nghĩa nào khác. '
+                .'usage: một hai câu về cách người Đức hay dùng từ này: trong tình huống nào, đi với giới từ, động từ hay cách nào; không đặt câu ví dụ vì thẻ đã có. '
+                .'common_mistakes: một đến ba lỗi thật sự hay gặp với đúng từ này, như nhầm với từ nào, dùng sai chỗ nào; không ghi lỗi chung như nhầm der, die, das '
+                .'hay phát âm. Điều gì không chắc thì bỏ, không đoán.',
             'max_tokens' => 700,
         ],
     ];

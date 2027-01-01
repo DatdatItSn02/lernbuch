@@ -84,5 +84,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPORT_FILES: /tmp/ai-thu
-          REPORT_FILES_TO: ai-thu${{ inputs.loai != '' && (contains(inputs.loai, 'extract') && '-g5' || format('-{0}', inputs.loai)) || '' }}
+          REPORT_FILES_TO: ai-thu${{ inputs.loai != '' && (contains(inputs.loai, 'extract') && '-g5' || format('-{0}-{1}', inputs.loai, inputs.model != '' && inputs.model || 'mac-dinh')) || '' }}
         run: bash .github/scripts/report.sh ai-thu "${{ job.status }}" /tmp/ai-thu.log
