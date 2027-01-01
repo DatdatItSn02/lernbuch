@@ -546,11 +546,13 @@ dat	pest	-	tests/Feature/AiKhuonTest.php	các dạng hỏng bị bỏ with data 
 dat	pest	-	tests/Feature/AiKhuonTest.php	các dạng hỏng bị bỏ with data set "dataset "rỗng""
 dat	pest	-	tests/Feature/AiKhuonTest.php	các dạng hỏng bị bỏ with data set "dataset "JSON là mảng""
 dat	pest	-	tests/Feature/AiKhuonTest.php	các dạng hỏng bị bỏ with data set "dataset "chuỗi bắt buộc rỗng""
-dat	pest	-	tests/Feature/AiKhuonTest.php	các dạng hỏng bị bỏ with data set "dataset "phần tử ví dụ thiếu bản dịch""
 dat	pest	-	tests/Feature/AiKhuonTest.php	các dạng hỏng bị bỏ with data set "dataset "lỗi hay gặp không phải chuỗi""
+dat	pest	-	tests/Feature/AiKhuonTest.php	câu ví dụ hỏng thì cả câu trả lời bị bỏ with data set "dataset "không phải danh sách""
+dat	pest	-	tests/Feature/AiKhuonTest.php	câu ví dụ hỏng thì cả câu trả lời bị bỏ with data set "dataset "thiếu bản dịch""
+dat	pest	-	tests/Feature/AiKhuonTest.php	câu ví dụ hỏng thì cả câu trả lời bị bỏ with data set "dataset "bản dịch rỗng""
 dat	pest	-	tests/Feature/AiKhuonTest.php	chấp nhận rào ```json bọc ngoài, bỏ khoá lạ, cắt danh sách dài, giữ nguyên thẻ HTML như chữ
 dat	pest	-	tests/Feature/AiKhuonTest.php	loại không có khuôn thì không nhận gì
-dat	pest	-	tests/Feature/AiKhuonTest.php	JSON Schema của word chỉ dùng type, properties, required, items
+dat	pest	-	tests/Feature/AiKhuonTest.php	JSON Schema chỉ dùng type, properties, required, items; word không xin câu ví dụ
 dat	pest	-	tests/Feature/AiKhuonTest.php	đường ống: mỗi dạng hỏng trả ai_tra_loi_hong, không lưu cache, không trừ lượt, nhật ký error có chi phí
 dat	pest	-	tests/Feature/AiKhuonTest.php	mẫu của AI giả qua khuôn ở cả 11 loại
 dat	pest	-	tests/Feature/AiKhuonTest.php	kiểu logic chỉ nhận true, false; số nguyên trong khoảng; chọn trong danh sách with data set "dataset "logic là chuỗi""
@@ -608,8 +610,9 @@ dat	pest	-	tests/Feature/AiNguPhapTest.php	câu hỏi rỗng, quá 300 ký tự,
 dat	pest	-	tests/Feature/AiNguPhapTest.php	câu hỏi rỗng, quá 300 ký tự, toàn ký hiệu thì 422 with data set "('aaaaaaaaaaaaaaaaaaaaaaaaaaaaa…aaaaaa')"
 dat	pest	-	tests/Feature/AiNhatKyTest.php	mới trước; lọc theo loại và trạng thái; lượt chạy thử để trống người học
 dat	pest	-	tests/Feature/AiNhatKyTest.php	đoạn trích cắt 80 ký tự ở bảng, đủ ở trang xem; không có nút tạo, sửa, xoá
-dat	pest	-	tests/Feature/AiPromptBan2Test.php	database mới có đúng 13 prompt đang dùng, ba loại khớp chữ bản 2
+dat	pest	-	tests/Feature/AiPromptBan2Test.php	database mới có đúng 13 prompt đang dùng, bốn loại khớp chữ bản 2
 dat	pest	-	tests/Feature/AiPromptBan2Test.php	database còn chữ cũ: thêm bản 2 đang dùng, tắt bản 1; chạy lại không thêm dòng
+dat	pest	-	tests/Feature/AiPromptBan2Test.php	Giải thích từ: web đang chạy chữ cũ thì lên bản 2 không có câu ví dụ; quản trị đã tự sửa thì giữ bản của quản trị
 dat	pest	-	tests/Feature/AiPromptBan2Test.php	đã có phiên bản 2 (sửa ở trang quản trị) thì không đụng; chưa có dòng nào thì không thêm
 dat	pest	-	tests/Feature/AiQuanTriPromptTest.php	chỉ người có ai.manage vào được ba trang; người học, content_editor bị 403
 dat	pest	-	tests/Feature/AiQuanTriPromptTest.php	tạo bản mới: version + 1, chưa dùng, model mặc định lúc tạo, có nhật ký; bản đang dùng không đổi
@@ -1465,14 +1468,16 @@ dat	pest	-	tests/Feature/DungThuTest.php	bật: GET goi có trial; POST tạo d�
 dat	pest	-	tests/Feature/DungThuTest.php	lỗi: lần hai 409; người từng có gói (đã hết hạn, đã thu hồi) 409; khách, nhân viên, bán tắt 403; công tắc bật thì trial null
 dat	pest	-	tests/Feature/GiaiThichAiQuanTriTest.php	trang cần content.edit: biên tập viên xem được, nhân viên hỗ trợ và người học thì 403; không có nút tạo
 dat	pest	-	tests/Feature/GiaiThichAiQuanTriTest.php	lọc theo trạng thái, theo tiếng; tìm theo từ của thẻ
-dat	pest	-	tests/Feature/GiaiThichAiQuanTriTest.php	sửa: đổi chữ thì lưu cả bốn phần, thành đã duyệt, có nhật ký, người học thấy ngay; không đổi chữ thì giữ nguyên
-dat	pest	-	tests/Feature/GiaiThichAiQuanTriTest.php	sửa hỏng: nghĩa trống, dài quá, câu ví dụ thiếu dịch, quá năm câu thì báo lỗi ở ô, không lưu gì
+dat	pest	-	tests/Feature/GiaiThichAiQuanTriTest.php	sửa: đổi chữ thì lưu cả ba phần, thành đã duyệt, có nhật ký, người học thấy ngay; không đổi chữ thì giữ nguyên; câu ví dụ của bản lưu cũ không có ô sửa và không mất
+dat	pest	-	tests/Feature/GiaiThichAiQuanTriTest.php	sửa hỏng: nghĩa trống, dài quá, lỗi hay gặp trống, quá năm lỗi thì báo lỗi ở ô, không lưu gì
 dat	pest	-	tests/Feature/GiaiThichAiQuanTriTest.php	duyệt từng dòng, hàng loạt và ở trang sửa: không đổi chữ; dòng đã duyệt không có nút Duyệt
 dat	pest	-	tests/Feature/GiaiThichAiQuanTriTest.php	xoá: mất cả mục nhớ đệm của câu trả lời đó, người bấm sau nhận bản AI viết mới
 dat	pest	-	tests/Feature/GiaiThichAiQuanTriTest.php	thẻ của lời giải thích đã bị xoá: danh sách và trang sửa vẫn mở được
 dat	pest	-	tests/Feature/GiaiThichChungTest.php	người đầu tiên bấm: lưu một dòng, không ghi ai đã bấm
 dat	pest	-	tests/Feature/GiaiThichChungTest.php	bấm lần sau, kể cả người chưa dùng AI: có ngay bản đã lưu, không hỏi AI, không ghi nhật ký AI, không trừ lượt
 dat	pest	-	tests/Feature/GiaiThichChungTest.php	trang thẻ có ai_explain cho mọi người khi đã có bản lưu; chưa có thì không có khoá
+dat	pest	-	tests/Feature/GiaiThichChungTest.php	hết lượt trong ngày: từ đã lưu vẫn mở được, không trừ thêm; từ chưa có bản thì mới báo hết lượt
+dat	pest	-	tests/Feature/GiaiThichChungTest.php	không còn câu ví dụ (người dùng 01/01/2027): bản lưu cũ không trả ra, bản mới không xin AI; câu đã lưu vẫn nằm trong database
 dat	pest	-	tests/Feature/GiaiThichChungTest.php	mỗi tiếng giao diện một bản: bản tiếng Việt không hiện ở giao diện tiếng Anh
 dat	pest	-	tests/Feature/GiaiThichChungTest.php	thẻ đổi nghĩa hay đổi từ: bản chưa duyệt hết hiệu lực, bấm lại thì viết bản mới đè lên; bản đã duyệt thì giữ
 dat	pest	-	tests/Feature/GiaiThichChungTest.php	AI trả hỏng hay lỗi: không lưu gì, người sau bấm thì hỏi lại
@@ -1482,9 +1487,11 @@ dat	pest	-	tests/Feature/GiaiThichChungTest.php	dòng đã lưu mà nội dung h
 dat	pest	-	tests/Feature/GiaiThichChungTest.php	hai người bấm cùng lúc: người sau chờ rồi dùng bản của người trước, không hỏi AI lần hai
 dat	pest	-	tests/Feature/GiaiThichChungTest.php	người trước hỏi quá lâu: hết giờ chờ thì tự hỏi, không báo lỗi
 dat	pest	-	tests/Feature/GiaiThichChungTest.php	phiên học: thẻ đã có lời giải thích thì ai_explained, không kèm nội dung; số truy vấn không đổi theo số bản lưu
+dat	pest	-	tests/Feature/GiaiThichChungTest.php	mọi danh sách từ báo trước từ nào đã có bản lưu, theo đúng tiếng giao diện và đúng nghĩa hiện có; không kèm nội dung
+dat	pest	-	tests/Feature/GiaiThichChungTest.php	danh sách dài chỉ thêm đúng một truy vấn cho dấu này
 dat	pest	-	tests/Feature/GiaiThichChungTest.php	thẻ tự viết không có lời giải thích AI, kể cả khi có dòng lạ trong bảng
 dat	pest	-	tests/Feature/GiaiThichChungTest.php	báo lỗi lời giải thích AI: gắn đúng dòng; dòng không có hay của thẻ nháp thì 404
-dat	pest	-	tests/Feature/GiaiThichChungTest.php	bộ tạo giọng đọc gom cả câu ví dụ trong lời giải thích đã lưu, bỏ câu của thẻ nháp và dòng hỏng
+dat	pest	-	tests/Feature/GiaiThichChungTest.php	bộ tạo giọng đọc không gom câu ví dụ AI của bản lưu cũ: app không hiện nên không cần file
 dat	pest	-	tests/Feature/GiaoDienTest.php	mọi trang ở giao diện L, màu thanh xanh mực
 dat	pest	-	tests/Feature/GiaoDienTest.php	dòng giao diện cũ trong settings (kể cả "cu" hay giá trị lạ) không còn tác dụng with data set "('cu')"
 dat	pest	-	tests/Feature/GiaoDienTest.php	dòng giao diện cũ trong settings (kể cả "cu" hay giá trị lạ) không còn tác dụng with data set "('xanh')"
@@ -1657,6 +1664,7 @@ dat	pest	-	tests/Feature/KhachDayDuTest.php	AI: chưa khai thì cần ngày sinh
 dat	pest	-	tests/Feature/KhachDayDuTest.php	AI: trình duyệt khác (không có cookie) không được hưởng lời đồng ý của người trước; cookie sai khuôn coi như chưa khai
 dat	pest	-	tests/Feature/KhachDayDuTest.php	AI: khách chưa đủ tuổi bị từ chối; chưa đồng ý thì bài viết không được gửi cho AI
 dat	pest	-	tests/Feature/KhachDayDuTest.php	AI: đã khai và đồng ý thì AI chấm bài viết của khách, bài được lưu, lượt AI được đếm
+dat	pest	-	tests/Feature/KhachDayDuTest.php	AI: khách đầu tiên hỏi một từ thì tốn một lượt của tài khoản chung; khách sau, chưa khai gì, xem bản đã lưu mà lượt chung không giảm, kể cả khi lượt chung đã hết
 dat	pest	-	tests/Feature/KhachDayDuTest.php	AI của khách qua lớp cookie của trình duyệt (yêu cầu từ app, Sanctum): cookie khach_ai đi về nguyên dạng, khai và đồng ý xong thì dùng được
 dat	pest	-	tests/Feature/KhachDayDuTest.php	AI tắt chung thì khách cũng không thấy AI
 dat	pest	-	tests/Feature/KhachDayDuTest.php	lượt theo ngày ghi "không giới hạn" thành trần của khách; người thật giữ nguyên; quyền lợi không theo ngày giữ nguyên
