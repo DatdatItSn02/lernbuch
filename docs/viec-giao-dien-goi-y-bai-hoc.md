@@ -1,7 +1,7 @@
 # Kế hoạch giao diện: gợi ý trong bài học
 
 Cho **phiên Giao diện**. Người dùng 01/01/2027 01:07 chia việc: phiên Nội dung chỉ làm hệ thống và dữ liệu, mọi phần giao diện do phiên Giao diện làm
-theo file này. Phần máy chủ và dữ liệu đã xong ở nhánh `work/du-lieu-dot-2`: các API có sẵn được thêm trường, không có API mới, không có bảng mới.
+theo file này. Phần máy chủ và dữ liệu đã có trên `main` (01/01/2027): các API có sẵn được thêm trường, không có API mới, không có bảng mới.
 
 **Bản mẫu** (bảy khung, chạm từng khung để xem lớn): https://claude.ai/artifact/MGSVDkCiS9qKBVFxYx1dDP
 

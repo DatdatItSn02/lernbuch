@@ -23,7 +23,7 @@ Còn sót: chừng mười dòng dữ liệu gốc lồng nghiêng trong nghiên
 
 Người dùng 01/01/2027 01:07: phiên Nội dung chỉ làm hệ thống và dữ liệu, phần giao diện giao phiên khác theo kế hoạch.
 
-- **Dữ liệu và API** (nhánh `work/du-lieu-dot-2`): `database/data/goi-y-bai-hoc/{ngu-phap,doc,noi,viet,ngu-lieu,dien-cau}.json`, đọc thẳng từ mã nguồn bằng
+- **Dữ liệu và API** (lên `main` 01/01/2027): `database/data/goi-y-bai-hoc/{ngu-phap,doc,noi,viet,ngu-lieu,dien-cau}.json`, đọc thẳng từ mã nguồn bằng
   `App\Support\GoiYBaiHoc`: không có bảng, không phải nhập, lên `main` là có. Chữ giải thích là `{en, vi}`; thêm tiếng thứ ba thì thêm khoá. 151 câu ví dụ thiếu
   bản dịch trong file gốc đã dịch đủ hai tiếng. Trường mới: `cards` (ngữ pháp), `focus` (đọc), `plan` (nói, viết), `refs` (câu bài tập), `quick` (Điền câu khi rỗng).
 - **Giao diện**: `docs/viec-giao-dien-goi-y-bai-hoc.md`.
