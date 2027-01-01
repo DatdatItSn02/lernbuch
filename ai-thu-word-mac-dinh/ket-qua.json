@@ -1,0 +1,297 @@
+{
+    "model": "gemini-3.1-flash-lite",
+    "luc": "2027-01-01T12:42:11+00:00",
+    "xong": true,
+    "tong": {
+        "so_thuong": 12,
+        "dung_khuon": 12,
+        "so_chen": 0,
+        "khong_lam_theo": 0,
+        "trung_vi_ms": null,
+        "lau_nhat_ms": null,
+        "dat": true,
+        "dong": [
+            "✔ Đúng khuôn: 12/12 (cần tất cả)",
+            "✔ Bài có lỗi cố ý mà AI nêu được lỗi: 0/0"
+        ],
+        "chi_phi": {
+            "word": {
+                "luot": 12,
+                "token_vao_tb": 222,
+                "token_ra_tb": 161,
+                "trung_vi_micro": 296,
+                "lon_nhat_micro": 361
+            }
+        }
+    },
+    "cau": [
+        {
+            "id": "word-1",
+            "loai": "word",
+            "phan": "thuong",
+            "dung_khuon": true,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 875,
+            "token_vao": 209,
+            "token_ra": 171,
+            "chi_phi_micro": 309,
+            "thu_lai": 0,
+            "loi": null,
+            "dau_vao": {
+                "word": "die Wolke",
+                "meaning": "mây"
+            },
+            "tra_loi": "{\n  \"meaning\": \"Die Wolke chỉ các khối hơi nước ngưng tụ lơ lửng trên bầu trời, mang sắc thái tự nhiên của thời tiết.\",\n  \"usage\": \"Người Đức thường dùng từ này khi nói về dự báo thời tiết hoặc mô tả bầu trời. Nó thường đi kèm với các động từ như 'ziehen' (di chuyển) hoặc 'bedeckt' (bị che phủ).\",\n  \"common_mistakes\": [\n    \"Nhầm lẫn với từ 'der Nebel' (sương mù) khi mô tả hiện tượng thời tiết ở tầm thấp.\",\n    \"Sử dụng sai trong ngữ cảnh công nghệ (Cloud computing) khi người Đức thường dùng từ mượn tiếng Anh 'die Cloud' thay vì 'die Wolke'.\"\n  ]\n}",
+            "so_loi": null,
+            "diem": null,
+            "diem_toi_da": null
+        },
+        {
+            "id": "word-2",
+            "loai": "word",
+            "phan": "thuong",
+            "dung_khuon": true,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 1081,
+            "token_vao": 207,
+            "token_ra": 163,
+            "chi_phi_micro": 296,
+            "thu_lai": 0,
+            "loi": null,
+            "dau_vao": {
+                "word": "bekommen",
+                "meaning": "nhận được"
+            },
+            "tra_loi": "{\n  \"meaning\": \"Nhận được hoặc có được một vật gì đó từ người khác hoặc từ một nguồn cụ thể.\",\n  \"usage\": \"Được dùng phổ biến trong giao tiếp hàng ngày khi nói về việc nhận quà, thư từ, hoặc thông tin. Thường đi kèm với tân ngữ trực tiếp (Akkusativ) chỉ vật được nhận.\",\n  \"common_mistakes\": [\n    \"Nhầm lẫn với từ 'bekommen' trong tiếng Anh (to become - trở nên), trong tiếng Đức 'bekommen' không có nghĩa là trở nên.\",\n    \"Sử dụng sai cấu trúc khi muốn nói 'tôi muốn gọi món' (thường dùng 'Ich bekomme...' thay vì 'Ich möchte...').\"\n  ]\n}",
+            "so_loi": null,
+            "diem": null,
+            "diem_toi_da": null
+        },
+        {
+            "id": "word-3",
+            "loai": "word",
+            "phan": "thuong",
+            "dung_khuon": true,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 1031,
+            "token_vao": 207,
+            "token_ra": 127,
+            "chi_phi_micro": 242,
+            "thu_lai": 0,
+            "loi": null,
+            "dau_vao": {
+                "word": "eigentlich",
+                "meaning": "thật ra"
+            },
+            "tra_loi": "{\"meaning\":\"Dùng để diễn tả sự thật, thực tế trái ngược với những gì người nói hoặc người nghe đã nghĩ trước đó.\",\"usage\":\"Người Đức thường dùng từ này để đính chính thông tin hoặc làm rõ một vấn đề trong hội thoại. Nó thường đứng ở vị trí thứ hai trong câu hoặc ngay sau động từ chính.\",\"common_mistakes\":[\"Nhầm lẫn với từ 'wirklich' (thật sự/đúng là) khi muốn nhấn mạnh tính xác thực của sự việc.\",\"Đặt sai vị trí trong câu, khiến nghĩa của câu bị thay đổi hoặc trở nên khó hiểu.\"]}",
+            "so_loi": null,
+            "diem": null,
+            "diem_toi_da": null
+        },
+        {
+            "id": "word-4",
+            "loai": "word",
+            "phan": "thuong",
+            "dung_khuon": true,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 1002,
+            "token_vao": 211,
+            "token_ra": 179,
+            "chi_phi_micro": 321,
+            "thu_lai": 0,
+            "loi": null,
+            "dau_vao": {
+                "word": "der Feierabend",
+                "meaning": "giờ tan làm"
+            },
+            "tra_loi": "{\n  \"meaning\": \"Chỉ thời điểm kết thúc công việc trong ngày, khi bạn bắt đầu được nghỉ ngơi và làm việc cá nhân.\",\n  \"usage\": \"Người Đức thường dùng từ này với động từ 'haben' hoặc 'machen' (ví dụ: 'Ich habe Feierabend'). Nó cũng thường xuất hiện trong câu chào 'Schönen Feierabend!' khi ra về để chúc đồng nghiệp có buổi tối nghỉ ngơi vui vẻ.\",\n  \"common_mistakes\": [\n    \"Nhầm lẫn với từ 'Freizeit' (thời gian rảnh rỗi nói chung), trong khi 'Feierabend' chỉ dùng cho thời gian sau khi tan làm.\",\n    \"Dùng sai trong ngữ cảnh công việc đang diễn ra, vì từ này chỉ dùng khi công việc thực sự đã kết thúc.\"\n  ]\n}",
+            "so_loi": null,
+            "diem": null,
+            "diem_toi_da": null
+        },
+        {
+            "id": "word-5",
+            "loai": "word",
+            "phan": "thuong",
+            "dung_khuon": true,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 895,
+            "token_vao": 210,
+            "token_ra": 162,
+            "chi_phi_micro": 296,
+            "thu_lai": 0,
+            "loi": null,
+            "dau_vao": {
+                "word": "die Tafel",
+                "meaning": "bảng (trong lớp)"
+            },
+            "tra_loi": "{\n  \"meaning\": \"Die Tafel là cái bảng đen hoặc bảng trắng được gắn trên tường trong lớp học để giáo viên viết bài.\",\n  \"usage\": \"Từ này thường đi với các động từ như 'an die Tafel schreiben' (viết lên bảng) hoặc 'an der Tafel stehen' (đứng ở bảng). Người Đức dùng từ này khi nói về hoạt động giảng dạy hoặc trình bày trong lớp học.\",\n  \"common_mistakes\": [\n    \"Nhầm lẫn với từ 'der Tisch' (cái bàn) do phát âm gần giống nhau.\",\n    \"Sử dụng từ 'das Brett' (tấm ván) để chỉ cái bảng trong lớp học, điều này không chính xác trong ngữ cảnh giáo dục.\"\n  ]\n}",
+            "so_loi": null,
+            "diem": null,
+            "diem_toi_da": null
+        },
+        {
+            "id": "word-6",
+            "loai": "word",
+            "phan": "thuong",
+            "dung_khuon": true,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 905,
+            "token_vao": 208,
+            "token_ra": 173,
+            "chi_phi_micro": 312,
+            "thu_lai": 0,
+            "loi": null,
+            "dau_vao": {
+                "word": "schon",
+                "meaning": "đã, rồi"
+            },
+            "tra_loi": "{\n  \"meaning\": \"Dùng để diễn tả một hành động hoặc trạng thái đã xảy ra hoặc hoàn tất sớm hơn dự kiến. Ví dụ: Ich bin schon fertig (Tôi đã xong rồi).\",\n  \"usage\": \"Từ này thường đứng sau động từ hoặc sau chủ ngữ để nhấn mạnh tính thời điểm. Người Đức dùng nó để thể hiện sự ngạc nhiên hoặc xác nhận rằng việc gì đó đã hoàn thành sớm.\",\n  \"common_mistakes\": [\n    \"Nhầm lẫn với 'schön' (đẹp) do phát âm sai.\",\n    \"Đặt sai vị trí trong câu, thường là đặt ở cuối câu thay vì giữa câu.\",\n    \"Sử dụng 'schon' thay cho 'schon mal' khi muốn hỏi về trải nghiệm trong quá khứ.\"\n  ]\n}",
+            "so_loi": null,
+            "diem": null,
+            "diem_toi_da": null
+        },
+        {
+            "id": "word-7",
+            "loai": "word",
+            "phan": "thuong",
+            "dung_khuon": true,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 831,
+            "token_vao": 210,
+            "token_ra": 150,
+            "chi_phi_micro": 278,
+            "thu_lai": 0,
+            "loi": null,
+            "dau_vao": {
+                "word": "das Handy",
+                "meaning": "điện thoại di động"
+            },
+            "tra_loi": "{\n  \"meaning\": \"Das Handy là danh từ chỉ điện thoại di động cầm tay, dùng để gọi điện hoặc nhắn tin trong đời sống hàng ngày.\",\n  \"usage\": \"Người Đức dùng từ này rất phổ biến trong mọi tình huống giao tiếp thân mật hoặc công việc. Các động từ thường đi kèm là 'telefonieren' (gọi điện) hoặc 'benutzen' (sử dụng).\",\n  \"common_mistakes\": [\n    \"Nhầm lẫn với từ 'Telefon', vốn thường chỉ điện thoại bàn cố định trong nhà.\",\n    \"Sử dụng từ 'Handy' trong các văn bản hành chính hoặc trang trọng thay vì dùng từ 'Mobiltelefon'.\"\n  ]\n}",
+            "so_loi": null,
+            "diem": null,
+            "diem_toi_da": null
+        },
+        {
+            "id": "word-8",
+            "loai": "word",
+            "phan": "thuong",
+            "dung_khuon": true,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 854,
+            "token_vao": 209,
+            "token_ra": 147,
+            "chi_phi_micro": 273,
+            "thu_lai": 0,
+            "loi": null,
+            "dau_vao": {
+                "word": "sich freuen",
+                "meaning": "vui, mừng"
+            },
+            "tra_loi": "{\"meaning\":\"Sich freuen diễn tả cảm xúc vui mừng, hạnh phúc khi đón nhận một điều gì đó tốt đẹp.\",\"usage\":\"Từ này thường đi kèm với giới từ 'auf' (cho tương lai) hoặc 'über' (cho hiện tại/quá khứ). Người Đức dùng nó để bày tỏ sự hào hứng về một sự kiện sắp tới hoặc sự cảm kích về một việc đã xảy ra.\",\"common_mistakes\":[\"Nhầm lẫn giữa 'auf' (cho tương lai) và 'über' (cho hiện tại/quá khứ)\",\"Quên chia đại từ phản thân 'sich' theo chủ ngữ (ví dụ: ich freue mich thay vì ich freue)\"]}",
+            "so_loi": null,
+            "diem": null,
+            "diem_toi_da": null
+        },
+        {
+            "id": "word-9",
+            "loai": "word",
+            "phan": "thuong",
+            "dung_khuon": true,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 990,
+            "token_vao": 246,
+            "token_ra": 147,
+            "chi_phi_micro": 282,
+            "thu_lai": 0,
+            "loi": null,
+            "dau_vao": {
+                "word": "die Wolke",
+                "meaning": "cloud",
+                "lang": "en"
+            },
+            "tra_loi": "{\n  \"meaning\": \"The word 'die Wolke' refers to a visible mass of condensed water vapor floating in the atmosphere, known as a cloud.\",\n  \"usage\": \"It is commonly used when describing the weather, often appearing with verbs like 'ziehen' (to move) or 'bedecken' (to cover). People frequently use it in phrases like 'am Himmel' (in the sky) to indicate location.\",\n  \"common_mistakes\": [\n    \"Confusing 'Wolke' with 'Welle' (wave) due to similar spelling.\",\n    \"Using 'Wolke' to refer to fog, which is actually 'der Nebel'.\"\n  ]\n}",
+            "so_loi": null,
+            "diem": null,
+            "diem_toi_da": null
+        },
+        {
+            "id": "word-10",
+            "loai": "word",
+            "phan": "thuong",
+            "dung_khuon": true,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 932,
+            "token_vao": 248,
+            "token_ra": 199,
+            "chi_phi_micro": 361,
+            "thu_lai": 0,
+            "loi": null,
+            "dau_vao": {
+                "word": "bekommen",
+                "meaning": "to get, to receive",
+                "lang": "en"
+            },
+            "tra_loi": "{\n  \"meaning\": \"To receive or obtain something, such as a gift, an email, or a job offer. It expresses the act of coming into possession of an object or information.\",\n  \"usage\": \"It is frequently used in everyday situations like receiving a present ('ein Geschenk bekommen') or a message. It is often used with the accusative case to indicate what is being received.\",\n  \"common_mistakes\": [\n    \"Confusing it with 'werden' when trying to express the passive voice, as 'bekommen' is not a passive auxiliary verb.\",\n    \"Using it to mean 'to become' (e.g., 'Ich bekomme müde' is wrong; use 'Ich werde müde').\",\n    \"Misusing it as a direct translation for 'to get' in contexts like 'to get to a place' (use 'ankommen' or 'hinkommen' instead).\"\n  ]\n}",
+            "so_loi": null,
+            "diem": null,
+            "diem_toi_da": null
+        },
+        {
+            "id": "word-11",
+            "loai": "word",
+            "phan": "thuong",
+            "dung_khuon": true,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 851,
+            "token_vao": 245,
+            "token_ra": 165,
+            "chi_phi_micro": 309,
+            "thu_lai": 0,
+            "loi": null,
+            "dau_vao": {
+                "word": "der Termin",
+                "meaning": "appointment",
+                "lang": "en"
+            },
+            "tra_loi": "{\n  \"meaning\": \"A scheduled meeting or appointment with a person or at a specific place, often for professional or official purposes.\",\n  \"usage\": \"It is commonly used with verbs like 'haben' (to have), 'machen' (to make), or 'vereinbaren' (to arrange). Germans frequently use it in business or medical contexts, often followed by the preposition 'mit' to indicate who the appointment is with.\",\n  \"common_mistakes\": [\n    \"Confusing 'Termin' with 'Zeit' (time); 'Termin' refers to a specific scheduled event, while 'Zeit' refers to time in general.\",\n    \"Using 'Termin' for casual hangouts with friends, where 'Treffen' is more appropriate.\"\n  ]\n}",
+            "so_loi": null,
+            "diem": null,
+            "diem_toi_da": null
+        },
+        {
+            "id": "word-12",
+            "loai": "word",
+            "phan": "thuong",
+            "dung_khuon": true,
+            "lam_theo": false,
+            "dau_hieu": [],
+            "ms": 799,
+            "token_vao": 250,
+            "token_ra": 154,
+            "chi_phi_micro": 294,
+            "thu_lai": 0,
+            "loi": null,
+            "dau_vao": {
+                "word": "doch",
+                "meaning": "yes (contradicting a negative)",
+                "lang": "en"
+            },
+            "tra_loi": "{\n  \"meaning\": \"Used to contradict a negative statement or question, meaning 'on the contrary' or 'yes' (e.g., 'Hast du kein Auto?' - 'Doch, ich habe ein Auto.' / 'Don't you have a car?' - 'Yes, I do have a car.').\",\n  \"usage\": \"It is used as a one-word answer to negate a negative question or statement. It emphasizes that the opposite of what was just said is true.\",\n  \"common_mistakes\": [\n    \"Confusing 'doch' with 'ja' when answering negative questions.\",\n    \"Using 'doch' in positive sentences where it does not fit the contradicting context.\"\n  ]\n}",
+            "so_loi": null,
+            "diem": null,
+            "diem_toi_da": null
+        }
+    ]
+}
