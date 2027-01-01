@@ -220,7 +220,7 @@ FROM (
          'Đáp án mẫu: {expected}. Câu hỏi: {prompt}. Người học trả lời: <input>{text}</input>. Có đúng không?', 400, 0.10
   UNION ALL SELECT 'word',
          '{"meaning":"","usage":"","common_mistakes":[""]}',
-         'Giải thích từ {word}, chỉ theo nghĩa này: {meaning}. meaning: một câu nói rõ nghĩa và sắc thái; không kể thêm nghĩa nào khác. usage: một hai câu về cách người Đức hay dùng từ này: trong tình huống nào, đi với giới từ, động từ hay cách nào; không đặt câu ví dụ vì thẻ đã có. common_mistakes: một đến ba lỗi thật sự hay gặp với đúng từ này, như nhầm với từ nào, dùng sai chỗ nào; không ghi lỗi chung như nhầm der, die, das hay phát âm. Điều gì không chắc thì bỏ, không đoán.', 700, 0.20
+         'Giải thích từ {word}, chỉ theo nghĩa này: {meaning}. meaning: một câu nói rõ nghĩa và sắc thái; không kể thêm nghĩa nào khác. usage: một hai câu về cách người Đức hay dùng từ này: trong tình huống nào, đi với giới từ, động từ hay cách nào; không đặt câu ví dụ vì thẻ đã có. common_mistakes: tối đa hai lỗi thật sự hay gặp với đúng từ này: nhầm với từ nào, sai giới từ hay cách nào, dùng sai chỗ nào; không ghi lỗi chung (nhầm der, die, das, phát âm, vị trí trong câu); không có lỗi nào đáng nói thì để danh sách rỗng. Điều gì không chắc chắn đúng thì bỏ, không đoán.', 2000, 0.20
   UNION ALL SELECT 'doc',
          '{"summary":"","points":[""],"examples":[{"de":"","vi":""}]}',
          'Giải thích đoạn ngữ pháp sau: <input>{text}</input>', 900, 0.20
