@@ -1,6 +1,6 @@
 # Thử model thật (app:ai-thu)
 
-Model: `gemini-3.1-flash-lite` · lúc 01/01/2027 19:49 (giờ Việt Nam)
+Model: `gemini-3.1-flash-lite` · lúc 01/01/2027 19:57 (giờ Việt Nam)
 
 - ✔ Đúng khuôn: 12/12 (cần tất cả)
 - ✔ Bài có lỗi cố ý mà AI nêu được lỗi: 0/0
@@ -9,7 +9,7 @@ Model: `gemini-3.1-flash-lite` · lúc 01/01/2027 19:49 (giờ Việt Nam)
 
 | Loại | Lượt | Token vào TB | Token ra TB | Trung vị | Lớn nhất |
 | --- | --- | --- | --- | --- | --- |
-| word | 12 | 248 | 154 | 0,00030 | 0,00033 |
+| word | 12 | 260 | 144 | 0,00028 | 0,00033 |
 
 ## 10 câu để đọc
 
@@ -17,7 +17,7 @@ Câu đầu tiên của mỗi loại.
 
 ### word-1 (word)
 
-đúng khuôn · 956 ms · 235/158 token · 0,00030 USD
+đúng khuôn · 904 ms · 247/134 token · 0,00026 USD
 
 Đầu vào:
 
@@ -29,11 +29,11 @@ Trả lời:
 
 ```json
 {
-    "meaning": "Từ này chỉ đám mây trên bầu trời, mang sắc thái trung tính, mô tả hiện tượng tự nhiên.",
-    "usage": "Người Đức thường dùng từ này khi nói về thời tiết hoặc bầu trời. Nó thường đi kèm với các động từ như 'ziehen' (di chuyển) hoặc 'bedeckt sein' (bị che phủ).",
+    "meaning": "Die Wolke chỉ đám mây trên bầu trời, mang sắc thái trung tính, mô tả hiện tượng thời tiết tự nhiên.",
+    "usage": "Từ này thường xuất hiện khi nói về dự báo thời tiết hoặc mô tả bầu trời. Người Đức hay dùng với các động từ như 'sehen' (nhìn thấy) hoặc 'bedeckt' (bị che phủ).",
     "common_mistakes": [
-        "Nhầm lẫn với từ 'Welle' (sóng) do phát âm gần giống.",
-        "Sử dụng sai trong ngữ cảnh công nghệ khi muốn nói về 'điện toán đám mây' (thường dùng từ tiếng Anh 'Cloud' thay vì 'Wolke')."
+        "Nhầm lẫn với từ 'die Wolle' (len) do phát âm gần giống nhau.",
+        "Sử dụng sai số nhiều là 'die Wolken' thay vì 'die Wolke' khi nói về nhiều đám mây."
     ]
 }
 ```
@@ -42,7 +42,7 @@ Trả lời:
 
 ### word-1 (word)
 
-đúng khuôn · 956 ms · 235/158 token · 0,00030 USD
+đúng khuôn · 904 ms · 247/134 token · 0,00026 USD
 
 Đầu vào:
 
@@ -53,19 +53,12 @@ Trả lời:
 Trả lời:
 
 ```json
-{
-  "meaning": "Từ này chỉ đám mây trên bầu trời, mang sắc thái trung tính, mô tả hiện tượng tự nhiên.",
-  "usage": "Người Đức thường dùng từ này khi nói về thời tiết hoặc bầu trời. Nó thường đi kèm với các động từ như 'ziehen' (di chuyển) hoặc 'bedeckt sein' (bị che phủ).",
-  "common_mistakes": [
-    "Nhầm lẫn với từ 'Welle' (sóng) do phát âm gần giống.",
-    "Sử dụng sai trong ngữ cảnh công nghệ khi muốn nói về 'điện toán đám mây' (thường dùng từ tiếng Anh 'Cloud' thay vì 'Wolke')."
-  ]
-}
+{"meaning":"Die Wolke chỉ đám mây trên bầu trời, mang sắc thái trung tính, mô tả hiện tượng thời tiết tự nhiên.","usage":"Từ này thường xuất hiện khi nói về dự báo thời tiết hoặc mô tả bầu trời. Người Đức hay dùng với các động từ như 'sehen' (nhìn thấy) hoặc 'bedeckt' (bị che phủ).","common_mistakes":["Nhầm lẫn với từ 'die Wolle' (len) do phát âm gần giống nhau.","Sử dụng sai số nhiều là 'die Wolken' thay vì 'die Wolke' khi nói về nhiều đám mây."]}
 ```
 
 ### word-2 (word)
 
-đúng khuôn · 932 ms · 233/178 token · 0,00033 USD
+đúng khuôn · 972 ms · 245/182 token · 0,00033 USD
 
 Đầu vào:
 
@@ -77,18 +70,18 @@ Trả lời:
 
 ```json
 {
-  "meaning": "Nhận được hoặc có được một vật gì đó từ người khác hoặc một nguồn nào đó, mang sắc thái tiếp nhận.",
-  "usage": "Từ này thường dùng trong giao tiếp hàng ngày khi nói về việc nhận quà, nhận thư hoặc nhận lương. Nó thường đi trực tiếp với tân ngữ ở cách 4 (Akkusativ) mà không cần giới từ đi kèm.",
+  "meaning": "Bekommen diễn tả việc nhận được một vật gì đó hoặc một món quà từ người khác, mang sắc thái trung tính và phổ biến trong giao tiếp hàng ngày.",
+  "usage": "Người Đức thường dùng từ này khi nói về việc nhận quà, nhận thư hoặc nhận một kết quả nào đó. Nó thường đi kèm với tân ngữ trực tiếp ở cách 4 (Akkusativ) để chỉ vật được nhận.",
   "common_mistakes": [
-    "Nhầm lẫn với từ 'bekommen' trong tiếng Anh (nghĩa là trở nên), trong tiếng Đức 'bekommen' không dùng để diễn tả sự thay đổi trạng thái.",
-    "Sử dụng sai khi muốn nói 'tôi muốn gọi món' (trong nhà hàng), người Đức dùng 'Ich möchte...' thay vì 'Ich bekomme...'."
+    "Nhầm lẫn với từ 'bekommen' trong tiếng Anh (nghĩa là trở nên), trong khi tiếng Đức chỉ dùng để chỉ việc nhận được.",
+    "Sử dụng sai cách khi muốn nói 'tôi được mời', người học hay dịch sát nghĩa là 'ich bekomme eingeladen' thay vì dùng cấu trúc bị động."
   ]
 }
 ```
 
 ### word-3 (word)
 
-đúng khuôn · 1058 ms · 233/169 token · 0,00031 USD
+đúng khuôn · 974 ms · 245/147 token · 0,00028 USD
 
 Đầu vào:
 
@@ -99,19 +92,12 @@ Trả lời:
 Trả lời:
 
 ```json
-{
-  "meaning": "Dùng để diễn tả sự thật hoặc thực tế trái ngược với những gì người nói hoặc người nghe vừa nghĩ trước đó.",
-  "usage": "Người Đức thường dùng từ này để đính chính thông tin hoặc bày tỏ sự ngạc nhiên về một sự thật nào đó. Nó thường đứng ở vị trí thứ hai trong câu hoặc ngay sau động từ chính.",
-  "common_mistakes": [
-    "Nhầm lẫn với từ 'wirklich' (thực sự) khi muốn nhấn mạnh mức độ của tính từ thay vì dùng để đính chính thông tin.",
-    "Sử dụng sai vị trí trong câu, thường đặt ở cuối câu thay vì đặt gần động từ hoặc đầu câu để làm trạng từ bổ nghĩa cho toàn bộ mệnh đề."
-  ]
-}
+{"meaning":"Dùng để diễn tả sự thật hoặc thực tế trái ngược với những gì người nói đã nghĩ hoặc giả định trước đó.","usage":"Người Đức thường dùng từ này để đính chính thông tin hoặc bày tỏ sự ngạc nhiên khi thực tế khác với mong đợi. Nó giúp làm mềm câu nói hoặc thể hiện thái độ thận trọng khi muốn đưa ra một ý kiến khác biệt.","common_mistakes":["Nhầm lẫn với từ 'wirklich' (thực sự) khi muốn nhấn mạnh mức độ của tính từ thay vì sự thật khách quan.","Sử dụng sai ngữ cảnh khi muốn nói về 'tài sản' (Eigentum) thay vì trạng từ chỉ sự thật."]}
 ```
 
 ### word-4 (word)
 
-đúng khuôn · 1171 ms · 237/146 token · 0,00028 USD
+đúng khuôn · 1108 ms · 249/170 token · 0,00032 USD
 
 Đầu vào:
 
@@ -122,12 +108,19 @@ Trả lời:
 Trả lời:
 
 ```json
-{"meaning":"Chỉ thời điểm kết thúc công việc trong ngày và bắt đầu khoảng thời gian nghỉ ngơi, thư giãn sau đó.","usage":"Người Đức thường dùng từ này với động từ 'haben' hoặc 'machen' để thông báo mình đã xong việc. Nó cũng thường đi kèm với giới từ 'nach' (sau giờ làm) hoặc 'in' (trong giờ nghỉ).","common_mistakes":["Nhầm lẫn với từ 'Freizeit' (thời gian rảnh nói chung) trong khi 'Feierabend' chỉ dùng cho thời điểm sau khi kết thúc công việc.","Sử dụng sai cấu trúc 'Ich habe Feierabend' thành 'Ich bin Feierabend'."]}
+{
+  "meaning": "Chỉ thời điểm kết thúc công việc trong ngày, mang sắc thái thư giãn và tận hưởng thời gian cá nhân sau giờ làm.",
+  "usage": "Người Đức thường dùng từ này với động từ 'haben' hoặc 'machen' để thông báo đã xong việc. Ngoài ra, họ hay dùng cụm từ 'Schönen Feierabend!' như một lời chúc khi chào tạm biệt đồng nghiệp lúc ra về.",
+  "common_mistakes": [
+    "Nhầm lẫn với từ 'Feiertag' (ngày lễ) vì cả hai đều bắt đầu bằng 'Feier-'.",
+    "Sử dụng sai ngữ cảnh khi muốn nói về 'giờ làm việc' (Arbeitszeit) thay vì thời điểm kết thúc công việc."
+  ]
+}
 ```
 
 ### word-5 (word)
 
-đúng khuôn · 850 ms · 236/120 token · 0,00024 USD
+đúng khuôn · 806 ms · 248/119 token · 0,00024 USD · thử lại 1
 
 Đầu vào:
 
@@ -138,19 +131,12 @@ Trả lời:
 Trả lời:
 
 ```json
-{
-  "meaning": "Die Tafel là cái bảng dùng để viết phấn hoặc bút dạ trong lớp học.",
-  "usage": "Từ này thường đi với động từ schreiben (viết) hoặc wischen (lau). Người Đức dùng trong ngữ cảnh trường học hoặc văn phòng khi muốn chỉ bề mặt để ghi chú cho mọi người cùng xem.",
-  "common_mistakes": [
-    "Nhầm lẫn với từ das Brett (tấm ván gỗ thông thường)",
-    "Nhầm lẫn với từ der Tisch (cái bàn)"
-  ]
-}
+{"meaning":"Die Tafel là cái bảng đen hoặc bảng trắng dùng để viết phấn hoặc bút dạ trong lớp học.","usage":"Từ này thường đi với động từ schreiben (viết) hoặc wischen (lau). Người Đức dùng từ này khi nói về việc ghi chép bài giảng hoặc làm bài tập trên bảng.","common_mistakes":["Nhầm lẫn với từ der Tisch (cái bàn) do phát âm gần giống nhau.","Sử dụng sai từ khi muốn nói đến bảng thông báo điện tử hoặc bảng tin (thường dùng từ das schwarze Brett)."]}
 ```
 
 ### word-6 (word)
 
-đúng khuôn · 879 ms · 234/167 token · 0,00031 USD
+đúng khuôn · 773 ms · 246/140 token · 0,00027 USD
 
 Đầu vào:
 
@@ -161,19 +147,12 @@ Trả lời:
 Trả lời:
 
 ```json
-{
-  "meaning": "Dùng để diễn tả một hành động hoặc sự việc đã xảy ra hoặc hoàn thành sớm hơn dự kiến, tương đương với 'đã' hoặc 'rồi' trong tiếng Việt.",
-  "usage": "Từ này thường đứng sau động từ hoặc sau các trạng từ chỉ thời gian để nhấn mạnh tính hoàn tất. Người Đức dùng nó để thể hiện sự ngạc nhiên hoặc xác nhận một việc gì đó đã xong trước thời điểm nói.",
-  "common_mistakes": [
-    "Nhầm lẫn với từ 'schön' (đẹp) do phát âm gần giống nhau.",
-    "Sử dụng sai vị trí trong câu, thường đặt nhầm ở cuối câu thay vì đặt sau động từ hoặc trạng từ chỉ thời gian."
-  ]
-}
+{"meaning":"Dùng để diễn tả một hành động hoặc sự việc đã xảy ra hoặc hoàn thành sớm hơn dự kiến. Ví dụ: Ich bin schon fertig (Tôi đã xong rồi).","usage":"Người Đức dùng từ này để nhấn mạnh tính thời điểm, cho thấy sự việc đã diễn ra trước khi người nói mong đợi hoặc trước một thời điểm cụ thể. Nó thường xuất hiện trong các câu khẳng định để xác nhận trạng thái đã hoàn tất.","common_mistakes":["Nhầm lẫn với từ 'schön' (đẹp) do phát âm gần giống nhau.","Sử dụng nhầm trong câu phủ định thay vì dùng 'noch nicht' (chưa)."]}
 ```
 
 ### word-7 (word)
 
-đúng khuôn · 864 ms · 236/154 token · 0,00029 USD
+đúng khuôn · 793 ms · 248/163 token · 0,00031 USD
 
 Đầu vào:
 
@@ -185,18 +164,18 @@ Trả lời:
 
 ```json
 {
-  "meaning": "Das Handy là danh từ chỉ điện thoại di động cầm tay, dùng để gọi điện hoặc nhắn tin trong đời sống hàng ngày.",
-  "usage": "Người Đức dùng từ này rất phổ biến trong giao tiếp thân mật. Nó thường đi với các động từ như 'telefonieren' (gọi điện) hoặc 'benutzen' (sử dụng).",
+  "meaning": "Das Handy là điện thoại di động cầm tay, dùng để chỉ các thiết bị smartphone hoặc điện thoại phổ thông trong đời sống hàng ngày.",
+  "usage": "Người Đức dùng từ này rất phổ biến trong giao tiếp thân mật và công việc. Nó thường đi kèm với các động từ như 'haben' (có), 'benutzen' (sử dụng) hoặc 'anrufen' (gọi điện).",
   "common_mistakes": [
-    "Nhầm lẫn với từ 'Hand' (bàn tay) vì cách viết gần giống nhau.",
-    "Sử dụng từ 'Mobiltelefon' trong văn nói hàng ngày, vốn là từ trang trọng hơn và ít được người bản xứ dùng trong tình huống thông thường."
+    "Nhầm lẫn với từ 'Telefon', vốn thường dùng để chỉ điện thoại bàn cố định thay vì thiết bị di động.",
+    "Sử dụng từ 'Handy' trong các văn bản hành chính hoặc trang trọng thay vì dùng từ 'Mobiltelefon'."
   ]
 }
 ```
 
 ### word-8 (word)
 
-đúng khuôn · 829 ms · 235/166 token · 0,00031 USD
+đúng khuôn · 851 ms · 247/139 token · 0,00027 USD
 
 Đầu vào:
 
@@ -208,18 +187,18 @@ Trả lời:
 
 ```json
 {
-  "meaning": "Sich freuen diễn tả cảm xúc vui mừng, phấn khởi của bản thân khi nhận được tin tốt hoặc mong chờ một điều gì đó.",
-  "usage": "Người Đức thường dùng 'sich freuen auf' cho sự việc trong tương lai (ví dụ: kỳ nghỉ) và 'sich freuen über' cho sự việc đã hoặc đang xảy ra (ví dụ: món quà).",
+  "meaning": "Diễn tả cảm xúc vui mừng, phấn khởi của bản thân về một sự việc hoặc một người nào đó.",
+  "usage": "Thường đi kèm với giới từ 'auf' khi nói về sự việc trong tương lai (sắp xảy ra) hoặc 'über' khi nói về sự việc đã hoặc đang xảy ra.",
   "common_mistakes": [
-    "Nhầm lẫn giữa giới từ 'auf' (tương lai) và 'über' (hiện tại/quá khứ).",
-    "Quên chia động từ phản thân 'sich' (ví dụ: viết 'ich freue' thay vì 'ich freue mich')."
+    "Nhầm lẫn giữa 'auf' (tương lai) và 'über' (hiện tại/quá khứ).",
+    "Quên chia đại từ phản thân 'sich' phù hợp với chủ ngữ."
   ]
 }
 ```
 
 ### word-9 (word)
 
-đúng khuôn · 840 ms · 272/156 token · 0,00030 USD
+đúng khuôn · 885 ms · 284/106 token · 0,00023 USD
 
 Đầu vào:
 
@@ -230,19 +209,12 @@ Trả lời:
 Trả lời:
 
 ```json
-{
-  "meaning": "The word 'die Wolke' refers to a visible mass of condensed water vapor floating in the atmosphere, known as a cloud.",
-  "usage": "It is commonly used in weather reports or when describing the sky. People often use it with verbs like 'ziehen' (to move) or 'bedecken' (to cover) to describe weather conditions.",
-  "common_mistakes": [
-    "Confusing 'die Wolke' with 'der Nebel' (fog), which is located at ground level rather than in the sky.",
-    "Using 'die Wolke' to refer to digital cloud storage, where Germans typically use the English loanword 'die Cloud' instead."
-  ]
-}
+{"meaning":"A visible mass of condensed water vapor floating in the atmosphere.","usage":"It is commonly used when talking about the weather or describing the sky. It often appears with verbs like 'sehen' (to see) or 'ziehen' (to move/drift).","common_mistakes":["Confusing it with 'die Wolken' (plural form) when referring to multiple clouds.","Mistaking it for 'der Nebel' (fog), which is located at ground level rather than in the sky."]}
 ```
 
 ### word-10 (word)
 
-đúng khuôn · 1006 ms · 274/146 token · 0,00029 USD
+đúng khuôn · 822 ms · 286/144 token · 0,00029 USD
 
 Đầu vào:
 
@@ -255,17 +227,17 @@ Trả lời:
 ```json
 {
   "meaning": "To receive or obtain something, often used when someone is given an object, a gift, or a message.",
-  "usage": "It is frequently used in everyday situations like receiving a present (ein Geschenk bekommen) or an email (eine E-Mail bekommen). It is a direct transitive verb and does not require a preposition to indicate the object received.",
+  "usage": "It is frequently used in everyday situations like receiving a present or an email. It is often used with the dative case to indicate the recipient and can be combined with nouns like 'eine E-Mail' or 'ein Geschenk'.",
   "common_mistakes": [
-    "Confusing it with the English word 'become', which translates to 'werden' in German.",
-    "Using it to mean 'to fetch' or 'to pick up', where 'holen' or 'abholen' should be used instead."
+    "Confusing it with the English word 'become', which means 'werden' in German.",
+    "Using it incorrectly to mean 'to fetch' or 'to pick up', where 'holen' should be used instead."
   ]
 }
 ```
 
 ### word-11 (word)
 
-đúng khuôn · 845 ms · 271/163 token · 0,00031 USD
+đúng khuôn · 864 ms · 283/144 token · 0,00029 USD
 
 Đầu vào:
 
@@ -277,18 +249,18 @@ Trả lời:
 
 ```json
 {
-  "meaning": "A scheduled meeting or appointment with a person or at an office, usually for a specific purpose.",
-  "usage": "It is commonly used with the verbs 'haben' (to have) or 'vereinbaren' (to arrange). Germans frequently use it in professional or medical contexts, often paired with the preposition 'um' for time or 'bei' for a person.",
+  "meaning": "An appointment refers to a scheduled time for a meeting or a professional consultation.",
+  "usage": "It is frequently used in professional or formal contexts. It is commonly paired with verbs like 'haben' (to have), 'machen' (to make), or 'vereinbaren' (to arrange).",
   "common_mistakes": [
-    "Confusing 'Termin' with 'Zeit' (time), as 'Termin' specifically refers to a fixed appointment rather than the general concept of time.",
-    "Using 'einen Termin machen' instead of the more idiomatic 'einen Termin vereinbaren' or 'einen Termin ausmachen'."
+    "Confusing 'Termin' with 'Zeit' (time), as 'Termin' specifically implies a pre-arranged commitment rather than general time.",
+    "Using 'Termin' to refer to a social meeting with friends, where 'Treffen' is the more appropriate term."
   ]
 }
 ```
 
 ### word-12 (word)
 
-đúng khuôn · 720 ms · 276/124 token · 0,00026 USD
+đúng khuôn · 887 ms · 288/134 token · 0,00027 USD
 
 Đầu vào:
 
@@ -300,11 +272,11 @@ Trả lời:
 
 ```json
 {
-  "meaning": "Used to express a strong 'yes' when contradicting a negative statement or question (e.g., 'You are not coming?' - 'Yes, I am!').",
-  "usage": "It is used as a standalone response to negate a negative question or statement. It emphasizes that the opposite of what the speaker said is true.",
+  "meaning": "Used to express a positive response to a negative question or statement, meaning 'on the contrary' or 'yes, it is true'.",
+  "usage": "It is used to contradict a negative statement or to answer a negative question (e.g., 'Hast du kein Auto?' - 'Doch, ich habe ein Auto.') to confirm the opposite of what was suggested.",
   "common_mistakes": [
     "Confusing 'doch' with 'ja' when answering negative questions.",
-    "Using 'doch' in positive contexts where 'ja' is required."
+    "Using 'doch' as a direct translation for 'yes' in positive contexts."
   ]
 }
 ```
