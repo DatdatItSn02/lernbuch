@@ -1,13 +1,22 @@
 workflow: nhap-lernweb  job: nhap-lernweb  status: success
-commit: 54ed878728c22ab1dab999bf6b3bf0b82d75aae6  ref: main  run: 53081889835
+commit: 54ed878728c22ab1dab999bf6b3bf0b82d75aae6  ref: main  run: 53081979637
 
 
 ----- cuối log -----
-== app:nhap-lernweb ban-dich (ghi, nháp: khong), bản 20270101032021-54ed878
-Gói ban-dich: /home/lernbuch/lernbuch/releases/20270101032021-54ed878/database/data/ban-dich (trong mã nguồn; không đọc /home/lernbuch/lernbuch/shared/lernweb/lo-trinh)
-Đọc được: manh_vi 34.937
+Chép raw_v7 từ work/raw-lernweb (276ac15, 7763805 byte)
+Có 92 file trong raw_v7
+== app:nhap-lernweb bo-sung (ghi, nháp: khong), bản 20270101032021-54ed878
+Gói bo-sung: /home/lernbuch/lernbuch/releases/20270101032021-54ed878/database/data/lernweb-bo-sung.json (trong mã nguồn; không đọc /home/lernbuch/lernbuch/shared/lernweb/lo-trinh)
+Đọc được: cau_bat_dau 20 · bai_doc 13 · bai_nghe 17 · cau_nghe 68
+Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
 Đã ghi vào database:
-  Bản dịch tiếng Việt của nội dung tiếng Anh: mới 192, sửa 0, giữ nguyên 34.745
+  Bộ bài: mới 1, sửa 0, giữ nguyên 0
+  Câu bài tập: mới 20, sửa 0, giữ nguyên 0
+  Bài đọc: mới 13, sửa 0, giữ nguyên 0
+  Câu hỏi đọc: mới 13, sửa 0, giữ nguyên 0
+  Bài nghe (nháp tới khi có âm thanh): mới 17, sửa 0, giữ nguyên 0
+  Câu bài nghe: mới 68, sửa 0, giữ nguyên 0
+  cau_hoi_nghe: mới 17, sửa 0, giữ nguyên 0
 == app:soat-cap
 == A1
   Thẻ từ: tong 1.217 · nghia_vi 1.217 · nghia_en 1.217 · co_vi_du 1.217 · vi_du_vi 1.217 · vi_du_en 1.217 · cau_thieu_vi 0 · cau_thieu_en 0 · danh_tu 619 · co_meo 345 · co_anh 1.217 · danh_tu_chua_anh 0
