@@ -1,5 +1,5 @@
 workflow: lernweb-thu  job: nhap  status: success
-commit: df35b48d6d8720b274389ccd47ed70dfb1fd5523  ref: work/giai-thich  run: 53003932300
+commit: 54ed878728c22ab1dab999bf6b3bf0b82d75aae6  ref: work/dot-3  run: 53079236896
 
 ✔ Đạt với các gói đã chạy
 ✔ Đạt với các gói đã chạy
@@ -11,8 +11,8 @@ commit: df35b48d6d8720b274389ccd47ed70dfb1fd5523  ref: work/giai-thich  run: 530
 
 ----- cuối log -----
 raw_v7 từ work/raw-lernweb 276ac15: 92 file
-  2027_07_06_000001_cho_nhan_tu_tren_anh ......................... 6.97ms DONE
-  2027_07_13_000001_loi_giai_thich_ai ........................... 19.73ms DONE
+  2027_07_06_000001_cho_nhan_tu_tren_anh ........................ 31.16ms DONE
+  2027_07_13_000001_loi_giai_thich_ai ........................... 18.97ms DONE
 
 
    INFO  Seeding database.  
@@ -195,11 +195,24 @@ Cảnh báo: Bài nghe đọc bằng giọng có sẵn của máy người học
   Khối nối bài nghe: mới 0, sửa 288, giữ nguyên 0
   Bộ câu hỏi nối bài nghe: mới 0, sửa 72, giữ nguyên 0
 
+== bo-sung ==
+Gói bo-sung: /home/runner/work/lernbuch/lernbuch/database/data/lernweb-bo-sung.json (trong mã nguồn; không đọc /home/runner/work/_temp/lernweb)
+Đọc được: cau_bat_dau 20 · bai_doc 13 · bai_nghe 17 · cau_nghe 68
+Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
+Đã ghi vào database:
+  Bộ bài: mới 1, sửa 0, giữ nguyên 0
+  Câu bài tập: mới 20, sửa 0, giữ nguyên 0
+  Bài đọc: mới 13, sửa 0, giữ nguyên 0
+  Câu hỏi đọc: mới 13, sửa 0, giữ nguyên 0
+  Bài nghe (nháp tới khi có âm thanh): mới 17, sửa 0, giữ nguyên 0
+  Câu bài nghe: mới 68, sửa 0, giữ nguyên 0
+  cau_hoi_nghe: mới 17, sửa 0, giữ nguyên 0
+
 == ban-dich ==
 Gói ban-dich: /home/runner/work/lernbuch/lernbuch/database/data/ban-dich (trong mã nguồn; không đọc /home/runner/work/_temp/lernweb)
-Đọc được: manh_vi 34.745
+Đọc được: manh_vi 34.937
 Đã ghi vào database:
-  Bản dịch tiếng Việt của nội dung tiếng Anh: mới 34.745, sửa 0, giữ nguyên 0
+  Bản dịch tiếng Việt của nội dung tiếng Anh: mới 34.937, sửa 0, giữ nguyên 0
 
 == Tóm tắt ==
 +-----------+---------+-----+----------+-------+-------+------+------+
@@ -214,7 +227,8 @@ Gói ban-dich: /home/runner/work/lernbuch/lernbuch/database/data/ban-dich (trong
 | viet      | thiếu   | 0   | 0        | 0     | 0     | 0    |      |
 | noi       | thiếu   | 0   | 0        | 0     | 0     | 0    |      |
 | nghe      | xong    | 0   | 1        | 3617  | 360   | 0    |      |
-| ban-dich  | xong    | 0   | 0        | 34745 | 0     | 0    |      |
+| bo-sung   | xong    | 0   | 0        | 149   | 0     | 0    |      |
+| ban-dich  | xong    | 0   | 0        | 34937 | 0     | 0    |      |
 +-----------+---------+-----+----------+-------+-------+------+------+
 Gói thiếu file hoặc chưa đủ điều kiện: doc, viet, noi
 ✔ Đạt với các gói đã chạy
@@ -309,11 +323,24 @@ Cảnh báo: Bài nghe đọc bằng giọng có sẵn của máy người học
   Khối nối bài nghe: mới 0, sửa 0, giữ nguyên 288
   Bộ câu hỏi nối bài nghe: mới 0, sửa 0, giữ nguyên 72
 
+== bo-sung ==
+Gói bo-sung: /home/runner/work/lernbuch/lernbuch/database/data/lernweb-bo-sung.json (trong mã nguồn; không đọc /home/runner/work/_temp/lernweb)
+Đọc được: cau_bat_dau 20 · bai_doc 13 · bai_nghe 17 · cau_nghe 68
+Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
+Đã ghi vào database:
+  Bộ bài: mới 0, sửa 0, giữ nguyên 1
+  Câu bài tập: mới 0, sửa 0, giữ nguyên 20
+  Bài đọc: mới 0, sửa 0, giữ nguyên 13
+  Câu hỏi đọc: mới 0, sửa 0, giữ nguyên 13
+  Bài nghe (nháp tới khi có âm thanh): mới 0, sửa 0, giữ nguyên 17
+  Câu bài nghe: mới 0, sửa 0, giữ nguyên 68
+  cau_hoi_nghe: mới 0, sửa 0, giữ nguyên 17
+
 == ban-dich ==
 Gói ban-dich: /home/runner/work/lernbuch/lernbuch/database/data/ban-dich (trong mã nguồn; không đọc /home/runner/work/_temp/lernweb)
-Đọc được: manh_vi 34.745
+Đọc được: manh_vi 34.937
 Đã ghi vào database:
-  Bản dịch tiếng Việt của nội dung tiếng Anh: mới 0, sửa 0, giữ nguyên 34.745
+  Bản dịch tiếng Việt của nội dung tiếng Anh: mới 0, sửa 0, giữ nguyên 34.937
 
 == Tóm tắt ==
 +-----------+---------+-----+----------+-----+-----+-------+------+
@@ -328,7 +355,8 @@ Gói ban-dich: /home/runner/work/lernbuch/lernbuch/database/data/ban-dich (trong
 | viet      | thiếu   | 0   | 0        | 0   | 0   | 0     |      |
 | noi       | thiếu   | 0   | 0        | 0   | 0   | 0     |      |
 | nghe      | xong    | 0   | 1        | 0   | 0   | 3977  |      |
-| ban-dich  | xong    | 0   | 0        | 0   | 0   | 34745 |      |
+| bo-sung   | xong    | 0   | 0        | 0   | 0   | 149   |      |
+| ban-dich  | xong    | 0   | 0        | 0   | 0   | 34937 |      |
 +-----------+---------+-----+----------+-----+-----+-------+------+
 Gói thiếu file hoặc chưa đủ điều kiện: doc, viet, noi
 ✔ Đạt với các gói đã chạy
