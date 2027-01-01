@@ -38,4 +38,4 @@ Gói mới `bo-sung` (`GoiBoSung`), đọc `database/data/lernweb-bo-sung.json` 
   `GET nghe/{id}` có thêm `talk` (vai người học đóng, việc viết, câu mẫu) từ `goi-y-bai-hoc/nghe.json`.
 - So với file gốc: viết câu hỏi nghe bằng tiếng Đức, thêm lựa chọn sai thứ ba cho bài đọc và bài nghe, thêm người nói, bảng từ, và mọi bản dịch tiếng Anh.
 
-Ghi trên web thật: `bo-sung` rồi `ban-dich`, sau đó giọng (`tao` với `nguon=may-chu`, `chep`). Giao diện: việc 6 đến 8 của `docs/viec-giao-dien-goi-y-bai-hoc.md`.
+Đã ghi trên web thật 01/01/2027 (bản `54ed878`): `ban-dich` 192 mới, `bo-sung` đủ số; giọng: lượt tạo `53082124700`, 147 file, đã chép. Giao diện: việc 6 đến 8 của `docs/viec-giao-dien-goi-y-bai-hoc.md`.
