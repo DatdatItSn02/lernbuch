@@ -1,8 +1,8 @@
 workflow: ci  job: deploy  status: success
-commit: ee3fa1596b823ba4ea6c7d3effbd3bfd7749f100  ref: main  run: 53281336706
+commit: 02e7235f25f85b29774ee94cac9036b8b7891c7d  ref: main  run: 53290105589
 
-✔ Web đã chạy bản 20270102102337-ee3fa15 sau khoảng 0 giây
-✔ /up trả 200 (20270102102337-ee3fa15)
+✔ Web đã chạy bản 20270102114311-02e7235 sau khoảng 0 giây
+✔ /up trả 200 (20270102114311-02e7235)
 
 ----- cuối log -----
 ng composer/class-map-generator (1.9.0)
@@ -286,7 +286,7 @@ Generating optimized autoload files
 85 packages you are using are looking for funding.
 Use the `composer fund` command to find out more!
 
-added 305 packages in 4s
+added 305 packages in 3s
 
 > build
 > vite build
@@ -389,19 +389,19 @@ public/build/assets/main-BnFZBnOD.js                                          98
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 1.66s[39m
+[32m✓ built in 1.27s[39m
 APP_URL='https://35-198-247-83.sslip.io'
 DB_HOST='127.0.0.1'
 MAIL_MAILER='log'
--rw-r--r-- 1 runner runner 259M Jan  2 10:23 /tmp/20270102102337-ee3fa15.tgz
+-rw-r--r-- 1 runner runner 259M Jan  2 11:43 /tmp/20270102114311-02e7235.tgz
 Trước deploy: /up trả 200
-Bản đang chạy: 20270102090345-3d9a46d
-Dung lượng: 322M	releases/20270101032021-54ed878
+Bản đang chạy: 20270102102337-ee3fa15
 Dung lượng: 322M	releases/20270102090345-3d9a46d
+Dung lượng: 406M	releases/20270102102337-ee3fa15
 Dung lượng: 2.0G	shared
 Dung lượng: 32K	.
 Nhịp trong 10 phút qua: 10/10 (cần ít nhất 9).
-== Giải nén 20270102102337-ee3fa15
+== Giải nén 20270102114311-02e7235
 == Cập nhật .env (giữ APP_KEY cũ)
 == Sao lưu database (khi có migration mới, giữ 7 bản)
 Không có migration mới, không sao lưu
@@ -417,14 +417,14 @@ Không có migration mới, không sao lưu
 
    INFO  Caching framework bootstrap, configuration, and metadata.  
 
-  config ........................................................ 93.37ms DONE
-  events ......................................................... 2.10ms DONE
-  routes ........................................................ 73.22ms DONE
-  views ........................................................ 588.91ms DONE
-  blade-icons .................................................... 3.25ms DONE
-  filament ....................................................... 4.88ms DONE
+  config ........................................................ 47.53ms DONE
+  events ......................................................... 7.80ms DONE
+  routes ........................................................ 94.24ms DONE
+  views ........................................................ 878.74ms DONE
+  blade-icons .................................................... 3.31ms DONE
+  filament ....................................................... 4.78ms DONE
 
-== Đổi current sang 20270102102337-ee3fa15
+== Đổi current sang 20270102114311-02e7235
 
    INFO  Broadcasting queue restart signal.  
 
@@ -435,6 +435,6 @@ Cả thư mục nhà: 2.8G
 Database: 121.5M (126 bảng)
 Nội dung: 16064 thẻ, 510 chủ đề nhỏ, 216 bài ngữ pháp, 16494 câu bài tập, 935 động từ, 81798 file audio
 Sao lưu: 7 bản, 94.8 MB
-Xong: 20270102102337-ee3fa15
-✔ Web đã chạy bản 20270102102337-ee3fa15 sau khoảng 0 giây
-✔ /up trả 200 (20270102102337-ee3fa15)
+Xong: 20270102114311-02e7235
+✔ Web đã chạy bản 20270102114311-02e7235 sau khoảng 0 giây
+✔ /up trả 200 (20270102114311-02e7235)
