@@ -6,7 +6,7 @@ lượt; và người học phải biết là được dùng AI miễn phí **tr
 **Bản mẫu** (bảy khung, chạm từng khung để xem lớn): https://claude.ai/artifact/1ptV3pPrz1tDFYFopQq7sh
 
 **Người dùng 02/01/2027 14:19 chọn phương án 1**, thêm một ý: từ nào miễn phí thì bài **hiện ra sẵn, không phải bấm**, rồi đưa lên `main`. Phiên Nội dung làm luôn cả
-giao diện (chỉ lần này). **Đã dựng xong 02/01**, khác kế hoạch dưới đây ở bốn chỗ:
+giao diện (chỉ lần này). **Đã dựng xong, đã lên `main` và web thật 02/01/2027 (bản `3d9a46d`)**, xem ở vai khách: die Wolke hiện sẵn kèm nhãn; khác kế hoạch dưới đây ở bốn chỗ:
 
 1. Trang từ: bài đã lưu mở sẵn trong khung ngay dưới nghĩa, nhãn "Miễn phí" ở đầu khung; không có hàng bấm để mở. Nhãn chỉ có khi bài đã có từ lúc mở trang, không có ở bài vừa viết xong.
 2. Phiên học: thẻ có `ai_explained` thì trả lời xong (hay lật thẻ) là tự tải và hiện bài, không giành tiêu điểm; tải không được thì im lặng và còn nút để bấm.
