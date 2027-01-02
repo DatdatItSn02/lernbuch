@@ -97,6 +97,25 @@ describe('Bài đọc nhập (Đức–Anh đợt 4)', () => {
         expect(screen.getByRole('region', { name: 'Câu hỏi' })).toBeTruthy();
     });
 
+    it('bảng từ có chỗ tô: chỉ các chỗ đó chạm được ở cả chặng bài đọc lẫn câu hỏi, không tra mạng; lưu rồi mở lại vẫn là đã lưu', async () => {
+        const glossary = [
+            { de: 'der See', en: 'lake', focus: true },
+            { de: 'dabei haben', en: 'mang theo', head: 'dabei haben', mark: { p: 2, at: [[4, 7], [25, 30]], text: 'hat … dabei' }, card: { id: 4, starred: false } },
+        ];
+        const goi = await mo({ 'GET /api/v1/doc/7': () => ({ json: { data: { ...baiMau, glossary } } }), 'PUT /api/v1/the/4/so-tay': () => ({ json: { data: { starred: true } } }) });
+        sang(/^Bài đọc/);
+        const nhom = screen.getAllByRole('group', { name: 'Bấm vào một từ trong câu để tra nghĩa.' });
+        expect(nhom).toHaveLength(1);
+        expect(within(nhom[0]).getAllByRole('button')).toHaveLength(1);
+        fireEvent.click(within(nhom[0]).getByRole('button', { name: 'hat … dabei' }));
+        fireEvent.click(within(screen.getByRole('region', { name: 'Nghĩa của “dabei haben”' })).getByRole('button', { name: /^Lưu vào sổ tay/ }));
+        await waitFor(() => expect(goi.at(-1)?.method).toBe('PUT'));
+        sang(/^Câu hỏi/);
+        fireEvent.click(screen.getByRole('button', { name: 'hat … dabei' }));
+        expect(await within(screen.getByRole('region', { name: 'Nghĩa của “dabei haben”' })).findByRole('button', { name: /^Đã lưu vào sổ tay/ })).toBeTruthy();
+        expect(goi.some((g) => g.url.includes('/tra-chu'))).toBe(false);
+    });
+
     it('số câu ở tên chặng chỉ tính câu có chấm, không tính câu tự viết', async () => {
         await mo();
         expect(screen.getByRole('button', { name: `Câu hỏi · ${baiMau.questions.filter((q) => q.type !== 'open').length}` })).toBeTruthy();

@@ -131,7 +131,7 @@ describe('Chép chính tả', () => {
 
         fireEvent.click(screen.getByRole('button', { name: 'Bỏ qua câu này' }));
         expect(screen.getByText('Bạn đã bỏ qua câu này.')).toBeTruthy();
-        expect(screen.getByRole('group', { name: /bấm/i }).textContent).toBe('Ich hätte gern einen Kaffee.');
+        expect((await screen.findByRole('group', { name: /bấm/i })).textContent).toBe('Ich hätte gern einen Kaffee.');
         fireEvent.click(screen.getByRole('button', { name: 'Câu tiếp' }));
 
         go('danke schoen');

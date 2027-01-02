@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, Volume2 } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useLocation, useParams, useSearchParams } from 'react-router';
 import { CauBamDuoc } from '../../components/CauBamDuoc';
+import { CauToTu, type KhiSao } from '../../components/CauToTu';
 import { BiaLon } from '../../components/chuDe/BiaLon';
 import { CauHoiCaTrang } from '../../components/CauHoiCaTrang';
 import { CauHoiTungCau } from '../../components/CauHoiTungCau';
@@ -11,7 +12,7 @@ import { MayPhatCaBai, NutNgheCaBai, useNgheCaBai } from '../../components/nghe/
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { LoiApi } from '../../lib/api';
 import { bia, biaBaiDoc } from '../../lib/bia';
-import { apiDoc, type BaiDocChiTiet, type MucTuDoc } from '../../lib/doc';
+import { apiDoc, laMucTo, type BaiDocChiTiet, type MucTo, type MucTuDoc } from '../../lib/doc';
 import { MAN_HOC, useKhopMan } from '../../lib/khopMan';
 import { chiaTrang } from '../../lib/xepPhan';
 import { tiengDich } from '../../lib/soanMd';
@@ -41,7 +42,7 @@ export function BaiDoc() {
 }
 
 function TaiBai({ id }: { id: number }) {
-    const { duLieu, loi, taiLai } = useApi<{ data: BaiDocChiTiet }>(`/doc/${id}`);
+    const { duLieu, loi, taiLai, sua } = useApi<{ data: BaiDocChiTiet }>(`/doc/${id}`);
     const bai = duLieu?.data;
     useTitle(bai?.title ?? t('doc.tieuDe'));
 
@@ -59,7 +60,10 @@ function TaiBai({ id }: { id: number }) {
             </Sheet>
         );
     }
-    return <DocBai bai={bai} />;
+    // Lưu một từ vào sổ tay ngay trong bài: mọi chỗ tô của từ đó đổi theo
+    const khiSao: KhiSao = (the, starred) =>
+        sua((cu) => ({ ...cu, data: { ...cu.data, glossary: cu.data.glossary?.map((m) => (m.card?.id === the ? { ...m, card: { id: the, starred } } : m)) } }));
+    return <DocBai bai={bai} khiSao={khiSao} />;
 }
 
 type Chang = 'tu' | 'bai' | 'hoi';
@@ -70,7 +74,7 @@ type Sang = { doan: number; tu: number; den: number };
  * câu hỏi. Chặng nằm trên địa chỉ (?chang=). Máy tính: bài dài chia thành trang vừa màn, chặng câu hỏi có bài bên trái và mỗi lúc vài câu.
  * Điện thoại: chặng câu hỏi là bài với ngăn kéo từng câu.
  */
-function DocBai({ bai }: { bai: BaiDocChiTiet }) {
+function DocBai({ bai, khiSao }: { bai: BaiDocChiTiet; khiSao: KhiSao }) {
     const khach = useTaiKhoan().toi?.guest === true;
     const [daDoc, setDaDoc] = useState(bai.read);
     const [dangGhi, setDangGhi] = useState(false);
@@ -183,7 +187,7 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
                     <ChangTu bai={bai} ds={bai.glossary} khiVaoBai={() => sangChang('bai')} />
                 )}
                 {nay === 'bai' && (
-                    <ChangBai bai={bai} rong={rong}>
+                    <ChangBai bai={bai} rong={rong} khiSao={khiSao}>
                         <Nguon bai={bai} />
                         <div className="mt-6 flex flex-wrap items-center justify-end gap-2">
                             {!khach && (
@@ -206,7 +210,7 @@ function DocBai({ bai }: { bai: BaiDocChiTiet }) {
                     ) : (
                         <div data-hai-khung hidden={nay !== 'hoi'} className={nay === 'hoi' ? 'md:grid md:grid-cols-[minmax(0,1fr)_minmax(19rem,1fr)] lg:min-h-[min(38rem,calc(100dvh-14rem))]' : ''}>
                             <article aria-label={bai.title} className="min-w-0 px-5 py-5 lg:border-r lg:border-line lg:px-6">
-                                <CacTrang doan={bai.paragraphs} tru={300} rong={rong} sang={sang} />
+                                <CacTrang doan={bai.paragraphs} tu={bai.glossary} khiSao={khiSao} tru={300} rong={rong} sang={sang} />
                             </article>
                             <KhungHoi
                                 {...(rong ? { tran: true } : { kin: true })}
@@ -261,7 +265,7 @@ function ChangTu({ bai, ds, khiVaoBai }: { bai: BaiDocChiTiet; ds: MucTuDoc[]; k
 }
 
 /** Chặng đọc bài: nút nghe cả bài; đang nghe thì câu đang đọc tô sáng, tự lật sang trang có câu đó, máy phát nằm ở đáy. */
-function ChangBai({ bai, rong, children }: { bai: BaiDocChiTiet; rong: boolean; children: ReactNode }) {
+function ChangBai({ bai, rong, khiSao, children }: { bai: BaiDocChiTiet; rong: boolean; khiSao: KhiSao; children: ReactNode }) {
     const cau = useMemo(() => cauCuaBaiDoc(bai.paragraphs), [bai.paragraphs]);
     const may = useNgheCaBai(cau.map((c) => c.text));
     const { dangPhat, daPhat } = may;
@@ -275,7 +279,7 @@ function ChangBai({ bai, rong, children }: { bai: BaiDocChiTiet; rong: boolean; 
                 <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
                     <NutNgheCaBai may={may} nhan={t('nghe.ngheBaiDoc')} />
                 </div>
-                <CacTrang doan={bai.paragraphs} tru={bai.intro ? 410 : 350} rong={rong} sang={sang} theoGiong phim />
+                <CacTrang doan={bai.paragraphs} tu={bai.glossary} khiSao={khiSao} tru={bai.intro ? 410 : 350} rong={rong} sang={sang} theoGiong phim />
                 {children}
             </div>
             <MayPhatCaBai may={may} />
@@ -289,8 +293,10 @@ const laTieuDePhu = (d: string) => d.startsWith('## ');
 /**
  * Thân bài. Máy tính: đo từng đoạn rồi chia thành trang vừa phần còn lại của màn (tru: phần đã có thứ khác, px), lật bằng nút hay phím ← →;
  * câu chứng minh ở trang nào thì lật tới trang đó. Điện thoại: cả bài nối liền. Chưa đo được thì hiện cả bài.
+ * Bảng từ có chỗ tô (mark) thì chỉ các chỗ đó chạm được; bài không có chỗ nào thì chữ nào có nghĩa cũng bấm được.
  */
-function CacTrang({ doan, tru, rong, sang, phim = false, theoGiong = false }: { doan: string[]; tru: number; rong: boolean; sang?: Sang | null; phim?: boolean; /** sang là câu đang nghe: chỉ cuộn khi câu ra khỏi màn, giữ ở giữa. */ theoGiong?: boolean }) {
+function CacTrang({ doan, tu, khiSao, tru, rong, sang, phim = false, theoGiong = false }: { doan: string[]; tu?: MucTuDoc[]; khiSao?: KhiSao; tru: number; rong: boolean; sang?: Sang | null; phim?: boolean; /** sang là câu đang nghe: chỉ cuộn khi câu ra khỏi màn, giữ ở giữa. */ theoGiong?: boolean }) {
+    const to: MucTo[] = (tu ?? []).filter(laMucTo);
     const than = useRef<HTMLDivElement>(null);
     const [trang, datTrang] = useState<number[][] | null>(null);
     const [chon, datChon] = useState<{ i: number; theo: Sang | null }>({ i: 0, theo: null });
@@ -343,7 +349,11 @@ function CacTrang({ doan, tru, rong, sang, phim = false, theoGiong = false }: { 
                         </h2>
                     ) : (
                         <div key={k} data-doan={k}>
-                            <CauBamDuoc cau={doan[k]} className="block" sang={sang?.doan === k ? [sang.tu, sang.den] : undefined} />
+                            {to.length > 0 ? (
+                                <CauToTu cau={doan[k]} to={to.filter((m) => m.mark.p === k)} sang={sang?.doan === k ? [sang.tu, sang.den] : undefined} khiSao={khiSao} />
+                            ) : (
+                                <CauBamDuoc cau={doan[k]} className="block" sang={sang?.doan === k ? [sang.tu, sang.den] : undefined} />
+                            )}
                         </div>
                     ),
                 )}

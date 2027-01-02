@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Support\Doc\BaiDoc;
+use App\Support\Doc\TuKho;
 use App\Support\LuyenTap\BaiTap;
 use App\Support\LuyenTap\DongTu;
 use App\Support\LuyenTap\NguPhap;
@@ -162,6 +163,10 @@ final class NoiDungDoc
             foreach (self::mang($b->glossary) as $m) {
                 if (is_array($m) && is_string($m['de'] ?? null)) {
                     yield self::cau($m['de']);
+                }
+                // Chỗ tô trong bài: thẻ nghĩa đọc chữ đầu thẻ, bỏ dấu "…" (boChamLung ở lib/doc.ts)
+                if (is_array($m) && isset($m['mark']) && is_string($m['de'] ?? null)) {
+                    yield self::cau(str_replace(TuKho::NOI, ' ', TuKho::dau($m['de'])));
                 }
             }
         }

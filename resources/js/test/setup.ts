@@ -2,6 +2,7 @@ import { cleanup, configure } from '@testing-library/react';
 import { afterEach, beforeEach, vi } from 'vitest';
 import { boTheChoTest } from '../app/lib/amThanh';
 import { datThuMucGiong } from '../app/lib/giongDoc';
+import { quenCoNghia } from '../app/lib/coNghia';
 import { datLaiMangChoTest } from '../app/lib/mang';
 import { quenDaTai } from '../app/lib/useApi';
 
@@ -23,6 +24,7 @@ if (coTrinhDuyet) {
 beforeEach(() => {
     // Bản nhớ dữ liệu đã tải của useApi nằm ở cấp module: xoá để test này không thấy dữ liệu của test trước
     quenDaTai();
+    quenCoNghia();
     datLaiMangChoTest();
     if (coTrinhDuyet) window.localStorage.clear();
     // Trang của test chưa có bộ giọng: mọi chữ đọc bằng giọng của máy, trừ khi test đặt thư mục

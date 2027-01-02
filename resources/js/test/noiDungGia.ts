@@ -1,7 +1,13 @@
 // Nội dung giả cho test màn hình nội dung: cùng dạng với API /api/v1 (và cùng số liệu với NoiDungThuSeeder phía PHP).
 import type { HomNayData, PhienHoc, TheHoc } from '../app/lib/hoc';
 import type { CayChuDe, DemCap, KetQuaTra, MucLichSu, TheChiTiet, TheSoTay, TheTomTat, TrangChuDe } from '../app/lib/noiDung';
+import { tachChu } from '../app/lib/tachChu';
 import { giaApi, type LanGoi, type Tuyen } from './fakeApi';
+
+/** GET /tra-chu/co-nghia trả mọi chữ đều có nghĩa. */
+export const coNghiaHet: Tuyen = (_b, u) => ({
+    json: { data: u.searchParams.getAll('cau[]').map((c) => tachChu(c).filter((p) => p.laTu).map((_, i) => i)) },
+});
 
 type TheMau = TheTomTat & { capThap: number; capCao: number; chuDe: string };
 
@@ -222,6 +228,7 @@ export function giaNoiDung(doi: Record<string, Tuyen> = {}): LanGoi[] {
         'GET /api/v1/tra-tu': (_b, u) => ({ json: ketQuaTra(u.searchParams.get('q') ?? '') }),
         'GET /api/v1/tra-tu/lich-su': () => ({ json: { data: LICH_SU } }),
         'POST /api/v1/tra-tu/lich-su': () => ({ status: 201, json: { data: { id: 40 } } }),
+        'GET /api/v1/tra-chu/co-nghia': coNghiaHet,
         'GET /api/v1/tra-chu': (_b, u) => {
             const chu = (u.searchParams.get('chu') ?? '').toLowerCase().replace(/[^\p{L}-]/gu, '');
             const ds = CAC_THE.filter((th) => th.word.toLowerCase() === chu || th.forms?.toLowerCase().split(/[\s·]+/).includes(chu));

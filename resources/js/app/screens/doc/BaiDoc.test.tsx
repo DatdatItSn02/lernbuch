@@ -73,7 +73,7 @@ describe('Bài đọc: một bài', () => {
         expect(screen.getByText('Anna kauft ein.')).toBeTruthy();
         // Người dùng 30/12 14:29: bỏ dòng dặn, chữ trong bài vẫn bấm được
         expect(screen.queryByText('Bấm vào một từ để tra nghĩa.')).toBeNull();
-        const doan = screen.getAllByRole('group', { name: 'Bấm vào một từ trong câu để tra nghĩa.' });
+        const doan = await screen.findAllByRole('group', { name: 'Bấm vào một từ trong câu để tra nghĩa.' });
         expect(doan).toHaveLength(2);
         fireEvent.click(within(doan[1]).getByRole('button', { name: 'Brötchen' }));
         expect(await screen.findByRole('region', { name: 'Nghĩa của “Brötchen”' })).toBeTruthy();
@@ -153,7 +153,7 @@ describe('Bài đọc: một bài', () => {
         await screen.findByRole('heading', { level: 1, name: 'Im Supermarkt' });
         await waitFor(() => expect(goi.some((g) => g.url === '/api/v1/toi')).toBe(true));
         expect(screen.queryByRole('button', { name: 'Đánh dấu đã đọc' })).toBeNull();
-        const doan = screen.getAllByRole('group', { name: 'Bấm vào một từ trong câu để tra nghĩa.' });
+        const doan = await screen.findAllByRole('group', { name: 'Bấm vào một từ trong câu để tra nghĩa.' });
         fireEvent.click(within(doan[1]).getByRole('button', { name: 'Brötchen' }));
         const bang = await screen.findByRole('region', { name: 'Nghĩa của “Brötchen”' });
         await waitFor(() => expect(within(bang).getByRole('link')).toBeTruthy());
@@ -166,7 +166,7 @@ describe('Bài đọc: một bài', () => {
         expect(nutKiem().disabled).toBe(true);
         expect(screen.queryByText('Was findet Anna nicht?')).toBeNull();
         await lamCau(chonO('Brot'), false);
-        expect(goi.at(-1)).toMatchObject({ url: '/api/v1/doc/5/kiem-cau', body: { question_id: 11, choice: 'Brot' } });
+        expect(goi.filter((g) => g.method === 'POST').at(-1)).toMatchObject({ url: '/api/v1/doc/5/kiem-cau', body: { question_id: 11, choice: 'Brot' } });
         expect(within(screen.getByRole('region', { name: 'Câu hỏi' })).getByRole('status').textContent).toBe('Đúng');
         await waitFor(() => expect(document.activeElement?.textContent).toBe('Câu tiếp'));
         expect(screen.getAllByRole('radio').every((r) => (r as HTMLInputElement).disabled)).toBe(true);
@@ -177,7 +177,7 @@ describe('Bài đọc: một bài', () => {
         await lamCau(chonO('das Brot'), false);
         expect(within(screen.getByRole('region', { name: 'Câu hỏi' })).getByRole('status').textContent).toBe('Chưa đúng');
         expect([...document.querySelectorAll<HTMLElement>('[data-lc]')].map((x) => x.dataset.lc)).toEqual(['sai', 'dung']);
-        expect(within(screen.getByRole('region', { name: 'Câu hỏi' })).getByRole('group', { name: 'Bấm vào một từ trong câu để tra nghĩa.' })).toBeTruthy();
+        expect(await within(screen.getByRole('region', { name: 'Câu hỏi' })).findByRole('group', { name: 'Bấm vào một từ trong câu để tra nghĩa.' })).toBeTruthy();
         expect(nopDuoc(goi)).toEqual([]);
         fireEvent.click(screen.getByRole('button', { name: 'Xem kết quả' }));
 

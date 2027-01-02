@@ -253,6 +253,7 @@ export const vi = {
         demTren: '{n}/{m} từ',
     },
     doc: {
+        nguyenMau: 'Nguyên mẫu: {tu}',
         cauThu: 'Câu {i}/{n}',
         ketQuaNgan: 'Kết quả',
         cauDung: 'câu đúng',

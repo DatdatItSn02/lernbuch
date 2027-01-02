@@ -52,6 +52,25 @@ test('bài đọc nhập: mục tiêu, bảng từ, sáu dạng câu, nộp, xem
     await expect(page.getByRole('heading', { level: 2, name: 'Am See' })).toBeVisible();
     await kiem(page, info, 'bai');
 
+    // 02/01/2027: chỉ từ khó được tô và chạm được; thẻ nghĩa lấy từ bảng từ của bài, không gọi mạng
+    const than = page.getByRole('article', { name: 'Ein Tag am See' });
+    const to = than.locator('[data-to][role="button"]');
+    await expect(to).toHaveCount(4);
+    const tra: string[] = [];
+    page.on('request', (r) => r.url().includes('/tra-chu') && tra.push(r.url()));
+    await than.getByText('dabei', { exact: true }).click();
+    const theNghia = page.getByRole('region', { name: 'Nghĩa của “dabei haben”' });
+    await expect(theNghia).toBeVisible();
+    await expect(than.getByRole('button', { name: 'hat … dabei' })).toHaveAttribute('aria-expanded', 'true');
+    await kiem(page, info, 'tu-kho');
+    await page.keyboard.press('Escape');
+    await expect(theNghia).toHaveCount(0);
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('Space');
+    await expect(page.getByRole('region', { name: 'Nghĩa của “treffen”' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    expect(tra).toEqual([]);
+
     await moCauHoi(page);
     const khung = page.getByRole('region', { name: 'Câu hỏi', exact: true });
     const caTrang = await laCaTrang(page);

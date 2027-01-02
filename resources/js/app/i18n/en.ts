@@ -256,6 +256,7 @@ export const en: TuDien = {
         demTren: '{n}/{m} words',
     },
     doc: {
+        nguyenMau: 'Base form: {tu}',
         cauThu: 'Question {i}/{n}',
         ketQuaNgan: 'Result',
         cauDung: 'correct',

@@ -69,8 +69,20 @@ export type KetQuaCauDoc = {
     pairs?: [string, string][];
 };
 
-/** Một mục bảng từ của bài: focus là từ trọng tâm. */
-export type MucTuDoc = { de: string; en: string; def?: string; focus?: boolean };
+/** Chỗ tô trong bài: đoạn thứ p của paragraphs, các mảnh [đầu, cuối) theo ký tự trong đoạn, chữ trong bài. */
+export type ChoTo = { p: number; at: [number, number][]; text: string };
+
+/**
+ * Một mục bảng từ của bài: focus là từ trọng tâm. Mục được tô trong bài có mark và head (chữ đầu thẻ nghĩa), base khi nguyên mẫu khác chữ trong bài,
+ * card khi từ điển có đúng từ đó.
+ */
+export type MucTuDoc = { de: string; en: string; def?: string; focus?: boolean; mark?: ChoTo; head?: string; base?: string; card?: { id: number; starred: boolean } };
+export type MucTo = MucTuDoc & { mark: ChoTo; head: string };
+
+export const laMucTo = (m: MucTuDoc): m is MucTo => m.mark !== undefined && m.head !== undefined;
+
+/** Chữ để đọc thành tiếng: "bleiben … stecken" → "bleiben stecken" (máy chủ xuất cùng chữ này cho giọng tạo sẵn, NoiDungDoc::baiDoc). */
+export const boChamLung = (head: string) => head.replace(/\s*…\s*/g, ' ').trim();
 
 export type BaiDocChiTiet = Omit<BaiDocTomTat, 'questions'> & {
     intro: string | null;

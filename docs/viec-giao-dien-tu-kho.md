@@ -57,3 +57,11 @@ Bài tự tạo ở quản trị, lời thoại (`screens/nghe/LoiThoai.tsx`), c
 - Vitest: chữ ngoài chỗ tô không phải nút; chạm mảnh thứ hai của cụm cũng mở đúng thẻ và cả hai mảnh đổi màu; không có lời gọi `/tra-chu`; có và không có `base`, `card`, `def`; khách không thấy nút lưu; mũi tên nhảy giữa chỗ tô; `glossary` cũ không có `mark` (bản nhớ trong máy) không vỡ màn; câu không có chỗ tô dùng `co-nghia`, lỗi mạng thì im lặng. Sửa các ca của `CauBamDuoc.test.tsx`, `BaiDoc.test.tsx`, `BaiDocLernweb.test.tsx` đang bấm chữ bất kỳ.
 - e2e `doc-lernweb.spec.ts`: bài mẫu `lesen-a1-01` có bốn chỗ tô, một cụm tách "hat … dabei" (`tests/fixtures/lernweb/lesen/tu-kho.json`); chụp cả bản tối, 320px, tiếng Anh.
 - Soát sáu câu ở `DESIGN.md`. Đưa lên `main` thì hỏi người dùng.
+
+## Đã làm (02/01/2027, nhánh `work/may-ao`)
+
+- **Việc 1, 2**: `components/CauToTu.tsx` (đoạn có chỗ tô và thẻ nghĩa `TheTuKho`), tách khỏi `CauBamDuoc` vì hai bên khác nhau ở mọi bước, kể cả việc gọi mạng. Khung thẻ, cách đóng, chỗ đặt dùng chung: `components/KhungTheChu.tsx`. Lưu vào sổ tay thì mọi chỗ tô của từ đó trong bài đổi theo.
+- **Việc 3**: `lib/coNghia.ts` gộp các câu đang hiện vào một lần gọi, nhớ tới khi tải lại app; đoạn dài hơn 600 ký tự cắt khúc theo chữ; địa chỉ không quá 6.000 ký tự vì Apache từ chối địa chỉ hơn 8 KB. Lời thoại xin trước cả bài, để đổi câu không phải chờ.
+- **Khác kế hoạch**: khách vẫn có link mở thẻ từ (như thẻ tra cũ), chỉ không có nút lưu. Mũi tên đi giữa các chỗ tô của một đoạn, sang đoạn khác bằng Tab (như trước).
+- **Giọng đọc**: nút nghe đọc `head` bỏ dấu "…". `NoiDungDoc::baiDoc` xuất thêm chữ này; file mới có sau khi chạy `giong-doc` `tao` rồi `chep`, chưa có thì giọng của máy đọc.
+- **Chưa đụng**: câu ở trang giới thiệu "Trong bài đọc, chạm từ nào là thấy nghĩa của từ đó." nay không còn đúng hẳn; trang này chỉ sửa khi người dùng nói.

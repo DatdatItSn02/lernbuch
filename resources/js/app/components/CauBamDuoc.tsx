@@ -1,30 +1,19 @@
-import { X } from 'lucide-react';
-import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from 'react';
+import { useCallback, useId, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from 'react';
 import { DongDang } from './Article';
 import { AudioButton } from './AudioButton';
 import { HinhSao } from './HinhSao';
+import { choDuoi, KhungTheChu, type ChoThe } from './KhungTheChu';
 import { LinkThe } from './LinkThe';
 import { api } from '../lib/api';
+import { useCoNghia } from '../lib/coNghia';
 import { cacNghiaHien } from '../lib/luyen';
 import type { SoTay, TheTomTat } from '../lib/noiDung';
 import { rung } from '../lib/rung';
+import { tachChu } from '../lib/tachChu';
 import { quenDaTai, useApi } from '../lib/useApi';
 import { useStore } from '../state/store';
 import { useTaiKhoan } from '../state/taiKhoan';
 import { t } from '../i18n';
-
-/** Tách câu thành chữ (bấm được) và phần xen giữa (khoảng trắng, dấu câu). Chữ gồm cả dấu nối và lược: "geht's", "E-Mail". */
-export function tachChu(cau: string): { chu: string; laTu: boolean }[] {
-    const ra: { chu: string; laTu: boolean }[] = [];
-    let cuoi = 0;
-    for (const m of cau.matchAll(/[\p{L}\p{M}\p{N}]+(?:['’-][\p{L}\p{M}\p{N}]+)*/gu)) {
-        if (m.index > cuoi) ra.push({ chu: cau.slice(cuoi, m.index), laTu: false });
-        ra.push({ chu: m[0], laTu: true });
-        cuoi = m.index + m[0].length;
-    }
-    if (cuoi < cau.length) ra.push({ chu: cau.slice(cuoi), laTu: false });
-    return ra;
-}
 
 /** Chữ thứ i của câu đứng đầu câu: đầu đoạn, hoặc sau . ! ? : (viết hoa ở đó không nói lên là tên riêng). */
 const oDauCau = (phan: { chu: string }[], i: number) => /(^|[.!?:]["“”„»«\s–-]*)$/u.test(
@@ -40,14 +29,15 @@ const dinhTruoc = (chu: string) => /(?:^|\s)([^\s\p{L}\p{N}]+)$/u.exec(chu)?.[1]
 /** Phần dấu câu dính liền sau một chữ: ". " → ".". */
 const dinhSau = (chu: string) => /^\S*/.exec(chu)![0];
 
-/** Bề rộng thẻ tra (px) khi khung đủ chỗ. */
-const RONG_THE = 352;
-type DangTra = { i: number; tren: number; trai: number };
+type DangTra = { i: number } & ChoThe;
 
 /**
  * Câu tiếng Đức bấm từng chữ để tra (GET /tra-chu). Cả câu là một điểm dừng Tab; mũi tên trái/phải đi giữa các chữ,
  * Enter hay Space để tra. Giao diện L đợt 18d: thẻ nghĩa nổi ngay dưới chữ; đóng khi bấm ra ngoài, Esc, cuộn đi xa.
  * sauCau (vd bản dịch) nằm ngay dưới câu.
+ *
+ * 02/01/2027: chỉ chữ có nghĩa mới bấm được (GET /tra-chu/co-nghia); chưa biết hay mất mạng thì cả câu là chữ thường. Bài đọc có chỗ tô chọn
+ * sẵn thì dùng CauToTu.
  */
 export function CauBamDuoc({ cau, className = '', sauCau, sang, chuDauLon = false }: { cau: string; className?: string; sauCau?: ReactNode; sang?: [number, number]; /** Đợt 18c: chữ cái đầu cao hai dòng (đoạn mở bài đọc). */ chuDauLon?: boolean }) {
     const phan = tachChu(cau);
@@ -57,9 +47,11 @@ export function CauBamDuoc({ cau, className = '', sauCau, sang, chuDauLon = fals
     const trongSang = (i: number) => sang !== undefined && dau[i] < sang[1] && dau[i] + phan[i].chu.length > sang[0];
     // Tô như bút dạ quang chạy từ trái sang phải trong 0,7 giây: chữ sau bắt đầu muộn hơn
     const tre = (i: number) => ({ animationDelay: `${Math.round((550 * Math.max(0, dau[i] - sang![0])) / (sang![1] - sang![0]))}ms` });
-    const tu = phan.flatMap((p, i) => (p.laTu ? [i] : []));
+    const coNghia = useCoNghia(cau);
+    const tu = phan.flatMap((p, i) => (p.laTu ? [i] : [])).filter((_, k) => coNghia?.has(k));
     const [chon, setChon] = useState<DangTra | null>(null);
-    const [dungO, setDungO] = useState(tu[0] ?? 0);
+    const [nho, setDungO] = useState(-1);
+    const dungO = tu.includes(nho) ? nho : tu[0];
     const nhom = useRef<HTMLSpanElement>(null);
     const panelId = useId();
 
@@ -93,8 +85,7 @@ export function CauBamDuoc({ cau, className = '', sauCau, sang, chuDauLon = fals
 
     const bam = (i: number, nut: HTMLButtonElement) => {
         if (chon?.i === i) return setChon(null);
-        const khung = nut.offsetParent instanceof HTMLElement ? nut.offsetParent.clientWidth : 0;
-        setChon({ i, tren: nut.offsetTop + nut.offsetHeight + 6, trai: Math.max(0, Math.min(nut.offsetLeft, khung - Math.min(khung, RONG_THE))) });
+        setChon({ i, ...choDuoi(nut) });
     };
     const dong = useCallback((veChu: boolean) => {
         setChon((c) => {
@@ -112,7 +103,7 @@ export function CauBamDuoc({ cau, className = '', sauCau, sang, chuDauLon = fals
                             {phan[0].chu.charAt(0)}
                         </span>
                     )}
-                    <span ref={nhom} role="group" aria-label={t('theTu.bamChu')} onKeyDown={diChuyen} lang="de">
+                    <span ref={nhom} {...(tu.length > 0 && { role: 'group', 'aria-label': t('theTu.bamChu') })} onKeyDown={diChuyen} lang="de">
                         {phan.map((p, i) => {
                             if (!p.laTu) {
                                 // Dấu câu dính liền chữ trước đã vẽ cùng chữ đó
@@ -122,7 +113,10 @@ export function CauBamDuoc({ cau, className = '', sauCau, sang, chuDauLon = fals
                             }
                             const dinh = phan[i + 1] ? dinhSau(phan[i + 1].chu) : '';
                             const truoc = i > 0 ? dinhTruoc(phan[i - 1].chu) : '';
-                            const nut = (
+                            const dauLon = chuDauLon && i === 0;
+                            const nut = !tu.includes(i) && !dauLon ? (
+                                manh(i, p.chu)
+                            ) : (
                                 <button
                                     key={i}
                                     type="button"
@@ -190,40 +184,8 @@ function TheTraChu({
     const { settings } = useStore();
     const { duLieu, loi, sua } = useApi<KetQuaTraChu>(`/tra-chu?chu=${encodeURIComponent(chu)}${dauCau ? '&dau_cau=1' : ''}`);
     const khach = useTaiKhoan().toi?.guest === true;
-    const the = useRef<HTMLDivElement>(null);
     const ds = duLieu?.data;
     const { kind, lemma, note } = duLieu?.meta ?? { kind: 'ok', lemma: null, note: null };
-
-    useEffect(() => {
-        const ngoai = (e: PointerEvent) => {
-            const o = e.target as Node;
-            if (!the.current?.contains(o) && !nhom.current?.contains(o)) onDong(false);
-        };
-        // Bắt trước các phím tắt của màn (Esc của Chép chính tả là gõ lại)
-        const phim = (e: globalThis.KeyboardEvent) => {
-            if (e.key !== 'Escape') return;
-            e.stopPropagation();
-            onDong(true);
-        };
-        const doiCo = () => onDong(false);
-        document.addEventListener('pointerdown', ngoai);
-        document.addEventListener('keydown', phim, true);
-        window.addEventListener('resize', doiCo);
-        return () => {
-            document.removeEventListener('pointerdown', ngoai);
-            document.removeEventListener('keydown', phim, true);
-            window.removeEventListener('resize', doiCo);
-        };
-    }, [nhom, onDong]);
-
-    // Thẻ nằm thấp quá mép màn thì cuộn vừa đủ thấy; sau đó người học cuộn quá 80px thì đóng
-    useEffect(() => {
-        the.current?.scrollIntoView?.({ block: 'nearest' });
-        const luc = window.scrollY;
-        const cuon = () => Math.abs(window.scrollY - luc) > 80 && onDong(false);
-        window.addEventListener('scroll', cuon, { passive: true });
-        return () => window.removeEventListener('scroll', cuon);
-    }, [ds, onDong]);
 
     // G5 tuần 5: đánh sao ngay trong bảng tra (như batSao ở màn Tra từ); lỗi thì trả lại như cũ
     const batSao = async (the: TheTomTat) => {
@@ -242,22 +204,7 @@ function TheTraChu({
     const bao = loi ? t('theTu.traChuLoi', { chu }) : !ds ? t('theTu.traChuDangTra', { chu }) : ds.length > 0 ? null : t(kind === 'name' ? 'theTu.traChuTenRieng' : 'theTu.traChuKhongCo', { chu });
 
     return (
-        <div
-            ref={the}
-            id={id}
-            role="region"
-            aria-label={t('theTu.traChuCua', { chu })}
-            style={{ top: cho.tren, left: cho.trai, width: `min(100%, ${RONG_THE}px)` }}
-            className="absolute z-10 scroll-mt-20 scroll-mb-24 rounded-lg bg-box px-4 pt-3 pb-4 font-sans text-body font-normal text-on-box shadow-raised"
-        >
-            <button
-                type="button"
-                onClick={() => onDong(true)}
-                aria-label={t('theTu.traChuDong')}
-                className="float-right -mt-1 -mr-2 flex size-11 items-center justify-center rounded-md text-on-box/80 hover:bg-on-box/10 hover:text-on-box"
-            >
-                <X size={18} aria-hidden="true" />
-            </button>
+        <KhungTheChu id={id} ten={t('theTu.traChuCua', { chu })} cho={cho} nhom={nhom} onDong={onDong} doi={ds}>
             <p aria-live="polite" className={bao ? 'py-1.5' : 'sr-only'}>
                 {bao ?? t('theTu.traChuCua', { chu })}
             </p>
@@ -308,6 +255,6 @@ function TheTraChu({
                     ))}
                 </ul>
             )}
-        </div>
+        </KhungTheChu>
     );
 }

@@ -10,6 +10,7 @@ import { Sheet } from '../../components/Shell';
 import { DangTai, LoiTai } from '../../components/TaiNoiDung';
 import { useAnDieuHuong } from '../../lib/banPhim';
 import { useDoc, useMocVaoMay } from '../../lib/docDong';
+import { xinCoNghia } from '../../lib/coNghia';
 import { cauDangPhat, type BaiNgheChiTiet } from '../../lib/nghe';
 import { tiengDich } from '../../lib/soanMd';
 import { tenBaiNghe } from '../../lib/theoChuong';
@@ -82,6 +83,10 @@ function Xem({ bai }: { bai: BaiNgheChiTiet }) {
     const { nay, onDoc } = useDoc({ cau, may, dangPhat, tocDo });
     useMocVaoMay(may, trangThai, tocDo);
     useAnDieuHuong('thu');
+    // Câu đang phát đổi liên tục: biết trước chữ nào có nghĩa để khỏi chờ ở từng câu
+    useEffect(() => {
+        if (coMoc) cau.forEach((c) => void xinCoNghia(c.text));
+    }, [cau, coMoc]);
 
     const phatCau = (i: number, lapCau = lap) => {
         const c = cau[i];

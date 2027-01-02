@@ -124,7 +124,7 @@ it('xuất ngữ pháp, động từ, ảnh mỗi ngày: chỉ nội dung đang 
 
 it('30/12 xuất bài đọc kèm bảng từ, bài mẫu viết, câu bài tập, lời mở của khoá học; nội dung nháp, câu mở, trắc nghiệm không chỗ trống thì không', function () {
     $this->artisan('app:nhap-lernweb', ['goi' => 'khoa-hoc', 'nguon' => base_path('tests/fixtures/lernweb'), '--ghi' => true])->assertExitCode(0)->run();
-    taoBaiDoc(['glossary' => json_encode([['de' => 'der Supermarkt', 'en' => 'supermarket'], ['en' => 'hỏng']])], "Anna kauft ein.\n\nSie geht.");
+    taoBaiDoc(['glossary' => json_encode([['de' => 'der Supermarkt', 'en' => 'supermarket'], ['en' => 'hỏng'], ['de' => 'kaufte ... ein', 'en' => 'bought', 'mark' => ['p' => 0]]])], "Anna kauft ein.\n\nSie geht.");
     taoBaiDoc(['status' => 'draft'], 'Das ist geheim.');
     taoDeViet(['sample' => 'Liebe Lena, komm bitte!']);
     taoDeViet(['sample' => 'Auch das ist geheim.', 'status' => 'draft']);
@@ -140,7 +140,7 @@ it('30/12 xuất bài đọc kèm bảng từ, bài mẫu viết, câu bài tậ
     $bt = $dong->where('k', 'bt');
 
     expect($dong->where('k', 'bai')->pluck('d')->all())->toBe([['Anna kauft ein.', 'Sie geht.']])
-        ->and(giongChu($dong->all()))->toContain('der Supermarkt')->toContain('Trotz des Regens ging er.')
+        ->and(giongChu($dong->all()))->toContain('der Supermarkt')->toContain('kaufte ein')->toContain('Trotz des Regens ging er.')
         ->and(giongChu($dong->all(), 'mau'))->toContain('Liebe Lena, komm bitte!')->not->toContain('Auch das ist geheim.')
         ->and($bt->pluck('p')->all())->toContain('Ich ____ müde.')->toContain('Er kommt ____ acht.')->not->toContain('Ist das richtig?')->not->toContain('Schreiben Sie.')->not->toContain('Nháp ____')
         ->and($bt->firstWhere('p', 'Ich ____ müde.'))->toBe(['k' => 'bt', 'l' => 'fill', 'p' => 'Ich ____ müde.', 'a' => 'bin'])

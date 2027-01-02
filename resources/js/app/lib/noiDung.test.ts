@@ -1,6 +1,6 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { tachChu } from '../components/CauBamDuoc';
+import { tachChu } from './tachChu';
 import { giaApi } from '../../test/fakeApi';
 import { demThe, docCap, tenCap, tachTen, tenLoaiTu, trangCuaBo, truyVan } from './noiDung';
 import { useApi } from './useApi';

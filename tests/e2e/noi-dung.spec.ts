@@ -72,10 +72,14 @@ test('bấm một chữ trong câu ví dụ thì hiện nghĩa, có link mở th
     // Thẻ không tự cuộn bên trong: hàng nút vẫn nằm trọn trên màn
     await expect(page.locator('[data-dau-the]').getByRole('button', { name: 'Nghe', exact: true })).toBeInViewport({ ratio: 1 });
     expect(await axe(page)).toEqual([]);
-    // Bàn phím: mũi tên phải sang chữ kế, Enter để tra
-    await page.keyboard.press('ArrowRight');
+    // 02/01/2027: chữ không có nghĩa là chữ thường, không bấm được
+    await expect(cau).toContainText('ist');
+    await expect(cau.getByRole('button', { name: 'ist', exact: true })).toHaveCount(0);
+    // Bàn phím: Esc đóng và về lại chữ, Enter mở lại
+    await page.keyboard.press('Escape');
+    await expect(bang).toHaveCount(0);
     await page.keyboard.press('Enter');
-    await expect(page.getByRole('region', { name: 'Nghĩa của “ist”' })).toContainText('Chưa có “ist” trong từ điển.');
+    await expect(bang).toBeVisible();
 });
 
 test('sao và ghi chú được lưu trong tài khoản: tải lại trang vẫn còn, Sổ tay có thẻ; bỏ sao, xoá ghi chú thì hết', async ({ page }, testInfo) => {

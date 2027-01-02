@@ -1,6 +1,6 @@
 // Chấm một câu chép chính tả (G5 tuần 3), chấm ngay ở máy người học, không gọi máy chủ.
 // So hai dãy từ bằng bảng khoảng cách sửa (thêm, bớt, thay đều giá 1; hai từ khớp khi fold bằng nhau), rồi lần ngược ra từng mảnh.
-import { tachChu } from '../components/CauBamDuoc';
+import { tachChu } from './tachChu';
 import { fold, lev } from './luyen';
 
 export type LoaiManh = 'dung' | 'chinhTa' | 'saiGo' | 'sai' | 'thieu' | 'thua';

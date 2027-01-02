@@ -52,7 +52,7 @@ describe('Thẻ từ (API)', () => {
         expect(within(panel).getByText('小面包').getAttribute('lang')).toBe('zh');
         // Câu nhắc bấm chữ là tên của từng câu cho trình đọc màn hình, không còn hiện thành dòng chữ
         expect(within(panel).queryByText('Bấm vào một từ trong câu để tra nghĩa.')).toBeNull();
-        expect(within(panel).getAllByRole('group', { name: 'Bấm vào một từ trong câu để tra nghĩa.' })).toHaveLength(2);
+        expect(await within(panel).findAllByRole('group', { name: 'Bấm vào một từ trong câu để tra nghĩa.' })).toHaveLength(2);
         expect(within(panel).getAllByRole('button', { name: 'Nghe câu ví dụ' })).toHaveLength(2);
         expect(within(panel).getByText('Cho tôi hai cái bánh mì nhỏ.')).toBeTruthy();
         expect(within(panel).getByText('Two bread rolls, please.')).toBeTruthy();
@@ -103,7 +103,7 @@ describe('Thẻ từ (API)', () => {
 
     it('bấm một chữ trong câu ví dụ: tra đúng chữ, hiện nghĩa và link mở thẻ; chữ chưa có thì báo; đóng được', async () => {
         const goi = await mo(1);
-        const cau = screen.getAllByRole('group', { name: 'Bấm vào một từ trong câu để tra nghĩa.' })[0];
+        const cau = (await screen.findAllByRole('group', { name: 'Bấm vào một từ trong câu để tra nghĩa.' }))[0];
         expect(within(cau).getAllByRole('button').map((b) => b.textContent)).toEqual(['Ich', 'möchte', 'zwei', 'Brötchen', 'bitte']);
         fireEvent.click(within(cau).getByRole('button', { name: 'Brötchen' }));
         const bang = await screen.findByRole('region', { name: 'Nghĩa của “Brötchen”' });
@@ -122,7 +122,7 @@ describe('Thẻ từ (API)', () => {
         const goi = await mo(1, {
             'PUT /api/v1/the/1/so-tay': (b) => (loi ? { status: 500, json: { message: 'x' } } : { json: { data: { starred: (b as { starred: boolean }).starred, note: null } } }),
         });
-        const cau = screen.getAllByRole('group', { name: 'Bấm vào một từ trong câu để tra nghĩa.' })[0];
+        const cau = (await screen.findAllByRole('group', { name: 'Bấm vào một từ trong câu để tra nghĩa.' }))[0];
         fireEvent.click(within(cau).getByRole('button', { name: 'Brötchen' }));
         const bang = await screen.findByRole('region', { name: 'Nghĩa của “Brötchen”' });
         const sao = await within(bang).findByRole('button', { name: /^Lưu vào sổ tay/ });
@@ -139,7 +139,7 @@ describe('Thẻ từ (API)', () => {
 
     it('câu ví dụ là một điểm dừng Tab; mũi tên trái/phải, Home, End đi giữa các chữ', async () => {
         await mo(1);
-        const cau = screen.getAllByRole('group', { name: 'Bấm vào một từ trong câu để tra nghĩa.' })[0];
+        const cau = (await screen.findAllByRole('group', { name: 'Bấm vào một từ trong câu để tra nghĩa.' }))[0];
         const chu = within(cau).getAllByRole('button');
         expect(chu.map((b) => b.tabIndex)).toEqual([0, -1, -1, -1, -1]);
         chu[0].focus();
