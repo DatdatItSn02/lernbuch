@@ -40,7 +40,7 @@ it('chạy thử: đếm bài, cấp, câu theo dạng, mục từ; không ghi d
     expect($bc['loi'])->toBe([])->and($bc['da_ghi'])->toBeFalse()
         ->and($bc['so'])->toMatchArray([
             'bai' => 2, 'cap A1' => 1, 'cap B1' => 1, 'cau tfn' => 4, 'cau choice' => 3, 'cau gap' => 2, 'cau order' => 2, 'cau match' => 1,
-            'cau open' => 2, 'cau_tu_vung' => 2, 'muc_tu' => 7, 'muc_tu_co_dinh_nghia' => 1,
+            'cau open' => 2, 'cau_tu_vung' => 2, 'muc_tu' => 10, 'muc_tu_co_dinh_nghia' => 1,
         ])
         ->and(DB::table('reading_texts')->count())->toBe(0)
         ->and(DB::table('content_sources')->where('code', 'lernweb-lesen')->exists())->toBeFalse();
@@ -59,7 +59,7 @@ it('ghi: bài xuất bản có mục tiêu, bảng từ, nguồn mặc định; 
 
     $this->actingAs(User::factory()->create());
     $d = $this->getJson("/api/v1/doc/{$b->id}")->assertOk()->json('data');
-    expect($d['objective'])->toContain('lake')->and($d['glossary'])->toHaveCount(6)
+    expect($d['objective'])->toContain('lake')->and($d['glossary'])->toHaveCount(8)
         ->and(collect($d['questions'])->pluck('type')->filter()->unique()->sort()->values()->all())->toBe(['gap', 'match', 'open', 'order', 'tfn']);
 
     $q = DB::table('reading_questions')->where('text_id', $b->id)->where('type', '!=', 'open')->get();

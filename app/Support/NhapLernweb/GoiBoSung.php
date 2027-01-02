@@ -4,6 +4,7 @@ namespace App\Support\NhapLernweb;
 
 use App\Models\ReadingQuestion;
 use App\Support\Doc\BaiDoc;
+use App\Support\Doc\TuKho;
 use App\Support\LuyenTap\BaiTap;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
@@ -16,7 +17,7 @@ use RuntimeException;
  */
 final class GoiBoSung
 {
-    use GhiBang;
+    use GanTuKho, GhiBang;
 
     private const NGUON = 'lernweb-kurs';
 
@@ -45,6 +46,13 @@ final class GoiBoSung
         $xuatBan = ! $this->tuyChon['ban_nhap'] && NguonMacDinh::duocXuatBan($nguon['commercial_use']);
 
         $this->kiem($d);
+
+        if (! $this->bc->coLoi()) {
+            $tuKho = TuKho::doc((string) config('lernweb.tu_kho'));
+            $d['doc'] = array_map(fn (array $b) => [...$b, 'glossary' => json_decode((string) $this->ganTuKho(
+                $tuKho, 'kurz-'.$b['ma'], $b['body'], json_encode($b['glossary'], JSON_UNESCAPED_UNICODE) ?: null,
+            ), true) ?: []], $d['doc']);
+        }
 
         if ($this->bc->coLoi() || ! $ghi) {
             return $this->bc;

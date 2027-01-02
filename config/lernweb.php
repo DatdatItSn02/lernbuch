@@ -25,6 +25,8 @@ return [
 
     // Nội dung ngắn soạn thêm (docs/viec-giai-thich.md đợt 3): bài mở đầu, bài đọc nhanh, hội thoại đời thường, gói bo-sung
     'bo_sung' => dirname(__DIR__).'/database/data/lernweb-bo-sung.json',
+    // Từ khó được tô trong bài đọc (docs/viec-tu-kho-bai-doc.md); thư mục nguồn có tu-kho.json cạnh lesen.json thì dùng file đó
+    'tu_kho' => dirname(__DIR__).'/database/data/tu-kho-bai-doc.json',
 
     // Lộ trình học đợt 3: phần trăm câu đúng (lần trả lời gần nhất của từng câu) để bài tự kiểm cuối chương đạt
     'diem_dat' => 70,
@@ -49,7 +51,8 @@ return [
             // Lời giải thích sau khi trả lời (docs/viec-giai-thich.md)
             'giai_thich' => 415,
         ],
-        'doc' => ['bai' => 100, 'muc_tu' => 4729, 'muc_tu_co_dinh_nghia' => 591, 'tong:cau ' => 2454],
+        // tu_kho: chỗ được tô trong bài, tu_kho_them: mục bảng từ viết thêm (docs/viec-tu-kho-bai-doc.md)
+        'doc' => ['bai' => 100, 'muc_tu' => 4924, 'tu_kho' => 2439, 'tu_kho_them' => 195, 'muc_tu_co_dinh_nghia' => 591, 'tong:cau ' => 2454],
         'viet' => [
             'bang_tieu_chi' => 16, 'de' => 97, 'bo_dich' => 60, 'cau_dich' => 3000, 'de_luyen' => 90, 'phan_de_luyen' => 195,
         ],
@@ -61,8 +64,8 @@ return [
             'bai_nghe' => 288, 'luot_loi' => 3317, 'luot_tach' => 12, 'cau_nghe' => 3329, 'nguoi_noi' => 161, 'bo_noi_bai_nghe' => 72,
             'khoi_noi_bai_nghe' => 288,
         ],
-        'bo-sung' => ['cau_bat_dau' => 20, 'bai_doc' => 13, 'bai_nghe' => 17, 'cau_nghe' => 68],
+        'bo-sung' => ['cau_bat_dau' => 20, 'bai_doc' => 13, 'bai_nghe' => 17, 'cau_nghe' => 68, 'tu_kho' => 42],
         // docs/viec-moi-tieng.md bước 4, 5: số mảnh có bản dịch
-        'ban-dich' => ['manh_vi' => 34937],
+        'ban-dich' => ['manh_vi' => 35129],
     ],
 ];

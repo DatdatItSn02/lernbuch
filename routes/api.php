@@ -189,6 +189,7 @@ Route::prefix('v1')->middleware(['khach-xem-thu', 'auth:sanctum', 'con-hoat-dong
     // Tra từ
     Route::get('tra-tu', [TraTuController::class, 'tim']);
     Route::get('tra-chu', [TraTuController::class, 'traChu']);
+    Route::get('tra-chu/co-nghia', [TraTuController::class, 'coNghia']);
     Route::get('tra-tu/lich-su', [TraTuController::class, 'lichSu']);
     Route::post('tra-tu/lich-su', [TraTuController::class, 'ghiLichSu']);
     Route::delete('tra-tu/lich-su', [TraTuController::class, 'xoaHetLichSu']);

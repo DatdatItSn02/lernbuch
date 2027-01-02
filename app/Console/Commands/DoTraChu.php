@@ -19,9 +19,6 @@ class DoTraChu extends Command
 
     protected $description = 'Đo tỉ lệ chữ trong bài đọc, lời thoại tra được nghĩa (chỉ đọc)';
 
-    /** Cùng cách tách chữ với tachChu ở resources/js/app/components/CauBamDuoc.tsx. */
-    private const CHU = "/[\p{L}\p{M}\p{N}]+(?:['’-][\p{L}\p{M}\p{N}]+)*/u";
-
     public function handle(): int
     {
         $khach = new User;
@@ -30,12 +27,12 @@ class DoTraChu extends Command
         $thieu = [];
 
         foreach ($this->cacCau() as [$cap, $cau]) {
-            preg_match_all(self::CHU, $cau, $m, PREG_OFFSET_CAPTURE);
+            preg_match_all(TraTu::CHU, $cau, $m, PREG_OFFSET_CAPTURE);
             foreach ($m[0] as [$chu, $viTri]) {
                 if (preg_match('/\p{N}/u', $chu) === 1) {
                     continue;
                 }
-                $dauCau = preg_match('/(^|[.!?:]["“”„»«\s–-]*)$/u', substr($cau, 0, $viTri)) === 1;
+                $dauCau = TraTu::oDauCau($cau, $viTri);
                 $loai = $nho[$chu.($dauCau ? '|1' : '|0')] ??= self::loai($khach, $chu, $dauCau);
                 $theoCap[$cap]['tong'] = ($theoCap[$cap]['tong'] ?? 0) + 1;
                 $theoCap[$cap][$loai] = ($theoCap[$cap][$loai] ?? 0) + 1;

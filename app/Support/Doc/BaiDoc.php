@@ -291,7 +291,8 @@ final class BaiDoc
             ...(($b->objective ?? null) !== null ? ['objective' => (string) $b->objective] : []),
             ...GoiYBaiHoc::doc($b->code ?? null),
             ...(($b->minutes ?? null) !== null ? ['minutes' => (int) $b->minutes] : []),
-            ...(($b->glossary ?? null) !== null ? ['glossary' => $bangTu] : []),
+            // Từ khó được tô trong bài (TuKho): mục có mark; app cũ chỉ đọc de, en, def, focus
+            ...(($b->glossary ?? null) !== null ? ['glossary' => TuKho::choApp($user, self::doan((string) $b->body), $bangTu)] : []),
             'questions' => $cauHoi
                 ->map(function (stdClass $q) use ($hien) {
                     $loai = self::dang($q);

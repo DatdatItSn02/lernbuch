@@ -3,6 +3,7 @@
 namespace App\Support\NhapLernweb;
 
 use App\Models\ReadingQuestion;
+use App\Support\Doc\TuKho;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
@@ -13,7 +14,7 @@ use RuntimeException;
  */
 final class GoiDoc
 {
-    use GhiBang;
+    use GanTuKho, GhiBang;
 
     private const NGUON = 'lernweb-lesen';
 
@@ -62,6 +63,9 @@ final class GoiDoc
             throw new RuntimeException("{$tep} không phải một mảng JSON các bài.");
         }
 
+        $tepTuKho = dirname($tep).'/tu-kho.json';
+        $tuKho = TuKho::doc(is_file($tepTuKho) ? $tepTuKho : (string) config('lernweb.tu_kho'));
+
         // Lượt 1: chuyển và kiểm mọi bài
         $cacBai = [];
         $maBai = [];
@@ -89,6 +93,7 @@ final class GoiDoc
             }
 
             $maBai[$r['bai']['code']] = true;
+            $r['bai']['glossary'] = $this->ganTuKho($tuKho, (string) $r['bai']['code'], (string) $r['bai']['body'], $r['bai']['glossary']);
             $this->dem($r);
             $cacBai[] = $r;
         }

@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Support\Hoc\TienDoThe;
 use App\Support\TraTu\DangBatQuyTac;
 use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use stdClass;
@@ -21,6 +22,9 @@ final class TraTu
 
     /** Số gợi ý tối đa khi gõ sai (G3 tuần 6). */
     public const GOI_Y_TOI_DA = 3;
+
+    /** Cùng cách tách chữ với tachChu ở resources/js/app/components/CauBamDuoc.tsx. */
+    public const CHU = "/[\p{L}\p{M}\p{N}]+(?:['’-][\p{L}\p{M}\p{N}]+)*/u";
 
     /** Chữ đầu có hay không có dấu hai chấm: gõ "a" vẫn tìm cả "ä", và ngược lại (gợi ý khi gõ sai). */
     private const DAU_CHAM = ['a' => ['ä'], 'o' => ['ö'], 'u' => ['ü'], 'ä' => ['a'], 'ö' => ['o'], 'ü' => ['u']];
@@ -101,6 +105,56 @@ final class TraTu
             ])->values();
 
         return ['items' => self::gopThe($user, NoiDung::tomTat($dong, $user)), 'kind' => 'ok', 'lemma' => $kq['lemma'], 'note' => $kq['note']];
+    }
+
+    /**
+     * Chữ nào trong câu bấm vào thì có nghĩa (docs/viec-tu-kho-bai-doc.md): lời thoại, câu ví dụ, chép chính tả chỉ cho bấm những chữ này. Hỏi theo
+     * từ điển chung, không kể thẻ riêng của người học; kết quả mỗi chữ nhớ một ngày.
+     *
+     * @param  list<string>  $cau
+     * @return list<list<int>> mỗi câu: thứ tự (từ 0) của các chữ có nghĩa, đếm như tachChu của CauBamDuoc.tsx
+     */
+    public static function chuCoNghia(array $cau): array
+    {
+        $chu = [];
+        $khoa = [];
+
+        foreach ($cau as $i => $c) {
+            preg_match_all(self::CHU, $c, $m, PREG_OFFSET_CAPTURE);
+            $chu[$i] = [];
+            foreach ($m[0] as [$tu, $viTri]) {
+                if (preg_match('/\p{N}/u', $tu) === 1 || mb_strlen($tu) > 120) {
+                    $chu[$i][] = null;
+
+                    continue;
+                }
+                $k = 'co-nghia:'.md5($tu.'|'.(self::oDauCau($c, $viTri) ? '1' : '0'));
+                $khoa[$k] = [$tu, self::oDauCau($c, $viTri)];
+                $chu[$i][] = $k;
+            }
+        }
+
+        $co = $khoa === [] ? [] : Cache::many(array_keys($khoa));
+        $moi = [];
+        $khach = new User;
+
+        foreach ($khoa as $k => [$tu, $dau]) {
+            if (! isset($co[$k])) {
+                $co[$k] = $moi[$k] = self::timKhop($khach, $tu, $dau)['khop'] !== [] ? 1 : 0;
+            }
+        }
+
+        if ($moi !== []) {
+            Cache::putMany($moi, 86400);
+        }
+
+        return array_values(array_map(fn (array $ds): array => array_keys(array_filter($ds, fn (?string $k) => $k !== null && (int) $co[$k] === 1)), $chu));
+    }
+
+    /** Chữ ở vị trí (byte) này đứng đầu câu: viết hoa ở đó không nói lên là tên riêng. */
+    public static function oDauCau(string $cau, int $viTri): bool
+    {
+        return preg_match('/(^|[.!?:]["“”„»«\s–-]*)$/u', substr($cau, 0, $viTri)) === 1;
     }
 
     /** Chữ bấm trong câu, bỏ dấu câu và số, giữ hoa thường. */

@@ -1,0 +1,102 @@
+{
+ "ghi_chu": "Mẫu tự viết cho test, cùng dạng với database/data/tu-kho-bai-doc.json.",
+ "bai": {
+  "lesen-a1-01": [
+   [
+    "treffen",
+    2,
+    "trifft",
+    [
+     [
+      7,
+      13
+     ]
+    ]
+   ],
+   [
+    "dabei haben",
+    2,
+    "hat … dabei",
+    [
+     [
+      40,
+      43
+     ],
+     [
+      61,
+      66
+     ]
+    ]
+   ],
+   [
+    "nach Hause",
+    4,
+    "nach Hause",
+    [
+     [
+      19,
+      29
+     ]
+    ]
+   ],
+   [
+    "müde",
+    4,
+    "müde",
+    [
+     [
+      39,
+      43
+     ]
+    ]
+   ]
+  ],
+  "lesen-b2-01": [
+   [
+    "sparen",
+    0,
+    "sparen",
+    [
+     [
+      70,
+      76
+     ]
+    ]
+   ],
+   [
+    "stehen ... auf",
+    1,
+    "stehen … auf",
+    [
+     [
+      7,
+      13
+     ],
+     [
+      25,
+      28
+     ]
+    ],
+    "aufstehen"
+   ]
+  ]
+ },
+ "them": {
+  "lesen-a1-01": [
+   {
+    "de": "dabei haben",
+    "en": "to have with you"
+   },
+   {
+    "de": "nach Hause",
+    "en": "home"
+   }
+  ],
+  "lesen-b2-01": [
+   {
+    "de": "stehen ... auf",
+    "en": "get up"
+   }
+  ]
+ }
+}

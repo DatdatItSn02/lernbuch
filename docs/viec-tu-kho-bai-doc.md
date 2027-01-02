@@ -2,7 +2,7 @@
 
 Người dùng 02/01/2027 17:04: trong bài đọc chữ nào cũng bấm được nhưng nhiều chữ không có nghĩa vì không có trong từ điển; muốn bài chỉ tô từ hoặc cụm từ quan trọng, dễ gây khó hiểu, thay vì tất cả; xin vài phương án.
 
-**Trạng thái: chờ người dùng chọn phương án.** Bản mẫu bảy khung: https://claude.ai/artifact/QQLFeAZMNxce8W9amJRbsG (chữ của bài mẫu tự viết, không lấy từ bài thật).
+**Trạng thái (02/01/2027):** người dùng 17:17 chọn **phương án 1**, phần giao diện giao cho phiên Giao diện (`docs/viec-giao-dien-tu-kho.md`). Dữ liệu và máy chủ xong trên nhánh `work/doc-tu-can-biet`, **chờ người dùng đồng ý đưa lên `main` và ghi ba gói** (mục cuối). Bản mẫu bảy khung: https://claude.ai/artifact/QQLFeAZMNxce8W9amJRbsG (chữ của bài mẫu tự viết, không lấy từ bài thật).
 
 ## Đã đo (02/01/2027, bản sao dữ liệu thật dựng tại chỗ, số của `app:do-tra-chu` khớp lần đo trên web thật 22/12)
 
@@ -24,3 +24,18 @@ Người dùng 02/01/2027 17:04: trong bài đọc chữ nào cũng bấm đư�
 - Nghĩa lấy từ bảng từ của bài, có ngay trong `GET /doc/{id}`, không gọi `/tra-chu`.
 - Cụm từ và động từ tách tô thành một nhóm, chạm phần nào cũng ra cả cụm.
 - `CauBamDuoc` còn dùng ở lời thoại bài nghe, câu ví dụ của trang từ, chép chính tả, câu chứng minh: các chỗ đó không có bảng từ; đề xuất chỉ cho bấm chữ có nghĩa.
+
+## Đã làm (dữ liệu và máy chủ)
+
+- `database/data/tu-kho-bai-doc.json`: 2.481 chỗ tô ở 113 bài, đọc và chọn tay từng bài; trung bình 15 chỗ một bài A1 (kể cả bài ngắn), 22 bài A2, 27 bài B1, 22 bài B2. Mỗi mục: `[mục bảng từ, đoạn, chữ trong bài, [[đầu, cuối], …], nguyên mẫu?]`. `them`: 195 mục viết thêm cho 17 bài `lesen-b2-*`, bản dịch ở `database/data/ban-dich/vi/tu-kho.jsonl`; các mục này cũng hiện ở tab Từ vựng.
+- Bài `lesen-a2-21` tới `a2-34` và `b1-17` tới `b1-29` chỉ có 11 đến 18 mục một bài (400 đến 1.100 chữ): tô hết, chưa viết thêm.
+- `App\Support\Doc\TuKho`: gắn lúc nhập (gói `doc`, `bo-sung`, trait `GanTuKho`), kiểm lại lúc trả API, tìm thẻ từ điển trùng đúng chữ. Thư mục nguồn có `tu-kho.json` cạnh `lesen.json` thì dùng file đó (test).
+- `GET /tra-chu/co-nghia`: chữ nào trong câu có nghĩa, nhớ đệm một ngày mỗi chữ.
+- Giọng đọc: 195 mục thêm chưa có file giọng Lernbuch, app đọc bằng giọng máy cho tới lượt tạo giọng kế tiếp.
+- Không có migration. App cũ bỏ qua các trường mới.
+
+Kiểm trên bản sao dữ liệu thật: 2.481 chỗ đều khớp chữ trong bài, 0 cảnh báo, chạy lại 0 tạo 0 sửa; mọi mục có nghĩa Việt.
+
+## Đưa lên web thật
+
+Sau khi lên `main`, chạy `nhap-lernweb` (`chay-thu` rồi `ghi`) theo thứ tự `ban-dich` (192 mới), `doc` (100 bài sửa), `bo-sung` (13 bài sửa). Ghi trước khi có giao diện mới cũng được: người học chỉ thấy tab Từ vựng của bài B2 có thêm từ.

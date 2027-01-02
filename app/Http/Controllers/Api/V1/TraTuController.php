@@ -44,6 +44,15 @@ class TraTuController extends Controller
         return response()->json(['data' => $kq['items'], 'meta' => ['kind' => $kq['kind'], 'lemma' => $kq['lemma'], 'note' => $kq['note']]]);
     }
 
+    /** Các chữ bấm vào thì có nghĩa của tối đa 12 câu; app chỉ cho bấm những chữ này (docs/viec-tu-kho-bai-doc.md). */
+    public function coNghia(Request $request): JsonResponse
+    {
+        $this->nguoiDung($request);
+        $hopLe = $request->validate(['cau' => ['required', 'array', 'list', 'max:12'], 'cau.*' => ['required', 'string', 'max:600']]);
+
+        return response()->json(['data' => TraTu::chuCoNghia(array_map(strval(...), $hopLe['cau']))]);
+    }
+
     /** 20 lần tra gần nhất, kèm thẻ đã mở (nếu thẻ còn xem được). */
     public function lichSu(Request $request): JsonResponse
     {
