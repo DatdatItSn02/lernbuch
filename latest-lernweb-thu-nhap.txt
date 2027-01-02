@@ -1,5 +1,5 @@
 workflow: lernweb-thu  job: nhap  status: success
-commit: 54ed878728c22ab1dab999bf6b3bf0b82d75aae6  ref: work/dot-3  run: 53079236896
+commit: c15f22231cc7de14d357c35b89d08035ce80fd07  ref: work/doc-tu-can-biet  run: 53284997693
 
 ✔ Đạt với các gói đã chạy
 ✔ Đạt với các gói đã chạy
@@ -11,8 +11,8 @@ commit: 54ed878728c22ab1dab999bf6b3bf0b82d75aae6  ref: work/dot-3  run: 53079236
 
 ----- cuối log -----
 raw_v7 từ work/raw-lernweb 276ac15: 92 file
-  2027_07_06_000001_cho_nhan_tu_tren_anh ........................ 31.16ms DONE
-  2027_07_13_000001_loi_giai_thich_ai ........................... 18.97ms DONE
+  2027_07_13_000001_loi_giai_thich_ai ........................... 18.63ms DONE
+  2027_07_20_000001_prompt_giai_thich_tu ......................... 1.36ms DONE
 
 
    INFO  Seeding database.  
@@ -197,7 +197,7 @@ Cảnh báo: Bài nghe đọc bằng giọng có sẵn của máy người học
 
 == bo-sung ==
 Gói bo-sung: /home/runner/work/lernbuch/lernbuch/database/data/lernweb-bo-sung.json (trong mã nguồn; không đọc /home/runner/work/_temp/lernweb)
-Đọc được: cau_bat_dau 20 · bai_doc 13 · bai_nghe 17 · cau_nghe 68
+Đọc được: cau_bat_dau 20 · bai_doc 13 · bai_nghe 17 · cau_nghe 68 · tu_kho 42 · tu_kho_them 0
 Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
 Đã ghi vào database:
   Bộ bài: mới 1, sửa 0, giữ nguyên 0
@@ -210,9 +210,9 @@ Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
 
 == ban-dich ==
 Gói ban-dich: /home/runner/work/lernbuch/lernbuch/database/data/ban-dich (trong mã nguồn; không đọc /home/runner/work/_temp/lernweb)
-Đọc được: manh_vi 34.937
+Đọc được: manh_vi 35.129
 Đã ghi vào database:
-  Bản dịch tiếng Việt của nội dung tiếng Anh: mới 34.937, sửa 0, giữ nguyên 0
+  Bản dịch tiếng Việt của nội dung tiếng Anh: mới 35.129, sửa 0, giữ nguyên 0
 
 == Tóm tắt ==
 +-----------+---------+-----+----------+-------+-------+------+------+
@@ -228,7 +228,7 @@ Gói ban-dich: /home/runner/work/lernbuch/lernbuch/database/data/ban-dich (trong
 | noi       | thiếu   | 0   | 0        | 0     | 0     | 0    |      |
 | nghe      | xong    | 0   | 1        | 3617  | 360   | 0    |      |
 | bo-sung   | xong    | 0   | 0        | 149   | 0     | 0    |      |
-| ban-dich  | xong    | 0   | 0        | 34937 | 0     | 0    |      |
+| ban-dich  | xong    | 0   | 0        | 35129 | 0     | 0    |      |
 +-----------+---------+-----+----------+-------+-------+------+------+
 Gói thiếu file hoặc chưa đủ điều kiện: doc, viet, noi
 ✔ Đạt với các gói đã chạy
@@ -325,7 +325,7 @@ Cảnh báo: Bài nghe đọc bằng giọng có sẵn của máy người học
 
 == bo-sung ==
 Gói bo-sung: /home/runner/work/lernbuch/lernbuch/database/data/lernweb-bo-sung.json (trong mã nguồn; không đọc /home/runner/work/_temp/lernweb)
-Đọc được: cau_bat_dau 20 · bai_doc 13 · bai_nghe 17 · cau_nghe 68
+Đọc được: cau_bat_dau 20 · bai_doc 13 · bai_nghe 17 · cau_nghe 68 · tu_kho 42 · tu_kho_them 0
 Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
 Đã ghi vào database:
   Bộ bài: mới 0, sửa 0, giữ nguyên 1
@@ -338,9 +338,9 @@ Nguồn: lernweb-kurs (đã có, quyền dùng allowed)
 
 == ban-dich ==
 Gói ban-dich: /home/runner/work/lernbuch/lernbuch/database/data/ban-dich (trong mã nguồn; không đọc /home/runner/work/_temp/lernweb)
-Đọc được: manh_vi 34.937
+Đọc được: manh_vi 35.129
 Đã ghi vào database:
-  Bản dịch tiếng Việt của nội dung tiếng Anh: mới 0, sửa 0, giữ nguyên 34.937
+  Bản dịch tiếng Việt của nội dung tiếng Anh: mới 0, sửa 0, giữ nguyên 35.129
 
 == Tóm tắt ==
 +-----------+---------+-----+----------+-----+-----+-------+------+
@@ -356,7 +356,7 @@ Gói ban-dich: /home/runner/work/lernbuch/lernbuch/database/data/ban-dich (trong
 | noi       | thiếu   | 0   | 0        | 0   | 0   | 0     |      |
 | nghe      | xong    | 0   | 1        | 0   | 0   | 3977  |      |
 | bo-sung   | xong    | 0   | 0        | 0   | 0   | 149   |      |
-| ban-dich  | xong    | 0   | 0        | 0   | 0   | 34937 |      |
+| ban-dich  | xong    | 0   | 0        | 0   | 0   | 35129 |      |
 +-----------+---------+-----+----------+-----+-----+-------+------+
 Gói thiếu file hoặc chưa đủ điều kiện: doc, viet, noi
 ✔ Đạt với các gói đã chạy
