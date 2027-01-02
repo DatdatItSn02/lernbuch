@@ -46,7 +46,7 @@ test('bài đọc nhập: mục tiêu, bảng từ, sáu dạng câu, nộp, xem
     // Người dùng 30/12: bỏ dòng mục tiêu
     await expect(page.getByText(/Understand a short story/)).toHaveCount(0);
     // 30/12: từ vựng là chặng đầu, bài đọc là chặng kế
-    await expect(page.getByRole('region', { name: 'Từ vựng trong bài (6)' }).getByText('bicycle')).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Từ vựng trong bài (8)' }).getByText('bicycle')).toBeVisible();
     await kiem(page, info, 'tu');
     await sangChang(page, /^Bài đọc/);
     await expect(page.getByRole('heading', { level: 2, name: 'Am See' })).toBeVisible();
