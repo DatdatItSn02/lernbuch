@@ -184,6 +184,8 @@ describe('Sang thẻ khác', () => {
         fireEvent.keyDown(document.body, { key: 'ArrowRight' });
         await waitFor(() => expect(tuDangMo()).toBe('das Brot'));
         expect(document.querySelector('.lb-vao-phai')).toBeTruthy();
+        // Chữ của thẻ mới hiện trước, phím mũi tên của thẻ đó gắn ở nhịp sau
+        await act(async () => {});
         fireEvent.keyDown(document.body, { key: 'ArrowLeft' });
         await waitFor(() => expect(tuDangMo()).toBe('das Brötchen'));
         expect(document.querySelector('.lb-vao-trai')).toBeTruthy();
