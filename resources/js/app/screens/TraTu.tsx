@@ -1,6 +1,7 @@
 import { History, Search, Star, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router';
+import { ChuThichMienPhi, DauMienPhi, moTaMienPhi } from '../components/ai/DauMienPhi';
 import { coDang, DongDang, tenSacThai, TuDuc } from '../components/Article';
 import { TraTuAi } from '../components/ai/TraTuAi';
 import { PHU_O, VachThuoc } from '../components/chuDe/OTu';
@@ -173,6 +174,7 @@ export function TraTu() {
 
             {!trong && !quaNgan(q) && (
                 <section aria-label={t('khung.traTu')} aria-busy={kq.dangTai} className="mt-3">
+                    <ChuThichMienPhi ds={ketQua ?? []} className="mb-3" />
                     {ketQua && tong === 0 ? (
                         <>
                             {goiY.length > 0 && (
@@ -228,14 +230,16 @@ export function TraTu() {
 function TheKhop({ the, onMo, sao }: { the: KetQuaTra; onMo: () => void; sao: ReactNode }) {
     const { settings } = useStore();
     const { dang, phat, loi } = useNghe();
+    const uid = useId();
     const nghia = cacNghiaHien(the, settings.langs);
     const sacThai = tenSacThai(the);
     const loai = [tenLoaiTu(the.pos), the.level].filter(Boolean).join(' · ');
     return (
         <li data-the-khop className="relative flex items-start gap-3 rounded-md pb-4 has-[[data-phu]:active]:bg-sunken not-last:mb-2 not-last:border-b not-last:border-line md:col-span-2 md:gap-5 xl:col-span-3">
             <div className="min-w-0 flex-1">
-                <LinkThe id={the.id} data-phu onClick={onMo} className="lb-yen block font-display text-headline leading-tight font-bold break-words hyphens-auto after:absolute after:inset-0 after:content-['']">
+                <LinkThe id={the.id} data-phu onClick={onMo} aria-describedby={moTaMienPhi(the, `${uid}-ai`)} className="lb-yen block font-display text-headline leading-tight font-bold break-words hyphens-auto after:absolute after:inset-0 after:content-['']">
                     <TuDuc the={the} />
+                    <DauMienPhi the={the} id={`${uid}-ai`} />
                 </LinkThe>
                 <p className="mt-1 text-label text-ink-2">
                     {loai}

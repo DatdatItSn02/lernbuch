@@ -143,8 +143,12 @@ test('AI ở các màn đang có: Tra từ, bài ngữ pháp, Kiểm đáp án, 
     const go = page.getByRole('textbox', { name: 'Câu trả lời' });
     await go.fill('khong-phai');
     await go.press('Enter');
-    await page.getByRole('button', { name: 'Giải thích từ này' }).click();
-    await expect(page.getByRole('heading', { level: 2, name: 'AI giải thích', exact: true })).toBeVisible();
+    // Bài viết xong lưu chung: cỡ màn hình chạy sau gặp lại từ đó thì bài hiện sẵn, không còn nút
+    const nutAi = page.getByRole('button', { name: 'AI phân tích từ này' });
+    const baiAi = page.getByRole('heading', { level: 2, name: 'AI phân tích từ này', exact: true });
+    await expect(nutAi.or(baiAi)).toBeVisible();
+    if (await nutAi.isVisible()) await nutAi.click();
+    await expect(baiAi).toBeVisible();
     await kiem(page, info, 'phien-giai-thich');
 
     expect(errors).toEqual([]);

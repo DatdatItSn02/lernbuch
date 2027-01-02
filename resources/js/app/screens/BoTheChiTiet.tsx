@@ -1,6 +1,7 @@
 import { Ellipsis, PencilLine, Plus, Trash2, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type FormEvent, type RefObject } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
+import { ChuThichMienPhi } from '../components/ai/DauMienPhi';
 import { NutHoc, NutHocDinh } from '../components/chuDe/NutHoc';
 import { ThanhThuoc } from '../components/chuDe/ThanhThuoc';
 import { DongPhieu } from '../components/DongPhieu';
@@ -151,6 +152,7 @@ function TrangBo({ id }: { id: number }) {
                 )}
                 {!coMang && <p className="text-label text-ink-2">{t('boThe.canMang')}</p>}
 
+                <ChuThichMienPhi ds={cards} />
                 {cards.length === 0 ? (
                     <p className="py-6 text-ink-2">{t('boThe.trongTheL')}</p>
                 ) : (

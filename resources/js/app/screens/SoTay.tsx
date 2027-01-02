@@ -1,6 +1,7 @@
 import { Headphones, Layers, NotebookPen } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
+import { ChuThichMienPhi } from '../components/ai/DauMienPhi';
 import { KhoiCoAnh } from '../components/AnhPhu';
 import { DayLoc, LOP_O_LOC } from '../components/DayLoc';
 import { PhanTrang } from '../components/PhanTrang';
@@ -123,6 +124,7 @@ export function SoTay() {
                         </p>
                     )}
                     <section aria-label={t('soTay.danhSach')} aria-busy={dangTai} className="mt-3">
+                        <ChuThichMienPhi ds={ds ?? []} className="mb-3" />
                         {!ds || !meta ? (
                             loi ? (
                                 <LoiTai loi={loi} taiLai={taiLai} />

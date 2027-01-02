@@ -439,7 +439,7 @@ function NoiDungThe({ word, doiSoTay, doiGiaiThich }: { word: TheChiTiet; doiSoT
 /** Tên nhỏ của một phần trong tab Nghĩa. */
 const TenPhan = ({ children }: { children: ReactNode }) => <h2 className="mt-4 mb-1.5 text-label font-bold text-ink-2">{children}</h2>;
 
-/** Nghĩa, mẹo, cụm từ, câu ví dụ, ghi chú, rồi lời giải thích AI (lưu chung cho mọi người, 26/12/2026: trước đó ở tab Hỏi AI riêng). */
+/** Nghĩa, lời giải thích AI (lưu chung cho mọi người; 02/01/2027: lên ngay dưới nghĩa), mẹo, cụm từ, câu ví dụ, ghi chú. */
 function MeaningTab({ word, onGiaiThich }: { word: TheChiTiet; onGiaiThich: (d: GiaiThichTu) => void }) {
     // Đợt 27: tiếng của nghĩa chỉ chọn ở Cài đặt (ba ô VI, EN, 中 ở đây đã bỏ)
     const { langs } = useStore().settings;
@@ -480,6 +480,7 @@ function MeaningTab({ word, onGiaiThich }: { word: TheChiTiet; onGiaiThich: (d: 
                     })}
                 </p>
             )}
+            <KhoiGiaiThichAi the={word} onCo={onGiaiThich} />
             <MeoGiong the={word} className="mt-4" />
             <GiaiThich chu={word.explain} className="mt-4" />
             <KhoiMoRong m={moRong} />
@@ -509,7 +510,6 @@ function MeaningTab({ word, onGiaiThich }: { word: TheChiTiet; onGiaiThich: (d: 
                 </HopGhiChu>
             )}
             {word.mt && <p className="mt-3 text-label text-ink-2">{t('chung.dichMay')}</p>}
-            <KhoiGiaiThichAi the={word} onCo={onGiaiThich} />
         </>
     );
 }

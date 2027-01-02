@@ -2,6 +2,7 @@ import { ArrowRight, Eye, EyeOff, Search, Table2, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Link, useLocation, useParams, useSearchParams } from 'react-router';
+import { ChuThichMienPhi } from '../components/ai/DauMienPhi';
 import { BiaLon } from '../components/chuDe/BiaLon';
 import { NutHoc, NutHocDinh } from '../components/chuDe/NutHoc';
 import { OTu, type Che } from '../components/chuDe/OTu';
@@ -348,6 +349,7 @@ function TopicPage({ slug }: { slug: string }) {
                         {soTu}
                     </p>
                 )}
+                <ChuThichMienPhi ds={rows} />
                 {rows.length === 0 ? (
                     <div className="py-10 text-center">
                         <p className="font-semibold">{t('chuDe.khongKhop')}</p>

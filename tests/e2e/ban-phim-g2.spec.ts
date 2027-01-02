@@ -52,11 +52,11 @@ test('chỉ bàn phím: Dịch, đổi tab, Giải thích từ trên thẻ, ch�
     // chung cho mọi người, nên mỗi cỡ màn hình một từ, và không trùng từ của ai.spec.ts
     const tu = may === 'may-tinh' ? 'backen' : 'süß';
     await moThe(page, tu);
-    await tabToi(page, page.getByRole('button', { name: /^Giải thích từ này/ }), 60);
+    await tabToi(page, page.getByRole('button', { name: /^AI phân tích từ này/ }), 60);
     await page.keyboard.press('Enter');
     await expect(page.getByText(`Nghĩa của ${tu} (AI giả).`)).toBeVisible();
-    await expect(page.getByRole('group', { name: 'Giải thích từ này' })).toBeFocused();
-    await tabToi(page, page.getByRole('group', { name: 'Giải thích từ này' }).getByRole('button', { name: 'Báo lỗi lời giải thích' }), 5);
+    await expect(page.getByRole('group', { name: 'AI phân tích từ này' })).toBeFocused();
+    await tabToi(page, page.getByRole('group', { name: 'AI phân tích từ này' }).getByRole('button', { name: 'Báo lỗi lời giải thích' }), 5);
 
     // Chấm phát âm: Enter ở nút micro là ghi luôn, Enter ở nút Dừng
     await moThe(page);

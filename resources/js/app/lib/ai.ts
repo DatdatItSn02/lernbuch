@@ -17,7 +17,7 @@ export type BacAi = 'free' | 'paid';
 export type TrangThaiPhatAm = { mode: 'azure' | 'browser' | 'off'; limit: number; used: number; reset_at: number; max_seconds: number };
 
 /** Lời giải thích từ do AI viết, máy chủ lưu một lần cho mọi người (26/12/2026). reviewed: quản trị đã đọc và duyệt. */
-export type GiaiThichTu = { id: number; meaning: string; usage: string; examples: { de: string; vi: string }[]; common_mistakes: string[]; reviewed: boolean };
+export type GiaiThichTu = { id: number; meaning: string; usage: string; common_mistakes: string[]; reviewed: boolean };
 
 export type MetaAi = { cached: boolean; limit: number; used: number; remaining: number; reset_at: number };
 

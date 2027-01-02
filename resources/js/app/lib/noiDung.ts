@@ -42,6 +42,8 @@ export type TheTomTat = {
     own?: true;
     /** G5 tuần 4, chỉ có khi đúng: thẻ AI rút từ bài nghe, chưa sửa lần nào (nhãn "AI, chưa duyệt"). */
     ai?: true;
+    /** 01/01/2027, chỉ có khi đúng: đã có bài AI giải thích lưu sẵn theo tiếng giao diện, xem miễn phí. */
+    ai_explained?: true;
     /** Mức thuộc 1–5 của người đang xem (thẻ đã học, không tạm ngưng). */
     box?: number;
     /** Việc từ, nghe, đọc C2: lời giải thích theo tiếng giao diện; chỉ có khi thẻ có. */

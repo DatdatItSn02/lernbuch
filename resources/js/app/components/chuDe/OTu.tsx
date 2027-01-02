@@ -5,6 +5,7 @@ import type { TheTomTat } from '../../lib/noiDung';
 import { useNghe } from '../../lib/useNghe';
 import { useStore } from '../../state/store';
 import { t } from '../../i18n';
+import { DauMienPhi, moTaMienPhi } from '../ai/DauMienPhi';
 import { AnhNho } from '../AnhTu';
 import { TuDuc } from '../Article';
 import { LinkThe } from '../LinkThe';
@@ -86,8 +87,9 @@ export function OTu({ the, che, moRa }: { the: TheTomTat; che: Che; moRa: () => 
                     </button>
                 ) : (
                     <>
-                        <LinkThe ref={link} id={the.id} data-phu aria-describedby={`${uid}-nghia`} className={`lb-yen ${LOP_TU} ${PHU_O}`}>
+                        <LinkThe ref={link} id={the.id} data-phu aria-describedby={moTaMienPhi(the, `${uid}-ai`, `${uid}-nghia`)} className={`lb-yen ${LOP_TU} ${PHU_O}`}>
                             {chuDuc}
+                            <DauMienPhi the={the} id={`${uid}-ai`} />
                         </LinkThe>
                         {chuNghia}
                     </>

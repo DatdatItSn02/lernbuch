@@ -67,7 +67,7 @@ Code: `components/ai/GiaiThichAi.tsx` (`KhoiGiaiThichAi`, `GiaiThichTrongPhien`)
 
 Người dùng 01/01/2027 19:20, kèm ảnh trang từ "die Wolke": "Phần thêm vị dụ câu không cần thiết hãy bỏ đi. Tôi muốn bạn hãy làm cơ chế lưu câu trả lời AI cho từ vựng để người sau
 không cần mất lượt hỏi AI. Nhưng bạn hãy đưa cho tôi phương án để người dùng nghĩ rằng được miễn phí sử dụng AI phân tích trước khi ấn vào từ đã được AI giải thích". Nhánh
-`work/ai-mien-phi`, chỉ phần máy chủ; giao diện theo `docs/viec-giao-dien-ai-mien-phi.md` (ba phương án, chờ người dùng chọn).
+`work/ai-mien-phi`, chỉ phần máy chủ; giao diện theo `docs/viec-giao-dien-ai-mien-phi.md` (người dùng chọn phương án 1 ngày 02/01/2027, bài miễn phí hiện sẵn; đã dựng trên cùng nhánh).
 
 **Cơ chế lưu đã có từ 27/12** (mục 2), không phải làm lại. Kiểm thêm hai trường hợp và viết test: người đã hết lượt vẫn mở được từ đã lưu; khách xem thử dùng chung một tài khoản (50 lượt
 mỗi ngày cho **mọi** khách, `QuyenLoi::TRAN_NGAY_KHACH`) mở từ đã lưu thì lượt chung không giảm.

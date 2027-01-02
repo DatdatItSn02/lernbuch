@@ -138,7 +138,7 @@ describe('Giải thích từ trong phiên luyện', () => {
         const o = await screen.findByRole('textbox', { name: 'Câu trả lời' });
         fireEvent.change(o, { target: { value: 'rechnen' } });
         fireEvent.keyDown(o, { key: 'Enter' });
-        expect(await screen.findByRole('button', { name: 'Giải thích từ này' })).toBeTruthy();
+        expect(await screen.findByRole('button', { name: 'AI phân tích từ này' })).toBeTruthy();
         fireEvent.click(screen.getByRole('button', { name: 'Hỏi AI: câu của tôi có đúng không?' }));
         await waitFor(() => expect(daGui(goi, '/ai/kiem-dap-an')[0]?.body).toEqual({ card_id: 9, text: 'rechnen' }));
         expect(daGui(goi, '/ai/giai-thich-tu')).toHaveLength(0);

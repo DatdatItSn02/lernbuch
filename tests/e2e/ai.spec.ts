@@ -36,9 +36,9 @@ async function kiem(page: Page, info: TestInfo, ten: string) {
     await chupDu(page, info, ten);
 }
 
-const nutGiaiThich = (page: Page) => page.getByRole('button', { name: /^Giải thích từ này/ });
+const nutGiaiThich = (page: Page) => page.getByRole('button', { name: /^AI phân tích từ này/ });
 /** Khối giải thích trong tab Nghĩa và ví dụ. */
-const khoi = (page: Page) => page.getByRole('tabpanel', { name: 'Nghĩa và ví dụ' }).getByRole('group', { name: 'Giải thích từ này' });
+const khoi = (page: Page) => page.getByRole('tabpanel', { name: 'Nghĩa và ví dụ' }).getByRole('group', { name: 'AI phân tích từ này' });
 
 async function moThe(page: Page, front: string) {
     await page.goto('/app/chu-de/banh-mi-tu-vung');
@@ -67,7 +67,7 @@ test('khai ngày sinh, đồng ý trong phiếu, AI viết lời giải thích n
     await expect(page.getByRole('tab')).toHaveText(['Nghĩa và ví dụ', 'Ngữ pháp', 'Ghi chú']);
     await kiem(page, info, 'ai-moi-giai-thich');
     await nutGiaiThich(page).click();
-    const phieu = page.getByRole('dialog', { name: 'Giải thích từ này' });
+    const phieu = page.getByRole('dialog', { name: 'AI phân tích từ này' });
     await expect(phieu.getByRole('heading', { name: 'Ngày sinh của bạn' })).toBeVisible();
     await kiem(page, info, 'ai-ngay-sinh');
 
@@ -78,7 +78,7 @@ test('khai ngày sinh, đồng ý trong phiếu, AI viết lời giải thích n
     await phieu.getByRole('button', { name: 'Tôi đồng ý' }).click();
     await expect(khoi(page).getByText(`Nghĩa của ${tu} (AI giả).`)).toBeVisible();
     await expect(phieu).toHaveCount(0);
-    await expect(khoi(page).getByRole('heading', { level: 2, name: 'AI giải thích' })).toBeVisible();
+    await expect(khoi(page).getByRole('heading', { level: 2, name: 'AI phân tích từ này' })).toBeVisible();
     // Người dùng 01/01/2027: thẻ đã có ví dụ riêng, AI không viết thêm
     await expect(khoi(page).getByText('Thêm ví dụ')).toHaveCount(0);
     await expect(khoi(page).getByText('Lỗi thường gặp')).toBeVisible();
@@ -89,6 +89,7 @@ test('khai ngày sinh, đồng ý trong phiếu, AI viết lời giải thích n
 
     await page.reload();
     await expect(khoi(page).getByText(`Nghĩa của ${tu} (AI giả).`)).toBeVisible();
+    await expect(khoi(page).getByText('Miễn phí')).toBeVisible();
     await expect(nutGiaiThich(page)).toHaveCount(0);
     expect(lanHoi).toBe(1);
 
@@ -101,7 +102,7 @@ test('chưa đủ 18 tuổi: phiếu nói rõ; đóng phiếu, tải lại thì 
 
     await moThe(page, 'das Mehl');
     await nutGiaiThich(page).click();
-    const phieu = page.getByRole('dialog', { name: 'Giải thích từ này' });
+    const phieu = page.getByRole('dialog', { name: 'AI phân tích từ này' });
     await chonNgaySinh(page, '1', '1', String(new Date().getFullYear() - 10));
     await expect(phieu.getByText('AI chỉ dành cho người từ 18 tuổi. Các phần học khác bạn vẫn dùng bình thường.')).toBeVisible();
     await kiem(page, info, 'ai-chua-du-tuoi');
@@ -129,10 +130,14 @@ test('từ đã có lời giải thích: người không dùng AI cũng thấy n
     await page.getByRole('searchbox', { name: 'Tra từ tiếng Đức, Việt, Anh hoặc Trung' }).fill('dreißig');
     const dau = page.getByRole('region', { name: 'Tra từ' }).getByRole('listitem').first().getByRole('link');
     await expect(dau).toHaveText('dreißig');
+    await expect(dau.locator('[data-dau-ai]')).toBeVisible();
+    await expect(dau).toHaveAccessibleDescription(/AI phân tích miễn phí/);
+    await expect(page.getByText('Từ có dấu này:')).toBeVisible();
     await dau.click();
     await expect(page.locator('h1')).toHaveText('dreißig');
 
     await expect(khoi(page).getByText('Số ba mươi.')).toBeVisible();
+    await expect(khoi(page).getByText('Miễn phí')).toBeVisible();
     await expect(khoi(page).locator('strong')).toHaveText(['dreizig']);
     // Bản mẫu lưu kiểu cũ, còn hai câu ví dụ trong database: không hiện ra nữa
     await expect(khoi(page).getByText('Das kostet dreißig Euro.')).toHaveCount(0);

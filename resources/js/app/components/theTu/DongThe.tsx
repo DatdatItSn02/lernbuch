@@ -5,6 +5,7 @@ import type { TheTomTat } from '../../lib/noiDung';
 import { useNghe } from '../../lib/useNghe';
 import { useStore } from '../../state/store';
 import { t } from '../../i18n';
+import { DauMienPhi, moTaMienPhi } from '../ai/DauMienPhi';
 import { AnhNho } from '../AnhTu';
 import { tenSacThai, TuDuc } from '../Article';
 import { LOP_NGHIA, LOP_TU, PHU_O, VachThuoc } from '../chuDe/OTu';
@@ -41,10 +42,11 @@ export function DongThe({ the, onMo, nhan = [], children, sau, ngheHep = true }:
     return (
         <li className="relative flex min-h-[4.25rem] items-center gap-1 rounded-md transition-colors duration-200 has-[[data-phu]:active]:bg-sunken">
             <div className="min-w-0 flex-1 py-2 pr-1.5">
-                <LinkThe id={the.id} data-phu onClick={onMo} aria-describedby={`${uid}-nghia`} className={`lb-yen ${LOP_TU} ${PHU_O}`}>
+                <LinkThe id={the.id} data-phu onClick={onMo} aria-describedby={moTaMienPhi(the, `${uid}-ai`, `${uid}-nghia`)} className={`lb-yen ${LOP_TU} ${PHU_O}`}>
                     <span id={`the-${the.id}`}>
                         <TuDuc the={the} />
                     </span>
+                    <DauMienPhi the={the} id={`${uid}-ai`} />
                 </LinkThe>
                 <span id={`${uid}-nghia`} lang={tieng} className={`${LOP_NGHIA} ${tieng === 'zh' ? 'font-zh' : ''}`}>
                     {nghia}

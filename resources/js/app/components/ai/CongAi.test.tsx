@@ -27,8 +27,8 @@ function moThe(ai: TrangThaiAi, doi: Record<string, Tuyen> = {}, toi: object = {
 
 async function moCong(ai: TrangThaiAi, doi: Record<string, Tuyen> = {}, toi: object = {}): Promise<LanGoi[]> {
     const goi = moThe(ai, doi, toi);
-    fireEvent.click(await screen.findByRole('button', { name: /^Giải thích từ này/ }));
-    expect(screen.getByRole('dialog', { name: 'Giải thích từ này' })).toBeTruthy();
+    fireEvent.click(await screen.findByRole('button', { name: /^AI phân tích từ này/ }));
+    expect(screen.getByRole('dialog', { name: 'AI phân tích từ này' })).toBeTruthy();
     return goi;
 }
 const phieu = () => screen.getByRole('dialog');
@@ -45,7 +45,7 @@ describe('Cổng AI', () => {
         await waitFor(() => expect(goi.map((g) => g.url)).toContain('/api/v1/toi'));
         await act(async () => {});
         expect(screen.getAllByRole('tab').map((tb) => tb.textContent)).toEqual(['Nghĩa và ví dụ', 'Ngữ pháp', 'Ghi chú']);
-        expect(screen.queryByRole('button', { name: /^Giải thích từ này/ })).toBeNull();
+        expect(screen.queryByRole('button', { name: /^AI phân tích từ này/ })).toBeNull();
     });
 
     it('khai ngày sinh: chọn thiếu hay ngày không có thật thì báo ngay, không gọi API', async () => {
@@ -104,7 +104,7 @@ describe('Cổng AI', () => {
         expect(await within(phieu()).findByText('AI chỉ dành cho người từ 18 tuổi. Các phần học khác bạn vẫn dùng bình thường.')).toBeTruthy();
         fireEvent.click(within(phieu()).getByRole('button', { name: 'Đóng' }));
         await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-        expect(screen.queryByRole('button', { name: /^Giải thích từ này/ })).toBeNull();
+        expect(screen.queryByRole('button', { name: /^AI phân tích từ này/ })).toBeNull();
         expect(goi.some((g) => g.url === DUONG)).toBe(false);
     });
 
@@ -146,7 +146,7 @@ describe('Cổng AI', () => {
         const goi = await moCong(CAN_DONG_Y);
         fireEvent.keyDown(document, { key: 'Escape' });
         await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-        await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('button', { name: /^Giải thích từ này/ })));
+        await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('button', { name: /^AI phân tích từ này/ })));
         expect(goi.some((g) => g.url === DUONG)).toBe(false);
     });
 

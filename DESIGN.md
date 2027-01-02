@@ -383,3 +383,4 @@ Người dùng 30/12 23:59.
 - **Danh sách chỉ có tên:** không có dòng chữ xám dưới tên hay số phút, số bài cạnh tên; phần đó để ở `title` và chữ cho trình đọc màn hình.
 - Dòng của danh sách ngoài trang học cao 48px; nút cuối dòng cao 36px trên máy tính, 44px trên điện thoại. Kệ bài đọc: bảy ảnh một hàng ở máy tính, ba ở điện thoại.
 - **Không cho tải nội dung về máy** (`config/app.php` `tai_ve`, biến `TAI_VE`, mặc định tắt).
+- **Nhãn giá của AI** (02/01/2027): "Miễn phí" nền `tim-tint`, chỉ cho bài đã lưu và bài đó hiện sẵn; "1 lượt" chỉ viền, cho việc phải trừ lượt. Danh sách từ dùng dấu ngôi sao (`DauMienPhi`) kèm một dòng chú thích.

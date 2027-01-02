@@ -82,7 +82,7 @@ describe('Trang của thẻ tự viết', () => {
         renderAppCoTaiKhoan('/tu/2');
         const dau = (await screen.findByRole('heading', { level: 1 })).closest('header') as HTMLElement;
         expect(within(dau).getByText('Thẻ tự viết')).toBeTruthy();
-        expect(screen.queryByRole('button', { name: /^Giải thích từ này/ })).toBeNull();
+        expect(screen.queryByRole('button', { name: /^AI phân tích từ này/ })).toBeNull();
         fireEvent.click(within(dau).getByRole('button', { name: 'Thêm lựa chọn' }));
         const phieu = screen.getByRole('dialog', { name: 'das Brot' });
         expect(within(phieu).getByRole('button', { name: 'Sửa thẻ' })).toBeTruthy();

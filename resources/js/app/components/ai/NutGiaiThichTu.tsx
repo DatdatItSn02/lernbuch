@@ -11,10 +11,10 @@ export function nenTuGiaiThich(toi: ReturnType<typeof useTaiKhoan>['toi'], sai: 
 
 /**
  * Giải thích từ ngay trong phiên học (mặt sau thẻ, sau khi trả lời). Hiện khi AI dùng được cho tài khoản, hoặc khi thẻ đã có lời giải thích
- * lưu sẵn cho mọi người. Thẻ tự viết không có.
+ * lưu sẵn cho mọi người (khi đó hiện luôn, không phải bấm: 02/01/2027). Thẻ tự viết không có.
  */
-export function NutGiaiThichTu({ the, sai = false }: { the: Pick<TheHoc, 'id' | 'example' | 'own' | 'ai_explained'>; sai?: boolean }) {
+export function NutGiaiThichTu({ the, sai = false }: { the: Pick<TheHoc, 'id' | 'own' | 'ai_explained'>; sai?: boolean }) {
     const { toi } = useTaiKhoan();
     if (the.own || (toi?.ai.state !== 'ready' && !the.ai_explained)) return null;
-    return <GiaiThichTrongPhien cardId={the.id} tuDong={nenTuGiaiThich(toi, sai)} daCo={the.example ? [the.example.sentence] : []} />;
+    return <GiaiThichTrongPhien cardId={the.id} tuDong={nenTuGiaiThich(toi, sai)} coSan={the.ai_explained === true} />;
 }

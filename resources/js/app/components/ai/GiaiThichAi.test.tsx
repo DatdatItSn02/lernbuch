@@ -16,10 +16,6 @@ const KET_QUA: GiaiThichTu = {
     id: 31,
     meaning: 'Bánh mì nhỏ, ổ tròn.',
     usage: 'Dùng khi mua bánh buổi sáng: "zwei Brötchen, bitte".',
-    examples: [
-        { de: 'Die Brötchen sind noch warm.', vi: 'Bánh vẫn còn nóng.' },
-        { de: 'Ich möchte zwei Brötchen, bitte!', vi: 'Cho tôi hai cái bánh.' },
-    ],
     common_mistakes: ['Thêm đuôi -s: "die Brötchens" là sai.', 'Quên mạo từ "das".'],
     reviewed: false,
 };
@@ -38,7 +34,7 @@ async function mo(doi: Record<string, Tuyen> = {}, ai: TrangThaiAi = SAN_SANG, t
     await act(async () => {});
     return goi;
 }
-const nut = () => screen.queryByRole('button', { name: /^Giải thích từ này/ });
+const nut = () => screen.queryByRole('button', { name: /^AI phân tích từ này/ });
 const bam = () => fireEvent.click(nut() as HTMLElement);
 const khoi = () => document.querySelector('[data-giai-thich-ai]') as HTMLElement;
 const daHoi = (goi: LanGoi[]) => goi.filter((g) => g.url === DUONG);
@@ -49,17 +45,17 @@ beforeEach(() => {
 });
 
 describe('Trang thẻ: từ chưa có lời giải thích', () => {
-    it('dòng mời nằm trong tab Nghĩa và ví dụ, sau câu ví dụ; không còn tab Hỏi AI', async () => {
+    it('dòng mời nằm trong tab Nghĩa và ví dụ, ngay dưới nghĩa, trên câu ví dụ, có nhãn giá; không còn tab Hỏi AI', async () => {
         await mo();
         expect(screen.getAllByRole('tab').map((x) => x.textContent)).toEqual(['Nghĩa và ví dụ', 'Ngữ pháp', 'Ghi chú']);
         const panel = screen.getByRole('tabpanel');
-        const moi = within(panel).getByRole('button', { name: /^Giải thích từ này/ });
-        expect(moi.textContent).toBe('Giải thích từ nàyCách dùng, lỗi thường gặp, ví dụ');
+        const moi = within(panel).getByRole('button', { name: /^AI phân tích từ này/ });
+        expect(moi.textContent).toBe('AI phân tích từ nàyHôm nay còn 47 lượt1 lượt');
         const viDu = panel.querySelector('[data-vi-du]') as HTMLElement;
-        expect(viDu.compareDocumentPosition(moi) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(viDu.compareDocumentPosition(moi) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
     });
 
-    it('bấm: khung chờ ở đúng chỗ, tiêu điểm ở lại khối; rồi hiện nghĩa, cách dùng, lỗi hay gặp, thêm ví dụ; gửi đúng mã thẻ', async () => {
+    it('bấm: khung chờ ở đúng chỗ, tiêu điểm ở lại khối; rồi hiện nghĩa, cách dùng, lỗi hay gặp; gửi đúng mã thẻ', async () => {
         const goi = await mo();
         bam();
         expect(screen.getByText('AI đang viết lời giải thích…')).toBeTruthy();
@@ -70,27 +66,14 @@ describe('Trang thẻ: từ chưa có lời giải thích', () => {
         const k = khoi();
         expect(k.getAttribute('aria-live')).toBe('polite');
         expect(k.contains(document.activeElement)).toBe(true);
-        expect(within(k).getByRole('heading', { level: 2 }).textContent).toBe('AI giải thích');
-        expect(within(k).getByRole('heading', { level: 3 }).textContent).toBe('Thêm ví dụ');
+        expect(within(k).getByRole('heading', { level: 2 }).textContent).toBe('AI phân tích từ này');
+        // Lần này người học vừa trả một lượt: chưa ghi Miễn phí
+        expect(within(k).queryByText('Miễn phí')).toBeNull();
         expect(k.querySelector('[data-ghi-chu="loi-hay-gap"]')?.textContent).toBe('Lỗi thường gặpThêm đuôi -s: die Brötchens là sai.Quên mạo từ das.');
         expect([...k.querySelectorAll('strong')].map((x) => x.textContent)).toEqual(['zwei Brötchen, bitte', 'die Brötchens', 'das']);
         expect(within(k).getByText('Nội dung do AI viết, có thể có sai sót.')).toBeTruthy();
         expect(screen.queryByText('AI đang viết lời giải thích…')).toBeNull();
         expect(daHoi(goi).map((g) => g.body)).toEqual([{ card_id: 1 }]);
-    });
-
-    it('câu ví dụ mà thẻ đã có thì không lặp lại; câu mới có nút nghe, bấm chữ để tra, không có nút đọc theo', async () => {
-        await mo();
-        bam();
-        await screen.findByText('Bánh mì nhỏ, ổ tròn.');
-        // Thẻ mẫu 1 đã có "Ich möchte zwei Brötchen, bitte."
-        const cau = [...khoi().querySelectorAll('[data-vi-du]')];
-        expect(cau).toHaveLength(1);
-        expect(cau[0].textContent).toContain('Die Brötchen sind noch warm.');
-        expect(within(cau[0] as HTMLElement).getByRole('button', { name: 'Nghe câu ví dụ' })).toBeTruthy();
-        expect(within(cau[0] as HTMLElement).getByRole('group', { name: 'Bấm vào một từ trong câu để tra nghĩa.' })).toBeTruthy();
-        expect(within(cau[0] as HTMLElement).queryByRole('button', { name: /chấm phát âm/ })).toBeNull();
-        expect(cau[0].querySelector('[lang="vi"]')?.textContent).toBe('Bánh vẫn còn nóng.');
     });
 
     it('sang tab khác rồi về, hay sang thẻ khác rồi về: vẫn còn, không hỏi lại', async () => {
@@ -119,7 +102,7 @@ describe('Trang thẻ: từ chưa có lời giải thích', () => {
     });
 
     it('phần rỗng bị ẩn; chữ có thẻ HTML hiện nguyên văn, không sinh phần tử; một lỗi thì không thành danh sách', async () => {
-        await mo({ [`POST ${DUONG}`]: () => ({ json: { data: { ...KET_QUA, meaning: '<b>x</b><script>alert(1)</script>', usage: '', examples: [], common_mistakes: ['Chỉ một lỗi.'] }, meta: META } }) });
+        await mo({ [`POST ${DUONG}`]: () => ({ json: { data: { ...KET_QUA, meaning: '<b>x</b><script>alert(1)</script>', usage: '', common_mistakes: ['Chỉ một lỗi.'] }, meta: META } }) });
         bam();
         expect(await screen.findByText('<b>x</b><script>alert(1)</script>')).toBeTruthy();
         const k = khoi();
@@ -129,10 +112,16 @@ describe('Trang thẻ: từ chưa có lời giải thích', () => {
         expect(within(k).getByText('Chỉ một lỗi.')).toBeTruthy();
     });
 
-    it('còn ít lượt thì dòng mời nói số lượt; hết thì nói đã hết; không giới hạn hay còn nhiều thì nói sẽ có gì', async () => {
-        for (const [limit, used, chu] of [[5, 2, 'Còn 3 lượt AI hôm nay.'], [5, 5, 'Bạn đã dùng hết lượt AI hôm nay.'], [50, 3, 'Cách dùng, lỗi thường gặp, ví dụ'], [-1, 90, 'Cách dùng, lỗi thường gặp, ví dụ']] as const) {
-            await mo({}, { ...SAN_SANG, limit, used } as TrangThaiAi);
-            expect(nut()?.textContent).toBe(`Giải thích từ này${chu}`);
+    it('nhãn giá: còn lượt thì 1 lượt và số còn lại; hết thì Hết lượt và giờ có lượt mới; không giới hạn thì không nhãn; chưa đồng ý vẫn ghi 1 lượt', async () => {
+        const moTa = 'Cách dùng, lỗi hay gặp';
+        for (const [ai, chu] of [
+            [{ ...SAN_SANG, limit: 5, used: 2 }, 'Hôm nay còn 3 lượt1 lượt'],
+            [{ ...SAN_SANG, limit: 5, used: 5, reset_at: 1764262800 }, 'Sẽ có lượt mới lúc 00:00.Hết lượt'],
+            [{ ...SAN_SANG, limit: -1, used: 90 }, moTa],
+            [{ state: 'need_consent', min_age: 18, consent_version: 'x' }, `${moTa}1 lượt`],
+        ] as [TrangThaiAi, string][]) {
+            await mo({}, ai);
+            expect(nut()?.textContent).toBe(`AI phân tích từ này${chu}`);
             cleanup();
             quenDaTai();
         }
@@ -141,11 +130,11 @@ describe('Trang thẻ: từ chưa có lời giải thích', () => {
     it('AI vừa viết thì số lượt đã dùng của tài khoản đổi theo: từ kế tiếp hiện đúng số còn lại; lấy bản có sẵn thì không đổi', async () => {
         const luot = { cached: false };
         await mo({ ...tuyenThe(2), [`POST ${DUONG}`]: () => ({ json: { data: KET_QUA, meta: { ...META, ...luot, limit: 5, used: 4 } } }) }, { ...SAN_SANG, limit: 5, used: 1 } as TrangThaiAi);
-        expect(nut()?.textContent).toContain('Còn 4 lượt AI hôm nay.');
+        expect(nut()?.textContent).toContain('Hôm nay còn 4 lượt');
         bam();
         await screen.findByText('Bánh mì nhỏ, ổ tròn.');
         fireEvent.keyDown(document.body, { key: 'ArrowRight' });
-        await waitFor(() => expect(nut()?.textContent).toContain('Còn 1 lượt AI hôm nay.'));
+        await waitFor(() => expect(nut()?.textContent).toContain('Hôm nay còn 1 lượt'));
 
         luot.cached = true;
         bam();
@@ -216,9 +205,11 @@ describe('Trang thẻ: từ đã có lời giải thích', () => {
         ['người chưa đủ tuổi dùng AI', { state: 'underage', min_age: 18 } as TrangThaiAi],
         ['người chưa đồng ý', { state: 'need_consent', min_age: 18, consent_version: 'x' } as TrangThaiAi],
         ['người dùng AI', SAN_SANG],
-    ])('%s: thấy ngay, không phải bấm, không hỏi AI', async (_ten, ai) => {
+        ['người đã hết lượt', { ...SAN_SANG, limit: 5, used: 5 } as TrangThaiAi],
+    ])('%s: thấy ngay kèm nhãn Miễn phí, không phải bấm, không hỏi AI', async (_ten, ai) => {
         const goi = await mo(tuyenThe(1, { ai_explain: KET_QUA }), ai);
         expect(within(screen.getByRole('tabpanel')).getByText('Bánh mì nhỏ, ổ tròn.')).toBeTruthy();
+        expect(within(khoi()).getByText('Miễn phí')).toBeTruthy();
         expect(nut()).toBeNull();
         expect(daHoi(goi)).toHaveLength(0);
     });
@@ -232,9 +223,10 @@ describe('Trang thẻ: từ đã có lời giải thích', () => {
         }
     });
 
-    it('bản quản trị đã duyệt: tên là Giải thích thêm, không còn lời nhắc AI có thể sai', async () => {
+    it('bản quản trị đã duyệt: vẫn nhãn Miễn phí, không còn lời nhắc AI có thể sai', async () => {
         await mo(tuyenThe(1, { ai_explain: { ...KET_QUA, reviewed: true } }));
-        expect(within(khoi()).getByRole('heading', { level: 2 }).textContent).toBe('Giải thích thêm');
+        expect(within(khoi()).getByRole('heading', { level: 2 }).textContent).toBe('AI phân tích từ này');
+        expect(within(khoi()).getByText('Miễn phí')).toBeTruthy();
         expect(screen.queryByText('Nội dung do AI viết, có thể có sai sót.')).toBeNull();
         expect(within(khoi()).queryByRole('button', { name: /^Báo lỗi/ })).toBeNull();
     });
@@ -296,15 +288,25 @@ describe('Trong phiên học', () => {
         await act(async () => {});
     };
 
-    it('thẻ đã có lời giải thích: người chưa mở AI cũng có nút, bấm thì hiện; câu ví dụ của thẻ không lặp lại', async () => {
+    it('thẻ đã có lời giải thích: trả lời xong là hiện luôn, nhãn Miễn phí, cả khi AI chưa mở; không giành tiêu điểm', async () => {
         const goi = phien({ ai_explained: true }, { state: 'hidden' });
         await goSai();
-        bam();
         expect(await screen.findByText('Bánh mì nhỏ, ổ tròn.')).toBeTruthy();
-        expect(within(khoi()).getByText('Die Brötchen sind noch warm.').getAttribute('lang')).toBe('de');
-        expect(within(khoi()).queryByText('Ich möchte zwei Brötchen, bitte!')).toBeNull();
+        expect(within(khoi()).getByText('Miễn phí')).toBeTruthy();
+        expect(khoi().contains(document.activeElement)).toBe(false);
         expect(within(khoi()).getByText('Nội dung do AI viết, có thể có sai sót.')).toBeTruthy();
         expect(daHoi(goi).map((g) => g.body)).toEqual([{ card_id: 1 }]);
+    });
+
+    it('lấy bài lưu không được (mất mạng): không báo lỗi tự phát, còn nút để bấm; bấm mà vẫn lỗi thì mới báo', async () => {
+        phien({ ai_explained: true }, { state: 'hidden' });
+        const goc = globalThis.fetch;
+        vi.stubGlobal('fetch', (url: string, init?: RequestInit) => (url.includes('/ai/') ? Promise.reject(new TypeError('Failed to fetch')) : goc(url, init)));
+        await goSai();
+        await waitFor(() => expect(nut()).toBeTruthy());
+        expect(screen.queryByRole('alert')).toBeNull();
+        bam();
+        expect((await screen.findByRole('alert')).textContent).toContain('Cần có mạng để hỏi AI.');
     });
 
     it('thẻ chưa có mà AI chưa mở, và thẻ tự viết: không có nút', async () => {
