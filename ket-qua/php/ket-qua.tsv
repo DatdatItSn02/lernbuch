@@ -2778,6 +2778,18 @@ dat	pest	-	tests/Feature/TuHayTraTest.php	gộp theo từ gốc: số lần là 
 dat	pest	-	tests/Feature/TuHayTraTest.php	Tạo thẻ nháp: đúng mạo từ, nghĩa, câu ví dụ, nguồn AI soạn người duyệt; bấm lần hai không tạo thêm; người học không thấy
 dat	pest	-	tests/Feature/TuHayTraTest.php	trang: thiếu content.edit thì 403; bấm Tạo thẻ nháp chuyển tới trang sửa thẻ; lưu xuất bản khi chưa có chủ đề thì báo lỗi ở ô chủ đề
 dat	pest	-	tests/Feature/TuHayTraTest.php	chưa có lượt Tra từ AI nào: trang báo chưa có, không lỗi
+dat	pest	-	tests/Feature/TuKhoBaiDocTest.php	file dữ liệu thật: mỗi mục đủ phần, mảnh xếp theo thứ tự, không chồng nhau trong một đoạn; mục viết thêm nào cũng được tô và có nghĩa Việt
+dat	pest	-	tests/Feature/TuKhoBaiDocTest.php	gắn: mục đúng chỗ có mark và nguyên mẫu, mục viết thêm vào cuối; sai chữ, sai vị trí, không có trong bảng từ thì bỏ và đếm
+dat	pest	-	tests/Feature/TuKhoBaiDocTest.php	file hỏng thì báo lỗi
+dat	pest	-	tests/Feature/TuKhoBaiDocTest.php	chữ đầu thẻ nghĩa gọn lại with data set "('drehte … zu', 'drehte … zu')"
+dat	pest	-	tests/Feature/TuKhoBaiDocTest.php	chữ đầu thẻ nghĩa gọn lại with data set "('…,. nehme ich an', 'nehme ich an')"
+dat	pest	-	tests/Feature/TuKhoBaiDocTest.php	chữ đầu thẻ nghĩa gọn lại with data set "('Glaubst du …?', 'Glaubst du?')"
+dat	pest	-	tests/Feature/TuKhoBaiDocTest.php	chữ đầu thẻ nghĩa gọn lại with data set "('Ich komme aus …', 'Ich komme aus')"
+dat	pest	-	tests/Feature/TuKhoBaiDocTest.php	chữ đầu thẻ nghĩa gọn lại with data set "('das Ehepaar, -e', 'das Ehepaar, -e')"
+dat	pest	-	tests/Feature/TuKhoBaiDocTest.php	chữ đầu thẻ nghĩa gọn lại with data set "('…', '…')"
+dat	pest	-	tests/Feature/TuKhoBaiDocTest.php	API của bài: mục được tô có head, mark, thẻ trùng đúng chữ kèm sao; sửa chữ trong bài thì bỏ chỗ tô; không lộ gì khi bài không có
+dat	pest	-	tests/Feature/TuKhoBaiDocTest.php	nhập gói doc: dùng tu-kho.json cạnh lesen.json, chạy lại không đổi gì
+dat	pest	-	tests/Feature/TuKhoBaiDocTest.php	chữ nào bấm vào có nghĩa: đếm theo thứ tự chữ, bỏ số và chữ không có thẻ; câu hỏi sai dạng thì 422
 dat	pest	-	tests/Feature/Utf8DatabaseTest.php	ghi rồi đọc chữ có dấu qua database giữ nguyên with data set "('Brötchen')"
 dat	pest	-	tests/Feature/Utf8DatabaseTest.php	ghi rồi đọc chữ có dấu qua database giữ nguyên with data set "('Straße')"
 dat	pest	-	tests/Feature/Utf8DatabaseTest.php	ghi rồi đọc chữ có dấu qua database giữ nguyên with data set "('tiếng Việt')"
