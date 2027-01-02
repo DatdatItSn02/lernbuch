@@ -2,7 +2,7 @@
 
 Người dùng 02/01/2027 17:04: trong bài đọc chữ nào cũng bấm được nhưng nhiều chữ không có nghĩa vì không có trong từ điển; muốn bài chỉ tô từ hoặc cụm từ quan trọng, dễ gây khó hiểu, thay vì tất cả; xin vài phương án.
 
-**Trạng thái (02/01/2027):** người dùng 17:17 chọn **phương án 1**, phần giao diện giao cho phiên Giao diện (`docs/viec-giao-dien-tu-kho.md`). Dữ liệu và máy chủ xong trên nhánh `work/doc-tu-can-biet`, **chờ người dùng đồng ý đưa lên `main` và ghi ba gói** (mục cuối). Bản mẫu bảy khung: https://claude.ai/artifact/QQLFeAZMNxce8W9amJRbsG (chữ của bài mẫu tự viết, không lấy từ bài thật).
+**Trạng thái (02/01/2027):** người dùng 17:17 chọn **phương án 1**, phần giao diện giao cho phiên Giao diện (`docs/viec-giao-dien-tu-kho.md`). Dữ liệu và máy chủ đã lên `main` và web thật (bản `02e7235`). Chạy thử ba gói trên web thật đạt, 0 lỗi, 0 cảnh báo; **chờ người dùng đồng ý ghi** (mục cuối). Bản mẫu bảy khung: https://claude.ai/artifact/QQLFeAZMNxce8W9amJRbsG (chữ của bài mẫu tự viết, không lấy từ bài thật).
 
 ## Đã đo (02/01/2027, bản sao dữ liệu thật dựng tại chỗ, số của `app:do-tra-chu` khớp lần đo trên web thật 22/12)
 
