@@ -1,1 +1,1 @@
-tai tools/anh-tu/tai6.json
+day tools/anh-tu/tim7.json
