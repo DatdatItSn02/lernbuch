@@ -1,11 +1,12 @@
 workflow: nhap-lernweb  job: nhap-lernweb  status: success
-commit: 02e7235f25f85b29774ee94cac9036b8b7891c7d  ref: main  run: 53292802201
+commit: 02e7235f25f85b29774ee94cac9036b8b7891c7d  ref: main  run: 53292920057
 
 
 ----- cuối log -----
-== app:nhap-lernweb ban-dich (chay-thu, nháp: khong), bản 20270102114311-02e7235
-Gói ban-dich: /home/lernbuch/lernbuch/releases/20270102114311-02e7235/database/data/ban-dich (trong mã nguồn; không đọc /home/lernbuch/lernbuch/shared/lernweb/lo-trinh)
-Đọc được: manh_vi 35.129 · ban_dich_vi sẽ tạo 192 · ban_dich_vi sẽ sửa 0
+== app:nhap-lernweb doc (chay-thu, nháp: khong), bản 20270102114311-02e7235
+Gói doc: /home/lernbuch/lernbuch/shared/lernweb/lesen/lesen.json
+Đọc được: tu_kho 2.439 · tu_kho_them 195 · bai 100 · cap A1 20 · muc_tu 4.924 · muc_tu_co_dinh_nghia 591 · cau tfn 973 · cau_tu_vung 600 · cau choice 801 · cau order 100 · cau match 64 · cau gap 416 · cau open 100 · cap A2 34 · cap B1 39 · cap B2 7
+Nguồn: lernweb-lesen (đã có, quyền dùng allowed)
 Chạy thử xong, chưa ghi gì. Thêm --ghi để ghi vào database.
 == app:soat-cap
 == A1
