@@ -1,5 +1,6 @@
 workflow: thu-anh-tu  job: tim-1  status: cancelled
-commit: 42e4fb8b0a94d17a20d5519f0cddce92b8d19e6e  ref: thu/anh-tu-vung  run: 53268292883
+commit: 66ead7fada8bfe26760597e0d516ef3501f21410  ref: thu/anh-tu-vung  run: 53274328133
 
 
 ----- cuối log -----
+tờ 1
