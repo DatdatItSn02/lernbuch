@@ -1,11 +1,13 @@
 workflow: ci  job: deploy  status: success
-commit: 3d9a46d883325cc190f5138d45d923260aeb7395  ref: main  run: 53273120226
+commit: ee3fa1596b823ba4ea6c7d3effbd3bfd7749f100  ref: main  run: 53281336706
 
-✔ Web đã chạy bản 20270102090345-3d9a46d sau khoảng 0 giây
-✔ /up trả 200 (20270102090345-3d9a46d)
+✔ Web đã chạy bản 20270102102337-ee3fa15 sau khoảng 0 giây
+✔ /up trả 200 (20270102102337-ee3fa15)
 
 ----- cuối log -----
-ewire-rate-limiting (v2.3.0)
+ng composer/class-map-generator (1.9.0)
+  - Downloading danharrin/date-format-converter (v0.3.1)
+  - Downloading danharrin/livewire-rate-limiting (v2.3.0)
   - Downloading dasprid/enum (1.0.7)
   - Downloading paragonie/constant_time_encoding (v3.1.5)
   - Downloading pragmarx/google2fa (v9.1.0)
@@ -284,7 +286,7 @@ Generating optimized autoload files
 85 packages you are using are looking for funding.
 Use the `composer fund` command to find out more!
 
-added 305 packages in 6s
+added 305 packages in 4s
 
 > build
 > vite build
@@ -387,27 +389,25 @@ public/build/assets/main-BnFZBnOD.js                                          98
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 1.69s[39m
+[32m✓ built in 1.66s[39m
 APP_URL='https://35-198-247-83.sslip.io'
 DB_HOST='127.0.0.1'
 MAIL_MAILER='log'
--rw-r--r-- 1 runner runner 179M Jan  2 09:03 /tmp/20270102090345-3d9a46d.tgz
+-rw-r--r-- 1 runner runner 259M Jan  2 10:23 /tmp/20270102102337-ee3fa15.tgz
 Trước deploy: /up trả 200
-Bản đang chạy: 20270101032021-54ed878
-Dung lượng: 322M	releases/20270101012251-de75c04
+Bản đang chạy: 20270102090345-3d9a46d
 Dung lượng: 322M	releases/20270101032021-54ed878
+Dung lượng: 322M	releases/20270102090345-3d9a46d
 Dung lượng: 2.0G	shared
 Dung lượng: 32K	.
-Nhịp trong 10 phút qua: 9/10 (cần ít nhất 9).
-== Giải nén 20270102090345-3d9a46d
+Nhịp trong 10 phút qua: 10/10 (cần ít nhất 9).
+== Giải nén 20270102102337-ee3fa15
 == Cập nhật .env (giữ APP_KEY cũ)
 == Sao lưu database (khi có migration mới, giữ 7 bản)
-Đã sao lưu: 20270102090441-20270102090345-3d9a46d.sql.gz (15.3 MB), đang giữ 7 bản
+Không có migration mới, không sao lưu
 == Migration
 
-   INFO  Running migrations.  
-
-  2027_07_20_000001_prompt_giai_thich_tu ........................ 12.00ms DONE
+   INFO  Nothing to migrate.  
 
 == Dữ liệu khởi tạo (seed.sql: ngôn ngữ, khoá học, vai trò; chạy lại không nhân đôi, không đè chỗ đã sửa trong admin)
 
@@ -417,24 +417,24 @@ Nhịp trong 10 phút qua: 9/10 (cần ít nhất 9).
 
    INFO  Caching framework bootstrap, configuration, and metadata.  
 
-  config ........................................................ 38.68ms DONE
-  events ......................................................... 2.02ms DONE
-  routes ........................................................ 62.79ms DONE
-  views ........................................................ 389.82ms DONE
-  blade-icons .................................................... 3.18ms DONE
-  filament ....................................................... 4.79ms DONE
+  config ........................................................ 93.37ms DONE
+  events ......................................................... 2.10ms DONE
+  routes ........................................................ 73.22ms DONE
+  views ........................................................ 588.91ms DONE
+  blade-icons .................................................... 3.25ms DONE
+  filament ....................................................... 4.88ms DONE
 
-== Đổi current sang 20270102090345-3d9a46d
+== Đổi current sang 20270102102337-ee3fa15
 
    INFO  Broadcasting queue restart signal.  
 
 == Giữ 2 bản gần nhất (và luôn giữ bản tốt gần nhất, bản vừa chạy trước, để còn chỗ quay lại)
 == Dung lượng (gói Free: 1 GB tính chung file, mail và database)
-Thư mục app: 2.7G
-Cả thư mục nhà: 2.7G
+Thư mục app: 2.8G
+Cả thư mục nhà: 2.8G
 Database: 121.5M (126 bảng)
 Nội dung: 16064 thẻ, 510 chủ đề nhỏ, 216 bài ngữ pháp, 16494 câu bài tập, 935 động từ, 81798 file audio
 Sao lưu: 7 bản, 94.8 MB
-Xong: 20270102090345-3d9a46d
-✔ Web đã chạy bản 20270102090345-3d9a46d sau khoảng 0 giây
-✔ /up trả 200 (20270102090345-3d9a46d)
+Xong: 20270102102337-ee3fa15
+✔ Web đã chạy bản 20270102102337-ee3fa15 sau khoảng 0 giây
+✔ /up trả 200 (20270102102337-ee3fa15)
