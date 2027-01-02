@@ -90,3 +90,10 @@ Chưa có gì trên web thật. Nhánh thử `thu/anh-tu-vung` (không chạy CI
 - 1.366 thẻ dùng ảnh Pixabay: 1.361 cụm tìm, tờ duyệt dày (`tim_day.py`, nhánh `thu/anh-tu-vung`), 175 cụm tìm lại lần hai, xem lại lần cuối ở đúng khung cắt. Từ trừu tượng và câu nói (obwohl, Das kommt darauf an.) có ảnh gợi tình huống, không phải ảnh nói đúng từng chữ.
 - Bẫy: ảnh PNG nền trong của Pixabay ra JPEG thành sọc màu; thấy sọc thì chọn ảnh khác.
 - **Đã gắn vào database web thật 30/12** (run 52677330427: gắn 1.671, kho ảnh 217,1 trên 300 MB). Số 0 đến 20 chỉ vẽ con số, bỏ khung mười ô (người dùng 30/12 09:57).
+
+## 11. Đợt 5: thẻ B1, B2 (người dùng 02/01/2027 14:44: "hãy tìm hình cho B1 và B2")
+
+- **1.908 thẻ mới, tổng 6.555.** B1 còn 201 thẻ và B2 còn 451 thẻ chưa có hình trong 2.562 thẻ thiếu lúc bắt đầu. Các thẻ đó là từ không có ảnh nói đúng nghĩa (die Abmahnung thì có, der Anspruch, beruhen auf, die Amtszeit thì không) hoặc chỉ tìm ra ảnh nhạy cảm (người tị nạn, chính khách, nghèo đói): để trống tốt hơn ảnh sai.
+- Nguồn Pixabay, hai lượt tìm (2.295 rồi 336 cụm), mỗi từ bốn ảnh để chọn; ảnh đã chọn xem lại lần hai ở đúng khung cắt 640 × 480, bỏ ảnh sọc màu (PNG nền trong), nhãn hiệu thấy rõ, ảnh nhạy cảm. Từ trừu tượng có ảnh gợi tình huống, không nói đúng từng chữ.
+- Ba thẻ (`verspätet`, `jährlich`, `niemals`) dùng lại ảnh của thẻ cùng nghĩa ở A1, A2.
+- Trần kho ảnh `anh_tu.tran_mb` nâng từ 300 lên 500 MB; thư mục ảnh trong kho mã nguồn 203 MB.
