@@ -1,602 +1,498 @@
 workflow: nap-anh-tu  job: nap-anh-tu  status: success
-commit: 4b598090f9ece45f919c4289bf1ed062058f143b  ref: main  run: 52677330427
+commit: ee3fa1596b823ba4ea6c7d3effbd3bfd7749f100  ref: main  run: 53284427669
 
 
 ----- cuối log -----
--v-00617-1              | đã gắn    | p-761b5c1ac510826b |
-| lw-v-02157-1              | đã gắn    | p-b97b4cce9042167d |
-| lw-v-00894-1              | đã gắn    | p-d41410467b49cb30 |
-| lw-v-00221-1              | đã gắn    | p-6d5fd0615412c478 |
-| lw-g-0016                 | đã gắn    | p-45452fe91bdaa2c9 |
-| lw-v-01576-1              | đã gắn    | p-45452fe91bdaa2c9 |
-| lw-v-01468-1              | đã gắn    | p-d5d59853884223a3 |
-| lw-v-00870-1              | đã gắn    | p-a0ed90974e6352e6 |
-| lw-v-01821-1              | đã gắn    | p-307108efc1a6bce0 |
-| lw-v-02097-1              | đã gắn    | p-4fb41b39031fc6a8 |
-| lw-s-21fe0e3ddac90553e638 | đã gắn    | p-203c90f862c96f7b |
-| lw-v-00944-1              | đã gắn    | p-a0fd174717342d8a |
-| lw-v-01775-1              | đã gắn    | p-6c361cc9c3df0b4b |
-| lw-x-00131-1              | đã gắn    | p-8db98caef8ab082c |
-| lw-v-00635-1              | đã gắn    | p-5c26c8cff4349b2a |
-| lw-v-01536-1              | đã gắn    | p-d0b50968c1015401 |
-| lw-v-00152-1              | đã gắn    | p-ced67eb946378b0b |
-| lw-x-00085-1              | đã gắn    | p-2674c5364c8158ce |
-| lw-v-01058-1              | đã gắn    | p-6c7ebd73ddb8187d |
-| lw-v-01512-1              | đã gắn    | p-31782bf29a7a9408 |
-| lw-x-00142-1              | đã gắn    | p-f9738297f6667a18 |
-| lw-v-01564-1              | đã gắn    | p-a380f006a74d2520 |
-| lw-v-00536-1              | đã gắn    | p-6a646219758a4820 |
-| lw-v-02002-1              | đã gắn    | p-5574ef20e49e935a |
-| lw-s-fa9b7b42530b70fea03b | đã gắn    | p-67190ce8b5b7b854 |
-| lw-v-01892-1              | đã gắn    | p-eb52d71c68b93be9 |
-| lw-g-0021                 | đã gắn    | p-c7b65db123044a5e |
-| lw-x-00120-1              | đã gắn    | p-634ca11b9951998a |
-| lw-v-01462-1              | đã gắn    | p-2581e4d11c25f337 |
-| lw-v-01522-1              | đã gắn    | p-8be05a75af4d5cf8 |
-| lw-v-00312-1              | đã gắn    | p-5ed2c020024817ec |
-| lw-v-00472-1              | đã gắn    | p-856e2a66b84540de |
-| lw-v-01853-1              | đã gắn    | p-304ba6ed7924274f |
-| lw-v-00007-1              | đã gắn    | p-0045aaf6bb8a7038 |
-| lw-x-00094-1              | đã gắn    | p-bc6909f0f0ea60a0 |
-| lw-v-00271-1              | đã gắn    | p-bc51ec8e09d0e0dc |
-| lw-g-0208                 | đã gắn    | p-4a136c0fbd6c7489 |
-| lw-v-00670-1              | đã gắn    | p-1da6062219df20fe |
-| lw-v-01284-1              | đã gắn    | p-784ab7b59f88bed1 |
-| lw-v-01439-1              | đã gắn    | p-de46fbb6009a1860 |
-| lw-v-01954-1              | đã gắn    | p-27002a555609aca2 |
-| lw-v-02023-1              | đã gắn    | p-9fefc58e16c0e0dd |
-| lw-v-01349-1              | đã gắn    | p-f06bc9600d94e004 |
-| lw-v-01095-1              | đã gắn    | p-9150bf77e2bba005 |
-| lw-v-01680-1              | đã gắn    | p-ae22e50f4042e0b1 |
-| lw-x-00053-1              | đã gắn    | p-ae22e50f4042e0b1 |
-| lw-v-01744-1              | đã gắn    | p-73e9fa10139cee73 |
-| lw-v-01286-1              | đã gắn    | p-73fb6c7cf3906179 |
-| lw-v-01188-1              | đã gắn    | p-8d4bfc9eca362d25 |
-| lw-v-01465-1              | đã gắn    | p-e2fb27a6ca718d27 |
-| lw-v-02035-1              | đã gắn    | p-34aead9d39575073 |
-| lw-v-00833-1              | đã gắn    | p-8937893fc4074363 |
-| lw-v-02003-1              | đã gắn    | p-a8bbb57c9cf84966 |
-| lw-v-02113-1              | đã gắn    | p-ca705891146cbf44 |
-| lw-v-00546-1              | đã gắn    | p-9c010bee6f7475d0 |
-| lw-v-02182-1              | đã gắn    | p-dfabbec0edfd6317 |
-| lw-s-81b5348f887f57e95830 | đã gắn    | p-504cc1d9334b0972 |
-| lw-v-00418-1              | đã gắn    | p-8128bf055ca7d72a |
-| lw-v-00614-1              | đã gắn    | p-9e0648264e40d572 |
-| lw-v-00153-1              | đã gắn    | p-90a8e82c0af945f1 |
-| lw-v-01119-1              | đã gắn    | p-ff5b751eafd62a0a |
-| lw-x-00038-1              | đã gắn    | p-99e45e6a2e03c14e |
-| lw-v-01331-1              | đã gắn    | p-0961475611fb24db |
-| lw-g-0007                 | đã gắn    | p-9b0aea94d23eca77 |
-| lw-v-00795-1              | đã gắn    | p-986982063c0b19cd |
-| lw-v-00119-1              | đã gắn    | p-87b5859b110304c6 |
-| lw-x-00049-1              | đã gắn    | p-c71e3075ea8e866b |
-| lw-v-01588-1              | đã gắn    | p-8bf1c59788de9a81 |
-| lw-x-00125-1              | đã gắn    | p-8bde578e20cca7de |
-| lw-v-00431-1              | đã gắn    | p-fdbd2dae6675788f |
-| lw-v-00005-1              | đã gắn    | p-6a269cef9fe814d6 |
-| lw-v-01929-1              | đã gắn    | p-ae0670b1e37acbde |
-| lw-v-02014-1              | đã gắn    | p-d79cddc747d47523 |
-| lw-v-01534-1              | đã gắn    | p-363445ff3af1c327 |
-| lw-v-01674-1              | đã gắn    | p-a7056935e0023bb5 |
-| lw-v-00967-1              | đã gắn    | p-936edeea43eca75a |
-| lw-v-01074-1              | đã gắn    | p-26fd1537e181ee8a |
-| lw-v-00834-1              | đã gắn    | p-33b6765c3fde2383 |
-| lw-v-02098-1              | đã gắn    | p-ac34e8b4a7c3c0d6 |
-| lw-v-00690-1              | đã gắn    | p-9cc4bb985274d71e |
-| lw-v-00216-1              | đã gắn    | p-4b10f2481ccd36f7 |
-| lw-v-02156-1              | đã gắn    | p-4b10f2481ccd36f7 |
-| lw-v-01054-1              | đã gắn    | p-20833d6523e86e4e |
-| lw-v-00674-1              | đã gắn    | p-ed9c8cab850ce8da |
-| lw-v-00124-1              | đã gắn    | p-3cdc9c8af5cf1612 |
-| lw-v-00886-1              | đã gắn    | p-8cbfca118f366612 |
-| lw-x-00128-1              | đã gắn    | p-2b3b92466054c63e |
-| lw-v-02020-1              | đã gắn    | p-cb6fd92a55498cd4 |
-| lw-v-02138-1              | đã gắn    | p-a37c5a1c66e525ca |
-| lw-v-00655-1              | đã gắn    | p-a5ed360c6893b8f3 |
-| lw-v-00272-1              | đã gắn    | p-c42e6cd14e71268a |
-| lw-s-104b2d7e1ae381bde544 | đã gắn    | p-600a18cc8c2e1e5f |
-| lw-v-01568-1              | đã gắn    | p-bba1fc2f412f9387 |
-| lw-v-01174-1              | đã gắn    | p-b41ee62034a01a23 |
-| lw-v-00470-1              | đã gắn    | p-e743c58ef9cbc828 |
-| lw-v-01023-1              | đã gắn    | p-d3d2dabf3a3aa470 |
-| lw-v-02174-1              | đã gắn    | p-26c499573c34c1b3 |
-| lw-v-00541-1              | đã gắn    | p-237531cf16d3b4e6 |
-| lw-v-01664-1              | đã gắn    | p-259787f53d2f0c5a |
-| lw-v-00709-1              | đã gắn    | p-1a87fb7d28ac162a |
-| lw-v-01574-1              | đã gắn    | p-47275e7080661ae4 |
-| lw-v-01238-1              | đã gắn    | p-47ac55d400d44f9e |
-| lw-v-00501-1              | đã gắn    | p-3f11799baf288a19 |
-| lw-v-00132-1              | đã gắn    | p-84568ce65c01e160 |
-| lw-v-01089-1              | đã gắn    | p-4cbcd4ed59e61666 |
-| lw-v-01372-1              | đã gắn    | p-313c53c947629f4a |
-| lw-v-01047-1              | đã gắn    | p-8591be187f8e6bed |
-| lw-v-00556-1              | đã gắn    | p-02540629d69894b0 |
-| lw-g-0019                 | đã gắn    | p-dbd6ae4858e9ddbc |
-| lw-v-01325-1              | đã gắn    | p-49e96496202c8ced |
-| lw-v-01382-1              | đã gắn    | p-9fbd6cac3161582b |
-| lw-s-6d835fd3c2b93f5e0eb6 | đã gắn    | p-20c39854ea030482 |
-| lw-v-02007-1              | đã gắn    | p-1fc25e57dada1753 |
-| lw-v-01731-1              | đã gắn    | p-16acf45513b48153 |
-| lw-v-00015-1              | đã gắn    | p-1fe2c7bd4273353a |
-| lw-s-c35e96207b85aa0d85c0 | đã gắn    | p-facd673e0af56b57 |
-| lw-v-01904-1              | đã gắn    | p-bee88a6328ae49ca |
-| lw-s-f9bd6d34146287d5d882 | đã gắn    | p-2f576ad545fe4515 |
-| lw-v-01796-1              | đã gắn    | p-cecc6bcf9cddbbdc |
-| lw-v-00164-2              | đã gắn    | p-a64fe999a1fb6843 |
-| lw-v-00807-1              | đã gắn    | p-dcc954c206af6972 |
-| lw-v-01737-1              | đã gắn    | p-d7ac9b531837754a |
-| lw-v-01076-1              | đã gắn    | p-08e74572e4ba3cb9 |
-| lw-v-00661-1              | đã gắn    | p-723849cae1da35fe |
-| lw-s-0ad7fd7222101926526b | đã gắn    | p-be697e4cce91632b |
-| lw-v-00574-1              | đã gắn    | p-efeec09e775335b0 |
-| lw-v-00475-1              | đã gắn    | p-61c55d9a15687f49 |
-| lw-v-01862-1              | đã gắn    | p-41055e860af26f5c |
-| lw-v-01269-1              | đã gắn    | p-3631188bec73e3da |
-| lw-v-02090-1              | đã gắn    | p-2614a98606c38fc9 |
-| lw-v-00991-1              | đã gắn    | p-74cc4fb86940d591 |
-| lw-v-01857-1              | đã gắn    | p-ce28d5a22105dd35 |
-| lw-v-01110-1              | đã gắn    | p-eab9816aed096f9d |
-| lw-v-00988-1              | đã gắn    | p-6f74ed8914865296 |
-| lw-v-00350-1              | đã gắn    | p-8d5052f56ed91edd |
-| lw-v-01801-1              | đã gắn    | p-c0aa2efdf42a4074 |
-| lw-v-00659-1              | đã gắn    | p-f4fc30cf7c5c83bf |
-| lw-v-00998-1              | đã gắn    | p-7aa8cfd98a3ba4cd |
-| lw-v-02107-1              | đã gắn    | p-5e00f2f7523cd1ed |
-| lw-v-00366-1              | đã gắn    | p-147b059a00cbf5fb |
-| lw-v-00763-1              | đã gắn    | p-ae502ff683b14772 |
-| lw-v-02025-1              | đã gắn    | p-ae502ff683b14772 |
-| lw-v-01004-1              | đã gắn    | p-279e1b6bca4bd790 |
-| lw-v-01124-1              | đã gắn    | p-225f6814eaefd0c2 |
-| lw-v-00728-1              | đã gắn    | p-0a576fc05ad5e45e |
-| lw-x-00065-1              | đã gắn    | p-a358bf49a43cfe0f |
-| lw-v-01049-1              | đã gắn    | p-3dd6f7364e25171d |
-| lw-v-01277-1              | đã gắn    | p-04ff7c16fa9f97a0 |
-| lw-v-00430-1              | đã gắn    | p-b83275c62e57bf2c |
-| lw-x-00111-1              | đã gắn    | p-caab89f8f5570585 |
-| lw-v-00900-1              | đã gắn    | p-6c121261bb6e4de1 |
-| lw-v-01971-1              | đã gắn    | p-8e8b3cd2bdbab667 |
-| lw-v-00716-1              | đã gắn    | p-efa744f576b7aee1 |
-| lw-v-01412-1              | đã gắn    | p-177eaa01f9b4058e |
-| lw-v-01776-1              | đã gắn    | p-28d490cf77217ef9 |
-| lw-v-01190-1              | đã gắn    | p-1c83108b790d5276 |
-| lw-v-01342-1              | đã gắn    | p-1078f552f81411c3 |
-| lw-g-0207                 | đã gắn    | p-df301a74411a1344 |
-| lw-v-02021-1              | đã gắn    | p-54b863d6d2edb529 |
-| lw-v-00393-1              | đã gắn    | p-2e3d53113d860d8a |
-| lw-v-01991-1              | đã gắn    | p-1094f9f7e5f8056d |
-| lw-v-01800-1              | đã gắn    | p-18e88a7b6e881b2b |
-| lw-v-01923-1              | đã gắn    | p-1b3e62286ad808a1 |
-| lw-v-01319-1              | đã gắn    | p-7f8f8a056bd75bc4 |
-| lw-v-00451-1              | đã gắn    | p-63a913fedd7a1553 |
-| lw-v-00479-1              | đã gắn    | p-a4ed41c8fddd59d2 |
-| lw-v-00806-1              | đã gắn    | p-6a54b1f53ffd0a3d |
-| lw-v-02173-1              | đã gắn    | p-9b1cfc12b5a6a63e |
-| lw-s-61dfef6e3fc81348e51f | đã gắn    | p-ba9b536ec5419087 |
-| lw-v-00500-1              | đã gắn    | p-3eb09b95c67832f7 |
-| lw-v-02083-1              | đã gắn    | p-8eddb2dea004d0aa |
-| lw-v-01918-1              | đã gắn    | p-694add992ec53f9c |
-| lw-s-00fa4f98a9c9ef2bd08b | đã gắn    | p-607668b6c5a601e3 |
-| lw-v-01544-1              | đã gắn    | p-8e3fee6648616cb4 |
-| lw-v-02055-1              | đã gắn    | p-86c984fdd1c9bcd3 |
-| lw-v-01109-1              | đã gắn    | p-d5a39de308e0e77a |
-| lw-v-01610-1              | đã gắn    | p-d8952eeb0e7ed510 |
-| lw-v-01620-1              | đã gắn    | p-d8952eeb0e7ed510 |
-| lw-v-01803-1              | đã gắn    | p-a62454ef9c57b1cd |
-| lw-v-02114-1              | đã gắn    | p-a068424a16750940 |
-| lw-v-00773-1              | đã gắn    | p-a3c0d172fa6e65da |
-| lw-g-0012                 | đã gắn    | p-9239139064c2ac8d |
-| lw-v-00051-1              | đã gắn    | p-d426e1b1ba6eca1a |
-| lw-g-0011                 | đã gắn    | p-cf25d316d3dc9fa1 |
-| lw-v-01196-1              | đã gắn    | p-9d3581e717b3357b |
-| lw-v-01819-1              | đã gắn    | p-6b9b343fe3dec7d1 |
-| lw-v-01093-1              | đã gắn    | p-bc5ef870b455130c |
-| lw-v-00352-1              | đã gắn    | p-098de056f93bab0d |
-| lw-v-00660-1              | đã gắn    | p-d8dc06691dd85543 |
-| lw-v-00921-1              | đã gắn    | p-dd98862773745db6 |
-| lw-v-00919-1              | đã gắn    | p-9795ffa5c0336238 |
-| lw-v-02151-1              | đã gắn    | p-ae6901d3ed6d4686 |
-| lw-v-01937-1              | đã gắn    | p-c4ddbc0dc7372648 |
-| lw-v-01694-1              | đã gắn    | p-a48cea479c5cc074 |
-| lw-s-24089b6406563025ba36 | đã gắn    | p-07d411492fe8c598 |
-| lw-v-00024-1              | đã gắn    | p-85ff8984a8a3b32d |
-| lw-v-01735-1              | đã gắn    | p-f8ccfc6395a6ce2b |
-| lw-v-01941-1              | đã gắn    | p-5f39ea5bdf02298d |
-| lw-v-01506-1              | đã gắn    | p-70cd70e7266f7b4e |
-| lw-v-01475-1              | đã gắn    | p-f4a7c78181850a37 |
-| lw-v-00419-1              | đã gắn    | p-08cbc898a74c453b |
-| lw-x-00144-1              | đã gắn    | p-e6a7d502ec64b3d7 |
-| lw-v-02183-1              | đã gắn    | p-f013d0e718b44ba5 |
-| lw-x-00056-1              | đã gắn    | p-eb7eb24f1598179c |
-| lw-v-02188-1              | đã gắn    | p-16d64aad4dfb5582 |
-| lw-v-01477-1              | đã gắn    | p-eb49319c9e1db39a |
-| lw-v-01028-1              | đã gắn    | p-592ca37df71320be |
-| lw-v-01036-1              | đã gắn    | p-5b2a1f242b313f76 |
-| lw-v-00578-1              | đã gắn    | p-d254662a5207e501 |
-| lw-v-02086-1              | đã gắn    | p-979ad48385d5c32e |
-| lw-v-00765-1              | đã gắn    | p-53721a15400b5e17 |
-| lw-v-01632-1              | đã gắn    | p-36250d0a011ae310 |
-| lw-v-00567-1              | đã gắn    | p-4079677ba9733a94 |
-| lw-v-01320-1              | đã gắn    | p-bf9131fe12d63b2a |
-| lw-v-00176-1              | đã gắn    | p-352f13fc1918f6a9 |
-| lw-v-02178-1              | đã gắn    | p-9e562919d703006c |
-| lw-x-00074-1              | đã gắn    | p-86f5eb06878b9bbe |
-| lw-v-02185-1              | đã gắn    | p-b3b4c88c6a6cc74e |
-| lw-v-01990-1              | đã gắn    | p-8584c8713e102e7b |
-| lw-v-01043-1              | đã gắn    | p-46911dd0bd8d9f79 |
-| lw-v-01636-1              | đã gắn    | p-cfc3c8bf31f5f0dc |
-| lw-v-00790-1              | đã gắn    | p-06b34c4626064e69 |
-| lw-v-01577-1              | đã gắn    | p-efb3773f57ac20a4 |
-| lw-v-01148-1              | đã gắn    | p-92056dcba5c7099b |
-| lw-v-00187-1              | đã gắn    | p-bbba6f6ecb3d5e1b |
-| lw-v-00699-1              | đã gắn    | p-28197346e82df111 |
-| lw-v-01955-1              | đã gắn    | p-e7d58d89a354c414 |
-| lw-v-01730-1              | đã gắn    | p-5c7f6190a125b267 |
-| lw-v-02005-1              | đã gắn    | p-056cddddb08b0e63 |
-| lw-v-00313-1              | đã gắn    | p-d3bef3fa6a399a59 |
-| lw-v-00143-1              | đã gắn    | p-6a8a56e2dd9c4888 |
-| lw-v-01701-1              | đã gắn    | p-ca14c0b715977563 |
-| lw-x-00079-1              | đã gắn    | p-f5311ed9913a259f |
-| lw-v-01363-1              | đã gắn    | p-3b675595d29dde53 |
-| lw-v-01496-1              | đã gắn    | p-09082dc1963f0104 |
-| lw-v-00214-1              | đã gắn    | p-2779c0a33c98b450 |
-| lw-v-01656-1              | đã gắn    | p-f421459cf180b43c |
-| lw-v-00818-1              | đã gắn    | p-20b292283bd4a48f |
-| lw-v-02013-1              | đã gắn    | p-896bc7571b7dc175 |
-| lw-v-01474-1              | đã gắn    | p-c7d0d646cf839f9d |
-| lw-v-01648-1              | đã gắn    | p-c7d0d646cf839f9d |
-| lw-v-01652-1              | đã gắn    | p-1de4393ea3f7a098 |
-| lw-v-01779-1              | đã gắn    | p-65ae144e269b4b47 |
-| lw-v-02082-1              | đã gắn    | p-dc7a3db5e1483029 |
-| lw-v-01162-1              | đã gắn    | p-42334b48cf29ec5b |
-| lw-s-993504931983a8e7582d | đã gắn    | p-e3af0cf95759b9af |
-| lw-v-00351-1              | đã gắn    | p-3c19d95920e04556 |
-| lw-g-0015                 | đã gắn    | p-dd83aedabf1318dc |
-| lw-v-01239-1              | đã gắn    | p-7688114a3cd0427b |
-| lw-v-01635-1              | đã gắn    | p-3b9a39d7e39891d2 |
-| lw-v-01739-1              | đã gắn    | p-603514c52e86138a |
-| lw-v-00234-1              | đã gắn    | p-057fbe9db29c965f |
-| lw-v-01706-1              | đã gắn    | p-0f9f8900c18239f5 |
-| lw-v-00090-1              | đã gắn    | p-bac5162d81572698 |
-| lw-v-01558-1              | đã gắn    | p-ac1f138226bd47de |
-| lw-v-01838-1              | đã gắn    | p-b532189d011d61ac |
-| lw-v-00388-1              | đã gắn    | p-6c982b1d58ce28c0 |
-| lw-v-00395-1              | đã gắn    | p-6c982b1d58ce28c0 |
-| lw-v-00687-1              | đã gắn    | p-873bfa1126767d29 |
-| lw-v-01211-1              | đã gắn    | p-473acccccd3d9661 |
-| lw-x-00009-1              | đã gắn    | p-95d535ae6be65478 |
-| lw-v-00126-1              | đã gắn    | p-2ea75095ff754d7d |
-| lw-v-01285-1              | đã gắn    | p-f857a500b9bbb6db |
-| lw-v-01290-1              | đã gắn    | p-f857a500b9bbb6db |
-| lw-v-01104-1              | đã gắn    | p-5d9c903e1d8bf1ff |
-| lw-v-00265-1              | đã gắn    | p-d08015899e89a2dc |
-| lw-v-02066-1              | đã gắn    | p-718db0ce0f7d82f8 |
-| lw-v-00050-1              | đã gắn    | p-99024df1ac92ae9d |
-| lw-v-01173-1              | đã gắn    | p-441ec4394f524907 |
-| lw-v-01523-1              | đã gắn    | p-34f1a9814bd72e95 |
-| lw-v-01472-1              | đã gắn    | p-dd564bca0cc32416 |
-| lw-v-00926-1              | đã gắn    | p-50cdf50054024ee2 |
-| lw-v-02119-1              | đã gắn    | p-fb6162425cfb080e |
-| lw-v-01572-1              | đã gắn    | p-29092d5fa0e6de2e |
-| lw-v-01845-1              | đã gắn    | p-44836f27fd0270bf |
-| lw-v-01493-1              | đã gắn    | p-43e6fd316d275e2d |
-| lw-v-00877-1              | đã gắn    | p-0b81e1c458ac0867 |
-| lw-x-00109-1              | đã gắn    | p-1bba2a3afaa2f581 |
-| lw-v-01939-1              | đã gắn    | p-10a6f06d68aa88b8 |
-| lw-v-02015-1              | đã gắn    | p-10a6f06d68aa88b8 |
-| lw-v-01369-1              | đã gắn    | p-22677d0528d99bd6 |
-| lw-v-02080-1              | đã gắn    | p-dc4753c6d4701939 |
-| lw-v-00429-1              | đã gắn    | p-658d438f262a4de6 |
-| lw-v-00590-1              | đã gắn    | p-c815abcda03f9d05 |
-| lw-v-00179-1              | đã gắn    | p-d1e4da67188cae20 |
-| lw-v-01846-1              | đã gắn    | p-649cbb9382d3316b |
-| lw-v-01880-1              | đã gắn    | p-9ba8091fdb56aac9 |
-| lw-v-01705-1              | đã gắn    | p-8adc39f86af8dfb9 |
-| lw-v-01641-1              | đã gắn    | p-3c2edfaa90486c60 |
-| lw-s-6d70caf81a3dc9c72e83 | đã gắn    | p-f477ac07813fd647 |
-| lw-v-02123-1              | đã gắn    | p-f477ac07813fd647 |
-| lw-s-dcf24e5dc9652908af8c | đã gắn    | p-8665e9f37173ee38 |
-| lw-v-00814-1              | đã gắn    | p-e74f4723b6610118 |
-| lw-x-00141-1              | đã gắn    | p-362e8b6d44ebeb62 |
-| lw-s-9eebc3ba55fed020a609 | đã gắn    | p-a8219cd6a5866bf7 |
-| lw-x-00140-1              | đã gắn    | p-a8219cd6a5866bf7 |
-| lw-s-daf41448248166997626 | đã gắn    | p-2d3e8c8fadf89b50 |
-| lw-v-01113-1              | đã gắn    | p-2d3e8c8fadf89b50 |
-| lw-s-e85bc7fc5b0f3499f92e | đã gắn    | p-1705c5065e2bf275 |
-| lw-v-00812-1              | đã gắn    | p-1705c5065e2bf275 |
-| lw-v-00918-1              | đã gắn    | p-4e197324db604e4a |
-| lw-s-36e6b1e411d5fc22a839 | đã gắn    | p-d932c77ba7061454 |
-| lw-v-00813-1              | đã gắn    | p-33f1f61ccb87f4c7 |
-| lw-v-00815-1              | đã gắn    | p-2823c3e6d3a5d591 |
-| lw-v-01867-1              | đã gắn    | p-2823c3e6d3a5d591 |
-| lw-v-02181-1              | đã gắn    | p-2823c3e6d3a5d591 |
-| lw-v-00711-1              | đã gắn    | p-3622221f0e263e16 |
-| lw-v-00963-2              | đã gắn    | p-3622221f0e263e16 |
-| lw-v-00421-1              | đã gắn    | p-dd3323e9caa52837 |
-| lw-v-00422-1              | đã gắn    | p-4c4ec36e4812ed9d |
-| lw-s-7d7b5ab6a8f24505ba19 | đã gắn    | p-011b59bb9e65a3bb |
-| lw-s-7dc05368b20b1224ab2e | đã gắn    | p-3fdeb1e62ee58846 |
-| lw-v-00423-1              | đã gắn    | p-3fdeb1e62ee58846 |
-| lw-v-00994-1              | đã gắn    | p-ff3b1eab950754af |
-| lw-v-00996-1              | đã gắn    | p-bf3ba7d0dec9013a |
-| lw-v-01520-1              | đã gắn    | p-67e07bf6488a6cd9 |
-| lw-v-02177-1              | đã gắn    | p-9b246a86a9ad626a |
-| lw-v-00724-1              | đã gắn    | p-61221124fe6e7f37 |
-| lw-v-01305-1              | đã gắn    | p-d93c59593c7b2cbb |
-| lw-v-01306-1              | đã gắn    | p-554d0d5664ed8958 |
-| lw-v-00721-1              | đã gắn    | p-70c8b63ee8986648 |
-| lw-v-01304-1              | đã gắn    | p-1ebf64501443aefa |
-| lw-v-00764-1              | đã gắn    | p-cce7396bbf91d17b |
-| lw-v-00722-1              | đã gắn    | p-6f397c7077d02770 |
-| lw-v-00637-1              | đã gắn    | p-98fccadee58262b6 |
-| lw-v-01309-1              | đã gắn    | p-e43b2dad1afd262c |
-| lw-v-01308-1              | đã gắn    | p-3aba7c40701751b7 |
-| lw-v-00723-1              | đã gắn    | p-1bad3eab4c43ba40 |
-| lw-v-01307-1              | đã gắn    | p-e0d184b768ceec30 |
-| lw-v-01311-1              | đã gắn    | p-d92dc0f72ac166cc |
-| lw-v-01310-1              | đã gắn    | p-65a87c33dfd7553c |
-| lw-v-00638-1              | đã gắn    | p-22b7ab54ede97e48 |
-| lw-v-00732-1              | đã gắn    | p-10b12d368b55fe23 |
-| lw-s-3af0ee0b9098533fba25 | đã gắn    | p-fb0b2ec24e001d1a |
-| lw-v-00424-1              | đã gắn    | p-fb0b2ec24e001d1a |
-| lw-s-f656853cdd16abefdd29 | đã gắn    | p-ce40b8c2055f41a9 |
-| lw-s-38c9794a37cf48fe2ad4 | đã gắn    | p-f4dd21ecf7d35367 |
-| lw-v-00425-1              | đã gắn    | p-f4dd21ecf7d35367 |
-| lw-s-20573879c6eb1910a4b7 | đã gắn    | p-cb6f5420317636f1 |
-| lw-s-5df125efbed1cbef8e25 | đã gắn    | p-8c11afcf0d4f6725 |
-| lw-s-8d3d9bd6a376a808f5eb | đã gắn    | p-97213a04a82b7587 |
-| lw-s-b1802e8a8b8e7c74e4ea | đã gắn    | p-96926fe525a69498 |
-| lw-s-d6b8617b58783c82e87d | đã gắn    | p-e66cd40ff94af3d2 |
-| lw-s-1b29e483597178109827 | đã gắn    | p-a6cd0c0070acab42 |
-| lw-v-00469-1              | đã gắn    | p-a6cd0c0070acab42 |
-| lw-v-01001-1              | đã gắn    | p-a6cd0c0070acab42 |
-| lw-v-00468-1              | đã gắn    | p-5e0924b4e7fd3898 |
-| lw-v-00467-1              | đã gắn    | p-607114534e50e17c |
-| lw-v-00466-1              | đã gắn    | p-fd8dbc268de45043 |
-| lw-v-02180-1              | đã gắn    | p-fd8dbc268de45043 |
-| lw-x-00052-1              | đã gắn    | p-5feaeb68f0ce8dff |
-| lw-v-00465-1              | đã gắn    | p-82a02a42c8133208 |
-| lw-v-02117-1              | đã gắn    | p-cd510329f7f11f8e |
-| lw-v-01517-1              | đã gắn    | p-a351a2a22ee77bb5 |
-| lw-v-01518-1              | đã gắn    | p-a351a2a22ee77bb5 |
-| lw-v-02077-1              | đã gắn    | p-a351a2a22ee77bb5 |
-| lw-s-c5da88b695059b92a184 | đã gắn    | p-75bc68c2700bff45 |
-| lw-v-00068-1              | đã gắn    | p-75bc68c2700bff45 |
-| lw-s-87e6fdda01526979611d | đã gắn    | p-5bfc94dc850c5e5a |
-| lw-s-6fb0cdb07d37023b8798 | đã gắn    | p-70f40c7817d32377 |
-| lw-s-4585c771eec0163f91a3 | đã gắn    | p-efd7f362195fefc1 |
-| lw-s-69d209d90bd83d7b9e9b | đã gắn    | p-efd7f362195fefc1 |
-| lw-s-ec7da7d137a5b4715396 | đã gắn    | p-3b73a4e29309d7e2 |
-| lw-s-582e19b72dd2e003c7cd | đã gắn    | p-118fc49606ba7086 |
-| lw-v-00069-1              | đã gắn    | p-118fc49606ba7086 |
-| lw-v-01686-1              | đã gắn    | p-118fc49606ba7086 |
-| lw-s-aedb3a1401c181be93bf | đã gắn    | p-f67814375a886e06 |
-| lw-s-907b03133832e2a10a11 | đã gắn    | p-1be34d7223943b0b |
-| lw-v-00078-1              | đã gắn    | p-1be34d7223943b0b |
-| lw-s-4714a5f8f8fb3e3a6652 | đã gắn    | p-d3a43e0c16170102 |
-| lw-s-9d90bd7b1af08a15caa5 | đã gắn    | p-70ddea91f428f739 |
-| lw-v-00113-1              | đã gắn    | p-70ddea91f428f739 |
-| lw-s-2ddf7b69eb00eee03013 | đã gắn    | p-f49f88ae2c39f696 |
-| lw-v-00079-1              | đã gắn    | p-f49f88ae2c39f696 |
-| lw-s-1dd5193662c51cf76652 | đã gắn    | p-d2182d781b490673 |
-| lw-v-00080-1              | đã gắn    | p-d2182d781b490673 |
-| lw-s-7d37625510d347c4150d | đã gắn    | p-13081189c32658a9 |
-| lw-v-00081-1              | đã gắn    | p-13081189c32658a9 |
-| lw-s-cb8da9eb3cd43b7ca5fc | đã gắn    | p-d9343a6fb351b364 |
-| lw-v-00082-1              | đã gắn    | p-d9343a6fb351b364 |
-| lw-s-fd0cf75b4c47ca4d2a11 | đã gắn    | p-640dcf3ab991729b |
-| lw-v-00083-1              | đã gắn    | p-640dcf3ab991729b |
-| lw-s-5aafde07378b5ff21b8d | đã gắn    | p-6c9c3b67971c6360 |
-| lw-v-00084-1              | đã gắn    | p-6c9c3b67971c6360 |
-| lw-s-ef3a06c3915e24c9744a | đã gắn    | p-2902917bc0277532 |
-| lw-v-00085-1              | đã gắn    | p-2902917bc0277532 |
-| lw-s-ce103994d551a5ab738a | đã gắn    | p-faff0d39f83692b3 |
-| lw-v-00086-1              | đã gắn    | p-faff0d39f83692b3 |
-| lw-s-7b82255d0920440319db | đã gắn    | p-8cc37976d9168a8d |
-| lw-v-00087-1              | đã gắn    | p-8cc37976d9168a8d |
-| lw-s-dc53543b079975896772 | đã gắn    | p-0b56e55f4ed2054e |
-| lw-v-00070-1              | đã gắn    | p-0b56e55f4ed2054e |
-| lw-x-00147-1              | đã gắn    | p-0b56e55f4ed2054e |
-| lw-s-465adb6b63d0181e3d77 | đã gắn    | p-4d8f624b122f3256 |
-| lw-s-b3f71c607022d0e483d6 | đã gắn    | p-91ce23103202a328 |
-| lw-v-00088-1              | đã gắn    | p-91ce23103202a328 |
-| lw-s-3f7c6e45ed727478cf9c | đã gắn    | p-1cc5290b8791d6c5 |
-| lw-v-00101-1              | đã gắn    | p-1cc5290b8791d6c5 |
-| lw-s-04f123a52232ef262797 | đã gắn    | p-a1ecc4c35c512466 |
-| lw-v-00102-1              | đã gắn    | p-a1ecc4c35c512466 |
-| lw-s-88e6ec2863d1d11cd47c | đã gắn    | p-238548437ed0a8fc |
-| lw-s-260251fc501d14422be7 | đã gắn    | p-800d670e4e0ea7c6 |
-| lw-v-00103-1              | đã gắn    | p-800d670e4e0ea7c6 |
-| lw-v-00104-1              | đã gắn    | p-59f227dc83bbe765 |
-| lw-v-00105-1              | đã gắn    | p-acb976b6be5f7736 |
-| lw-s-4e4185e856b1bd63392d | đã gắn    | p-552cc2d192436d55 |
-| lw-s-dfdea269f93e0c535baf | đã gắn    | p-552cc2d192436d55 |
-| lw-v-00071-1              | đã gắn    | p-552cc2d192436d55 |
-| lw-v-00893-1              | đã gắn    | p-552cc2d192436d55 |
-| lw-s-4508a9a7256fcc4dc8ec | đã gắn    | p-2344c74ecc86c6b8 |
-| lw-v-00106-1              | đã gắn    | p-2344c74ecc86c6b8 |
-| lw-s-2920f574385b93dd8b32 | đã gắn    | p-4232458d8fcf3f23 |
-| lw-s-79173d92f9ab7503e0b5 | đã gắn    | p-4232458d8fcf3f23 |
-| lw-v-00072-1              | đã gắn    | p-4232458d8fcf3f23 |
-| lw-s-170f489abb20bf949aee | đã gắn    | p-6b19ac7d27b4d70c |
-| lw-v-00107-1              | đã gắn    | p-6b19ac7d27b4d70c |
-| lw-s-b157ed698d37be017e07 | đã gắn    | p-6913738a63489055 |
-| lw-v-00073-1              | đã gắn    | p-6913738a63489055 |
-| lw-s-0fa52ffe980013372bc3 | đã gắn    | p-ccc36d3f7d33d8e7 |
-| lw-s-5ab9c4ded60a4de9fa21 | đã gắn    | p-52c17e69e8e87ec6 |
-| lw-v-00108-1              | đã gắn    | p-52c17e69e8e87ec6 |
-| lw-s-d83d5aa50060ad8fcd6e | đã gắn    | p-7faa9e6f9c297be7 |
-| lw-s-ba34d839635079d12a38 | đã gắn    | p-492a76d1ee7f0a6e |
-| lw-v-00074-1              | đã gắn    | p-492a76d1ee7f0a6e |
-| lw-s-9dd5edda53277cd27889 | đã gắn    | p-5c4f5ec45f1b1064 |
-| lw-v-00109-1              | đã gắn    | p-5c4f5ec45f1b1064 |
-| lw-s-264c74472adf213093b7 | đã gắn    | p-812117d479f5d359 |
-| lw-v-00075-1              | đã gắn    | p-812117d479f5d359 |
-| lw-s-c5825c9562ac060600ba | đã gắn    | p-ce39c62ac666ee07 |
-| lw-v-00110-1              | đã gắn    | p-ce39c62ac666ee07 |
-| lw-s-2c73c4ad9633a2d3e993 | đã gắn    | p-aec6094052947142 |
-| lw-v-00076-1              | đã gắn    | p-aec6094052947142 |
-| lw-s-832826d2366d090884e3 | đã gắn    | p-8671350f99e57e1b |
-| lw-v-00111-1              | đã gắn    | p-8671350f99e57e1b |
-| lw-s-1282073572f4e552c52f | đã gắn    | p-87111b799d1c7f8c |
-| lw-v-00077-1              | đã gắn    | p-87111b799d1c7f8c |
-| lw-s-b70a22e4ca89fac72c93 | đã gắn    | p-f38d7522f56ead48 |
-| lw-v-00112-1              | đã gắn    | p-f38d7522f56ead48 |
-| lw-v-00736-1              | đã gắn    | p-64badebf3b634844 |
-| lw-s-9e061c442d0ae61b7d2e | đã gắn    | p-abd29ab599a75011 |
-| lw-s-145aacafc4c369ce0584 | đã gắn    | p-84e48fff7fc146ec |
-| lw-s-8da1bde742b3ce2711d1 | đã gắn    | p-c2df727183911586 |
-| lw-s-41375da298f88bc53bab | đã gắn    | p-b52926f3990b4b5f |
-| lw-s-af553764100953acb631 | đã gắn    | p-302dac3de9affc9e |
-| lw-s-78fc1f2ddf1494f675e6 | đã gắn    | p-0e2df543a0ed9d8c |
-| lw-s-01aa8712e161e4ef1dde | đã gắn    | p-e01f5f7fea0cc512 |
-| lw-s-8e5aa1674fbe9fc0b88a | đã gắn    | p-c392eec199ff7251 |
-| lw-s-32232e7239c11784b6b8 | đã gắn    | p-1374116d2e75b2cb |
-| lw-s-306a43326ecbd0119b07 | đã gắn    | p-9f921fa058416fb6 |
-| lw-s-3bf4d74453883eebd2bf | đã gắn    | p-1fa56adcfdb34476 |
-| lw-s-efdd8b99f112be1082fe | đã gắn    | p-ef22ac0c2e0f8cf1 |
-| lw-s-6963145c52bbfdbc567f | đã gắn    | p-994016db9efc0f18 |
-| lw-s-ec9e17c25ccb0f48daf4 | đã gắn    | p-fd7ef6c3ab614efb |
-| lw-s-807e2b214bfa5b28ed31 | đã gắn    | p-292eba026fc7c4c9 |
-| lw-s-1662c5c8374691c378bc | đã gắn    | p-7fc8b1732751ea5e |
-| lw-s-0f2bbdeffb58bdf6d33d | đã gắn    | p-275a4744fb673035 |
-| lw-s-75a041865a11d2f29e84 | đã gắn    | p-a2be3740408fb9ae |
-| lw-s-7d4c8c3ca437ed62c696 | đã gắn    | p-a8b1101af71c7638 |
-| lw-s-0bc0810b5864a8f10785 | đã gắn    | p-b84839219b1f068f |
-| lw-s-1f7e0a3cc53bcafac90c | đã gắn    | p-b4e04d3bd01986c3 |
-| lw-s-e6cf605dd49ce182dc20 | đã gắn    | p-3e0f3ef0ae3a28c1 |
-| lw-s-b2707a7492026dbde687 | đã gắn    | p-51c1e7ef0ca7288c |
-| lw-s-a1b455d823a557a36c85 | đã gắn    | p-05e264b1ae83c64e |
-| lw-s-ab2540daf33e7dd8a831 | đã gắn    | p-b9460786e07bb4eb |
-| lw-s-d13d0989d255c7d7bc67 | đã gắn    | p-5f3433aa706d0230 |
-| lw-s-3cb3b5c66a4f1806d9d0 | đã gắn    | p-d93d6094864e9f03 |
-| lw-s-46c5080893f7a6ad1d80 | đã gắn    | p-a2c4429a582ccd17 |
-| lw-s-11fa8acadc967dd66423 | đã gắn    | p-967c5e0592d88558 |
-| lw-s-791c4a175f48d5976ca0 | đã gắn    | p-126122456f5e0642 |
-| lw-s-c201ac0d1d41d09155d3 | đã gắn    | p-24d6ab5e75661aca |
-| lw-s-375b26e3e9d1d5efbda3 | đã gắn    | p-fde7f748e49ca7c1 |
-| lw-s-5ffaccf8ce6364df10d6 | đã gắn    | p-787e997ba39c23e8 |
-| lw-s-06c1df90b6688e32710c | đã gắn    | p-c3fa8eafd699e6e7 |
-| lw-s-f24e68c062c451305b0a | đã gắn    | p-c0146cbba8e7b21f |
-| lw-s-48c16eda0682a3f6c3b0 | đã gắn    | p-319b789a89e209d3 |
-| lw-s-37a3026606b6e12e11a0 | đã gắn    | p-6076ae565c0f305f |
-| lw-s-a1b0b4262ea12636973e | đã gắn    | p-717859f7611f04d1 |
-| lw-s-93e590708cd67cde0109 | đã gắn    | p-f5d084be40f09999 |
-| lw-v-00644-1              | đã gắn    | p-c383c0ddcfb6c1ff |
-| lw-v-00645-1              | đã gắn    | p-294858132981250c |
-| lw-v-00727-1              | đã gắn    | p-3861c7e968944b46 |
-| lw-v-00726-1              | đã gắn    | p-cb9ad32cdb9312cc |
-| lw-v-00714-1              | đã gắn    | p-fdd4eefb4e0b9e36 |
-| lw-v-01272-1              | đã gắn    | p-56ced2f71b548606 |
-| lw-v-00647-1              | đã gắn    | p-eb8067772e158008 |
-| lw-v-00064-1              | đã gắn    | p-baa4219edb3ede0e |
-| lw-v-00643-1              | đã gắn    | p-baa4219edb3ede0e |
-| lw-v-00646-1              | đã gắn    | p-20b477613be15909 |
-| lw-v-00649-1              | đã gắn    | p-921c7e39fe7e615e |
-| lw-v-00650-1              | đã gắn    | p-cc06c108fc55435e |
-| lw-v-01271-1              | đã gắn    | p-89ce270adce337b1 |
-| lw-v-00648-1              | đã gắn    | p-e04edb81bedf0277 |
-| lw-v-00440-1              | đã gắn    | p-f3a0f296d175783a |
-| lw-v-01057-1              | đã gắn    | p-f3a0f296d175783a |
-| lw-v-00460-1              | đã gắn    | p-41bc48beb42695d2 |
-| lw-v-00461-1              | đã gắn    | p-bbe8c86b38119acd |
-| lw-v-00462-1              | đã gắn    | p-8ab5a0b6c99e26d8 |
-| lw-v-01988-1              | đã gắn    | p-8ab5a0b6c99e26d8 |
-| lw-v-00463-1              | đã gắn    | p-b50e8fe59ab0486d |
-| lw-v-00464-1              | đã gắn    | p-e855cd6193c62d42 |
-| lw-s-ee4e61960f6244631733 | đã gắn    | p-0a1a2417ee7ee03d |
-| lw-s-4f58cf1343477564c172 | đã gắn    | p-4a947d855d2f2717 |
-| lw-s-4bb8c695e7a16c98a3cd | đã gắn    | p-425610fd3152ad47 |
-| lw-s-ebdc69ba525f5db62d07 | đã gắn    | p-425610fd3152ad47 |
-| lw-s-b3c8a571bd276bd2bde6 | đã gắn    | p-158af0d5aaf2a909 |
-| lw-s-32025c5d1928c9fedd3a | đã gắn    | p-c6c10b3136ab3932 |
-| lw-s-56ed3723d6e50587b8a3 | đã gắn    | p-e486beab8105d0e4 |
-| lw-s-4e968875f67b8e803d27 | đã gắn    | p-02d411858b152a10 |
-| lw-s-5497de2ce23d4b2be497 | đã gắn    | p-2df5ff9fb10f0ec1 |
-| lw-s-08c9efcc1accda1bbb13 | đã gắn    | p-554e8f3903c2a4c2 |
-| lw-s-4c8faa0ce67d0704e921 | đã gắn    | p-dc6660f536dfee5f |
-| lw-s-4859c191caf1a44abd71 | đã gắn    | p-cd63727861d6fe16 |
-| lw-s-5cf324b0806bc152ea5e | đã gắn    | p-dd6fb267a38e4455 |
-| lw-s-ac68c196540fb4872a79 | đã gắn    | p-dd6fb267a38e4455 |
-| lw-s-2014547208a2e55a30cf | đã gắn    | p-df43e2d2b7be8780 |
-| lw-s-7416c78bb786504ee71d | đã gắn    | p-dd82977b86b6a086 |
-| lw-s-04ce7eb02c0bea322555 | đã gắn    | p-b35ef38da2506ef0 |
-| lw-s-30b7d9609af3b99938c5 | đã gắn    | p-b35ef38da2506ef0 |
-| lw-s-99db4e78676345125a66 | đã gắn    | p-316f8c21d0116a80 |
-| lw-s-2e482b32f7306dc52182 | đã gắn    | p-f6f6b6f2b8d0b8d1 |
-| lw-s-8ff5421f3bf0308fdebb | đã gắn    | p-85e162c9e6fe20d9 |
-| lw-s-4b8030b3f5269c53cde7 | đã gắn    | p-52c82c42ed79a6c0 |
-| lw-s-7007a93c55200c0d44d0 | đã gắn    | p-bfa961b9a284e67c |
-| lw-s-548a8428500ae046da12 | đã gắn    | p-0a174a6de891ce8c |
-| lw-s-b3e1c71924696fbcc526 | đã gắn    | p-7447c1c02dbe5358 |
-| lw-s-0258c76ef229c218bb55 | đã gắn    | p-d6333679bd5c84c5 |
-| lw-s-f13b7305968824041dbf | đã gắn    | p-8ff5855997d344cf |
-| lw-s-66e1f36259bad32d93b2 | đã gắn    | p-cfa708093bee0aa0 |
-| lw-s-d33e2d6daa548532cde3 | đã gắn    | p-8030e79b54346d28 |
-| lw-s-f1424f33d900bd009392 | đã gắn    | p-8030e79b54346d28 |
-| lw-s-8db8ba287b596a051c5c | đã gắn    | p-5b4bfb3f7e7f3101 |
-| lw-v-00426-1              | đã gắn    | p-4adc516f1d6029c3 |
-| lw-s-22881c67dd66feebc4ff | đã gắn    | p-5c0fbb5c3c3fc5d7 |
-| lw-s-d3cd095239d7994c17c3 | đã gắn    | p-5c0fbb5c3c3fc5d7 |
-| lw-s-84a733401f184fdf44b8 | đã gắn    | p-0d0cf3df436a9a39 |
-| lw-v-00427-1              | đã gắn    | p-0d0cf3df436a9a39 |
-| lw-s-49b2b16cac89b261935c | đã gắn    | p-f0b9ff455e01860f |
-| lw-s-49f424615513d18ddca8 | đã gắn    | p-f0b9ff455e01860f |
-| lw-s-8f07bcbe48823b0df0d4 | đã gắn    | p-de58dc75bf561a0b |
-| lw-s-4e4f9f1b6bd1f836ac8a | đã gắn    | p-fde86f79b1b9dc47 |
-| lw-s-ccf1948ba3c41b713a2b | đã gắn    | p-caea179c7180e87f |
-| lw-s-b85b5b5b5c8771bdd9cf | đã gắn    | p-e9cb799418a2fd79 |
-| lw-s-0da51d7fe5c4c6aaef40 | đã gắn    | p-4cc8b7c8a9812533 |
-| lw-s-b5c4f461eb87b7730fdc | đã gắn    | p-2d98c26ad87ec079 |
-| lw-s-5d67d769f3c947ccdee9 | đã gắn    | p-6444bccaa83cb0a7 |
-| lw-s-33e8cf5b9d5c93978165 | đã gắn    | p-e5a4b8a484903aa5 |
-| lw-s-955372ee9cc9979cf46c | đã gắn    | p-c204f84e639ee7ea |
-| lw-s-0dc2a81e5482725da00a | đã gắn    | p-6cb65981b7d9dfd9 |
-| lw-s-de75e688704115de81e8 | đã gắn    | p-5277a459529fb14b |
-| lw-s-4088008d5b95a9e1a3fd | đã gắn    | p-1639688e95944a91 |
-| lw-s-b1f8d639082c0b774dfb | đã gắn    | p-1639688e95944a91 |
-| lw-s-ebff2da4be03cdf3c3ee | đã gắn    | p-036580316341728b |
-| lw-s-88515a23149ed8c9c53c | đã gắn    | p-cf161c329a88a42c |
-| lw-s-488de208f98581df05c2 | đã gắn    | p-97a201e574357a46 |
-| lw-s-f7ed46e8e7f89cec569d | đã gắn    | p-13c19fea7df6a0a3 |
-| lw-s-5f0a690a7c001ce0eff5 | đã gắn    | p-a0fbb23788966e55 |
-| lw-v-01072-1              | đã gắn    | p-585269f27f79fb00 |
-| lw-s-5029c1eec14fd455ffa5 | đã gắn    | p-b93ce505cd6f3c93 |
-| lw-v-02073-1              | đã gắn    | p-b93ce505cd6f3c93 |
-| lw-s-d8b1793d3bd59a6544a3 | đã gắn    | p-e53ebe54850afc94 |
-| lw-v-00099-1              | đã gắn    | p-ae0cdc0f2264695e |
-| lw-s-827aafeaf5eb6bf7ad32 | đã gắn    | p-eb7804163fc55127 |
-| lw-v-00100-1              | đã gắn    | p-2dcfb676af54f71d |
-| lw-s-3b73612ce96068708253 | đã gắn    | p-c321188dfc9fe87e |
-| lw-s-d81935699e49e8170392 | đã gắn    | p-3f75ba418b231f4a |
-| lw-s-9ec4feb2afcde0e4a067 | đã gắn    | p-abd58bc1cb15119a |
-| lw-s-81db8a6dbfed4ba795ae | đã gắn    | p-f34328537eaba5e6 |
-| lw-v-00067-1              | đã gắn    | p-4b6152731ecb6036 |
-| lw-v-00568-1              | đã gắn    | p-4b6152731ecb6036 |
-| lw-v-01863-1              | đã gắn    | p-4b6152731ecb6036 |
-| lw-s-3b0cef8125de5154eecf | đã gắn    | p-230a7300a4b7880e |
-| lw-s-b4265e2243a86dd42574 | đã gắn    | p-230a7300a4b7880e |
-| lw-v-00404-1              | đã gắn    | p-230a7300a4b7880e |
-| lw-s-63eb4518e9c330c1fc88 | đã gắn    | p-ffde4cf954126978 |
-| lw-v-00405-1              | đã gắn    | p-ffde4cf954126978 |
-| lw-s-7fd1ea239dc025887c09 | đã gắn    | p-1feb669cb6696848 |
-| lw-v-00406-1              | đã gắn    | p-1feb669cb6696848 |
-| lw-s-222d20653eb16957f003 | đã gắn    | p-becab544a97d7e02 |
-| lw-s-a89a44ca6b6bff1feb7f | đã gắn    | p-becab544a97d7e02 |
-| lw-v-00407-1              | đã gắn    | p-becab544a97d7e02 |
-| lw-s-64bc3b1e16fcaa26d9e2 | đã gắn    | p-f1dab8be7e1b0a90 |
-| lw-v-00408-1              | đã gắn    | p-f1dab8be7e1b0a90 |
-| lw-s-631dd39d70569d5fce45 | đã gắn    | p-82d8e35804d89479 |
-| lw-v-00409-1              | đã gắn    | p-82d8e35804d89479 |
-| lw-s-6c31b736580ffdf2ee39 | đã gắn    | p-dcc54b3a505b239a |
-| lw-s-8d5a706d3ed1a93d3313 | đã gắn    | p-dcc54b3a505b239a |
-| lw-s-04827811fc696b819880 | đã gắn    | p-8f40305b69fb4707 |
-| lw-v-01516-1              | đã gắn    | p-8f40305b69fb4707 |
-| lw-s-8c1a67d64caadf024c4b | đã gắn    | p-cf4c158fa6f34dc8 |
-| lw-v-00995-1              | đã gắn    | p-e8b5283b4c2b1935 |
-| lw-s-61d5f9d0dad626701eff | đã gắn    | p-074b1a409f7a1443 |
-| lw-s-a8e54cbf1a51639ae6cd | đã gắn    | p-3587d6866019397b |
-| lw-s-33237aba0dfe950f05d2 | đã gắn    | p-a771dfb6a2aa76a5 |
-| lw-v-01126-1              | đã gắn    | p-548129ce0f2412f4 |
-+---------------------------+-----------+--------------------+
-Gắn 1671, đã có ảnh 2976, bỏ qua 0. Kho ảnh thẻ dùng 217.1 trên 300 MB.
-số file: 7832; /anh-tu/000b90fbf1706b57.jpg trả 200
+   | sẽ gắn    | der Umsatz                       |
+| lw-v-04046-1              | sẽ gắn    | der Handel                       |
+| lw-v-04048-1              | sẽ gắn    | die Dienstleistung               |
+| lw-v-04049-1              | sẽ gắn    | der Export                       |
+| lw-v-04050-1              | sẽ gắn    | der Import                       |
+| lw-v-04052-1              | sẽ gắn    | der Lieferengpass                |
+| lw-v-04053-1              | sẽ gắn    | die Insolvenz                    |
+| lw-v-04054-1              | sẽ gắn    | die Entlassung                   |
+| lw-v-04055-1              | sẽ gắn    | die Kurzarbeit                   |
+| lw-v-04056-1              | sẽ gắn    | der Wettbewerb                   |
+| lw-v-04057-1              | sẽ gắn    | das Start-up                     |
+| lw-v-04058-1              | sẽ gắn    | der Gründer                      |
+| lw-v-04060-1              | sẽ gắn    | die Mehrwertsteuer               |
+| lw-v-04063-1              | sẽ gắn    | halbieren                        |
+| lw-v-04064-1              | sẽ gắn    | verdreifachen                    |
+| lw-v-04065-1              | sẽ gắn    | die Zunahme                      |
+| lw-v-04067-1              | sẽ gắn    | schwanken                        |
+| lw-v-04068-1              | sẽ gắn    | stagnieren                       |
+| lw-v-04069-1              | sẽ gắn    | das Balkendiagramm               |
+| lw-v-04070-1              | sẽ gắn    | das Kreisdiagramm                |
+| lw-v-04072-1              | sẽ gắn    | die Erhebung                     |
+| lw-v-04073-1              | sẽ gắn    | die Stichprobe                   |
+| lw-v-04075-1              | sẽ gắn    | der Höchstwert                   |
+| lw-v-04076-1              | sẽ gắn    | der Tiefstwert                   |
+| lw-v-04077-1              | sẽ gắn    | das Vorjahr                      |
+| lw-v-04085-1              | sẽ gắn    | kräftig                          |
+| lw-v-04086-1              | sẽ gắn    | stetig                           |
+| lw-v-04088-1              | sẽ gắn    | geringfügig                      |
+| lw-v-04089-1              | sẽ gắn    | erheblich                        |
+| lw-v-04090-1              | sẽ gắn    | die Verteilung                   |
+| lw-v-04091-1              | sẽ gắn    | die Gesamtzahl                   |
+| lw-v-04095-1              | sẽ gắn    | der Schnitt                      |
+| lw-v-04097-1              | sẽ gắn    | die Literatur                    |
+| lw-v-04098-1              | sẽ gắn    | der Schriftsteller               |
+| lw-v-04099-1              | sẽ gắn    | der Verlag                       |
+| lw-v-04100-1              | sẽ gắn    | die Neuerscheinung               |
+| lw-v-04101-1              | sẽ gắn    | erscheinen                       |
+| lw-v-04102-1              | sẽ gắn    | der Bestseller                   |
+| lw-v-04103-1              | sẽ gắn    | die Bestsellerliste              |
+| lw-v-04104-1              | sẽ gắn    | der Klassiker                    |
+| lw-v-04105-1              | sẽ gắn    | die Erzählung                    |
+| lw-v-04106-1              | sẽ gắn    | die Kurzgeschichte               |
+| lw-v-04109-1              | sẽ gắn    | der Schauplatz                   |
+| lw-v-04110-1              | sẽ gắn    | der Erzähler                     |
+| lw-v-04111-1              | sẽ gắn    | die Spannung                     |
+| lw-v-04112-1              | sẽ gắn    | fesseln                          |
+| lw-v-04113-1              | sẽ gắn    | mitreißen                        |
+| lw-v-04114-1              | sẽ gắn    | sich einfühlen                   |
+| lw-v-04115-1              | sẽ gắn    | die Lektüre                      |
+| lw-v-04116-1              | sẽ gắn    | schmökern                        |
+| lw-v-04117-1              | sẽ gắn    | verschlingen                     |
+| lw-v-04118-1              | sẽ gắn    | blättern                         |
+| lw-v-04119-1              | sẽ gắn    | die Leseratte                    |
+| lw-v-04120-1              | sẽ gắn    | der Vielleser                    |
+| lw-v-04121-1              | sẽ gắn    | der Lesekreis                    |
+| lw-v-04123-1              | sẽ gắn    | die Leseprobe                    |
+| lw-v-04124-1              | sẽ gắn    | das Hörbuch                      |
+| lw-v-04128-1              | sẽ gắn    | verfilmen                        |
+| lw-v-04129-1              | sẽ gắn    | die Fantasie                     |
+| lw-v-04130-1              | sẽ gắn    | die Buchmesse                    |
+| lw-v-04133-1              | sẽ gắn    | die Inszenierung                 |
+| lw-v-04134-1              | sẽ gắn    | die Besetzung                    |
+| lw-v-04135-1              | sẽ gắn    | die Premiere                     |
+| lw-v-04136-1              | sẽ gắn    | die Vorstellung                  |
+| lw-v-04137-1              | sẽ gắn    | das Ensemble                     |
+| lw-v-04138-1              | sẽ gắn    | die Hauptrolle                   |
+| lw-v-04139-1              | sẽ gắn    | der Regisseur                    |
+| lw-v-04140-1              | sẽ gắn    | das Drehbuch                     |
+| lw-v-04141-1              | sẽ gắn    | die Leinwand                     |
+| lw-v-04142-1              | sẽ gắn    | aufführen                        |
+| lw-v-04143-1              | sẽ gắn    | die Aufführung                   |
+| lw-v-04144-1              | sẽ gắn    | darstellen                       |
+| lw-v-04145-1              | sẽ gắn    | auftreten                        |
+| lw-v-04146-1              | sẽ gắn    | der Komponist                    |
+| lw-v-04147-1              | sẽ gắn    | der Dirigent                     |
+| lw-v-04151-1              | sẽ gắn    | die Komödie                      |
+| lw-v-04153-1              | sẽ gắn    | das Kunstwerk                    |
+| lw-v-04156-1              | sẽ gắn    | die Vernissage                   |
+| lw-v-04157-1              | sẽ gắn    | der Beifall                      |
+| lw-v-04158-1              | sẽ gắn    | die Kulisse                      |
+| lw-v-04159-1              | sẽ gắn    | das Rampenlicht                  |
+| lw-v-04160-1              | sẽ gắn    | anspruchsvoll                    |
+| lw-v-04161-1              | sẽ gắn    | gelungen                         |
+| lw-v-04162-1              | sẽ gắn    | eindrucksvoll                    |
+| lw-v-04163-1              | sẽ gắn    | kitschig                         |
+| lw-v-04166-1              | sẽ gắn    | ausschließlich                   |
+| lw-v-04170-1              | sẽ gắn    | die Kritik                       |
+| lw-v-04172-1              | sẽ gắn    | die Botschaft                    |
+| lw-v-04173-1              | sẽ gắn    | das Motiv                        |
+| lw-v-04177-1              | sẽ gắn    | die Bildungssprache              |
+| lw-v-04179-1              | sẽ gắn    | hervorheben                      |
+| lw-v-04180-1              | sẽ gắn    | loben                            |
+| lw-v-04181-1              | sẽ gắn    | packend                          |
+| lw-v-04182-1              | sẽ gắn    | vorhersehbar                     |
+| lw-v-04185-1              | sẽ gắn    | originell                        |
+| lw-v-04186-1              | sẽ gắn    | tiefgründig                      |
+| lw-v-04189-1              | sẽ gắn    | klischeehaft                     |
+| lw-v-04194-1              | sẽ gắn    | die Pointe                       |
+| lw-v-04197-1              | sẽ gắn    | humorvoll                        |
+| lw-v-04198-1              | sẽ gắn    | das Fazit                        |
+| lw-v-04199-1              | sẽ gắn    | empfehlenswert                   |
+| lw-v-04200-1              | sẽ gắn    | lesenswert                       |
+| lw-v-04201-1              | sẽ gắn    | das Urteil                       |
+| lw-v-04202-1              | sẽ gắn    | der Höhepunkt                    |
+| lw-v-04203-1              | sẽ gắn    | die Wendung                      |
+| lw-v-04204-1              | sẽ gắn    | die Fortsetzung                  |
+| lw-v-04205-1              | sẽ gắn    | der Rechtsstaat                  |
+| lw-v-04206-1              | sẽ gắn    | die Verfassung                   |
+| lw-v-04208-1              | sẽ gắn    | die Menschenrechte               |
+| lw-v-04210-1              | sẽ gắn    | die Fraktion                     |
+| lw-v-04211-1              | sẽ gắn    | der Ausschuss                    |
+| lw-v-04212-1              | sẽ gắn    | die Koalition                    |
+| lw-v-04213-1              | sẽ gắn    | der Koalitionsvertrag            |
+| lw-v-04216-1              | sẽ gắn    | die Kommune                      |
+| lw-v-04225-1              | sẽ gắn    | der Machtwechsel                 |
+| lw-v-04227-1              | sẽ gắn    | der Gesetzentwurf                |
+| lw-v-04229-1              | sẽ gắn    | das Bundesverfassungsgericht     |
+| lw-v-04234-1              | sẽ gắn    | die Lobby                        |
+| lw-v-04237-1              | sẽ gắn    | abschaffen                       |
+| lw-v-04240-1              | sẽ gắn    | bekämpfen                        |
+| lw-v-04241-1              | sẽ gắn    | die Migration                    |
+| lw-v-04243-1              | sẽ gắn    | einwandern                       |
+| lw-v-04244-1              | sẽ gắn    | die Einwanderung                 |
+| lw-v-04245-1              | sẽ gắn    | auswandern                       |
+| lw-v-04246-1              | sẽ gắn    | die Auswanderung                 |
+| lw-v-04247-1              | sẽ gắn    | die Zuwanderung                  |
+| lw-v-04248-1              | sẽ gắn    | die Flucht                       |
+| lw-v-04253-1              | sẽ gắn    | einbürgern                       |
+| lw-v-04254-1              | sẽ gắn    | der Ausländer                    |
+| lw-v-04255-1              | sẽ gắn    | der Staatsbürger                 |
+| lw-v-04258-1              | sẽ gắn    | ausreisen                        |
+| lw-v-04261-1              | sẽ gắn    | die Willkommenskultur            |
+| lw-v-04262-1              | sẽ gắn    | die Fachkräfteeinwanderung       |
+| lw-v-04264-1              | sẽ gắn    | der Orientierungskurs            |
+| lw-v-04265-1              | sẽ gắn    | die Anpassung                    |
+| lw-v-04266-1              | sẽ gắn    | die Identität                    |
+| lw-v-04267-1              | sẽ gắn    | die Zugehörigkeit                |
+| lw-v-04268-1              | sẽ gắn    | dazugehören                      |
+| lw-v-04273-1              | sẽ gắn    | die Chancengleichheit            |
+| lw-v-04275-1              | sẽ gắn    | die Einwanderungsgeschichte      |
+| lw-v-04278-1              | sẽ gắn    | der Reichtum                     |
+| lw-v-04280-1              | sẽ gắn    | der Wohlstand                    |
+| lw-v-04282-1              | sẽ gắn    | die Sozialleistung               |
+| lw-v-04283-1              | sẽ gắn    | das Existenzminimum              |
+| lw-v-04284-1              | sẽ gắn    | das Gefälle                      |
+| lw-v-04285-1              | sẽ gắn    | die Bildungschancen              |
+| lw-v-04286-1              | sẽ gắn    | solidarisch                      |
+| lw-v-04289-1              | sẽ gắn    | die Hilfsbereitschaft            |
+| lw-v-04291-1              | sẽ gắn    | der Wert                         |
+| lw-v-04295-1              | sẽ gắn    | die Europawahl                   |
+| lw-v-04296-1              | sẽ gắn    | das Bedürfnis                    |
+| lw-v-04297-1              | sẽ gắn    | der Kampf                        |
+| lw-v-04299-1              | sẽ gắn    | der Versuch                      |
+| lw-v-04300-1              | sẽ gắn    | der Entschluss                   |
+| lw-v-04301-1              | sẽ gắn    | die Erlaubnis                    |
+| lw-v-04303-1              | sẽ gắn    | der Beweis                       |
+| lw-v-04304-1              | sẽ gắn    | die Verpflichtung                |
+| lw-v-04310-1              | sẽ gắn    | vorschreiben                     |
+| lw-v-04311-1              | sẽ gắn    | die Regelung                     |
+| lw-v-04312-1              | sẽ gắn    | die Ausnahme                     |
+| lw-v-04314-1              | sẽ gắn    | der Forscher                     |
+| lw-v-04314-2              | sẽ gắn    | die Forscherin                   |
+| lw-v-04315-1              | sẽ gắn    | das Experiment                   |
+| lw-v-04316-1              | sẽ gắn    | die Hypothese                    |
+| lw-v-04318-1              | sẽ gắn    | die Fragestellung                |
+| lw-v-04319-1              | sẽ gắn    | die Befragung                    |
+| lw-v-04320-1              | sẽ gắn    | die Auswertung                   |
+| lw-v-04322-1              | sẽ gắn    | widerlegen                       |
+| lw-v-04324-1              | sẽ gắn    | wissenschaftlich                 |
+| lw-v-04325-1              | sẽ gắn    | die Erkenntnis                   |
+| lw-v-04326-1              | sẽ gắn    | erforschen                       |
+| lw-v-04327-1              | sẽ gắn    | die Messung                      |
+| lw-v-04328-1              | sẽ gắn    | die Beobachtung                  |
+| lw-v-04329-1              | sẽ gắn    | der Proband                      |
+| lw-v-04332-1              | sẽ gắn    | die Entdeckung                   |
+| lw-v-04333-1              | sẽ gắn    | die Grundlagenforschung          |
+| lw-v-04334-1              | sẽ gắn    | die Vorlesung                    |
+| lw-v-04335-1              | sẽ gắn    | die Hausarbeit                   |
+| lw-v-04336-1              | sẽ gắn    | die Abschlussarbeit              |
+| lw-v-04337-1              | sẽ gắn    | der Dozent                       |
+| lw-v-04337-2              | sẽ gắn    | die Dozentin                     |
+| lw-v-04338-1              | sẽ gắn    | der Betreuer                     |
+| lw-v-04338-2              | sẽ gắn    | die Betreuerin                   |
+| lw-v-04339-1              | sẽ gắn    | das Stipendium                   |
+| lw-v-04340-1              | sẽ gắn    | der Studiengang                  |
+| lw-v-04341-1              | sẽ gắn    | die Fakultät                     |
+| lw-v-04342-1              | sẽ gắn    | das Literaturverzeichnis         |
+| lw-v-04343-1              | sẽ gắn    | das Plagiat                      |
+| lw-v-04344-1              | sẽ gắn    | der Bachelor                     |
+| lw-v-04345-1              | sẽ gắn    | der Master                       |
+| lw-v-04346-1              | sẽ gắn    | die Hochschulreife               |
+| lw-v-04347-1              | sẽ gắn    | die Promotion                    |
+| lw-v-04348-1              | sẽ gắn    | die Fachliteratur                |
+| lw-v-04349-1              | sẽ gắn    | die Verschlüsselung              |
+| lw-v-04350-1              | sẽ gắn    | die Schnittstelle                |
+| lw-v-04351-1              | sẽ gắn    | die Datenbank                    |
+| lw-v-04352-1              | sẽ gắn    | die Rechenleistung               |
+| lw-v-04353-1              | sẽ gắn    | das Rechenzentrum                |
+| lw-v-04354-1              | sẽ gắn    | der Sensor                       |
+| lw-v-04356-1              | sẽ gắn    | die Bandbreite                   |
+| lw-v-04357-1              | sẽ gắn    | der Cyberangriff                 |
+| lw-v-04358-1              | sẽ gắn    | die Schadsoftware                |
+| lw-v-04361-1              | sẽ gắn    | der Quellcode                    |
+| lw-v-04362-1              | sẽ gắn    | die Benutzeroberfläche           |
+| lw-v-04363-1              | sẽ gắn    | die Barrierefreiheit             |
+| lw-v-04364-1              | sẽ gắn    | der Prototyp                     |
+| lw-v-04365-1              | sẽ gắn    | die Weiterentwicklung            |
+| lw-v-04366-1              | sẽ gắn    | die Funktionsweise               |
+| lw-v-04368-1              | sẽ gắn    | die Infrastruktur                |
+| lw-v-04369-1              | sẽ gắn    | dienen                           |
+| lw-v-04370-1              | sẽ gắn    | ausstatten                       |
+| lw-v-04372-1              | sẽ gắn    | optimieren                       |
+| lw-v-04373-1              | sẽ gắn    | simulieren                       |
+| lw-v-04374-1              | sẽ gắn    | analysieren                      |
+| lw-v-04375-1              | sẽ gắn    | dokumentieren                    |
+| lw-v-04376-1              | sẽ gắn    | leistungsfähig                   |
+| lw-v-04377-1              | sẽ gắn    | anpassungsfähig                  |
+| lw-v-04378-1              | sẽ gắn    | fehlerfrei                       |
+| lw-v-04379-1              | sẽ gắn    | benutzerfreundlich               |
+| lw-v-04382-1              | sẽ gắn    | vernetzt                         |
+| lw-v-04384-1              | sẽ gắn    | per                              |
+| lw-v-04385-1              | sẽ gắn    | die Verzerrung                   |
+| lw-v-04386-1              | sẽ gắn    | verzerren                        |
+| lw-v-04387-1              | sẽ gắn    | die Skala                        |
+| lw-v-04388-1              | sẽ gắn    | der Balken                       |
+| lw-v-04390-1              | sẽ gắn    | der Maßstab                      |
+| lw-v-04392-1              | sẽ gắn    | die Schwankung                   |
+| lw-v-04393-1              | sẽ gắn    | der Ausreißer                    |
+| lw-v-04395-1              | sẽ gắn    | die Dunkelziffer                 |
+| lw-v-04399-1              | sẽ gắn    | der Auftraggeber                 |
+| lw-v-04401-1              | sẽ gắn    | das Verhältnis                   |
+| lw-v-04403-1              | sẽ gắn    | der Zuwachs                      |
+| lw-v-04404-1              | sẽ gắn    | die Abnahme                      |
+| lw-v-04406-1              | sẽ gắn    | der Höchststand                  |
+| lw-v-04407-1              | sẽ gắn    | der Tiefstand                    |
+| lw-v-04408-1              | sẽ gắn    | widersprüchlich                  |
+| lw-v-04410-1              | sẽ gắn    | die Bedenken                     |
+| lw-v-04411-1              | sẽ gắn    | der Verlauf                      |
+| lw-v-04421-1              | sẽ gắn    | die Partnerschaft                |
+| lw-v-04422-1              | sẽ gắn    | der Ehepartner                   |
+| lw-v-04422-2              | sẽ gắn    | die Ehepartnerin                 |
+| lw-v-04423-1              | sẽ gắn    | die Trennung                     |
+| lw-v-04424-1              | sẽ gắn    | die Scheidung                    |
+| lw-v-04425-1              | sẽ gắn    | die Eifersucht                   |
+| lw-v-04430-1              | sẽ gắn    | misstrauisch                     |
+| lw-v-04431-1              | sẽ gắn    | der Vertrauensbruch              |
+| lw-v-04432-1              | sẽ gắn    | die Treue                        |
+| lw-v-04434-1              | sẽ gắn    | sich zerstreiten                 |
+| lw-v-04435-1              | sẽ gắn    | die Versöhnung                   |
+| lw-v-04436-1              | sẽ gắn    | die Provokation                  |
+| lw-v-04438-1              | sẽ gắn    | eskalieren                       |
+| lw-v-04440-1              | sẽ gắn    | die Eskalation                   |
+| lw-v-04445-1              | sẽ gắn    | die Konfliktlösung               |
+| lw-v-04446-1              | sẽ gắn    | die Streitkultur                 |
+| lw-v-04447-1              | sẽ gắn    | das Mitgefühl                    |
+| lw-v-04448-1              | sẽ gắn    | die Empathie                     |
+| lw-v-04450-1              | sẽ gắn    | verständnisvoll                  |
+| lw-v-04451-1              | sẽ gắn    | aufrichtig                       |
+| lw-v-04454-1              | sẽ gắn    | die Geborgenheit                 |
+| lw-v-04455-1              | sẽ gắn    | der Rückhalt                     |
+| lw-v-04456-1              | sẽ gắn    | das Lob                          |
+| lw-v-04457-1              | sẽ gắn    | die Erziehung                    |
+| lw-v-04458-1              | sẽ gắn    | erziehen                         |
+| lw-v-04460-1              | sẽ gắn    | die Pubertät                     |
+| lw-v-04461-1              | sẽ gắn    | der Teenager                     |
+| lw-v-04462-1              | sẽ gắn    | das Taschengeld                  |
+| lw-v-04463-1              | sẽ gắn    | gehorchen                        |
+| lw-v-04464-1              | sẽ gắn    | der Gehorsam                     |
+| lw-v-04466-1              | sẽ gắn    | überbehütet                      |
+| lw-v-04468-1              | sẽ gắn    | der Erwartungsdruck              |
+| lw-v-04470-1              | sẽ gắn    | das Einzelkind                   |
+| lw-v-04471-1              | sẽ gắn    | das Nesthäkchen                  |
+| lw-v-04473-1              | sẽ gắn    | das Elternhaus                   |
+| lw-v-04474-1              | sẽ gắn    | die Fürsorge                     |
+| lw-v-04475-1              | sẽ gắn    | fürsorglich                      |
+| lw-v-04476-1              | sẽ gắn    | die Zuwendung                    |
+| lw-v-04477-1              | sẽ gắn    | die Strenge                      |
+| lw-v-04479-1              | sẽ gắn    | die Konsequenz                   |
+| lw-v-04480-1              | sẽ gắn    | bestrafen                        |
+| lw-v-04481-1              | sẽ gắn    | der Hausarrest                   |
+| lw-v-04483-1              | sẽ gắn    | der Stiefvater                   |
+| lw-v-04483-2              | sẽ gắn    | die Stiefmutter                  |
+| lw-v-04484-1              | sẽ gắn    | alleinerziehend                  |
+| lw-v-04487-1              | sẽ gắn    | die Verwandtschaft               |
+| lw-v-04488-1              | sẽ gắn    | die Vorfahren                    |
+| lw-v-04489-1              | sẽ gắn    | der Nachkomme                    |
+| lw-v-04490-1              | sẽ gắn    | erben                            |
+| lw-v-04491-1              | sẽ gắn    | das Testament                    |
+| lw-v-04493-1              | sẽ gắn    | die Körpersprache                |
+| lw-v-04495-1              | sẽ gắn    | die Gestik                       |
+| lw-v-04496-1              | sẽ gắn    | der Blickkontakt                 |
+| lw-v-04497-1              | sẽ gắn    | nonverbal                        |
+| lw-v-04498-1              | sẽ gắn    | der Tonfall                      |
+| lw-v-04499-1              | sẽ gắn    | die Betonung                     |
+| lw-v-04500-1              | sẽ gắn    | flüstern                         |
+| lw-v-04502-1              | sẽ gắn    | anschreien                       |
+| lw-v-04503-1              | sẽ gắn    | schweigen                        |
+| lw-v-04504-1              | sẽ gắn    | das Schweigen                    |
+| lw-v-04505-1              | sẽ gắn    | die Andeutung                    |
+| lw-v-04510-1              | sẽ gắn    | mehrdeutig                       |
+| lw-v-04511-1              | sẽ gắn    | die Übertreibung                 |
+| lw-v-04514-1              | sẽ gắn    | missverstehen                    |
+| lw-v-04515-1              | sẽ gắn    | ausreden (lassen)                |
+| lw-v-04516-1              | sẽ gắn    | das Feedback                     |
+| lw-v-04518-1              | sẽ gắn    | der Perspektivwechsel            |
+| lw-v-04519-1              | sẽ gắn    | nachvollziehen                   |
+| lw-v-04522-1              | sẽ gắn    | das Taktgefühl                   |
+| lw-v-04523-1              | sẽ gắn    | diplomatisch                     |
+| lw-v-04526-1              | sẽ gắn    | die Wortmeldung                  |
+| lw-v-04527-1              | sẽ gắn    | die Moderation                   |
+| lw-v-04528-1              | sẽ gắn    | die Argumentation                |
+| lw-v-04534-1              | sẽ gắn    | der Lesestil                     |
+| lw-v-04535-1              | sẽ gắn    | die Lesestrategie                |
+| lw-v-04537-1              | sẽ gắn    | das Lesetempo                    |
+| lw-v-04538-1              | sẽ gắn    | der Aufgabentyp                  |
+| lw-v-04540-1              | sẽ gắn    | das Zeitmanagement               |
+| lw-v-04542-1              | sẽ gắn    | der Stolperstein                 |
+| lw-v-04548-1              | sẽ gắn    | mitschreiben                     |
+| lw-v-04549-1              | sẽ gắn    | die Mitschrift                   |
+| lw-v-04551-1              | sẽ gắn    | selektiv                         |
+| lw-v-04554-1              | sẽ gắn    | die Wertung                      |
+| lw-v-04555-1              | sẽ gắn    | die Verneinung                   |
+| lw-v-04556-1              | sẽ gắn    | die Einschränkung                |
+| lw-v-04557-1              | sẽ gắn    | die Zahlenangabe                 |
+| lw-v-04558-1              | sẽ gắn    | die Textstelle                   |
+| lw-v-04561-1              | sẽ gắn    | ausschließen                     |
+| lw-v-04563-1              | sẽ gắn    | die Übereinstimmung              |
+| lw-v-04564-1              | sẽ gắn    | überspringen                     |
+| lw-v-04565-1              | sẽ gắn    | gliedern                         |
+| lw-v-04571-1              | sẽ gắn    | der Adressat                     |
+| lw-v-04575-1              | sẽ gắn    | der Flüchtigkeitsfehler          |
+| lw-v-04577-1              | sẽ gắn    | das Korrekturlesen               |
+| lw-v-04578-1              | sẽ gắn    | die Selbstkorrektur              |
+| lw-v-04580-1              | sẽ gắn    | die Rohfassung                   |
+| lw-v-04582-1              | sẽ gắn    | der Einleitungssatz              |
+| lw-v-04584-1              | sẽ gắn    | die Überleitung                  |
+| lw-v-04585-1              | sẽ gắn    | die Gegenposition                |
+| lw-v-04587-1              | sẽ gắn    | abwägen                          |
+| lw-v-04588-1              | sẽ gắn    | variieren                        |
+| lw-v-04590-1              | sẽ gắn    | verschachtelt                    |
+| lw-v-04591-1              | sẽ gắn    | der Schachtelsatz                |
+| lw-v-04592-1              | sẽ gắn    | holprig                          |
+| lw-v-04593-1              | sẽ gắn    | der Redefluss                    |
+| lw-v-04594-1              | sẽ gắn    | das Handout                      |
+| lw-v-04596-1              | sẽ gắn    | die Partnerarbeit                |
+| lw-v-04597-1              | sẽ gắn    | die Zeiteinteilung               |
+| lw-v-04598-1              | sẽ gắn    | der Stichwortzettel              |
+| lw-v-04599-1              | sẽ gắn    | die Körperhaltung                |
+| lw-v-04600-1              | sẽ gắn    | die Sprechpause                  |
+| lw-v-04601-1              | sẽ gắn    | das Prüfungsergebnis             |
+| lw-v-04603-1              | sẽ gắn    | das Modul                        |
+| lw-v-04606-1              | sẽ gắn    | die Prüfungsgebühr               |
+| lw-v-04610-1              | sẽ gắn    | beglaubigen                      |
+| lw-v-04611-1              | sẽ gắn    | die Beglaubigung                 |
+| lw-v-04612-1              | sẽ gắn    | gleichwertig                     |
+| lw-v-04615-1              | sẽ gắn    | der Berufsabschluss              |
+| lw-v-04616-1              | sẽ gắn    | die Fachsprachprüfung            |
+| lw-v-04617-1              | sẽ gắn    | die Approbation                  |
+| lw-v-04618-1              | sẽ gắn    | die Pflegefachkraft              |
+| lw-v-04620-1              | sẽ gắn    | der Hochschulzugang              |
+| lw-v-04622-1              | sẽ gắn    | sich immatrikulieren             |
+| lw-v-04624-1              | sẽ gắn    | das Auswahlverfahren             |
+| lw-v-04626-1              | sẽ gắn    | das Selbststudium                |
+| lw-v-04628-1              | sẽ gắn    | die Schwachstelle                |
+| lw-v-04630-1              | sẽ gắn    | das Lesetagebuch                 |
+| lw-v-04632-1              | sẽ gắn    | das Durchhaltevermögen           |
+| lw-v-04633-1              | sẽ gắn    | die Gelassenheit                 |
+| lw-v-04634-1              | sẽ gắn    | die Nervosität                   |
+| lw-v-04635-1              | sẽ gắn    | motivieren                       |
+| lw-v-04636-1              | sẽ gắn    | die Perspektive                  |
+| lw-x-00321-1              | sẽ gắn    | erlernen                         |
+| lw-x-00322-1              | sẽ gắn    | verfassen                        |
+| lw-x-00323-1              | sẽ gắn    | unterscheiden                    |
+| lw-x-00325-1              | sẽ gắn    | strukturieren                    |
+| lw-x-00326-1              | sẽ gắn    | erläutern                        |
+| lw-x-00327-1              | sẽ gắn    | beurteilen                       |
+| lw-x-00328-1              | sẽ gắn    | übersichtlich                    |
+| lw-x-00329-1              | sẽ gắn    | die Definition                   |
+| lw-x-00330-1              | sẽ gắn    | die Variante                     |
+| lw-x-00331-1              | sẽ gắn    | die Betreuung                    |
+| lw-x-00332-1              | sẽ gắn    | das Personal                     |
+| lw-x-00333-1              | sẽ gắn    | ausüben                          |
+| lw-x-00334-1              | sẽ gắn    | absolvieren                      |
+| lw-x-00335-1              | sẽ gắn    | sich qualifizieren               |
+| lw-x-00336-1              | sẽ gắn    | kompetent                        |
+| lw-x-00337-1              | sẽ gắn    | die Leitung                      |
+| lw-x-00338-1              | sẽ gắn    | der Ansprechpartner              |
+| lw-x-00339-1              | sẽ gắn    | die Flexibilität                 |
+| lw-x-00340-1              | sẽ gắn    | die Zufriedenheit                |
+| lw-x-00342-1              | sẽ gắn    | die Befugnis                     |
+| lw-x-00343-1              | sẽ gắn    | beobachten                       |
+| lw-x-00346-1              | sẽ gắn    | der Zugang                       |
+| lw-x-00347-1              | sẽ gắn    | die Anfrage                      |
+| lw-x-00348-1              | sẽ gắn    | die Webseite                     |
+| lw-x-00350-1              | sẽ gắn    | verarbeiten                      |
+| lw-x-00352-1              | sẽ gắn    | die Institution                  |
+| lw-x-00353-1              | sẽ gắn    | interaktiv                       |
+| lw-x-00354-1              | sẽ gắn    | zerstören                        |
+| lw-x-00355-1              | sẽ gắn    | die Menge                        |
+| lw-x-00356-1              | sẽ gắn    | die Anlage                       |
+| lw-x-00359-1              | sẽ gắn    | steigern                         |
+| lw-x-00362-1              | sẽ gắn    | das Prinzip                      |
+| lw-x-00363-1              | sẽ gắn    | der Einkauf                      |
+| lw-x-00366-1              | sẽ gắn    | empfinden                        |
+| lw-x-00367-1              | sẽ gắn    | unangenehm                       |
+| lw-x-00368-1              | sẽ gắn    | medizinisch                      |
+| lw-x-00369-1              | sẽ gắn    | stärken                          |
+| lw-x-00370-1              | sẽ gắn    | entspannt                        |
+| lw-x-00371-1              | sẽ gắn    | die Phase                        |
+| lw-x-00372-1              | sẽ gắn    | psychisch                        |
+| lw-x-00378-1              | sẽ gắn    | die Einrichtung                  |
+| lw-x-00381-1              | sẽ gắn    | die Höhe                         |
+| lw-x-00382-1              | sẽ gắn    | die Änderung                     |
+| lw-x-00384-1              | sẽ gắn    | zukünftig                        |
+| lw-x-00385-1              | sẽ gắn    | der Rand                         |
+| lw-x-00386-1              | sẽ gắn    | der Fahrer                       |
+| lw-x-00390-1              | sẽ gắn    | die Kombination                  |
+| lw-x-00391-1              | sẽ gắn    | optimal                          |
+| lw-x-00392-1              | sẽ gắn    | langfristig                      |
+| lw-x-00393-1              | sẽ gắn    | teilweise                        |
+| lw-x-00394-1              | sẽ gắn    | maximal                          |
+| lw-x-00395-1              | sẽ gắn    | erzielen                         |
+| lw-x-00397-1              | sẽ gắn    | die Grundlage                    |
+| lw-x-00398-1              | sẽ gắn    | die Kategorie                    |
+| lw-x-00400-1              | sẽ gắn    | die Begeisterung                 |
+| lw-x-00401-1              | sẽ gắn    | begeistern                       |
+| lw-x-00404-1              | sẽ gắn    | klassisch                        |
+| lw-x-00406-1              | sẽ gắn    | der Star                         |
+| lw-x-00407-1              | sẽ gắn    | die Tour                         |
+| lw-x-00408-1              | sẽ gắn    | die Persönlichkeit               |
+| lw-x-00409-1              | sẽ gắn    | die Emotion                      |
+| lw-x-00414-1              | sẽ gắn    | staatlich                        |
+| lw-x-00415-1              | sẽ gắn    | rechtlich                        |
+| lw-x-00416-1              | sẽ gắn    | ehemalig                         |
+| lw-x-00420-1              | sẽ gắn    | die Gegenwart                    |
+| lw-x-00423-1              | sẽ gắn    | das System                       |
+| lw-x-00424-1              | sẽ gắn    | komplex                          |
+| lw-x-00426-1              | sẽ gắn    | hilfreich                        |
+| lw-x-00427-1              | sẽ gắn    | komplett                         |
+| lw-x-00430-1              | sẽ gắn    | die Verwendung                   |
+| lw-x-00432-1              | sẽ gắn    | das Detail                       |
+| lw-x-00433-1              | sẽ gắn    | die Basis                        |
+| lw-x-00436-1              | sẽ gắn    | wahrnehmen                       |
+| lw-x-00438-1              | sẽ gắn    | der Hintergrund                  |
+| lw-x-00439-1              | sẽ gắn    | das Umfeld                       |
+| lw-x-00440-1              | sẽ gắn    | begleiten                        |
+| lw-x-00441-1              | sẽ gắn    | die Geste                        |
+| lw-x-00443-1              | sẽ gắn    | spüren                           |
+| lw-x-00444-1              | sẽ gắn    | ungewöhnlich                     |
+| lw-x-00445-1              | sẽ gắn    | konstruktiv                      |
+| lw-x-00446-1              | sẽ gắn    | interkulturell                   |
+| lw-x-00447-1              | sẽ gắn    | die Vorbereitung                 |
+| lw-x-00452-1              | sẽ gắn    | der Schritt                      |
+| lw-x-00453-1              | sẽ gắn    | beachten                         |
+| lw-x-00455-1              | sẽ gắn    | erweitern                        |
+| lw-x-00456-1              | sẽ gắn    | die Übersicht                    |
+| lw-x-00457-1              | sẽ gắn    | die Ergänzung                    |
+| lw-x-00459-1              | sẽ gắn    | die Nutzung                      |
+| lw-x-00461-1              | sẽ gắn    | die Sicht                        |
+| lw-x-00462-1              | sẽ gắn    | professionell                    |
+| lw-x-00463-1              | sẽ gắn    | die Anzahl                       |
+| lw-x-00468-1              | sẽ gắn    | sorgfältig                       |
+| lw-x-00470-1              | sẽ gắn    | die Tat                          |
+| lw-x-00472-1              | sẽ gắn    | der Spieler                      |
+| lw-x-00473-1              | sẽ gắn    | der Architekt                    |
+| lw-x-00476-1              | sẽ gắn    | der Ausschnitt                   |
+| lw-x-00478-1              | sẽ gắn    | sich spezialisieren (auf + Akk.) |
+| lw-x-00479-1              | sẽ gắn    | historisch                       |
+| lw-x-00481-1              | sẽ gắn    | der Fokus                        |
+| lw-x-00482-1              | sẽ gắn    | der Diebstahl                    |
+| lw-x-00483-1              | sẽ gắn    | die Zielgruppe                   |
+| lw-x-00488-1              | sẽ gắn    | intelligent                      |
+| lw-x-00489-1              | sẽ gắn    | der Tod                          |
+| lw-x-00491-1              | sẽ gắn    | die Checkliste                   |
+| lw-x-00492-1              | sẽ gắn    | kontaktieren                     |
+| lw-x-00493-1              | sẽ gắn    | problematisch                    |
+| lw-x-00495-1              | sẽ gắn    | klug                             |
+| lw-x-00496-1              | sẽ gắn    | der Sportler                     |
+| lw-x-00498-1              | sẽ gắn    | die Mitarbeitenden               |
+| lw-x-00500-1              | sẽ gắn    | die Schulung                     |
+| lw-x-00502-1              | sẽ gắn    | das Bewerbungsschreiben          |
+| lw-x-00503-1              | sẽ gắn    | bevorzugen                       |
+| lw-x-00504-1              | sẽ gắn    | das Mittelalter                  |
+| lw-x-00505-1              | sẽ gắn    | literarisch                      |
+| lw-x-00506-1              | sẽ gắn    | überlassen                       |
+| lw-x-00508-1              | sẽ gắn    | detailliert                      |
+| lw-x-00509-1              | sẽ gắn    | das Marketing                    |
+| lw-x-00511-1              | sẽ gắn    | das Design                       |
+| lw-v-02267-1              | sẽ gắn    | verspätet                        |
+| lw-v-02269-1              | sẽ gắn    | jährlich                         |
+| lw-x-00480-1              | sẽ gắn    | niemals                          |
++---------------------------+-----------+----------------------------------+
+Sẽ gắn 1908, đã có ảnh 4647, bỏ qua 0. Kho ảnh thẻ dùng 217.1 trên 500 MB.
