@@ -1,5 +1,5 @@
 workflow: lernweb-thu  job: nhap  status: success
-commit: c15f22231cc7de14d357c35b89d08035ce80fd07  ref: work/doc-tu-can-biet  run: 53284997693
+commit: c1e758e751f22bd5cfa0810f76d1e8d3e263ef5c  ref: work/may-ao  run: 53297924598
 
 ✔ Đạt với các gói đã chạy
 ✔ Đạt với các gói đã chạy
@@ -11,8 +11,8 @@ commit: c15f22231cc7de14d357c35b89d08035ce80fd07  ref: work/doc-tu-can-biet  run
 
 ----- cuối log -----
 raw_v7 từ work/raw-lernweb 276ac15: 92 file
-  2027_07_13_000001_loi_giai_thich_ai ........................... 18.63ms DONE
-  2027_07_20_000001_prompt_giai_thich_tu ......................... 1.36ms DONE
+  2027_07_13_000001_loi_giai_thich_ai ........................... 22.19ms DONE
+  2027_07_20_000001_prompt_giai_thich_tu ......................... 1.94ms DONE
 
 
    INFO  Seeding database.  
