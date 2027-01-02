@@ -84,8 +84,9 @@ test('bài đọc ở câu 2, thẻ tra chữ đang mở: hai cột từ 768px, 
     }
     await thuCauHoi(page);
     const bai = page.getByRole('article');
-    await bai.getByRole('button', { name: 'Park', exact: true }).first().click();
-    await expect(page.getByRole('region', { name: 'Nghĩa của “Park”' })).toBeVisible();
+    // 02/01/2027: bài không có từ tô sẵn thì chỉ chữ có trong từ điển (dữ liệu thử: zwei, fünf) bấm được
+    await bai.getByRole('button', { name: 'zwei', exact: true }).click();
+    await expect(page.getByRole('region', { name: 'Nghĩa của “zwei”' })).toBeVisible();
 
     const cot = await page.getByRole('region', { name: 'Câu hỏi', exact: true }).boundingBox();
     const trai = await bai.boundingBox();
